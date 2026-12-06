@@ -153,3 +153,46 @@ A fresh three-angle review (first principles, literature, intuition) converged o
 
 ## Honest odds
 - **The review's estimates:** a revolutionary key 2–3 % (mostly through the lossy encryption, about 1 % through the quantum key), and major+ about 30 %.
+
+---
+
+# Third route: a dichotomy theorem of memory (review round 10)
+
+After B1 failed, the review was asked for the most important claim our ingredients support, in any field. All three angles, working independently, converged on the same object. It is not a key; it is a **classification of learning rules by the status of their own past**.
+
+## The claim
+- **Rule-to-constraint map.** Every learning rule R is mapped to the constraint its writes leave at a single port, its *history language* Γ_R. Examples: "exactly one writer", "at least one writer", a pairing, or nothing.
+- **Order collapse.** The inverse problem of learning is exactly the CSP over Γ_R. The key lemma is that every solution is reachable by some lived order; this is proved for guarded t = 1 in `Plurality.lean`.
+- **Dichotomy.** Recovering a past is polynomial iff Γ_R has a weak near-unanimity polymorphism, and NP-hard otherwise. This is the setting of Schaefer, Feder–Vardi and Bulatov–Zhuk.
+- **Why kernel-R lands on the hard side.** Each ingredient removes one tractable case:
+  - without the silence guard, the past is a trivial union;
+  - free erasures add lattice operations;
+  - partial doses make the problem LP-solvable.
+
+  Silence guard + forward-only writes + whole doses leave "exactly one of k ≥ 3", which has no such polymorphism. GoldKey lifts that to OWF-hardness.
+- **Random-curriculum layer.**
+  - Below c₁ ≈ 3.65 the past is sealed (unique but hard).
+  - Above c₁ it is erased (many pasts fit).
+  - Once more than about 35–40 % of a life is known or signed, all of it is exposed (the recall threshold).
+- **Corollary.** A store obeying the three rules cannot recall "when / from whom" unless it keeps a separate source index of at least H∞(P | W) = Θ(n) bits.
+  - **Neuroscience:** source amnesia and the need for a hippocampus-like index would follow from error-gated, potentiation-only, all-or-none plasticity.
+  - **Machine learning:** data attribution and verifiable unlearning would be feasible exactly for rules whose history language has a polymorphism.
+
+**Neighbours.** CSP dichotomies; hippocampal indexing and complementary learning systems; all-or-none LTP; palimpsest memories (Fusi); training-data reconstruction (the readable side). What appears new is the rule-to-constraint map, the order-collapse lemma, and the three-ingredient characterisation.
+
+**Risks.**
+- The dichotomies are worst-case, so average-case behaviour needs the random-curriculum layer.
+- Order collapse may fail beyond t = 1.
+- Depression or analog doses may fall outside the class.
+- A merely finite list of rules would be trivial.
+
+## Milestones
+- **D1. Order collapse beyond t = 1.** Exhaustive enumeration at n ≤ 12 for t = 2, cap 2, doses {1, 2}. Kill: a solution of the count constraints that no lived order reaches.
+- **D2. Polymorphism census.** Enumerate about 100 small discrete rules, derive Γ_R, decide polymorphisms (Schaefer classes or a Siggers search), and compare with measured solver cost at n = 60–240 on random curricula. Kill: a polymorphism-free rule that is polynomial on random curricula (BSF is the first suspect), or a three-ingredient rule with a polymorphism.
+- **D3. Networks.** Binary-synapse networks (N = 100–400) under three rules: error-gated, potentiation-only and all-or-none; the same with graded doses; Willshaw clipped Hebbian. Measure history-recovery cost, the load threshold and the cue (recall) threshold. Kill: the first rule leaks its history polynomially, or the graded rule is just as hard.
+- **D4. Lean.** Order collapse for the t = 1 family at every k, the three-ingredient necessity, and the map to the CSP.
+- **D5. Paper.** The source-index lower bound H∞(P | W).
+
+## Honest odds
+- **The theorem itself:** about 50–55 % that it holds for a natural infinite class; about 25 % that it reaches a realistic perceptron rule.
+- **Recognition:** 5–10 % that it is recognised as a breakthrough, mostly outside cryptography. Biological confirmation is outside in-house scope.
