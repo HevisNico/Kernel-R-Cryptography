@@ -114,3 +114,42 @@ Only if B1 and B2 pass.
 ## Outcomes
 - **B1–B4 passing:** a statistically hiding, computationally binding commitment produced by a learning law from an unplanted assumption, usable on a real mistake-driven rule.
 - **Adding B5:** hiding proved unconditionally, against unbounded and quantum adversaries, or binding tied to a recognised problem.
+
+---
+
+# Toward a key, if B1 passes cleanly (review rounds 6–9)
+
+A fresh three-angle review (first principles, literature, intuition) converged on one ranked plan. The rule for every new object was to invent it from our own material first and connect it to the literature only afterwards.
+
+## Side findings
+- **Recall threshold.** A holder who forgets a fraction ρ < ρ\* of the lived lessons gets them back exactly, in linear time, from W alone, by peeling. Measured ρ\*_peel ≈ 0.68 / 0.63 / 0.60 at c = 4 / 4.5 / 5, sharpening from n = 300 to 3,000. Knowing more than about 37 % of a life therefore exposes all of it. A solver-based measurement (n = 300, c = 4.5) agrees, up to a grey zone between the peeling and solver thresholds.
+- **Lemma F (sketch).** A quantum check on the coherent life beats a single classical cover only through Fourier coefficients at switch vectors. Switches are linear-size, so low-degree checks gain nothing. Numerically, cover differences already span the whole GF(2) kernel with only 10²–10³ covers.
+- **Consequence for the quantum branch.** The switch relation is probably *collapsing*. That gives collapse-binding (post-quantum) commitments, while quantum lightning from learning is unlikely (about 1 %).
+- **Framing for B1.** "B1 passes cleanly" must be judged as cost against the smallest switch size, at 32–64-port switches. At n = 300 only 3–6-port switches are seen.
+
+## Ranked candidates
+1. **Lossy curriculum public-key encryption.** B2 already gives the lossy mode: on a random curriculum, W statistically hides P. What is missing is a *trapdoor curriculum* L\* that is indistinguishable from random and under which a lived W can be decoded.
+   - **Scheme:** public key L\*, secret key τ. To encrypt, live a random order and send (W, seed, m ⊕ Ext(P)).
+   - **Trapdoor families to try:**
+     - *anchors:* a hidden disjoint packing; decryption guesses the lived anchors, then peels past the recall threshold;
+     - a low-density peelable layer;
+     - decoys forced out by a processing order hidden in τ.
+   - **Template:** lossy trapdoor functions and lossy encryption (Peikert–Waters; Bellare–Hofheinz–Yilek). Every known instance is algebraic. A non-algebraic instance would also give dual-mode commitments and oblivious transfer.
+   - **Known barrier:** hidden sparse structure (Applebaum–Barak–Wigderson, Alekhnovich, sparse LPN) tends to give only 2^Õ(√n) security.
+2. **Quantum one-shot life key.** The public key is W and the secret key is the coherent life (a superposition of every cover of W). It is gated by two checks: a window test (a density where binding is at least 0.03 bits/port and two measurements return the same cover with probability κ ≤ 1/2, decreasing in n) and a statevector check of Lemma F at n ≤ 24.
+3. **Floor:** a collapse-binding, statistically hiding commitment and an identification key.
+
+## First experiment for rank 1: the trapdoor census
+- **Setup:** c = 4.5–5, three trapdoor families, n = 300 / 600 / 1,200 (3,000 for anchors), at least 20 keys per point.
+- **(a) Decryption.** Exact recovery of P in at least 99.9 % of ciphertexts, in polynomial (ideally near-linear) time.
+- **(b) Invisibility.** Every distinguisher has AUC ≤ 0.55, flat in n. The distinguishers are: degree profile, small subgraphs, BP, low-degree features, and a *self-sampling* attacker who lives on the public curriculum. Kill if any AUC exceeds 0.6 and grows with n.
+- **(c) Lossiness.** On random curricula the extractor yields at least 32 bits at statistical distance ≤ 2⁻¹⁶.
+- **Kill:** no family passes both (a) and (b). If the best attack fits 2^Õ(√n), the scheme is in the ABW class: major, not the target.
+- **Next, if a family survives:**
+  1. scale to n = 1,000+ under the full attack suite;
+  2. a Lean proof of decryption correctness and of the conditional security theorem;
+  3. the plurality proof (second moment);
+  4. chosen-ciphertext security via B1.
+
+## Honest odds
+- **The review's estimates:** a revolutionary key 2–3 % (mostly through the lossy encryption, about 1 % through the quantum key), and major+ about 30 %.
