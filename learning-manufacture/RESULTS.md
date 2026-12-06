@@ -299,9 +299,9 @@ In the event-exact native simulator (`dichotomy/read-at-entry/cell.py`), lesson 
 
 **Coincidence check.** A twin pulse recognised inside the merge window writes no z and no b: the cell ends bit-identical to one that recognised nothing (native forgetting). But the coincidence advances the firing date continuously (0.1948 → 0.1785), so any listener can see it. No secret comes from it.
 
-## Lean map and two more missing bridges (review, `reviews-analyst/`)
+## Lean map and two more missing bridges (`lean-bridges/`)
 
-An independent analyst mapped both Lean trees (`lean_map.md`). The cryptographic Lean (`OrderGoldreich`, `GoldKey`, `Plurality`, `Headline`) lives on the idealised `Net`. Its only bridge goes to the discrete `Layered.Cell`; nothing connects it to kernel-R's native cell yet.
+Both Lean trees are mapped in `lean_map.md`. The cryptographic Lean (`OrderGoldreich`, `GoldKey`, `Plurality`, `Headline`) lives on the idealised `Net`. Its only bridge goes to the discrete `Layered.Cell`; nothing connects it to kernel-R's native cell yet.
 
 **Missing bridges.**
 - **M1–M5** are listed in `physical_dichotomy_lean_vision.md`. M1, the native batch lesson, comes first.

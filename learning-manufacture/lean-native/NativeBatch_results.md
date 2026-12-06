@@ -22,7 +22,7 @@ Conclusion (`BatchOutcome`): ∃ u n, `Runs θ s u n`, `RestState u`, `u.time = 
 Notes on the statement:
 - `BatchFires s S level` means ∃ t ∈ [now, now+1], level ≤ readyPulse(q₀, G_S, now, t), where G_S = Σ_{p∈S} e^{z_p}. It is the exact native firing predicate.
 - `dose_q = 8·(error_q − auxReady_q)` is the realised whole dose. It is 0.6 only at the nominal thresholds 0.08/0.005, so "0.6·1_S" in the plan should read "dose·1_S".
-- **The council's margin μ is not needed for the dichotomy.** The branch is decided by excluded middle on `BatchFires`. μ is only needed to *predict* the branch from discrete data. For that, `batchFires_mono` and `batchFires_subset` show the branch is a monotone function of G_S (and q₀), which is the monotone score M2 asks for.
+- **The planned margin μ is not needed for the dichotomy.** The branch is decided by excluded middle on `BatchFires`. μ is only needed to *predict* the branch from discrete data. For that, `batchFires_mono` and `batchFires_subset` show the branch is a monotone function of G_S (and q₀), which is the monotone score M2 asks for.
 
 ## Proved (no sorry)
 
@@ -30,7 +30,7 @@ Notes on the statement:
 |---|---|
 | `native_batch_step_singleton` | **The \|S\|=1 case, both branches, unconditional apart from `room`** (e^{z+dose} ≤ 7/2, which implies no clipping). It is a direct reduction to `firing_step_exists` and `silent_step_exists`. |
 | `batch_fire_exists`, `native_batch_step_fire_all` | **The FIRE branch for every batch** (\|S\| = 1, 2, 3, every box). It shows exactly one FIRE at the first contact tf ∈ (now+17/360, now+1], then rest, all z and b unchanged, queue `later`. Built from same-date admission (`admit_all_runs`, sequential `arrive` jumps), the n-port `Driven` machinery (`driven_run_exists`) and `fire_rest_exists`, which already accepts any number of SILENT sensors. |
-| `early_quiet` (obligation O2, discharged) | Every batch, including three ports at the wide-box cap (G ≤ 66/5), stays below every admissible FIRE level for 17/360 units. So every batch sensor is SILENT, not MARK, at the FIRE: **a fire writes no b**. This is the council's failure mode (i) for MARK, closed. It needs a new response bound, `response t ≤ a·t·e^{−t/2}` (`response_le_damped`). The crude bound a·t is enough only for G ≤ 64/5 (`batch_early_quiet`). That covers ≤2 ports, or any batch in the ε = 3/1000 box (`batchDrive_le_of_tight`). |
+| `early_quiet` (obligation O2, discharged) | Every batch, including three ports at the wide-box cap (G ≤ 66/5), stays below every admissible FIRE level for 17/360 units. So every batch sensor is SILENT, not MARK, at the FIRE: **a fire writes no b**. This closes the planned failure mode (i) for MARK. It needs a new response bound, `response t ≤ a·t·e^{−t/2}` (`response_le_damped`). The crude bound a·t is enough only for G ≤ 64/5 (`batch_early_quiet`). That covers ≤2 ports, or any batch in the ε = 3/1000 box (`batchDrive_le_of_tight`). |
 | `batch_silent_entry` | **The silent branch up to the end of the pulse, for every batch.** It runs to now+1 with no FIRE: every batch sensor goes READY→MARK→SILENT in whatever order its rates give, all pulses expire (`expire_all_runs`, sequential `rawEnd`), no z or b changes, other sensors stay in the rest band. Each batch sensor ends above its ERROR entry threshold, decaying from 4/5 since its own SILENT date S_q < now + 1/20. |
 | `native_batch_step_of_settle` (+ `_tight`) | The full dichotomy for every batch, **assuming O1** (`SettleWrite`, a Prop hypothesis), with `room` and G ≤ 64/5. The `_tight` version drops the G bound in the ε = 3/1000 box. |
 | `native_batch_step_of_obligations`, `native_batch_step_of_settleClipped` | **`NativeBatchStep` exactly as stated, assuming only O1+O3** (`SettleWriteClipped`). |
@@ -65,4 +65,4 @@ The only new pieces were same-date admission of a list of deliveries (`admit_all
 ## Effort estimate
 
 - **Done here** (about 2 h): the statement; the singleton case; the FIRE branch for all S; the silent branch through the end of the pulse for all S; O2; and the reduction of the full target to O1+O3.
-- **Remaining:** O1 at about 1.5–3 weeks, plus O3 at about 1 week, plus uniqueness at 1–2 days. **Total: about 3–4 weeks expert-equivalent.** This sits at the low end of the council's 3–6 weeks for M1, because the FIRE half and the pre-write half are now done.
+- **Remaining:** O1 at about 1.5–3 weeks, plus O3 at about 1 week, plus uniqueness at 1–2 days. **Total: about 3–4 weeks expert-equivalent.** This sits at the low end of the 3–6 weeks planned for M1, because the FIRE half and the pre-write half are now done.

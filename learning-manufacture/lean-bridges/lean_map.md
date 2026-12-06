@@ -1,4 +1,4 @@
-# Lean map: from the native cell to the Goldreich key (crypto analyst, 2026-12-06)
+# Lean map: from the native cell to the Goldreich key
 
 Checkouts read: kernel-R `research/history-rewrite`; Kernel-R-Unforgeable-Learning on branch `research/lived-commitment`.
 The `OrderNecessity.lean` in the two repos is byte-identical (checked with `diff`).
@@ -26,7 +26,7 @@ The `OrderNecessity.lean` in the two repos is byte-identical (checked with `diff
 
 ## Missing bridges
 
-M1–M5 are the council's list, which I checked against the code. M6 and M7 are my additions.
+M1–M5 are listed in `physical_dichotomy_lean_vision.md` and were checked against the code. M6 and M7 are added here.
 
 - **M1 batch lesson.** There is no native statement for a simultaneous pulse on a set S of ports. Needed: from rest, *either* one FIRE with Δz = Δb = 0, *or* silence with exactly one whole dose on each port of S. Only the one-port `silent_leg_of_margin` / `firing_step_exists` and the two-port reads exist.
 - **M2 firing predicate.** Natively the condition is Σ_{p∈S} e^{z_p} ≥ ≈1.614 (exponential in doses, per-port z0 and cap). `Net` uses a linear Σ ≥ θ from 0 with a uniform cap. This needs a `ScoreNet` with monotone scores; `OrderOffsets` is halfway there.

@@ -71,7 +71,7 @@ def BatchOutcome (θ : Fin 1 → Parameters) (level : ℝ) (s : Snapshot 1) (S :
 
 /-- **Target statement of M1** (`native_batch_step`). The batch is given as
 a duplicate-free list `L` of ports, so that the queue is a concrete list.
-The margin of the council sketch is not needed for the dichotomy itself:
+The margin of the original sketch is not needed for the dichotomy itself:
 `BatchFires` is decided by excluded middle. The margin is what makes the
 branch *predictable* from discrete data (see `batchFires_mono`). -/
 def NativeBatchStep : Prop :=

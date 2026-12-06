@@ -1,6 +1,6 @@
 # THE key: a sealed lived Goldreich key, refined to the native cell
 
-Crypto analyst, 2026-12-06. Companion file: `lean_map.md`. Scripts are in this folder.
+Companion file: `lean_map.md`. Scripts are in this folder.
 
 ## Verdict first
 
@@ -59,7 +59,7 @@ The dichotomy side: in every competition-free native net, the terminal dose vect
   - two-port reads.
 
 **Missing.**
-- M1–M5 from the council list: batch lesson, exponential score, fan-in, intra-lesson timing, and the b band.
+- M1–M5 (listed in `physical_dichotomy_lean_vision.md`): batch lesson, exponential score, fan-in, intra-lesson timing, and the b band.
 - Two items I add:
   - **M6, interface confinement.** No Lean theorem covers F, and the raw gadget is forgeable (§3).
   - **M7, leakage.** Latency and the asymptotic E residue are not covered.
@@ -89,7 +89,7 @@ What it buys beyond a verified SHA-256 circuit:
 3. **A converse no circuit result has.** The same law provably cannot hide anything without competition. That is a security-boundary theorem for physical memories.
 4. **Fabrication-independence.** The state is a canonical function of the history, which kills the δ-tolerance spoofing attacks on proof-of-learning. A flip-flop also has exact states, so this is not unique.
 
-**Cryptographic content added: zero.** The auditor's "thin" is correct. I choose (i) because it is the only route where most of the work is already proved and the result is a real first.
+**Cryptographic content added: zero.** (i) is chosen because it is the only route where most of the work is already proved and the result is a real first.
 
 **(ii) The cell's present as the one-way function.** This reduces to (i).
 - Natively, "firing writes nothing" *is* the present: z′ is gated by P = READY, and the trigger's ERROR window falls in FAST.
@@ -139,5 +139,5 @@ Neither beats SLK on grounding.
 - **T2 (Lean, about 1–2 weeks).** Formalise F in `Net` and prove `key_gives_preimage_F` over all histories on F's line subsets, with no `Admissible` hypothesis.
   - **Kill:** a counterexample at n = 6–8 (extend `bfs.c` first), or the absence of any monotone confinement.
 
-If both pass, attack M1, then the ScoreNet re-proof (M2), M3, and M4: the council's estimate of 3–5 months.
+If both pass, attack M1, then the ScoreNet re-proof (M2), M3, and M4: an estimated 3–5 months.
 

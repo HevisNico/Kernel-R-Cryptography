@@ -1,4 +1,4 @@
-# LOGIC GENIUS: Lean study and vision. Is "predictable xor untraceable" attached to the physical cell?
+# Lean study and vision. Is "predictable xor untraceable" attached to the physical cell?
 
 ## 1. Layer map (as checked out: kernel-R `research/history-rewrite`; crypto repo `research/lived-commitment`)
 
