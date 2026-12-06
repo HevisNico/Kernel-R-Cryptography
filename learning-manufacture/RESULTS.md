@@ -88,12 +88,20 @@ Results are tagged:
   - If the present's length tracks learning, every write becomes observable and every design breaks.
 - **Lemma** (paper): with identical spike transcripts, two states merge only through cap clipping. Forgetting without telling needs saturation.
 
-## Interface-bounded strong PUF (in progress)
+## Interface-bounded strong PUF: tested and killed (checked, `puf-entropy/`)
 
-- The damage law (informative reads write) and `card_traces_le` (traces per read are bounded by writer sets) are Lean theorems in kernel-R.
-- Together they bound everything an attacker can extract through the interface by about room × log2(n) bits. This is information-theoretic: no erase circuit, no hardness assumption.
-- Prior-art audit: erasable, limited-CRP and reconfigurable PUFs all use an added mechanism. No bound derived from a device law was found.
-- Pass criterion: response entropy H ≥ B + 128 bits. Measurement on the native cell is in progress.
+**Idea.** The damage law and `card_traces_le` (Lean, kernel-R) bound everything an attacker can extract through the interface by B = room × log2(writer sets). If the cell's 0+ response had entropy H ≥ B + 128 bits, model-building would be impossible information-theoretically.
+
+**Setup.** The native R cell (engine), with fabrication mismatch of 0.3–3%, 400 devices per setting.
+
+**Results.**
+- **Mismatch carries no entropy.** The full-dose identities make every whole dose parameter-independent (Δz = 0.6, Δb = 0.1). With no history, or with a shared history, all devices answer identically: H = 0.
+- **Lived history gives about 0.6–2 bits of min-entropy per cell,** with a generous ceiling of 6–8 bits.
+- **B is 31–46 bits per cell,** so H < B at every array size.
+- **The device saturates within 20–39 queries** and then always fires.
+- **A model-based sequential attacker,** using the public simulator, predicts the original device with 0.97–0.99 accuracy after 5–10 queries.
+
+**Lesson.** R's robustness to fabrication, which is a design goal backed by theorems, is exactly what makes it a poor PUF. Individuality in R comes from history, not from the body.
 
 ## Ideas tested and killed (and why)
 
@@ -113,6 +121,8 @@ Results are tagged:
 | Moving-state bound | Tracking plus tolerance. |
 | Barrier seal | Engineering only. |
 | Thermodynamic and causal floor on the present | A cost, not a floor; the emulator escapes. |
+| Learning-consumed strong PUF (body certification) | Mismatch carries no entropy (full-dose identities); history gives only a few bits per cell, below the interface budget. |
+| Storage as the integral of a gated current; living tissue as a seal; one-time memory plus OWF manufacture | Other physical write paths exist (FIB, e-beam, UV; glutamate uncaging); the verifiable state is public; an emulator never touches the original. |
 
 General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.
 
