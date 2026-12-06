@@ -128,11 +128,17 @@ Milestones: [`ROADMAP.md`](learning-manufacture/ROADMAP.md).
 
 ## Reproduce
 
+[![Lean proofs](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml)
+
+The Lean proofs form a standalone Lake package in `learning-manufacture/lean/`. It pins Lean v4.35.0 and Mathlib v4.35.0, the same as kernel-R.
+
 ```bash
-# Lean (uses kernel-R's pinned Lean/Mathlib)
 cd learning-manufacture/lean
-KERNEL_R=/path/to/kernel-R ./build.sh OrderGoldreich && ./build.sh GoldKey && ./build.sh Plurality
+lake exe cache get   # download the prebuilt Mathlib
+lake build           # builds every proof with warnings as errors, then runs the axiom audit
 ```
+
+`Audit.lean` checks every declaration of the package. It fails the build if any of them depends on anything other than `propext`, `Classical.choice` and `Quot.sound`; a `sorry` would show up as `sorryAx`. GitHub Actions runs the same build on every push to `main` and on every pull request ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)).
 
 Simulations: run each script from its own folder. Scripts that need the kernel-R model read its location from `KERNEL_R`; by default they look for a `kernel-R` checkout next to this repository.
 

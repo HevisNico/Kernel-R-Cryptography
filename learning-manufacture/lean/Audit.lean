@@ -1,0 +1,34 @@
+import GoldKey
+import Plurality
+
+/-! # Axiom audit
+
+Every declaration of this package must depend only on the three standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. A `sorry` shows up as `sorryAx` and fails the build. -/
+
+open Lean Elab Command
+
+/-- The axioms a proof in this package may use. -/
+def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+/-- The modules whose declarations are audited. -/
+def auditedModules : List Name := [`OrderNecessity, `OrderGoldreich, `GoldKey, `Plurality]
+
+/-- Fails unless every declaration of the audited modules uses only allowed axioms. -/
+elab "#audit_project" : command => do
+  let env ← getEnv
+  let mut count : Nat := 0
+  let mut bad : Array (Name × Name) := #[]
+  for (c, _) in env.constants.map₁.toList do
+    if let some idx := env.getModuleIdxFor? c then
+      if auditedModules.contains (env.header.moduleNames[idx.toNat]!) then
+        let axs ← liftCoreM (collectAxioms c)
+        count := count + 1
+        for a in axs do
+          unless allowedAxioms.contains a do bad := bad.push (c, a)
+  if bad.isEmpty then
+    logInfo m!"Audit: {count} declarations checked; only propext, Classical.choice, Quot.sound."
+  else
+    throwError m!"Audit failed: non-standard axioms {bad.toList}"
+
+#audit_project

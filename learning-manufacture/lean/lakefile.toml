@@ -1,0 +1,24 @@
+name = "kernel_r_cryptography"
+version = "0.1.0"
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Audit"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OrderNecessity"
+
+[[lean_lib]]
+name = "OrderGoldreich"
+
+[[lean_lib]]
+name = "GoldKey"
+
+[[lean_lib]]
+name = "Plurality"
+
+[[lean_lib]]
+name = "Audit"
