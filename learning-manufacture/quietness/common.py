@@ -1,5 +1,6 @@
+import os
 import sys, random, numpy as np
-sys.path.insert(0,'/tmp/claude-0/s/789434347176/scratchpad/hard')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardness"))
 from planted import gen
 def gen_null(n,d,rng,tries=100000):
     for t in range(tries):

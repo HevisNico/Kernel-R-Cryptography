@@ -1,7 +1,8 @@
 """OTM v4 = v3 with dual-rail storage: each key bit stored as two K cells (bit, not bit); the output gate reads the 'bit' rail.
 Extra check: the NUMBER of writes during every lesson (global power proxy) is independent of both keys."""
+import os
 import sys, itertools
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import step
 n, L, C = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 cells = [([("x",0),("x",1)],0.5), ([("x",0),("x",1)],C+0.5)]

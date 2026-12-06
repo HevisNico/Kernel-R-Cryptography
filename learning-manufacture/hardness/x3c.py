@@ -1,6 +1,7 @@
 """Single cell, t=1 (theta=0.5): is the all-ones state a reachable final  <=>  the 3-set family has an exact cover?"""
+import os
 import sys, itertools, random
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import reachable_finals
 def exact_cover(n, fam):
     def rec(unc, avail):

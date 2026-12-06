@@ -1,7 +1,8 @@
 """For each fully-indistinguishable pair (ana_all), apply the same random sequence of further lessons (any input subset,
 writing allowed) to both; check whether they ever become distinguishable (ana_all), and whether a single-port lesion reveals them."""
+import os
 import sys, itertools, random
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import make_net, reachable_finals, step
 import importlib.util
 spec = importlib.util.spec_from_file_location("ix", "inexp.py")

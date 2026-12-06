@@ -2,8 +2,9 @@
 Lines r0, r1. Cells: O (r0,r1; th .5; preset 1,1) ; B (r0,r1; th 1.5; preset 1,1) ; S (O; th .5; preset 0)
 K[b][i] (r_b, S, B; th .5; preset key bit, 1, 1).  Read b = present {r_b}.
 Cross-closure claim: for EVERY adversary sequence of non-empty subsets of {r0,r1}, the transcript of K firings depends on at most one key."""
+import os
 import sys, itertools
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import step
 n = int(sys.argv[1]); L = int(sys.argv[2]); C = int(sys.argv[3])
 cells = [([("x",0),("x",1)],0.5), ([("x",0),("x",1)],1.5), ([("c",0)],0.5)]

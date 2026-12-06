@@ -1,8 +1,9 @@
 """Search for 'inexpressible lived': two reachable finals (same net, same curriculum, different orders)
 with different gains but identical observations under every possible input subset (all 2^n_ext - 1 probes),
 for observers of increasing power. Non-writing reads only (frozen copy)."""
+import os
 import sys, itertools, random
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import make_net, reachable_finals
 
 def observe(cells, g, X):

@@ -135,4 +135,7 @@ General lesson: classical physics prices manufacture (energy, power, time) but n
 | `timed-presents/` | Cell-local presents: shield attack, synchronisation, learning-proportional presents. |
 | `keys/` | Twin-cell experiments (abstraction and native R engine) and the inexpressible-subspace search. |
 
-The scripts were run in a scratch layout. Absolute paths inside them point to that layout and to a kernel-R checkout. Adjust them before rerunning.
+**Running the scripts.**
+- Scripts that use the kernel-R model (`closure.py`, or the native engine in `archive/reciprocal/experiments/reciprocal/`) look for kernel-R in the `KERNEL_R` environment variable. By default they look for a `kernel-R` checkout next to this repository.
+- Run each script from its own folder, e.g. `cd hardness && python3 x3c.py 1 200`.
+- Lean: `cd lean && KERNEL_R=/path/to/kernel-R ./build.sh OrderGoldreich && ./build.sh GoldAudit`.

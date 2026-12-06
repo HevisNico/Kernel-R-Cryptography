@@ -9,8 +9,9 @@ Checks, exhaustive over keys and all adversary sequences of subsets of {r0,r1} u
  (1) exposed ANALOG transcript (margins of O cells, None if unpulsed) depends on at most one key;
  (2) after the first lesson X, the FULL internal state is independent of every key k_c with c not in X (true erasure);
  (3) honest single read {r_b} returns k_b."""
+import os
 import sys, itertools
-sys.path.insert(0, "/home/user/kernel-R/research/order-necessity")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "research/order-necessity"))
 from closure import step
 n, L, C = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 cells = [([("x",0),("x",1)],0.5), ([("x",0),("x",1)],1.5)]

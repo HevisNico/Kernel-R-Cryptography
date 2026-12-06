@@ -1,5 +1,6 @@
+import os
 import sys, math, time, numpy as np
-sys.path.insert(0, "/home/user/kernel-R/archive/reciprocal/experiments/reciprocal")
+sys.path.insert(0, os.path.join(os.environ.get("KERNEL_R", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "kernel-R")), "archive/reciprocal/experiments/reciprocal"))
 from engine import simulate, Device, NOMINAL
 Z0 = [math.log(.3), math.log(1.2), math.log(.3)]
 def device(eps, rng):

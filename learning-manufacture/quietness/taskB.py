@@ -1,5 +1,6 @@
+import os
 import sys,warnings; warnings.filterwarnings('ignore'); sys.setrecursionlimit(200000)
-sys.path.insert(0,'/tmp/claude-0/s/789434347176/scratchpad/quiet')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import random,time,numpy as np,pickle
 from multiprocessing import Pool
 from sp import *
