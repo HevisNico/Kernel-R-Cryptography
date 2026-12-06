@@ -21,12 +21,22 @@ The forward direction is easy: the lived training fixes the final weights, which
 
 ## What "proving its own training" means here, and what it does not
 
-- **What it gives.** Whoever presents a training history that a guarded learner could have lived, ending at the published weights, has either done the training or inverted a one-way function. It answers the known spoofing attack on proof-of-learning: "another history reaches the same weights".
-- **What it does not give.**
-  - It proves *knowledge* of a valid path, not that the presenter lived it. A path is a transcript, and transcripts can be copied.
-  - It holds for the guarded-cell learning model, not for gradient descent.
-  - The Goldreich equivalence assumes the device can be written only by learning (write integrity).
-  - For natural random curricula, hardness is NP-complete in the worst case and measured as exponential at c = 4–5, but it is not reduced to a standard assumption.
+**Threat model.** The curriculum, i.e. the set of lessons available for training, is **committed in advance**: it is public and fixed, for example by a common random string or a hash of the dataset. If a forger could choose its own lessons, forging would be trivial: cut the weights into lessons and live them.
+
+There are two different forgery goals, with different status:
+
+| Forgery goal | Status |
+|---|---|
+| **Inversion.** Given only the published weights, produce any admissible training path to them. | **Proved** for the Goldreich-wired curriculum (`GoldKey.lean`: as hard as inverting Goldreich's one-way function). **Measured** for natural random curricula: NP-complete in the worst case, exponential-looking at c = 4–5, broken on 8–17 % of keys at c = 3. |
+| **Second path.** Knowing the true path, produce a *different* path to the same weights (as in the attacks on proof-of-unlearning). | **Not established.** Below c₁ ≈ 3.65 the path is unique with high probability (proved on paper), so no second path exists. Above c₁, second paths exist and our attacks find them with only about 0.015–0.03 bits per port of work (B1). Whether a density window exists where the path is both unique and hard to find is open. |
+
+**What it gives.** For a committed curriculum, whoever presents an admissible path to someone else's published weights has either received the path or inverted a one-way function.
+
+**What it does not give.**
+- It proves *knowledge* of a valid path, not that the presenter lived it.
+- It holds for the guarded-cell learning model, not for gradient descent.
+- The Goldreich equivalence assumes the device can be written only by learning (write integrity).
+- Natural-curriculum hardness is not reduced to a standard assumption.
 
 ## What we have
 
