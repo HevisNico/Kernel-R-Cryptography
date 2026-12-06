@@ -253,6 +253,27 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 - **Monotonicity is needed:** `reset_secret_iff`, `reset_trivial_secret`. If per-port erase steps are free, every reachable key is inverted by a fixed linear-time map, and the reachable keys are exactly the subsets of the union. This holds only for free erasures. Erasures that are public curriculum steps are not formalised.
 - **The silence guard is needed:** `unguarded_order_free`, `unguarded_no_secret`. Without the guard the final state is the union of the curriculum whatever the order, so no secret exists.
 
+## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
+
+All recovered histories were re-simulated and verified. The curriculum was always published sorted.
+
+- **B. No guard ("write unless saturated"):** g_p = min(C, number of lessons containing p) for every order, so there is no secret. SAT needs 0 conflicts up to n = 960.
+- **C. Guard plus per-port saturation:**
+
+| (t, C) | Regime | Median conflicts | Scaling |
+|---|---|---|---|
+| (1, 1) | t ≤ C | 648k at n = 180, c = 4 | ×1.8–5.2 per +30 ports |
+| (2, 2) | t ≤ C | 801k at n = 150 (c = 3), censored at n = 180 | ×4.9–8.7 per +30 ports |
+| (3, 2) | t > C | 28k–59k at n = 360 | ~n^2–2.5 |
+| (4, 2) | t > C | ≤ 12k at n = 300 | ~n^1.2–2.3 |
+| (5, 2) | t > C | ≤ 40 at n = 300 | trivial |
+| (2, 1) | t > C | 28–145 at n = 180 | flat |
+
+  Every row is fully order-dependent: 100 random orders give 100 different final states. Only the unclipped rows (t ≤ C, where every write is a whole +1 on all ports) look exponential.
+- **A. BSF with depression off (λ = 4):** still order-dependent (100/100 distinct finals at P = 160), but cheaper than with depression. Fits P^2.85, with 64k conflicts at P = 128. BSF's margin gate is in the clipping regime.
+
+**Reading.** At the sizes tested, the hardness ingredients appear to be the silence guard, monotone writes and whole, unclipped doses (t ≤ C). This connects with the partial-dose law, where a cut write signs its author. Exponential and high-degree polynomial growth cannot be told apart at n ≤ 180; the evidence is the 3–5 decade cost gap between regimes with the same order dependence.
+
 ## Classification test M1: guarded laws vs depression (checked, `classification/`)
 
 The Classification Conjecture says that guarded learning laws make history recovery exponential above an overlap threshold, while other laws stay polynomial. M1 tests it with three experiments, cost measured as median CaDiCaL conflicts, with every recovered history re-simulated and verified.

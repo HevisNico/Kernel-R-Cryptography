@@ -371,7 +371,19 @@ Depression destroys hardness *with the guards still in place*. This is the exper
 - Fits: P^3.04 (R² 0.978) against exponential (R² 0.896). The hard tail is growing (2/3 of instances above 500k at P = 80), and P ≥ 96 was not reached.
 - The inverse is very degenerate: the solver almost never returns the true order.
 
-**Reading.** Making the past *costly* to recover is generic. Making it exponential and authorship-erasing appears to need **guards plus monotone writes**. Monotonicity is shown necessary, in Lean for free erasure and experimentally for stochastic depression. The silence guard is shown necessary in Lean for the order-free extreme. The half "unguarded but monotone laws stay polynomial" has *no experimental control yet*. The BSF control has depression, so its polynomial cost may come from depression rather than from the missing guards. The obvious next controls are BSF with depression off, and a kernel cell that writes regardless of firing.
+**Unguarded and clipped controls** (`classification/unguarded-control/`).
+- **No guard ("write unless saturated"):** the final state is g_p = min(C, number of lessons containing p) for every order. There is no secret, and SAT needs 0 conflicts at every size tested (up to n = 960).
+- **Guard plus per-port saturation:** every variant is fully order-dependent, but cost depends on whether a write can be clipped.
+  - *Unclipped (t ≤ C):* every write adds a whole dose to all three ports. Cost grows ×2–9 per +30 ports: for (t, C) = (1, 1), 648k conflicts at n = 180 (c = 4); for (2, 2), censored at n = 180.
+  - *Clipped (t > C):* cost stays flat to ~n^2.5; for example, (3, 2) needs 28k–59k conflicts at n = 360. A saturated port then only says "at least C writers", so the counting constraints become inequalities.
+- **BSF with depression off:** still order-dependent, but *cheaper* than with depression (P^2.85; 64k conflicts at P = 128). Its margin gate sits in the clipping regime.
+
+**Reading.** Making the past *costly* to recover is generic. At the sizes tested, exponential-looking, authorship-erasing hardness appears exactly when three ingredients hold together:
+- the **silence guard**, needed in Lean and experimentally;
+- **monotone writes**, needed in Lean for free erasure and experimentally for stochastic depression;
+- **whole, unclipped doses**, with t ≤ C, needed experimentally. This matches the partial-dose audit, where a cut write signs its author.
+
+Exponential and high-degree polynomial growth cannot be separated at n ≤ 180. The claim rests on the 3–5 decade cost gap between regimes that are equally order-dependent.
 
 ---
 
