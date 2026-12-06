@@ -218,6 +218,28 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **No firing margin is needed** for the step itself.
 - **The dose is 8 × (ERROR entry − ERROR exit threshold),** which equals 0.6 only at the nominal thresholds.
 
+## Universality for every deterministic system (Lean: `lean/Universal.lean`)
+
+**Claim.** Take any deterministic system and compose copies of it, where a lesson may depend on a bounded number of other copies. Such compositions can carry every Boolean circuit, and so every one-way function, **if and only if** some lesson moves some reachable state.
+
+**Proved in Lean.**
+- `owfComplete_iff_moves`: `OWFComplete T ↔ ∃ reachable s, ∃ a, T.step s a ≠ s`. The compiler `circuitEmbedding` is 6-local. Each copy serves as a write-once flag, and each wire is carried on two rails.
+- `Embedding.paths_iff_preimage`, `Embedding.transfer`, `Embedding.converse_transfer`: in a compiled system, the admissible histories reaching the public state of y correspond exactly to the preimages of y. Both counting inequalities hold for every adversary.
+- `owfComplete_of_race`: a race (the first of two lessons decides a recorded bit) suffices. `counter_no_race_but_owfComplete` shows a race is not necessary: composition itself creates the non-commuting pair (`Embedding.not_commuteOn`).
+- `not_owfComplete_of_frozen`: a system in which no lesson moves any reachable state embeds only constant circuits.
+- `dichotomy_all_systems`: the three statements together, for every system and every curriculum.
+  - Without competition, the final state is predictable and every admissible history is a valid path.
+  - With a race, recovering a history is equivalent to inverting an arbitrary circuit.
+  - A frozen system carries nothing hard.
+- `netRace`, `dichotomy_net`, `goldEmbedding`: the guarded network is an instance. Here a single native network embeds every circuit with at least 2 wires.
+- `Audit.lean` checks 1806 declarations and finds only the standard axioms.
+
+**Scope** (details in `lean/notes/Universal_results.md`).
+- **Resource bounds.** The maps are polynomial-time by construction, with 2(n+G)+2m copies, but this is not stated as a complexity theorem.
+- **Starting state.** Copies start at a reachable state. A setup phase from the initial state is not formalised; it is not needed when that state is the initial one, as in `netRace`.
+- **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
+- **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
+
 ## The two halves of the dichotomy, proved in general (Lean: `lean/General.lean`, `lean/HardHalf.lean`, `lean/OrderGoldreichL.lean`)
 
 The full package builds with warnings as errors and no `sorry`. The audit covers 1,513 declarations and finds only propext, Classical.choice and Quot.sound. Details are in `lean/notes/`.
