@@ -195,6 +195,35 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Classification test M1: guarded laws vs depression (checked, `classification/`)
+
+The Classification Conjecture says that guarded learning laws make history recovery exponential above an overlap threshold, while other laws stay polynomial. M1 tests it with three experiments, cost measured as median CaDiCaL conflicts, with every recovered history re-simulated and verified.
+
+**Two-level guarded learner (t = 2, C = 2).** The inverse is to find lessons covering each port exactly g_p times, such that lessons that share a saturated port form a forest.
+- Its cost grows by about ×5–8 per +30 ports, as at t = 1, and is at least as high as t = 1 at the same size.
+- At c = 4: 98k conflicts at n = 150, 240k at n = 180, 755k at n = 210 (2/6 unsolved).
+- The exponential fits slightly better at c = 3–4. A power-law fit would need an exponent of 6–7.
+- **Kill test "t = 2 is polynomial": not triggered.**
+
+**Guards plus weak depression (t = 1).** A firing non-target lesson resets masked dosed ports, with probability q per port.
+
+| q | Median conflicts | Fit |
+|---|---|---|
+| 0 (control, same instances) | 786k at n = 180, ≥ 2M at n = 240 | exponential preferred |
+| 0.2 | 1.4k at n = 240, 7.7k at n = 960 | ~n^1.7 |
+
+- **Depression destroys hardness even with the guards in place,** so the kill test "guards plus depression stay exponential" is not triggered.
+- **Monotone (forward-only) writes are a necessary ingredient.** That is consistent with the polynomial BSF control, which has depression.
+- **Untested:** the half "unguarded but monotone laws are easy" has no control yet. It needs BSF with depression off, or a cell that writes whether or not it fires.
+
+**BSF control scaled to P = 80** (λ = 4).
+- Power law P^3.04 (R² 0.978) against exponential (R² 0.896).
+- Still polynomial-preferred, with a growing hard tail. P = 96–128 could not be reached.
+
+**Methodological warning.** If lessons are numbered in lived order, CaDiCaL's default choices replay the true greedy order, with 0 conflicts at every size. Every SAT-cost measurement must publish the curriculum in an order unrelated to the lived order (sorted or shuffled). The leaky run is kept as `classification/exp1_leaky_order.jsonl`.
+
+**Verdict.** The conjecture survives M1. The hardness ingredients look like guards plus monotone writes. Telling an exponential apart from a high-degree polynomial needs larger n.
+
 ## Stress test of the natural key: c = 4–5 survive, c = 3 is exposed (checked, `natural/lsa-stress/`)
 
 Natural greedy ensemble, c = k/n ∈ {3, 4, 4.5, 5}, n up to 1,500–2,000.

@@ -1,0 +1,235 @@
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 32, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 0, "k": 90, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 48, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 1, "k": 90, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 38, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 2, "k": 90, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 42, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 3, "k": 90, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 54, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 4, "k": 90, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 49, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 30, "rep": 5, "k": 90, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 41, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 0, "k": 120, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 46, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 1, "k": 120, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 62, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 2, "k": 120, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 44, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 3, "k": 120, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 65, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 4, "k": 120, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 89, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 30, "rep": 5, "k": 120, "written": 9, "W": 27, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 83, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 0, "k": 150, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 55, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 1, "k": 150, "written": 7, "W": 21, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 85, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 2, "k": 150, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 87, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 3, "k": 150, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 107, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 4, "k": 150, "written": 9, "W": 27, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 77, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 30, "rep": 5, "k": 150, "written": 8, "W": 24, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 72, "pairs2": 62, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 0, "k": 90, "written": 12, "W": 28, "g2": 8}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 83, "pairs2": 67, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 1, "k": 90, "written": 13, "W": 29, "g2": 10}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 87, "pairs2": 89, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 2, "k": 90, "written": 12, "W": 29, "g2": 7}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 79, "pairs2": 79, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 3, "k": 90, "written": 11, "W": 28, "g2": 5}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 76, "pairs2": 64, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 4, "k": 90, "written": 11, "W": 28, "g2": 5}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 79, "pairs2": 75, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 30, "rep": 5, "k": 90, "written": 12, "W": 27, "g2": 9}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 98, "pairs2": 101, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 0, "k": 120, "written": 12, "W": 28, "g2": 8}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 112, "pairs2": 141, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 1, "k": 120, "written": 13, "W": 29, "g2": 10}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 106, "pairs2": 123, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 2, "k": 120, "written": 12, "W": 28, "g2": 8}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 111, "pairs2": 114, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 3, "k": 120, "written": 12, "W": 29, "g2": 7}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 99, "pairs2": 121, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 4, "k": 120, "written": 10, "W": 27, "g2": 3}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 95, "pairs2": 103, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 30, "rep": 5, "k": 120, "written": 12, "W": 28, "g2": 8}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 139, "pairs2": 202, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 0, "k": 150, "written": 13, "W": 29, "g2": 10}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 139, "pairs2": 211, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 1, "k": 150, "written": 12, "W": 29, "g2": 7}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 139, "pairs2": 210, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 2, "k": 150, "written": 12, "W": 29, "g2": 7}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 122, "pairs2": 173, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 3, "k": 150, "written": 11, "W": 28, "g2": 5}
+{"res": true, "conflicts": 1, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 150, "pairs2": 208, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 4, "k": 150, "written": 13, "W": 30, "g2": 9}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 138, "pairs2": 216, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 30, "rep": 5, "k": 150, "written": 12, "W": 29, "g2": 7}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 75, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 0, "k": 135, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 74, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 1, "k": 135, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 47, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 2, "k": 135, "written": 10, "W": 30, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 77, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 3, "k": 135, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 64, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 4, "k": 135, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 59, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 45, "rep": 5, "k": 135, "written": 11, "W": 33, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 119, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 0, "k": 180, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 94, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 1, "k": 180, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 92, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 2, "k": 180, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 112, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 3, "k": 180, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 101, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 4, "k": 180, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 98, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 45, "rep": 5, "k": 180, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 150, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 0, "k": 225, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 156, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 1, "k": 225, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 125, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 2, "k": 225, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 106, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 3, "k": 225, "written": 11, "W": 33, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 156, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 4, "k": 225, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 122, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 45, "rep": 5, "k": 225, "written": 12, "W": 36, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 118, "pairs2": 70, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 0, "k": 135, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 112, "pairs2": 74, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 1, "k": 135, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 108, "pairs2": 62, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 2, "k": 135, "written": 17, "W": 40, "g2": 11}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 122, "pairs2": 69, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 3, "k": 135, "written": 18, "W": 43, "g2": 11}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 119, "pairs2": 66, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 4, "k": 135, "written": 19, "W": 43, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 110, "pairs2": 59, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 45, "rep": 5, "k": 135, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 142, "pairs2": 103, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 0, "k": 180, "written": 18, "W": 41, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 159, "pairs2": 111, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 1, "k": 180, "written": 19, "W": 43, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 144, "pairs2": 125, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 2, "k": 180, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 171, "pairs2": 121, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 3, "k": 180, "written": 19, "W": 44, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 174, "pairs2": 134, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 4, "k": 180, "written": 19, "W": 44, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 144, "pairs2": 110, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 45, "rep": 5, "k": 180, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 192, "pairs2": 182, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 0, "k": 225, "written": 19, "W": 43, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 209, "pairs2": 245, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 1, "k": 225, "written": 19, "W": 44, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 186, "pairs2": 172, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 2, "k": 225, "written": 17, "W": 42, "g2": 9}
+{"res": true, "conflicts": 8, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 206, "pairs2": 222, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 3, "k": 225, "written": 18, "W": 43, "g2": 11}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 191, "pairs2": 172, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 4, "k": 225, "written": 18, "W": 42, "g2": 12}
+{"res": true, "conflicts": 4, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 213, "pairs2": 216, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 45, "rep": 5, "k": 225, "written": 19, "W": 44, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 123, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 0, "k": 180, "written": 17, "W": 51, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 64, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 1, "k": 180, "written": 13, "W": 39, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 103, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 2, "k": 180, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 85, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 3, "k": 180, "written": 15, "W": 45, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 95, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 4, "k": 180, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 116, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 60, "rep": 5, "k": 180, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 131, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 0, "k": 240, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 115, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 1, "k": 240, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 123, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 2, "k": 240, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 149, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 3, "k": 240, "written": 17, "W": 51, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 138, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 4, "k": 240, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 136, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 60, "rep": 5, "k": 240, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 140, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 0, "k": 300, "written": 15, "W": 45, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 141, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 1, "k": 300, "written": 15, "W": 45, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 233, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 2, "k": 300, "written": 18, "W": 54, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 169, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 3, "k": 300, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 160, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 4, "k": 300, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 167, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 60, "rep": 5, "k": 300, "written": 16, "W": 48, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 135, "pairs2": 46, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 0, "k": 180, "written": 24, "W": 54, "g2": 18}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 170, "pairs2": 91, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 1, "k": 180, "written": 24, "W": 58, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 159, "pairs2": 76, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 2, "k": 180, "written": 25, "W": 55, "g2": 20}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 158, "pairs2": 50, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 3, "k": 180, "written": 23, "W": 56, "g2": 13}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 161, "pairs2": 66, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 4, "k": 180, "written": 24, "W": 56, "g2": 16}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 150, "pairs2": 71, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 60, "rep": 5, "k": 180, "written": 24, "W": 55, "g2": 17}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 181, "pairs2": 96, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 0, "k": 240, "written": 21, "W": 53, "g2": 10}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 195, "pairs2": 119, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 1, "k": 240, "written": 24, "W": 55, "g2": 17}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 185, "pairs2": 105, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 2, "k": 240, "written": 23, "W": 54, "g2": 15}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 205, "pairs2": 110, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 3, "k": 240, "written": 24, "W": 57, "g2": 15}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 204, "pairs2": 118, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 4, "k": 240, "written": 24, "W": 56, "g2": 16}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 206, "pairs2": 125, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 60, "rep": 5, "k": 240, "written": 24, "W": 56, "g2": 16}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 265, "pairs2": 179, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 0, "k": 300, "written": 25, "W": 58, "g2": 17}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 285, "pairs2": 214, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 1, "k": 300, "written": 25, "W": 59, "g2": 16}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 245, "pairs2": 176, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 2, "k": 300, "written": 23, "W": 55, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 241, "pairs2": 175, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 3, "k": 300, "written": 23, "W": 55, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 276, "pairs2": 175, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 4, "k": 300, "written": 24, "W": 58, "g2": 14}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 244, "pairs2": 179, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 60, "rep": 5, "k": 300, "written": 24, "W": 55, "g2": 17}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 187, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 0, "k": 270, "written": 26, "W": 78, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 129, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 1, "k": 270, "written": 23, "W": 69, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 137, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 2, "k": 270, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 163, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 3, "k": 270, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 132, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 4, "k": 270, "written": 23, "W": 69, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 180, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 90, "rep": 5, "k": 270, "written": 25, "W": 75, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 203, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 0, "k": 360, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 205, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 1, "k": 360, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 168, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 2, "k": 360, "written": 23, "W": 69, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 184, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 3, "k": 360, "written": 23, "W": 69, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 218, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 4, "k": 360, "written": 25, "W": 75, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 213, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 90, "rep": 5, "k": 360, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 268, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 0, "k": 450, "written": 25, "W": 75, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 256, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 1, "k": 450, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 324, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 2, "k": 450, "written": 26, "W": 78, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 241, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 3, "k": 450, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 251, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 4, "k": 450, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 245, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 90, "rep": 5, "k": 450, "written": 24, "W": 72, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 203, "pairs2": 51, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 0, "k": 270, "written": 33, "W": 79, "g2": 20}
+{"res": true, "conflicts": 608, "time": 0.04, "rounds": 1, "cuts": 0, "cands": 218, "pairs2": 48, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 1, "k": 270, "written": 34, "W": 81, "g2": 21}
+{"res": true, "conflicts": 926, "time": 0.07, "rounds": 1, "cuts": 0, "cands": 247, "pairs2": 74, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 2, "k": 270, "written": 37, "W": 85, "g2": 26}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 232, "pairs2": 69, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 3, "k": 270, "written": 37, "W": 83, "g2": 28}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 232, "pairs2": 59, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 4, "k": 270, "written": 37, "W": 85, "g2": 26}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 232, "pairs2": 70, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 90, "rep": 5, "k": 270, "written": 35, "W": 85, "g2": 20}
+{"res": true, "conflicts": 1053, "time": 0.08, "rounds": 1, "cuts": 0, "cands": 329, "pairs2": 106, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 0, "k": 360, "written": 38, "W": 87, "g2": 27}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 323, "pairs2": 115, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 1, "k": 360, "written": 37, "W": 86, "g2": 25}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 318, "pairs2": 119, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 2, "k": 360, "written": 37, "W": 85, "g2": 26}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 316, "pairs2": 135, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 3, "k": 360, "written": 37, "W": 86, "g2": 25}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 272, "pairs2": 95, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 4, "k": 360, "written": 35, "W": 82, "g2": 23}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 267, "pairs2": 91, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 90, "rep": 5, "k": 360, "written": 34, "W": 79, "g2": 23}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 381, "pairs2": 198, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 0, "k": 450, "written": 34, "W": 83, "g2": 19}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 351, "pairs2": 171, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 1, "k": 450, "written": 34, "W": 81, "g2": 21}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 368, "pairs2": 179, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 2, "k": 450, "written": 38, "W": 84, "g2": 30}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 426, "pairs2": 237, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 3, "k": 450, "written": 37, "W": 88, "g2": 23}
+{"res": true, "conflicts": 1007, "time": 0.08, "rounds": 1, "cuts": 0, "cands": 382, "pairs2": 198, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 4, "k": 450, "written": 36, "W": 84, "g2": 24}
+{"res": true, "conflicts": 409, "time": 0.04, "rounds": 1, "cuts": 0, "cands": 404, "pairs2": 206, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 90, "rep": 5, "k": 450, "written": 37, "W": 86, "g2": 25}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 185, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 0, "k": 360, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 239, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 1, "k": 360, "written": 34, "W": 102, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 265, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 2, "k": 360, "written": 35, "W": 105, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 188, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 3, "k": 360, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 189, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 4, "k": 360, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 184, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 120, "rep": 5, "k": 360, "written": 30, "W": 90, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 308, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 0, "k": 480, "written": 33, "W": 99, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 257, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 1, "k": 480, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 256, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 2, "k": 480, "written": 32, "W": 96, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 298, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 3, "k": 480, "written": 33, "W": 99, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 278, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 4, "k": 480, "written": 32, "W": 96, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 251, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 120, "rep": 5, "k": 480, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 319, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 0, "k": 600, "written": 32, "W": 96, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 353, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 1, "k": 600, "written": 33, "W": 99, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 309, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 2, "k": 600, "written": 31, "W": 93, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 370, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 3, "k": 600, "written": 33, "W": 99, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 364, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 4, "k": 600, "written": 33, "W": 99, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cands": 306, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 120, "rep": 5, "k": 600, "written": 32, "W": 96, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 312, "pairs2": 71, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 0, "k": 360, "written": 47, "W": 112, "g2": 29}
+{"res": true, "conflicts": 1632, "time": 0.16, "rounds": 1, "cuts": 0, "cands": 291, "pairs2": 48, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 1, "k": 360, "written": 48, "W": 110, "g2": 34}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 298, "pairs2": 64, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 2, "k": 360, "written": 49, "W": 111, "g2": 36}
+{"res": true, "conflicts": 41061, "time": 2.9, "rounds": 1, "cuts": 0, "cands": 290, "pairs2": 79, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 3, "k": 360, "written": 47, "W": 108, "g2": 33}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 314, "pairs2": 68, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 4, "k": 360, "written": 49, "W": 113, "g2": 34}
+{"res": true, "conflicts": 1062, "time": 0.09, "rounds": 1, "cuts": 0, "cands": 315, "pairs2": 65, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 120, "rep": 5, "k": 360, "written": 49, "W": 113, "g2": 34}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 399, "pairs2": 120, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 0, "k": 480, "written": 47, "W": 112, "g2": 29}
+{"res": true, "conflicts": 10005, "time": 0.82, "rounds": 1, "cuts": 0, "cands": 418, "pairs2": 109, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 1, "k": 480, "written": 48, "W": 114, "g2": 30}
+{"res": true, "conflicts": 53998, "time": 4.17, "rounds": 3, "cuts": 4, "cands": 391, "pairs2": 119, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 2, "k": 480, "written": 46, "W": 108, "g2": 30}
+{"res": true, "conflicts": 1014, "time": 0.08, "rounds": 1, "cuts": 0, "cands": 452, "pairs2": 131, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 3, "k": 480, "written": 51, "W": 117, "g2": 36}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 410, "pairs2": 134, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 4, "k": 480, "written": 47, "W": 111, "g2": 30}
+{"res": true, "conflicts": 1011, "time": 0.1, "rounds": 1, "cuts": 0, "cands": 422, "pairs2": 132, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 120, "rep": 5, "k": 480, "written": 48, "W": 113, "g2": 31}
+{"res": true, "conflicts": 1643, "time": 0.19, "rounds": 1, "cuts": 0, "cands": 473, "pairs2": 192, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 0, "k": 600, "written": 48, "W": 111, "g2": 33}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 570, "pairs2": 225, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 1, "k": 600, "written": 50, "W": 117, "g2": 33}
+{"res": true, "conflicts": 35563, "time": 3.2, "rounds": 1, "cuts": 0, "cands": 534, "pairs2": 187, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 2, "k": 600, "written": 50, "W": 115, "g2": 35}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 559, "pairs2": 206, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 3, "k": 600, "written": 50, "W": 116, "g2": 34}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 556, "pairs2": 213, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 4, "k": 600, "written": 50, "W": 116, "g2": 34}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 552, "pairs2": 190, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 120, "rep": 5, "k": 600, "written": 49, "W": 115, "g2": 32}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 254, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 0, "k": 450, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 254, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 1, "k": 450, "written": 40, "W": 120, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 227, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 2, "k": 450, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 243, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 3, "k": 450, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 203, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 4, "k": 450, "written": 36, "W": 108, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 283, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 150, "rep": 5, "k": 450, "written": 41, "W": 123, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 344, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 0, "k": 600, "written": 41, "W": 123, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 286, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 1, "k": 600, "written": 38, "W": 114, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 347, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 2, "k": 600, "written": 40, "W": 120, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 353, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 3, "k": 600, "written": 40, "W": 120, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 351, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 4, "k": 600, "written": 41, "W": 123, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 341, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 150, "rep": 5, "k": 600, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 413, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 0, "k": 750, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 464, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 1, "k": 750, "written": 41, "W": 123, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 472, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 2, "k": 750, "written": 42, "W": 126, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 389, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 3, "k": 750, "written": 39, "W": 117, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 397, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 4, "k": 750, "written": 40, "W": 120, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 430, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 150, "rep": 5, "k": 750, "written": 40, "W": 120, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 413, "pairs2": 84, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 0, "k": 450, "written": 60, "W": 143, "g2": 37}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 350, "pairs2": 54, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 1, "k": 450, "written": 56, "W": 134, "g2": 34}
+{"res": true, "conflicts": 2470, "time": 0.24, "rounds": 1, "cuts": 0, "cands": 383, "pairs2": 79, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 2, "k": 450, "written": 58, "W": 139, "g2": 35}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 402, "pairs2": 71, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 3, "k": 450, "written": 60, "W": 141, "g2": 39}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 372, "pairs2": 60, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 4, "k": 450, "written": 59, "W": 138, "g2": 39}
+{"res": true, "conflicts": 43712, "time": 2.76, "rounds": 1, "cuts": 0, "cands": 349, "pairs2": 65, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 150, "rep": 5, "k": 450, "written": 58, "W": 133, "g2": 41}
+{"res": true, "conflicts": 132028, "time": 12.95, "rounds": 3, "cuts": 6, "cands": 518, "pairs2": 131, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 0, "k": 600, "written": 61, "W": 141, "g2": 42}
+{"res": true, "conflicts": 0, "time": 0.01, "rounds": 1, "cuts": 0, "cands": 506, "pairs2": 118, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 1, "k": 600, "written": 60, "W": 139, "g2": 41}
+{"res": true, "conflicts": 153942, "time": 14.78, "rounds": 2, "cuts": 2, "cands": 523, "pairs2": 124, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 2, "k": 600, "written": 61, "W": 141, "g2": 42}
+{"res": true, "conflicts": 42386, "time": 3.35, "rounds": 1, "cuts": 0, "cands": 547, "pairs2": 107, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 3, "k": 600, "written": 62, "W": 144, "g2": 42}
+{"res": true, "conflicts": 33249, "time": 2.42, "rounds": 1, "cuts": 0, "cands": 523, "pairs2": 110, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 4, "k": 600, "written": 61, "W": 141, "g2": 42}
+{"res": true, "conflicts": 149636, "time": 14.19, "rounds": 1, "cuts": 0, "cands": 557, "pairs2": 144, "verified": true, "t": 2, "C": 2, "c": 4.0, "n": 150, "rep": 5, "k": 600, "written": 61, "W": 144, "g2": 39}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 641, "pairs2": 183, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 0, "k": 750, "written": 59, "W": 140, "g2": 37}
+{"res": true, "conflicts": 174292, "time": 17.83, "rounds": 2, "cuts": 2, "cands": 689, "pairs2": 224, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 1, "k": 750, "written": 61, "W": 144, "g2": 39}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 651, "pairs2": 184, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 2, "k": 750, "written": 62, "W": 143, "g2": 43}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 680, "pairs2": 197, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 3, "k": 750, "written": 61, "W": 143, "g2": 40}
+{"res": true, "conflicts": 56446, "time": 5.82, "rounds": 1, "cuts": 0, "cands": 647, "pairs2": 199, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 4, "k": 750, "written": 60, "W": 140, "g2": 40}
+{"res": true, "conflicts": 25306, "time": 2.66, "rounds": 1, "cuts": 0, "cands": 638, "pairs2": 170, "verified": true, "t": 2, "C": 2, "c": 5.0, "n": 150, "rep": 5, "k": 750, "written": 61, "W": 140, "g2": 43}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 279, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 0, "k": 540, "written": 46, "W": 138, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 268, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 1, "k": 540, "written": 46, "W": 138, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 322, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 2, "k": 540, "written": 49, "W": 147, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 318, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 3, "k": 540, "written": 48, "W": 144, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 291, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 4, "k": 540, "written": 47, "W": 141, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 305, "verified": true, "t": 1, "C": 1, "c": 3.0, "n": 180, "rep": 5, "k": 540, "written": 48, "W": 144, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 379, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 0, "k": 720, "written": 47, "W": 141, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 376, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 1, "k": 720, "written": 47, "W": 141, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 411, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 2, "k": 720, "written": 49, "W": 147, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 349, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 3, "k": 720, "written": 45, "W": 135, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 375, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 4, "k": 720, "written": 46, "W": 138, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 412, "verified": true, "t": 1, "C": 1, "c": 4.0, "n": 180, "rep": 5, "k": 720, "written": 49, "W": 147, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 605, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 0, "k": 900, "written": 52, "W": 156, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 546, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 1, "k": 900, "written": 49, "W": 147, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 452, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 2, "k": 900, "written": 46, "W": 138, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 489, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 3, "k": 900, "written": 48, "W": 144, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 557, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 4, "k": 900, "written": 50, "W": 150, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cands": 545, "verified": true, "t": 1, "C": 1, "c": 5.0, "n": 180, "rep": 5, "k": 900, "written": 50, "W": 150, "g2": 0}
+{"res": true, "conflicts": 0, "time": 0.0, "rounds": 1, "cuts": 0, "cands": 461, "pairs2": 54, "verified": true, "t": 2, "C": 2, "c": 3.0, "n": 180, "rep": 0, "k": 540, "written": 71, "W": 167, "g2": 46}
