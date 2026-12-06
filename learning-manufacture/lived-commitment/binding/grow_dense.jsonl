@@ -1,0 +1,48 @@
+{"n": 300, "c": 4.0, "seed": 0, "status": "FOUND", "m": 4, "nodes": 68951, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 1, "status": "FOUND", "m": 7, "nodes": 56738985, "time": 10.36, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 2, "status": "FOUND", "m": 5, "nodes": 125467, "time": 0.02, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 3, "status": "FOUND", "m": 8, "nodes": 46960350, "time": 9.49, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 4, "status": "FOUND", "m": 8, "nodes": 72122711, "time": 14.5, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 5, "status": "FOUND", "m": 7, "nodes": 24026688, "time": 4.14, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 6, "status": "FOUND", "m": 4, "nodes": 30935, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 4.0, "seed": 7, "status": "FOUND", "m": 8, "nodes": 107357034, "time": 20.23, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 0, "status": "FOUND", "m": 3, "nodes": 57918, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 1, "status": "FOUND", "m": 3, "nodes": 138512, "time": 0.02, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 2, "status": "FOUND", "m": 3, "nodes": 68094, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 3, "status": "FOUND", "m": 3, "nodes": 106997, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 4, "status": "FOUND", "m": 3, "nodes": 102253, "time": 0.01, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 5, "status": "FOUND", "m": 2, "nodes": 2898, "time": 0.0, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 6, "status": "FOUND", "m": 2, "nodes": 3098, "time": 0.0, "verified": true, "dense": true}
+{"n": 300, "c": 6.0, "seed": 7, "status": "FOUND", "m": 3, "nodes": 21008, "time": 0.0, "verified": true, "dense": true}
+{"n": 450, "c": 4.0, "seed": 0, "status": "NONE", "m": 10, "nodes": 300000041, "time": 53.48, "dense": true}
+{"n": 450, "c": 4.0, "seed": 1, "status": "NONE", "m": 10, "nodes": 300000020, "time": 59.9, "dense": true}
+{"n": 450, "c": 4.0, "seed": 2, "status": "FOUND", "m": 3, "nodes": 28946, "time": 0.01, "verified": true, "dense": true}
+{"n": 450, "c": 4.0, "seed": 3, "status": "NONE", "m": 9, "nodes": 300000025, "time": 52.04, "dense": true}
+{"n": 450, "c": 4.0, "seed": 4, "status": "NONE", "m": 9, "nodes": 300000020, "time": 48.06, "dense": true}
+{"n": 450, "c": 4.0, "seed": 5, "status": "FOUND", "m": 2, "nodes": 325, "time": 0.0, "verified": true, "dense": true}
+{"n": 450, "c": 4.0, "seed": 6, "status": "FOUND", "m": 2, "nodes": 1872, "time": 0.0, "verified": true, "dense": true}
+{"n": 450, "c": 4.0, "seed": 7, "status": "NONE", "m": 9, "nodes": 300000014, "time": 51.31, "dense": true}
+{"n": 450, "c": 6.0, "seed": 0, "status": "FOUND", "m": 4, "nodes": 717920, "time": 0.08, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 1, "status": "FOUND", "m": 2, "nodes": 2159, "time": 0.0, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 2, "status": "FOUND", "m": 5, "nodes": 7986632, "time": 0.89, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 3, "status": "FOUND", "m": 5, "nodes": 6258405, "time": 0.97, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 4, "status": "FOUND", "m": 6, "nodes": 27657442, "time": 3.23, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 5, "status": "FOUND", "m": 6, "nodes": 62813555, "time": 7.29, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 6, "status": "FOUND", "m": 3, "nodes": 70456, "time": 0.01, "verified": true, "dense": true}
+{"n": 450, "c": 6.0, "seed": 7, "status": "FOUND", "m": 4, "nodes": 426283, "time": 0.05, "verified": true, "dense": true}
+{"n": 600, "c": 4.0, "seed": 0, "status": "FOUND", "m": 5, "nodes": 4761415, "time": 0.6, "verified": true, "dense": true}
+{"n": 600, "c": 4.0, "seed": 1, "status": "NONE", "m": 9, "nodes": 300000012, "time": 47.47, "dense": true}
+{"n": 600, "c": 4.0, "seed": 2, "status": "NONE", "m": 9, "nodes": 300000021, "time": 46.17, "dense": true}
+{"n": 600, "c": 4.0, "seed": 3, "status": "NONE", "m": 9, "nodes": 300000035, "time": 46.67, "dense": true}
+{"n": 600, "c": 4.0, "seed": 4, "status": "NONE", "m": 9, "nodes": 300000009, "time": 50.96, "dense": true}
+{"n": 600, "c": 4.0, "seed": 5, "status": "NONE", "m": 9, "nodes": 300000016, "time": 50.06, "dense": true}
+{"n": 600, "c": 4.0, "seed": 6, "status": "NONE", "m": 9, "nodes": 300000019, "time": 48.68, "dense": true}
+{"n": 600, "c": 4.0, "seed": 7, "status": "NONE", "m": 9, "nodes": 300000012, "time": 50.6, "dense": true}
+{"n": 600, "c": 6.0, "seed": 0, "status": "NONE", "m": 7, "nodes": 300000024, "time": 32.96, "dense": true}
+{"n": 600, "c": 6.0, "seed": 1, "status": "NONE", "m": 8, "nodes": 300000014, "time": 37.01, "dense": true}
+{"n": 600, "c": 6.0, "seed": 2, "status": "FOUND", "m": 6, "nodes": 71348559, "time": 8.07, "verified": true, "dense": true}
+{"n": 600, "c": 6.0, "seed": 3, "status": "NONE", "m": 8, "nodes": 300000023, "time": 37.77, "dense": true}
+{"n": 600, "c": 6.0, "seed": 4, "status": "FOUND", "m": 3, "nodes": 29982, "time": 0.01, "verified": true, "dense": true}
+{"n": 600, "c": 6.0, "seed": 5, "status": "NONE", "m": 8, "nodes": 300000027, "time": 40.22, "dense": true}
+{"n": 600, "c": 6.0, "seed": 6, "status": "FOUND", "m": 5, "nodes": 35995650, "time": 4.4, "verified": true, "dense": true}
+{"n": 600, "c": 6.0, "seed": 7, "status": "NONE", "m": 8, "nodes": 300000035, "time": 37.11, "dense": true}

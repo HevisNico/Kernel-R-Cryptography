@@ -195,6 +195,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
+
+Binding asks whether a cheater can find a *switch*: two disjoint families of lessons that exactly cover the same ports, on an unplanted random curriculum.
+
+**Protocol.**
+- k = c·n distinct uniform triples; c ∈ {3, 4, 5, 6, 8}; n from 60 up to 600–1,200.
+- Attacks, run on the 2-core:
+  - CDCL (CaDiCaL);
+  - dedicated growth search;
+  - LP dive;
+  - LLL and BKZ-20 on the integer kernel;
+  - GF(2) even covers with repair;
+  - dense core.
+- Every reported switch was verified.
+
+**Result.**
+- **No attack is polynomial.** The cost per switch grows exponentially in n for every attack. Large-n points separate this from a power law (LP dive: 0/32 at n = 450 for c = 4).
+- **But the security constant is tiny, and it falls as c grows.** The smallest switch has about α(c)·n ports, with α = 0.035 / 0.0195 / 0.012 / 0.0085 / 0.0048 at c = 3 / 4 / 5 / 6 / 8, and the growth search pays a few bits per extra lesson pair. Estimated cost per port:
+
+| c | 3 | 4 | 5 | 6 | 8 |
+|---|---|---|---|---|---|
+| bits per port | 0.04–0.09 | 0.023–0.052 | 0.014–0.033 | 0.010–0.023 | 0.006–0.013 |
+
+  A meet-in-the-middle variant would roughly halve these values.
+- **Lattice reduction is polynomial per run** and finds verified switches at every size tried (BKZ-20: four 27-port switches at c = 4, n = 300 in about 5 minutes). Its yield decays at roughly 0.016–0.022 bits per port.
+- **Finite sizes are worse.** Six-port switches exist with constant probability whenever n ≲ 9c², and are found in milliseconds.
+
+**Verdict.**
+- **The window clashes.** Inside the hiding window (c ≥ 4.5, from B2), binding is at most about 0.03 bits per port, so the kill clause (< 0.03 bits per port) triggers. Binding is strongest at c = 3, which is below the hiding threshold c₁ ≈ 3.65: hiding and binding pull in opposite directions.
+- **Cost of 80-bit security:** about 2,500–4,000 ports at c = 4, before meet-in-the-middle.
+- **The lived commitment is not a viable cryptographic primitive at useful parameters.** It remains a valid, exponentially binding construction with a small constant.
+
 ## Lived commitment, B2: hiding holds for c ≥ 4.5 (checked, `lived-commitment/hiding/`)
 
 The lived commitment hides the lived packing P behind the public state W. Hiding is measured by H∞(P | W), with the exact greedy posterior over the exact covers of W.

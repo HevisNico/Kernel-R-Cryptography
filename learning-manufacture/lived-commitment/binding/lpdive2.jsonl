@@ -1,0 +1,49 @@
+{"n": 180, "c": 4.0, "seed": 0, "K": 720, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 433, "int_support": [], "found_ports": [84], "time": 8.4}
+{"n": 180, "c": 4.0, "seed": 1, "K": 720, "root_integral": 0, "dive_ok": 3, "tried": 8, "lps": 338, "int_support": [], "found_ports": [9, 78, 33], "time": 8.4}
+{"n": 180, "c": 4.0, "seed": 2, "K": 720, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 374, "int_support": [], "found_ports": [30, 45], "time": 7.0}
+{"n": 180, "c": 4.0, "seed": 3, "K": 720, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 406, "int_support": [], "found_ports": [33], "time": 7.4}
+{"n": 180, "c": 4.0, "seed": 4, "K": 720, "root_integral": 1, "dive_ok": 4, "tried": 8, "lps": 317, "int_support": [6], "found_ports": [30, 66, 69, 9], "time": 5.9}
+{"n": 180, "c": 4.0, "seed": 5, "K": 720, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 426, "int_support": [], "found_ports": [66], "time": 8.6}
+{"n": 180, "c": 6.0, "seed": 0, "K": 1080, "root_integral": 0, "dive_ok": 4, "tried": 8, "lps": 306, "int_support": [], "found_ports": [18, 21, 39, 12], "time": 6.8}
+{"n": 180, "c": 6.0, "seed": 1, "K": 1080, "root_integral": 1, "dive_ok": 7, "tried": 8, "lps": 182, "int_support": [6], "found_ports": [60, 24, 27, 27, 42, 15, 9], "time": 4.5}
+{"n": 180, "c": 6.0, "seed": 2, "K": 1080, "root_integral": 0, "dive_ok": 5, "tried": 8, "lps": 309, "int_support": [], "found_ports": [24, 42, 66, 15, 36], "time": 7.1}
+{"n": 180, "c": 6.0, "seed": 3, "K": 1080, "root_integral": 0, "dive_ok": 5, "tried": 8, "lps": 286, "int_support": [], "found_ports": [12, 18, 60, 33, 24], "time": 6.7}
+{"n": 180, "c": 6.0, "seed": 4, "K": 1080, "root_integral": 0, "dive_ok": 5, "tried": 8, "lps": 315, "int_support": [], "found_ports": [39, 30, 33, 84, 15], "time": 6.8}
+{"n": 180, "c": 6.0, "seed": 5, "K": 1080, "root_integral": 0, "dive_ok": 3, "tried": 8, "lps": 375, "int_support": [], "found_ports": [60, 12, 9], "time": 7.7}
+{"n": 180, "c": 3.0, "seed": 0, "K": 540, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 338, "int_support": [], "found_ports": [21], "time": 5.5}
+{"n": 180, "c": 3.0, "seed": 1, "K": 540, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 292, "int_support": [], "found_ports": [18, 18], "time": 4.5}
+{"n": 180, "c": 3.0, "seed": 2, "K": 539, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 337, "int_support": [], "found_ports": [27], "time": 5.4}
+{"n": 180, "c": 3.0, "seed": 3, "K": 540, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 368, "int_support": [], "found_ports": [], "time": 5.7}
+{"n": 180, "c": 3.0, "seed": 4, "K": 540, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 325, "int_support": [], "found_ports": [15], "time": 4.9}
+{"n": 180, "c": 3.0, "seed": 5, "K": 540, "root_integral": 1, "dive_ok": 3, "tried": 8, "lps": 267, "int_support": [6], "found_ports": [30, 9, 36], "time": 4.2}
+{"n": 180, "c": 8.0, "seed": 0, "K": 1440, "root_integral": 0, "dive_ok": 7, "tried": 8, "lps": 200, "int_support": [], "found_ports": [45, 36, 15, 33, 33, 33, 24], "time": 5.6}
+{"n": 180, "c": 8.0, "seed": 1, "K": 1440, "root_integral": 1, "dive_ok": 6, "tried": 8, "lps": 254, "int_support": [4], "found_ports": [27, 24, 9, 24, 108, 6], "time": 6.0}
+{"n": 180, "c": 8.0, "seed": 2, "K": 1440, "root_integral": 0, "dive_ok": 6, "tried": 8, "lps": 314, "int_support": [], "found_ports": [54, 81, 81, 33, 12, 24], "time": 8.0}
+{"n": 180, "c": 8.0, "seed": 3, "K": 1440, "root_integral": 0, "dive_ok": 6, "tried": 8, "lps": 259, "int_support": [], "found_ports": [24, 33, 24, 9, 63, 30], "time": 6.3}
+{"n": 180, "c": 8.0, "seed": 4, "K": 1440, "root_integral": 0, "dive_ok": 3, "tried": 8, "lps": 453, "int_support": [], "found_ports": [60, 66, 15], "time": 10.5}
+{"n": 180, "c": 8.0, "seed": 5, "K": 1440, "root_integral": 0, "dive_ok": 7, "tried": 8, "lps": 232, "int_support": [], "found_ports": [27, 18, 24, 87, 18, 78, 27], "time": 5.3}
+{"n": 300, "c": 4.0, "seed": 0, "K": 1200, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 733, "int_support": [], "found_ports": [], "time": 30.0}
+{"n": 300, "c": 4.0, "seed": 1, "K": 1200, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 661, "int_support": [], "found_ports": [30], "time": 29.8}
+{"n": 300, "c": 4.0, "seed": 2, "K": 1200, "root_integral": 0, "dive_ok": 3, "tried": 8, "lps": 544, "int_support": [], "found_ports": [24, 27, 108], "time": 24.9}
+{"n": 300, "c": 4.0, "seed": 3, "K": 1200, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 757, "int_support": [], "found_ports": [], "time": 36.3}
+{"n": 300, "c": 4.0, "seed": 4, "K": 1200, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 594, "int_support": [], "found_ports": [57, 15], "time": 28.1}
+{"n": 300, "c": 4.0, "seed": 5, "K": 1200, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 571, "int_support": [], "found_ports": [18, 24], "time": 25.9}
+{"n": 300, "c": 3.0, "seed": 0, "K": 899, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 640, "int_support": [], "found_ports": [], "time": 28.4}
+{"n": 300, "c": 3.0, "seed": 1, "K": 900, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 607, "int_support": [], "found_ports": [], "time": 27.8}
+{"n": 300, "c": 3.0, "seed": 2, "K": 899, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 566, "int_support": [], "found_ports": [51], "time": 24.6}
+{"n": 300, "c": 3.0, "seed": 3, "K": 900, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 617, "int_support": [], "found_ports": [], "time": 31.6}
+{"n": 300, "c": 6.0, "seed": 0, "K": 1800, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 746, "int_support": [], "found_ports": [54, 75], "time": 36.9}
+{"n": 300, "c": 6.0, "seed": 1, "K": 1800, "root_integral": 0, "dive_ok": 4, "tried": 8, "lps": 582, "int_support": [], "found_ports": [51, 90, 66, 21], "time": 27.9}
+{"n": 300, "c": 6.0, "seed": 2, "K": 1800, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 807, "int_support": [], "found_ports": [42], "time": 37.3}
+{"n": 300, "c": 6.0, "seed": 3, "K": 1800, "root_integral": 0, "dive_ok": 1, "tried": 8, "lps": 786, "int_support": [], "found_ports": [33], "time": 40.3}
+{"n": 300, "c": 8.0, "seed": 0, "K": 2400, "root_integral": 0, "dive_ok": 4, "tried": 8, "lps": 576, "int_support": [], "found_ports": [66, 18, 33, 33], "time": 30.1}
+{"n": 300, "c": 8.0, "seed": 1, "K": 2400, "root_integral": 0, "dive_ok": 6, "tried": 8, "lps": 378, "int_support": [], "found_ports": [18, 63, 69, 42, 18, 21], "time": 20.3}
+{"n": 300, "c": 8.0, "seed": 2, "K": 2400, "root_integral": 0, "dive_ok": 6, "tried": 8, "lps": 459, "int_support": [], "found_ports": [69, 33, 126, 60, 51, 21], "time": 26.3}
+{"n": 300, "c": 8.0, "seed": 3, "K": 2400, "root_integral": 0, "dive_ok": 3, "tried": 8, "lps": 747, "int_support": [], "found_ports": [39, 102, 75], "time": 40.7}
+{"n": 450, "c": 4.0, "seed": 0, "K": 1800, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1140, "int_support": [], "found_ports": [], "time": 124.4}
+{"n": 450, "c": 4.0, "seed": 1, "K": 1800, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1101, "int_support": [], "found_ports": [], "time": 118.6}
+{"n": 450, "c": 4.0, "seed": 2, "K": 1800, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1090, "int_support": [], "found_ports": [], "time": 117.1}
+{"n": 450, "c": 4.0, "seed": 3, "K": 1800, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1102, "int_support": [], "found_ports": [], "time": 116.5}
+{"n": 450, "c": 6.0, "seed": 0, "K": 2700, "root_integral": 0, "dive_ok": 2, "tried": 8, "lps": 1023, "int_support": [], "found_ports": [15, 39], "time": 103.2}
+{"n": 450, "c": 6.0, "seed": 1, "K": 2700, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1335, "int_support": [], "found_ports": [], "time": 135.1}
+{"n": 450, "c": 6.0, "seed": 2, "K": 2700, "root_integral": 0, "dive_ok": 0, "tried": 8, "lps": 1343, "int_support": [], "found_ports": [], "time": 140.0}
