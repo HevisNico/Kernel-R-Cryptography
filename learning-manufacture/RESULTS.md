@@ -130,6 +130,15 @@ Results are tagged:
 
 The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on natural, unplanted-by-design instances.
 
+**Theory** (`natural/sim.py`, `over.py`, `sig.py`). Sections P1–P3 are proved; S1–S3 are sketches that match simulation.
+- **P1, inverting = finding a cover.** Inverting the map (lessons, order) → (lessons, W) is exactly finding a perfect matching of the lessons inside W, H_W.
+- **P2, weak hardness suffices.** If every efficient algorithm fails on a 1/poly fraction of instances, the map is a weak one-way function, and Yao amplification gives a standard one-way function.
+- **P3, no gadget reduction.** H_W is locally tree-like, so no gadget-based reduction from Goldreich or planted 1-in-3 SAT can produce this distribution. No standard-assumption reduction is known.
+- **S1, structure.** The differential-equation method gives |W|/n → 1 − (1+6c)^(−1/2), where c = k/n, and the extra-lesson density inside W, which matches simulation at n = 3,000.
+- **S2, first moment.** The expected number of covers per port turns positive near c* ≈ 3.55. So k/n = 4 sits just above the point where extra covers appear, which is the regime where planted problems are typically hardest. This matches where the solver cost explodes.
+- **S3, solution space.** At n = 60–90, c ≤ 3 gives 1–2 covers, and c = 4 gives 3–638 covers. Overlap with P is 0.2–0.55, and the backbone is about 0: an isolated-cluster picture.
+- **Status.** One-wayness of natural learners is equivalent to average-case hardness of a "planted random X3C" problem. That problem is well defined, but it is not a standard assumption.
+
 **Open.** Three questions remain:
 - whether the transition is sharp;
 - whether the cost grows exponentially above it;
