@@ -1,0 +1,14 @@
+k/n=3.0 n=60: |W| median 46.5, lessons-in-W per port 1.95, median conflicts 6, max 39, unsolved(2M conf) 0/4
+k/n=3.0 n=90: |W| median 72.0, lessons-in-W per port 2.17, median conflicts 118, max 295, unsolved(2M conf) 0/4
+k/n=3.0 n=120: |W| median 88.5, lessons-in-W per port 1.89, median conflicts 42, max 125, unsolved(2M conf) 0/4
+k/n=3.0 n=180: |W| median 136.5, lessons-in-W per port 1.97, median conflicts 649, max 1583, unsolved(2M conf) 0/4
+k/n=3.0 n=240: |W| median 183.0, lessons-in-W per port 2.12, median conflicts 267896, max 615852, unsolved(2M conf) 0/4
+k/n=4.0 n=60: |W| median 49.5, lessons-in-W per port 2.91, median conflicts 130, max 222, unsolved(2M conf) 0/4
+k/n=4.0 n=90: |W| median 69.0, lessons-in-W per port 2.63, median conflicts 879, max 1903, unsolved(2M conf) 0/4
+k/n=4.0 n=120: |W| median 97.5, lessons-in-W per port 2.68, median conflicts 8094, max 14672, unsolved(2M conf) 0/4
+k/n=4.0 n=180: |W| median 141.0, lessons-in-W per port 2.71, median conflicts 214780, max 1048876, unsolved(2M conf) 0/4
+k/n=4.0 n=240: |W| median 189.0, lessons-in-W per port 2.73, median conflicts 2000000, max 2000001, unsolved(2M conf) 4/4
+k/n=5.0 n=60: |W| median 48.0, lessons-in-W per port 3.55, median conflicts 112, max 277, unsolved(2M conf) 0/4
+k/n=5.0 n=90: |W| median 75.0, lessons-in-W per port 3.75, median conflicts 880, max 900, unsolved(2M conf) 0/4
+k/n=5.0 n=120: |W| median 99.0, lessons-in-W per port 3.60, median conflicts 6930, max 9646, unsolved(2M conf) 0/4
+k/n=5.0 n=180: |W| median 147.0, lessons-in-W per port 3.49, median conflicts 82836, max 664086, unsolved(2M conf) 0/4

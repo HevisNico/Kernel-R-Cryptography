@@ -120,7 +120,17 @@ Results are tagged:
 - At k/n = 4, n = 300 (|W| ≈ 246), CaDiCaL fails on 2 of 2 instances within 2M conflicts.
 - A transition seems to separate a recoverable past from a computationally sealed one once experiences overlap enough.
 
-**Open: a scaling study in progress.** It asks:
+**Scaling** (`natural/scaling.txt`; CaDiCaL median conflicts, 4 instances per cell, budget 2M):
+
+| k/n | n = 60 | n = 90 | n = 120 | n = 180 | n = 240 |
+|---|---|---|---|---|---|
+| 3 | 6 | 118 | 42 | 649 | 267,896 |
+| 4 | 130 | 879 | 8,094 | 214,780 | >2M (4/4 unsolved) |
+| 5 | 112 | 880 | 6,930 | 82,836 | — |
+
+The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on natural, unplanted-by-design instances.
+
+**Open.** Three questions remain:
 - whether the transition is sharp;
 - whether the cost grows exponentially above it;
 - whether other attacks fail too (BP, MILP, local rules exploiting the greedy bias).
