@@ -146,6 +146,21 @@ The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on n
 
 If confirmed, ordinary learners would become one-way functions spontaneously, with no design.
 
+## Candidate law: overlap erases authorship but keeps content (audited, under test)
+
+**Statement.** In stop-on-success learning matter there is an overlap threshold c*, around 3.55 lessons per port at t = 1, such that:
+- **Below c*,** the record determines the life. The authorship of every written trace (which experience wrote it) is unique and recoverable.
+- **Above c*,** the learner keeps exactly what it learned (which ports are written: its competence), but irreversibly loses who taught it. Many lives fit the same self. Identical states behave identically under every future, including lesion and relearning, so no experiment can tell which life was lived. Finding even one consistent life is computationally hard.
+
+**How it is achieved.** No erasure mechanism is involved: the learning law plus overlap does it.
+
+**Neural prediction.** Pattern separation would keep a learner below c*, which preserves source memory. Above c*, source memory should fail sharply with input overlap, while item memory stays intact.
+
+**What would make it a law** (revolutionary per audit):
+- (a) universality beyond t = 1, including an external model (Brader–Senn–Fusi);
+- (b) average-case hardness surviving the attacks;
+- (c) support from existing source-memory data.
+
 ## Other surviving results (paper, audited)
 
 - **Commitments verified by re-living.**
