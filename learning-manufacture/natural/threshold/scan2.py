@@ -1,5 +1,5 @@
 import sys, json, random, time
-sys.path.insert(0,'/tmp/claude-0/s/789434347176/scratchpad/natthresh')
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import instance, kernel, count_covers
 from pysat.solvers import Cadical153
 from multiprocessing import Pool

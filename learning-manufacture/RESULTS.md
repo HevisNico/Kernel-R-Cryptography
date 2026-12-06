@@ -195,6 +195,27 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Partial doses: the present notarises the past (audited, paper)
+
+Question: do partial doses, where the cell's own present cuts an ERROR section, make key recovery harder?
+Answer: no. They make it easier.
+
+- **A cut write is signed.** Every port written by a lesson that is cut gets the same fractional part, fixed by one arrival gap. Ports that share a fraction share an author, so each cut triple of P can be read straight off the analog state.
+- **The leak compounds.** Labelled triples are fixed, and propagation shrinks what is left of the exact cover. Even a few labels break the isolated-cluster structure that makes c = 4 to 5 hard.
+- **Order leaks too.** A fraction encodes a gap between two lessons, which is a partial-order constraint.
+
+**Law.** Authorship erasure needs anonymous writes: every author leaves an identical whole dose. Quantisation into whole doses is what keeps the past plural and private, and wherever the present cuts a write, it re-signs that write.
+
+**Design rule for K1.**
+- Use the atomic, integral variant. The public key is integer data only (curriculum plus W).
+- A physical device must guarantee that no write is ever cut, by using a refractory entry and delayed delivery.
+- The device must never be open to analog readout.
+
+**Kill test, not run yet.** In the timed simulator:
+- measure the fraction of cut lessons;
+- check that attribution from fractional parts has an AUC of about 1;
+- show that the quantised interface brings the cut rate to 0.
+
 ## Ideas tested and killed (and why)
 
 | Idea | Killer |
