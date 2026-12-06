@@ -1,0 +1,34 @@
+{"ratio": 3, "n": 240, "s": 1, "meth": "cad", "w": 180, "m": 363, "solved": true, "conflicts": 1227, "time": 0.07, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "cad", "w": 177, "m": 355, "solved": true, "conflicts": 8702, "time": 1.16, "valid": true}
+{"ratio": 3, "n": 240, "s": 2, "meth": "cad", "w": 180, "m": 385, "solved": true, "conflicts": 6841, "time": 1.14, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "cad_bp", "w": 177, "m": 355, "solved": true, "conflicts": 3431, "time": 0.46, "valid": true}
+{"ratio": 3, "n": 240, "s": 1, "meth": "cad_bp", "w": 180, "m": 363, "solved": true, "conflicts": 1805, "time": 0.19, "valid": true}
+{"ratio": 3, "n": 240, "s": 3, "meth": "cad", "w": 189, "m": 420, "solved": true, "conflicts": 13308, "time": 2.24, "valid": true}
+{"ratio": 3, "n": 240, "s": 2, "meth": "cad_bp", "w": 180, "m": 385, "solved": true, "conflicts": 2515, "time": 0.4, "valid": true}
+{"ratio": 3, "n": 240, "s": 1, "meth": "cad_feat", "w": 180, "m": 363, "solved": true, "conflicts": 1717, "time": 0.18, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "cad_feat", "w": 177, "m": 355, "solved": true, "conflicts": 4574, "time": 0.72, "valid": true}
+{"ratio": 3, "n": 240, "s": 3, "meth": "cad_bp", "w": 189, "m": 420, "solved": true, "conflicts": 10070, "time": 1.67, "valid": true}
+{"ratio": 3, "n": 240, "s": 2, "meth": "cad_feat", "w": 180, "m": 385, "solved": true, "conflicts": 8838, "time": 1.39, "valid": true}
+{"ratio": 3, "n": 240, "s": 3, "meth": "cad_feat", "w": 189, "m": 420, "solved": true, "conflicts": 11756, "time": 1.94, "valid": true}
+{"ratio": 3, "n": 240, "s": 1, "meth": "dpll_feat", "w": 180, "m": 363, "solved": true, "nodes": 1849, "time": 2.05, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "dpll_feat", "w": 177, "m": 355, "solved": true, "nodes": 13529, "time": 12.38, "valid": true}
+{"ratio": 3, "n": 240, "s": 2, "meth": "dpll_feat", "w": 180, "m": 385, "solved": true, "nodes": 12740, "time": 13.04, "valid": true}
+{"ratio": 3, "n": 240, "s": 3, "meth": "dpll_feat", "w": 189, "m": 420, "solved": true, "nodes": 25625, "time": 26.41, "valid": true}
+{"ratio": 3, "n": 360, "s": 0, "meth": "cad_bp", "w": 276, "m": 577, "solved": true, "conflicts": 333410, "time": 106.35, "valid": true}
+{"ratio": 3, "n": 360, "s": 0, "meth": "cad", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 1, "meth": "cad_bp", "w": 273, "m": 562, "solved": true, "conflicts": 11248, "time": 2.19, "valid": true}
+{"ratio": 4, "n": 240, "s": 0, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 0, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 1, "meth": "cad", "solved": false, "err": "timeout170"}
+{"ratio": 4, "n": 240, "s": 1, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 1, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 2, "meth": "cad", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 2, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 4, "n": 240, "s": 2, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 2, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 3, "meth": "cad", "solved": false, "err": "timeout170"}
+{"ratio": 3, "n": 360, "s": 3, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 4, "n": 240, "s": 3, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 3, "meth": "cad_bp", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 0, "meth": "cad", "solved": false, "err": "timeout170"}
+{"ratio": 5, "n": 240, "s": 1, "meth": "cad", "solved": false, "err": "timeout170"}

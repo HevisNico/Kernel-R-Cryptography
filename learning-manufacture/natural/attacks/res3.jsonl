@@ -1,0 +1,48 @@
+{"ratio": 3, "n": 120, "s": 1, "meth": "milp_feas", "w": 99, "m": 216, "solved": true, "status": 0, "nodes": 63, "time": 4.09, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "milp_feas", "w": 102, "m": 235, "solved": true, "status": 0, "nodes": 988, "time": 7.89, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "milp_greedy", "w": 102, "m": 235, "solved": true, "status": 0, "nodes": 401, "time": 9.06, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "milp_greedy", "w": 99, "m": 216, "solved": true, "status": 0, "nodes": 84, "time": 3.9, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "milp_feas", "w": 93, "m": 203, "solved": true, "status": 0, "nodes": 54, "time": 2.2, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "milp_feas", "w": 90, "m": 172, "solved": true, "status": 0, "nodes": 1, "time": 1.12, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "milp_greedy", "w": 93, "m": 203, "solved": true, "status": 0, "nodes": 1, "time": 2.22, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "kernel", "w": 177, "m": 355, "fixed_by_up": 1, "alive_after_probe": 338, "ports_left": 174, "removed_by_probe": 4, "comps": [174]}
+{"ratio": 3, "n": 120, "s": 3, "meth": "milp_greedy", "w": 90, "m": 172, "solved": true, "status": 0, "nodes": 1, "time": 0.61, "valid": true}
+{"ratio": 3, "n": 240, "s": 0, "meth": "lpfrac", "w": 177, "m": 355, "frac": 174}
+{"ratio": 3, "n": 120, "s": 0, "meth": "bpdec", "w": 102, "m": 235, "succ": 0, "tries": 5, "time": 2.36}
+{"ratio": 3, "n": 240, "s": 1, "meth": "kernel", "w": 180, "m": 363, "fixed_by_up": 3, "alive_after_probe": 321, "ports_left": 171, "removed_by_probe": 2, "comps": [171]}
+{"ratio": 3, "n": 240, "s": 1, "meth": "lpfrac", "w": 180, "m": 363, "frac": 168}
+{"ratio": 3, "n": 180, "s": 1, "meth": "milp_feas", "w": 141, "m": 291, "solved": true, "status": 0, "nodes": 169, "time": 4.79, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "bpdec", "w": 99, "m": 216, "succ": 0, "tries": 5, "time": 3.21}
+{"ratio": 3, "n": 180, "s": 0, "meth": "milp_feas", "w": 144, "m": 319, "solved": true, "status": 0, "nodes": 2832, "time": 35.25, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "milp_feas", "w": 102, "m": 316, "solved": true, "status": 0, "nodes": 1956, "time": 30.52, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "milp_greedy", "w": 102, "m": 316, "solved": false, "status": 1, "nodes": -1, "time": 45.05, "valid": null}
+{"ratio": 4, "n": 120, "s": 1, "meth": "milp_feas", "w": 93, "m": 247, "solved": true, "status": 0, "nodes": 3109, "time": 33.48, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "milp_greedy", "w": 99, "m": 276, "solved": true, "status": 0, "nodes": 12, "time": 11.26, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "milp_greedy", "w": 93, "m": 247, "solved": false, "status": 1, "nodes": -1, "time": 45.02, "valid": null}
+{"ratio": 4, "n": 120, "s": 2, "meth": "milp_feas", "w": 99, "m": 276, "solved": true, "status": 0, "nodes": 3151, "time": 36.22, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "milp_feas", "w": 99, "m": 293, "solved": true, "status": 0, "nodes": 2131, "time": 26.32, "valid": true}
+{"ratio": 4, "n": 240, "s": 0, "meth": "kernel", "w": 201, "m": 595, "fixed_by_up": 0, "alive_after_probe": 594, "ports_left": 201, "removed_by_probe": 1, "comps": [201]}
+{"ratio": 4, "n": 240, "s": 0, "meth": "lpfrac", "w": 201, "m": 595, "frac": 198}
+{"ratio": 4, "n": 120, "s": 3, "meth": "milp_greedy", "w": 99, "m": 293, "solved": true, "status": 0, "nodes": 752, "time": 31.57, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "bpdec", "w": 102, "m": 316, "succ": 0, "tries": 5, "time": 4.78}
+{"ratio": 4, "n": 240, "s": 1, "meth": "kernel", "w": 183, "m": 506, "fixed_by_up": 0, "alive_after_probe": 506, "ports_left": 183, "removed_by_probe": 0, "comps": [183]}
+{"ratio": 4, "n": 240, "s": 1, "meth": "lpfrac", "w": 183, "m": 506, "frac": 178}
+{"ratio": 4, "n": 120, "s": 1, "meth": "bpdec", "w": 93, "m": 247, "succ": 0, "tries": 5, "time": 3.05}
+{"ratio": 4, "n": 180, "s": 0, "meth": "milp_feas", "w": 141, "m": 401, "solved": false, "status": 1, "nodes": -1, "time": 45.08, "valid": null}
+{"ratio": 5, "n": 120, "s": 0, "meth": "milp_feas", "w": 99, "m": 348, "solved": true, "status": 0, "nodes": 321, "time": 11.71, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "milp_greedy", "w": 99, "m": 348, "solved": true, "status": 0, "nodes": 245, "time": 22.27, "valid": true}
+{"ratio": 4, "n": 180, "s": 1, "meth": "milp_feas", "w": 150, "m": 451, "solved": false, "status": 1, "nodes": -1, "time": 45.06, "valid": null}
+{"ratio": 5, "n": 120, "s": 2, "meth": "milp_feas", "w": 99, "m": 346, "solved": true, "status": 0, "nodes": 242, "time": 8.01, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "milp_feas", "w": 102, "m": 375, "solved": false, "status": 1, "nodes": -1, "time": 45.04, "valid": null}
+{"ratio": 5, "n": 120, "s": 2, "meth": "milp_greedy", "w": 99, "m": 346, "solved": true, "status": 0, "nodes": 128, "time": 18.34, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "milp_greedy", "w": 102, "m": 375, "solved": false, "status": 1, "nodes": -1, "time": 45.04, "valid": null}
+{"ratio": 5, "n": 120, "s": 3, "meth": "milp_feas", "w": 102, "m": 374, "solved": false, "status": 1, "nodes": -1, "time": 45.09, "valid": null}
+{"ratio": 5, "n": 240, "s": 0, "meth": "kernel", "w": 192, "m": 650, "fixed_by_up": 0, "alive_after_probe": 650, "ports_left": 192, "removed_by_probe": 0, "comps": [192]}
+{"ratio": 5, "n": 240, "s": 0, "meth": "lpfrac", "w": 192, "m": 650, "frac": 183}
+{"ratio": 5, "n": 120, "s": 3, "meth": "milp_greedy", "w": 102, "m": 374, "solved": false, "status": 1, "nodes": -1, "time": 45.05, "valid": null}
+{"ratio": 5, "n": 120, "s": 0, "meth": "bpdec", "w": 99, "m": 348, "succ": 0, "tries": 5, "time": 2.84}
+{"ratio": 5, "n": 240, "s": 1, "meth": "kernel", "w": 198, "m": 691, "fixed_by_up": 0, "alive_after_probe": 691, "ports_left": 198, "removed_by_probe": 0, "comps": [198]}
+{"ratio": 5, "n": 240, "s": 1, "meth": "lpfrac", "w": 198, "m": 691, "frac": 195}
+{"ratio": 5, "n": 120, "s": 1, "meth": "bpdec", "w": 102, "m": 375, "succ": 0, "tries": 5, "time": 3.05}
+{"ratio": 5, "n": 180, "s": 0, "meth": "milp_feas", "w": 147, "m": 504, "solved": false, "status": 1, "nodes": -1, "time": 45.02, "valid": null}
+{"ratio": 5, "n": 180, "s": 1, "meth": "milp_feas", "w": 147, "m": 535, "solved": false, "status": 1, "nodes": -1, "time": 45.02, "valid": null}

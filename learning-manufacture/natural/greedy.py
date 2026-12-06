@@ -21,14 +21,15 @@ def solve(W, inside, limit_conf):
             for b in range(a+1,len(lst)): s.add_clause([-lst[a],-lst[b]])
     s.conf_budget(limit_conf); t0=time.time(); r=s.solve_limited(); dt=time.time()-t0
     c=s.accum_stats().get('conflicts',0); s.delete(); return r,c,dt
-rng=random.Random(4)
-n_list=[int(x) for x in sys.argv[1].split(",")]; ratios=[float(x) for x in sys.argv[2].split(",")]; reps=int(sys.argv[3])
-for ratio in ratios:
-    for n in n_list:
-        cs=[]; Ws=[]; ins=[]; unsolved=0
-        for _ in range(reps):
-            W,inside,P=instance(n,int(ratio*n),rng)
-            r,c,dt=solve(W,inside,2_000_000)
-            cs.append(c); Ws.append(len(W)); ins.append(len(inside)/max(1,len(W)))
-            if r is None: unsolved+=1
-        print(f"k/n={ratio} n={n}: |W| median {st.median(Ws)}, lessons-in-W per port {st.median(ins):.2f}, median conflicts {st.median(cs):.0f}, max {max(cs)}, unsolved(2M conf) {unsolved}/{reps}",flush=True)
+if __name__=="__main__":
+    rng=random.Random(4)
+    n_list=[int(x) for x in sys.argv[1].split(",")]; ratios=[float(x) for x in sys.argv[2].split(",")]; reps=int(sys.argv[3])
+    for ratio in ratios:
+        for n in n_list:
+            cs=[]; Ws=[]; ins=[]; unsolved=0
+            for _ in range(reps):
+                W,inside,P=instance(n,int(ratio*n),rng)
+                r,c,dt=solve(W,inside,2_000_000)
+                cs.append(c); Ws.append(len(W)); ins.append(len(inside)/max(1,len(W)))
+                if r is None: unsolved+=1
+            print(f"k/n={ratio} n={n}: |W| median {st.median(Ws)}, lessons-in-W per port {st.median(ins):.2f}, median conflicts {st.median(cs):.0f}, max {max(cs)}, unsolved(2M conf) {unsolved}/{reps}",flush=True)

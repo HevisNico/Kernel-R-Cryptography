@@ -1,0 +1,140 @@
+{"ratio": 3, "n": 120, "s": 0, "meth": "cad", "w": 102, "m": 235, "solved": true, "conflicts": 9877, "time": 1.15, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "cad", "w": 99, "m": 216, "solved": true, "conflicts": 1163, "time": 0.08, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "cad", "w": 93, "m": 203, "solved": true, "conflicts": 1634, "time": 0.11, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "cad", "w": 90, "m": 172, "solved": true, "conflicts": 370, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "cad_bp", "w": 102, "m": 235, "solved": true, "conflicts": 10972, "time": 1.22, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "cad_bp", "w": 99, "m": 216, "solved": true, "conflicts": 161, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "cad_bp", "w": 93, "m": 203, "solved": true, "conflicts": 128, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "cad_bp", "w": 90, "m": 172, "solved": true, "conflicts": 385, "time": 0.02, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "cad_feat", "w": 102, "m": 235, "solved": true, "conflicts": 5044, "time": 0.45, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "cad_feat", "w": 99, "m": 216, "solved": true, "conflicts": 1237, "time": 0.12, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "cad_feat", "w": 93, "m": 203, "solved": true, "conflicts": 752, "time": 0.06, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "cad_feat", "w": 90, "m": 172, "solved": true, "conflicts": 382, "time": 0.03, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "cad_P", "w": 102, "m": 235, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "cad_P", "w": 99, "m": 216, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "cad_P", "w": 93, "m": 203, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "cad_P", "w": 90, "m": 172, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "dpll_feat", "w": 102, "m": 235, "solved": true, "nodes": 13348, "time": 5.97, "valid": true}
+{"ratio": 3, "n": 120, "s": 1, "meth": "dpll_feat", "w": 99, "m": 216, "solved": true, "nodes": 334, "time": 0.22, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "dpll_feat", "w": 93, "m": 203, "solved": true, "nodes": 839, "time": 0.49, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "dpll_feat", "w": 90, "m": 172, "solved": true, "nodes": 37, "time": 0.02, "valid": true}
+{"ratio": 3, "n": 120, "s": 0, "meth": "walk", "w": 102, "m": 235, "solved": false, "steps": 2216000, "time": 60.02, "best_uncovered": 3, "valid": null}
+{"ratio": 3, "n": 120, "s": 1, "meth": "walk", "w": 99, "m": 216, "solved": true, "steps": 1604710, "time": 42.55, "best_uncovered": 0, "valid": true}
+{"ratio": 3, "n": 120, "s": 2, "meth": "walk", "w": 93, "m": 203, "solved": true, "steps": 487145, "time": 14.0, "best_uncovered": 0, "valid": true}
+{"ratio": 3, "n": 120, "s": 3, "meth": "walk", "w": 90, "m": 172, "solved": true, "steps": 129858, "time": 3.47, "best_uncovered": 0, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "cad", "w": 102, "m": 316, "solved": true, "conflicts": 17101, "time": 1.45, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "cad", "w": 93, "m": 247, "solved": true, "conflicts": 3533, "time": 0.25, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "cad", "w": 99, "m": 276, "solved": true, "conflicts": 35585, "time": 3.85, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "cad", "w": 99, "m": 293, "solved": true, "conflicts": 939, "time": 0.09, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "cad_bp", "w": 102, "m": 316, "solved": true, "conflicts": 6987, "time": 0.95, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "cad_bp", "w": 93, "m": 247, "solved": true, "conflicts": 14386, "time": 1.45, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "cad_bp", "w": 99, "m": 276, "solved": true, "conflicts": 18677, "time": 1.75, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "cad_bp", "w": 99, "m": 293, "solved": true, "conflicts": 4028, "time": 0.41, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "cad_feat", "w": 102, "m": 316, "solved": true, "conflicts": 1735, "time": 0.23, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "cad_feat", "w": 93, "m": 247, "solved": true, "conflicts": 3134, "time": 0.24, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "cad_feat", "w": 99, "m": 276, "solved": true, "conflicts": 1832, "time": 0.17, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "cad_feat", "w": 99, "m": 293, "solved": true, "conflicts": 7058, "time": 0.5, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "cad_P", "w": 102, "m": 316, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "cad_P", "w": 93, "m": 247, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "cad_P", "w": 99, "m": 276, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "cad_P", "w": 99, "m": 293, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "dpll_feat", "w": 102, "m": 316, "solved": true, "nodes": 7138, "time": 2.91, "valid": true}
+{"ratio": 4, "n": 120, "s": 1, "meth": "dpll_feat", "w": 93, "m": 247, "solved": true, "nodes": 25662, "time": 10.28, "valid": true}
+{"ratio": 4, "n": 120, "s": 2, "meth": "dpll_feat", "w": 99, "m": 276, "solved": true, "nodes": 9653, "time": 4.06, "valid": true}
+{"ratio": 4, "n": 120, "s": 3, "meth": "dpll_feat", "w": 99, "m": 293, "solved": true, "nodes": 41218, "time": 19.47, "valid": true}
+{"ratio": 4, "n": 120, "s": 0, "meth": "walk", "w": 102, "m": 316, "solved": false, "steps": 1920000, "time": 60.02, "best_uncovered": 3, "valid": null}
+{"ratio": 4, "n": 120, "s": 1, "meth": "walk", "w": 93, "m": 247, "solved": false, "steps": 1940000, "time": 60.05, "best_uncovered": 3, "valid": null}
+{"ratio": 4, "n": 120, "s": 2, "meth": "walk", "w": 99, "m": 276, "solved": false, "steps": 1792000, "time": 60.1, "best_uncovered": 3, "valid": null}
+{"ratio": 4, "n": 120, "s": 3, "meth": "walk", "w": 99, "m": 293, "solved": false, "steps": 1738000, "time": 60.02, "best_uncovered": 3, "valid": null}
+{"ratio": 5, "n": 120, "s": 0, "meth": "cad", "w": 99, "m": 348, "solved": true, "conflicts": 4080, "time": 0.32, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "cad", "w": 102, "m": 375, "solved": true, "conflicts": 8714, "time": 0.77, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "cad", "w": 99, "m": 346, "solved": true, "conflicts": 8228, "time": 0.68, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "cad", "w": 102, "m": 374, "solved": true, "conflicts": 736, "time": 0.05, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "cad_bp", "w": 99, "m": 348, "solved": true, "conflicts": 6370, "time": 0.65, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "cad_bp", "w": 102, "m": 375, "solved": true, "conflicts": 1030, "time": 0.15, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "cad_bp", "w": 99, "m": 346, "solved": true, "conflicts": 3004, "time": 0.32, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "cad_bp", "w": 102, "m": 374, "solved": true, "conflicts": 4330, "time": 0.6, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "cad_feat", "w": 99, "m": 348, "solved": true, "conflicts": 14648, "time": 2.28, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "cad_feat", "w": 102, "m": 375, "solved": true, "conflicts": 6277, "time": 0.77, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "cad_feat", "w": 99, "m": 346, "solved": true, "conflicts": 11631, "time": 1.72, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "cad_feat", "w": 102, "m": 374, "solved": true, "conflicts": 7543, "time": 1.16, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "cad_P", "w": 99, "m": 348, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "cad_P", "w": 102, "m": 375, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "cad_P", "w": 99, "m": 346, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "cad_P", "w": 102, "m": 374, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "dpll_feat", "w": 99, "m": 348, "solved": true, "nodes": 1861, "time": 1.23, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "dpll_feat", "w": 102, "m": 375, "solved": true, "nodes": 215, "time": 0.21, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "dpll_feat", "w": 99, "m": 346, "solved": true, "nodes": 3736, "time": 2.89, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "dpll_feat", "w": 102, "m": 374, "solved": true, "nodes": 2309, "time": 1.66, "valid": true}
+{"ratio": 5, "n": 120, "s": 0, "meth": "walk", "w": 99, "m": 348, "solved": true, "steps": 1133340, "time": 35.53, "best_uncovered": 0, "valid": true}
+{"ratio": 5, "n": 120, "s": 1, "meth": "walk", "w": 102, "m": 375, "solved": true, "steps": 534588, "time": 24.13, "best_uncovered": 0, "valid": true}
+{"ratio": 5, "n": 120, "s": 2, "meth": "walk", "w": 99, "m": 346, "solved": true, "steps": 425212, "time": 18.55, "best_uncovered": 0, "valid": true}
+{"ratio": 5, "n": 120, "s": 3, "meth": "walk", "w": 102, "m": 374, "solved": true, "steps": 1186728, "time": 30.57, "best_uncovered": 0, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "cad", "w": 144, "m": 319, "solved": true, "conflicts": 15723, "time": 1.36, "valid": true}
+{"ratio": 3, "n": 180, "s": 1, "meth": "cad", "w": 141, "m": 291, "solved": true, "conflicts": 1150, "time": 0.05, "valid": true}
+{"ratio": 3, "n": 180, "s": 2, "meth": "cad", "w": 135, "m": 264, "solved": true, "conflicts": 49, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "cad", "w": 147, "m": 322, "solved": true, "conflicts": 10595, "time": 0.69, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "cad_bp", "w": 144, "m": 319, "solved": true, "conflicts": 13497, "time": 1.11, "valid": true}
+{"ratio": 3, "n": 180, "s": 1, "meth": "cad_bp", "w": 141, "m": 291, "solved": true, "conflicts": 613, "time": 0.05, "valid": true}
+{"ratio": 3, "n": 180, "s": 2, "meth": "cad_bp", "w": 135, "m": 264, "solved": true, "conflicts": 481, "time": 0.04, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "cad_bp", "w": 147, "m": 322, "solved": true, "conflicts": 4889, "time": 0.41, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "cad_feat", "w": 144, "m": 319, "solved": true, "conflicts": 14480, "time": 0.95, "valid": true}
+{"ratio": 3, "n": 180, "s": 1, "meth": "cad_feat", "w": 141, "m": 291, "solved": true, "conflicts": 882, "time": 0.06, "valid": true}
+{"ratio": 3, "n": 180, "s": 2, "meth": "cad_feat", "w": 135, "m": 264, "solved": true, "conflicts": 617, "time": 0.02, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "cad_feat", "w": 147, "m": 322, "solved": true, "conflicts": 31645, "time": 2.96, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "cad_P", "w": 144, "m": 319, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 180, "s": 1, "meth": "cad_P", "w": 141, "m": 291, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 180, "s": 2, "meth": "cad_P", "w": 135, "m": 264, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "cad_P", "w": 147, "m": 322, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "dpll_feat", "w": 144, "m": 319, "solved": true, "nodes": 8186, "time": 4.12, "valid": true}
+{"ratio": 3, "n": 180, "s": 1, "meth": "dpll_feat", "w": 141, "m": 291, "solved": true, "nodes": 1408, "time": 0.53, "valid": true}
+{"ratio": 3, "n": 180, "s": 2, "meth": "dpll_feat", "w": 135, "m": 264, "solved": true, "nodes": 3448, "time": 1.87, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "dpll_feat", "w": 147, "m": 322, "solved": true, "nodes": 22498, "time": 15.39, "valid": true}
+{"ratio": 3, "n": 180, "s": 0, "meth": "walk", "w": 144, "m": 319, "solved": false, "steps": 1466000, "time": 60.03, "best_uncovered": 6, "valid": null}
+{"ratio": 3, "n": 180, "s": 1, "meth": "walk", "w": 141, "m": 291, "solved": false, "steps": 1624000, "time": 60.03, "best_uncovered": 6, "valid": null}
+{"ratio": 3, "n": 180, "s": 2, "meth": "walk", "w": 135, "m": 264, "solved": true, "steps": 83214, "time": 2.21, "best_uncovered": 0, "valid": true}
+{"ratio": 3, "n": 180, "s": 3, "meth": "walk", "w": 147, "m": 322, "solved": false, "steps": 1530000, "time": 60.0, "best_uncovered": 9, "valid": null}
+{"ratio": 4, "n": 180, "s": 0, "meth": "cad", "w": 141, "m": 401, "solved": true, "conflicts": 175018, "time": 31.86, "valid": true}
+{"ratio": 4, "n": 180, "s": 1, "meth": "cad", "solved": false, "err": "Command '['python3', 'attack.py', '4', '180', '1', 'cad', '60.0']' timed out aft"}
+{"ratio": 4, "n": 180, "s": 2, "meth": "cad", "w": 138, "m": 347, "solved": true, "conflicts": 60908, "time": 9.32, "valid": true}
+{"ratio": 4, "n": 180, "s": 3, "meth": "cad", "w": 138, "m": 338, "solved": true, "conflicts": 272650, "time": 55.58, "valid": true}
+{"ratio": 4, "n": 180, "s": 0, "meth": "cad_bp", "w": 141, "m": 401, "solved": true, "conflicts": 143553, "time": 30.99, "valid": true}
+{"ratio": 4, "n": 180, "s": 1, "meth": "cad_bp", "w": 150, "m": 451, "solved": true, "conflicts": 14563, "time": 2.54, "valid": true}
+{"ratio": 4, "n": 180, "s": 2, "meth": "cad_bp", "w": 138, "m": 347, "solved": true, "conflicts": 147127, "time": 28.91, "valid": true}
+{"ratio": 4, "n": 180, "s": 3, "meth": "cad_bp", "w": 138, "m": 338, "solved": true, "conflicts": 540136, "time": 126.26, "valid": true}
+{"ratio": 4, "n": 180, "s": 0, "meth": "cad_feat", "w": 141, "m": 401, "solved": true, "conflicts": 35550, "time": 6.34, "valid": true}
+{"ratio": 4, "n": 180, "s": 1, "meth": "cad_feat", "w": 150, "m": 451, "solved": true, "conflicts": 201862, "time": 46.25, "valid": true}
+{"ratio": 4, "n": 180, "s": 2, "meth": "cad_feat", "w": 138, "m": 347, "solved": true, "conflicts": 681231, "time": 175.55, "valid": true}
+{"ratio": 4, "n": 180, "s": 3, "meth": "cad_feat", "w": 138, "m": 338, "solved": true, "conflicts": 208940, "time": 38.47, "valid": true}
+{"ratio": 4, "n": 180, "s": 0, "meth": "cad_P", "w": 141, "m": 401, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 180, "s": 1, "meth": "cad_P", "w": 150, "m": 451, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 180, "s": 2, "meth": "cad_P", "w": 138, "m": 347, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 180, "s": 3, "meth": "cad_P", "w": 138, "m": 338, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 4, "n": 180, "s": 0, "meth": "dpll_feat", "w": 141, "m": 401, "solved": false, "nodes": 55469, "time": 60.0}
+{"ratio": 4, "n": 180, "s": 1, "meth": "dpll_feat", "w": 150, "m": 451, "solved": false, "nodes": 50885, "time": 60.0}
+{"ratio": 4, "n": 180, "s": 2, "meth": "dpll_feat", "w": 138, "m": 347, "solved": false, "nodes": 84486, "time": 60.01}
+{"ratio": 4, "n": 180, "s": 3, "meth": "dpll_feat", "w": 138, "m": 338, "solved": false, "nodes": 73522, "time": 60.0}
+{"ratio": 5, "n": 180, "s": 0, "meth": "cad", "w": 147, "m": 504, "solved": true, "conflicts": 138531, "time": 23.12, "valid": true}
+{"ratio": 5, "n": 180, "s": 1, "meth": "cad", "w": 147, "m": 535, "solved": true, "conflicts": 184950, "time": 35.49, "valid": true}
+{"ratio": 5, "n": 180, "s": 2, "meth": "cad", "w": 144, "m": 504, "solved": true, "conflicts": 434137, "time": 87.81, "valid": true}
+{"ratio": 5, "n": 180, "s": 3, "meth": "cad", "w": 156, "m": 613, "solved": true, "conflicts": 212937, "time": 47.29, "valid": true}
+{"ratio": 5, "n": 180, "s": 0, "meth": "cad_bp", "w": 147, "m": 504, "solved": true, "conflicts": 42906, "time": 9.24, "valid": true}
+{"ratio": 5, "n": 180, "s": 1, "meth": "cad_bp", "w": 147, "m": 535, "solved": true, "conflicts": 10538, "time": 1.84, "valid": true}
+{"ratio": 5, "n": 180, "s": 2, "meth": "cad_bp", "w": 144, "m": 504, "solved": true, "conflicts": 57725, "time": 12.75, "valid": true}
+{"ratio": 5, "n": 180, "s": 3, "meth": "cad_bp", "w": 156, "m": 613, "solved": true, "conflicts": 209781, "time": 60.03, "valid": true}
+{"ratio": 5, "n": 180, "s": 0, "meth": "cad_feat", "w": 147, "m": 504, "solved": true, "conflicts": 49637, "time": 9.87, "valid": true}
+{"ratio": 5, "n": 180, "s": 1, "meth": "cad_feat", "w": 147, "m": 535, "solved": true, "conflicts": 54557, "time": 12.26, "valid": true}
+{"ratio": 5, "n": 180, "s": 2, "meth": "cad_feat", "w": 144, "m": 504, "solved": true, "conflicts": 193422, "time": 50.07, "valid": true}
+{"ratio": 5, "n": 180, "s": 3, "meth": "cad_feat", "w": 156, "m": 613, "solved": true, "conflicts": 20849, "time": 4.49, "valid": true}
+{"ratio": 5, "n": 180, "s": 0, "meth": "cad_P", "w": 147, "m": 504, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 180, "s": 1, "meth": "cad_P", "w": 147, "m": 535, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 180, "s": 2, "meth": "cad_P", "w": 144, "m": 504, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 180, "s": 3, "meth": "cad_P", "w": 156, "m": 613, "solved": true, "conflicts": 0, "time": 0.0, "valid": true}
+{"ratio": 5, "n": 180, "s": 0, "meth": "dpll_feat", "w": 147, "m": 504, "solved": false, "nodes": 50663, "time": 60.0}
+{"ratio": 5, "n": 180, "s": 1, "meth": "dpll_feat", "w": 147, "m": 535, "solved": true, "nodes": 43768, "time": 55.59, "valid": true}
+{"ratio": 5, "n": 180, "s": 2, "meth": "dpll_feat", "w": 144, "m": 504, "solved": true, "nodes": 50952, "time": 58.18, "valid": true}
+{"ratio": 5, "n": 180, "s": 3, "meth": "dpll_feat", "w": 156, "m": 613, "solved": true, "nodes": 29450, "time": 41.27, "valid": true}
+{"ratio": 5, "n": 180, "s": 0, "meth": "walk", "w": 147, "m": 504, "solved": false, "steps": 1110000, "time": 60.08, "best_uncovered": 6, "valid": null}
+{"ratio": 5, "n": 180, "s": 1, "meth": "walk", "w": 147, "m": 535, "solved": false, "steps": 1052000, "time": 60.1, "best_uncovered": 3, "valid": null}
+{"ratio": 5, "n": 180, "s": 2, "meth": "walk", "w": 144, "m": 504, "solved": false, "steps": 1292000, "time": 60.04, "best_uncovered": 6, "valid": null}
+{"ratio": 5, "n": 180, "s": 3, "meth": "walk", "w": 156, "m": 613, "solved": false, "steps": 1326000, "time": 60.0, "best_uncovered": 3, "valid": null}

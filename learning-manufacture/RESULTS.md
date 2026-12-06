@@ -139,6 +139,18 @@ The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on n
 - **S3, solution space.** At n = 60–90, c ≤ 3 gives 1–2 covers, and c = 4 gives 3–638 covers. Overlap with P is 0.2–0.55, and the backbone is about 0: an isolated-cluster picture.
 - **Status.** One-wayness of natural learners is equivalent to average-case hardness of a "planted random X3C" problem. That problem is well defined, but it is not a standard assumption.
 
+**Attacks on natural instances** (`natural/attacks/`, `natural/restart.py`). None makes the problem easy.
+- **Greedy-restart attack:** rerun random sequential packing restricted to the lessons inside W, with fresh orders. 0 exact covers in 120,000 tries for each (c, n) with c = 4, 5 and n = 60–240.
+- **Strongest attacks:** CaDiCaL with BP-marginal or degree-feature phases gains a constant factor of 2–4×.
+  - Growth stays super-polynomial: at c = 4, 5, cost goes from about 10⁴ to about 2·10⁵ between n = 120 and 180, and n = 240 is unsolved in 170 s.
+- **Other attacks also fail to scale:** MILP (zero, greedy-like and random objectives), DPLL with feature ordering, BP decimation, WalkSAT-style packing search, kernelisation, LP.
+  - The kernel left after unit propagation and failed-literal probing is essentially the whole instance.
+  - The LP solution is mostly fractional.
+- **Greedy-bias features carry weak signal:** AUC 0.65–0.72 for degree features. BP marginals reach 0.68–0.73 at c = 4, 5, and 0.80–0.89 at c = 3, rising with n.
+  - c = 3 is the most exposed density.
+  - c ≈ 4–5, just above the cover-count threshold e²/3 ≈ 2.46 lessons per port of W, is the hardest.
+- **Not yet tried:** survey propagation or reinforced BP at c = 3; better exactly-one encodings; larger samples.
+
 **Open.** Three questions remain:
 - whether the transition is sharp;
 - whether the cost grows exponentially above it;
