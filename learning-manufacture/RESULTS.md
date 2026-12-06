@@ -178,7 +178,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Neural prediction.** Pattern separation would keep a learner below c*, which preserves source memory. Above c*, source memory should fail sharply with input overlap, while item memory stays intact.
 
-**What would make it a law** (revolutionary per audit):
+**What would make it a law:**
 - (a) universality beyond t = 1, including an external model (Brader–Senn–Fusi);
 - (b) average-case hardness surviving the attacks;
 - (c) support from existing source-memory data.
@@ -306,7 +306,7 @@ These must exclude partial doses. This has not been simulated.
 ## Open
 - **The timed native cell:** partial doses must be excluded. Otherwise the inverse problem becomes a linear programme.
 - **Scale:** n ≥ 1,500; algebraic attacks.
-- **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would make the result revolutionary rather than major.
+- **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would remove this assumption.
 
 ## Files
 
