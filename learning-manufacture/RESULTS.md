@@ -116,9 +116,36 @@ Results are tagged:
 
 General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.
 
-## Open
+## Interface built from the learning law (checked, `interface/`)
 
-- **Interface built from the learning law** (in progress): one lesson per read, and E only after two presentations, with no trusted arbiter.
+The trusted arbiter is removed in the atomic model.
+
+**Design.** Every line and preset is public and identical on every device. All cells are capped (C = 1).
+- One external line per lesson, plus a hardwired line L_E.
+- Capped OR gates feed the gadget's lines.
+- Five copies of a capped "two or more lines" detector (θ = 2).
+- Every writable cell has garble ports from these detectors, with total garble gain ≥ θ.
+
+**What the design achieves.**
+- Any lesson with two or more lines is a no-op: every pulsed writable cell fires, so nothing writes. A static per-cell check shows this holds in every state, not only in reached states.
+- Rules "one lesson per read" and "only these lessons" therefore become unreachable violations.
+- "E only after two presentations" cannot be enforced by a monotone, inhibition-free law. But an early E is always publicly detectable, through the gadget's own 01/10 readout check. An optional tamper-bit latch makes it explicit.
+
+**Exhaustive BFS over all 2^(2n+1) − 1 subsets of lines, in every order, for n = 3, 4, 5 and m = 1, 2.**
+- Every final is either exactly s(f(x)), where x is set by the first-lived lesson of each pair, or fails the public check.
+- 0 violations and 0 leaking multi-line lessons.
+- Every x is reachable, and the state still depends only on f(x).
+- Control without protection, n = 3: 8 and 24 wrong-x histories land on valid finals.
+
+**Timed caveat.** The timed version needs four additions with known delay and jitter bounds:
+- refractory entry cells;
+- a detector window covering interaction plus writing;
+- delayed delivery of data behind the garble;
+- refractory gadget cells.
+
+These must exclude partial doses. This has not been simulated.
+
+## Open
 - **The timed native cell:** partial doses must be excluded. Otherwise the inverse problem becomes a linear programme.
 - **Scale:** n ≥ 1,500; algebraic attacks.
 - **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would make the result revolutionary rather than major.
