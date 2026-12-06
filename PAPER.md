@@ -337,7 +337,7 @@ No attack tried makes c = 4–5 easy at the sizes reached. About 80-bit security
 
 ## 7. Classification evidence
 
-The **Classification Conjecture** says that guarded, monotone learning laws make history recovery exponentially hard above an overlap threshold c*(t, C), while laws lacking these ingredients stay polynomial. It is established class by class: unconditionally against resolution/CDCL (`HardHalf.lean`), next against low-degree, SQ and SoS algorithms, toward hardness against every algorithm. It belongs to the planted-CSP and Goldreich family studied by Applebaum, Feldman–Perkins–Vempala [FPV15], Allen–O'Donnell–Witmer [AOW15] and Kothari–Mori–O'Donnell–Witmer [KMOW17].
+The **Classification Conjecture** says that guarded, monotone learning laws make history recovery exponentially hard above an overlap threshold c*(t, C), while laws lacking these ingredients stay polynomial. It must be read against restricted algorithm classes (low-degree, SQ, SoS). Stated unconditionally it would imply P ≠ NP. It belongs to the planted-CSP and Goldreich family studied by Applebaum, Feldman–Perkins–Vempala [FPV15], Allen–O'Donnell–Witmer [AOW15] and Kothari–Mori–O'Donnell–Witmer [KMOW17].
 
 Everything in this section is **evidence, not theorem** **[measured]**. Every recovered history was re-simulated from zero and reproduced the public state exactly. Each cell had 6 instances, with CaDiCaL 1.5.3 and a budget of 2·10⁶ conflicts.
 
