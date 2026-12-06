@@ -195,6 +195,48 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## M2 on paper: the uniqueness threshold is proved; plurality is not yet (`natural/moments/`)
+
+**Setup.**
+- N = |W|, m = |P|, and δ = decoys inside W per port of W.
+- Planted model: P plus δN uniform decoy triples inside W.
+- x = fraction of P's triples that a cover drops, i.e. its distance from P.
+
+**First moment.** E[Z], the expected number of covers other than P, has an exact closed form, a sum over the number of dropped P-triples. Its exponent per port of W is
+
+  φ(x; δ) = H(x)/3 + (x/3)·ln(3δx²/e²) + δ·g(x/3δ),  where g(y) = −(1−y)ln(1−y) − y.
+
+**What is rigorous.**
+- **Theorem 1 (uniqueness).** For δ < 2.1915 (2.2195 conditioned on the decoy degrees), P(another cover exists) ≤ E[Z] = O(N⁻²). Mapped to the natural key with δ measured at n = 6,000, this gives **c₁ ≈ 3.65** (3.69 conditioned on degrees). The older estimate c* ≈ 3.55 came from a cruder model.
+- **Theorem 2 (no nearby cover).** At any δ, with high probability no other cover lies within x_lo·m of P. Every other secret differs from the lived one in at least about 54 / 42 / 35 % of its triples at c = 4 / 4.5 / 5. This explains why local swaps never work.
+
+**Above the threshold.**
+- **Cover entropy φ\*:**
+
+| c | φ\* per port of W | SP complexity Σ (stress test) |
+|---|---|---|
+| 3 | −0.066 | negative |
+| 4 | +0.032 | +0.03–0.05 |
+| 4.5 | +0.075 | +0.05–0.08 |
+| 5 | +0.115 | +0.10–0.13 |
+
+  φ\* matches Σ, and each SP cluster is a single isolated cover, so there is no sign of condensation.
+- **Typical overlap with P:** other covers keep 19 / 15 / 13 % of P's triples at c = 4 / 4.5 / 5, against 20 / 17 / 12–14 % measured.
+
+**What is not proved: plurality (c₂).**
+- **The gap.** The second moment fails by a small exponential factor, e^{εN} with ε ≈ 0.001–0.003 after degree conditioning. The excess shrinks as δ grows and is borderline at c = 5.
+- **Where it comes from.** Some P-triples are kept preferentially beyond their degrees, which matches the extra signal BP picks up over degree features.
+- **What would close it.** A second moment conditioned on richer local data (e.g. BP fields), certified by interval arithmetic, plus small-subgraph conditioning.
+- **Until then,** c₂ = c₁ is a conjecture. It is supported by the agreement with SP, by ln Z = ln E[Z] − O(1), and by a quenched–annealed gap of at most about 0.001 per port.
+
+**Greedy bias.**
+- **Decoy density:** real keys have 2–4 % more decoys inside W, which shifts c₁ by about −0.10.
+- **Inside W, nothing else:** cover counts are the same for natural keys, a degree-preserving shuffle, uniform decoys, and natural decoys with P redrawn (250 instances, n = 60–90). So the planted-vs-null signal of the stress test sits in the triples outside W, which do not affect the secrets.
+
+**Prediction.**
+- **Measured agreement:** E[Z] matches the measurements, e.g. 4.1·10³ predicted vs a median of 6,934 measured at n = 90, c = 4.5.
+- **Testable consequence:** c = 3.5 is pre-asymptotic. "Half unique" at n ≤ 180 should become "unique with high probability" for n ≳ 500.
+
 ## M2 in Lean: secrets of the natural key are exactly the exact covers of W (Lean, `lean/Plurality.lean`)
 
 **Standalone model.**
