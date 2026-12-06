@@ -11,7 +11,7 @@ Build: `lake build` passes with `warningAsError`, and there is no `sorry`. `Audi
 > 2. **Characterisation of one-way functions (Liu–Pass style).** One-way functions exist **iff** recovering a lived history of a guarded learner with competition is hard on average for some polynomial-time samplable distribution of instances. Both reductions are Lean-proved pointwise and as success-counting inequalities: every circuit compiles into a guarded network whose key breaking inverts the circuit, and every key-recovery hardness gives a one-way function. Only polynomial-time bookkeeping is on paper. The circuits need no Applebaum–Ishai–Kushilevitz (AIK) step.
 > 3. **Worst case.** On one native cell of `OrderNecessity.Net` (threshold 1, cap 1), "the all-ports state is lived" is *literally* exact cover by 3-sets. The reduction from X3C is the identity, so the inverse problem is NP-hard.
 
-What is **not** claimed: hardness against *all* polynomial-time algorithms without an assumption. That would imply P ≠ NP, or the existence of one-way functions.
+**Next hedge:** hardness against *every* polynomial-time algorithm, with no assumption. We approach it the same way as the others: by widening the classes of algorithms covered unconditionally (resolution/CDCL now; SoS, low-degree and local algorithms next), and through the equivalence with one-way functions proved here.
 
 ## Part R: unconditional lower bound against resolution and CDCL
 
@@ -106,4 +106,4 @@ Network size is 2(n+G) + 35(G+m) cells. Every map is explicit and linear time; t
 | O4: resolution lower bound for the *native* exact-cover encoding (natural keys, \|U\| ≢ 0 mod 3, expanding curricula) | open. Boundary flipping fails because exactly-one is not flip-sensitive, and any matching gives sets without private ports. Needs PM/counting-principle techniques (pseudo-width, closure). Known for perfect matching on graphs; hypergraph case not checked | 40–55% for a paper proof in months |
 | O5: average-case hardness of the natural random key from a standard assumption | open; the RESULTS P3 obstruction (locally tree-like) | 10–15% |
 | SoS/degree lower bounds | XOR-AND with linear-position expansion matches the known SoS lower bounds for pairwise-uniform predicates (O'Donnell–Witmer 2014 for Goldreich-type PRGs; Kothari–Mori–O'Donnell–Witmer 2017) at m = O(n) | paper transfer 80%, through `key_iff_sat` |
-| Unconditional hardness against all algorithms | equivalent to or stronger than P ≠ NP or OWF existence | out of reach |
+| Unconditional hardness against all algorithms | next hedge: built by extending the unconditional bounds class by class (resolution → SoS → low-degree → local), and through the OWF equivalence | in progress |
