@@ -1,4 +1,4 @@
-# Kernel-R-Cryptography
+# Kernel-R-Unforgeable-Learning
 
 > **Learning that ends by itself in a state computed before the run, and whose path no one can forge: weights that prove their own training.**
 
@@ -131,7 +131,7 @@ They are kept in `RESULTS.md` and `ROADMAP.md`. The focus is now the claim above
 
 ## Reproduce
 
-[![Lean proofs](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml)
+[![Lean proofs](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml)
 
 The Lean proofs form a standalone Lake package in `learning-manufacture/lean/`. It pins Lean v4.35.0 and Mathlib v4.35.0, the same as kernel-R.
 

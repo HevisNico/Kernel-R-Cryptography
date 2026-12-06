@@ -429,7 +429,7 @@ Exponential and high-degree polynomial growth cannot be separated at n ≤ 180. 
 
 ## Reproducibility
 
-All material is in the public repository *Kernel-R-Cryptography*, under `learning-manufacture/`. Code is MIT-licensed; documents, proofs and data are CC BY 4.0.
+All material is in the public repository *Kernel-R-Unforgeable-Learning* (https://github.com/HevisNico/Kernel-R-Unforgeable-Learning), under `learning-manufacture/`. Code is MIT-licensed; documents, proofs and data are CC BY 4.0.
 
 | Path | Contents |
 |---|---|
