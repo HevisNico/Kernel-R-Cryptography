@@ -253,6 +253,23 @@ The abstract core is known: the permutation lemma, Mazurkiewicz traces and abeli
 | Resolution lower bound for the natural keys' exact-cover encoding | — |
 | Average-case hardness of the natural key from a standard assumption | — |
 
+## Unconditional resolution size bound for almost all wirings (Lean: `lean/HardHalfSize.lean`, `lean/HardHalfExpansion.lean`)
+
+**Claim.** On the Goldreich-wired guarded learner with predicate x₀⊕x₁⊕x₂⊕x₃x₄ and m ≤ Δn outputs, consider all but a 128K⁴/n fraction of wirings, with K = 4e⁵Δ. For each of them, every resolution proof that a public state has no lived history has exp(Ω(n)) lines, for every target. No computational assumption is used.
+
+**Proved in Lean.**
+- `bsw_size_width`, `size_of_width`: the Ben-Sasson–Wigderson size–width relation, in the general DAG form, for the resolution system of `HardHalf.lean`.
+- `gold_size_lower_bound`: the width bound of `gold_width_lower_bound` turned into a size bound.
+- `privLin_ge`, `expands_peel`, `card_not_expands_le`: random wirings expand. This is the first moment as an exact count over all wirings, together with unique-neighbour counting.
+- `hardness_exp_linear`: the combination. For n ≥ 720·⌈64K⁴⌉, the size bound is exp(n/(1152·⌈64K⁴⌉²)).
+- `Audit.lean` checks 1645 declarations, with only the standard axioms.
+
+**Scope.**
+- **Constants.** They are explicit but weak: the bound applies from n ≈ 5.7·10¹⁵Δ⁴, with exponent ≈ n/(7.3·10²⁸Δ⁸). Sharpening them is a next step.
+- **CDCL.** CDCL inherits the bound through the published simulation of CDCL by resolution (Beame–Kautz–Sabharwal; Pipatsrisawat–Darwiche). Its shape is stated as `CDCLSimulation` in `HardHalfScaffold.lean`, but there is no Lean model of CDCL.
+- **Existence of certificates.** `CanonComplete`, completeness of resolution for the canonical CNF, is stated but not proved. The lower bound does not need it.
+- **Certifying non-forgeability vs. finding a key.** The bound is about certifying non-forgeability (y outside the image). Hardness of finding a key for y = f(x) against myopic DPLL is the next step on this route (`notes/HardHalf_results.md`).
+
 ## A window where the lived past is unique and hard to find: c ≈ 3.2–3.35 (checked, `natural/unique-hard-window/`)
 
 **Question.** Is there a density where the natural greedy learner's past is both the *only* valid history of its final state and hard to find? If the past is unique, a second path does not exist at all.

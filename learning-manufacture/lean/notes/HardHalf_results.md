@@ -42,7 +42,14 @@ Lean, `HardHalf.lean` section `Resolution`. It is fully general, with no learnin
 - `sens_of_xorAt` and `xorAnd_xorAt`: a race bit read in a linear position of x₀⊕x₁⊕x₂⊕x₃x₄ (and nowhere else in that output) is sensitive.
 - **`gold_width_lower_bound`**: take injective tuples, and assume every non-empty set of at most s outputs has a private linear-position race bit, and every set of size in (s/2, s] has at least e of them. Then every resolution refutation of *any* clause set whose clauses each follow from one output constraint (the canonical CNF is one example) has a clause of width at least e.
 
-**Paper steps that complete the size bound** (all standard; not formalised).
+**The size bound, now in Lean** (`HardHalfSize.lean`, `HardHalfExpansion.lean`). O1 and O2 below are formalised; O3 is recorded as a statement in `HardHalfScaffold.lean`.
+- **`bsw_size_width`**, **`size_of_width`**: the DAG-like Ben-Sasson–Wigderson size–width relation for `Derivation`. If every refutation has a clause of width > W + b, every refutation has at least exp(W·b/(2N)) lines.
+- **`gold_size_lower_bound`**: under the hypotheses of `gold_width_lower_bound`, every certificate of non-forgeability has at least exp(W·b/(2n)) lines whenever W + b < e.
+- **`card_not_expands_le`**: first moment, as a counting statement over all wirings of m ≤ Δn injective 5-tuples. At most a 128K⁴/n fraction fails to expand, with K = 4e⁵Δ.
+- **`hardness_exp_linear`**: for n ≥ 720·M (M = ⌈64K⁴⌉), all but a 128K⁴/n fraction of wirings satisfy `HardCert`. For them, every target y and every resolution certificate that `post y` has no lived history has size ≥ exp(n/(1152·M²)). No computational assumption is used.
+- Constants are explicit and weak: n must be ≥ about 5.7·10¹⁵Δ⁴ and the exponent is about n/(7.3·10²⁸Δ⁸). The statement is a ratio of counts over the finite set of wirings.
+
+**The paper steps behind them** (O1 and O2 now formalised, with weaker constants).
 - **O1 (random wirings expand).** Take m = Δn uniformly random injective 5-tuples and fix η > 0.
   - First moment: P[∃ T with |T| = t ≤ εn and |N(T)| < (4−η)t] ≤ Σ_t [c_{Δ,η}·(t/n)^η]^t = o(1), where c = eΔ·e^{4−η}(4−η)^{1+η}. This holds once c·ε^η < 1/2.
   - Unique neighbours: U ≥ 2|N| − 5|T| ≥ (3−2η)|T|.
@@ -98,9 +105,11 @@ Network size is 2(n+G) + 35(G+m) cells. Every map is explicit and linear time; t
 
 | Item | Status | Effort |
 |---|---|---|
-| O1: expansion of random wirings, formalised (first moment in Mathlib probability) | paper-correct, standard | 2–4 weeks |
-| O2: BSW size–width in Lean (restriction argument) | published | 1–3 weeks |
-| O3: CDCL ⊆ resolution | published, definitional | easy on paper; Lean needs a CDCL model |
+| O1: expansion of random wirings | **done** (`card_not_expands_le`, counting form) | — |
+| O2: BSW size–width | **done** (`bsw_size_width`, `size_of_width`) | — |
+| Sharper constants in O1/O2 | next step | small |
+| `CanonComplete` (resolution completeness for the canonical CNF; only says certificates exist) | stated in `HardHalfScaffold.lean` | small |
+| O3: CDCL ⊆ resolution | published; shape stated as `CDCLSimulation` in `HardHalfScaffold.lean` | Lean needs a CDCL model |
 | Myopic DPLL lower bounds on genuine keys (Cook et al. / Itsykson transfer) | published for Goldreich; transfer is a paper step | paper step; Lean is hard |
 | Race-bit encoding ↔ timed-history encoding (resolution simulation) | open, small | small |
 | O4: resolution lower bound for the *native* exact-cover encoding (natural keys, \|U\| ≢ 0 mod 3, expanding curricula) | open. Boundary flipping fails because exactly-one is not flip-sensitive, and any matching gives sets without private ports. Needs PM/counting-principle techniques (pseudo-width, closure). Known for perfect matching on graphs; hypergraph case not checked | months (paper proof) |
