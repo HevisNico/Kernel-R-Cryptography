@@ -195,6 +195,22 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## M2 in Lean: secrets of the natural key are exactly the exact covers of W (Lean, `lean/Plurality.lean`)
+
+**Standalone model.**
+- Ports are any type with decidable equality, and lessons are Finsets.
+- Greedy t = 1 law: a lesson is kept iff it is disjoint from the current state.
+- A secret is any reordering of the curriculum whose greedy run keeps P and ends at w.
+
+The file builds warning-free, has no `sorry`, and every theorem depends only on the axioms propext, Classical.choice and Quot.sound.
+
+**What is proved.**
+- **Maximality:** `greedy_maximal`, `kept_maximal_packing`. Every nonempty lesson meets W.
+- **Plurality:** `cover_reachable`. Any exact cover of W by curriculum lessons is kept by some reordering (the cover first, then the rest), and that reordering ends at the same W.
+- **Key characterisation:** `secret_iff_cover`, `plurality`. Valid secrets are exactly the exact covers of W. `plurality_example` gives a 4-port curriculum with two distinct valid secrets, checked by `decide`.
+- **Monotonicity is needed:** `reset_secret_iff`, `reset_trivial_secret`. If per-port erase steps are free, every reachable key is inverted by a fixed linear-time map, and the reachable keys are exactly the subsets of the union. This holds only for free erasures. Erasures that are public curriculum steps are not formalised.
+- **The silence guard is needed:** `unguarded_order_free`, `unguarded_no_secret`. Without the guard the final state is the union of the curriculum whatever the order, so no secret exists.
+
 ## Classification test M1: guarded laws vs depression (checked, `classification/`)
 
 The Classification Conjecture says that guarded learning laws make history recovery exponential above an overlap threshold, while other laws stay polynomial. M1 tests it with three experiments, cost measured as median CaDiCaL conflicts, with every recovered history re-simulated and verified.
