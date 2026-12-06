@@ -58,3 +58,59 @@ This plan came out of a two-round review from three angles: first principles, th
 - M0–M2 passing: a learning-native one-way relation, with authorship erasure proved and the dependence on kernel-R's guards shown.
 - M3 passing in addition: the natural learned key rests on a recognised hardness assumption.
 - Already done for the designed-curriculum key: `lean/GoldKey.lean` proves that breaking it is exactly inverting Goldreich's function.
+
+---
+
+# Second route: the lived commitment (review rounds 3–4)
+
+The first route has been written up in `PAPER.md`. A second two-round review from the same three angles converged on a new target.
+
+## Target
+- **Committing.** Commit by living: run the guarded learner on a public, unplanted random curriculum and publish the state W. The curriculum must come from the receiver or a common random string, otherwise the committer can plant a switch.
+- **Opening.** Open by revealing the lived packing P.
+- **Collision.** A collision is two lives with the same W, i.e. a *switch*: two disjoint families that are exact covers of the same port set. Over the integers this is a {−1, 0, 1} vector in the kernel of the incidence matrix, with one + and one − at each touched port.
+- **Binding** needs switches to be hard to find on a random curriculum, which is collision resistance of a compressing relation.
+- **Hiding** needs plurality in min-entropy form: H∞(P | W) ≥ αn under the greedy order distribution.
+
+**Classical position.** This is a Halevi–Micali-type commitment, statistically hiding and computationally binding, with the learning law as the hash. Statistical hiding is not known from one-way functions alone without many rounds (Haitner et al.).
+
+**What the review settled.**
+- **Switch size.** A union-bound first moment gives a smallest switch of about 0.0195·n ports at c = 4 and 0.0085·n at c = 6. So collisions are linear-size and short alternating cycles are not an attack.
+- **A GF(2) collision is easy,** so all hardness rests on the integer, exactly-two-per-port constraints. Nearest relatives: SIS-type and FSB-type hashes (with Wagner and linearization attacks), and low-complexity CRH (Applebaum–Haramaty–Ishai–Kushilevitz–Vaikuntanathan).
+- **Dead idea: resilient Goldreich predicates from random guarded networks.** A guarded cell is a positive threshold gate, hence unate, so depth-1 readouts are never 1-resilient. Random depth-2 networks gave at most 0.07% 1-resilient readouts at k = 5 and 7, and 0 of 2,400 at k = 9. The test with gains learned by the real rule is still open.
+- **"Binding by isolation" is wrong:** binding needs collision resistance, not distance.
+
+## Milestones (each with a kill test)
+
+**B1. Binding.**
+- Attacks: CDCL scaling to n = 300; dedicated small-switch growth and dense-core search; GF(2) even covers plus repair; lattice reduction on the integer kernel; Wagner-style merging; the LP relaxation on the 2-core. Scan c ∈ [3, 8] and report the best c.
+- Kill if any attack is polynomial, or the cost drops below about 0.03 bits per port.
+
+**B2. Hiding and deniability.** Using one enumerator at n = 60–120, measure:
+- H∞(P | W) per port;
+- per-lesson marginals and the backbone fraction (lessons present in every cover);
+- the bias of a public parity of P given W.
+
+Kill if H∞/n → 0 or the backbone fraction → 1.
+
+**B3. Lean.**
+- Collision ⇔ switch.
+- Soundness of opening.
+- The first-moment bound on switch size.
+- The commitment theorem, conditional on binding and hiding.
+
+Only if B1 and B2 pass.
+
+**B4. Real rule.** Transfer to an error-gated, potentiate-only, binary-weight perceptron, as proof-of-learning or proof-of-unlearning that resists the "other history reaches the same weights" spoofing attack. Kill if forging is polynomial for the real rule.
+
+**B5. Theory.**
+- A min-entropy plurality proof, which closes the second-moment gap.
+- A reduction of binding to a recognised problem (sparse SIS, regular syndrome decoding).
+
+**Side tests.**
+- Trapdoor variant: planted-switch keys indistinguishable from random ones.
+- Fuzzy key: tolerance to partial memory (prior art: fuzzy extractors).
+
+## Outcomes
+- **B1–B4 passing:** a statistically hiding, computationally binding commitment produced by a learning law from an unplanted assumption, usable on a real mistake-driven rule.
+- **Adding B5:** hiding proved unconditionally, against unbounded and quantum adversaries, or binding tied to a recognised problem.
