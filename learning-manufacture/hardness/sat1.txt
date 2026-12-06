@@ -1,0 +1,12 @@
+d=3 n=   60 lessons=   60 median conflicts          0 median s    0.00 max s    0.00 censored 0/5
+d=3 n=  120 lessons=  120 median conflicts          4 median s    0.00 max s    0.00 censored 0/5
+d=3 n=  240 lessons=  240 median conflicts         19 median s    0.00 max s    0.00 censored 0/5
+d=3 n=  480 lessons=  480 median conflicts        189 median s    0.00 max s    0.00 censored 0/5
+d=3 n=  960 lessons=  960 median conflicts       2312 median s    0.06 max s    0.07 censored 0/5
+d=4 n=   60 lessons=   80 median conflicts         19 median s    0.00 max s    0.00 censored 0/5
+d=4 n=  120 lessons=  160 median conflicts        239 median s    0.00 max s    0.01 censored 0/5
+d=4 n=  240 lessons=  320 median conflicts      15165 median s    0.35 max s    0.50 censored 0/5
+d=5 n=   60 lessons=  100 median conflicts        223 median s    0.00 max s    0.00 censored 0/5
+d=5 n=  120 lessons=  200 median conflicts       4875 median s    0.11 max s    0.36 censored 0/5
+d=6 n=   60 lessons=  120 median conflicts        111 median s    0.00 max s    0.02 censored 0/5
+d=6 n=  120 lessons=  240 median conflicts     358246 median s   16.70 max s   21.96 censored 0/5

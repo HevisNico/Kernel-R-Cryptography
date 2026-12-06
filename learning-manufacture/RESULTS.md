@@ -1,0 +1,138 @@
+# Learning-only manufacture: unclonability from the learning law
+
+Exploration, not preregistered. The base model is the idealised guarded-cell model of
+[kernel-R](https://github.com/HevisNico/kernel-R) (`research/order-necessity/closure.py`; Lean `OrderNecessity.lean`;
+native laws `model/CELL.md`). Reference commit: kernel-R `b421e64ce` on branch `research/history-rewrite` (PR #213).
+
+Results are tagged:
+
+| Tag | Meaning |
+|---|---|
+| **Lean** | machine-checked, no `sorry` |
+| **checked** | exhaustive or measured |
+| **conjecture** | open |
+
+## The model in one paragraph
+
+- A DAG of cells. Each port carries an integer gain in [0, C].
+- A lesson is a set of active external lines.
+- A cell fires iff its pulsed gains sum to at least θ.
+- A pulsed silent cell (an error) adds one dose to every pulsed port, up to the cap. A firing cell writes nothing: it stops on success and learns forward only.
+- Order matters exactly where pulsed sets compete. This and the hidden-memory results are in kernel-R.
+
+## Main result: cloning means inverting a one-way function
+
+**Threat model.**
+- The attacker may read the original's full state.
+- A genuine copy can be written only by learning, i.e. by living a history. That is the write-integrity seal, discussed below.
+- Cloning therefore means finding a lived history that reaches a public target state: the *inverse problem of learning*.
+
+**1. The inverse problem is NP-complete** (checked, with a paper proof).
+- At one cell with t = 1, a lesson writes iff all its ports are 0, so the written lessons are pairwise disjoint.
+- The all-ones state is reachable iff the 3-set curriculum has an exact cover (X3C).
+- Check: 6,000 random instances, 0 disagreements (`hardness/x3c.py`).
+
+**2. Goldreich reduction** (Lean: `lean/OrderGoldreich.lean`, 840 lines; audit `GoldAudit.lean`).
+- An honest cap-1 network computes Goldreich's local function f(x)_j = P(x_{S_j}) for any n, m, subsets S and predicate P.
+- Construction:
+  - Each input bit is an *order race*: the first-lived lesson of pair i sets x_i, and stop-on-success locks the other.
+  - Minterm cells are trained by the second presentations.
+  - A read lesson E fires exactly the minterm of x restricted to S_j, and a readout records P.
+- Theorems, under the side condition "no output reads the same bit in all five positions":
+  - `soundness`: every admissible history containing E ends in exactly post(f(x)), where x is the race-determined input.
+  - `final_hiding`: two such histories give the same final state iff they have the same f(x).
+  - `realisable`: every x is reached by an honest history.
+  - Phase lemmas `step_pre`, `step_E`, `step_post`.
+- Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
+- Exhaustive Python check (`goldreich/`): n = 6–8, m = 2–4, 0 spurious finals, 0 mismatches.
+- Consequence: finding a lived history that reaches the public state is as hard as inverting Goldreich's function. By Applebaum–Ishai–Kushilevitz, any one-way function suffices. The converse is trivial: average-case hard manufacture is a one-way function.
+- So, given write-integrity, **objects unclonable under full read access exist iff one-way functions exist**, and learning matter realises them.
+- Prior-art search (author's audit): certificates of authenticity and physical one-way functions rest on physical randomness. No computational "hardness of manufacture" through a learning write channel was found.
+
+**3. Average-case hardness of planted X3C** (checked; `hardness/`, `quietness/`).
+- Instances: planted exact cover plus configuration-model decoys, so every port lies in exactly d lessons and degrees leak nothing.
+- Results at d = 4 (medians):
+
+| Attack | n = 240 | n = 360 | n = 480 |
+|---|---|---|---|
+| CaDiCaL | 0.35 s | 28 s | unsolved after > 25 min |
+| HiGHS MILP | 11–16 s | 205 s, or time-out at 240 s | 2/2 unsolved at 1,500 s |
+| Algorithm X (MRV) | 339k nodes | — | — |
+| WalkSAT-style local search | 0/5 | — | 0/5 (also 0/5 at n = 960) |
+| BP + decimation | 0/6 (already 0/6 from n = 120) | — | 0/6 |
+| Survey propagation + decimation + restarts | 1/5 | — | 0/5 (d = 5: 0/5 from n = 120) |
+
+- The LP relaxation is fully fractional.
+- Local leak tests: AUC of planted vs decoy triples is 0.49–0.51.
+- Quietness: the plant is a typical solution (size-biased null: solution count and overlap rank all p ≥ 0.11).
+- At d = 4, random instances almost never have a cover (P ≈ e^(−0.114 n)), so the plant is almost always the unique solution.
+- On regular instances, BP and SP fixed points are exactly uniform (1/d), hence uninformative.
+- About 40% (SP) to 80% (BP) of the plant must be revealed before message passing locks onto it.
+- Caveats: few instances per cell; sizes up to about 1,000; no algebraic attacks tried. About 80-bit security needs n in the thousands.
+
+## One-time memory made of learning
+
+- **Lean**, in kernel-R `research/order-necessity/Lean/OrderOTM.lean`:
+  - Two keys in dual rail. The first non-empty read erases both by the learning rule (every key cell in error learns to 1).
+  - Gates and outputs sit at the cap and record nothing (the saturation sink).
+  - Along any read sequence, the exposed analog view depends on at most one key.
+  - Exactly one write per bit.
+- **Spike-level access** (checked, `one-time-memory/`): the adversary may force any source neuron and record every spike, but cannot pulse a single synapse or read sub-threshold potential.
+  - 15 designs pass exhaustive adaptive checks.
+  - 9 erase by cap clipping. 6 push the other key into the 0+ margin, where it is kept but no spike expresses it.
+  - Boundary on 3 designs: sub-threshold injection breaks them, and so does synapse-level access.
+  - With synapse access a single cell cannot work: 0 of about 2.7M tables. A firing read writes nothing, so the other key stays readable.
+- **Cell-local presents** (checked, `timed-presents/`):
+  - "Shield" attack: a cell inside its present admits nothing, so it escapes erasure.
+  - Fix: the garble gain is at least θ, so both key cells enter their presents together. With this fix, both mechanisms (clipping and the 0+) survive with fixed presents.
+  - If the present's length tracks learning, every write becomes observable and every design breaks.
+- **Lemma** (paper): with identical spike transcripts, two states merge only through cap clipping. Forgetting without telling needs saturation.
+
+## Interface-bounded strong PUF (in progress)
+
+- The damage law (informative reads write) and `card_traces_le` (traces per read are bounded by writer sets) are Lean theorems in kernel-R.
+- Together they bound everything an attacker can extract through the interface by about room × log2(n) bits. This is information-theoretic: no erase circuit, no hardness assumption.
+- Prior-art audit: erasable, limited-CRP and reconfigurable PUFs all use an added mechanism. No bound derived from a device law was found.
+- Pass criterion: response entropy H ≥ B + 128 bits. Measurement on the native cell is in progress.
+
+## Ideas tested and killed (and why)
+
+| Idea | Killer |
+|---|---|
+| Remainder ρ as a key | A timed teacher steers it; latency reads it. |
+| Inexpressible subspace as a computational key | Its security is physical only. |
+| Twins that resemble each other (shared remainder, native cell) | A positive secrecy rate needs an eavesdropper coarser than about 0.05 pulse-width. At fine timing, a perfect nominal cell beats the imperfect twins. |
+| Twins that tune to each other (sum public, difference secret) | Speed-up-only learning moves the meeting point to the fastest cell; the transient leaks. Prior art: KLJN. |
+| Write-side no-cloning by the room budget | An emulator needs no room; physical constants are measurable. |
+| SIMPL-style speed advantage | An analog emulator with trims. |
+| Two-device relation secret | Use implies computability; it is just secret sharing. |
+| Native 0+ fragility | Criticality exists only during a lesson; storage is static at rest. |
+| Reverberating 0+ ring | EM sensing; thermal noise dilemma. |
+| Verify the history (remainder field) | Copying copies the field. |
+| Chaos read/write asymmetry | Synchronisation and OGY control. |
+| Moving-state bound | Tracking plus tolerance. |
+| Barrier seal | Engineering only. |
+| Thermodynamic and causal floor on the present | A cost, not a floor; the emulator escapes. |
+
+General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.
+
+## Open
+
+- **Interface built from the learning law** (in progress): one lesson per read, and E only after two presentations, with no trusted arbiter.
+- **The timed native cell:** partial doses must be excluded. Otherwise the inverse problem becomes a linear programme.
+- **Scale:** n ≥ 1,500; algebraic attacks.
+- **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would make the result revolutionary rather than major.
+
+## Files
+
+| Folder | Contents |
+|---|---|
+| `lean/` | Goldreich gadget proof. `OrderNecessity.lean` is an unchanged copy from kernel-R. `build.sh` expects kernel-R's pinned `proof/lean` package; adjust the paths inside. |
+| `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations. |
+| `hardness/` | Planted generator and attacks: CDCL, Algorithm X, local search, BP, MILP, leak test, X3C equivalence. Plus raw logs. |
+| `quietness/` | Quietness test, survey propagation, basin test, and their logs. |
+| `one-time-memory/` | Learning-law one-time memories: atomic, analog, dual-rail, spike-level searches. |
+| `timed-presents/` | Cell-local presents: shield attack, synchronisation, learning-proportional presents. |
+| `keys/` | Twin-cell experiments (abstraction and native R engine) and the inexpressible-subspace search. |
+
+The scripts were run in a scratch layout. Absolute paths inside them point to that layout and to a kernel-R checkout. Adjust them before rerunning.

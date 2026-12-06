@@ -1,0 +1,5 @@
+WALK d=4 n=   60 p=0.3: solved 5/5, median steps 4966 , median s 0.0
+WALK d=4 n=  120 p=0.3: solved 5/5, median steps 117224 , median s 0.3
+WALK d=4 n=  240 p=0.3: solved 0/5, median steps - , median s 3.4
+WALK d=4 n=  480 p=0.3: solved 0/5, median steps - , median s 5.5
+WALK d=4 n=  960 p=0.3: solved 0/5, median steps - , median s 11.5

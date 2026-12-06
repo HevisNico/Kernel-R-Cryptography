@@ -1,0 +1,6 @@
+MILP d=4 n=240 rep=0: status=0 (solved) 11.5s ; LP fractional vars=240 (0.50s)
+MILP d=4 n=240 rep=1: status=0 (solved) 16.5s ; LP fractional vars=240 (0.02s)
+MILP d=4 n=360 rep=0: status=1 (time limit/other) 240.0s ; LP fractional vars=357 (0.04s)
+MILP d=4 n=360 rep=1: status=0 (solved) 205.4s ; LP fractional vars=348 (0.05s)
+MILP d=4 n=480 rep=0: status=1 (time limit/other) 240.0s ; LP fractional vars=480 (0.07s)
+MILP d=4 n=480 rep=1: status=1 (time limit/other) 240.0s ; LP fractional vars=474 (0.08s)
