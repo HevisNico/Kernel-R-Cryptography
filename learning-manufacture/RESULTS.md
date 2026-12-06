@@ -139,6 +139,16 @@ The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on n
 - **S3, solution space.** At n = 60–90, c ≤ 3 gives 1–2 covers, and c = 4 gives 3–638 covers. Overlap with P is 0.2–0.55, and the backbone is about 0: an isolated-cluster picture.
 - **Status.** One-wayness of natural learners is equivalent to average-case hardness of a "planted random X3C" problem. That problem is well defined, but it is not a standard assumption.
 
+**Density scan** (`natural/threshold/`, 660 instances, k/n = 1.5–6, n = 60–240). Three distinct things appear, and none is a single sharp "irrecoverability" step.
+- **A core transition:** the unit-propagation kernel of the attribution hypergraph goes from empty to giant around k/n ≈ 2.2. It is all-or-nothing within an instance and is necessary for hardness.
+- **An exponential onset in n, from k/n ≈ 2.75:**
+  - at k/n = 3, cost goes 26 → 2,930 conflicts from n = 60 to 240;
+  - at k/n = 3.25, it goes 44 → over 300k;
+  - for k/n from 3.25 to 6, nothing is solved within a few 10⁵ conflicts at n = 240.
+- **A broad cost peak at k/n ≈ 4–4.5,** where instances have tens to hundreds of covers.
+- **The true history stops being identifiable at k/n ≈ 3.3.** Below that density P is the unique cover (but the problem is easy); above it, many covers exist.
+- **Honest framing:** this is a core transition followed by exponential-in-n hardness, plus loss of identifiability at about 3.3. It is not a sharp computational phase transition.
+
 **Attacks on natural instances** (`natural/attacks/`, `natural/restart.py`). None makes the problem easy.
 - **Greedy-restart attack:** rerun random sequential packing restricted to the lessons inside W, with fresh orders. 0 exact covers in 120,000 tries for each (c, n) with c = 4, 5 and n = 60–240.
 - **Strongest attacks:** CaDiCaL with BP-marginal or degree-feature phases gains a constant factor of 2–4×.
