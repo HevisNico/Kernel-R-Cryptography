@@ -6,38 +6,57 @@ This repository asks one question: **can a key be lived rather than chosen?** In
 - the secret is a learning history (which lessons were kept, in what order);
 - the public key is the state that this history leaves behind.
 
-The work is done with theory, simulation and machine-checked proofs (Lean 4).
+The work is done with theory, simulation and machine-checked proofs (Lean 4). The full write-up is in [`PAPER.md`](PAPER.md): *Learning-only manufacture: a machine-checked OWF equivalence and a guarded-learning hardness law*.
 
-## What is established
+## Main result
 
-**Proved in Lean**
-- **Breaking the learned key is exactly as hard as inverting Goldreich's one-way function.** This holds for the key whose curriculum is built from Goldreich's wiring. Both directions of the reduction are proved, the conversion maps are explicit, and the reduction is tight on the key-generation distribution. Files: [`lean/GoldKey.lean`](learning-manufacture/lean/GoldKey.lean), built on [`lean/OrderGoldreich.lean`](learning-manufacture/lean/OrderGoldreich.lean).
-- **Cloning a learned device by learning alone means inverting a one-way function.** Manufacture by learning is OWF-complete.
-- **A one-time memory made of learning**, together with history independence of behaviour, trace rigidity and the damage-map law. These are in kernel-R under `research/order-necessity/`.
+> **Recovering the past of a guarded learner is exactly as hard as inverting a one-way function. The hardness comes from three ingredients of the kernel-R law: the silence guard, forward-only writes and whole doses.**
 
-**Measured** (simulation, in [`learning-manufacture/`](learning-manufacture/))
-- **Recovering a learner's own past is NP-complete in general.** On natural random curricula its cost grows exponentially once lessons overlap enough. The transition starts near 2.2 lessons per port and is hardest around 4 to 4.5.
-- **Overlap erases authorship but keeps content.** Above a threshold, the state still says *what* was learned and no longer says *which* lesson did the writing.
-- **Partial doses leak.** A write cut short by the cell's own present signs its author, so anonymity needs whole doses.
-- **The guards matter.** A standard stop-learning synapse (Brader–Senn–Fusi type) has an order-dependent final state, but its past is recoverable at polynomial cost at the sizes tested. The exponential behaviour appears tied to kernel-R's guards.
+### Proved in Lean 4
+No `sorry`; only the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-Failed ideas stay documented, with the reason each one failed. Examples: a learned PUF, which has no fabrication entropy, and "physical" no-cloning, which runs into the classical read/write barrier.
+- **Learned key = Goldreich's one-way function** ([`GoldKey.lean`](learning-manufacture/lean/GoldKey.lean), built on [`OrderGoldreich.lean`](learning-manufacture/lean/OrderGoldreich.lean)).
+  - Any secret history yields a preimage, and any preimage yields a secret history.
+  - The public state reveals f(x) and nothing else.
+  - The conversion maps are explicit and run in linear time, and the reduction is tight on the key-generation distribution.
+- **The secrets of the natural learned key are exactly the exact covers of what was learned** ([`Plurality.lean`](learning-manufacture/lean/Plurality.lean)).
+  - Every such cover is reachable by some lived order, so the public state keeps the content and erases the authorship.
+  - Without the silence guard no secret exists.
+  - With free erasures every key inverts in linear time.
+- **Supporting results in kernel-R** (`research/order-necessity/`): a one-time memory made of learning, history-independence of behaviour, trace rigidity and the damage-map law.
+
+### Proved on paper ([`natural/moments/`](learning-manufacture/natural/moments/))
+- **Uniqueness threshold.** Below c₁ ≈ 3.65 lessons per port, the lived history is the only one with high probability.
+- **Isolation.** At any density, no other valid history lies within 54 / 42 / 35 % of the lived one at c = 4 / 4.5 / 5.
+
+### Measured (simulation; sizes in [`RESULTS.md`](learning-manufacture/RESULTS.md))
+- **The natural key survives every attack tried at c = 4–5:**
+  - CaDiCaL;
+  - MILP;
+  - belief and survey propagation up to n = 1,500 (0 of 72 solved at n ≥ 120);
+  - low-degree statistics, whose AUC is flat in n.
+
+  The survey-propagation complexity is positive, consistent with the counted number of secrets. The density c = 3 is broken.
+- **Hardness needs all three ingredients:**
+  - without the guard, the final state is order-free;
+  - with depression, cost collapses to about n^1.7;
+  - with clipped doses, cost is at most about n^2.5.
+
+  Only guarded, monotone, whole-dose laws show exponential-looking growth. A standard stop-learning synapse (Brader–Senn–Fusi type) stays polynomial at the sizes tested.
+
+### What this is not
+- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between learning and one-way functions, and which ingredients of the learning law carry the hardness.
+- **Not unconditional.** The Goldreich equivalence assumes the device can be written only by learning (write integrity). Plurality above c₁ is still a conjecture, and exponential growth is not separated from high-degree polynomial growth at the sizes measured.
+
+Failed ideas stay documented, each with the reason it failed. Examples: a learned PUF, "physical" no-cloning (the classical read/write barrier), partial doses (they sign their author), and re-living as key rotation.
 
 ## Direction
 
-The goal is a key whose security rests on the kernel-R law. The milestones below come with kill tests. Full plan: [`learning-manufacture/ROADMAP.md`](learning-manufacture/ROADMAP.md).
-
-1. **Stress the natural key.**
-   - Attacks: low-degree statistics, belief and survey propagation (including boundary lessons), and large instances.
-   - Measure how much hidden entropy the secret keeps given the public state.
-2. **Classification.** Test whether guarded learning laws are one-way above an overlap threshold while unguarded laws stay polynomial. Benchmarks: two-level cells, guards with depression, a larger stop-learning control.
-3. **Theory.**
-   - A Lean proof that each guard is necessary.
-   - A second-moment proof that many histories fit one state above the threshold.
-4. **Natural key to standard assumption.** Bring the natural random key (random curriculum, greedy packing) under a recognised hardness assumption, as `GoldKey.lean` already does for the designed curriculum.
-5. **Device side.**
-   - An interface that never cuts a write.
-   - One-time signatures with lived keys inside the learning interface model.
+- **First route** (natural key under a standard assumption): written up. Its open problems are listed in `PAPER.md`.
+- **Second route: the lived commitment.**
+  - Commit by living on a public random curriculum, publish the learned state, and open by revealing the mistakes.
+  - Hiding comes from the plurality of lived pasts. Binding comes from the hardness of finding two lives with the same state.
+  - Milestones and kill tests: [`learning-manufacture/ROADMAP.md`](learning-manufacture/ROADMAP.md).
 
 ## Layout
 
