@@ -195,6 +195,29 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## The learned key is exactly as hard to break as Goldreich's function is to invert (Lean, `lean/GoldKey.lean`)
+
+**Setting.**
+- Public key: the wiring S, the predicate P and the learned state post(f(x)).
+- Secret key: an admissible lived history containing E that ends at that state.
+
+**Proved theorems.**
+- `key_gives_preimage`: any secret key gives a preimage of y.
+- `preimage_gives_key`: any preimage gives a key, its honest life.
+- `key_exists_iff`: a public state has a secret key iff it is the image of some input.
+- `public_key_inj`: the public state determines y and nothing else.
+- `honest_length`: the honest key has 2n + 1 lessons.
+
+The proofs have no `sorry` and depend only on the axioms propext, Classical.choice and Quot.sound. They hold for every n, m, S, P with every output reading at least two distinct inputs, so the standard XOR-AND predicate is allowed.
+
+**Audit.**
+- On keygen's distribution the reduction is tight in both directions.
+- Both conversion maps run in linear time.
+- The model is the atomic one with cap 1.
+- Grade: major as a learning-theory result. As cryptography it is neat, but not new, because any one-way function already gives identification and signatures.
+
+**Not covered: the natural random key.** That is the key from a random curriculum and greedy packing. Covering it is the next target.
+
 ## Partial doses: the present notarises the past (audited, paper)
 
 Question: do partial doses, where the cell's own present cuts an ERROR section, make key recovery harder?
