@@ -1,0 +1,32 @@
+n=60 done
+Exception in thread Thread-30:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 1345, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ordersolve.py", line 87, in <lambda>
+    tm = Timer(max(0.01, deadline - time.time()), lambda: s.interrupt()); tm.start()
+                                                          ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pysat/solvers.py", line 2419, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Exception in thread Thread-54:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 1345, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ordersolve.py", line 87, in <lambda>
+    tm = Timer(max(0.01, deadline - time.time()), lambda: s.interrupt()); tm.start()
+                                                          ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pysat/solvers.py", line 2419, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+n=90 done
+n=120 done
+n=150 done

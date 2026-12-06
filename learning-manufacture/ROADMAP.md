@@ -1,6 +1,6 @@
 # Roadmap: from a learned key to a key resting on a standard assumption
 
-This plan came out of a two-round review from three angles: first principles, the literature, and intuition. The three converged on one plan. Each milestone below has a kill test, and a failure stops the line it belongs to.
+Each milestone below has a kill test, and a failure stops the line it belongs to.
 
 ## Consensus findings
 - **Clone barrier.** Any classical law whose state can be read and rewritten at its working precision can be cloned. So "no-cloning as a law" is dead, and security must come from complexity, not substrate.
@@ -61,9 +61,9 @@ This plan came out of a two-round review from three angles: first principles, th
 
 ---
 
-# Second route: the lived commitment (review rounds 3–4)
+# Second route: the lived commitment
 
-The first route has been written up in `PAPER.md`. A second two-round review from the same three angles converged on a new target.
+The first route has been written up in `PAPER.md`. The second route targets the following.
 
 ## Target
 - **Committing.** Commit by living: run the guarded learner on a public, unplanted random curriculum and publish the state W. The curriculum must come from the receiver or a common random string, otherwise the committer can plant a switch.
@@ -117,14 +117,14 @@ Only if B1 and B2 pass.
 
 ---
 
-# Toward a key, if B1 passes cleanly (review rounds 6–9)
+# Toward a key, if B1 passes cleanly
 
-A fresh three-angle review (first principles, literature, intuition) converged on one ranked plan. The rule for every new object was to invent it from our own material first and connect it to the literature only afterwards.
+A ranked plan. Every new object was invented from our own material first and connected to the literature only afterwards.
 
 ## Side findings
 - **Recall threshold.** A holder who forgets a fraction ρ < ρ\* of the lived lessons gets them back exactly, in linear time, from W alone, by peeling. Measured ρ\*_peel ≈ 0.68 / 0.63 / 0.60 at c = 4 / 4.5 / 5, sharpening from n = 300 to 3,000. Knowing more than about 37 % of a life therefore exposes all of it. A solver-based measurement (n = 300, c = 4.5) agrees, up to a grey zone between the peeling and solver thresholds.
 - **Lemma F (sketch).** A quantum check on the coherent life beats a single classical cover only through Fourier coefficients at switch vectors. Switches are linear-size, so low-degree checks gain nothing. Numerically, cover differences already span the whole GF(2) kernel with only 10²–10³ covers.
-- **Consequence for the quantum branch.** The switch relation is probably *collapsing*. That gives collapse-binding (post-quantum) commitments, while quantum lightning from learning is unlikely (about 1 %).
+- **Consequence for the quantum branch.** The switch relation is probably *collapsing*. That gives collapse-binding (post-quantum) commitments, while quantum lightning from learning is unlikely.
 - **Framing for B1.** "B1 passes cleanly" must be judged as cost against the smallest switch size, at 32–64-port switches. At n = 300 only 3–6-port switches are seen.
 
 ## Ranked candidates
@@ -151,14 +151,12 @@ A fresh three-angle review (first principles, literature, intuition) converged o
   3. the plurality proof (second moment);
   4. chosen-ciphertext security via B1.
 
-## Honest odds
-- **The review's estimates:** a revolutionary key 2–3 % (mostly through the lossy encryption, about 1 % through the quantum key), and major+ about 30 %.
 
 ---
 
-# Third route: a dichotomy theorem of memory (review round 10)
+# Third route: a dichotomy theorem of memory
 
-After B1 failed, the review was asked for the most important claim our ingredients support, in any field. All three angles, working independently, converged on the same object. It is not a key; it is a **classification of learning rules by the status of their own past**.
+After B1 failed, we asked for the most important claim our ingredients support, in any field. The answer is not a key; it is a **classification of learning rules by the status of their own past**.
 
 ## The claim
 - **Rule-to-constraint map.** Every learning rule R is mapped to the constraint its writes leave at a single port, its *history language* Γ_R. Examples: "exactly one writer", "at least one writer", a pairing, or nothing.
@@ -193,6 +191,3 @@ After B1 failed, the review was asked for the most important claim our ingredien
 - **D4. Lean.** Order collapse for the t = 1 family at every k, the three-ingredient necessity, and the map to the CSP.
 - **D5. Paper.** The source-index lower bound H∞(P | W).
 
-## Honest odds
-- **The theorem itself:** about 50–55 % that it holds for a natural infinite class; about 25 % that it reaches a realistic perceptron rule.
-- **Recognition:** 5–10 % that it is recognised as a breakthrough, mostly outside cryptography. Biological confirmation is outside in-house scope.
