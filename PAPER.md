@@ -8,7 +8,7 @@ Draft, December 2026.
 
 ## Abstract
 
-*In one sentence:* learning that ends by itself in a state computed before the run, and whose path no one can forge. The final weights of a guarded learner prove their own training, because forging any admissible training path to them is as hard as inverting a one-way function.
+*In one sentence:* predictable before the run, or untraceable after it, never both. In guarded learning, a final state computable before the run and a past that cannot be traced back exclude each other, and competition between lessons is the exact boundary (Lean, `Headline.lean`). With competition, recovering any admissible history from the final state can be exactly as hard as inverting Goldreich's one-way function.
 
 We ask whether a cryptographic key can be *lived* rather than chosen. In the keys we study, the secret is a learning history (which lessons were kept, and in what order) and the public key is the state that history leaves in a learning device. The device obeys the kernel-R guarded learning law: a cell writes only while it is silent, stops once it succeeds, learns forward only, and writes in whole doses.
 

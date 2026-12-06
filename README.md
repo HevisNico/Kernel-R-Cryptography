@@ -1,42 +1,29 @@
 # Kernel-R-Unforgeable-Learning
 
-> **Learning that ends by itself in a state computed before the run, and whose path no one can forge: weights that prove their own training.**
+> **Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
 
-[kernel-R](https://github.com/HevisNico/kernel-R) established the first half of this sentence. A guarded learning cell stops learning by itself, with a machine-checked proof, and its final memory can be computed before the run. This repository establishes the second half: **from the final weights alone, nobody can forge a training path that leads to them.** This rests on three ingredients of the learning law:
-- the **silence guard**: a cell writes only while it errs;
-- **forward-only** writes;
-- **whole doses**.
-
-The first two are proved necessary in Lean, the third is shown necessary in simulation. Sufficiency is proved for the Goldreich-wired curriculum and measured for natural random curricula.
+**Main theorem.** In guarded learning, a final state that can be computed before the run and a past that cannot be traced back exclude each other, and the boundary is exact: whether lessons compete for the same cell. The core is machine-checked in Lean 4 (`learning-manufacture/lean/Headline.lean`, theorem `prediction_excludes_secret`):
+- **Without competition, the state is predictable and the past is public.** Every reachable final state equals a closed formula computed from the curriculum alone. This is the regime of [kernel-R](https://github.com/HevisNico/kernel-R), whose memory is computed before the run. A secret-free round-robin run reaches every final state, so any path is as good as the lived one.
+- **The past can be secret only with competition.** Two distinct reachable finals imply competition (`order_trace_needs_competition`).
+- **With competition, tracing the past can be exactly as hard as inverting a one-way function.** In the Goldreich-wired guarded network, every race cell has competition (`goldNet_competition`). The learning stops by itself, and the final state is easy to compute from the history that produced it. Yet producing *any* admissible history from the final state alone is exactly inverting Goldreich's function: both directions are proved, and the state reveals f(x) and nothing else (`headline`).
 
 The work uses theory, simulation and machine-checked proofs in Lean 4. The full write-up is [`PAPER.md`](PAPER.md).
 
----
+## Scope — what is proved, and what is not
 
-## Why the two halves fit together
-
-The forward direction is easy: the lived training fixes the final weights, which can be computed in advance. The inverse direction is hard: given the weights alone, finding *any* admissible training history that ends there is hard.
-
-`GoldKey.lean` shows both directions in one object. The honest weights are a function of what was lived. Forging a path to them is exactly inverting Goldreich's one-way function.
-
-## What "proving its own training" means here, and what it does not
-
-**Threat model.** The curriculum, i.e. the set of lessons available for training, is **committed in advance**: it is public and fixed, for example by a common random string or a hash of the dataset. If a forger could choose its own lessons, forging would be trivial: cut the weights into lessons and live them.
-
-There are two different forgery goals, with different status:
-
-| Forgery goal | Status |
-|---|---|
-| **Inversion.** Given only the published weights, produce any admissible training path to them. | **Proved** for the Goldreich-wired curriculum (`GoldKey.lean`: as hard as inverting Goldreich's one-way function). **Measured** for natural random curricula: NP-complete in the worst case, exponential-looking at c = 4–5, broken on 8–17 % of keys at c = 3. |
-| **Second path.** Knowing the true path, produce a *different* path to the same weights (as in the attacks on proof-of-unlearning). | **Not established.** Below c₁ ≈ 3.65 the path is unique with high probability (proved on paper), so no second path exists. Above c₁, second paths exist and our attacks find them with only about 0.015–0.03 bits per port of work (B1). Whether a density window exists where the path is both unique and hard to find is open. |
-
-**What it gives.** For a committed curriculum, whoever presents an admissible path to someone else's published weights has either received the path or inverted a one-way function.
-
-**What it does not give.**
-- It proves *knowledge* of a valid path, not that the presenter lived it.
-- It holds for the guarded-cell learning model, not for gradient descent.
-- The Goldreich equivalence assumes the device can be written only by learning (write integrity).
-- Natural-curriculum hardness is not reduced to a standard assumption.
+- **The model.** The idealised guarded network of `OrderNecessity.lean` (cap 1). It is not kernel-R's analog cell, and not gradient descent.
+- **Proved in Lean:**
+  - the dichotomy;
+  - learning stops by itself (`run_final`, at most |Port| writing lessons);
+  - the forward map is easy;
+  - the inversion equivalence.
+- **Conditional:** the hardness of tracing back rests on Goldreich's one-way-function conjecture, for suitable predicates and wiring, e.g. P5 with random wiring and m = n.
+- **Not claimed:**
+  - **No second-history resistance.** f need not be injective, and above c₁ natural curricula have many valid histories.
+  - **One-shot proof.** Presenting a history proves knowledge of a preimage, not that anyone lived it, and revealing it reveals the secret.
+  - **No standard assumption for natural random curricula.** Their hardness is measured (NP-complete in the worst case, exponential-looking at c = 4–5), but not reduced to a standard assumption.
+- **The curriculum is fixed and public.** Write integrity is needed only to read a device's state as evidence that a history was lived, not for the equivalence itself.
+- **A hostile review** of an earlier, stronger wording, and the fixes applied, is in [`reviews/hostile-review-headline.md`](reviews/hostile-review-headline.md).
 
 ## What we have
 
@@ -45,6 +32,7 @@ No `sorry`, only the standard axioms (`propext`, `Classical.choice`, `Quot.sound
 
 | Result | File |
 |---|---|
+| **Predictable or untraceable, never both.** Without competition every reachable final equals a formula of the curriculum and a secret-free run reaches it; distinct finals need competition; the Goldreich net has competition, stops by itself, and inverting its final state is inverting Goldreich's function. | [`Headline.lean`](learning-manufacture/lean/Headline.lean) |
 | **A learned key is a Goldreich one-way function.** Any secret history yields a preimage, any preimage yields a secret history, the public state reveals f(x) and nothing else, and the reduction is tight with linear-time maps. | [`GoldKey.lean`](learning-manufacture/lean/GoldKey.lean) |
 | **A guarded network computes Goldreich's local function.** Manufacture by learning is OWF-complete. | [`OrderGoldreich.lean`](learning-manufacture/lean/OrderGoldreich.lean) |
 | **The secrets of a natural learned key are exactly the exact covers of what was learned.** Every cover is reachable by some lived order: the state keeps the content and erases the authorship. | [`Plurality.lean`](learning-manufacture/lean/Plurality.lean) |
