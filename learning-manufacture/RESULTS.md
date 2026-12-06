@@ -195,6 +195,28 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Plurality: one public key, many valid secrets, no second lived secret (checked, `natural/plurality/`)
+
+Natural greedy key: a random curriculum of k = c·n triples, a random order, greedy maximal packing P, and W = ∪P.
+
+**Theorem: every exact cover of W can be reached by greedy.** P is maximal, so every curriculum triple meets W. It therefore meets some triple of any exact cover P′ of W, which makes P′ a maximal packing. Living the triples of P′ first then makes greedy produce P′. As a check, all 66,063 enumerated covers are maximal packings.
+
+**Measured results.**
+- **W has many exact covers.**
+  - At c = 3, W usually has a single cover; at c = 3.5 it is about half and half.
+  - At c ≥ 4, W has more than one cover in almost every instance, up to n = 180. Examples: 20/20 at n = 90, with a median of about 7,000 covers at c = 4.5; 60/60 at n = 120, where most instances reach the 1,000-cover cap.
+  - At n ≥ 240 no solver finds even one cover within 20–30 s, so plurality there is inferred from the trend, not measured.
+- **Re-living almost never gives back the same W.** The probability falls like about e^(−0.38n): roughly 10⁻² at n = 12 and 10⁻⁶ at n = 45, with 0 hits in 2.04 million re-lives at n ≥ 60. When W does come back (small n only), the secret differs 70–98 % of the time.
+- **Knowing P does not help find a second cover.**
+  - The nearest other cover differs in about 50–70 % of P's triples, e.g. median 56–68 triples at n = 240–300.
+  - Finding a second cover given P takes as long as finding any cover from scratch.
+  - At n ≥ 240 and c ≥ 3.5 both searches time out.
+
+**What this means for the key.**
+- **What holds: ambiguity.** For c ≥ 4, the public key does not determine which secret was lived.
+- **What fails: "many lived secrets".** A second secret cannot be obtained by living again, so a group key or key rotation by re-living is ruled out.
+- **The holder has no shortcut.** A second secret is as hard to find for the holder as breaking the key is for an attacker.
+
 ## The learned key is exactly as hard to break as Goldreich's function is to invert (Lean, `lean/GoldKey.lean`)
 
 **Setting.**
