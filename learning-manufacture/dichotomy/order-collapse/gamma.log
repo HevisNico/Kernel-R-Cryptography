@@ -1,0 +1,88 @@
+a_t2C2 n=8 k=8: inst=100 with_bad_rel=20 gen/inst=16.3 badrel_tot=33 maxmc_hist={2: 20} circ(size:tot/commonport)={2: (761, 761), 3: (865, 149), 4: (85, 0)} closedmism=0
+a_t2C2 n=10 k=10: inst=100 with_bad_rel=30 gen/inst=38.7 badrel_tot=72 maxmc_hist={2: 21, 3: 9} circ(size:tot/commonport)={2: (780, 780), 3: (1653, 513), 4: (604, 0), 5: (37, 0)} closedmism=0
+a_t2C2 n=8 k=11: inst=100 with_bad_rel=71 gen/inst=35.9 badrel_tot=245 maxmc_hist={2: 71} circ(size:tot/commonport)={2: (1477, 1477), 3: (2535, 518), 4: (499, 0)} closedmism=0
+a_t2C2 n=10 k=13: inst=100 with_bad_rel=86 gen/inst=89.9 badrel_tot=525 maxmc_hist={2: 30, 3: 56} circ(size:tot/commonport)={2: (1340, 1340), 3: (3735, 1243), 4: (2005, 0), 5: (301, 0)} closedmism=0
+a_t2C2 n=12 k=12: inst=100 with_bad_rel=36 gen/inst=88.7 badrel_tot=170 maxmc_hist={2: 12, 3: 16, 4: 8} circ(size:tot/commonport)={2: (809, 809), 3: (2524, 1109), 4: (1278, 0), 5: (422, 0), 6: (22, 0)} closedmism=0
+a_t2C2 n=8 k=14: inst=100 with_bad_rel=100 gen/inst=61.7 badrel_tot=920 maxmc_hist={2: 100} circ(size:tot/commonport)={2: (2467, 2467), 3: (5640, 1143), 4: (1402, 0)} closedmism=0
+a_t2C2 n=12 k=15: inst=100 with_bad_rel=90 gen/inst=215.1 badrel_tot=985 maxmc_hist={2: 19, 3: 34, 4: 37} circ(size:tot/commonport)={2: (1290, 1290), 3: (4924, 2097), 4: (3627, 0), 5: (1811, 0), 6: (128, 0)} closedmism=-100
+b1_t2C2_dose2iffzero n=8 k=6: inst=100 with_bad_rel=10 gen/inst=4.8 badrel_tot=10 maxmc_hist={1: 10} circ(size:tot/commonport)={1: (600, 600), 2: (1229, 1229)} closedmism=-100
+b1_t2C2_dose2iffzero n=8 k=8: inst=100 with_bad_rel=36 gen/inst=6.7 badrel_tot=44 maxmc_hist={1: 36} circ(size:tot/commonport)={1: (800, 800), 2: (2262, 2262)} closedmism=-100
+a_t2C2 n=10 k=16: inst=100 with_bad_rel=100 gen/inst=167.1 badrel_tot=2463 maxmc_hist={2: 3, 3: 97} circ(size:tot/commonport)={2: (2042, 2042), 3: (7827, 2613), 4: (5425, 0), 5: (831, 0)} closedmism=-100
+b1_t2C2_dose2iffzero n=10 k=8: inst=100 with_bad_rel=11 gen/inst=7.8 badrel_tot=11 maxmc_hist={1: 11} circ(size:tot/commonport)={1: (800, 800), 2: (1975, 1975)} closedmism=-100
+b1_t2C2_dose2iffzero n=8 k=10: inst=100 with_bad_rel=66 gen/inst=9.0 badrel_tot=98 maxmc_hist={1: 66} circ(size:tot/commonport)={1: (1000, 1000), 2: (3646, 3646)} closedmism=-100
+b1_t2C2_dose2iffzero n=10 k=10: inst=100 with_bad_rel=29 gen/inst=11.3 badrel_tot=34 maxmc_hist={1: 29} circ(size:tot/commonport)={1: (1000, 1000), 2: (3151, 3151)} closedmism=-100
+b1_t2C2_dose2iffzero n=12 k=9: inst=100 with_bad_rel=10 gen/inst=10.1 badrel_tot=11 maxmc_hist={1: 10} circ(size:tot/commonport)={1: (900, 900), 2: (2145, 2145)} closedmism=-100
+b1_t2C2_dose2iffzero n=10 k=11: inst=100 with_bad_rel=43 gen/inst=13.0 badrel_tot=56 maxmc_hist={1: 43} circ(size:tot/commonport)={1: (1100, 1100), 2: (3937, 3937)} closedmism=-100
+b2_t2C2_fixeddose12 n=8 k=8: inst=100 with_bad_rel=60 gen/inst=14.0 badrel_tot=187 maxmc_hist={2: 57, 3: 3} circ(size:tot/commonport)={2: (1131, 1131), 3: (553, 87), 4: (4, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=8 k=11: inst=100 with_bad_rel=96 gen/inst=27.2 badrel_tot=928 maxmc_hist={2: 78, 3: 18} circ(size:tot/commonport)={2: (2273, 2273), 3: (1607, 242), 4: (28, 0)} closedmism=0
+b1_t2C2_dose2iffzero n=12 k=11: inst=100 with_bad_rel=12 gen/inst=14.3 badrel_tot=15 maxmc_hist={1: 12} circ(size:tot/commonport)={1: (1100, 1100), 2: (3403, 3403)} closedmism=-100
+b2_t2C2_fixeddose12 n=10 k=10: inst=100 with_bad_rel=87 gen/inst=28.5 badrel_tot=571 maxmc_hist={2: 65, 3: 22} circ(size:tot/commonport)={2: (1333, 1333), 3: (1278, 252), 4: (23, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=10 k=13: inst=100 with_bad_rel=96 gen/inst=53.9 badrel_tot=1632 maxmc_hist={2: 43, 3: 53} circ(size:tot/commonport)={2: (2543, 2543), 3: (2711, 629), 4: (96, 0), 5: (9, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=8 k=14: inst=100 with_bad_rel=100 gen/inst=48.4 badrel_tot=2497 maxmc_hist={2: 35, 3: 65} circ(size:tot/commonport)={2: (3594, 3594), 3: (3814, 592), 4: (142, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=12 k=12: inst=100 with_bad_rel=89 gen/inst=56.3 badrel_tot=1241 maxmc_hist={2: 35, 3: 54} circ(size:tot/commonport)={2: (1633, 1633), 3: (2074, 579), 4: (74, 0), 5: (13, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=12 k=15: inst=100 with_bad_rel=99 gen/inst=115.2 badrel_tot=3663 maxmc_hist={2: 11, 3: 88} circ(size:tot/commonport)={2: (2644, 2644), 3: (4018, 1070), 4: (200, 0), 5: (55, 0)} closedmism=-100
+b2_t2C2_fixeddose12 n=10 k=16: inst=100 with_bad_rel=100 gen/inst=101.8 badrel_tot=4375 maxmc_hist={2: 10, 3: 88, 4: 2} circ(size:tot/commonport)={2: (3736, 3736), 3: (5750, 1314), 4: (312, 0), 5: (34, 0)} closedmism=-100
+b3_t2C2_freedose12 n=8 k=6: inst=100 with_bad_rel=95 gen/inst=37.5 badrel_tot=887 maxmc_hist={2: 84, 3: 11} circ(size:tot/commonport)={2: (2510, 2510), 3: (1531, 224), 4: (19, 0)} closedmism=0
+b3_t2C2_freedose12 n=8 k=8: inst=100 with_bad_rel=99 gen/inst=76.5 badrel_tot=3707 maxmc_hist={2: 36, 3: 62, 4: 1} circ(size:tot/commonport)={2: (4461, 4461), 3: (4395, 624), 4: (139, 0)} closedmism=0
+a_t2C2 n=12 k=18: inst=100 with_bad_rel=100 gen/inst=437.4 badrel_tot=4797 maxmc_hist={2: 1, 3: 16, 4: 83} circ(size:tot/commonport)={2: (1884, 1884), 3: (8950, 3826), 4: (8025, 0), 5: (5085, 0), 6: (484, 0)} closedmism=-100
+b3_t2C2_freedose12 n=10 k=8: inst=100 with_bad_rel=100 gen/inst=123.1 badrel_tot=3571 maxmc_hist={2: 25, 3: 75} circ(size:tot/commonport)={2: (3344, 3344), 3: (4737, 1180), 4: (223, 0), 5: (11, 0)} closedmism=0
+b3_t2C2_freedose12 n=8 k=10: inst=100 with_bad_rel=100 gen/inst=122.7 badrel_tot=11803 maxmc_hist={2: 4, 3: 91, 4: 5} circ(size:tot/commonport)={2: (7298, 7298), 3: (9128, 1416), 4: (297, 0)} closedmism=0
+b3_t2C2_freedose12 n=10 k=10: inst=100 with_bad_rel=100 gen/inst=226.6 badrel_tot=13463 maxmc_hist={2: 4, 3: 93, 4: 3} circ(size:tot/commonport)={2: (5679, 5679), 3: (9001, 1940), 4: (516, 0), 5: (53, 0)} closedmism=0
+b3_t2C2_freedose12 n=12 k=9: inst=100 with_bad_rel=100 gen/inst=253.8 badrel_tot=7743 maxmc_hist={2: 7, 3: 93} circ(size:tot/commonport)={2: (3471, 3471), 3: (6075, 1684), 4: (342, 0), 5: (77, 0), 6: (4, 0)} closedmism=0
+b2_t2C2_fixeddose12 n=12 k=18: inst=100 with_bad_rel=100 gen/inst=221.7 badrel_tot=9421 maxmc_hist={2: 1, 3: 94, 4: 5} circ(size:tot/commonport)={2: (3730, 3730), 3: (7724, 2081), 4: (608, 0), 5: (222, 0), 6: (14, 0)} closedmism=-100
+c_t3C3 n=8 k=8: inst=100 with_bad_rel=27 gen/inst=40.9 badrel_tot=45 maxmc_hist={3: 22, 4: 3, 5: 2} circ(size:tot/commonport)={3: (915, 915), 4: (859, 138), 5: (323, 0)} closedmism=0
+c_t3C3 n=8 k=11: inst=100 with_bad_rel=99 gen/inst=137.1 badrel_tot=1081 maxmc_hist={3: 7, 4: 26, 5: 66} circ(size:tot/commonport)={3: (2402, 2402), 4: (4308, 721), 5: (3045, 0)} closedmism=0
+c_t3C3 n=8 k=14: inst=100 with_bad_rel=100 gen/inst=283.7 badrel_tot=7417 maxmc_hist={4: 1, 5: 99} circ(size:tot/commonport)={3: (5593, 5593), 4: (13375, 2043), 5: (12895, 0)} closedmism=0
+c_t3C3 n=10 k=10: inst=100 with_bad_rel=34 gen/inst=120.9 badrel_tot=130 maxmc_hist={3: 9, 4: 13, 5: 9, 6: 3} circ(size:tot/commonport)={3: (790, 790), 4: (1712, 545), 5: (1578, 0), 6: (570, 0), 7: (12, 0)} closedmism=0
+c_t3C3 n=10 k=13: inst=100 with_bad_rel=99 gen/inst=448.9 badrel_tot=2507 maxmc_hist={4: 10, 5: 31, 6: 58} circ(size:tot/commonport)={3: (1755, 1755), 4: (5506, 1724), 5: (8229, 0), 6: (4886, 0), 7: (262, 0)} closedmism=0
+c_t3C3 n=10 k=16: inst=100 with_bad_rel=100 gen/inst=1154.1 badrel_tot=20066 maxmc_hist={5: 1, 6: 99} circ(size:tot/commonport)={3: (3498, 3498), 4: (15037, 4710), 5: (26795, 0), 6: (21750, 0), 7: (1585, 0)} closedmism=-100
+c_t3C3 n=12 k=12: inst=100 with_bad_rel=47 gen/inst=342.6 badrel_tot=455 maxmc_hist={3: 4, 4: 6, 5: 20, 6: 9, 7: 7, 8: 1} circ(size:tot/commonport)={3: (812, 812), 4: (2452, 1034), 5: (2810, 0), 6: (2239, 0), 7: (715, 0), 8: (75, 0)} closedmism=0
+c_t3C3 n=12 k=15: inst=100 with_bad_rel=96 gen/inst=1436.7 badrel_tot=5310 maxmc_hist={3: 2, 4: 5, 5: 4, 6: 26, 7: 49, 8: 10} circ(size:tot/commonport)={3: (1445, 1445), 4: (6004, 2623), 5: (9575, 0), 6: (12466, 0), 7: (7331, 0), 8: (1042, 0)} closedmism=-100
+b3_t2C2_freedose12 n=10 k=11: inst=100 with_bad_rel=100 gen/inst=306.8 badrel_tot=21331 maxmc_hist={3: 93, 4: 6, 5: 1} circ(size:tot/commonport)={2: (6792, 6792), 3: (13652, 3084), 4: (877, 0), 5: (80, 0)} closedmism=0
+d_t3C2_sat n=8 k=8: inst=100 with_bad_rel=99 gen/inst=38.6 badrel_tot=2434 maxmc_hist={3: 19, 4: 48, 5: 32} circ(size:tot/commonport)={3: (881, 881), 4: (856, 70), 5: (396, 0)} closedmism=-100
+d_t3C2_sat n=8 k=11: inst=100 with_bad_rel=100 gen/inst=106.6 badrel_tot=56710 maxmc_hist={3: 1, 4: 20, 5: 79} circ(size:tot/commonport)={3: (2687, 2687), 4: (4273, 456), 5: (2978, 0)} closedmism=-100
+d_t3C2_sat n=8 k=14: inst=100 with_bad_rel=100 gen/inst=198.6 badrel_tot=701634 maxmc_hist={4: 1, 5: 99} circ(size:tot/commonport)={3: (5478, 5478), 4: (12772, 1351), 5: (13607, 0)} closedmism=-100
+d_t3C2_sat n=10 k=10: inst=100 with_bad_rel=100 gen/inst=112.6 badrel_tot=11409 maxmc_hist={3: 1, 4: 7, 5: 53, 6: 39} circ(size:tot/commonport)={3: (733, 733), 4: (1425, 216), 5: (1670, 0), 6: (603, 0), 7: (19, 0)} closedmism=-100
+d_t3C2_sat n=10 k=13: inst=100 with_bad_rel=100 gen/inst=336.3 badrel_tot=223149 maxmc_hist={5: 7, 6: 93} circ(size:tot/commonport)={3: (1904, 1904), 4: (4558, 633), 5: (8041, 0), 6: (5292, 0), 7: (243, 0)} closedmism=-100
+b3_t2C2_freedose12 n=12 k=11: inst=100 with_bad_rel=100 gen/inst=500.3 badrel_tot=29319 maxmc_hist={3: 89, 4: 11} circ(size:tot/commonport)={2: (5461, 5461), 3: (12156, 3216), 4: (905, 0), 5: (238, 0), 6: (6, 0)} closedmism=0
+d_t3C2_sat n=12 k=12: inst=100 with_bad_rel=100 gen/inst=309.9 badrel_tot=52957 maxmc_hist={5: 3, 6: 31, 7: 55, 8: 11} circ(size:tot/commonport)={3: (721, 721), 4: (1517, 255), 5: (2683, 0), 6: (2507, 0), 7: (828, 0), 8: (82, 0)} closedmism=-100
+d_t3C2_sat n=12 k=15: inst=100 with_bad_rel=100 gen/inst=989.7 badrel_tot=953486 maxmc_hist={6: 4, 7: 47, 8: 49} circ(size:tot/commonport)={3: (1584, 1584), 4: (4320, 674), 5: (11270, 0), 6: (13339, 0), 7: (6630, 0), 8: (937, 0)} closedmism=-100
+d_t3C2_sat n=10 k=16: inst=100 with_bad_rel=100 gen/inst=706.3 badrel_tot=2446360 maxmc_hist={6: 100} circ(size:tot/commonport)={3: (3784, 3784), 4: (10544, 1574), 5: (26653, 0), 6: (24422, 0), 7: (2182, 0)} closedmism=-100
+d_t4C2_sat n=8 k=8: inst=100 with_bad_rel=100 gen/inst=29.8 badrel_tot=3015 maxmc_hist={3: 5, 4: 7, 5: 23, 6: 55, 7: 10} circ(size:tot/commonport)={3: (165, 165), 4: (146, 11), 5: (292, 2), 6: (235, 0), 7: (15, 0)} closedmism=-100
+d_t4C2_sat n=8 k=11: inst=100 with_bad_rel=100 gen/inst=67.0 badrel_tot=82612 maxmc_hist={5: 2, 6: 32, 7: 66} circ(size:tot/commonport)={3: (497, 497), 4: (999, 84), 5: (2771, 22), 6: (3211, 1), 7: (666, 0)} closedmism=-100
+d_t4C2_sat n=8 k=14: inst=100 with_bad_rel=100 gen/inst=93.3 badrel_tot=1097871 maxmc_hist={6: 8, 7: 92} circ(size:tot/commonport)={3: (1154, 1154), 4: (2828, 241), 5: (11322, 99), 6: (20988, 35), 7: (6439, 2)} closedmism=-100
+d_t4C2_sat n=10 k=10: inst=100 with_bad_rel=100 gen/inst=67.7 badrel_tot=10404 maxmc_hist={3: 1, 5: 7, 6: 23, 7: 39, 8: 30} circ(size:tot/commonport)={3: (157, 157), 4: (163, 16), 5: (408, 4), 6: (476, 1), 7: (284, 0), 8: (77, 0)} closedmism=-100
+d_t4C2_sat n=10 k=13: inst=100 with_bad_rel=100 gen/inst=176.0 badrel_tot=235702 maxmc_hist={7: 14, 8: 58, 9: 28} circ(size:tot/commonport)={3: (337, 337), 4: (534, 30), 5: (1919, 7), 6: (4167, 5), 7: (4941, 0), 8: (2602, 0), 9: (80, 0)} closedmism=-100
+d_t4C2_sat n=10 k=16: inst=100 with_bad_rel=100 gen/inst=264.4 badrel_tot=3486876 maxmc_hist={7: 1, 8: 28, 9: 71} circ(size:tot/commonport)={3: (680, 680), 4: (1310, 69), 5: (6885, 42), 6: (20531, 13), 7: (33871, 2), 8: (22719, 0), 9: (917, 0)} closedmism=-100
+d_t4C2_sat n=12 k=12: inst=100 with_bad_rel=100 gen/inst=170.8 badrel_tot=34397 maxmc_hist={6: 5, 7: 20, 8: 30, 9: 37, 10: 8} circ(size:tot/commonport)={3: (138, 138), 4: (101, 3), 5: (374, 0), 6: (753, 0), 7: (917, 0), 8: (662, 0), 9: (211, 0), 10: (24, 0)} closedmism=-100
+d_t4C2_sat n=12 k=15: inst=100 with_bad_rel=100 gen/inst=415.3 badrel_tot=720609 maxmc_hist={8: 5, 9: 42, 10: 49, 11: 4} circ(size:tot/commonport)={3: (256, 256), 4: (347, 14), 5: (1328, 2), 6: (3787, 2), 7: (7302, 1), 8: (8563, 0), 9: (4196, 0), 10: (623, 0), 11: (7, 0)} closedmism=-100
+c_t3C3 n=12 k=18: inst=100 with_bad_rel=100 gen/inst=4062.6 badrel_tot=55959 maxmc_hist={6: 1, 7: 50, 8: 49} circ(size:tot/commonport)={3: (2842, 2842), 4: (13697, 6090), 5: (29775, 0), 6: (48971, 0), 7: (34453, 0), 8: (5567, 0)} closedmism=-100
+e_t1C1_s2 n=8 k=8: inst=100 with_bad_rel=0 gen/inst=7.9 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (1220, 1220)} closedmism=0
+e_t1C1_s2 n=8 k=11: inst=100 with_bad_rel=0 gen/inst=11.8 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (2427, 2427)} closedmism=0
+e_t1C1_s2 n=8 k=14: inst=100 with_bad_rel=0 gen/inst=13.3 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (4037, 4037)} closedmism=0
+e_t1C1_s2 n=10 k=10: inst=100 with_bad_rel=0 gen/inst=13.2 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (1659, 1659)} closedmism=0
+e_t1C1_s2 n=10 k=13: inst=100 with_bad_rel=0 gen/inst=21.2 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (2825, 2825)} closedmism=0
+d_t3C2_sat n=12 k=18: inst=100 with_bad_rel=100 gen/inst=2369.9 badrel_tot=12419326 maxmc_hist={7: 18, 8: 82} circ(size:tot/commonport)={3: (2810, 2810), 4: (9495, 1710), 5: (29595, 0), 6: (51307, 0), 7: (37283, 0), 8: (7082, 0)} closedmism=-100
+e_t1C1_s2 n=12 k=12: inst=100 with_bad_rel=0 gen/inst=20.4 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (2013, 2013)} closedmism=0
+e_t1C1_s2 n=10 k=16: inst=100 with_bad_rel=0 gen/inst=26.3 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (4331, 4331)} closedmism=-100
+e_t1C1_s2 n=12 k=15: inst=100 with_bad_rel=0 gen/inst=35.5 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (3217, 3217)} closedmism=-100
+e_t1C1_s4 n=8 k=8: inst=100 with_bad_rel=0 gen/inst=7.5 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (2751, 2751)} closedmism=0
+e_t1C1_s4 n=8 k=11: inst=100 with_bad_rel=0 gen/inst=10.0 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (5422, 5422)} closedmism=0
+e_t1C1_s4 n=8 k=14: inst=100 with_bad_rel=0 gen/inst=12.2 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (8971, 8971)} closedmism=0
+e_t1C1_s4 n=10 k=10: inst=100 with_bad_rel=0 gen/inst=8.2 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (4178, 4178)} closedmism=0
+e_t1C1_s4 n=10 k=13: inst=100 with_bad_rel=0 gen/inst=10.6 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (7225, 7225)} closedmism=0
+d_t4C2_sat n=12 k=18: inst=100 with_bad_rel=100 gen/inst=729.3 badrel_tot=10668350 maxmc_hist={9: 7, 10: 58, 11: 35} circ(size:tot/commonport)={3: (459, 459), 4: (779, 38), 5: (3742, 10), 6: (14549, 2), 7: (32837, 1), 8: (53454, 0), 9: (47607, 0), 10: (14721, 0), 11: (135, 0)} closedmism=-100
+e_t1C1_s4 n=12 k=12: inst=100 with_bad_rel=0 gen/inst=11.3 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (5686, 5686)} closedmism=0
+e_t1C1_s4 n=12 k=15: inst=100 with_bad_rel=0 gen/inst=16.5 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (8947, 8947)} closedmism=-100
+e_t1C1_s4 n=10 k=16: inst=100 with_bad_rel=0 gen/inst=13.0 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (11138, 11138)} closedmism=-100
+x_t2C3 n=8 k=8: inst=100 with_bad_rel=18 gen/inst=16.0 badrel_tot=29 maxmc_hist={2: 18} circ(size:tot/commonport)={2: (800, 800), 3: (845, 176), 4: (106, 0)} closedmism=0
+x_t2C3 n=8 k=11: inst=100 with_bad_rel=79 gen/inst=36.0 badrel_tot=213 maxmc_hist={2: 79} circ(size:tot/commonport)={2: (1496, 1496), 3: (2475, 478), 4: (498, 0)} closedmism=0
+x_t2C3 n=8 k=14: inst=100 with_bad_rel=99 gen/inst=60.6 badrel_tot=1071 maxmc_hist={2: 99} circ(size:tot/commonport)={2: (2506, 2506), 3: (5348, 1053), 4: (1345, 0)} closedmism=0
+x_t2C3 n=10 k=10: inst=100 with_bad_rel=26 gen/inst=38.1 badrel_tot=58 maxmc_hist={2: 17, 3: 9} circ(size:tot/commonport)={2: (777, 777), 3: (1718, 580), 4: (599, 0), 5: (55, 0)} closedmism=0
+x_t2C3 n=10 k=13: inst=100 with_bad_rel=86 gen/inst=85.5 badrel_tot=532 maxmc_hist={2: 32, 3: 54} circ(size:tot/commonport)={2: (1384, 1384), 3: (3936, 1301), 4: (1966, 0), 5: (227, 0)} closedmism=0
+e_t1C1_s2 n=12 k=18: inst=100 with_bad_rel=0 gen/inst=48.9 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (4695, 4695)} closedmism=-100
+x_t2C3 n=12 k=12: inst=100 with_bad_rel=37 gen/inst=86.5 badrel_tot=127 maxmc_hist={2: 19, 3: 13, 4: 5} circ(size:tot/commonport)={2: (838, 838), 3: (2509, 1056), 4: (1238, 0), 5: (403, 0), 6: (13, 0)} closedmism=0
+x_t2C3 n=12 k=15: inst=100 with_bad_rel=88 gen/inst=210.0 badrel_tot=867 maxmc_hist={2: 22, 3: 42, 4: 24} circ(size:tot/commonport)={2: (1311, 1311), 3: (5020, 2143), 4: (3558, 0), 5: (1702, 0), 6: (121, 0)} closedmism=-100
+x_t2C3 n=10 k=16: inst=100 with_bad_rel=99 gen/inst=171.3 badrel_tot=2388 maxmc_hist={2: 3, 3: 96} circ(size:tot/commonport)={2: (2015, 2015), 3: (7683, 2517), 4: (5501, 0), 5: (942, 0)} closedmism=-100
+e_t1C1_s4 n=12 k=18: inst=100 with_bad_rel=0 gen/inst=22.3 badrel_tot=0 maxmc_hist={} circ(size:tot/commonport)={2: (13087, 13087)} closedmism=-100
+x_t2C3 n=12 k=18: inst=100 with_bad_rel=100 gen/inst=439.9 badrel_tot=4048 maxmc_hist={3: 29, 4: 71} circ(size:tot/commonport)={2: (1871, 1871), 3: (9116, 3846), 4: (7825, 0), 5: (4963, 0), 6: (489, 0)} closedmism=-100

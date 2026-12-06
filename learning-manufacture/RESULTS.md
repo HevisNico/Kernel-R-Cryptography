@@ -195,6 +195,42 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Dichotomy D1: order collapses only at t = 1; for t ≥ 2 the order becomes a degeneracy condition (checked and proved, `dichotomy/order-collapse/`)
+
+**Question.** For which rules is the inverse problem of learning just a per-port constraint problem (CSP) over writer variables, i.e. where every count-consistent writer set is reachable by some lived order?
+
+**Method.** Exact enumeration of every writer assignment: 9,000 random curricula, n = 8–12, k = n–1.5n. A subset DP decides reachability. Three independent cross-checks (all lived orders on small instances, random orders, closed forms) gave 0 mismatches.
+
+**Theorem** (dose 1, t ≤ C; proved, then verified). A writer set S is the writer set of some lived order iff:
+1. each port's final value equals the number of writers covering it;
+2. every non-writer has summed final state ≥ t;
+3. the co-port multigraph G(S) is (t − 1)-degenerate. G(S) has one vertex per writer, and |T ∩ U| edges between writers T and U.
+
+**Proof idea.** The last writer sees exactly its degree in G(S), so greedy peeling decides reachability.
+- **At t = 1,** condition 3 says "no edges", which is the exact-cover condition of `Plurality.lean`: order collapses.
+- **At t = 2,** condition 3 says G(S) is a forest. This is M1's forest condition, now characterised.
+
+**Results.**
+
+| Rule | Order collapses? | Instances with spurious solutions |
+|---|---|---|
+| t = 1, any lesson size (2, 3, 4) | yes: exact cover | 0 / 1,800 |
+| dose 2 on an empty state, else 1 | yes, reduces to t = 1 | 217 / 800 (unary constraint only) |
+| t = 2, C = 2 or 3, dose 1 | no: forest condition | 633 / 900 (C = 2), 632 / 900 (C = 3) |
+| doses {1, 2} (fixed or hidden) | no | 827 / 900 and 794 / 800 |
+| t = 3, C = 3 | no: 2-degenerate | 702 / 900 |
+| guard with per-port saturation, (3, 2) and (4, 2) | no, and the count CSP is very loose | 899 / 900 and 900 / 900 |
+
+- **Explicit counterexample families.** At t = 2, the cycle family of every length L is count-consistent and fully blocked, but unreachable. At t = 3, writers on 3-regular graphs (K4, prism) do the same.
+- **Minimal obstructions grow with n:** up to 4 lessons at t = 2, 8 at t = 3, 11 at (4, 2), for n = 12.
+- **The order condition carries real weight.** Spurious count-solutions are 8–9 % of the reachable ones for dose-1 rules, 33–50 % with doses {1, 2}, and 4.8–15.7× as many as the reachable ones under saturation.
+
+**Consequence for the dichotomy programme.** For t ≥ 2 the inverse problem is CSP(Γ_R) plus a global hereditary order constraint: (t − 1)-degeneracy, or capped peeling under saturation.
+- **It stays in NP,** because the order constraint is checkable in polynomial time for a given S.
+- **It is not a finite-template CSP,** because the minimal obstructions are unbounded. So the polymorphism dichotomy applies as stated only to the order-collapsing class (t = 1 and rules reducing to it).
+- **The hardness side is unaffected.** The three kernel-R ingredients still give "exactly one of k ≥ 3".
+- **Lemma for D4:** every (t − 1)-degenerate solution of Γ_R is reachable.
+
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 
 Binding asks whether a cheater can find a *switch*: two disjoint families of lessons that exactly cover the same ports, on an unplanted random curriculum.

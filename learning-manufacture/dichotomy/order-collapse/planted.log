@@ -1,0 +1,18 @@
+a_t2C2 L= 3 n= 9 k= 6 ['T 3 St=1 R=0 gen=1 mc=3']
+x_t2C3 L= 3 n= 9 k= 6 ['T 3 St=1 R=0 gen=1 mc=3']
+b3_t2C2_freedose12 L= 3 n= 9 k= 6 ['T 3 St=1 R=0 gen=1 mc=3']
+b2_t2C2_fixeddose12 L= 3 n= 9 k= 6 ['T 3 St=1 R=0 gen=1 mc=3']
+a_t2C2 L= 4 n= 11 k= 7 ['T 4 St=1 R=0 gen=1 mc=4']
+x_t2C3 L= 4 n= 11 k= 7 ['T 4 St=1 R=0 gen=1 mc=4']
+b3_t2C2_freedose12 L= 4 n= 11 k= 7 ['T 4 St=1 R=0 gen=1 mc=4']
+b2_t2C2_fixeddose12 L= 4 n= 11 k= 7 ['T 4 St=1 R=0 gen=1 mc=4']
+a_t2C2 L= 5 n= 13 k= 8 ['T 5 St=1 R=0 gen=1 mc=5']
+x_t2C3 L= 5 n= 13 k= 8 ['T 5 St=1 R=0 gen=1 mc=5']
+b3_t2C2_freedose12 L= 5 n= 13 k= 8 ['T 5 St=1 R=0 gen=1 mc=5']
+b2_t2C2_fixeddose12 L= 5 n= 13 k= 8 ['T 5 St=1 R=0 gen=1 mc=5']
+a_t2C2 L= 6 n= 15 k= 9 ['T 6 St=1 R=0 gen=1 mc=6']
+x_t2C3 L= 6 n= 15 k= 9 ['T 6 St=1 R=0 gen=1 mc=6']
+b3_t2C2_freedose12 L= 6 n= 15 k= 9 ['T 6 St=1 R=0 gen=1 mc=6']
+b2_t2C2_fixeddose12 L= 6 n= 15 k= 9 ['T 6 St=1 R=0 gen=1 mc=6']
+bruteforce L= 3 orders 720 reaching g 60 with writer set = cycle+Y 0
+bruteforce L= 4 orders 5040 reaching g 135 with writer set = cycle+Y 0
