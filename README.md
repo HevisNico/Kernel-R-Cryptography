@@ -1,36 +1,32 @@
 # Kernel-R-Cryptography
 
-**Can a key be lived rather than chosen?**
+> **Learning that ends by itself in a state computed before the run, and whose path no one can forge: weights that prove their own training.**
 
-Cryptographic keys are normally chosen: a random number, drawn and stored. A learner holds another kind of secret, its own past. This repository builds keys out of that past. A learning device follows the [kernel-R](https://github.com/HevisNico/kernel-R) law. The *secret* is the history it lived: which lessons it kept, in what order. The *public key* is the state that history leaves behind.
+[kernel-R](https://github.com/HevisNico/kernel-R) established the first half of this sentence. A guarded learning cell stops learning by itself, with a machine-checked proof, and its final memory can be computed before the run. This repository establishes the second half: **from the final weights alone, nobody can forge a training path that leads to them.** This rests on three ingredients of the learning law:
+- the **silence guard**: a cell writes only while it errs;
+- **forward-only** writes;
+- **whole doses**.
 
-The work uses theory, simulation and machine-checked proofs in Lean 4. The full write-up is [`PAPER.md`](PAPER.md): *Learning-only manufacture: a machine-checked OWF equivalence and a guarded-learning hardness law*.
+The first two are proved necessary in Lean, the third is shown necessary in simulation. Sufficiency is proved for the Goldreich-wired curriculum and measured for natural random curricula.
 
----
-
-## The main result
-
-> **Recovering the past of a guarded learner is exactly as hard as inverting a one-way function. The hardness comes from three ingredients of the kernel-R law: the silence guard, forward-only writes and whole doses.**
-
-## How a lived key works
-
-A kernel-R cell has four properties:
-- it writes only while it is **silent** (it errs);
-- it **stops** once it succeeds;
-- it learns **forward only**;
-- it writes in **whole doses**.
-
-A lived key is made in three steps:
-
-| Step | What happens | Who sees it |
-|---|---|---|
-| 1. Live | The device goes through a curriculum of lessons in a private random order. A lesson writes only where the device was silent, and each write is a whole dose. | private |
-| 2. Publish | The final state W: *what* was learned. | public key |
-| 3. Remember | The lessons that wrote, i.e. the learner's mistakes P: *how* it was learned. | secret key |
-
-Breaking the key means finding *some* history that a genuine device could have lived and that ends in W. This is the inverse problem of learning.
+The work uses theory, simulation and machine-checked proofs in Lean 4. The full write-up is [`PAPER.md`](PAPER.md).
 
 ---
+
+## Why the two halves fit together
+
+The forward direction is easy: the lived training fixes the final weights, which can be computed in advance. The inverse direction is hard: given the weights alone, finding *any* admissible training history that ends there is hard.
+
+`GoldKey.lean` shows both directions in one object. The honest weights are a function of what was lived. Forging a path to them is exactly inverting Goldreich's one-way function.
+
+## What "proving its own training" means here, and what it does not
+
+- **What it gives.** Whoever presents a training history that a guarded learner could have lived, ending at the published weights, has either done the training or inverted a one-way function. It answers the known spoofing attack on proof-of-learning: "another history reaches the same weights".
+- **What it does not give.**
+  - It proves *knowledge* of a valid path, not that the presenter lived it. A path is a transcript, and transcripts can be copied.
+  - It holds for the guarded-cell learning model, not for gradient descent.
+  - The Goldreich equivalence assumes the device can be written only by learning (write integrity).
+  - For natural random curricula, hardness is NP-complete in the worst case and measured as exponential at c = 4–5, but it is not reduced to a standard assumption.
 
 ## What we have
 
@@ -64,7 +60,7 @@ Sizes and protocols are in [`RESULTS.md`](learning-manufacture/RESULTS.md).
 | guard + clipped doses | at most ≈ n^2.5 |
 | standard stop-learning synapse (Brader–Senn–Fusi type) | polynomial, ≈ P^3 |
 
-- **Plurality.** At c ≥ 4, one public key has many valid secrets. Knowing the lived one does not help find another, and re-living never reproduces the same state.
+- **Plurality.** At c ≥ 4, one set of final weights has many valid training paths. Knowing the lived one does not help find another, and re-living never reproduces the same weights.
 
 ### What this is not
 - **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between *learning* and *one-way functions*, and which parts of the learning law carry the hardness.
@@ -96,16 +92,13 @@ The research runs as a kill loop: propose, look for prior art and killers, test,
 | A key generator that forgets by law | same as a classical streaming generator, and analog residues leak |
 | Resilient Goldreich predicates from random guarded networks | guarded cells are monotone threshold gates, never resilient |
 
-### In progress: the lived commitment
-Commit by living on a public random curriculum, publish the learned state, and open by revealing the mistakes.
-- **Hiding** comes from the plurality of lived pasts.
-- **Binding** comes from the hardness of finding two lives that end in the same state.
+### Closed: keys and commitments
+The research first looked for a cryptographic key, then for a commitment grown by learning. Both were tested to the end and recorded:
+- **B2 (hiding by plurality)** passed at c ≥ 4.5.
+- **B1 (binding)** failed, because hiding and binding pull in opposite directions.
+- **Reading at entry into the present** leaks the gains through latency in the native law.
 
-Two kill tests are running:
-- **B1:** attacks on binding (SAT, dedicated search, GF(2) with repair, lattices, LP).
-- **B2:** the min-entropy of the secret given the state.
-
-Milestones: [`ROADMAP.md`](learning-manufacture/ROADMAP.md).
+They are kept in `RESULTS.md` and `ROADMAP.md`. The focus is now the claim above.
 
 ### Open problems
 - Prove plurality above c₁ (closing a small second-moment gap).

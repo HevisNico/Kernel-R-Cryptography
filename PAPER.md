@@ -8,6 +8,8 @@ Draft, December 2026.
 
 ## Abstract
 
+*In one sentence:* learning that ends by itself in a state computed before the run, and whose path no one can forge. The final weights of a guarded learner prove their own training, because forging any admissible training path to them is as hard as inverting a one-way function.
+
 We ask whether a cryptographic key can be *lived* rather than chosen. In the keys we study, the secret is a learning history (which lessons were kept, and in what order) and the public key is the state that history leaves in a learning device. The device obeys the kernel-R guarded learning law: a cell writes only while it is silent, stops once it succeeds, learns forward only, and writes in whole doses.
 
 We prove two results in Lean 4, with no `sorry` and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). (i) For a curriculum wired from Goldreich's local function, breaking the learned key is *exactly* inverting Goldreich's function: both directions of the reduction are proved, the conversion maps are explicit and linear-time, and the reduction is tight on the key-generation distribution. Given a write-integrity assumption, objects that stay unclonable under full read access therefore exist if and only if one-way functions exist, and guarded learning matter realises them. (ii) For the *natural* key, made from a random curriculum and a greedy learner with threshold 1, the valid secrets of a public key are exactly the exact covers of the written set W. Every exact cover can be reached by some lived order. Dropping either the silence guard or monotone writes makes the inverse trivial.
