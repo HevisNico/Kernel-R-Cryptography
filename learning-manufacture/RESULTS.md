@@ -68,6 +68,7 @@ Results are tagged:
 - At d = 4, random instances almost never have a cover (P ≈ e^(−0.114 n)), so the plant is almost always the unique solution.
 - On regular instances, BP and SP fixed points are exactly uniform (1/d), hence uninformative.
 - About 40% (SP) to 80% (BP) of the plant must be revealed before message passing locks onto it.
+- Large sizes (`hardness/large/`): at n = 600, both CaDiCaL and HiGHS time out after 2,400 s. Runs at n = 720 and 960 are in progress.
 - Caveats: few instances per cell; sizes up to about 1,000; no algebraic attacks tried. About 80-bit security needs n in the thousands.
 
 ## One-time memory made of learning
@@ -103,6 +104,41 @@ Results are tagged:
 
 **Lesson.** R's robustness to fabrication, which is a design goal backed by theorems, is exactly what makes it a poor PUF. Individuality in R comes from history, not from the body.
 
+## Natural learners: can a learner recover its own past? (preliminary, `natural/`)
+
+**When the past is recoverable.** It depends on whether each written port's writer can be identified locally, not on whether history is "order" or "quantity".
+- Recoverable in polynomial time when attribution is local:
+  - ports with a single admissible lesson;
+  - pairwise or nested competitions (Lemma L orientations);
+  - acyclic or bounded-treewidth attribution hypergraphs.
+- NP-hard when attribution is global: overlapping lessons that pack, as in single-cell X3C. This is order-only: at t = 1 a lesson writes once.
+
+**Natural instances, not planted-regular.**
+- Setup: a random curriculum of k random 3-sets on n ports, and a random lived order. The cell builds a random greedy maximal packing with union W.
+- Recovering any history amounts to an exact cover of W by lessons inside W.
+- At k/n = 1–2, CaDiCaL solves it with 0 conflicts up to n = 2,400: attribution is nearly forced.
+- At k/n = 4, n = 300 (|W| ≈ 246), CaDiCaL fails on 2 of 2 instances within 2M conflicts.
+- A transition seems to separate a recoverable past from a computationally sealed one once experiences overlap enough.
+
+**Open: a scaling study in progress.** It asks:
+- whether the transition is sharp;
+- whether the cost grows exponentially above it;
+- whether other attacks fail too (BP, MILP, local rules exploiting the greedy bias).
+
+If confirmed, ordinary learners would become one-way functions spontaneously, with no design.
+
+## Other surviving results (paper, audited)
+
+- **Commitments verified by re-living.**
+  - Live a secret x, fire E, and publish the device in state s(f(x)).
+  - To open, reveal x. Anyone re-lives x on any genuine body and checks bit-exact equality.
+  - Exactness comes from R's parameter-free whole doses.
+  - Binding needs f injective. Hiding rests on one-wayness.
+- **Reduction for fabrication-invariant bodies.** Every proposed key reduces to one of three cases:
+  - a one-way function evaluated by matter;
+  - a secret distributed by a dealer or a common source;
+  - a stored secret readable through the interface.
+
 ## Ideas tested and killed (and why)
 
 | Idea | Killer |
@@ -122,6 +158,7 @@ Results are tagged:
 | Barrier seal | Engineering only. |
 | Thermodynamic and causal floor on the present | A cost, not a floor; the emulator escapes. |
 | Learning-consumed strong PUF (body certification) | Mismatch carries no entropy (full-dose identities); history gives only a few bits per cell, below the interface budget. |
+| "Identity = history" as a key; exact twins sharing a secret order | Twins need a dealer or a common source; per cell, B > H makes the state readable; after E only f(x) remains. |
 | Storage as the integral of a gated current; living tissue as a seal; one-time memory plus OWF manufacture | Other physical write paths exist (FIB, e-beam, UV; glutamate uncaging); the verifiable state is public; an emulator never touches the original. |
 
 General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.

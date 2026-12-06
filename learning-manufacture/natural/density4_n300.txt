@@ -1,0 +1,1 @@
+k/n=4.0 n=300: |W| median 246.0, lessons-in-W per port 2.99, median conflicts 2000000, max 2000000, unsolved(2M conf) 2/2

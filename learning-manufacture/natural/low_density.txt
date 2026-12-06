@@ -1,0 +1,9 @@
+k/n=1.0 n=300: |W| median 186.0, lessons-in-W per port 0.71, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=1.0 n=600: |W| median 366.0, lessons-in-W per port 0.68, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=1.0 n=1200: |W| median 739.5, lessons-in-W per port 0.66, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=1.0 n=2400: |W| median 1504.5, lessons-in-W per port 0.70, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=2.0 n=300: |W| median 211.5, lessons-in-W per port 1.31, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=2.0 n=600: |W| median 436.5, lessons-in-W per port 1.31, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=2.0 n=1200: |W| median 861.0, lessons-in-W per port 1.31, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=2.0 n=2400: |W| median 1753.5, lessons-in-W per port 1.33, median conflicts 0, max 0, unsolved(2M conf) 0/4
+k/n=4.0 n=300: |W| median 241.5, lessons-in-W per port 2.76, median conflicts 2000001, max 2000002, unsolved(2M conf) 4/4
