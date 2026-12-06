@@ -1,0 +1,1 @@
+d=4 n=  360 lessons=  480 median conflicts     476158 median s   27.73 max s   43.92 censored 0/3

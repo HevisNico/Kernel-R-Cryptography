@@ -1,0 +1,495 @@
+# Learning-only manufacture: unclonability from the learning law
+
+Exploration, not preregistered. The base model is the idealised guarded-cell model of
+[kernel-R](https://github.com/HevisNico/kernel-R) (`research/order-necessity/closure.py`; Lean `OrderNecessity.lean`;
+native laws `model/CELL.md`). Reference commit: kernel-R `b421e64ce` on branch `research/history-rewrite` (PR #213).
+
+Results are tagged:
+
+| Tag | Meaning |
+|---|---|
+| **Lean** | machine-checked, no `sorry` |
+| **checked** | exhaustive or measured |
+| **conjecture** | open |
+
+## The model in one paragraph
+
+- A DAG of cells. Each port carries an integer gain in [0, C].
+- A lesson is a set of active external lines.
+- A cell fires iff its pulsed gains sum to at least θ.
+- A pulsed silent cell (an error) adds one dose to every pulsed port, up to the cap. A firing cell writes nothing: it stops on success and learns forward only.
+- Order matters exactly where pulsed sets compete. This and the hidden-memory results are in kernel-R.
+
+## Main result: cloning means inverting a one-way function
+
+**Threat model.**
+- The attacker may read the original's full state.
+- A genuine copy can be written only by learning, i.e. by living a history. That is the write-integrity seal, discussed below.
+- Cloning therefore means finding a lived history that reaches a public target state: the *inverse problem of learning*.
+
+**1. The inverse problem is NP-complete** (checked, with a paper proof).
+- At one cell with t = 1, a lesson writes iff all its ports are 0, so the written lessons are pairwise disjoint.
+- The all-ones state is reachable iff the 3-set curriculum has an exact cover (X3C).
+- Check: 6,000 random instances, 0 disagreements (`hardness/x3c.py`).
+
+**2. Goldreich reduction** (Lean: `lean/OrderGoldreich.lean`, 840 lines; audit `GoldAudit.lean`).
+- An honest cap-1 network computes Goldreich's local function f(x)_j = P(x_{S_j}) for any n, m, subsets S and predicate P.
+- Construction:
+  - Each input bit is an *order race*: the first-lived lesson of pair i sets x_i, and stop-on-success locks the other.
+  - Minterm cells are trained by the second presentations.
+  - A read lesson E fires exactly the minterm of x restricted to S_j, and a readout records P.
+- Theorems, under the side condition "no output reads the same bit in all five positions":
+  - `soundness`: every admissible history containing E ends in exactly post(f(x)), where x is the race-determined input.
+  - `final_hiding`: two such histories give the same final state iff they have the same f(x).
+  - `realisable`: every x is reached by an honest history.
+  - Phase lemmas `step_pre`, `step_E`, `step_post`.
+- Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
+- Exhaustive Python check (`goldreich/`): n = 6–8, m = 2–4, 0 spurious finals, 0 mismatches.
+- Consequence: finding a lived history that reaches the public state is as hard as inverting Goldreich's function. By Applebaum–Ishai–Kushilevitz, any one-way function suffices. The converse is trivial: average-case hard manufacture is a one-way function.
+- So, given write-integrity, **objects unclonable under full read access exist iff one-way functions exist**, and learning matter realises them.
+- Prior-art search (author's audit): certificates of authenticity and physical one-way functions rest on physical randomness. No computational "hardness of manufacture" through a learning write channel was found.
+
+**3. Average-case hardness of planted X3C** (checked; `hardness/`, `quietness/`).
+- Instances: planted exact cover plus configuration-model decoys, so every port lies in exactly d lessons and degrees leak nothing.
+- Results at d = 4 (medians):
+
+| Attack | n = 240 | n = 360 | n = 480 |
+|---|---|---|---|
+| CaDiCaL | 0.35 s | 28 s | unsolved after > 25 min |
+| HiGHS MILP | 11–16 s | 205 s, or time-out at 240 s | 2/2 unsolved at 1,500 s |
+| Algorithm X (MRV) | 339k nodes | — | — |
+| WalkSAT-style local search | 0/5 | — | 0/5 (also 0/5 at n = 960) |
+| BP + decimation | 0/6 (already 0/6 from n = 120) | — | 0/6 |
+| Survey propagation + decimation + restarts | 1/5 | — | 0/5 (d = 5: 0/5 from n = 120) |
+
+- The LP relaxation is fully fractional.
+- Local leak tests: AUC of planted vs decoy triples is 0.49–0.51.
+- Quietness: the plant is a typical solution (size-biased null: solution count and overlap rank all p ≥ 0.11).
+- At d = 4, random instances almost never have a cover (P ≈ e^(−0.114 n)), so the plant is almost always the unique solution.
+- On regular instances, BP and SP fixed points are exactly uniform (1/d), hence uninformative.
+- About 40% (SP) to 80% (BP) of the plant must be revealed before message passing locks onto it.
+- Large sizes (`hardness/large/`): at n = 600, both CaDiCaL and HiGHS time out after 2,400 s. Runs at n = 720 and 960 are in progress.
+- Caveats: few instances per cell; sizes up to about 1,000; no algebraic attacks tried. About 80-bit security needs n in the thousands.
+
+## One-time memory made of learning
+
+- **Lean**, in kernel-R `research/order-necessity/Lean/OrderOTM.lean`:
+  - Two keys in dual rail. The first non-empty read erases both by the learning rule (every key cell in error learns to 1).
+  - Gates and outputs sit at the cap and record nothing (the saturation sink).
+  - Along any read sequence, the exposed analog view depends on at most one key.
+  - Exactly one write per bit.
+- **Spike-level access** (checked, `one-time-memory/`): the adversary may force any source neuron and record every spike, but cannot pulse a single synapse or read sub-threshold potential.
+  - 15 designs pass exhaustive adaptive checks.
+  - 9 erase by cap clipping. 6 push the other key into the 0+ margin, where it is kept but no spike expresses it.
+  - Boundary on 3 designs: sub-threshold injection breaks them, and so does synapse-level access.
+  - With synapse access a single cell cannot work: 0 of about 2.7M tables. A firing read writes nothing, so the other key stays readable.
+- **Cell-local presents** (checked, `timed-presents/`):
+  - "Shield" attack: a cell inside its present admits nothing, so it escapes erasure.
+  - Fix: the garble gain is at least θ, so both key cells enter their presents together. With this fix, both mechanisms (clipping and the 0+) survive with fixed presents.
+  - If the present's length tracks learning, every write becomes observable and every design breaks.
+- **Lemma** (paper): with identical spike transcripts, two states merge only through cap clipping. Forgetting without telling needs saturation.
+
+## Interface-bounded strong PUF: tested and killed (checked, `puf-entropy/`)
+
+**Idea.** The damage law and `card_traces_le` (Lean, kernel-R) bound everything an attacker can extract through the interface by B = room × log2(writer sets). If the cell's 0+ response had entropy H ≥ B + 128 bits, model-building would be impossible information-theoretically.
+
+**Setup.** The native R cell (engine), with fabrication mismatch of 0.3–3%, 400 devices per setting.
+
+**Results.**
+- **Mismatch carries no entropy.** The full-dose identities make every whole dose parameter-independent (Δz = 0.6, Δb = 0.1). With no history, or with a shared history, all devices answer identically: H = 0.
+- **Lived history gives about 0.6–2 bits of min-entropy per cell,** with a generous ceiling of 6–8 bits.
+- **B is 31–46 bits per cell,** so H < B at every array size.
+- **The device saturates within 20–39 queries** and then always fires.
+- **A model-based sequential attacker,** using the public simulator, predicts the original device with 0.97–0.99 accuracy after 5–10 queries.
+
+**Lesson.** R's robustness to fabrication, which is a design goal backed by theorems, is exactly what makes it a poor PUF. Individuality in R comes from history, not from the body.
+
+## Natural learners: can a learner recover its own past? (preliminary, `natural/`)
+
+**When the past is recoverable.** It depends on whether each written port's writer can be identified locally, not on whether history is "order" or "quantity".
+- Recoverable in polynomial time when attribution is local:
+  - ports with a single admissible lesson;
+  - pairwise or nested competitions (Lemma L orientations);
+  - acyclic or bounded-treewidth attribution hypergraphs.
+- NP-hard when attribution is global: overlapping lessons that pack, as in single-cell X3C. This is order-only: at t = 1 a lesson writes once.
+
+**Natural instances, not planted-regular.**
+- Setup: a random curriculum of k random 3-sets on n ports, and a random lived order. The cell builds a random greedy maximal packing with union W.
+- Recovering any history amounts to an exact cover of W by lessons inside W.
+- At k/n = 1–2, CaDiCaL solves it with 0 conflicts up to n = 2,400: attribution is nearly forced.
+- At k/n = 4, n = 300 (|W| ≈ 246), CaDiCaL fails on 2 of 2 instances within 2M conflicts.
+- A transition seems to separate a recoverable past from a computationally sealed one once experiences overlap enough.
+
+**Scaling** (`natural/scaling.txt`; CaDiCaL median conflicts, 4 instances per cell, budget 2M):
+
+| k/n | n = 60 | n = 90 | n = 120 | n = 180 | n = 240 |
+|---|---|---|---|---|---|
+| 3 | 6 | 118 | 42 | 649 | 267,896 |
+| 4 | 130 | 879 | 8,094 | 214,780 | >2M (4/4 unsolved) |
+| 5 | 112 | 880 | 6,930 | 82,836 | — |
+
+The cost grows by roughly ×10 per +30 ports at k/n = 4: exponential growth on natural, unplanted-by-design instances.
+
+**Theory** (`natural/sim.py`, `over.py`, `sig.py`). Sections P1–P3 are proved; S1–S3 are sketches that match simulation.
+- **P1, inverting = finding a cover.** Inverting the map (lessons, order) → (lessons, W) is exactly finding a perfect matching of the lessons inside W, H_W.
+- **P2, weak hardness suffices.** If every efficient algorithm fails on a 1/poly fraction of instances, the map is a weak one-way function, and Yao amplification gives a standard one-way function.
+- **P3, no gadget reduction.** H_W is locally tree-like, so no gadget-based reduction from Goldreich or planted 1-in-3 SAT can produce this distribution. No standard-assumption reduction is known.
+- **S1, structure.** The differential-equation method gives |W|/n → 1 − (1+6c)^(−1/2), where c = k/n, and the extra-lesson density inside W, which matches simulation at n = 3,000.
+- **S2, first moment.** The expected number of covers per port turns positive near c* ≈ 3.55. So k/n = 4 sits just above the point where extra covers appear, which is the regime where planted problems are typically hardest. This matches where the solver cost explodes.
+- **S3, solution space.** At n = 60–90, c ≤ 3 gives 1–2 covers, and c = 4 gives 3–638 covers. Overlap with P is 0.2–0.55, and the backbone is about 0: an isolated-cluster picture.
+- **Status.** One-wayness of natural learners is equivalent to average-case hardness of a "planted random X3C" problem. That problem is well defined, but it is not a standard assumption.
+
+**Density scan** (`natural/threshold/`, 660 instances, k/n = 1.5–6, n = 60–240). Three distinct things appear, and none is a single sharp "irrecoverability" step.
+- **A core transition:** the unit-propagation kernel of the attribution hypergraph goes from empty to giant around k/n ≈ 2.2. It is all-or-nothing within an instance and is necessary for hardness.
+- **An exponential onset in n, from k/n ≈ 2.75:**
+  - at k/n = 3, cost goes 26 → 2,930 conflicts from n = 60 to 240;
+  - at k/n = 3.25, it goes 44 → over 300k;
+  - for k/n from 3.25 to 6, nothing is solved within a few 10⁵ conflicts at n = 240.
+- **A broad cost peak at k/n ≈ 4–4.5,** where instances have tens to hundreds of covers.
+- **The true history stops being identifiable at k/n ≈ 3.3.** Below that density P is the unique cover (but the problem is easy); above it, many covers exist.
+- **Honest framing:** this is a core transition followed by exponential-in-n hardness, plus loss of identifiability at about 3.3. It is not a sharp computational phase transition.
+
+**Attacks on natural instances** (`natural/attacks/`, `natural/restart.py`). None makes the problem easy.
+- **Greedy-restart attack:** rerun random sequential packing restricted to the lessons inside W, with fresh orders. 0 exact covers in 120,000 tries for each (c, n) with c = 4, 5 and n = 60–240.
+- **Strongest attacks:** CaDiCaL with BP-marginal or degree-feature phases gains a constant factor of 2–4×.
+  - Growth stays super-polynomial: at c = 4, 5, cost goes from about 10⁴ to about 2·10⁵ between n = 120 and 180, and n = 240 is unsolved in 170 s.
+- **Other attacks also fail to scale:** MILP (zero, greedy-like and random objectives), DPLL with feature ordering, BP decimation, WalkSAT-style packing search, kernelisation, LP.
+  - The kernel left after unit propagation and failed-literal probing is essentially the whole instance.
+  - The LP solution is mostly fractional.
+- **Greedy-bias features carry weak signal:** AUC 0.65–0.72 for degree features. BP marginals reach 0.68–0.73 at c = 4, 5, and 0.80–0.89 at c = 3, rising with n.
+  - c = 3 is the most exposed density.
+  - c ≈ 4–5, just above the cover-count threshold e²/3 ≈ 2.46 lessons per port of W, is the hardest.
+- **Not yet tried:** survey propagation or reinforced BP at c = 3; better exactly-one encodings; larger samples.
+
+**Open.** Three questions remain:
+- whether the transition is sharp;
+- whether the cost grows exponentially above it;
+- whether other attacks fail too (BP, MILP, local rules exploiting the greedy bias).
+
+If confirmed, ordinary learners would become one-way functions spontaneously, with no design.
+
+## Candidate law: overlap erases authorship but keeps content (audited, under test)
+
+**Statement.** In stop-on-success learning matter there is an overlap threshold c*, around 3.55 lessons per port at t = 1, such that:
+- **Below c*,** the record determines the life. The authorship of every written trace (which experience wrote it) is unique and recoverable.
+- **Above c*,** the learner keeps exactly what it learned (which ports are written: its competence), but irreversibly loses who taught it. Many lives fit the same self. Identical states behave identically under every future, including lesion and relearning, so no experiment can tell which life was lived. Finding even one consistent life is computationally hard.
+
+**How it is achieved.** No erasure mechanism is involved: the learning law plus overlap does it.
+
+**Neural prediction.** Pattern separation would keep a learner below c*, which preserves source memory. Above c*, source memory should fail sharply with input overlap, while item memory stays intact.
+
+**What would make it a law:**
+- (a) universality beyond t = 1, including an external model (Brader–Senn–Fusi);
+- (b) average-case hardness surviving the attacks;
+- (c) support from existing source-memory data.
+
+## Other surviving results (paper, audited)
+
+- **Commitments verified by re-living.**
+  - Live a secret x, fire E, and publish the device in state s(f(x)).
+  - To open, reveal x. Anyone re-lives x on any genuine body and checks bit-exact equality.
+  - Exactness comes from R's parameter-free whole doses.
+  - Binding needs f injective. Hiding rests on one-wayness.
+- **Reduction for fabrication-invariant bodies.** Every proposed key reduces to one of three cases:
+  - a one-way function evaluated by matter;
+  - a secret distributed by a dealer or a common source;
+  - a stored secret readable through the interface.
+
+## M2 on paper: the uniqueness threshold is proved; plurality is not yet (`natural/moments/`)
+
+**Setup.**
+- N = |W|, m = |P|, and δ = decoys inside W per port of W.
+- Planted model: P plus δN uniform decoy triples inside W.
+- x = fraction of P's triples that a cover drops, i.e. its distance from P.
+
+**First moment.** E[Z], the expected number of covers other than P, has an exact closed form, a sum over the number of dropped P-triples. Its exponent per port of W is
+
+  φ(x; δ) = H(x)/3 + (x/3)·ln(3δx²/e²) + δ·g(x/3δ),  where g(y) = −(1−y)ln(1−y) − y.
+
+**What is rigorous.**
+- **Theorem 1 (uniqueness).** For δ < 2.1915 (2.2195 conditioned on the decoy degrees), P(another cover exists) ≤ E[Z] = O(N⁻²). Mapped to the natural key with δ measured at n = 6,000, this gives **c₁ ≈ 3.65** (3.69 conditioned on degrees). The older estimate c* ≈ 3.55 came from a cruder model.
+- **Theorem 2 (no nearby cover).** At any δ, with high probability no other cover lies within x_lo·m of P. Every other secret differs from the lived one in at least about 54 / 42 / 35 % of its triples at c = 4 / 4.5 / 5. This explains why local swaps never work.
+
+**Above the threshold.**
+- **Cover entropy φ\*:**
+
+| c | φ\* per port of W | SP complexity Σ (stress test) |
+|---|---|---|
+| 3 | −0.066 | negative |
+| 4 | +0.032 | +0.03–0.05 |
+| 4.5 | +0.075 | +0.05–0.08 |
+| 5 | +0.115 | +0.10–0.13 |
+
+  φ\* matches Σ, and each SP cluster is a single isolated cover, so there is no sign of condensation.
+- **Typical overlap with P:** other covers keep 19 / 15 / 13 % of P's triples at c = 4 / 4.5 / 5, against 20 / 17 / 12–14 % measured.
+
+**What is not proved: plurality (c₂).**
+- **The gap.** The second moment fails by a small exponential factor, e^{εN} with ε ≈ 0.001–0.003 after degree conditioning. The excess shrinks as δ grows and is borderline at c = 5.
+- **Where it comes from.** Some P-triples are kept preferentially beyond their degrees, which matches the extra signal BP picks up over degree features.
+- **What would close it.** A second moment conditioned on richer local data (e.g. BP fields), certified by interval arithmetic, plus small-subgraph conditioning.
+- **Until then,** c₂ = c₁ is a conjecture. It is supported by the agreement with SP, by ln Z = ln E[Z] − O(1), and by a quenched–annealed gap of at most about 0.001 per port.
+
+**Greedy bias.**
+- **Decoy density:** real keys have 2–4 % more decoys inside W, which shifts c₁ by about −0.10.
+- **Inside W, nothing else:** cover counts are the same for natural keys, a degree-preserving shuffle, uniform decoys, and natural decoys with P redrawn (250 instances, n = 60–90). So the planted-vs-null signal of the stress test sits in the triples outside W, which do not affect the secrets.
+
+**Prediction.**
+- **Measured agreement:** E[Z] matches the measurements, e.g. 4.1·10³ predicted vs a median of 6,934 measured at n = 90, c = 4.5.
+- **Testable consequence:** c = 3.5 is pre-asymptotic. "Half unique" at n ≤ 180 should become "unique with high probability" for n ≳ 500.
+
+## M2 in Lean: secrets of the natural key are exactly the exact covers of W (Lean, `lean/Plurality.lean`)
+
+**Standalone model.**
+- Ports are any type with decidable equality, and lessons are Finsets.
+- Greedy t = 1 law: a lesson is kept iff it is disjoint from the current state.
+- A secret is any reordering of the curriculum whose greedy run keeps P and ends at w.
+
+The file builds warning-free, has no `sorry`, and every theorem depends only on the axioms propext, Classical.choice and Quot.sound.
+
+**What is proved.**
+- **Maximality:** `greedy_maximal`, `kept_maximal_packing`. Every nonempty lesson meets W.
+- **Plurality:** `cover_reachable`. Any exact cover of W by curriculum lessons is kept by some reordering (the cover first, then the rest), and that reordering ends at the same W.
+- **Key characterisation:** `secret_iff_cover`, `plurality`. Valid secrets are exactly the exact covers of W. `plurality_example` gives a 4-port curriculum with two distinct valid secrets, checked by `decide`.
+- **Monotonicity is needed:** `reset_secret_iff`, `reset_trivial_secret`. If per-port erase steps are free, every reachable key is inverted by a fixed linear-time map, and the reachable keys are exactly the subsets of the union. This holds only for free erasures. Erasures that are public curriculum steps are not formalised.
+- **The silence guard is needed:** `unguarded_order_free`, `unguarded_no_secret`. Without the guard the final state is the union of the curriculum whatever the order, so no secret exists.
+
+## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
+
+All recovered histories were re-simulated and verified. The curriculum was always published sorted.
+
+- **B. No guard ("write unless saturated"):** g_p = min(C, number of lessons containing p) for every order, so there is no secret. SAT needs 0 conflicts up to n = 960.
+- **C. Guard plus per-port saturation:**
+
+| (t, C) | Regime | Median conflicts | Scaling |
+|---|---|---|---|
+| (1, 1) | t ≤ C | 648k at n = 180, c = 4 | ×1.8–5.2 per +30 ports |
+| (2, 2) | t ≤ C | 801k at n = 150 (c = 3), censored at n = 180 | ×4.9–8.7 per +30 ports |
+| (3, 2) | t > C | 28k–59k at n = 360 | ~n^2–2.5 |
+| (4, 2) | t > C | ≤ 12k at n = 300 | ~n^1.2–2.3 |
+| (5, 2) | t > C | ≤ 40 at n = 300 | trivial |
+| (2, 1) | t > C | 28–145 at n = 180 | flat |
+
+  Every row is fully order-dependent: 100 random orders give 100 different final states. Only the unclipped rows (t ≤ C, where every write is a whole +1 on all ports) look exponential.
+- **A. BSF with depression off (λ = 4):** still order-dependent (100/100 distinct finals at P = 160), but cheaper than with depression. Fits P^2.85, with 64k conflicts at P = 128. BSF's margin gate is in the clipping regime.
+
+**Reading.** At the sizes tested, the hardness ingredients appear to be the silence guard, monotone writes and whole, unclipped doses (t ≤ C). This connects with the partial-dose law, where a cut write signs its author. Exponential and high-degree polynomial growth cannot be told apart at n ≤ 180; the evidence is the 3–5 decade cost gap between regimes with the same order dependence.
+
+## Classification test M1: guarded laws vs depression (checked, `classification/`)
+
+The Classification Conjecture says that guarded learning laws make history recovery exponential above an overlap threshold, while other laws stay polynomial. M1 tests it with three experiments, cost measured as median CaDiCaL conflicts, with every recovered history re-simulated and verified.
+
+**Two-level guarded learner (t = 2, C = 2).** The inverse is to find lessons covering each port exactly g_p times, such that lessons that share a saturated port form a forest.
+- Its cost grows by about ×5–8 per +30 ports, as at t = 1, and is at least as high as t = 1 at the same size.
+- At c = 4: 98k conflicts at n = 150, 240k at n = 180, 755k at n = 210 (2/6 unsolved).
+- The exponential fits slightly better at c = 3–4. A power-law fit would need an exponent of 6–7.
+- **Kill test "t = 2 is polynomial": not triggered.**
+
+**Guards plus weak depression (t = 1).** A firing non-target lesson resets masked dosed ports, with probability q per port.
+
+| q | Median conflicts | Fit |
+|---|---|---|
+| 0 (control, same instances) | 786k at n = 180, ≥ 2M at n = 240 | exponential preferred |
+| 0.2 | 1.4k at n = 240, 7.7k at n = 960 | ~n^1.7 |
+
+- **Depression destroys hardness even with the guards in place,** so the kill test "guards plus depression stay exponential" is not triggered.
+- **Monotone (forward-only) writes are a necessary ingredient.** That is consistent with the polynomial BSF control, which has depression.
+- **Untested:** the half "unguarded but monotone laws are easy" has no control yet. It needs BSF with depression off, or a cell that writes whether or not it fires.
+
+**BSF control scaled to P = 80** (λ = 4).
+- Power law P^3.04 (R² 0.978) against exponential (R² 0.896).
+- Still polynomial-preferred, with a growing hard tail. P = 96–128 could not be reached.
+
+**Methodological warning.** If lessons are numbered in lived order, CaDiCaL's default choices replay the true greedy order, with 0 conflicts at every size. Every SAT-cost measurement must publish the curriculum in an order unrelated to the lived order (sorted or shuffled). The leaky run is kept as `classification/exp1_leaky_order.jsonl`.
+
+**Verdict.** The conjecture survives M1. The hardness ingredients look like guards plus monotone writes. Telling an exponential apart from a high-degree polynomial needs larger n.
+
+## Stress test of the natural key: c = 4–5 survive, c = 3 is exposed (checked, `natural/lsa-stress/`)
+
+Natural greedy ensemble, c = k/n ∈ {3, 4, 4.5, 5}, n up to 1,500–2,000.
+
+**Survey propagation with decimation.**
+- **SP collapses to BP** on the useful fixed point (all variables frozen).
+- **Complexity Σ per port of W:**
+
+| c | Σ per port of W |
+|---|---|
+| 3 | −0.04 to −0.09 |
+| 4 | +0.03 to +0.05 |
+| 4.5 | +0.05 to +0.08 |
+| 5 | +0.10 to +0.13 |
+
+  A positive Σ means exponentially many isolated, frozen solution clusters, the classical hard phase.
+- **Decimation:**
+  - c = 4 and 4.5: 0 of 72 instances solved at n ≥ 120;
+  - c = 5: 0 solved at n ≥ 300;
+  - c = 3: BP/SP lands exactly on P for about 8–17% of keys, still seen at n = 1,500. **c = 3 is exposed.**
+
+**Low-degree features** (24 local features, logistic regression and gradient boosting, n = 60 to 960).
+- **Test AUC for "triple ∈ P" is flat in n:**
+
+| c | Logistic regression | BP marginal |
+|---|---|---|
+| 3 | 0.77 | 0.85 |
+| 4 | 0.705 | 0.725 |
+| 4.5 | 0.69 | 0.70 |
+| 5 | 0.67 | 0.68 |
+
+- **Most of the signal is port degree inside W:** 0.65–0.68 on its own. Richer features add only 0.02–0.03.
+- **Recovery is weak:** taking the top |P| triples recovers 23–30% of P, against base rates of 9–12%.
+
+**Real keys against a planted null.**
+- **What is detectable:** real keys can be told apart from a null in which all other triples meet W and the count inside W is matched. The AUC rises from 0.67–0.74 at n = 120 to 0.97–0.99 at n = 1,920, and the effect grows like √n.
+- **Cause:** greedy covers high-degree ports preferentially, so fewer outside triples meet W in exactly one port, and there are about 2% more triples inside W per port.
+- **What it means:** the full natural key is not a quiet planting, and a reduction must use a degree-corrected null. The signal is global and has given no gain for recovery so far.
+
+## Plurality: one public key, many valid secrets, no second lived secret (checked, `natural/plurality/`)
+
+Natural greedy key: a random curriculum of k = c·n triples, a random order, greedy maximal packing P, and W = ∪P.
+
+**Theorem: every exact cover of W can be reached by greedy.** P is maximal, so every curriculum triple meets W. It therefore meets some triple of any exact cover P′ of W, which makes P′ a maximal packing. Living the triples of P′ first then makes greedy produce P′. As a check, all 66,063 enumerated covers are maximal packings.
+
+**Measured results.**
+- **W has many exact covers.**
+  - At c = 3, W usually has a single cover; at c = 3.5 it is about half and half.
+  - At c ≥ 4, W has more than one cover in almost every instance, up to n = 180. Examples: 20/20 at n = 90, with a median of about 7,000 covers at c = 4.5; 60/60 at n = 120, where most instances reach the 1,000-cover cap.
+  - At n ≥ 240 no solver finds even one cover within 20–30 s, so plurality there is inferred from the trend, not measured.
+- **Re-living almost never gives back the same W.** The probability falls like about e^(−0.38n): roughly 10⁻² at n = 12 and 10⁻⁶ at n = 45, with 0 hits in 2.04 million re-lives at n ≥ 60. When W does come back (small n only), the secret differs 70–98 % of the time.
+- **Knowing P does not help find a second cover.**
+  - The nearest other cover differs in about 50–70 % of P's triples, e.g. median 56–68 triples at n = 240–300.
+  - Finding a second cover given P takes as long as finding any cover from scratch.
+  - At n ≥ 240 and c ≥ 3.5 both searches time out.
+
+**What this means for the key.**
+- **What holds: ambiguity.** For c ≥ 4, the public key does not determine which secret was lived.
+- **What fails: "many lived secrets".** A second secret cannot be obtained by living again, so a group key or key rotation by re-living is ruled out.
+- **The holder has no shortcut.** A second secret is as hard to find for the holder as breaking the key is for an attacker.
+
+## The learned key is exactly as hard to break as Goldreich's function is to invert (Lean, `lean/GoldKey.lean`)
+
+**Setting.**
+- Public key: the wiring S, the predicate P and the learned state post(f(x)).
+- Secret key: an admissible lived history containing E that ends at that state.
+
+**Proved theorems.**
+- `key_gives_preimage`: any secret key gives a preimage of y.
+- `preimage_gives_key`: any preimage gives a key, its honest life.
+- `key_exists_iff`: a public state has a secret key iff it is the image of some input.
+- `public_key_inj`: the public state determines y and nothing else.
+- `honest_length`: the honest key has 2n + 1 lessons.
+
+The proofs have no `sorry` and depend only on the axioms propext, Classical.choice and Quot.sound. They hold for every n, m, S, P with every output reading at least two distinct inputs, so the standard XOR-AND predicate is allowed.
+
+**Audit.**
+- On keygen's distribution the reduction is tight in both directions.
+- Both conversion maps run in linear time.
+- The model is the atomic one with cap 1.
+- Grade: major as a learning-theory result. As cryptography it is neat, but not new, because any one-way function already gives identification and signatures.
+
+**Not covered: the natural random key.** That is the key from a random curriculum and greedy packing. Covering it is the next target.
+
+## Partial doses: the present notarises the past (audited, paper)
+
+Question: do partial doses, where the cell's own present cuts an ERROR section, make key recovery harder?
+Answer: no. They make it easier.
+
+- **A cut write is signed.** Every port written by a lesson that is cut gets the same fractional part, fixed by one arrival gap. Ports that share a fraction share an author, so each cut triple of P can be read straight off the analog state.
+- **The leak compounds.** Labelled triples are fixed, and propagation shrinks what is left of the exact cover. Even a few labels break the isolated-cluster structure that makes c = 4 to 5 hard.
+- **Order leaks too.** A fraction encodes a gap between two lessons, which is a partial-order constraint.
+
+**Law.** Authorship erasure needs anonymous writes: every author leaves an identical whole dose. Quantisation into whole doses is what keeps the past plural and private, and wherever the present cuts a write, it re-signs that write.
+
+**Design rule for K1.**
+- Use the atomic, integral variant. The public key is integer data only (curriculum plus W).
+- A physical device must guarantee that no write is ever cut, by using a refractory entry and delayed delivery.
+- The device must never be open to analog readout.
+
+**Kill test, not run yet.** In the timed simulator:
+- measure the fraction of cut lessons;
+- check that attribution from fractional parts has an AUC of about 1;
+- show that the quantised interface brings the cut rate to 0.
+
+## Control: a standard stop-learning synapse (Brader-Senn-Fusi type) is not one-way (checked, `bsf-comparison/`)
+
+We ran the same inverse problem ("given the initial and final states, find an order that reproduces the final state") on a standard stop-learning network. It has binary synapses, potentiation or depression gated by a margin δ, and patterns with exactly 10 active inputs. The rule is the discrete form of the Brader, Senn & Fusi 2007 rule, taken from memory and not checked against the paper.
+
+- **The final state depends on order.** This holds for 100% of instances once the overlap λ = mP/N ≥ 1, and still holds at convergence. Depression turns the network into a recency palimpsest.
+- **Recovery gets harder with overlap.** At equal size, cost is about 20× higher at λ ≥ 3 than at λ = 0.25. The effect then levels off.
+- **The cost grows polynomially, not exponentially.** CaDiCaL conflicts grow like P^3.2–3.6, measured up to P = 64 patterns. The power law fits better than an exponential at every overlap, and there is no sharp transition. The only hint of a hard tail is 2 failures out of 7 instances at λ = 4, P = 64.
+- **The inverse is very degenerate.** Many orders reproduce the same final state, and the solver almost never returns the true order.
+
+**Reading.** Making the past costly to recover is generic. Making it exponential and authorship-erasing is not, at least at these sizes. That stronger behaviour comes from the kernel-R guards: a cell writes only while silent, stops on success, and writes whole doses. The control suggests the one-way behaviour belongs to the kernel-R law rather than to stop-learning in general, but larger BSF sizes could still turn exponential, so this is not settled.
+
+## Ideas tested and killed (and why)
+
+| Idea | Killer |
+|---|---|
+| Remainder ρ as a key | A timed teacher steers it; latency reads it. |
+| Inexpressible subspace as a computational key | Its security is physical only. |
+| Twins that resemble each other (shared remainder, native cell) | A positive secrecy rate needs an eavesdropper coarser than about 0.05 pulse-width. At fine timing, a perfect nominal cell beats the imperfect twins. |
+| Twins that tune to each other (sum public, difference secret) | Speed-up-only learning moves the meeting point to the fastest cell; the transient leaks. Prior art: KLJN. |
+| Write-side no-cloning by the room budget | An emulator needs no room; physical constants are measurable. |
+| SIMPL-style speed advantage | An analog emulator with trims. |
+| Two-device relation secret | Use implies computability; it is just secret sharing. |
+| Native 0+ fragility | Criticality exists only during a lesson; storage is static at rest. |
+| Reverberating 0+ ring | EM sensing; thermal noise dilemma. |
+| Verify the history (remainder field) | Copying copies the field. |
+| Chaos read/write asymmetry | Synchronisation and OGY control. |
+| Moving-state bound | Tracking plus tolerance. |
+| Barrier seal | Engineering only. |
+| Thermodynamic and causal floor on the present | A cost, not a floor; the emulator escapes. |
+| Learning-consumed strong PUF (body certification) | Mismatch carries no entropy (full-dose identities); history gives only a few bits per cell, below the interface budget. |
+| "Identity = history" as a key; exact twins sharing a secret order | Twins need a dealer or a common source; per cell, B > H makes the state readable; after E only f(x) remains. |
+| Storage as the integral of a gated current; living tissue as a seal; one-time memory plus OWF manufacture | Other physical write paths exist (FIB, e-beam, UV; glutamate uncaging); the verifiable state is public; an emulator never touches the original. |
+
+General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.
+
+## Interface built from the learning law (checked, `interface/`)
+
+The trusted arbiter is removed in the atomic model.
+
+**Design.** Every line and preset is public and identical on every device. All cells are capped (C = 1).
+- One external line per lesson, plus a hardwired line L_E.
+- Capped OR gates feed the gadget's lines.
+- Five copies of a capped "two or more lines" detector (θ = 2).
+- Every writable cell has garble ports from these detectors, with total garble gain ≥ θ.
+
+**What the design achieves.**
+- Any lesson with two or more lines is a no-op: every pulsed writable cell fires, so nothing writes. A static per-cell check shows this holds in every state, not only in reached states.
+- Rules "one lesson per read" and "only these lessons" therefore become unreachable violations.
+- "E only after two presentations" cannot be enforced by a monotone, inhibition-free law. But an early E is always publicly detectable, through the gadget's own 01/10 readout check. An optional tamper-bit latch makes it explicit.
+
+**Exhaustive BFS over all 2^(2n+1) − 1 subsets of lines, in every order, for n = 3, 4, 5 and m = 1, 2.**
+- Every final is either exactly s(f(x)), where x is set by the first-lived lesson of each pair, or fails the public check.
+- 0 violations and 0 leaking multi-line lessons.
+- Every x is reachable, and the state still depends only on f(x).
+- Control without protection, n = 3: 8 and 24 wrong-x histories land on valid finals.
+
+**Timed caveat.** The timed version needs four additions with known delay and jitter bounds:
+- refractory entry cells;
+- a detector window covering interaction plus writing;
+- delayed delivery of data behind the garble;
+- refractory gadget cells.
+
+These must exclude partial doses. This has not been simulated.
+
+## Open
+- **The timed native cell:** partial doses must be excluded. Otherwise the inverse problem becomes a linear programme.
+- **Scale:** n ≥ 1,500; algebraic attacks.
+- **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would remove this assumption.
+
+## Files
+
+| Folder | Contents |
+|---|---|
+| `lean/` | Goldreich gadget proof. `OrderNecessity.lean` is an unchanged copy from kernel-R. `build.sh` expects kernel-R's pinned `proof/lean` package; adjust the paths inside. |
+| `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations. |
+| `hardness/` | Planted generator and attacks: CDCL, Algorithm X, local search, BP, MILP, leak test, X3C equivalence. Plus raw logs. |
+| `quietness/` | Quietness test, survey propagation, basin test, and their logs. |
+| `one-time-memory/` | Learning-law one-time memories: atomic, analog, dual-rail, spike-level searches. |
+| `timed-presents/` | Cell-local presents: shield attack, synchronisation, learning-proportional presents. |
+| `keys/` | Twin-cell experiments (abstraction and native R engine) and the inexpressible-subspace search. |
+
+**Running the scripts.**
+- Scripts that use the kernel-R model (`closure.py`, or the native engine in `archive/reciprocal/experiments/reciprocal/`) look for kernel-R in the `KERNEL_R` environment variable. By default they look for a `kernel-R` checkout next to this repository.
+- Run each script from its own folder, e.g. `cd hardness && python3 x3c.py 1 200`.
+- Lean: `cd lean && KERNEL_R=/path/to/kernel-R ./build.sh OrderGoldreich && ./build.sh GoldAudit`.

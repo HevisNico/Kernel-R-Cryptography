@@ -1,0 +1,116 @@
+# Roadmap: from a learned key to a key resting on a standard assumption
+
+This plan came out of a two-round review from three angles: first principles, the literature, and intuition. The three converged on one plan. Each milestone below has a kill test, and a failure stops the line it belongs to.
+
+## Consensus findings
+- **Clone barrier.** Any classical law whose state can be read and rewritten at its working precision can be cloned. So "no-cloning as a law" is dead, and security must come from complexity, not substrate.
+- **Locality lemma.** If a port's dose depends only on that port's own state, the final state depends only on write counts, not order. A residue that carries order must read shared cell state, so it tags every port written by the same lesson, as partial doses do.
+- **No reduction to LWR.** LWR (learning with rounding) needs a public matrix, outputs linear over Z_q and wrap-around arithmetic. Here the matrix is the secret P and the cap saturates.
+- **"Swallow, never cut" adds no hardness.** The attacker only needs some consistent history, and swallowing gives them more freedom. It is still useful as the cut-free interface mechanism.
+- **Interface model where every read writes.** This is essentially stateful tamper-proof hardware, where Goyal et al. (TCC'10) already obtain one-time memories and one-time programs. So it is a model result. The one new twist is Lamport keys made of lived packings.
+- **Classification conjecture.** The claim is that guarded laws are one-way above c*(t, C), while unguarded laws stay polynomial; the BSF control supports the unguarded half. It must be stated against restricted algorithms (low-degree, SQ, SoS), not as a theorem implying P ≠ NP. It belongs to the planted-CSP / Goldreich family; prior art includes Applebaum, Feldman–Perkins–Vempala, Allen–O'Donnell–Witmer and Kothari–Mori–O'Donnell–Witmer.
+
+## Milestones
+
+**M0. Does the asset survive?**
+- Tests:
+  - opacity;
+  - degree-≤6 low-degree statistics;
+  - BP and SP that use the boundary lessons (lessons partly inside W);
+  - hidden entropy of P given W at n ≤ 40;
+  - a full solve at n = 360, c = 4.
+- Kill if any distinguishing AUC grows toward 1 with n, or if n = 360 at c = 4 solves in under 10^6 conflicts. Either ends the main route.
+
+**M1. Classification tests.**
+- Tests:
+  - the natural learner at t = 2, C = 2 under SAT scaling;
+  - guards plus weak depression (q = 0.2);
+  - the BSF control scaled up.
+- Kill if t = 2 is polynomial, or if guards plus depression stay exponential (that would mean the guards are not the cause).
+
+**M2. Theory.**
+- Work:
+  - Lean necessity lemma: each guard is needed, and unguarded laws are easy;
+  - a second-moment plurality threshold above c*;
+  - an overlap-gap analysis.
+- Kill if the second moment fails, i.e. plurality is not proved.
+
+**M3. Reduction to a standard assumption. Time-boxed.**
+- Work: attempt a reduction from planted 1-in-k SAT, or from Goldreich's function, to the greedy-learner ensemble. Alternatives:
+  - prove that OWF exist iff the natural learner ensemble is hard on average;
+  - public-key encryption that uses disjointness of P non-linearly (linear schemes are dead).
+- Kill: the time box expires with no reduction.
+
+**M4. Residues as hardness, inside the interface model.**
+- Tests:
+  - order-invariance check;
+  - information per port;
+  - LLL at n ≤ 100.
+- Gated on M1 (needs t > 1).
+
+**M5. Device safety.**
+- Test: in the timed simulator, measure cut rate and fractional-attribution AUC; the quantised interface must bring cuts to 0.
+
+**M6 (optional). One-shot signature in the interface model.**
+- Work: Lamport keys stored in the learning one-time memory, with lived-packing keys. Exhaustive interface search on a 2–4-bit token, then a Lean proof.
+
+## Outcomes
+- M0–M2 passing: a learning-native one-way relation, with authorship erasure proved and the dependence on kernel-R's guards shown.
+- M3 passing in addition: the natural learned key rests on a recognised hardness assumption.
+- Already done for the designed-curriculum key: `lean/GoldKey.lean` proves that breaking it is exactly inverting Goldreich's function.
+
+---
+
+# Second route: the lived commitment (review rounds 3–4)
+
+The first route has been written up in `PAPER.md`. A second two-round review from the same three angles converged on a new target.
+
+## Target
+- **Committing.** Commit by living: run the guarded learner on a public, unplanted random curriculum and publish the state W. The curriculum must come from the receiver or a common random string, otherwise the committer can plant a switch.
+- **Opening.** Open by revealing the lived packing P.
+- **Collision.** A collision is two lives with the same W, i.e. a *switch*: two disjoint families that are exact covers of the same port set. Over the integers this is a {−1, 0, 1} vector in the kernel of the incidence matrix, with one + and one − at each touched port.
+- **Binding** needs switches to be hard to find on a random curriculum, which is collision resistance of a compressing relation.
+- **Hiding** needs plurality in min-entropy form: H∞(P | W) ≥ αn under the greedy order distribution.
+
+**Classical position.** This is a Halevi–Micali-type commitment, statistically hiding and computationally binding, with the learning law as the hash. Statistical hiding is not known from one-way functions alone without many rounds (Haitner et al.).
+
+**What the review settled.**
+- **Switch size.** A union-bound first moment gives a smallest switch of about 0.0195·n ports at c = 4 and 0.0085·n at c = 6. So collisions are linear-size and short alternating cycles are not an attack.
+- **A GF(2) collision is easy,** so all hardness rests on the integer, exactly-two-per-port constraints. Nearest relatives: SIS-type and FSB-type hashes (with Wagner and linearization attacks), and low-complexity CRH (Applebaum–Haramaty–Ishai–Kushilevitz–Vaikuntanathan).
+- **Dead idea: resilient Goldreich predicates from random guarded networks.** A guarded cell is a positive threshold gate, hence unate, so depth-1 readouts are never 1-resilient. Random depth-2 networks gave at most 0.07% 1-resilient readouts at k = 5 and 7, and 0 of 2,400 at k = 9. The test with gains learned by the real rule is still open.
+- **"Binding by isolation" is wrong:** binding needs collision resistance, not distance.
+
+## Milestones (each with a kill test)
+
+**B1. Binding.**
+- Attacks: CDCL scaling to n = 300; dedicated small-switch growth and dense-core search; GF(2) even covers plus repair; lattice reduction on the integer kernel; Wagner-style merging; the LP relaxation on the 2-core. Scan c ∈ [3, 8] and report the best c.
+- Kill if any attack is polynomial, or the cost drops below about 0.03 bits per port.
+
+**B2. Hiding and deniability.** Using one enumerator at n = 60–120, measure:
+- H∞(P | W) per port;
+- per-lesson marginals and the backbone fraction (lessons present in every cover);
+- the bias of a public parity of P given W.
+
+Kill if H∞/n → 0 or the backbone fraction → 1.
+
+**B3. Lean.**
+- Collision ⇔ switch.
+- Soundness of opening.
+- The first-moment bound on switch size.
+- The commitment theorem, conditional on binding and hiding.
+
+Only if B1 and B2 pass.
+
+**B4. Real rule.** Transfer to an error-gated, potentiate-only, binary-weight perceptron, as proof-of-learning or proof-of-unlearning that resists the "other history reaches the same weights" spoofing attack. Kill if forging is polynomial for the real rule.
+
+**B5. Theory.**
+- A min-entropy plurality proof, which closes the second-moment gap.
+- A reduction of binding to a recognised problem (sparse SIS, regular syndrome decoding).
+
+**Side tests.**
+- Trapdoor variant: planted-switch keys indistinguishable from random ones.
+- Fuzzy key: tolerance to partial memory (prior art: fuzzy extractors).
+
+## Outcomes
+- **B1–B4 passing:** a statistically hiding, computationally binding commitment produced by a learning law from an unplanted assumption, usable on a real mistake-driven rule.
+- **Adding B5:** hiding proved unconditionally, against unbounded and quantum adversaries, or binding tied to a recognised problem.

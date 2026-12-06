@@ -1,0 +1,660 @@
+{"n": 240, "ratio": 2.5, "rep": 0, "W": 180, "inside": 304, "P": 60, "kports": 153, "kles": 218, "kcomp": 153, "sat": true, "conf": 27, "time": 0.0}
+{"n": 240, "ratio": 2.5, "rep": 1, "W": 168, "inside": 248, "P": 56, "kports": 129, "kles": 163, "kcomp": 129, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.5, "rep": 2, "W": 186, "inside": 324, "P": 62, "kports": 168, "kles": 274, "kcomp": 168, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.5, "rep": 3, "W": 177, "inside": 286, "P": 59, "kports": 162, "kles": 245, "kcomp": 162, "sat": true, "conf": 2, "time": 0.0}
+{"n": 240, "ratio": 2.5, "rep": 5, "W": 168, "inside": 263, "P": 56, "kports": 141, "kles": 195, "kcomp": 141, "sat": true, "conf": 10, "time": 0.0}
+{"n": 240, "ratio": 2.75, "rep": 1, "W": 183, "inside": 342, "P": 61, "kports": 180, "kles": 329, "kcomp": 180, "sat": true, "conf": 201, "time": 0.0}
+{"n": 240, "ratio": 2.5, "rep": 4, "W": 183, "inside": 318, "P": 61, "kports": 156, "kles": 232, "kcomp": 156, "sat": true, "conf": 12, "time": 0.03}
+{"n": 240, "ratio": 2.75, "rep": 2, "W": 174, "inside": 298, "P": 58, "kports": 159, "kles": 241, "kcomp": 159, "sat": true, "conf": 10, "time": 0.0}
+{"n": 240, "ratio": 2.75, "rep": 4, "W": 183, "inside": 333, "P": 61, "kports": 174, "kles": 301, "kcomp": 174, "sat": true, "conf": 175, "time": 0.0}
+{"n": 240, "ratio": 2.75, "rep": 3, "W": 180, "inside": 331, "P": 60, "kports": 165, "kles": 273, "kcomp": 165, "sat": true, "conf": 137, "time": 0.02}
+{"n": 240, "ratio": 2.75, "rep": 5, "W": 174, "inside": 304, "P": 58, "kports": 162, "kles": 270, "kcomp": 162, "sat": true, "conf": 71, "time": 0.0}
+{"n": 240, "ratio": 3.0, "rep": 1, "W": 180, "inside": 327, "P": 60, "kports": 180, "kles": 327, "kcomp": 180, "sat": true, "conf": 236, "time": 0.0}
+{"n": 240, "ratio": 3.0, "rep": 0, "W": 174, "inside": 328, "P": 58, "kports": 171, "kles": 317, "kcomp": 171, "sat": true, "conf": 1222, "time": 0.08}
+{"n": 240, "ratio": 3.0, "rep": 4, "W": 183, "inside": 361, "P": 61, "kports": 165, "kles": 289, "kcomp": 165, "sat": true, "conf": 293, "time": 0.02}
+{"n": 240, "ratio": 3.0, "rep": 3, "W": 186, "inside": 363, "P": 62, "kports": 183, "kles": 354, "kcomp": 183, "sat": true, "conf": 4637, "time": 0.37}
+{"n": 240, "ratio": 2.75, "rep": 0, "W": 192, "inside": 370, "P": 64, "kports": 183, "kles": 342, "kcomp": 183, "sat": true, "conf": 14508, "time": 1.2}
+{"n": 240, "ratio": 3.0, "rep": 2, "W": 189, "inside": 401, "P": 63, "kports": 186, "kles": 382, "kcomp": 186, "sat": true, "conf": 38239, "time": 4.54}
+{"n": 240, "ratio": 3.25, "rep": 2, "W": 186, "inside": 396, "P": 62, "kports": 183, "kles": 384, "kcomp": 183, "sat": true, "conf": 9870, "time": 1.0}
+{"n": 240, "ratio": 3.0, "rep": 5, "W": 189, "inside": 394, "P": 63, "kports": 189, "kles": 394, "kcomp": 189, "sat": true, "conf": 160768, "time": 27.91}
+{"n": 240, "ratio": 3.25, "rep": 0, "W": 192, "inside": 425, "P": 64, "kports": 192, "kles": 425, "kcomp": 192, "sat": null, "conf": 300001, "time": 53.43}
+{"n": 240, "ratio": 3.25, "rep": 1, "W": 189, "inside": 433, "P": 63, "kports": 186, "kles": 420, "kcomp": 186, "sat": null, "conf": 300001, "time": 53.61}
+{"n": 240, "ratio": 3.25, "rep": 3, "W": 189, "inside": 433, "P": 63, "kports": 189, "kles": 433, "kcomp": 189, "sat": null, "conf": 400009, "time": 68.8}
+{"n": 240, "ratio": 3.25, "rep": 4, "W": 183, "inside": 402, "P": 61, "kports": 177, "kles": 385, "kcomp": 177, "sat": null, "conf": 300002, "time": 55.65}
+{"n": 240, "ratio": 3.25, "rep": 5, "W": 189, "inside": 443, "P": 63, "kports": 189, "kles": 443, "kcomp": 189, "sat": null, "conf": 300002, "time": 51.79}
+{"n": 240, "ratio": 3.5, "rep": 0, "W": 183, "inside": 423, "P": 61, "kports": 183, "kles": 423, "kcomp": 183, "sat": null, "conf": 300001, "time": 51.35}
+{"n": 240, "ratio": 3.5, "rep": 1, "W": 183, "inside": 437, "P": 61, "kports": 183, "kles": 437, "kcomp": 183, "sat": null, "conf": 300003, "time": 50.87}
+{"n": 240, "ratio": 3.5, "rep": 2, "W": 189, "inside": 449, "P": 63, "kports": 189, "kles": 449, "kcomp": 189, "sat": null, "conf": 400008, "time": 65.38}
+{"n": 240, "ratio": 3.5, "rep": 3, "W": 192, "inside": 472, "P": 64, "kports": 192, "kles": 472, "kcomp": 192, "sat": null, "conf": 400000, "time": 61.03}
+{"n": 240, "ratio": 3.5, "rep": 4, "W": 183, "inside": 427, "P": 61, "kports": 183, "kles": 427, "kcomp": 183, "sat": null, "conf": 400006, "time": 62.17}
+{"n": 240, "ratio": 3.5, "rep": 5, "W": 192, "inside": 475, "P": 64, "kports": 192, "kles": 475, "kcomp": 192, "sat": null, "conf": 400004, "time": 66.48}
+{"n": 240, "ratio": 3.75, "rep": 0, "W": 189, "inside": 494, "P": 63, "kports": 186, "kles": 476, "kcomp": 186, "sat": null, "conf": 400002, "time": 59.11}
+{"n": 240, "ratio": 3.75, "rep": 1, "W": 189, "inside": 455, "P": 63, "kports": 189, "kles": 455, "kcomp": 189, "sat": true, "conf": 307680, "time": 45.09}
+{"n": 240, "ratio": 3.75, "rep": 2, "W": 189, "inside": 501, "P": 63, "kports": 189, "kles": 501, "kcomp": 189, "sat": null, "conf": 400001, "time": 59.36}
+{"n": 240, "ratio": 3.75, "rep": 3, "W": 189, "inside": 491, "P": 63, "kports": 189, "kles": 491, "kcomp": 189, "sat": null, "conf": 400005, "time": 69.06}
+{"n": 240, "ratio": 3.75, "rep": 5, "W": 183, "inside": 428, "P": 61, "kports": 180, "kles": 422, "kcomp": 180, "sat": null, "conf": 300002, "time": 51.43}
+{"n": 240, "ratio": 3.75, "rep": 4, "W": 204, "inside": 571, "P": 68, "kports": 204, "kles": 571, "kcomp": 204, "sat": null, "conf": 400001, "time": 65.21}
+{"n": 240, "ratio": 4.0, "rep": 0, "W": 186, "inside": 489, "P": 62, "kports": 186, "kles": 489, "kcomp": 186, "sat": null, "conf": 400004, "time": 71.99}
+{"n": 240, "ratio": 4.0, "rep": 1, "W": 198, "inside": 580, "P": 66, "kports": 198, "kles": 580, "kcomp": 198, "sat": null, "conf": 300001, "time": 51.58}
+{"n": 240, "ratio": 4.0, "rep": 2, "W": 189, "inside": 526, "P": 63, "kports": 189, "kles": 526, "kcomp": 189, "sat": null, "conf": 300001, "time": 57.63}
+{"n": 240, "ratio": 4.0, "rep": 3, "W": 192, "inside": 558, "P": 64, "kports": 192, "kles": 558, "kcomp": 192, "sat": null, "conf": 300002, "time": 58.29}
+{"n": 240, "ratio": 4.0, "rep": 4, "W": 192, "inside": 526, "P": 64, "kports": 192, "kles": 526, "kcomp": 192, "sat": null, "conf": 300006, "time": 65.71}
+{"n": 240, "ratio": 4.0, "rep": 5, "W": 189, "inside": 516, "P": 63, "kports": 183, "kles": 492, "kcomp": 183, "sat": null, "conf": 300000, "time": 64.02}
+{"n": 240, "ratio": 4.25, "rep": 0, "W": 180, "inside": 473, "P": 60, "kports": 180, "kles": 473, "kcomp": 180, "sat": null, "conf": 300002, "time": 65.41}
+{"n": 240, "ratio": 4.25, "rep": 1, "W": 192, "inside": 543, "P": 64, "kports": 192, "kles": 543, "kcomp": 192, "sat": null, "conf": 300006, "time": 65.57}
+{"n": 240, "ratio": 4.25, "rep": 2, "W": 192, "inside": 584, "P": 64, "kports": 192, "kles": 584, "kcomp": 192, "sat": null, "conf": 300001, "time": 67.47}
+{"n": 240, "ratio": 4.25, "rep": 3, "W": 189, "inside": 554, "P": 63, "kports": 189, "kles": 554, "kcomp": 189, "sat": null, "conf": 300002, "time": 67.74}
+{"n": 240, "ratio": 4.25, "rep": 4, "W": 192, "inside": 577, "P": 64, "kports": 192, "kles": 577, "kcomp": 192, "sat": null, "conf": 300002, "time": 67.58}
+{"n": 240, "ratio": 4.25, "rep": 5, "W": 186, "inside": 509, "P": 62, "kports": 186, "kles": 509, "kcomp": 186, "sat": null, "conf": 300002, "time": 68.65}
+{"n": 240, "ratio": 4.5, "rep": 0, "W": 195, "inside": 618, "P": 65, "kports": 195, "kles": 618, "kcomp": 195, "sat": null, "conf": 300001, "time": 67.45}
+{"n": 240, "ratio": 4.5, "rep": 1, "W": 198, "inside": 651, "P": 66, "kports": 195, "kles": 628, "kcomp": 195, "sat": null, "conf": 300003, "time": 69.58}
+{"n": 240, "ratio": 4.5, "rep": 2, "W": 198, "inside": 658, "P": 66, "kports": 198, "kles": 658, "kcomp": 198, "sat": null, "conf": 300009, "time": 73.51}
+{"n": 240, "ratio": 4.5, "rep": 3, "W": 192, "inside": 587, "P": 64, "kports": 192, "kles": 587, "kcomp": 192, "sat": null, "conf": 300003, "time": 75.52}
+{"n": 240, "ratio": 4.75, "rep": 1, "W": 189, "inside": 569, "P": 63, "kports": 189, "kles": 569, "kcomp": 189, "sat": true, "conf": 57880, "time": 9.39}
+{"n": 240, "ratio": 4.5, "rep": 4, "W": 192, "inside": 633, "P": 64, "kports": 192, "kles": 633, "kcomp": 192, "sat": null, "conf": 300002, "time": 71.86}
+{"n": 240, "ratio": 4.5, "rep": 5, "W": 198, "inside": 643, "P": 66, "kports": 198, "kles": 643, "kcomp": 198, "sat": null, "conf": 300001, "time": 69.01}
+{"n": 240, "ratio": 4.75, "rep": 0, "W": 186, "inside": 594, "P": 62, "kports": 186, "kles": 594, "kcomp": 186, "sat": null, "conf": 300005, "time": 65.74}
+{"n": 240, "ratio": 4.75, "rep": 2, "W": 201, "inside": 705, "P": 67, "kports": 201, "kles": 705, "kcomp": 201, "sat": null, "conf": 300001, "time": 67.54}
+{"n": 240, "ratio": 5.0, "rep": 1, "W": 189, "inside": 642, "P": 63, "kports": 189, "kles": 642, "kcomp": 189, "sat": null, "conf": 200000, "time": 41.31}
+{"n": 240, "ratio": 5.0, "rep": 0, "W": 201, "inside": 737, "P": 67, "kports": 201, "kles": 737, "kcomp": 201, "sat": null, "conf": 200001, "time": 45.17}
+{"n": 240, "ratio": 5.5, "rep": 0, "W": 195, "inside": 741, "P": 65, "kports": 195, "kles": 741, "kcomp": 195, "sat": null, "conf": 200001, "time": 45.65}
+{"n": 240, "ratio": 5.0, "rep": 2, "W": 201, "inside": 734, "P": 67, "kports": 201, "kles": 734, "kcomp": 201, "sat": null, "conf": 200001, "time": 46.31}
+{"n": 240, "ratio": 5.5, "rep": 1, "W": 204, "inside": 854, "P": 68, "kports": 204, "kles": 854, "kcomp": 204, "sat": null, "conf": 200003, "time": 44.95}
+{"n": 240, "ratio": 5.5, "rep": 2, "W": 192, "inside": 733, "P": 64, "kports": 192, "kles": 733, "kcomp": 192, "sat": null, "conf": 200004, "time": 42.86}
+{"n": 180, "ratio": 2.5, "rep": 0, "W": 144, "inside": 263, "P": 48, "kports": 141, "kles": 258, "kcomp": 141, "sat": true, "conf": 219, "time": 0.02}
+{"n": 180, "ratio": 2.5, "rep": 1, "W": 138, "inside": 247, "P": 46, "kports": 129, "kles": 218, "kcomp": 129, "sat": true, "conf": 50, "time": 0.0}
+{"n": 180, "ratio": 2.5, "rep": 2, "W": 126, "inside": 183, "P": 42, "kports": 108, "kles": 140, "kcomp": 108, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.5, "rep": 3, "W": 132, "inside": 214, "P": 44, "kports": 114, "kles": 152, "kcomp": 114, "sat": true, "conf": 3, "time": 0.01}
+{"n": 180, "ratio": 2.5, "rep": 4, "W": 123, "inside": 179, "P": 41, "kports": 99, "kles": 127, "kcomp": 99, "sat": true, "conf": 6, "time": 0.0}
+{"n": 180, "ratio": 2.5, "rep": 5, "W": 138, "inside": 230, "P": 46, "kports": 135, "kles": 225, "kcomp": 135, "sat": true, "conf": 20, "time": 0.0}
+{"n": 180, "ratio": 2.75, "rep": 0, "W": 153, "inside": 331, "P": 51, "kports": 153, "kles": 331, "kcomp": 153, "sat": true, "conf": 16050, "time": 2.16}
+{"n": 180, "ratio": 2.75, "rep": 1, "W": 132, "inside": 229, "P": 44, "kports": 132, "kles": 229, "kcomp": 132, "sat": true, "conf": 160, "time": 0.0}
+{"n": 180, "ratio": 2.75, "rep": 2, "W": 135, "inside": 230, "P": 45, "kports": 129, "kles": 211, "kcomp": 129, "sat": true, "conf": 48, "time": 0.0}
+{"n": 180, "ratio": 2.75, "rep": 3, "W": 135, "inside": 260, "P": 45, "kports": 132, "kles": 243, "kcomp": 132, "sat": true, "conf": 388, "time": 0.02}
+{"n": 180, "ratio": 2.75, "rep": 4, "W": 138, "inside": 264, "P": 46, "kports": 132, "kles": 246, "kcomp": 132, "sat": true, "conf": 319, "time": 0.02}
+{"n": 180, "ratio": 2.75, "rep": 5, "W": 141, "inside": 280, "P": 47, "kports": 141, "kles": 280, "kcomp": 141, "sat": true, "conf": 432, "time": 0.01}
+{"n": 180, "ratio": 3.0, "rep": 0, "W": 129, "inside": 244, "P": 43, "kports": 129, "kles": 244, "kcomp": 129, "sat": true, "conf": 49, "time": 0.0}
+{"n": 180, "ratio": 3.0, "rep": 1, "W": 135, "inside": 257, "P": 45, "kports": 132, "kles": 245, "kcomp": 132, "sat": true, "conf": 100, "time": 0.0}
+{"n": 180, "ratio": 3.0, "rep": 2, "W": 135, "inside": 255, "P": 45, "kports": 132, "kles": 250, "kcomp": 132, "sat": true, "conf": 499, "time": 0.03}
+{"n": 180, "ratio": 3.0, "rep": 3, "W": 141, "inside": 282, "P": 47, "kports": 138, "kles": 272, "kcomp": 138, "sat": true, "conf": 1139, "time": 0.08}
+{"n": 180, "ratio": 3.0, "rep": 4, "W": 138, "inside": 283, "P": 46, "kports": 135, "kles": 268, "kcomp": 135, "sat": true, "conf": 1174, "time": 0.08}
+{"n": 180, "ratio": 3.0, "rep": 5, "W": 132, "inside": 249, "P": 44, "kports": 129, "kles": 242, "kcomp": 129, "sat": true, "conf": 459, "time": 0.02}
+{"n": 240, "ratio": 6.0, "rep": 0, "W": 201, "inside": 864, "P": 67, "kports": 201, "kles": 864, "kcomp": 201, "sat": null, "conf": 200002, "time": 46.21}
+{"n": 240, "ratio": 6.0, "rep": 1, "W": 198, "inside": 870, "P": 66, "kports": 198, "kles": 870, "kcomp": 198, "sat": null, "conf": 200001, "time": 46.94}
+{"n": 180, "ratio": 3.25, "rep": 1, "W": 138, "inside": 301, "P": 46, "kports": 138, "kles": 301, "kcomp": 138, "sat": true, "conf": 13768, "time": 1.97}
+{"n": 180, "ratio": 3.25, "rep": 2, "W": 138, "inside": 302, "P": 46, "kports": 138, "kles": 302, "kcomp": 138, "sat": true, "conf": 13347, "time": 1.67}
+{"n": 180, "ratio": 3.25, "rep": 4, "W": 141, "inside": 303, "P": 47, "kports": 141, "kles": 303, "kcomp": 141, "sat": true, "conf": 6237, "time": 0.79}
+{"n": 180, "ratio": 3.25, "rep": 0, "W": 147, "inside": 350, "P": 49, "kports": 147, "kles": 350, "kcomp": 147, "sat": true, "conf": 94503, "time": 15.95}
+{"n": 180, "ratio": 3.5, "rep": 0, "W": 141, "inside": 334, "P": 47, "kports": 135, "kles": 303, "kcomp": 135, "sat": true, "conf": 60677, "time": 9.37}
+{"n": 180, "ratio": 3.25, "rep": 3, "W": 147, "inside": 354, "P": 49, "kports": 147, "kles": 354, "kcomp": 147, "sat": true, "conf": 134563, "time": 22.58}
+{"n": 180, "ratio": 3.25, "rep": 5, "W": 141, "inside": 334, "P": 47, "kports": 141, "kles": 334, "kcomp": 141, "sat": true, "conf": 161501, "time": 30.22}
+{"n": 240, "ratio": 6.0, "rep": 2, "W": 192, "inside": 791, "P": 64, "kports": 192, "kles": 791, "kcomp": 192, "sat": null, "conf": 200000, "time": 44.84}
+{"n": 180, "ratio": 3.5, "rep": 1, "W": 144, "inside": 345, "P": 48, "kports": 138, "kles": 316, "kcomp": 138, "sat": true, "conf": 100346, "time": 16.18}
+{"n": 180, "ratio": 3.5, "rep": 4, "W": 135, "inside": 301, "P": 45, "kports": 135, "kles": 301, "kcomp": 135, "sat": true, "conf": 15617, "time": 1.62}
+{"n": 180, "ratio": 3.5, "rep": 5, "W": 138, "inside": 300, "P": 46, "kports": 132, "kles": 273, "kcomp": 132, "sat": true, "conf": 13221, "time": 1.38}
+{"n": 180, "ratio": 3.5, "rep": 3, "W": 138, "inside": 325, "P": 46, "kports": 138, "kles": 325, "kcomp": 138, "sat": true, "conf": 71994, "time": 10.56}
+{"n": 180, "ratio": 3.75, "rep": 2, "W": 144, "inside": 383, "P": 48, "kports": 144, "kles": 383, "kcomp": 144, "sat": true, "conf": 56124, "time": 8.74}
+{"n": 180, "ratio": 3.5, "rep": 2, "W": 144, "inside": 354, "P": 48, "kports": 141, "kles": 338, "kcomp": 141, "sat": true, "conf": 196339, "time": 36.96}
+{"n": 180, "ratio": 3.75, "rep": 1, "W": 144, "inside": 375, "P": 48, "kports": 144, "kles": 375, "kcomp": 144, "sat": true, "conf": 159608, "time": 29.94}
+{"n": 180, "ratio": 3.75, "rep": 5, "W": 138, "inside": 344, "P": 46, "kports": 138, "kles": 344, "kcomp": 138, "sat": true, "conf": 52535, "time": 7.87}
+{"n": 180, "ratio": 4.0, "rep": 0, "W": 138, "inside": 369, "P": 46, "kports": 135, "kles": 356, "kcomp": 135, "sat": true, "conf": 2057, "time": 0.2}
+{"n": 180, "ratio": 4.0, "rep": 1, "W": 138, "inside": 344, "P": 46, "kports": 138, "kles": 344, "kcomp": 138, "sat": true, "conf": 62347, "time": 9.65}
+{"n": 180, "ratio": 3.75, "rep": 4, "W": 150, "inside": 418, "P": 50, "kports": 150, "kles": 418, "kcomp": 150, "sat": true, "conf": 216956, "time": 41.52}
+{"n": 180, "ratio": 3.75, "rep": 0, "W": 150, "inside": 411, "P": 50, "kports": 150, "kles": 411, "kcomp": 150, "sat": null, "conf": 300001, "time": 63.55}
+{"n": 180, "ratio": 3.75, "rep": 3, "W": 141, "inside": 367, "P": 47, "kports": 138, "kles": 359, "kcomp": 138, "sat": null, "conf": 300001, "time": 62.26}
+{"n": 180, "ratio": 4.0, "rep": 2, "W": 147, "inside": 414, "P": 49, "kports": 147, "kles": 414, "kcomp": 147, "sat": null, "conf": 300004, "time": 60.08}
+{"n": 180, "ratio": 4.0, "rep": 3, "W": 141, "inside": 376, "P": 47, "kports": 141, "kles": 376, "kcomp": 141, "sat": null, "conf": 300001, "time": 58.71}
+{"n": 180, "ratio": 4.0, "rep": 4, "W": 141, "inside": 374, "P": 47, "kports": 141, "kles": 374, "kcomp": 141, "sat": null, "conf": 300000, "time": 61.69}
+{"n": 180, "ratio": 4.25, "rep": 0, "W": 138, "inside": 369, "P": 46, "kports": 138, "kles": 369, "kcomp": 138, "sat": true, "conf": 145388, "time": 23.44}
+{"n": 180, "ratio": 4.0, "rep": 5, "W": 144, "inside": 407, "P": 48, "kports": 141, "kles": 396, "kcomp": 141, "sat": null, "conf": 300003, "time": 58.63}
+{"n": 180, "ratio": 4.25, "rep": 4, "W": 138, "inside": 384, "P": 46, "kports": 138, "kles": 384, "kcomp": 138, "sat": true, "conf": 114930, "time": 20.31}
+{"n": 180, "ratio": 4.25, "rep": 1, "W": 147, "inside": 443, "P": 49, "kports": 147, "kles": 443, "kcomp": 147, "sat": null, "conf": 200002, "time": 40.86}
+{"n": 180, "ratio": 4.25, "rep": 2, "W": 147, "inside": 440, "P": 49, "kports": 147, "kles": 440, "kcomp": 147, "sat": null, "conf": 200003, "time": 40.55}
+{"n": 180, "ratio": 4.25, "rep": 3, "W": 150, "inside": 489, "P": 50, "kports": 150, "kles": 489, "kcomp": 150, "sat": null, "conf": 300005, "time": 62.07}
+{"n": 180, "ratio": 4.5, "rep": 2, "W": 147, "inside": 459, "P": 49, "kports": 147, "kles": 459, "kcomp": 147, "sat": true, "conf": 107449, "time": 17.85}
+{"n": 180, "ratio": 4.25, "rep": 5, "W": 147, "inside": 444, "P": 49, "kports": 147, "kles": 444, "kcomp": 147, "sat": null, "conf": 300001, "time": 62.92}
+{"n": 180, "ratio": 4.5, "rep": 0, "W": 156, "inside": 560, "P": 52, "kports": 156, "kles": 560, "kcomp": 156, "sat": null, "conf": 300002, "time": 59.54}
+{"n": 180, "ratio": 4.5, "rep": 1, "W": 144, "inside": 439, "P": 48, "kports": 144, "kles": 439, "kcomp": 144, "sat": null, "conf": 300006, "time": 59.38}
+{"n": 180, "ratio": 4.5, "rep": 5, "W": 147, "inside": 477, "P": 49, "kports": 147, "kles": 477, "kcomp": 147, "sat": true, "conf": 61170, "time": 11.28}
+{"n": 180, "ratio": 4.75, "rep": 1, "W": 138, "inside": 397, "P": 46, "kports": 138, "kles": 397, "kcomp": 138, "sat": true, "conf": 43004, "time": 6.26}
+{"n": 180, "ratio": 4.5, "rep": 3, "W": 138, "inside": 396, "P": 46, "kports": 138, "kles": 396, "kcomp": 138, "sat": true, "conf": 259322, "time": 46.93}
+{"n": 180, "ratio": 4.75, "rep": 2, "W": 150, "inside": 516, "P": 50, "kports": 150, "kles": 516, "kcomp": 150, "sat": true, "conf": 158758, "time": 31.48}
+{"n": 180, "ratio": 4.5, "rep": 4, "W": 156, "inside": 565, "P": 52, "kports": 156, "kles": 565, "kcomp": 156, "sat": null, "conf": 300002, "time": 59.91}
+{"n": 180, "ratio": 4.75, "rep": 0, "W": 147, "inside": 494, "P": 49, "kports": 147, "kles": 494, "kcomp": 147, "sat": null, "conf": 300002, "time": 56.06}
+{"n": 180, "ratio": 4.75, "rep": 5, "W": 144, "inside": 472, "P": 48, "kports": 144, "kles": 472, "kcomp": 144, "sat": true, "conf": 42097, "time": 6.37}
+{"n": 180, "ratio": 5.0, "rep": 1, "W": 150, "inside": 540, "P": 50, "kports": 150, "kles": 540, "kcomp": 150, "sat": true, "conf": 44228, "time": 8.58}
+{"n": 180, "ratio": 5.0, "rep": 2, "W": 144, "inside": 513, "P": 48, "kports": 144, "kles": 513, "kcomp": 144, "sat": true, "conf": 25981, "time": 4.46}
+{"n": 180, "ratio": 4.75, "rep": 3, "W": 150, "inside": 517, "P": 50, "kports": 150, "kles": 517, "kcomp": 150, "sat": null, "conf": 300000, "time": 60.12}
+{"n": 180, "ratio": 5.0, "rep": 3, "W": 141, "inside": 445, "P": 47, "kports": 141, "kles": 445, "kcomp": 141, "sat": true, "conf": 131930, "time": 23.28}
+{"n": 180, "ratio": 5.0, "rep": 0, "W": 150, "inside": 546, "P": 50, "kports": 150, "kles": 546, "kcomp": 150, "sat": null, "conf": 200000, "time": 40.03}
+{"n": 180, "ratio": 4.75, "rep": 4, "W": 144, "inside": 452, "P": 48, "kports": 144, "kles": 452, "kcomp": 144, "sat": null, "conf": 300001, "time": 60.07}
+{"n": 180, "ratio": 5.0, "rep": 5, "W": 147, "inside": 509, "P": 49, "kports": 147, "kles": 509, "kcomp": 147, "sat": true, "conf": 108340, "time": 18.71}
+{"n": 180, "ratio": 5.25, "rep": 2, "W": 150, "inside": 590, "P": 50, "kports": 150, "kles": 590, "kcomp": 150, "sat": true, "conf": 2268, "time": 0.29}
+{"n": 180, "ratio": 5.0, "rep": 4, "W": 147, "inside": 527, "P": 49, "kports": 147, "kles": 527, "kcomp": 147, "sat": true, "conf": 210127, "time": 40.82}
+{"n": 180, "ratio": 5.25, "rep": 4, "W": 147, "inside": 542, "P": 49, "kports": 147, "kles": 542, "kcomp": 147, "sat": true, "conf": 50584, "time": 8.28}
+{"n": 180, "ratio": 5.25, "rep": 3, "W": 147, "inside": 530, "P": 49, "kports": 147, "kles": 530, "kcomp": 147, "sat": true, "conf": 155778, "time": 30.67}
+{"n": 180, "ratio": 5.5, "rep": 0, "W": 147, "inside": 585, "P": 49, "kports": 147, "kles": 585, "kcomp": 147, "sat": true, "conf": 56960, "time": 10.39}
+{"n": 180, "ratio": 5.25, "rep": 1, "W": 147, "inside": 541, "P": 49, "kports": 147, "kles": 541, "kcomp": 147, "sat": true, "conf": 259290, "time": 50.34}
+{"n": 180, "ratio": 5.25, "rep": 0, "W": 144, "inside": 522, "P": 48, "kports": 144, "kles": 522, "kcomp": 144, "sat": null, "conf": 300003, "time": 61.68}
+{"n": 180, "ratio": 5.5, "rep": 3, "W": 144, "inside": 566, "P": 48, "kports": 144, "kles": 566, "kcomp": 144, "sat": true, "conf": 14219, "time": 2.56}
+{"n": 180, "ratio": 5.5, "rep": 2, "W": 147, "inside": 591, "P": 49, "kports": 147, "kles": 591, "kcomp": 147, "sat": true, "conf": 146734, "time": 25.4}
+{"n": 180, "ratio": 5.5, "rep": 1, "W": 156, "inside": 677, "P": 52, "kports": 156, "kles": 677, "kcomp": 156, "sat": true, "conf": 154623, "time": 30.93}
+{"n": 180, "ratio": 5.25, "rep": 5, "W": 147, "inside": 562, "P": 49, "kports": 147, "kles": 562, "kcomp": 147, "sat": true, "conf": 246260, "time": 46.33}
+{"n": 180, "ratio": 5.5, "rep": 5, "W": 141, "inside": 501, "P": 47, "kports": 141, "kles": 501, "kcomp": 141, "sat": true, "conf": 53013, "time": 8.88}
+{"n": 180, "ratio": 5.75, "rep": 0, "W": 153, "inside": 668, "P": 51, "kports": 153, "kles": 668, "kcomp": 153, "sat": true, "conf": 62696, "time": 11.89}
+{"n": 180, "ratio": 5.75, "rep": 2, "W": 147, "inside": 618, "P": 49, "kports": 147, "kles": 618, "kcomp": 147, "sat": true, "conf": 55802, "time": 10.16}
+{"n": 180, "ratio": 5.75, "rep": 4, "W": 144, "inside": 564, "P": 48, "kports": 144, "kles": 564, "kcomp": 144, "sat": true, "conf": 853, "time": 0.11}
+{"n": 180, "ratio": 5.75, "rep": 3, "W": 150, "inside": 645, "P": 50, "kports": 150, "kles": 645, "kcomp": 150, "sat": true, "conf": 47630, "time": 8.83}
+{"n": 180, "ratio": 5.75, "rep": 5, "W": 147, "inside": 584, "P": 49, "kports": 147, "kles": 584, "kcomp": 147, "sat": true, "conf": 41372, "time": 7.43}
+{"n": 180, "ratio": 5.75, "rep": 1, "W": 147, "inside": 578, "P": 49, "kports": 147, "kles": 578, "kcomp": 147, "sat": true, "conf": 102828, "time": 19.54}
+{"n": 180, "ratio": 6.0, "rep": 1, "W": 156, "inside": 738, "P": 52, "kports": 156, "kles": 738, "kcomp": 156, "sat": true, "conf": 47499, "time": 10.49}
+{"n": 180, "ratio": 5.5, "rep": 4, "W": 153, "inside": 643, "P": 51, "kports": 153, "kles": 643, "kcomp": 153, "sat": null, "conf": 300003, "time": 58.81}
+{"n": 180, "ratio": 6.0, "rep": 0, "W": 144, "inside": 567, "P": 48, "kports": 144, "kles": 567, "kcomp": 144, "sat": true, "conf": 87782, "time": 15.64}
+{"n": 180, "ratio": 6.0, "rep": 3, "W": 147, "inside": 605, "P": 49, "kports": 147, "kles": 605, "kcomp": 147, "sat": true, "conf": 41355, "time": 7.18}
+{"n": 120, "ratio": 2.5, "rep": 0, "W": 93, "inside": 169, "P": 31, "kports": 87, "kles": 148, "kcomp": 87, "sat": true, "conf": 12, "time": 0.0}
+{"n": 120, "ratio": 2.5, "rep": 1, "W": 96, "inside": 169, "P": 32, "kports": 90, "kles": 150, "kcomp": 90, "sat": true, "conf": 8, "time": 0.0}
+{"n": 120, "ratio": 2.5, "rep": 2, "W": 93, "inside": 177, "P": 31, "kports": 93, "kles": 177, "kcomp": 93, "sat": true, "conf": 148, "time": 0.0}
+{"n": 120, "ratio": 2.5, "rep": 3, "W": 87, "inside": 147, "P": 29, "kports": 87, "kles": 147, "kcomp": 87, "sat": true, "conf": 9, "time": 0.0}
+{"n": 120, "ratio": 2.5, "rep": 4, "W": 90, "inside": 144, "P": 30, "kports": 90, "kles": 144, "kcomp": 90, "sat": true, "conf": 2, "time": 0.0}
+{"n": 120, "ratio": 2.5, "rep": 5, "W": 87, "inside": 133, "P": 29, "kports": 75, "kles": 100, "kcomp": 75, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 0, "W": 90, "inside": 165, "P": 30, "kports": 90, "kles": 165, "kcomp": 90, "sat": true, "conf": 103, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 1, "W": 87, "inside": 156, "P": 29, "kports": 87, "kles": 156, "kcomp": 87, "sat": true, "conf": 73, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 2, "W": 87, "inside": 149, "P": 29, "kports": 87, "kles": 149, "kcomp": 87, "sat": true, "conf": 13, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 3, "W": 93, "inside": 186, "P": 31, "kports": 90, "kles": 169, "kcomp": 90, "sat": true, "conf": 27, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 4, "W": 87, "inside": 160, "P": 29, "kports": 87, "kles": 160, "kcomp": 87, "sat": true, "conf": 32, "time": 0.0}
+{"n": 120, "ratio": 2.75, "rep": 5, "W": 93, "inside": 191, "P": 31, "kports": 93, "kles": 191, "kcomp": 93, "sat": true, "conf": 1070, "time": 0.05}
+{"n": 120, "ratio": 3.0, "rep": 0, "W": 93, "inside": 187, "P": 31, "kports": 93, "kles": 187, "kcomp": 93, "sat": true, "conf": 343, "time": 0.01}
+{"n": 120, "ratio": 3.0, "rep": 1, "W": 93, "inside": 193, "P": 31, "kports": 93, "kles": 193, "kcomp": 93, "sat": true, "conf": 208, "time": 0.01}
+{"n": 120, "ratio": 3.0, "rep": 2, "W": 93, "inside": 202, "P": 31, "kports": 90, "kles": 186, "kcomp": 90, "sat": true, "conf": 816, "time": 0.03}
+{"n": 120, "ratio": 3.0, "rep": 3, "W": 90, "inside": 170, "P": 30, "kports": 87, "kles": 156, "kcomp": 87, "sat": true, "conf": 125, "time": 0.0}
+{"n": 120, "ratio": 3.0, "rep": 4, "W": 96, "inside": 212, "P": 32, "kports": 96, "kles": 212, "kcomp": 96, "sat": true, "conf": 37, "time": 0.01}
+{"n": 120, "ratio": 3.0, "rep": 5, "W": 93, "inside": 196, "P": 31, "kports": 90, "kles": 183, "kcomp": 90, "sat": true, "conf": 669, "time": 0.03}
+{"n": 120, "ratio": 3.25, "rep": 0, "W": 93, "inside": 192, "P": 31, "kports": 90, "kles": 178, "kcomp": 90, "sat": true, "conf": 255, "time": 0.01}
+{"n": 180, "ratio": 6.0, "rep": 4, "W": 147, "inside": 636, "P": 49, "kports": 147, "kles": 636, "kcomp": 147, "sat": true, "conf": 39759, "time": 7.05}
+{"n": 120, "ratio": 3.25, "rep": 2, "W": 93, "inside": 192, "P": 31, "kports": 93, "kles": 192, "kcomp": 93, "sat": true, "conf": 280, "time": 0.01}
+{"n": 120, "ratio": 3.25, "rep": 3, "W": 93, "inside": 195, "P": 31, "kports": 93, "kles": 195, "kcomp": 93, "sat": true, "conf": 17, "time": 0.0}
+{"n": 120, "ratio": 3.25, "rep": 4, "W": 90, "inside": 197, "P": 30, "kports": 87, "kles": 188, "kcomp": 87, "sat": true, "conf": 888, "time": 0.03}
+{"n": 120, "ratio": 3.25, "rep": 5, "W": 93, "inside": 204, "P": 31, "kports": 87, "kles": 180, "kcomp": 87, "sat": true, "conf": 269, "time": 0.02}
+{"n": 120, "ratio": 3.25, "rep": 1, "W": 93, "inside": 198, "P": 31, "kports": 93, "kles": 198, "kcomp": 93, "sat": true, "conf": 5843, "time": 0.5}
+{"n": 120, "ratio": 3.5, "rep": 1, "W": 93, "inside": 218, "P": 31, "kports": 90, "kles": 204, "kcomp": 90, "sat": true, "conf": 1416, "time": 0.12}
+{"n": 120, "ratio": 3.5, "rep": 0, "W": 96, "inside": 244, "P": 32, "kports": 96, "kles": 244, "kcomp": 96, "sat": true, "conf": 4662, "time": 0.34}
+{"n": 120, "ratio": 3.5, "rep": 3, "W": 93, "inside": 228, "P": 31, "kports": 93, "kles": 228, "kcomp": 93, "sat": true, "conf": 14347, "time": 1.3}
+{"n": 120, "ratio": 3.5, "rep": 4, "W": 90, "inside": 198, "P": 30, "kports": 90, "kles": 198, "kcomp": 90, "sat": true, "conf": 4304, "time": 0.31}
+{"n": 120, "ratio": 3.5, "rep": 5, "W": 96, "inside": 241, "P": 32, "kports": 96, "kles": 241, "kcomp": 96, "sat": true, "conf": 9929, "time": 0.96}
+{"n": 120, "ratio": 3.5, "rep": 2, "W": 96, "inside": 257, "P": 32, "kports": 96, "kles": 257, "kcomp": 96, "sat": true, "conf": 25301, "time": 3.36}
+{"n": 120, "ratio": 3.75, "rep": 1, "W": 96, "inside": 254, "P": 32, "kports": 96, "kles": 254, "kcomp": 96, "sat": true, "conf": 5142, "time": 0.52}
+{"n": 120, "ratio": 3.75, "rep": 0, "W": 99, "inside": 268, "P": 33, "kports": 99, "kles": 268, "kcomp": 99, "sat": true, "conf": 18758, "time": 2.23}
+{"n": 120, "ratio": 3.75, "rep": 3, "W": 90, "inside": 217, "P": 30, "kports": 87, "kles": 205, "kcomp": 87, "sat": true, "conf": 1813, "time": 0.11}
+{"n": 120, "ratio": 3.75, "rep": 4, "W": 87, "inside": 212, "P": 29, "kports": 87, "kles": 212, "kcomp": 87, "sat": true, "conf": 2264, "time": 0.17}
+{"n": 120, "ratio": 3.75, "rep": 5, "W": 99, "inside": 266, "P": 33, "kports": 99, "kles": 266, "kcomp": 99, "sat": true, "conf": 2941, "time": 0.23}
+{"n": 120, "ratio": 3.75, "rep": 2, "W": 96, "inside": 248, "P": 32, "kports": 96, "kles": 248, "kcomp": 96, "sat": true, "conf": 16685, "time": 2.0}
+{"n": 120, "ratio": 4.0, "rep": 0, "W": 93, "inside": 244, "P": 31, "kports": 93, "kles": 244, "kcomp": 93, "sat": true, "conf": 10912, "time": 1.03}
+{"n": 120, "ratio": 4.0, "rep": 2, "W": 99, "inside": 293, "P": 33, "kports": 99, "kles": 293, "kcomp": 99, "sat": true, "conf": 12925, "time": 1.42}
+{"n": 120, "ratio": 4.0, "rep": 1, "W": 96, "inside": 256, "P": 32, "kports": 96, "kles": 256, "kcomp": 96, "sat": true, "conf": 18426, "time": 2.06}
+{"n": 120, "ratio": 4.0, "rep": 4, "W": 93, "inside": 258, "P": 31, "kports": 93, "kles": 258, "kcomp": 93, "sat": true, "conf": 20719, "time": 2.38}
+{"n": 120, "ratio": 4.0, "rep": 5, "W": 96, "inside": 273, "P": 32, "kports": 96, "kles": 273, "kcomp": 96, "sat": true, "conf": 3746, "time": 0.3}
+{"n": 120, "ratio": 4.25, "rep": 0, "W": 102, "inside": 345, "P": 34, "kports": 102, "kles": 345, "kcomp": 102, "sat": true, "conf": 9859, "time": 1.0}
+{"n": 120, "ratio": 4.25, "rep": 1, "W": 96, "inside": 288, "P": 32, "kports": 96, "kles": 288, "kcomp": 96, "sat": true, "conf": 7712, "time": 0.76}
+{"n": 120, "ratio": 4.25, "rep": 2, "W": 96, "inside": 288, "P": 32, "kports": 96, "kles": 288, "kcomp": 96, "sat": true, "conf": 10476, "time": 1.07}
+{"n": 120, "ratio": 4.0, "rep": 3, "W": 99, "inside": 286, "P": 33, "kports": 99, "kles": 286, "kcomp": 99, "sat": true, "conf": 46955, "time": 6.24}
+{"n": 120, "ratio": 4.25, "rep": 3, "W": 102, "inside": 326, "P": 34, "kports": 102, "kles": 326, "kcomp": 102, "sat": true, "conf": 5223, "time": 0.57}
+{"n": 120, "ratio": 4.25, "rep": 5, "W": 96, "inside": 278, "P": 32, "kports": 96, "kles": 278, "kcomp": 96, "sat": true, "conf": 402, "time": 0.05}
+{"n": 120, "ratio": 4.5, "rep": 0, "W": 102, "inside": 361, "P": 34, "kports": 102, "kles": 361, "kcomp": 102, "sat": true, "conf": 1302, "time": 0.17}
+{"n": 120, "ratio": 4.5, "rep": 1, "W": 105, "inside": 372, "P": 35, "kports": 105, "kles": 372, "kcomp": 105, "sat": true, "conf": 1890, "time": 0.2}
+{"n": 120, "ratio": 4.5, "rep": 2, "W": 96, "inside": 288, "P": 32, "kports": 96, "kles": 288, "kcomp": 96, "sat": true, "conf": 7820, "time": 0.85}
+{"n": 120, "ratio": 4.25, "rep": 4, "W": 99, "inside": 305, "P": 33, "kports": 99, "kles": 305, "kcomp": 99, "sat": true, "conf": 14311, "time": 1.71}
+{"n": 120, "ratio": 4.5, "rep": 4, "W": 96, "inside": 293, "P": 32, "kports": 96, "kles": 293, "kcomp": 96, "sat": true, "conf": 1977, "time": 0.16}
+{"n": 120, "ratio": 4.5, "rep": 3, "W": 87, "inside": 256, "P": 29, "kports": 87, "kles": 256, "kcomp": 87, "sat": true, "conf": 7218, "time": 0.62}
+{"n": 120, "ratio": 4.5, "rep": 5, "W": 93, "inside": 279, "P": 31, "kports": 93, "kles": 279, "kcomp": 93, "sat": true, "conf": 490, "time": 0.04}
+{"n": 120, "ratio": 4.75, "rep": 1, "W": 99, "inside": 356, "P": 33, "kports": 99, "kles": 356, "kcomp": 99, "sat": true, "conf": 2329, "time": 0.28}
+{"n": 120, "ratio": 4.75, "rep": 2, "W": 90, "inside": 260, "P": 30, "kports": 90, "kles": 260, "kcomp": 90, "sat": true, "conf": 858, "time": 0.07}
+{"n": 120, "ratio": 4.75, "rep": 0, "W": 99, "inside": 354, "P": 33, "kports": 99, "kles": 354, "kcomp": 99, "sat": true, "conf": 11389, "time": 1.52}
+{"n": 120, "ratio": 4.75, "rep": 3, "W": 99, "inside": 347, "P": 33, "kports": 99, "kles": 347, "kcomp": 99, "sat": true, "conf": 10827, "time": 1.43}
+{"n": 120, "ratio": 4.75, "rep": 5, "W": 96, "inside": 315, "P": 32, "kports": 96, "kles": 315, "kcomp": 96, "sat": true, "conf": 2967, "time": 0.35}
+{"n": 120, "ratio": 4.75, "rep": 4, "W": 93, "inside": 268, "P": 31, "kports": 93, "kles": 268, "kcomp": 93, "sat": true, "conf": 13322, "time": 1.63}
+{"n": 120, "ratio": 5.0, "rep": 1, "W": 96, "inside": 324, "P": 32, "kports": 96, "kles": 324, "kcomp": 96, "sat": true, "conf": 1394, "time": 0.15}
+{"n": 120, "ratio": 5.0, "rep": 0, "W": 99, "inside": 327, "P": 33, "kports": 99, "kles": 327, "kcomp": 99, "sat": true, "conf": 8745, "time": 1.11}
+{"n": 120, "ratio": 5.0, "rep": 3, "W": 99, "inside": 389, "P": 33, "kports": 99, "kles": 389, "kcomp": 99, "sat": true, "conf": 4056, "time": 0.47}
+{"n": 120, "ratio": 5.0, "rep": 4, "W": 99, "inside": 352, "P": 33, "kports": 99, "kles": 352, "kcomp": 99, "sat": true, "conf": 1191, "time": 0.13}
+{"n": 120, "ratio": 5.0, "rep": 2, "W": 102, "inside": 407, "P": 34, "kports": 102, "kles": 407, "kcomp": 102, "sat": true, "conf": 11096, "time": 1.57}
+{"n": 120, "ratio": 5.0, "rep": 5, "W": 102, "inside": 381, "P": 34, "kports": 102, "kles": 381, "kcomp": 102, "sat": true, "conf": 9761, "time": 1.31}
+{"n": 120, "ratio": 5.25, "rep": 0, "W": 102, "inside": 416, "P": 34, "kports": 102, "kles": 416, "kcomp": 102, "sat": true, "conf": 14613, "time": 1.91}
+{"n": 120, "ratio": 5.25, "rep": 2, "W": 99, "inside": 364, "P": 33, "kports": 99, "kles": 364, "kcomp": 99, "sat": true, "conf": 11110, "time": 1.34}
+{"n": 120, "ratio": 5.25, "rep": 1, "W": 96, "inside": 343, "P": 32, "kports": 96, "kles": 343, "kcomp": 96, "sat": true, "conf": 21442, "time": 2.85}
+{"n": 120, "ratio": 5.25, "rep": 3, "W": 96, "inside": 343, "P": 32, "kports": 96, "kles": 343, "kcomp": 96, "sat": true, "conf": 1005, "time": 0.08}
+{"n": 120, "ratio": 5.25, "rep": 5, "W": 93, "inside": 315, "P": 31, "kports": 93, "kles": 315, "kcomp": 93, "sat": true, "conf": 1206, "time": 0.09}
+{"n": 120, "ratio": 5.5, "rep": 0, "W": 99, "inside": 404, "P": 33, "kports": 99, "kles": 404, "kcomp": 99, "sat": true, "conf": 2136, "time": 0.2}
+{"n": 120, "ratio": 5.25, "rep": 4, "W": 102, "inside": 381, "P": 34, "kports": 102, "kles": 381, "kcomp": 102, "sat": true, "conf": 4128, "time": 0.5}
+{"n": 180, "ratio": 6.0, "rep": 2, "W": 147, "inside": 650, "P": 49, "kports": 147, "kles": 650, "kcomp": 147, "sat": null, "conf": 200002, "time": 42.61}
+{"n": 120, "ratio": 5.5, "rep": 1, "W": 96, "inside": 354, "P": 32, "kports": 96, "kles": 354, "kcomp": 96, "sat": true, "conf": 3328, "time": 0.34}
+{"n": 120, "ratio": 5.5, "rep": 4, "W": 99, "inside": 368, "P": 33, "kports": 99, "kles": 368, "kcomp": 99, "sat": true, "conf": 552, "time": 0.06}
+{"n": 120, "ratio": 5.5, "rep": 3, "W": 102, "inside": 434, "P": 34, "kports": 102, "kles": 434, "kcomp": 102, "sat": true, "conf": 2228, "time": 0.33}
+{"n": 120, "ratio": 5.75, "rep": 0, "W": 96, "inside": 413, "P": 32, "kports": 96, "kles": 413, "kcomp": 96, "sat": true, "conf": 1548, "time": 0.19}
+{"n": 120, "ratio": 5.75, "rep": 1, "W": 105, "inside": 497, "P": 35, "kports": 105, "kles": 497, "kcomp": 105, "sat": true, "conf": 2877, "time": 0.39}
+{"n": 120, "ratio": 5.5, "rep": 2, "W": 96, "inside": 327, "P": 32, "kports": 96, "kles": 327, "kcomp": 96, "sat": true, "conf": 8914, "time": 1.19}
+{"n": 120, "ratio": 5.75, "rep": 2, "W": 102, "inside": 414, "P": 34, "kports": 102, "kles": 414, "kcomp": 102, "sat": true, "conf": 4411, "time": 0.53}
+{"n": 120, "ratio": 5.75, "rep": 4, "W": 105, "inside": 487, "P": 35, "kports": 105, "kles": 487, "kcomp": 105, "sat": true, "conf": 2812, "time": 0.34}
+{"n": 120, "ratio": 5.75, "rep": 5, "W": 99, "inside": 414, "P": 33, "kports": 99, "kles": 414, "kcomp": 99, "sat": true, "conf": 3529, "time": 0.4}
+{"n": 120, "ratio": 6.0, "rep": 0, "W": 102, "inside": 438, "P": 34, "kports": 102, "kles": 438, "kcomp": 102, "sat": true, "conf": 761, "time": 0.09}
+{"n": 120, "ratio": 5.75, "rep": 3, "W": 105, "inside": 474, "P": 35, "kports": 105, "kles": 474, "kcomp": 105, "sat": true, "conf": 12951, "time": 1.76}
+{"n": 120, "ratio": 5.5, "rep": 5, "W": 108, "inside": 501, "P": 36, "kports": 108, "kles": 501, "kcomp": 108, "sat": true, "conf": 19093, "time": 2.98}
+{"n": 120, "ratio": 6.0, "rep": 1, "W": 102, "inside": 449, "P": 34, "kports": 102, "kles": 449, "kcomp": 102, "sat": true, "conf": 7341, "time": 0.95}
+{"n": 120, "ratio": 6.0, "rep": 2, "W": 105, "inside": 468, "P": 35, "kports": 105, "kles": 468, "kcomp": 105, "sat": true, "conf": 7358, "time": 0.8}
+{"n": 120, "ratio": 6.0, "rep": 4, "W": 99, "inside": 420, "P": 33, "kports": 99, "kles": 420, "kcomp": 99, "sat": true, "conf": 1017, "time": 0.12}
+{"n": 90, "ratio": 2.5, "rep": 0, "W": 69, "inside": 115, "P": 23, "kports": 69, "kles": 115, "kcomp": 69, "sat": true, "conf": 9, "time": 0.0}
+{"n": 90, "ratio": 2.5, "rep": 1, "W": 66, "inside": 96, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.5, "rep": 2, "W": 63, "inside": 91, "P": 21, "kports": 57, "kles": 77, "kcomp": 57, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.5, "rep": 3, "W": 66, "inside": 108, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.5, "rep": 4, "W": 69, "inside": 116, "P": 23, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.5, "rep": 5, "W": 60, "inside": 85, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 0, "W": 69, "inside": 128, "P": 23, "kports": 69, "kles": 128, "kcomp": 69, "sat": true, "conf": 6, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 1, "W": 66, "inside": 121, "P": 22, "kports": 60, "kles": 101, "kcomp": 60, "sat": true, "conf": 6, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 2, "W": 69, "inside": 120, "P": 23, "kports": 60, "kles": 101, "kcomp": 60, "sat": true, "conf": 21, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 3, "W": 69, "inside": 123, "P": 23, "kports": 63, "kles": 109, "kcomp": 63, "sat": true, "conf": 12, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 4, "W": 72, "inside": 138, "P": 24, "kports": 72, "kles": 138, "kcomp": 72, "sat": true, "conf": 17, "time": 0.0}
+{"n": 90, "ratio": 2.75, "rep": 5, "W": 66, "inside": 128, "P": 22, "kports": 66, "kles": 128, "kcomp": 66, "sat": true, "conf": 200, "time": 0.01}
+{"n": 90, "ratio": 3.0, "rep": 0, "W": 72, "inside": 155, "P": 24, "kports": 72, "kles": 155, "kcomp": 72, "sat": true, "conf": 436, "time": 0.0}
+{"n": 90, "ratio": 3.0, "rep": 1, "W": 66, "inside": 124, "P": 22, "kports": 66, "kles": 124, "kcomp": 66, "sat": true, "conf": 16, "time": 0.0}
+{"n": 90, "ratio": 3.0, "rep": 2, "W": 63, "inside": 116, "P": 21, "kports": 63, "kles": 116, "kcomp": 63, "sat": true, "conf": 8, "time": 0.0}
+{"n": 90, "ratio": 3.0, "rep": 3, "W": 66, "inside": 123, "P": 22, "kports": 57, "kles": 96, "kcomp": 57, "sat": true, "conf": 14, "time": 0.0}
+{"n": 90, "ratio": 3.0, "rep": 4, "W": 69, "inside": 130, "P": 23, "kports": 63, "kles": 108, "kcomp": 63, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 3.0, "rep": 5, "W": 69, "inside": 144, "P": 23, "kports": 69, "kles": 144, "kcomp": 69, "sat": true, "conf": 36, "time": 0.0}
+{"n": 90, "ratio": 3.25, "rep": 0, "W": 69, "inside": 147, "P": 23, "kports": 69, "kles": 147, "kcomp": 69, "sat": true, "conf": 255, "time": 0.01}
+{"n": 90, "ratio": 3.25, "rep": 1, "W": 75, "inside": 167, "P": 25, "kports": 75, "kles": 167, "kcomp": 75, "sat": true, "conf": 1698, "time": 0.11}
+{"n": 90, "ratio": 3.25, "rep": 2, "W": 69, "inside": 153, "P": 23, "kports": 69, "kles": 153, "kcomp": 69, "sat": true, "conf": 52, "time": 0.0}
+{"n": 90, "ratio": 3.25, "rep": 3, "W": 72, "inside": 155, "P": 24, "kports": 66, "kles": 129, "kcomp": 66, "sat": true, "conf": 18, "time": 0.0}
+{"n": 120, "ratio": 6.0, "rep": 5, "W": 105, "inside": 489, "P": 35, "kports": 105, "kles": 489, "kcomp": 105, "sat": true, "conf": 3694, "time": 0.47}
+{"n": 90, "ratio": 3.25, "rep": 5, "W": 69, "inside": 143, "P": 23, "kports": 69, "kles": 143, "kcomp": 69, "sat": true, "conf": 31, "time": 0.0}
+{"n": 90, "ratio": 3.25, "rep": 4, "W": 72, "inside": 163, "P": 24, "kports": 69, "kles": 143, "kcomp": 69, "sat": true, "conf": 1248, "time": 0.08}
+{"n": 90, "ratio": 3.5, "rep": 0, "W": 69, "inside": 154, "P": 23, "kports": 69, "kles": 154, "kcomp": 69, "sat": true, "conf": 299, "time": 0.02}
+{"n": 90, "ratio": 3.5, "rep": 2, "W": 72, "inside": 173, "P": 24, "kports": 72, "kles": 173, "kcomp": 72, "sat": true, "conf": 672, "time": 0.04}
+{"n": 120, "ratio": 6.0, "rep": 3, "W": 99, "inside": 411, "P": 33, "kports": 99, "kles": 411, "kcomp": 99, "sat": true, "conf": 8764, "time": 1.14}
+{"n": 90, "ratio": 3.5, "rep": 4, "W": 72, "inside": 185, "P": 24, "kports": 72, "kles": 185, "kcomp": 72, "sat": true, "conf": 270, "time": 0.02}
+{"n": 90, "ratio": 3.5, "rep": 1, "W": 72, "inside": 183, "P": 24, "kports": 72, "kles": 183, "kcomp": 72, "sat": true, "conf": 2299, "time": 0.17}
+{"n": 90, "ratio": 3.75, "rep": 0, "W": 69, "inside": 165, "P": 23, "kports": 69, "kles": 165, "kcomp": 69, "sat": true, "conf": 201, "time": 0.0}
+{"n": 90, "ratio": 3.5, "rep": 5, "W": 69, "inside": 160, "P": 23, "kports": 69, "kles": 160, "kcomp": 69, "sat": true, "conf": 603, "time": 0.03}
+{"n": 90, "ratio": 3.75, "rep": 2, "W": 69, "inside": 157, "P": 23, "kports": 69, "kles": 157, "kcomp": 69, "sat": true, "conf": 99, "time": 0.0}
+{"n": 90, "ratio": 3.75, "rep": 3, "W": 69, "inside": 174, "P": 23, "kports": 69, "kles": 174, "kcomp": 69, "sat": true, "conf": 975, "time": 0.06}
+{"n": 90, "ratio": 3.75, "rep": 4, "W": 69, "inside": 174, "P": 23, "kports": 69, "kles": 174, "kcomp": 69, "sat": true, "conf": 1037, "time": 0.07}
+{"n": 90, "ratio": 3.75, "rep": 1, "W": 69, "inside": 161, "P": 23, "kports": 69, "kles": 161, "kcomp": 69, "sat": true, "conf": 2033, "time": 0.2}
+{"n": 90, "ratio": 4.0, "rep": 0, "W": 69, "inside": 178, "P": 23, "kports": 69, "kles": 178, "kcomp": 69, "sat": true, "conf": 567, "time": 0.05}
+{"n": 90, "ratio": 4.0, "rep": 1, "W": 75, "inside": 233, "P": 25, "kports": 75, "kles": 233, "kcomp": 75, "sat": true, "conf": 202, "time": 0.02}
+{"n": 90, "ratio": 3.75, "rep": 5, "W": 72, "inside": 178, "P": 24, "kports": 72, "kles": 178, "kcomp": 72, "sat": true, "conf": 3372, "time": 0.2}
+{"n": 90, "ratio": 4.0, "rep": 2, "W": 66, "inside": 160, "P": 22, "kports": 66, "kles": 160, "kcomp": 66, "sat": true, "conf": 690, "time": 0.05}
+{"n": 90, "ratio": 4.0, "rep": 3, "W": 75, "inside": 221, "P": 25, "kports": 75, "kles": 221, "kcomp": 75, "sat": true, "conf": 502, "time": 0.03}
+{"n": 90, "ratio": 4.0, "rep": 4, "W": 75, "inside": 211, "P": 25, "kports": 75, "kles": 211, "kcomp": 75, "sat": true, "conf": 772, "time": 0.07}
+{"n": 90, "ratio": 4.0, "rep": 5, "W": 78, "inside": 243, "P": 26, "kports": 78, "kles": 243, "kcomp": 78, "sat": true, "conf": 1274, "time": 0.07}
+{"n": 90, "ratio": 3.5, "rep": 3, "W": 75, "inside": 190, "P": 25, "kports": 75, "kles": 190, "kcomp": 75, "sat": true, "conf": 6326, "time": 0.66}
+{"n": 90, "ratio": 4.25, "rep": 1, "W": 69, "inside": 206, "P": 23, "kports": 69, "kles": 206, "kcomp": 69, "sat": true, "conf": 605, "time": 0.03}
+{"n": 90, "ratio": 4.25, "rep": 3, "W": 75, "inside": 238, "P": 25, "kports": 75, "kles": 238, "kcomp": 75, "sat": true, "conf": 1260, "time": 0.07}
+{"n": 90, "ratio": 4.25, "rep": 2, "W": 72, "inside": 215, "P": 24, "kports": 72, "kles": 215, "kcomp": 72, "sat": true, "conf": 951, "time": 0.12}
+{"n": 90, "ratio": 4.25, "rep": 4, "W": 75, "inside": 228, "P": 25, "kports": 75, "kles": 228, "kcomp": 75, "sat": true, "conf": 1809, "time": 0.12}
+{"n": 90, "ratio": 4.5, "rep": 0, "W": 72, "inside": 239, "P": 24, "kports": 72, "kles": 239, "kcomp": 72, "sat": true, "conf": 636, "time": 0.04}
+{"n": 90, "ratio": 4.5, "rep": 1, "W": 75, "inside": 231, "P": 25, "kports": 75, "kles": 231, "kcomp": 75, "sat": true, "conf": 314, "time": 0.01}
+{"n": 90, "ratio": 4.5, "rep": 2, "W": 69, "inside": 187, "P": 23, "kports": 69, "kles": 187, "kcomp": 69, "sat": true, "conf": 175, "time": 0.01}
+{"n": 90, "ratio": 4.25, "rep": 5, "W": 69, "inside": 198, "P": 23, "kports": 69, "kles": 198, "kcomp": 69, "sat": true, "conf": 2060, "time": 0.22}
+{"n": 90, "ratio": 4.5, "rep": 4, "W": 66, "inside": 166, "P": 22, "kports": 66, "kles": 166, "kcomp": 66, "sat": true, "conf": 74, "time": 0.0}
+{"n": 90, "ratio": 4.5, "rep": 3, "W": 78, "inside": 274, "P": 26, "kports": 78, "kles": 274, "kcomp": 78, "sat": true, "conf": 531, "time": 0.04}
+{"n": 90, "ratio": 4.25, "rep": 0, "W": 78, "inside": 254, "P": 26, "kports": 78, "kles": 254, "kcomp": 78, "sat": true, "conf": 3533, "time": 0.45}
+{"n": 90, "ratio": 4.5, "rep": 5, "W": 75, "inside": 246, "P": 25, "kports": 75, "kles": 246, "kcomp": 75, "sat": true, "conf": 337, "time": 0.04}
+{"n": 90, "ratio": 4.75, "rep": 0, "W": 78, "inside": 295, "P": 26, "kports": 78, "kles": 295, "kcomp": 78, "sat": true, "conf": 2524, "time": 0.2}
+{"n": 90, "ratio": 4.75, "rep": 1, "W": 75, "inside": 272, "P": 25, "kports": 75, "kles": 272, "kcomp": 75, "sat": true, "conf": 1261, "time": 0.16}
+{"n": 90, "ratio": 4.75, "rep": 2, "W": 72, "inside": 244, "P": 24, "kports": 72, "kles": 244, "kcomp": 72, "sat": true, "conf": 1427, "time": 0.15}
+{"n": 90, "ratio": 4.75, "rep": 3, "W": 78, "inside": 284, "P": 26, "kports": 78, "kles": 284, "kcomp": 78, "sat": true, "conf": 452, "time": 0.01}
+{"n": 90, "ratio": 4.75, "rep": 4, "W": 69, "inside": 210, "P": 23, "kports": 69, "kles": 210, "kcomp": 69, "sat": true, "conf": 28, "time": 0.0}
+{"n": 90, "ratio": 4.75, "rep": 5, "W": 75, "inside": 276, "P": 25, "kports": 75, "kles": 276, "kcomp": 75, "sat": true, "conf": 64, "time": 0.01}
+{"n": 90, "ratio": 5.0, "rep": 1, "W": 78, "inside": 308, "P": 26, "kports": 78, "kles": 308, "kcomp": 78, "sat": true, "conf": 206, "time": 0.0}
+{"n": 90, "ratio": 5.0, "rep": 0, "W": 75, "inside": 277, "P": 25, "kports": 75, "kles": 277, "kcomp": 75, "sat": true, "conf": 1048, "time": 0.05}
+{"n": 90, "ratio": 5.0, "rep": 2, "W": 78, "inside": 295, "P": 26, "kports": 78, "kles": 295, "kcomp": 78, "sat": true, "conf": 347, "time": 0.03}
+{"n": 90, "ratio": 5.0, "rep": 4, "W": 69, "inside": 222, "P": 23, "kports": 69, "kles": 222, "kcomp": 69, "sat": true, "conf": 945, "time": 0.05}
+{"n": 90, "ratio": 5.0, "rep": 5, "W": 72, "inside": 261, "P": 24, "kports": 72, "kles": 261, "kcomp": 72, "sat": true, "conf": 442, "time": 0.04}
+{"n": 90, "ratio": 5.25, "rep": 0, "W": 72, "inside": 263, "P": 24, "kports": 72, "kles": 263, "kcomp": 72, "sat": true, "conf": 236, "time": 0.01}
+{"n": 90, "ratio": 5.0, "rep": 3, "W": 69, "inside": 216, "P": 23, "kports": 69, "kles": 216, "kcomp": 69, "sat": true, "conf": 1040, "time": 0.09}
+{"n": 90, "ratio": 5.25, "rep": 2, "W": 78, "inside": 316, "P": 26, "kports": 78, "kles": 316, "kcomp": 78, "sat": true, "conf": 163, "time": 0.01}
+{"n": 90, "ratio": 5.25, "rep": 4, "W": 78, "inside": 318, "P": 26, "kports": 78, "kles": 318, "kcomp": 78, "sat": true, "conf": 718, "time": 0.05}
+{"n": 90, "ratio": 5.25, "rep": 1, "W": 72, "inside": 244, "P": 24, "kports": 72, "kles": 244, "kcomp": 72, "sat": true, "conf": 2118, "time": 0.19}
+{"n": 90, "ratio": 5.25, "rep": 3, "W": 75, "inside": 277, "P": 25, "kports": 75, "kles": 277, "kcomp": 75, "sat": true, "conf": 1773, "time": 0.17}
+{"n": 90, "ratio": 5.5, "rep": 1, "W": 72, "inside": 276, "P": 24, "kports": 72, "kles": 276, "kcomp": 72, "sat": true, "conf": 33, "time": 0.0}
+{"n": 90, "ratio": 5.5, "rep": 0, "W": 78, "inside": 321, "P": 26, "kports": 78, "kles": 321, "kcomp": 78, "sat": true, "conf": 384, "time": 0.03}
+{"n": 90, "ratio": 5.25, "rep": 5, "W": 78, "inside": 330, "P": 26, "kports": 78, "kles": 330, "kcomp": 78, "sat": true, "conf": 970, "time": 0.07}
+{"n": 90, "ratio": 5.5, "rep": 2, "W": 72, "inside": 251, "P": 24, "kports": 72, "kles": 251, "kcomp": 72, "sat": true, "conf": 738, "time": 0.05}
+{"n": 90, "ratio": 5.5, "rep": 3, "W": 72, "inside": 261, "P": 24, "kports": 72, "kles": 261, "kcomp": 72, "sat": true, "conf": 1006, "time": 0.1}
+{"n": 90, "ratio": 5.5, "rep": 5, "W": 75, "inside": 294, "P": 25, "kports": 75, "kles": 294, "kcomp": 75, "sat": true, "conf": 1017, "time": 0.09}
+{"n": 90, "ratio": 5.75, "rep": 0, "W": 72, "inside": 274, "P": 24, "kports": 72, "kles": 274, "kcomp": 72, "sat": true, "conf": 506, "time": 0.05}
+{"n": 90, "ratio": 5.5, "rep": 4, "W": 72, "inside": 264, "P": 24, "kports": 72, "kles": 264, "kcomp": 72, "sat": true, "conf": 2232, "time": 0.18}
+{"n": 90, "ratio": 5.75, "rep": 2, "W": 75, "inside": 315, "P": 25, "kports": 75, "kles": 315, "kcomp": 75, "sat": true, "conf": 61, "time": 0.0}
+{"n": 90, "ratio": 5.75, "rep": 1, "W": 78, "inside": 352, "P": 26, "kports": 78, "kles": 352, "kcomp": 78, "sat": true, "conf": 281, "time": 0.02}
+{"n": 90, "ratio": 5.75, "rep": 5, "W": 81, "inside": 388, "P": 27, "kports": 81, "kles": 388, "kcomp": 81, "sat": true, "conf": 118, "time": 0.02}
+{"n": 90, "ratio": 5.75, "rep": 3, "W": 69, "inside": 263, "P": 23, "kports": 69, "kles": 263, "kcomp": 69, "sat": true, "conf": 1283, "time": 0.09}
+{"n": 90, "ratio": 6.0, "rep": 0, "W": 78, "inside": 372, "P": 26, "kports": 78, "kles": 372, "kcomp": 78, "sat": true, "conf": 584, "time": 0.05}
+{"n": 90, "ratio": 6.0, "rep": 1, "W": 75, "inside": 326, "P": 25, "kports": 75, "kles": 326, "kcomp": 75, "sat": true, "conf": 583, "time": 0.05}
+{"n": 90, "ratio": 5.75, "rep": 4, "W": 75, "inside": 307, "P": 25, "kports": 75, "kles": 307, "kcomp": 75, "sat": true, "conf": 1699, "time": 0.17}
+{"n": 90, "ratio": 6.0, "rep": 3, "W": 75, "inside": 321, "P": 25, "kports": 75, "kles": 321, "kcomp": 75, "sat": true, "conf": 104, "time": 0.0}
+{"n": 90, "ratio": 6.0, "rep": 2, "W": 72, "inside": 286, "P": 24, "kports": 72, "kles": 286, "kcomp": 72, "sat": true, "conf": 412, "time": 0.04}
+{"n": 75, "ratio": 2.5, "rep": 0, "W": 51, "inside": 66, "P": 17, "kports": 45, "kles": 50, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.5, "rep": 1, "W": 57, "inside": 76, "P": 19, "kports": 39, "kles": 41, "kcomp": 39, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.5, "rep": 2, "W": 57, "inside": 102, "P": 19, "kports": 57, "kles": 102, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 9, "time": 0.0}
+{"n": 90, "ratio": 6.0, "rep": 5, "W": 75, "inside": 318, "P": 25, "kports": 75, "kles": 318, "kcomp": 75, "sat": true, "conf": 336, "time": 0.02}
+{"n": 75, "ratio": 2.5, "rep": 4, "W": 54, "inside": 82, "P": 18, "kports": 54, "kles": 82, "kcomp": 54, "ncov": 1, "capped": false, "sat": true, "conf": 12, "time": 0.0}
+{"n": 75, "ratio": 2.5, "rep": 5, "W": 60, "inside": 97, "P": 20, "kports": 48, "kles": 62, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 1, "time": 0.0}
+{"n": 75, "ratio": 2.5, "rep": 3, "W": 54, "inside": 79, "P": 18, "kports": 45, "kles": 61, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.75, "rep": 1, "W": 54, "inside": 96, "P": 18, "kports": 51, "kles": 88, "kcomp": 51, "ncov": 1, "capped": false, "sat": true, "conf": 21, "time": 0.0}
+{"n": 75, "ratio": 2.75, "rep": 0, "W": 63, "inside": 127, "P": 21, "kports": 63, "kles": 127, "kcomp": 63, "ncov": 1, "capped": false, "sat": true, "conf": 54, "time": 0.0}
+{"n": 75, "ratio": 2.75, "rep": 2, "W": 57, "inside": 110, "P": 19, "kports": 57, "kles": 110, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 78, "time": 0.0}
+{"n": 90, "ratio": 6.0, "rep": 4, "W": 72, "inside": 293, "P": 24, "kports": 72, "kles": 293, "kcomp": 72, "sat": true, "conf": 1576, "time": 0.13}
+{"n": 75, "ratio": 2.75, "rep": 3, "W": 57, "inside": 118, "P": 19, "kports": 57, "kles": 118, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 46, "time": 0.0}
+{"n": 75, "ratio": 2.75, "rep": 4, "W": 60, "inside": 107, "P": 20, "kports": 57, "kles": 94, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 11, "time": 0.0}
+{"n": 75, "ratio": 2.75, "rep": 5, "W": 54, "inside": 101, "P": 18, "kports": 54, "kles": 101, "kcomp": 54, "ncov": 1, "capped": false, "sat": true, "conf": 48, "time": 0.0}
+{"n": 75, "ratio": 3.0, "rep": 1, "W": 54, "inside": 97, "P": 18, "kports": 51, "kles": 86, "kcomp": 51, "ncov": 1, "capped": false, "sat": true, "conf": 3, "time": 0.02}
+{"n": 75, "ratio": 3.0, "rep": 0, "W": 57, "inside": 121, "P": 19, "kports": 57, "kles": 121, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 57, "time": 0.01}
+{"n": 75, "ratio": 3.0, "rep": 3, "W": 57, "inside": 111, "P": 19, "kports": 57, "kles": 111, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 54, "time": 0.0}
+{"n": 75, "ratio": 3.0, "rep": 4, "W": 54, "inside": 105, "P": 18, "kports": 54, "kles": 105, "kcomp": 54, "ncov": 1, "capped": false, "sat": true, "conf": 6, "time": 0.0}
+{"n": 75, "ratio": 3.0, "rep": 2, "W": 57, "inside": 114, "P": 19, "kports": 57, "kles": 114, "kcomp": 57, "ncov": 2, "capped": false, "sat": true, "conf": 49, "time": 0.0}
+{"n": 75, "ratio": 3.25, "rep": 0, "W": 57, "inside": 112, "P": 19, "kports": 48, "kles": 90, "kcomp": 48, "ncov": 2, "capped": false, "sat": true, "conf": 10, "time": 0.0}
+{"n": 75, "ratio": 3.0, "rep": 5, "W": 60, "inside": 127, "P": 20, "kports": 60, "kles": 127, "kcomp": 60, "ncov": 1, "capped": false, "sat": true, "conf": 105, "time": 0.0}
+{"n": 75, "ratio": 3.25, "rep": 3, "W": 60, "inside": 137, "P": 20, "kports": 60, "kles": 137, "kcomp": 60, "ncov": 1, "capped": false, "sat": true, "conf": 52, "time": 0.0}
+{"n": 75, "ratio": 3.25, "rep": 2, "W": 60, "inside": 143, "P": 20, "kports": 60, "kles": 143, "kcomp": 60, "ncov": 3, "capped": false, "sat": true, "conf": 300, "time": 0.03}
+{"n": 75, "ratio": 3.25, "rep": 1, "W": 60, "inside": 148, "P": 20, "kports": 57, "kles": 139, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 334, "time": 0.01}
+{"n": 75, "ratio": 3.25, "rep": 4, "W": 60, "inside": 149, "P": 20, "kports": 60, "kles": 149, "kcomp": 60, "ncov": 1, "capped": false, "sat": true, "conf": 159, "time": 0.02}
+{"n": 75, "ratio": 3.25, "rep": 5, "W": 60, "inside": 134, "P": 20, "kports": 60, "kles": 134, "kcomp": 60, "ncov": 3, "capped": false, "sat": true, "conf": 105, "time": 0.0}
+{"n": 75, "ratio": 3.5, "rep": 0, "W": 63, "inside": 158, "P": 21, "kports": 63, "kles": 158, "kcomp": 63, "ncov": 3, "capped": false, "sat": true, "conf": 430, "time": 0.03}
+{"n": 75, "ratio": 3.5, "rep": 3, "W": 57, "inside": 128, "P": 19, "kports": 57, "kles": 128, "kcomp": 57, "ncov": 2, "capped": false, "sat": true, "conf": 78, "time": 0.0}
+{"n": 75, "ratio": 3.5, "rep": 2, "W": 60, "inside": 140, "P": 20, "kports": 60, "kles": 140, "kcomp": 60, "ncov": 1, "capped": false, "sat": true, "conf": 681, "time": 0.03}
+{"n": 75, "ratio": 3.5, "rep": 5, "W": 57, "inside": 114, "P": 19, "kports": 57, "kles": 114, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 40, "time": 0.0}
+{"n": 75, "ratio": 3.75, "rep": 0, "W": 57, "inside": 131, "P": 19, "kports": 57, "kles": 131, "kcomp": 57, "ncov": 1, "capped": false, "sat": true, "conf": 542, "time": 0.02}
+{"n": 75, "ratio": 3.75, "rep": 1, "W": 57, "inside": 121, "P": 19, "kports": 57, "kles": 121, "kcomp": 57, "ncov": 2, "capped": false, "sat": true, "conf": 53, "time": 0.0}
+{"n": 75, "ratio": 3.5, "rep": 4, "W": 57, "inside": 135, "P": 19, "kports": 57, "kles": 135, "kcomp": 57, "ncov": 8, "capped": false, "sat": true, "conf": 33, "time": 0.0}
+{"n": 75, "ratio": 3.5, "rep": 1, "W": 60, "inside": 151, "P": 20, "kports": 60, "kles": 151, "kcomp": 60, "ncov": 22, "capped": false, "sat": true, "conf": 275, "time": 0.02}
+{"n": 75, "ratio": 3.75, "rep": 3, "W": 60, "inside": 164, "P": 20, "kports": 60, "kles": 164, "kcomp": 60, "ncov": 8, "capped": false, "sat": true, "conf": 36, "time": 0.0}
+{"n": 75, "ratio": 3.75, "rep": 2, "W": 60, "inside": 151, "P": 20, "kports": 60, "kles": 151, "kcomp": 60, "ncov": 11, "capped": false, "sat": true, "conf": 1883, "time": 0.1}
+{"n": 75, "ratio": 3.75, "rep": 4, "W": 60, "inside": 150, "P": 20, "kports": 60, "kles": 150, "kcomp": 60, "ncov": 9, "capped": false, "sat": true, "conf": 377, "time": 0.02}
+{"n": 75, "ratio": 4.0, "rep": 1, "W": 60, "inside": 162, "P": 20, "kports": 60, "kles": 162, "kcomp": 60, "ncov": 13, "capped": false, "sat": true, "conf": 763, "time": 0.07}
+{"n": 75, "ratio": 4.0, "rep": 0, "W": 60, "inside": 161, "P": 20, "kports": 60, "kles": 161, "kcomp": 60, "ncov": 25, "capped": false, "sat": true, "conf": 1254, "time": 0.08}
+{"n": 75, "ratio": 4.0, "rep": 3, "W": 57, "inside": 154, "P": 19, "kports": 57, "kles": 154, "kcomp": 57, "ncov": 2, "capped": false, "sat": true, "conf": 366, "time": 0.02}
+{"n": 75, "ratio": 4.0, "rep": 4, "W": 57, "inside": 160, "P": 19, "kports": 57, "kles": 160, "kcomp": 57, "ncov": 49, "capped": false, "sat": true, "conf": 60, "time": 0.0}
+{"n": 75, "ratio": 3.75, "rep": 5, "W": 60, "inside": 162, "P": 20, "kports": 60, "kles": 162, "kcomp": 60, "ncov": 49, "capped": false, "sat": true, "conf": 856, "time": 0.04}
+{"n": 75, "ratio": 4.0, "rep": 5, "W": 60, "inside": 159, "P": 20, "kports": 60, "kles": 159, "kcomp": 60, "ncov": 5, "capped": false, "sat": true, "conf": 79, "time": 0.0}
+{"n": 180, "ratio": 6.0, "rep": 5, "W": 144, "inside": 571, "P": 48, "kports": 144, "kles": 571, "kcomp": 144, "sat": null, "conf": 200001, "time": 41.15}
+{"n": 75, "ratio": 4.25, "rep": 2, "W": 57, "inside": 161, "P": 19, "kports": 57, "kles": 161, "kcomp": 57, "ncov": 30, "capped": false, "sat": true, "conf": 948, "time": 0.04}
+{"n": 75, "ratio": 4.25, "rep": 3, "W": 60, "inside": 172, "P": 20, "kports": 60, "kles": 172, "kcomp": 60, "ncov": 8, "capped": false, "sat": true, "conf": 491, "time": 0.03}
+{"n": 75, "ratio": 4.0, "rep": 2, "W": 60, "inside": 170, "P": 20, "kports": 60, "kles": 170, "kcomp": 60, "ncov": 107, "capped": false, "sat": true, "conf": 469, "time": 0.04}
+{"n": 75, "ratio": 4.25, "rep": 4, "W": 63, "inside": 189, "P": 21, "kports": 63, "kles": 189, "kcomp": 63, "ncov": 50, "capped": false, "sat": true, "conf": 234, "time": 0.02}
+{"n": 75, "ratio": 4.25, "rep": 5, "W": 63, "inside": 195, "P": 21, "kports": 63, "kles": 195, "kcomp": 63, "ncov": 267, "capped": false, "sat": true, "conf": 1279, "time": 0.07}
+{"n": 75, "ratio": 4.25, "rep": 0, "W": 63, "inside": 201, "P": 21, "kports": 63, "kles": 201, "kcomp": 63, "ncov": 936, "capped": false, "sat": true, "conf": 257, "time": 0.03}
+{"n": 75, "ratio": 4.5, "rep": 0, "W": 63, "inside": 205, "P": 21, "kports": 63, "kles": 205, "kcomp": 63, "ncov": 1954, "capped": false, "sat": true, "conf": 191, "time": 0.02}
+{"n": 75, "ratio": 4.5, "rep": 2, "W": 60, "inside": 193, "P": 20, "kports": 60, "kles": 193, "kcomp": 60, "ncov": 443, "capped": false, "sat": true, "conf": 1057, "time": 0.06}
+{"n": 75, "ratio": 4.5, "rep": 4, "W": 60, "inside": 177, "P": 20, "kports": 60, "kles": 177, "kcomp": 60, "ncov": 99, "capped": false, "sat": true, "conf": 271, "time": 0.02}
+{"n": 75, "ratio": 4.25, "rep": 1, "W": 63, "inside": 204, "P": 21, "kports": 63, "kles": 204, "kcomp": 63, "ncov": 1574, "capped": false, "sat": true, "conf": 336, "time": 0.02}
+{"n": 75, "ratio": 4.75, "rep": 0, "W": 57, "inside": 181, "P": 19, "kports": 57, "kles": 181, "kcomp": 57, "ncov": 480, "capped": false, "sat": true, "conf": 237, "time": 0.02}
+{"n": 75, "ratio": 4.75, "rep": 1, "W": 60, "inside": 201, "P": 20, "kports": 60, "kles": 201, "kcomp": 60, "ncov": 224, "capped": false, "sat": true, "conf": 343, "time": 0.02}
+{"n": 75, "ratio": 4.5, "rep": 3, "W": 66, "inside": 228, "P": 22, "kports": 66, "kles": 228, "kcomp": 66, "ncov": 473, "capped": false, "sat": true, "conf": 112, "time": 0.02}
+{"n": 75, "ratio": 4.75, "rep": 2, "W": 57, "inside": 168, "P": 19, "kports": 57, "kles": 168, "kcomp": 57, "ncov": 184, "capped": false, "sat": true, "conf": 232, "time": 0.0}
+{"n": 75, "ratio": 4.5, "rep": 5, "W": 63, "inside": 201, "P": 21, "kports": 63, "kles": 201, "kcomp": 63, "ncov": 687, "capped": false, "sat": true, "conf": 934, "time": 0.06}
+{"n": 75, "ratio": 4.75, "rep": 5, "W": 57, "inside": 178, "P": 19, "kports": 57, "kles": 178, "kcomp": 57, "ncov": 221, "capped": false, "sat": true, "conf": 164, "time": 0.02}
+{"n": 75, "ratio": 4.75, "rep": 4, "W": 60, "inside": 186, "P": 20, "kports": 60, "kles": 186, "kcomp": 60, "ncov": 400, "capped": false, "sat": true, "conf": 490, "time": 0.02}
+{"n": 75, "ratio": 5.0, "rep": 1, "W": 63, "inside": 218, "P": 21, "kports": 63, "kles": 218, "kcomp": 63, "ncov": 1507, "capped": false, "sat": true, "conf": 248, "time": 0.01}
+{"n": 75, "ratio": 5.0, "rep": 2, "W": 60, "inside": 205, "P": 20, "kports": 60, "kles": 205, "kcomp": 60, "ncov": 254, "capped": false, "sat": true, "conf": 1052, "time": 0.1}
+{"n": 75, "ratio": 5.0, "rep": 3, "W": 57, "inside": 177, "P": 19, "kports": 57, "kles": 177, "kcomp": 57, "ncov": 153, "capped": false, "sat": true, "conf": 1898, "time": 0.12}
+{"n": 75, "ratio": 5.0, "rep": 4, "W": 57, "inside": 158, "P": 19, "kports": 57, "kles": 158, "kcomp": 57, "ncov": 82, "capped": false, "sat": true, "conf": 587, "time": 0.03}
+{"n": 75, "ratio": 4.5, "rep": 1, "W": 63, "inside": 219, "P": 21, "kports": 63, "kles": 219, "kcomp": 63, "ncov": 6385, "capped": true, "sat": true, "conf": 256, "time": 0.02}
+{"n": 75, "ratio": 5.0, "rep": 0, "W": 63, "inside": 216, "P": 21, "kports": 63, "kles": 216, "kcomp": 63, "ncov": 4962, "capped": false, "sat": true, "conf": 310, "time": 0.02}
+{"n": 75, "ratio": 4.75, "rep": 3, "W": 63, "inside": 223, "P": 21, "kports": 63, "kles": 223, "kcomp": 63, "ncov": 8100, "capped": true, "sat": true, "conf": 703, "time": 0.07}
+{"n": 75, "ratio": 5.0, "rep": 5, "W": 63, "inside": 239, "P": 21, "kports": 63, "kles": 239, "kcomp": 63, "ncov": 7380, "capped": true, "sat": true, "conf": 54, "time": 0.0}
+{"n": 75, "ratio": 5.25, "rep": 2, "W": 60, "inside": 218, "P": 20, "kports": 60, "kles": 218, "kcomp": 60, "ncov": 6562, "capped": false, "sat": true, "conf": 211, "time": 0.02}
+{"n": 75, "ratio": 5.25, "rep": 1, "W": 60, "inside": 225, "P": 20, "kports": 60, "kles": 225, "kcomp": 60, "ncov": 10198, "capped": true, "sat": true, "conf": 119, "time": 0.01}
+{"n": 75, "ratio": 5.25, "rep": 0, "W": 66, "inside": 286, "P": 22, "kports": 66, "kles": 286, "kcomp": 66, "ncov": 7705, "capped": true, "sat": true, "conf": 389, "time": 0.04}
+{"n": 75, "ratio": 5.25, "rep": 5, "W": 60, "inside": 223, "P": 20, "kports": 60, "kles": 223, "kcomp": 60, "ncov": 6034, "capped": false, "sat": true, "conf": 41, "time": 0.0}
+{"n": 75, "ratio": 5.25, "rep": 3, "W": 66, "inside": 263, "P": 22, "kports": 66, "kles": 263, "kcomp": 66, "ncov": 7195, "capped": true, "sat": true, "conf": 236, "time": 0.02}
+{"n": 75, "ratio": 5.25, "rep": 4, "W": 63, "inside": 251, "P": 21, "kports": 63, "kles": 251, "kcomp": 63, "ncov": 11495, "capped": true, "sat": true, "conf": 974, "time": 0.06}
+{"n": 75, "ratio": 5.5, "rep": 0, "W": 63, "inside": 247, "P": 21, "kports": 63, "kles": 247, "kcomp": 63, "ncov": 9813, "capped": true, "sat": true, "conf": 669, "time": 0.02}
+{"n": 75, "ratio": 5.5, "rep": 3, "W": 60, "inside": 215, "P": 20, "kports": 60, "kles": 215, "kcomp": 60, "ncov": 3738, "capped": false, "sat": true, "conf": 341, "time": 0.02}
+{"n": 75, "ratio": 5.5, "rep": 5, "W": 57, "inside": 189, "P": 19, "kports": 57, "kles": 189, "kcomp": 57, "ncov": 830, "capped": false, "sat": true, "conf": 165, "time": 0.0}
+{"n": 75, "ratio": 5.5, "rep": 1, "W": 63, "inside": 268, "P": 21, "kports": 63, "kles": 268, "kcomp": 63, "ncov": 10747, "capped": true, "sat": true, "conf": 269, "time": 0.02}
+{"n": 75, "ratio": 5.5, "rep": 2, "W": 63, "inside": 253, "P": 21, "kports": 63, "kles": 253, "kcomp": 63, "ncov": 14286, "capped": true, "sat": true, "conf": 157, "time": 0.01}
+{"n": 75, "ratio": 5.75, "rep": 2, "W": 57, "inside": 207, "P": 19, "kports": 57, "kles": 207, "kcomp": 57, "ncov": 1539, "capped": false, "sat": true, "conf": 330, "time": 0.02}
+{"n": 75, "ratio": 5.5, "rep": 4, "W": 63, "inside": 269, "P": 21, "kports": 63, "kles": 269, "kcomp": 63, "ncov": 15492, "capped": true, "sat": true, "conf": 375, "time": 0.03}
+{"n": 75, "ratio": 5.75, "rep": 0, "W": 57, "inside": 232, "P": 19, "kports": 57, "kles": 232, "kcomp": 57, "ncov": 17972, "capped": true, "sat": true, "conf": 478, "time": 0.04}
+{"n": 60, "ratio": 1.5, "rep": 0, "W": 36, "inside": 29, "P": 12, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.5, "rep": 2, "W": 42, "inside": 41, "P": 14, "kports": 18, "kles": 15, "kcomp": 18, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.5, "rep": 4, "W": 36, "inside": 34, "P": 12, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.75, "rep": 0, "W": 39, "inside": 43, "P": 13, "kports": 39, "kles": 43, "kcomp": 39, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.5, "rep": 1, "W": 42, "inside": 41, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.75, "rep": 2, "W": 42, "inside": 44, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.75, "rep": 3, "W": 39, "inside": 40, "P": 13, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.5, "rep": 3, "W": 39, "inside": 43, "P": 13, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.75, "rep": 5, "W": 39, "inside": 37, "P": 13, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.5, "rep": 5, "W": 39, "inside": 36, "P": 13, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 1, "W": 39, "inside": 42, "P": 13, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 1.75, "rep": 1, "W": 42, "inside": 51, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 2, "W": 48, "inside": 71, "P": 16, "kports": 48, "kles": 71, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 12, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 4, "W": 45, "inside": 65, "P": 15, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 0, "W": 51, "inside": 70, "P": 17, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 0, "W": 42, "inside": 50, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 3, "W": 51, "inside": 83, "P": 17, "kports": 51, "kles": 83, "kcomp": 51, "ncov": 1, "capped": false, "sat": true, "conf": 32, "time": 0.01}
+{"n": 60, "ratio": 1.75, "rep": 4, "W": 42, "inside": 45, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 3, "W": 42, "inside": 58, "P": 14, "kports": 36, "kles": 44, "kcomp": 36, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 2, "W": 39, "inside": 49, "P": 13, "kports": 30, "kles": 32, "kcomp": 30, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 1, "W": 45, "inside": 68, "P": 15, "kports": 30, "kles": 37, "kcomp": 30, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.0, "rep": 5, "W": 45, "inside": 59, "P": 15, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 1, "W": 45, "inside": 86, "P": 15, "kports": 39, "kles": 59, "kcomp": 39, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 5, "W": 42, "inside": 48, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 3, "W": 45, "inside": 74, "P": 15, "kports": 45, "kles": 74, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 16, "time": 0.0}
+{"n": 60, "ratio": 2.25, "rep": 4, "W": 45, "inside": 81, "P": 15, "kports": 45, "kles": 81, "kcomp": 45, "ncov": 2, "capped": false, "sat": true, "conf": 27, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 5, "W": 42, "inside": 59, "P": 14, "kports": 42, "kles": 59, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 0, "W": 45, "inside": 39, "P": 15, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 2, "W": 48, "inside": 93, "P": 16, "kports": 48, "kles": 93, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 31, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 0, "W": 42, "inside": 64, "P": 14, "kports": 42, "kles": 64, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 11, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 1, "W": 42, "inside": 32, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 4, "W": 57, "inside": 60, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 5, "W": 54, "inside": 53, "P": 18, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 3, "W": 57, "inside": 52, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.5, "rep": 2, "W": 45, "inside": 39, "P": 15, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 2, "W": 54, "inside": 57, "P": 18, "kports": 51, "kles": 53, "kcomp": 51, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 0, "W": 54, "inside": 63, "P": 18, "kports": 48, "kles": 53, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.5, "rep": 4, "W": 45, "inside": 71, "P": 15, "kports": 45, "kles": 71, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 8, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 1, "W": 57, "inside": 73, "P": 19, "kports": 42, "kles": 49, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 3, "W": 57, "inside": 68, "P": 19, "kports": 48, "kles": 50, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 2, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 4, "W": 48, "inside": 49, "P": 16, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 1.75, "rep": 5, "W": 51, "inside": 58, "P": 17, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 0, "W": 57, "inside": 76, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 3, "W": 54, "inside": 64, "P": 18, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 4, "W": 57, "inside": 82, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 1, "W": 51, "inside": 66, "P": 17, "kports": 48, "kles": 63, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 2, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 1, "W": 60, "inside": 103, "P": 20, "kports": 48, "kles": 72, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 3, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 5, "W": 57, "inside": 75, "P": 19, "kports": 51, "kles": 64, "kcomp": 51, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 3, "W": 54, "inside": 83, "P": 18, "kports": 54, "kles": 83, "kcomp": 54, "ncov": 1, "capped": false, "sat": true, "conf": 4, "time": 0.0}
+{"n": 75, "ratio": 2.0, "rep": 2, "W": 51, "inside": 60, "P": 17, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 0, "W": 48, "inside": 58, "P": 16, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 5, "W": 57, "inside": 89, "P": 19, "kports": 54, "kles": 81, "kcomp": 54, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 2, "W": 54, "inside": 79, "P": 18, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 1, "W": 69, "inside": 82, "P": 23, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 3, "W": 60, "inside": 54, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 75, "ratio": 2.25, "rep": 4, "W": 51, "inside": 69, "P": 17, "kports": 21, "kles": 20, "kcomp": 21, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 0, "W": 57, "inside": 40, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 0, "W": 69, "inside": 88, "P": 23, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 2, "W": 63, "inside": 52, "P": 21, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 5, "W": 69, "inside": 73, "P": 23, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 2, "W": 57, "inside": 50, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 3, "W": 69, "inside": 86, "P": 23, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 5, "W": 63, "inside": 76, "P": 21, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.5, "rep": 4, "W": 60, "inside": 47, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 1, "W": 66, "inside": 85, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 0, "W": 66, "inside": 87, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 4, "W": 60, "inside": 57, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 1.75, "rep": 1, "W": 60, "inside": 58, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 3, "W": 66, "inside": 89, "P": 22, "kports": 45, "kles": 50, "kcomp": 45, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 4, "W": 60, "inside": 73, "P": 20, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 5, "W": 57, "inside": 63, "P": 19, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.0, "rep": 2, "W": 66, "inside": 86, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 2, "W": 63, "inside": 77, "P": 21, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 4, "W": 66, "inside": 92, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 0, "W": 69, "inside": 106, "P": 23, "kports": 60, "kles": 81, "kcomp": 60, "sat": true, "conf": 9, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 1, "W": 69, "inside": 109, "P": 23, "kports": 66, "kles": 102, "kcomp": 66, "sat": true, "conf": 2, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 1, "W": 87, "inside": 88, "P": 29, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 3, "W": 66, "inside": 93, "P": 22, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 2, "W": 81, "inside": 72, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 4, "W": 81, "inside": 94, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 90, "ratio": 2.25, "rep": 5, "W": 69, "inside": 118, "P": 23, "kports": 60, "kles": 90, "kcomp": 60, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 5, "W": 84, "inside": 76, "P": 28, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 0, "W": 84, "inside": 86, "P": 28, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 2, "W": 81, "inside": 88, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.5, "rep": 3, "W": 78, "inside": 67, "P": 26, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 3, "W": 78, "inside": 76, "P": 26, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 0, "W": 81, "inside": 88, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 1, "W": 84, "inside": 74, "P": 28, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 5, "W": 81, "inside": 94, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 0, "W": 81, "inside": 94, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 3, "W": 87, "inside": 125, "P": 29, "kports": 81, "kles": 112, "kcomp": 81, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 1.75, "rep": 4, "W": 75, "inside": 70, "P": 25, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 2, "W": 90, "inside": 131, "P": 30, "kports": 75, "kles": 95, "kcomp": 75, "sat": true, "conf": 4, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 0, "W": 87, "inside": 125, "P": 29, "kports": 81, "kles": 109, "kcomp": 81, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 1, "W": 84, "inside": 109, "P": 28, "kports": 72, "kles": 86, "kcomp": 72, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 4, "W": 75, "inside": 86, "P": 25, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.0, "rep": 5, "W": 87, "inside": 92, "P": 29, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 1, "W": 81, "inside": 104, "P": 27, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 4, "W": 87, "inside": 114, "P": 29, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 2, "W": 87, "inside": 123, "P": 29, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 5, "W": 93, "inside": 151, "P": 31, "kports": 90, "kles": 147, "kcomp": 90, "sat": true, "conf": 11, "time": 0.0}
+{"n": 120, "ratio": 2.25, "rep": 3, "W": 84, "inside": 113, "P": 28, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 2, "W": 123, "inside": 127, "P": 41, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 1, "W": 123, "inside": 123, "P": 41, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 0, "W": 120, "inside": 110, "P": 40, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 3, "W": 123, "inside": 138, "P": 41, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 5, "W": 126, "inside": 131, "P": 42, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.5, "rep": 4, "W": 126, "inside": 124, "P": 42, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 0, "W": 117, "inside": 113, "P": 39, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 1, "W": 126, "inside": 139, "P": 42, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 3, "W": 123, "inside": 129, "P": 41, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 0, "W": 120, "inside": 126, "P": 40, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 2, "W": 120, "inside": 121, "P": 40, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 4, "W": 126, "inside": 146, "P": 42, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 1, "W": 126, "inside": 169, "P": 42, "kports": 81, "kles": 82, "kcomp": 81, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 1.75, "rep": 5, "W": 120, "inside": 141, "P": 40, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 2, "W": 129, "inside": 192, "P": 43, "kports": 99, "kles": 119, "kcomp": 99, "sat": true, "conf": 1, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 4, "W": 138, "inside": 203, "P": 46, "kports": 126, "kles": 173, "kcomp": 126, "sat": true, "conf": 1, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 0, "W": 135, "inside": 214, "P": 45, "kports": 135, "kles": 214, "kcomp": 135, "sat": true, "conf": 14, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 3, "W": 132, "inside": 181, "P": 44, "kports": 114, "kles": 142, "kcomp": 114, "sat": true, "conf": 3, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 1, "W": 126, "inside": 167, "P": 42, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.0, "rep": 5, "W": 132, "inside": 173, "P": 44, "kports": 87, "kles": 86, "kcomp": 87, "sat": true, "conf": 1, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 3, "W": 132, "inside": 204, "P": 44, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 4, "W": 129, "inside": 189, "P": 43, "kports": 129, "kles": 189, "kcomp": 129, "sat": true, "conf": 8, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 2, "W": 126, "inside": 189, "P": 42, "kports": 108, "kles": 143, "kcomp": 108, "sat": true, "conf": 5, "time": 0.0}
+{"n": 180, "ratio": 2.25, "rep": 5, "W": 135, "inside": 205, "P": 45, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 0, "W": 162, "inside": 150, "P": 54, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 1, "W": 162, "inside": 152, "P": 54, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 2, "W": 159, "inside": 157, "P": 53, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 5, "W": 153, "inside": 150, "P": 51, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 4, "W": 165, "inside": 161, "P": 55, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 0, "W": 165, "inside": 181, "P": 55, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.5, "rep": 3, "W": 168, "inside": 162, "P": 56, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 1, "W": 174, "inside": 212, "P": 58, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 4, "W": 153, "inside": 158, "P": 51, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 2, "W": 165, "inside": 177, "P": 55, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 3, "W": 171, "inside": 210, "P": 57, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 0, "W": 168, "inside": 220, "P": 56, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 1, "W": 177, "inside": 247, "P": 59, "kports": 162, "kles": 219, "kcomp": 162, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 1.75, "rep": 5, "W": 183, "inside": 234, "P": 61, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 2, "W": 171, "inside": 208, "P": 57, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 5, "W": 177, "inside": 206, "P": 59, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 4, "W": 174, "inside": 219, "P": 58, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 0, "W": 174, "inside": 243, "P": 58, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.0, "rep": 3, "W": 171, "inside": 222, "P": 57, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 1, "W": 171, "inside": 246, "P": 57, "kports": 138, "kles": 170, "kcomp": 138, "sat": true, "conf": 1, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 3, "W": 180, "inside": 276, "P": 60, "kports": 162, "kles": 237, "kcomp": 162, "sat": true, "conf": 8, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 2, "W": 183, "inside": 294, "P": 61, "kports": 156, "kles": 233, "kcomp": 156, "sat": true, "conf": 57, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 0, "W": 42, "inside": 74, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 4, "W": 180, "inside": 256, "P": 60, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 240, "ratio": 2.25, "rep": 5, "W": 177, "inside": 261, "P": 59, "kports": 0, "kles": 0, "kcomp": 0, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 2, "W": 45, "inside": 85, "P": 15, "kports": 45, "kles": 85, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 28, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 5, "W": 45, "inside": 79, "P": 15, "kports": 39, "kles": 58, "kcomp": 39, "ncov": 1, "capped": false, "sat": true, "conf": 7, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 1, "W": 48, "inside": 86, "P": 16, "kports": 45, "kles": 80, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 3, "W": 45, "inside": 78, "P": 15, "kports": 45, "kles": 78, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 15, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 1, "W": 42, "inside": 63, "P": 14, "kports": 0, "kles": 0, "kcomp": 0, "ncov": 1, "capped": false, "sat": true, "conf": 0, "time": 0.0}
+{"n": 60, "ratio": 2.75, "rep": 4, "W": 42, "inside": 73, "P": 14, "kports": 42, "kles": 73, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 3, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 2, "W": 45, "inside": 91, "P": 15, "kports": 45, "kles": 91, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 8, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 3, "W": 45, "inside": 98, "P": 15, "kports": 45, "kles": 98, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 41, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 0, "W": 42, "inside": 78, "P": 14, "kports": 42, "kles": 78, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 7, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 4, "W": 45, "inside": 88, "P": 15, "kports": 45, "kles": 88, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 13, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 2, "W": 45, "inside": 98, "P": 15, "kports": 45, "kles": 98, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 9, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 1, "W": 45, "inside": 97, "P": 15, "kports": 45, "kles": 97, "kcomp": 45, "ncov": 2, "capped": false, "sat": true, "conf": 87, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 5, "W": 48, "inside": 98, "P": 16, "kports": 48, "kles": 98, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 38, "time": 0.0}
+{"n": 60, "ratio": 3.0, "rep": 0, "W": 51, "inside": 116, "P": 17, "kports": 51, "kles": 116, "kcomp": 51, "ncov": 2, "capped": false, "sat": true, "conf": 43, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 4, "W": 45, "inside": 81, "P": 15, "kports": 45, "kles": 81, "kcomp": 45, "ncov": 1, "capped": false, "sat": true, "conf": 25, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 5, "W": 42, "inside": 84, "P": 14, "kports": 42, "kles": 84, "kcomp": 42, "ncov": 1, "capped": false, "sat": true, "conf": 63, "time": 0.0}
+{"n": 60, "ratio": 3.5, "rep": 2, "W": 45, "inside": 106, "P": 15, "kports": 45, "kles": 106, "kcomp": 45, "ncov": 2, "capped": false, "sat": true, "conf": 79, "time": 0.0}
+{"n": 60, "ratio": 3.5, "rep": 1, "W": 45, "inside": 98, "P": 15, "kports": 42, "kles": 92, "kcomp": 42, "ncov": 7, "capped": false, "sat": true, "conf": 7, "time": 0.0}
+{"n": 60, "ratio": 3.25, "rep": 3, "W": 48, "inside": 116, "P": 16, "kports": 48, "kles": 116, "kcomp": 48, "ncov": 1, "capped": false, "sat": true, "conf": 498, "time": 0.02}
+{"n": 60, "ratio": 3.5, "rep": 0, "W": 48, "inside": 112, "P": 16, "kports": 48, "kles": 112, "kcomp": 48, "ncov": 3, "capped": false, "sat": true, "conf": 169, "time": 0.0}
+{"n": 60, "ratio": 3.75, "rep": 0, "W": 48, "inside": 116, "P": 16, "kports": 48, "kles": 116, "kcomp": 48, "ncov": 7, "capped": false, "sat": true, "conf": 42, "time": 0.0}
+{"n": 60, "ratio": 3.5, "rep": 5, "W": 45, "inside": 110, "P": 15, "kports": 45, "kles": 110, "kcomp": 45, "ncov": 2, "capped": false, "sat": true, "conf": 165, "time": 0.01}
+{"n": 60, "ratio": 3.5, "rep": 4, "W": 48, "inside": 126, "P": 16, "kports": 48, "kles": 126, "kcomp": 48, "ncov": 3, "capped": false, "sat": true, "conf": 146, "time": 0.0}
+{"n": 60, "ratio": 3.75, "rep": 2, "W": 48, "inside": 122, "P": 16, "kports": 48, "kles": 122, "kcomp": 48, "ncov": 3, "capped": false, "sat": true, "conf": 210, "time": 0.0}
+{"n": 60, "ratio": 3.75, "rep": 4, "W": 48, "inside": 118, "P": 16, "kports": 48, "kles": 118, "kcomp": 48, "ncov": 5, "capped": false, "sat": true, "conf": 315, "time": 0.01}
+{"n": 60, "ratio": 3.75, "rep": 5, "W": 48, "inside": 135, "P": 16, "kports": 48, "kles": 135, "kcomp": 48, "ncov": 6, "capped": false, "sat": true, "conf": 15, "time": 0.0}
+{"n": 60, "ratio": 4.0, "rep": 0, "W": 42, "inside": 85, "P": 14, "kports": 39, "kles": 75, "kcomp": 39, "ncov": 1, "capped": false, "sat": true, "conf": 40, "time": 0.0}
+{"n": 60, "ratio": 3.5, "rep": 3, "W": 51, "inside": 142, "P": 17, "kports": 51, "kles": 142, "kcomp": 51, "ncov": 26, "capped": false, "sat": true, "conf": 143, "time": 0.01}
+{"n": 60, "ratio": 4.0, "rep": 2, "W": 48, "inside": 126, "P": 16, "kports": 48, "kles": 126, "kcomp": 48, "ncov": 7, "capped": false, "sat": true, "conf": 110, "time": 0.0}
+{"n": 60, "ratio": 3.75, "rep": 1, "W": 51, "inside": 137, "P": 17, "kports": 51, "kles": 137, "kcomp": 51, "ncov": 42, "capped": false, "sat": true, "conf": 474, "time": 0.02}
+{"n": 60, "ratio": 3.75, "rep": 3, "W": 51, "inside": 142, "P": 17, "kports": 51, "kles": 142, "kcomp": 51, "ncov": 46, "capped": false, "sat": true, "conf": 280, "time": 0.01}
+{"n": 60, "ratio": 4.0, "rep": 4, "W": 48, "inside": 128, "P": 16, "kports": 48, "kles": 128, "kcomp": 48, "ncov": 24, "capped": false, "sat": true, "conf": 11, "time": 0.0}
+{"n": 60, "ratio": 4.25, "rep": 0, "W": 45, "inside": 126, "P": 15, "kports": 45, "kles": 126, "kcomp": 45, "ncov": 17, "capped": false, "sat": true, "conf": 70, "time": 0.0}
+{"n": 60, "ratio": 4.0, "rep": 3, "W": 48, "inside": 134, "P": 16, "kports": 48, "kles": 134, "kcomp": 48, "ncov": 56, "capped": false, "sat": true, "conf": 29, "time": 0.0}
+{"n": 60, "ratio": 4.0, "rep": 1, "W": 54, "inside": 167, "P": 18, "kports": 54, "kles": 167, "kcomp": 54, "ncov": 65, "capped": false, "sat": true, "conf": 223, "time": 0.0}
+{"n": 60, "ratio": 4.0, "rep": 5, "W": 51, "inside": 150, "P": 17, "kports": 51, "kles": 150, "kcomp": 51, "ncov": 25, "capped": false, "sat": true, "conf": 115, "time": 0.0}
+{"n": 60, "ratio": 4.25, "rep": 2, "W": 45, "inside": 127, "P": 15, "kports": 45, "kles": 127, "kcomp": 45, "ncov": 21, "capped": false, "sat": true, "conf": 27, "time": 0.0}
+{"n": 60, "ratio": 4.25, "rep": 5, "W": 48, "inside": 130, "P": 16, "kports": 48, "kles": 130, "kcomp": 48, "ncov": 23, "capped": false, "sat": true, "conf": 48, "time": 0.0}
+{"n": 60, "ratio": 4.5, "rep": 0, "W": 45, "inside": 109, "P": 15, "kports": 45, "kles": 109, "kcomp": 45, "ncov": 4, "capped": false, "sat": true, "conf": 92, "time": 0.02}
+{"n": 60, "ratio": 4.25, "rep": 1, "W": 48, "inside": 146, "P": 16, "kports": 48, "kles": 146, "kcomp": 48, "ncov": 123, "capped": false, "sat": true, "conf": 90, "time": 0.0}
+{"n": 60, "ratio": 4.5, "rep": 1, "W": 48, "inside": 148, "P": 16, "kports": 48, "kles": 148, "kcomp": 48, "ncov": 124, "capped": false, "sat": true, "conf": 394, "time": 0.03}
+{"n": 60, "ratio": 4.5, "rep": 3, "W": 48, "inside": 149, "P": 16, "kports": 48, "kles": 149, "kcomp": 48, "ncov": 112, "capped": false, "sat": true, "conf": 32, "time": 0.0}
+{"n": 60, "ratio": 4.5, "rep": 4, "W": 48, "inside": 154, "P": 16, "kports": 48, "kles": 154, "kcomp": 48, "ncov": 374, "capped": false, "sat": true, "conf": 2, "time": 0.0}
+{"n": 60, "ratio": 4.25, "rep": 3, "W": 51, "inside": 169, "P": 17, "kports": 51, "kles": 169, "kcomp": 51, "ncov": 582, "capped": false, "sat": true, "conf": 54, "time": 0.0}
+{"n": 60, "ratio": 4.5, "rep": 5, "W": 48, "inside": 149, "P": 16, "kports": 48, "kles": 149, "kcomp": 48, "ncov": 46, "capped": false, "sat": true, "conf": 78, "time": 0.01}
+{"n": 60, "ratio": 4.75, "rep": 0, "W": 48, "inside": 148, "P": 16, "kports": 48, "kles": 148, "kcomp": 48, "ncov": 114, "capped": false, "sat": true, "conf": 2, "time": 0.0}
+{"n": 60, "ratio": 4.75, "rep": 2, "W": 48, "inside": 149, "P": 16, "kports": 48, "kles": 149, "kcomp": 48, "ncov": 104, "capped": false, "sat": true, "conf": 34, "time": 0.0}
+{"n": 60, "ratio": 4.75, "rep": 1, "W": 48, "inside": 157, "P": 16, "kports": 48, "kles": 157, "kcomp": 48, "ncov": 348, "capped": false, "sat": true, "conf": 300, "time": 0.01}
+{"n": 60, "ratio": 4.75, "rep": 4, "W": 45, "inside": 137, "P": 15, "kports": 45, "kles": 137, "kcomp": 45, "ncov": 57, "capped": false, "sat": true, "conf": 59, "time": 0.0}
+{"n": 60, "ratio": 4.25, "rep": 4, "W": 54, "inside": 193, "P": 18, "kports": 54, "kles": 193, "kcomp": 54, "ncov": 801, "capped": true, "sat": true, "conf": 480, "time": 0.01}
+{"n": 60, "ratio": 4.75, "rep": 5, "W": 48, "inside": 163, "P": 16, "kports": 48, "kles": 163, "kcomp": 48, "ncov": 422, "capped": false, "sat": true, "conf": 2, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 0, "W": 45, "inside": 149, "P": 15, "kports": 45, "kles": 149, "kcomp": 45, "ncov": 223, "capped": false, "sat": true, "conf": 150, "time": 0.0}
+{"n": 60, "ratio": 4.5, "rep": 2, "W": 57, "inside": 233, "P": 19, "kports": 57, "kles": 233, "kcomp": 57, "ncov": 1106, "capped": true, "sat": true, "conf": 53, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 1, "W": 48, "inside": 155, "P": 16, "kports": 48, "kles": 155, "kcomp": 48, "ncov": 169, "capped": false, "sat": true, "conf": 74, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 4, "W": 45, "inside": 141, "P": 15, "kports": 45, "kles": 141, "kcomp": 45, "ncov": 122, "capped": false, "sat": true, "conf": 127, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 3, "W": 48, "inside": 164, "P": 16, "kports": 48, "kles": 164, "kcomp": 48, "ncov": 332, "capped": false, "sat": true, "conf": 75, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 2, "W": 45, "inside": 156, "P": 15, "kports": 45, "kles": 156, "kcomp": 45, "ncov": 1057, "capped": false, "sat": true, "conf": 44, "time": 0.0}
+{"n": 60, "ratio": 5.0, "rep": 5, "W": 48, "inside": 163, "P": 16, "kports": 48, "kles": 163, "kcomp": 48, "ncov": 435, "capped": false, "sat": true, "conf": 65, "time": 0.0}
+{"n": 60, "ratio": 5.25, "rep": 1, "W": 48, "inside": 161, "P": 16, "kports": 48, "kles": 161, "kcomp": 48, "ncov": 63, "capped": false, "sat": true, "conf": 197, "time": 0.01}
+{"n": 60, "ratio": 4.75, "rep": 3, "W": 51, "inside": 192, "P": 17, "kports": 51, "kles": 192, "kcomp": 51, "ncov": 1707, "capped": true, "sat": true, "conf": 139, "time": 0.0}
+{"n": 60, "ratio": 5.25, "rep": 0, "W": 51, "inside": 209, "P": 17, "kports": 51, "kles": 209, "kcomp": 51, "ncov": 1796, "capped": true, "sat": true, "conf": 384, "time": 0.01}
+{"n": 60, "ratio": 5.25, "rep": 3, "W": 48, "inside": 181, "P": 16, "kports": 48, "kles": 181, "kcomp": 48, "ncov": 1651, "capped": true, "sat": true, "conf": 39, "time": 0.0}
+{"n": 60, "ratio": 5.25, "rep": 2, "W": 51, "inside": 207, "P": 17, "kports": 51, "kles": 207, "kcomp": 51, "ncov": 1876, "capped": true, "sat": true, "conf": 216, "time": 0.01}
+{"n": 60, "ratio": 5.25, "rep": 4, "W": 51, "inside": 198, "P": 17, "kports": 51, "kles": 198, "kcomp": 51, "ncov": 1489, "capped": true, "sat": true, "conf": 190, "time": 0.01}
+{"n": 60, "ratio": 5.5, "rep": 2, "W": 45, "inside": 151, "P": 15, "kports": 45, "kles": 151, "kcomp": 45, "ncov": 372, "capped": false, "sat": true, "conf": 228, "time": 0.01}
+{"n": 60, "ratio": 5.5, "rep": 0, "W": 51, "inside": 211, "P": 17, "kports": 51, "kles": 211, "kcomp": 51, "ncov": 2399, "capped": true, "sat": true, "conf": 22, "time": 0.0}
+{"n": 60, "ratio": 5.25, "rep": 5, "W": 54, "inside": 237, "P": 18, "kports": 54, "kles": 237, "kcomp": 54, "ncov": 1075, "capped": true, "sat": true, "conf": 312, "time": 0.01}
+{"n": 60, "ratio": 5.5, "rep": 1, "W": 51, "inside": 193, "P": 17, "kports": 51, "kles": 193, "kcomp": 51, "ncov": 1606, "capped": true, "sat": true, "conf": 199, "time": 0.01}
+{"n": 60, "ratio": 5.5, "rep": 3, "W": 51, "inside": 216, "P": 17, "kports": 51, "kles": 216, "kcomp": 51, "ncov": 1925, "capped": true, "sat": true, "conf": 249, "time": 0.0}
+{"n": 60, "ratio": 5.5, "rep": 4, "W": 48, "inside": 183, "P": 16, "kports": 48, "kles": 183, "kcomp": 48, "ncov": 2005, "capped": true, "sat": true, "conf": 46, "time": 0.0}
+{"n": 60, "ratio": 5.5, "rep": 5, "W": 51, "inside": 205, "P": 17, "kports": 51, "kles": 205, "kcomp": 51, "ncov": 1511, "capped": true, "sat": true, "conf": 62, "time": 0.0}
+{"n": 60, "ratio": 5.75, "rep": 0, "W": 54, "inside": 250, "P": 18, "kports": 54, "kles": 250, "kcomp": 54, "ncov": 1928, "capped": true, "sat": true, "conf": 70, "time": 0.0}
+{"n": 60, "ratio": 5.75, "rep": 2, "W": 45, "inside": 153, "P": 15, "kports": 45, "kles": 153, "kcomp": 45, "ncov": 906, "capped": false, "sat": true, "conf": 126, "time": 0.0}
+{"n": 60, "ratio": 5.75, "rep": 1, "W": 51, "inside": 225, "P": 17, "kports": 51, "kles": 225, "kcomp": 51, "ncov": 2074, "capped": true, "sat": true, "conf": 296, "time": 0.01}
+{"n": 60, "ratio": 5.75, "rep": 3, "W": 51, "inside": 234, "P": 17, "kports": 51, "kles": 234, "kcomp": 51, "ncov": 2438, "capped": true, "sat": true, "conf": 87, "time": 0.0}
+{"n": 60, "ratio": 5.75, "rep": 4, "W": 48, "inside": 188, "P": 16, "kports": 48, "kles": 188, "kcomp": 48, "ncov": 3156, "capped": true, "sat": true, "conf": 95, "time": 0.0}
+{"n": 60, "ratio": 5.75, "rep": 5, "W": 51, "inside": 219, "P": 17, "kports": 51, "kles": 219, "kcomp": 51, "ncov": 1815, "capped": true, "sat": true, "conf": 103, "time": 0.0}
+{"n": 60, "ratio": 6.0, "rep": 0, "W": 51, "inside": 237, "P": 17, "kports": 51, "kles": 237, "kcomp": 51, "ncov": 2733, "capped": true, "sat": true, "conf": 24, "time": 0.0}
+{"n": 60, "ratio": 6.0, "rep": 1, "W": 48, "inside": 210, "P": 16, "kports": 48, "kles": 210, "kcomp": 48, "ncov": 2616, "capped": true, "sat": true, "conf": 8, "time": 0.0}
+{"n": 60, "ratio": 6.0, "rep": 2, "W": 54, "inside": 266, "P": 18, "kports": 54, "kles": 266, "kcomp": 54, "ncov": 2605, "capped": true, "sat": true, "conf": 16, "time": 0.0}
+{"n": 60, "ratio": 6.0, "rep": 3, "W": 51, "inside": 230, "P": 17, "kports": 51, "kles": 230, "kcomp": 51, "ncov": 2130, "capped": true, "sat": true, "conf": 125, "time": 0.01}
+{"n": 60, "ratio": 6.0, "rep": 4, "W": 48, "inside": 175, "P": 16, "kports": 48, "kles": 175, "kcomp": 48, "ncov": 1339, "capped": false, "sat": true, "conf": 131, "time": 0.0}
+{"n": 60, "ratio": 6.0, "rep": 5, "W": 54, "inside": 276, "P": 18, "kports": 54, "kles": 276, "kcomp": 54, "ncov": 2388, "capped": true, "sat": true, "conf": 4, "time": 0.0}
+{"n": 75, "ratio": 5.75, "rep": 1, "W": 63, "inside": 273, "P": 21, "kports": 63, "kles": 273, "kcomp": 63, "ncov": 660, "capped": true, "sat": true, "conf": 458, "time": 0.02}
+{"n": 75, "ratio": 5.75, "rep": 4, "W": 63, "inside": 271, "P": 21, "kports": 63, "kles": 271, "kcomp": 63, "ncov": 584, "capped": true, "sat": true, "conf": 165, "time": 0.0}
+{"n": 75, "ratio": 5.75, "rep": 3, "W": 66, "inside": 307, "P": 22, "kports": 66, "kles": 307, "kcomp": 66, "ncov": 794, "capped": true, "sat": true, "conf": 262, "time": 0.01}
+{"n": 75, "ratio": 5.75, "rep": 5, "W": 63, "inside": 275, "P": 21, "kports": 63, "kles": 275, "kcomp": 63, "ncov": 632, "capped": true, "sat": true, "conf": 77, "time": 0.0}
+{"n": 75, "ratio": 6.0, "rep": 0, "W": 60, "inside": 257, "P": 20, "kports": 60, "kles": 257, "kcomp": 60, "ncov": 1151, "capped": true, "sat": true, "conf": 308, "time": 0.01}
+{"n": 75, "ratio": 6.0, "rep": 1, "W": 60, "inside": 240, "P": 20, "kports": 60, "kles": 240, "kcomp": 60, "ncov": 632, "capped": true, "sat": true, "conf": 51, "time": 0.01}
+{"n": 75, "ratio": 6.0, "rep": 2, "W": 60, "inside": 248, "P": 20, "kports": 60, "kles": 248, "kcomp": 60, "ncov": 985, "capped": true, "sat": true, "conf": 117, "time": 0.0}
+{"n": 75, "ratio": 6.0, "rep": 3, "W": 63, "inside": 295, "P": 21, "kports": 63, "kles": 295, "kcomp": 63, "ncov": 1318, "capped": true, "sat": true, "conf": 184, "time": 0.01}
+{"n": 75, "ratio": 6.0, "rep": 5, "W": 63, "inside": 276, "P": 21, "kports": 63, "kles": 276, "kcomp": 63, "ncov": 804, "capped": true, "sat": true, "conf": 188, "time": 0.01}
+{"n": 75, "ratio": 6.0, "rep": 4, "W": 69, "inside": 360, "P": 23, "kports": 69, "kles": 360, "kcomp": 69, "ncov": 1221, "capped": true, "sat": true, "conf": 32, "time": 0.0}

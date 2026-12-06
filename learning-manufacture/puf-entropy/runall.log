@@ -1,0 +1,13 @@
+0.03 none 0 done 85.7 s
+0.003 none 0 done 86.5 s
+0.003 common 6 done 113.5 s
+0.01 common 6 done 121.1 s
+0.03 common 6 done 103.7 s
+0.003 indiv 6 done 60.1 s
+0.01 indiv 6 done 54.1 s
+0.03 indiv 6 done 106.6 s
+0.01 indiv 20 done 125.9 s
+0.03 indiv 20 done 112.2 s
+sat 0.003 486.9
+sat 0.01 363.7
+sat 0.03 356.0

@@ -1,0 +1,2 @@
+MILP d=4 n=480 rep=0: status=1 (time limit/other) 1500.0s ; LP fractional vars=480 (0.10s)
+MILP d=4 n=480 rep=1: status=1 (time limit/other) 1500.0s ; LP fractional vars=480 (0.08s)

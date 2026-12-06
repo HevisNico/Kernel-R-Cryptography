@@ -1,0 +1,7 @@
+{"N": 200, "lam": 4, "P": 80, "k": 0, "seed": 1200800, "res": null, "conflicts": 500002, "time": 334.8, "verified": null, "budget": 500000, "tlim": 1200.0}
+{"N": 200, "lam": 4, "P": 80, "k": 1, "seed": 1200801, "res": null, "conflicts": 500000, "time": 416.4, "verified": null, "budget": 500000, "tlim": 1200.0}
+{"N": 200, "lam": 4, "P": 80, "k": 2, "seed": 1200802, "res": null, "conflicts": 500004, "time": 442.5, "verified": null, "budget": 500000, "tlim": 1200.0}
+{"N": 180, "lam": 4, "P": 72, "k": 0, "seed": 1180800, "res": true, "conflicts": 143682, "time": 96.4, "verified": true, "budget": 2000000, "tlim": 2700.0}
+{"N": 180, "lam": 4, "P": 72, "k": 1, "seed": 1180801, "res": true, "conflicts": 545098, "time": 421.4, "verified": true, "budget": 2000000, "tlim": 2700.0}
+{"N": 180, "lam": 4, "P": 72, "k": 2, "seed": 1180802, "res": true, "conflicts": 213483, "time": 162.8, "verified": true, "budget": 2000000, "tlim": 2700.0}
+{"N": 200, "lam": 4, "P": 80, "k": 0, "seed": 1200800, "res": true, "conflicts": 551646, "time": 485.2, "verified": true, "budget": 2000000, "tlim": 2700.0}
