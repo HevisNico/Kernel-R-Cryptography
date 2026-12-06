@@ -195,28 +195,26 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
-## Bridge M1 toward the native cell: more than half proved (Lean, `lean-native/`)
+## Bridge M1: the native cell executes the batch step of the idealised network (Lean, `lean-native/`)
 
-`NativeBatch.lean` lives in kernel-R's native hybrid-cell semantics. It has no `sorry` and uses only standard axioms. It was checked inside kernel-R's native package, with the native audit passing.
+`native_batch_step` is proved in kernel-R's native hybrid-cell semantics, with no open obligation. It holds for a 3-port cell at rest, with fabrication parameters in the ±0.3 % or ±10 % box and thresholds in the `BatchConfig` range. For a duplicate-free batch S delivered simultaneously, the execution reaches rest with b unchanged, and exactly one of two things happens:
+- **the cell fires exactly once,** and every gain is unchanged;
+- **the cell stays silent,** every port of S ends at min(z + dose, log cap), and the other ports are unchanged.
 
-**Proved, for a 3-port cell at rest, in the ±0.3 % and ±10 % fabrication boxes:**
-- **FIRE branch, for every batch of 1–3 ports:** the cell fires once, and gains and b are unchanged.
-- **A fire never writes b** (`early_quiet`).
-- **The silent branch up to the end of the pulse.**
-- **Both branches for a single port.**
-- **Firing is monotone** in the summed drive, which is the monotone score that M2 needs.
+**Uniqueness** (`native_batch_step_unique`). Every complete execution has the same end state, the same b and the same firing date.
 
-**Remaining:**
+**Supporting results:**
+- **The monotone firing score.** Firing is monotone in Σ_{p∈S} e^{z_p} and in S (`batchFires_mono`, `batchFires_subset`).
+- **A fire writes no b.** No MARK section is active at the firing instant (`early_quiet`).
+- **The overlapping multi-port write.** Overlapping ERROR sections each deposit exactly one dose (`settle_write`).
+- **Clipping at the cap** (`settle_write_clipped`).
 
-| Obligation | Content | Estimate |
-|---|---|---|
-| O1 | the multi-port ERROR write | 1.5–3 weeks |
-| O3 | clipping at the cap | about 1 week |
-| — | uniqueness | 1–2 days |
+**Checks.**
+- No `sorry`.
+- Only the axioms propext, Classical.choice and Quot.sound.
+- kernel-R's native audit passes with the modules included: 6,643 declarations from 88 modules.
 
-**Two corrections to the plan:**
-- **No firing margin is needed** for the step itself.
-- **The dose is 8 × (ERROR entry − ERROR exit threshold),** which equals 0.6 only at the nominal thresholds.
+**Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
 ## The two halves of the dichotomy, proved in general (Lean: `lean/General.lean`, `lean/HardHalf.lean`, `lean/OrderGoldreichL.lean`)
 
