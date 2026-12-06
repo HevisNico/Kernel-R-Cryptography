@@ -41,6 +41,7 @@ The goal is a key whose security rests on the kernel-R law. The milestones below
 
 ## Layout
 
+- [`PAPER.md`](PAPER.md): the paper draft, *Learning-only manufacture: a machine-checked OWF equivalence and a guarded-learning hardness law*.
 - [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md): the full synthesis, with methods, tables, audits and failed ideas.
 - [`learning-manufacture/ROADMAP.md`](learning-manufacture/ROADMAP.md): milestones and kill tests.
 - `learning-manufacture/lean/`: Lean proofs (build instructions in `build.sh`).
