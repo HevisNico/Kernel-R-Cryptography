@@ -195,6 +195,63 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## A window where the lived past is unique and hard to find: c ≈ 3.2–3.35 (checked, `natural/unique-hard-window/`)
+
+**Question.** Is there a density where the natural greedy learner's past is both the *only* valid history of its final state and hard to find? If the past is unique, a second path does not exist at all.
+
+**Protocol.**
+- **Densities and sizes:** c ∈ {3.0, 3.2, 3.35, 3.5, 3.6, 3.65, 4.0} at n = 120–480, with 12 keys per cell. n = 960 and 1,500 were run for c = 3.0, 3.2 and 3.35 only.
+- **Attacks:** random-initialisation BP up to n = 3,000; CaDiCaL up to n = 360.
+- **Checks:** the curriculum is published sorted, and every recovered cover is checked as an exact cover of W.
+
+**Results.**
+
+| c | Uniqueness | Attacks (BP landing on P, decimation, SAT) | Status |
+|---|---|---|---|
+| 3.0 | unique | BP lands on P on a fraction that shrinks with n (12/36 at n = 120, down to 0/108 at n = 1,500) | exposed up to n ≈ 1,000 |
+| **3.2** | unique from n ≈ 240 (11/12 certified at n = 240) | BP 0 from n = 480; decimation 0; SAT median ≥ 0.98M conflicts at n = 300 | **window** |
+| **3.35** | unique from n ≈ 480 (median E[Z_i] = 6·10⁻⁴) | BP 0/36 at every n from 240 to 3,000; decimation 0; SAT 177k conflicts at n = 240 | **window, best c** |
+| 3.5–3.65 | plural at the sizes measured | 0 | fails uniqueness |
+
+**Further findings.**
+- **"c = 3 is exposed" is a finite-size effect.** BP's success decays with n at every density.
+- **Each key's planted first moment E[Z_i] predicts plurality,** with AUC 0.946 on 84 keys.
+
+**Limits.**
+- Hardness is exponential-looking but with a small constant: about 0.06–0.11 bits per port, so 80 bits would need n ≈ 1,000–1,700.
+- Uniqueness beyond n = 240 is inferred, not certified.
+
+## The cell's own present is a native, temporal competition (checked in the native simulator, `dichotomy/native-competition/`)
+
+In the event-exact native simulator (`dichotomy/read-at-entry/cell.py`), lesson A fires the cell and lesson B arrives Δ later. Four regimes appear:
+
+| Δ | Regime | What B does |
+|---|---|---|
+| < 0.14 | merged | joins A's single fire |
+| 0.16–8.3 | blocked | writes no z, adds two whole b doses |
+| 8.9–12.55 | leak | learns z and still knocks b |
+| > 12.65 | free | acts as an independent lesson |
+
+**Doses.** Partial doses appear only in two narrow edge windows: 9 of 69 offsets scanned, of widths about 0.03 and 0.5.
+
+**What it means.**
+- **The blocked lesson leaves only an anonymous count in b.** This is D1's "counts plus blocked non-writers" structure, produced natively.
+- **The blocking window is itself learned.** Each knock shortens later presents.
+- **It could replace wired race cells.** The refractory present could stand in for part of the wired race cells in the physical-dichotomy plan, provided lesson schedules keep a certified margin from the edge windows.
+
+**Coincidence check.** A twin pulse recognised inside the merge window writes no z and no b: the cell ends bit-identical to one that recognised nothing (native forgetting). But the coincidence advances the firing date continuously (0.1948 → 0.1785), so any listener can see it. No secret comes from it.
+
+## Lean map and two more missing bridges (review, `reviews-analyst/`)
+
+An independent analyst mapped both Lean trees (`lean_map.md`). The cryptographic Lean (`OrderGoldreich`, `GoldKey`, `Plurality`, `Headline`) lives on the idealised `Net`. Its only bridge goes to the discrete `Layered.Cell`; nothing connects it to kernel-R's native cell yet.
+
+**Missing bridges.**
+- **M1–M5** are listed in `physical_dichotomy_lean_vision.md`. M1, the native batch lesson, comes first.
+- **M6, interface confinement.** The key theorems cover curriculum histories in the right phase order. On the raw Goldreich gadget, simple single-line lessons reach `post y` for many y, including y outside the image of f: 230 of 256 cases at n = 6–9 (`forge_raw_gadget.py`). The Lean theorems remain correct. "Unforgeable" holds only behind the companion interface, which is checked by exhaustive search for n ≤ 5 and has no Lean proof.
+- **M7, leakage:** firing latency, and the energy reserve's slow relaxation.
+
+**Anchor-trapdoor public-key encryption: killed.** Anchors were only 4.5–10 % of the kept packing, and peeling from them recovered nothing more (`anchor_test.py`).
+
 ## Dichotomy D2: polymorphism census of 99 learning rules (checked, `dichotomy/polymorphism-census/`)
 
 **Rules.** 99 Boolean single-cell rules:
