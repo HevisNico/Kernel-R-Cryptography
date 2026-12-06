@@ -216,6 +216,17 @@ Answer: no. They make it easier.
 - check that attribution from fractional parts has an AUC of about 1;
 - show that the quantised interface brings the cut rate to 0.
 
+## Control: a standard stop-learning synapse (Brader-Senn-Fusi type) is not one-way (checked, `bsf-comparison/`)
+
+We ran the same inverse problem ("given the initial and final states, find an order that reproduces the final state") on a standard stop-learning network. It has binary synapses, potentiation or depression gated by a margin δ, and patterns with exactly 10 active inputs. The rule is the discrete form of the Brader, Senn & Fusi 2007 rule, taken from memory and not checked against the paper.
+
+- **The final state depends on order.** This holds for 100% of instances once the overlap λ = mP/N ≥ 1, and still holds at convergence. Depression turns the network into a recency palimpsest.
+- **Recovery gets harder with overlap.** At equal size, cost is about 20× higher at λ ≥ 3 than at λ = 0.25. The effect then levels off.
+- **The cost grows polynomially, not exponentially.** CaDiCaL conflicts grow like P^3.2–3.6, measured up to P = 64 patterns. The power law fits better than an exponential at every overlap, and there is no sharp transition. The only hint of a hard tail is 2 failures out of 7 instances at λ = 4, P = 64.
+- **The inverse is very degenerate.** Many orders reproduce the same final state, and the solver almost never returns the true order.
+
+**Reading.** Making the past costly to recover is generic. Making it exponential and authorship-erasing is not, at least at these sizes. That stronger behaviour comes from the kernel-R guards: a cell writes only while silent, stops on success, and writes whole doses. The control suggests the one-way behaviour belongs to the kernel-R law rather than to stop-learning in general, but larger BSF sizes could still turn exponential, so this is not settled.
+
 ## Ideas tested and killed (and why)
 
 | Idea | Killer |
