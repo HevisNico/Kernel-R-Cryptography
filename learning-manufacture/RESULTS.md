@@ -195,6 +195,39 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Lived commitment, B2: hiding holds for c ≥ 4.5 (checked, `lived-commitment/hiding/`)
+
+The lived commitment hides the lived packing P behind the public state W. Hiding is measured by H∞(P | W), with the exact greedy posterior over the exact covers of W.
+
+**The exact weighting.** A random order outputs a cover P′ iff every lesson outside P′ comes after some P′ lesson it meets. This gives a recursion:
+- f(∅) = 1;
+- f(T) = Σ_{x∈T} f(T∖x) / (|T| + a(T)), where a(T) is the number of non-P′ lessons all of whose P′-neighbours lie in T.
+
+It is computed exactly for |P′| ≤ 21 and by tuned importance sampling above that. Against 10⁸ simulated orders on three instances, χ² p = 0.34 / 0.65 / 0.78.
+
+**Results** (570 instances, n = 30–120, c = 3.5–6).
+- **The greedy weighting barely concentrates the posterior.** The heaviest and lightest covers differ by at most ×30, and log₂Z − H∞ ≤ 2.5 bits. Hiding is governed by the number of covers.
+- **H∞/|W| (bits per port of W), at n = 90 / 120:**
+
+| c | n = 90 | n = 120 |
+|---|---|---|
+| 3.5 | 0.015 | 0.007 (→ 0) |
+| 4 | 0.065 | 0.058 |
+| 4.5 | 0.097 | 0.095 |
+| 5 | 0.146 (≈0.155 by estimate) | — |
+| 6 | ≈0.26 (estimate) | — |
+
+  Values with c ≥ 4.5 at n = 120 hit the enumeration cap and are lower bounds.
+- **Backbone** (lived lessons present in every cover): it rises at c = 3.5 (0.33–0.54); falls to 0.004 at c = 4 (n = 120); and is about 0 at c ≥ 4.5.
+- **The lived P is a typical draw from the posterior,** not its most likely cover. Its mean marginal is 0.09–0.43.
+- **Parity bias of a public XOR hash of P:** median 0.004–0.009 at c ≥ 5 (n ≥ 60), heavy-tailed at c = 4, and 0.2–0.5 at c = 3.5.
+
+**Verdict.**
+- **c ≥ 4.5 passes:** about 0.10–0.26 bits per port, no backbone, negligible bias.
+- **c = 4 passes marginally:** about 0.03 bits per port projected asymptotically.
+- **c = 3.5 fails,** as expected below c₁ ≈ 3.65.
+- **Caveat:** the asymptotic statements assume log Z per port converges to the first-moment rate, i.e. the open plurality conjecture.
+
 ## M2 on paper: the uniqueness threshold is proved; plurality is not yet (`natural/moments/`)
 
 **Setup.**
