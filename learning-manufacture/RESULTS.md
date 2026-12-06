@@ -195,6 +195,32 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Dichotomy D2: polymorphism census of 99 learning rules (checked, `dichotomy/polymorphism-census/`)
+
+**Rules.** 99 Boolean single-cell rules:
+- guarded with t = 1–6 and C = 1–3, with clipped or all-or-none doses;
+- unguarded;
+- hidden external gate.
+
+Each was run at lesson size k = 2, 3 and 4. Further rules covered graded doses, erasure and parity.
+
+**Classification.** Each history language was classified by Schaefer's theorem (k ≥ 3) or by general-factor theory (k = 2). A computer search for Siggers polymorphisms agreed with Schaefer on all 99 rules.
+
+**Measurement.** CaDiCaL cost at n = 60–240, with the curriculum always published sorted. Every solution was re-simulated: 5,299 of 5,299 reproduced the final state.
+
+**Agreement.**
+- **Predicted P (53 rules):** 52 measured easy or polynomial. The exception, parity at k = 4, is solved instantly by Gaussian elimination.
+- **Predicted NP-hard (46 rules):** 34 measured hard, once the three-ingredient k = 4 rules are re-measured at overlap density. The other 10 easy cases are distributional: random curricula almost never produce the hard relation, as with clipped guards at t > C, although the worst case is still NP-hard.
+
+**Corrections to the roadmap's claim.**
+- **"P iff weak near-unanimity polymorphism" is false at k = 2.** Three-ingredient rules with 2-port lessons have no polymorphism yet are polynomial (perfect or b-matching). The theorem must be indexed by (Γ_R, k): Schaefer and Bulatov–Zhuk for k ≥ 3, edge-CSP and general-factor theory for k = 2.
+- **Order collapse fails for guarded t ≥ 2,** consistent with D1. The history language there must include ordering, which puts it outside the finite-template dichotomy.
+- **The silence guard as such is not necessary for hardness.** Unguarded all-or-none rules, where a write is vetoed if any port is saturated, are NP-hard; at C = 1 such a rule is literally the t = 1 guard. What is needed is a hidden per-lesson yes/no choice, whole doses and k ≥ 3, plus forward-only writes for the rule-to-constraint map to exist.
+- **Graded doses {0, 1, 2}.** Exact and clipped graded sums are NP-hard; max-level, min-level and mod-3 rules are P. Only continuous doses (an LP) are tractable in general.
+- **Erasure.** Signed overwrite is solved by reverse peeling in milliseconds.
+
+**BSF.** Its final state with depression is not a function of who wrote. With depression off, its count language is "at least one writer", which is dual-Horn and so predicted P, consistent with the measured ≈ P^2.85.
+
 ## Read at entry into the present (0+): not a one-bit, write-on-read interface in the native law (checked, `dichotomy/read-at-entry/`)
 
 **Hypothesis (owner).** The only read of the lived (the learned gains z) is the entry into the present at 0+, each read writes a whole dose into b, and a cell kept in the present seals its lived.
