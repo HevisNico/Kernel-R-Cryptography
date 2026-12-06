@@ -195,6 +195,46 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Read at entry into the present (0+): not a one-bit, write-on-read interface in the native law (checked, `dichotomy/read-at-entry/`)
+
+**Hypothesis (owner).** The only read of the lived (the learned gains z) is the entry into the present at 0+, each read writes a whole dose into b, and a cell kept in the present seals its lived.
+
+**Simulator.** A new event-exact integrator of the CELL.md equations, with exact threshold crossings, cap projection and energy tracking. It reproduces the full-dose identities exactly (Δz = 0.6, Δb = 0.1), MARK at [0.020, 0.040] after onset, and SLOW lasting ln(2.5)/b. Energy stayed at or above 96.7 in every run.
+
+**T1, one bit per read: killed.**
+- From rest, the cell fires iff the summed gain of the pulsed ports G ≥ 1.614.
+- Firing latency is then a strictly monotone, continuous function of G (h(L) = 0.9/G).
+- Bits per probe out of 7.755: 1.79 with one port, 3.84 with two, 5.57 with three. For continuous z, a single probe gives about 6.3 / 9.5 / ≥ 11.6 bits at timing resolution 10⁻² / 10⁻³ / 10⁻⁴.
+- Exact readout of z takes 3–6 probes; half of the states are read without any write.
+
+**T2, each read writes b: killed.**
+- The triggering pulse's MARK ends at 0.04, before the earliest firing (0.057), so a read that fires from rest writes nothing. 1,512 runs gave Δb = Δz = 0, and repeated identical reads gave identical results.
+- A failed read writes exactly one z dose per pulsed port.
+- b grows only from MARK sections that overlap protection: knocks during the present (whole doses), pre-charged entries (partial or whole doses, depending on timing) and re-admission. b caps after about 10–11 doses.
+
+**T3, sealed present: impossible from any reachable state.**
+- Reopen happens when ∫b dt over SLOW reaches ln 2.5. Since b ≥ 0.08 and never decreases, the present always ends.
+- b = 0 locks the cell, but that state is unreachable from birth.
+- Inputs during the present shorten it rather than lengthen it.
+- Natively, re-entry needs no reset and erases nothing.
+
+**Leak channels:**
+1. firing latency;
+2. reopen time;
+3. reads that fire from rest, which change no state and can be repeated without limit;
+4. failed probes as a staircase (+0.6 each);
+5. residual sub-threshold charge, which shifts the next latency;
+6. b doses, which are partial or whole depending on timing.
+
+**What holds:** the output pulse carries nothing beyond its firing date, SLOW duration says nothing about z, all writes are monotone, and a firing read from rest never writes z.
+
+**Consequence.** "Reading is living" is not a property of the native law. It would need a modified interface:
+- output quantised to "fired within a window";
+- firing gated by energy;
+- MARK starting no earlier than the fire.
+
+Even then, analog probing (the clone barrier) remains.
+
 ## Dichotomy D1: order collapses only at t = 1; for t ≥ 2 the order becomes a degeneracy condition (checked and proved, `dichotomy/order-collapse/`)
 
 **Question.** For which rules is the inverse problem of learning just a per-port constraint problem (CSP) over writer variables, i.e. where every count-consistent writer set is reachable by some lived order?

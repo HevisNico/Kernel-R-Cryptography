@@ -1,0 +1,108 @@
+== A_isolated_reads
+{'read': 1, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 2, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 3, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 4, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 5, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 6, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 7, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 8, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 9, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 10, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 11, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 12, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 13, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 14, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 15, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 16, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 17, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 18, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 19, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+{'read': 20, 'lat': np.float64(0.19479432), 'b': np.float64(0.08), 'z1': np.float64(1.386294361), 'reopen_after': np.float64(12.648428)}
+== B_read_plus_knock
+{'read': 1, 'lat': np.float64(0.19479432), 'b': np.float64(0.18), 'db': np.float64(1.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(-1.203973)], 'slow': np.float64(6.109856), 'capped': False}
+{'read': 2, 'lat': np.float64(0.19479432), 'b': np.float64(0.28), 'db': np.float64(1.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(-1.203973)], 'slow': np.float64(3.927765), 'capped': False}
+{'read': 3, 'lat': np.float64(0.19479432), 'b': np.float64(0.38), 'db': np.float64(1.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(-0.603973)], 'slow': np.float64(2.894142), 'capped': False}
+{'read': 4, 'lat': np.float64(0.19479432), 'b': np.float64(0.48), 'db': np.float64(1.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(-0.003973)], 'slow': np.float64(2.291196), 'capped': False}
+{'read': 5, 'lat': np.float64(0.180922704), 'b': np.float64(0.58), 'db': np.float64(1.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.898554), 'capped': False}
+{'read': 6, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 7, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 8, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 9, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 10, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 11, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 12, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 13, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 14, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 15, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+{'read': 16, 'lat': np.float64(3.653180337), 'b': np.float64(0.58), 'db': np.float64(0.0), 'z': [np.float64(-1.203973), np.float64(1.386294), np.float64(0.596027)], 'slow': np.float64(1.579812), 'capped': False}
+== C_primed_scan
+{'fires': [np.float64(1.286823)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.2}
+{'fires': [np.float64(1.302903)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.22}
+{'fires': [np.float64(1.319115)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.24}
+{'fires': [np.float64(1.335458)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.26}
+{'fires': [np.float64(1.351929)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.28}
+{'fires': [np.float64(1.368525)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.3}
+{'fires': [np.float64(1.385245)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.32}
+{'fires': [np.float64(1.402086)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.34}
+{'fires': [np.float64(1.419046)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.36}
+{'fires': [np.float64(1.436122)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.38}
+{'fires': [np.float64(1.453312)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.4}
+{'fires': [np.float64(1.470614)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.42}
+{'fires': [np.float64(1.488025)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.44}
+{'fires': [np.float64(1.505544)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.46}
+{'fires': [np.float64(1.523168)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.48}
+{'fires': [np.float64(1.540894)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.08), 'db_doses': np.float64(0.0), 'd': 0.5}
+{'fires': [np.float64(1.558721)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.085747), 'db_doses': np.float64(0.057469), 'd': 0.52}
+{'fires': [np.float64(1.576647)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.095248), 'db_doses': np.float64(0.152482), 'd': 0.54}
+{'fires': [np.float64(1.594668)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.104516), 'db_doses': np.float64(0.245162), 'd': 0.56}
+{'fires': [np.float64(1.612784)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.113536), 'db_doses': np.float64(0.335361), 'd': 0.58}
+{'fires': [np.float64(1.630991)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.122294), 'db_doses': np.float64(0.422939), 'd': 0.6}
+{'fires': [np.float64(1.649289)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.130777), 'db_doses': np.float64(0.50777), 'd': 0.62}
+{'fires': [np.float64(1.667674)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.138974), 'db_doses': np.float64(0.589735), 'd': 0.64}
+{'fires': [np.float64(1.686144)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.146873), 'db_doses': np.float64(0.668728), 'd': 0.66}
+{'fires': [np.float64(1.704698)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.154465), 'db_doses': np.float64(0.744654), 'd': 0.68}
+{'fires': [np.float64(1.723334)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.161743), 'db_doses': np.float64(0.817429), 'd': 0.7}
+{'fires': [np.float64(1.742049)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.168698), 'db_doses': np.float64(0.886978), 'd': 0.72}
+{'fires': [np.float64(1.760842)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.175324), 'db_doses': np.float64(0.953239), 'd': 0.74}
+{'fires': [np.float64(1.779711)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.76}
+{'fires': [np.float64(1.798653)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.78}
+{'fires': [np.float64(1.817668)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.8}
+{'fires': [np.float64(1.836752)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.82}
+{'fires': [np.float64(1.855905)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.84}
+{'fires': [np.float64(1.875124)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.86}
+{'fires': [np.float64(1.894407)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.88}
+{'fires': [np.float64(1.913754)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.9}
+{'fires': [np.float64(1.933162)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.92}
+{'fires': [np.float64(1.95263)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.94}
+{'fires': [np.float64(1.972155)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.96}
+{'fires': [np.float64(1.991737)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 0.98}
+{'fires': [np.float64(2.012542)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 1.0}
+{'fires': [np.float64(2.034198)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 1.02}
+{'fires': [np.float64(2.05584)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 1.04}
+{'fires': [np.float64(2.077468)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 1.06}
+{'fires': [np.float64(2.099083)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'd': 1.08}
+{'fires': [np.float64(2.120684)], 'dz': [np.float64(0.232004), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.176197), 'db_doses': np.float64(0.961968), 'd': 1.1}
+{'fires': [np.float64(2.142272)], 'dz': [np.float64(0.431204), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.167483), 'db_doses': np.float64(0.874828), 'd': 1.12}
+{'fires': [np.float64(2.163847)], 'dz': [np.float64(0.594284), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.158993), 'db_doses': np.float64(0.789928), 'd': 1.14}
+{'fires': [np.float64(2.185409)], 'dz': [np.float64(0.727809), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.15072), 'db_doses': np.float64(0.7072), 'd': 1.16}
+{'fires': [np.float64(2.206957)], 'dz': [np.float64(0.83715), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.142658), 'db_doses': np.float64(0.626576), 'd': 1.18}
+{'fires': [np.float64(2.228492)], 'dz': [np.float64(0.926699), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.134799), 'db_doses': np.float64(0.547994), 'd': 1.2}
+{'fires': [np.float64(2.250015)], 'dz': [np.float64(1.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.127139), 'db_doses': np.float64(0.47139), 'd': 1.22}
+{'fires': [np.float64(2.271525)], 'dz': [np.float64(1.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.119671), 'db_doses': np.float64(0.396706), 'd': 1.24}
+{'fires': [np.float64(2.293022)], 'dz': [np.float64(1.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.112388), 'db_doses': np.float64(0.323884), 'd': 1.26}
+{'fires': [np.float64(2.314506)], 'dz': [np.float64(1.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.105287), 'db_doses': np.float64(0.252869), 'd': 1.28}
+== D_same_port_repeat
+{'fires': [np.float64(2.184182)], 'dz': [np.float64(0.0), np.float64(0.720907), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'g1': 1.2}
+    [{'port': 1, 'kind': 'MARK', 't0': np.float64(1.02), 'dz': np.float64(0.0), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(2.1), 'dz': np.float64(0.432544), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'MARK', 't0': np.float64(2.2785), 'dz': np.float64(0.0), 'db': np.float64(0.1)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(3.3585), 'dz': np.float64(0.0), 'db': np.float64(0.0)}]
+{'fires': [np.float64(2.084574)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'g1': 1.4}
+    [{'port': 1, 'kind': 'MARK', 't0': np.float64(1.02), 'dz': np.float64(0.0), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(2.1), 'dz': np.float64(0.0), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'MARK', 't0': np.float64(2.2785), 'dz': np.float64(0.0), 'db': np.float64(0.1)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(3.3585), 'dz': np.float64(0.0), 'db': np.float64(0.0)}]
+{'fires': [np.float64(2.004386)], 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'b': np.float64(0.18), 'db_doses': np.float64(1.0), 'g1': 1.6}
+    [{'port': 1, 'kind': 'MARK', 't0': np.float64(1.02), 'dz': np.float64(0.0), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(2.1), 'dz': np.float64(0.0), 'db': np.float64(0.0)}, {'port': 1, 'kind': 'MARK', 't0': np.float64(2.2785), 'dz': np.float64(0.0), 'db': np.float64(0.1)}, {'port': 1, 'kind': 'ERROR', 't0': np.float64(3.3585), 'dz': np.float64(0.0), 'db': np.float64(0.0)}]
+== E_failed_reads_staircase
+{'probe': 1, 'fired': False, 'lat': None, 'z0': np.float64(-0.603973), 'g0': 0.546636, 'b': np.float64(0.08)}
+{'probe': 2, 'fired': False, 'lat': None, 'z0': np.float64(-0.003973), 'g0': 0.996035, 'b': np.float64(0.08)}
+{'probe': 3, 'fired': False, 'lat': None, 'z0': np.float64(0.596027), 'g0': 1.814894, 'b': np.float64(0.08)}
+{'probe': 4, 'fired': True, 'lat': np.float64(0.353752), 'z0': np.float64(0.596027), 'g0': 1.814894, 'b': np.float64(0.08)}
+{'probe': 5, 'fired': True, 'lat': np.float64(0.65318), 'z0': np.float64(0.596027), 'g0': 1.814894, 'b': np.float64(0.08)}
+{'probe': 6, 'fired': True, 'lat': np.float64(0.65318), 'z0': np.float64(0.596027), 'g0': 1.814894, 'b': np.float64(0.08)}

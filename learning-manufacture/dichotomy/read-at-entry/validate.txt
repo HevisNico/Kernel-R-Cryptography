@@ -1,0 +1,21 @@
+V1 fires [] dz [0.6 0.  0. ] db 0.0
+   {'port': 0, 'kind': 'MARK', 't0': np.float64(1.02), 't1': np.float64(1.0399999999999923), 'dz': np.float64(0.0), 'db': np.float64(0.0)}
+   {'port': 0, 'kind': 'ERROR', 't0': np.float64(2.1000000000265064), 't1': np.float64(2.250000000034637), 'dz': np.float64(0.5999999999999998), 'db': np.float64(0.0)}
+V2 fires [np.float64(1.194794320246739)] dz [0. 0. 0.] db 0.1000000000000087 minE 98.89229830963781
+   {'port': 1, 'kind': 'MARK', 't0': np.float64(1.02), 't1': np.float64(1.040000000000007), 'dz': np.float64(0.0), 'db': np.float64(0.0)}
+   {'port': 1, 'kind': 'ERROR', 't0': np.float64(2.1000000000732117), 't1': np.float64(2.2499999999570224), 'dz': np.float64(0.0), 'db': np.float64(0.0)}
+   {'port': 2, 'kind': 'MARK', 't0': np.float64(4.0200000000000005), 't1': np.float64(4.040000000000403), 'dz': np.float64(0.0), 'db': np.float64(0.10000000000000903)}
+   {'port': 2, 'kind': 'ERROR', 't0': np.float64(5.100000000072338), 't1': np.float64(5.250000000074927), 'dz': np.float64(0.0), 'db': np.float64(0.0)}
+   (1.0, 'PULSE', 1)
+   (np.float64(1.02), 'MARK', 1)
+   (np.float64(1.040000000000007), 'SILENT', 1)
+   (np.float64(1.194794320246739), 'FIRE', None)
+   (np.float64(2.1000000000732117), 'ERROR', 1)
+   (np.float64(2.1947943202530236), 'SLOW', None)
+   (np.float64(2.2499999999570224), 'READY', 1)
+   (4.0, 'PULSE', 2)
+   (np.float64(4.0200000000000005), 'MARK', 2)
+   (np.float64(4.040000000000403), 'SILENT', 2)
+   (np.float64(5.100000000072338), 'ERROR', 2)
+   (np.float64(5.250000000074927), 'READY', 2)
+   (np.float64(8.30465065405336), 'REOPEN', None)
