@@ -141,13 +141,3 @@ Neither beats SLK on grounding.
 
 If both pass, attack M1, then the ScoreNet re-proof (M2), M3, and M4: the council's estimate of 3–5 months.
 
-## 6. Odds (SLK)
-
-| Outcome | Probability |
-|---|---|
-| Completion of the Physical Headline including M6 | ≈30% |
-| **Major** (strong formal-methods / hybrid-systems paper) | ≈20% |
-| **Major+** (recognised at a security venue as a new kind of assurance) | ≈5% |
-| **Revolutionary** | ≈1.5% |
-
-I agree with the auditor's ~2%. A key with genuinely new functionality from this material is ≤1% at present.

@@ -44,7 +44,7 @@
 - M4 (DAG lesson timing with finite latency certificates): 4–8 weeks.
 - Total: roughly 3–5 months of expert-equivalent work. Every piece has a proved precedent in the repository.
 
-## 3. Vision: which direction gives > 5% revolutionary?
+## 3. Vision: which direction to take
 
 **(a) + (c), merged: "the Physical Dichotomy".** A single machine-checked theorem about the CELL.md hybrid ODE model:
 - **No-competition side.** For every native network and curriculum satisfying the structural witness, the native final dose vector equals `formula K`, which is computable before the run. kernel-R's existing "memory computed before the run" results, the finite-chain headline included, become instances.
@@ -53,16 +53,11 @@
   - as hard to trace back as Goldreich's OWF is to invert (both directions, tight),
   - and whose state *stops by itself*.
 
-**Why this could be revolutionary.** To my knowledge it would be the first machine-checked reduction from the executions of a *continuous-time physical dynamical system* (hybrid ODE semantics with uniqueness, non-Zeno and parameter boxes) to a cryptographic hardness assumption. It would also be a theorem that *a physical learning law computes a one-way function exactly where lessons compete*. Neither formal crypto nor neuromorphic theory has anything like it, and it is the owner's sentence as a physics theorem.
+**Why this matters.** To my knowledge it would be the first machine-checked reduction from the executions of a *continuous-time physical dynamical system* (hybrid ODE semantics with uniqueness, non-Zeno and parameter boxes) to a cryptographic hardness assumption. It would also be a theorem that *a physical learning law computes a one-way function exactly where lessons compete*. Neither formal crypto nor neuromorphic theory has anything like it.
 
-**Honest odds.**
-- Completion: about 45%.
-- Recognised as revolutionary, given completion: about 15%.
-- Overall: **≈ 7%**. The theorem is first-of-its-kind and attaches the crypto result to physics.
+**(b) Generalising to every guarded rule.** D1 shows order collapse only for t = 1. Beyond that, the characterisation is degeneracy (forests, 2-degenerate graphs, capped peeling), with unbounded obstructions. This is a nice idealised classification, but it stays in L5 and is not physical.
 
-**(b) Generalising to every guarded rule.** D1 shows order collapse only for t = 1. Beyond that, the characterisation is degeneracy (forests, 2-degenerate graphs, capped peeling), with unbounded obstructions. This is a nice idealised classification, but it stays in L5 and is not physical. About 2%.
-
-**(c) on its own** is a unification of existing results: major, about 1–2%.
+**(c) on its own** is a unification of existing results.
 
 **(d) A better variant, inside (a).** Add the *native* Thm A as part of the same statement: native z is order-free given section counts (L1 already). The physical theorem then reads: *"the physical state forgets the order of what was lived; whether it can be predicted, or only traced back by inverting an OWF, depends only on competition."* This costs little extra and is worth keeping.
 

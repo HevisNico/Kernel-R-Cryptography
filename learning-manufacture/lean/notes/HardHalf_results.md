@@ -94,16 +94,16 @@ Network size is 2(n+G) + 35(G+m) cells. Every map is explicit and linear time; t
 - **`oneCell_lived_iff_exactCover`**: the same on the native `OrderNecessity.Net`. One cell, threshold 1, cap 1, one port per line. `oneCell_step` shows one network step is the guarded greedy update. X3C ≤ inverse problem by the identity map, which settles (B) and the kernel-R instance of (C).
 - Not formalised: Schaefer's NP-hard direction for general relations. It is not needed for the kernel-R rule, since X3C is NP-complete (Karp).
 
-## Remaining work: realistic odds
+## Remaining work
 
-| Item | Status | Odds / effort |
+| Item | Status | Effort |
 |---|---|---|
-| O1: expansion of random wirings, formalised (first moment in Mathlib probability) | paper-correct, standard | 60% in 2–4 weeks |
-| O2: BSW size–width in Lean (restriction argument) | published | 70% in 1–3 weeks |
+| O1: expansion of random wirings, formalised (first moment in Mathlib probability) | paper-correct, standard | 2–4 weeks |
+| O2: BSW size–width in Lean (restriction argument) | published | 1–3 weeks |
 | O3: CDCL ⊆ resolution | published, definitional | easy on paper; Lean needs a CDCL model |
-| Myopic DPLL lower bounds on genuine keys (Cook et al. / Itsykson transfer) | published for Goldreich; transfer is a paper step | 85% paper; Lean is hard |
-| Race-bit encoding ↔ timed-history encoding (resolution simulation) | open, small | 70% |
-| O4: resolution lower bound for the *native* exact-cover encoding (natural keys, \|U\| ≢ 0 mod 3, expanding curricula) | open. Boundary flipping fails because exactly-one is not flip-sensitive, and any matching gives sets without private ports. Needs PM/counting-principle techniques (pseudo-width, closure). Known for perfect matching on graphs; hypergraph case not checked | 40–55% for a paper proof in months |
-| O5: average-case hardness of the natural random key from a standard assumption | open; the RESULTS P3 obstruction (locally tree-like) | 10–15% |
-| SoS/degree lower bounds | XOR-AND with linear-position expansion matches the known SoS lower bounds for pairwise-uniform predicates (O'Donnell–Witmer 2014 for Goldreich-type PRGs; Kothari–Mori–O'Donnell–Witmer 2017) at m = O(n) | paper transfer 80%, through `key_iff_sat` |
+| Myopic DPLL lower bounds on genuine keys (Cook et al. / Itsykson transfer) | published for Goldreich; transfer is a paper step | paper step; Lean is hard |
+| Race-bit encoding ↔ timed-history encoding (resolution simulation) | open, small | small |
+| O4: resolution lower bound for the *native* exact-cover encoding (natural keys, \|U\| ≢ 0 mod 3, expanding curricula) | open. Boundary flipping fails because exactly-one is not flip-sensitive, and any matching gives sets without private ports. Needs PM/counting-principle techniques (pseudo-width, closure). Known for perfect matching on graphs; hypergraph case not checked | months (paper proof) |
+| O5: average-case hardness of the natural random key from a standard assumption | open; the RESULTS P3 obstruction (locally tree-like) | open |
+| SoS/degree lower bounds | XOR-AND with linear-position expansion matches the known SoS lower bounds for pairwise-uniform predicates (O'Donnell–Witmer 2014 for Goldreich-type PRGs; Kothari–Mori–O'Donnell–Witmer 2017) at m = O(n) | paper transfer through `key_iff_sat` |
 | Unconditional hardness against all algorithms | next hedge: built by extending the unconditional bounds class by class (resolution → SoS → low-degree → local), and through the OWF equivalence | in progress |

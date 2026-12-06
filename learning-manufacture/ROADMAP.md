@@ -124,7 +124,7 @@ A fresh three-angle review (first principles, literature, intuition) converged o
 ## Side findings
 - **Recall threshold.** A holder who forgets a fraction ρ < ρ\* of the lived lessons gets them back exactly, in linear time, from W alone, by peeling. Measured ρ\*_peel ≈ 0.68 / 0.63 / 0.60 at c = 4 / 4.5 / 5, sharpening from n = 300 to 3,000. Knowing more than about 37 % of a life therefore exposes all of it. A solver-based measurement (n = 300, c = 4.5) agrees, up to a grey zone between the peeling and solver thresholds.
 - **Lemma F (sketch).** A quantum check on the coherent life beats a single classical cover only through Fourier coefficients at switch vectors. Switches are linear-size, so low-degree checks gain nothing. Numerically, cover differences already span the whole GF(2) kernel with only 10²–10³ covers.
-- **Consequence for the quantum branch.** The switch relation is probably *collapsing*. That gives collapse-binding (post-quantum) commitments, while quantum lightning from learning is unlikely (about 1 %).
+- **Consequence for the quantum branch.** The switch relation is probably *collapsing*. That gives collapse-binding (post-quantum) commitments, while quantum lightning from learning is unlikely.
 - **Framing for B1.** "B1 passes cleanly" must be judged as cost against the smallest switch size, at 32–64-port switches. At n = 300 only 3–6-port switches are seen.
 
 ## Ranked candidates
@@ -151,8 +151,6 @@ A fresh three-angle review (first principles, literature, intuition) converged o
   3. the plurality proof (second moment);
   4. chosen-ciphertext security via B1.
 
-## Honest odds
-- **The review's estimates:** a revolutionary key 2–3 % (mostly through the lossy encryption, about 1 % through the quantum key), and major+ about 30 %.
 
 ---
 
@@ -193,6 +191,3 @@ After B1 failed, the review was asked for the most important claim our ingredien
 - **D4. Lean.** Order collapse for the t = 1 family at every k, the three-ingredient necessity, and the map to the CSP.
 - **D5. Paper.** The source-index lower bound H∞(P | W).
 
-## Honest odds
-- **The theorem itself:** about 50–55 % that it holds for a natural infinite class; about 25 % that it reaches a realistic perceptron rule.
-- **Recognition:** 5–10 % that it is recognised as a breakthrough, mostly outside cryptography. Biological confirmation is outside in-house scope.

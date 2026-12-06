@@ -245,13 +245,13 @@ The abstract core is known: the permutation lemma, Mazurkiewicz traces and abeli
 
 **Open.**
 
-| Item | Odds | Effort |
-|---|---|---|
-| Lean proof of random-wiring expansion | 60 % | 2–4 weeks |
-| Lean proof of the size–width relation | 70 % | 1–3 weeks |
-| Linking the race-bit and timed-history encodings | 70 % | — |
-| Resolution lower bound for the natural keys' exact-cover encoding | 40–55 % | — |
-| Average-case hardness of the natural key from a standard assumption | 10–15 % | — |
+| Item | Effort |
+|---|---|
+| Lean proof of random-wiring expansion | 2–4 weeks |
+| Lean proof of the size–width relation | 1–3 weeks |
+| Linking the race-bit and timed-history encodings | — |
+| Resolution lower bound for the natural keys' exact-cover encoding | — |
+| Average-case hardness of the natural key from a standard assumption | — |
 
 ## A window where the lived past is unique and hard to find: c ≈ 3.2–3.35 (checked, `natural/unique-hard-window/`)
 
