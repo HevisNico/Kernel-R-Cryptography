@@ -1,0 +1,70 @@
+latency L(G) from rest (nominal):
+  G= 1.62: L=0.9719
+  G=  1.7: L=0.7843
+  G= 1.75: L=0.7181
+  G=    2: L=0.5304
+  G=    3: L=0.2815
+  G=    4: L=0.1948
+  G=    6: L=0.1213
+  G=    8: L=0.0882
+  G=   12: L=0.0571
+nominal reachable firing G: 122 values in [1.7466, 12.0000]; latency in [0.0571, 0.7220], spread 0.6649
+  smallest latency gap between distinct grid G: 1.73e-05
+  box ±0.3%: layer-1 latency range over grid x box [0.0565, 0.7434] spread 0.6868
+  box ±10.0%: layer-1 latency range over grid x box [0.0409, 0.9999] spread 0.9590
+two-input peak ratio (both, skew d) / (single):
+  d=0: 2.0000  (1+e^-kd = 2.0000)
+  d=0.25: 1.9361  (1+e^-kd = 1.8825)
+  d=0.5: 1.8189  (1+e^-kd = 1.7788)
+  d=1: 1.6252  (1+e^-kd = 1.6065)
+  d=1.5: 1.4799  (1+e^-kd = 1.4724)
+  d=2: 1.3701  (1+e^-kd = 1.3679)
+  d=3: 1.2231  (1+e^-kd = 1.2231)
+  d=4: 1.1353  (1+e^-kd = 1.1353)
+  d=6: 1.0498  (1+e^-kd = 1.0498)
+3-input AND (any 2 aligned must stay silent): fails once arrival spread S >= 1.523
+
+chain of 2-input AND cells (depth 1 = learning layer, spread S1); per-layer weight w = G*(1-mu)
+ mu=0.02: d2: S_in=0.687 coinc.margin=70.5% S_out=0.687 | d3: S_in=0.687 coinc.margin=70.5% S_out=0.687 | d4: S_in=0.687 coinc.margin=70.5% S_out=0.687
+ mu=0.05: d2: S_in=0.687 coinc.margin=65.3% S_out=0.687 | d3: S_in=0.687 coinc.margin=65.3% S_out=0.687 | d4: S_in=0.687 coinc.margin=65.3% S_out=0.687
+ mu=0.1: d2: S_in=0.687 coinc.margin=56.6% S_out=0.687 | d3: S_in=0.687 coinc.margin=56.6% S_out=0.687 | d4: S_in=0.687 coinc.margin=56.6% S_out=0.687
+ mu=0.15: d2: S_in=0.687 coinc.margin=47.9% S_out=0.687 | d3: S_in=0.687 coinc.margin=47.9% S_out=0.687 | d4: S_in=0.687 coinc.margin=47.9% S_out=0.687
+ mu=0.2: d2: S_in=0.687 coinc.margin=39.2% S_out=0.687 | d3: S_in=0.687 coinc.margin=39.2% S_out=0.687 | d4: S_in=0.687 coinc.margin=39.2% S_out=0.687
+ mu=0.25: d2: S_in=0.687 coinc.margin=30.5% S_out=0.687 | d3: S_in=0.687 coinc.margin=30.5% S_out=0.687 | d4: S_in=0.687 coinc.margin=30.5% S_out=0.687
+
+best achievable two-sided margin (same mu at every AND layer):
+  depth 2: margin 27.00% (mu=0.270); final spread 0.687
+  depth 3: margin 27.00% (mu=0.270); final spread 0.687
+  depth 4: margin 27.00% (mu=0.270); final spread 0.687
+  depth 5: margin 27.00% (mu=0.270); final spread 0.687
+  depth 6: margin 27.00% (mu=0.270); final spread 0.687
+=== box ±0.3% (81 cell variants per layer)
+ AND chain mu=0.03: d2 S_in=0.687 coinc=+67.9% single=+2.4% S_out=0.691 | d3 S_in=0.691 coinc=+67.7% single=+2.4% S_out=0.695 | d4 S_in=0.695 coinc=+67.5% single=+2.4% S_out=0.7
+ AND chain mu=0.1: d2 S_in=0.687 coinc=+55.7% single=+9.5% S_out=0.692 | d3 S_in=0.692 coinc=+55.6% single=+9.5% S_out=0.697 | d4 S_in=0.697 coinc=+55.4% single=+9.5% S_out=0.702
+ AND chain mu=0.2: d2 S_in=0.687 coinc=+38.4% single=+19.5% S_out=0.693 | d3 S_in=0.693 coinc=+38.2% single=+19.5% S_out=0.699 | d4 S_in=0.699 coinc=+38.0% single=+19.5% S_out=0.705
+ AND chain mu=0.27: d2 S_in=0.687 coinc=+26.3% single=+26.6% S_out=0.694 | d3 S_in=0.694 coinc=+26.1% single=+26.6% S_out=0.702 | d4 S_in=0.702 coinc=+25.9% single=+26.6% S_out=0.709
+ race->AND(mu=.2)->OR(w=2.5)->AND2(mu=.2): spreads 0.687 -> 0.6929078698935873 -> 0.912476172360515 -> 0.9185840422541023; margins AND +0.384/+0.195, OR 0.5412206616355082, readout 0.31676904738960876/0.19538406411333226
+ race->AND(mu=.2)->OR(w=4.0)->AND2(mu=.2): spreads 0.687 -> 0.6929078698935873 -> 0.8016260257995224 -> 0.8077338956931097; margins AND +0.384/+0.195, OR 1.465953058616813, readout 0.34884664749233685/0.19538406411333226
+=== box ±10.0% (81 cell variants per layer)
+ AND chain mu=0.03: d2 S_in=0.959 coinc=+31.9% single=-18.1% S_out=1.103 | d3 S_in=1.103 coinc=+27.8% single=-18.1% S_out=1.247 | d4 S_in=1.247 coinc=+24.1% single=-18.1% S_out=1.391
+ AND chain mu=0.1: d2 S_in=0.959 coinc=+22.4% single=-9.5% S_out=1.123 | d3 S_in=1.123 coinc=+18.1% single=-9.5% S_out=1.286 | d4 S_in=1.286 coinc=+14.2% single=-9.5% S_out=1.45
+ AND chain mu=0.2: d2 S_in=0.959 coinc=+8.8% single=+2.6% S_out=1.165 | d3 S_in=1.165 coinc=+4.0% single=+2.6% S_out=1.439 | d4 S_in=1.439 coinc=-1.3% single=+2.6% S_out=None
+ AND chain mu=0.27: d2 S_in=0.959 coinc=-0.8% single=+11.1% S_out=None
+ race->AND(mu=.2)->OR(w=2.5)->AND2(mu=.2): spreads 0.959 -> 1.165456128614997 -> 1.5404504141819453 -> None; margins AND +0.088/+0.026, OR 0.30863079936093474, readout -0.031052239141210136/0.02626452105619153
+ race->AND(mu=.2)->OR(w=4.0)->AND2(mu=.2): spreads 0.959 -> 1.165456128614997 -> 1.3458825154633058 -> 1.8510916386333038; margins AND +0.088/+0.026, OR 1.0938092789774956, readout 0.0038887167837233783/0.02626452105619153
+=== 3-input AND (nominal): best two-sided margin vs arrival spread S
+  S=0.0: triple worst peak ratio 3.0000, aligned pair 2.0 -> best margin 20.00%
+  S=0.3: triple worst peak ratio 2.8708, aligned pair 2.0 -> best margin 17.88%
+  S=0.687: triple worst peak ratio 2.6045, aligned pair 2.0 -> best margin 13.13%
+  S=1.0: triple worst peak ratio 2.3411, aligned pair 2.0 -> best margin 7.86%
+  S=1.3: triple worst peak ratio 2.1323, aligned pair 2.0 -> best margin 3.20%
+  S=1.5: triple worst peak ratio 2.0129, aligned pair 2.0 -> best margin 0.32%
+=== event-exact check of 2-input coincidence cell (nominal)
+  skew 0: sim fire [np.float64(0.347578)], analytic 0.347578; dz [0. 0. 0.], db/0.1 0.0
+  skew 0.2: sim fire [np.float64(0.458745)], analytic 0.458745; dz [0. 0. 0.], db/0.1 0.0
+  skew 0.5: sim fire [np.float64(0.666232)], analytic 0.666232; dz [0. 0. 0.], db/0.1 0.0
+  skew 0.687: sim fire [np.float64(0.818535)], analytic 0.818535; dz [0. 0. 0.], db/0.1 0.0
+  skew 1.0: sim fire [np.float64(1.148801)], analytic 1.148801; dz [0. 0. 0.], db/0.1 0.0
+  skew 2.0: sim fire [np.float64(2.493018)], analytic 2.493018; dz [0. 0. 0.], db/0.1 0.0
+  skew 3.0: sim fire [], analytic None; dz [0. 0. 0.], db/0.1 0.0
+  single input: [] dz [0. 0. 0.]

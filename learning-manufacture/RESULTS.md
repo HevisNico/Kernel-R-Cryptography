@@ -218,6 +218,39 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **No firing margin is needed** for the step itself.
 - **The dose is 8 × (ERROR entry − ERROR exit threshold),** which equals 0.6 only at the nominal thresholds.
 
+## The native cell under parameter perturbation: M1, M2, M4 and temporal competition survive a ±0.3% box (checked, `dichotomy/native-robustness/`)
+
+**Method.**
+- `pcell.py` is the native cell simulator with all 41 constants of `model/CELL.md` as parameters (global and per port). At nominal it reproduces `cell.py` exactly.
+- Each box is sampled at 801 points: nominal, 600 uniform and 200 corners.
+- A closed-form engine runs the sweeps, and the event-exact simulator checks it (FIRE dates agree to ≤ 5e-12 at ±0.3%).
+
+**Results at ±0.3%.**
+
+| Test | Outcome | Tightest point |
+|---|---|---|
+| T1, native batch lesson (M1) | no partial dose, no cross-port write, no b change, energy gate open (E ≥ 96.7); about 75k event-exact runs | fire time − end of MARK window ≥ 0.0092 (three capped ports, skew 0.01) |
+| T2, fire margin (M2) | uniform margin μ = 2.79% between G and G* | S = {0,2}, k = (1,2), silent side; the margin vanishes beyond ±0.81% |
+| T3, temporal competition | merged → blocked → leak → free at 131 of 131 points; whole doses outside the edge windows | blocked range (0.173, 8.158) by sampling |
+| T4, timing at depth (M4) | depth 4 works with 2-input coincidence cells that do not learn; margins ≥ 26% | 3-input coincidence cells keep 13% |
+
+**At ±10%, M1, M2 and M4 fail.**
+- **M1:** 38% of points give a partial b dose.
+- **M2:** G* ranges over [1.33, 1.95].
+- **M4:** no fixed chain keeps both margins at depth 4.
+- **Temporal competition:** keeps its order at 117 of 131 points.
+
+**For the Lean bridges.**
+- **What to prove.** State M1, M2 and M4 for boxes up to about ±0.8%. The M1 hypotheses are:
+  - skew ≤ 0.01;
+  - b ∈ [0.07, b_max];
+  - latency ≥ 0.0499 against MARK end ≤ 0.041;
+  - ERROR onset ≥ fire time + 0.35;
+  - aux cycle end ≥ pulse end + 0.24.
+- **Cap margin.** Port 1's initial gain puts one grid level 0.4% under the cap. Move it, or certify the per-port cap counts.
+- **Blocking writes one b dose per knocking port.** `native_block_step` must therefore carry b, and the blocked window shrinks as b grows: upper edge 8.2 at b = 0.08, 2.2 at b = 0.3.
+- **Not tested here:** M3 (the fan-in-3 gadget) and multi-lesson histories.
+
 ## The two halves of the dichotomy, proved in general (Lean: `lean/General.lean`, `lean/HardHalf.lean`, `lean/OrderGoldreichL.lean`)
 
 The full package builds with warnings as errors and no `sorry`. The audit covers 1,513 declarations and finds only propext, Classical.choice and Quot.sound. Details are in `lean/notes/`.
