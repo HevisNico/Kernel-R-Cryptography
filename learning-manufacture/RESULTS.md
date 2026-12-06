@@ -45,7 +45,7 @@ Results are tagged:
   - Phase lemmas `step_pre`, `step_E`, `step_post`.
 - Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
 - Exhaustive Python check (`goldreich/`): n = 6–8, m = 2–4, 0 spurious finals, 0 mismatches.
-- Consequence: finding a lived history that reaches the public state is as hard as inverting Goldreich's function. By Applebaum–Ishai–Kushilevitz, any one-way function suffices. The converse is trivial: average-case hard manufacture is a one-way function.
+- Consequence: finding a lived history that reaches the public state is as hard as inverting Goldreich's function. By Applebaum–Ishai–Kushilevitz, this extends to one-way functions computable in ⊕L/poly (which include factoring, discrete log and LWE), not to every one-way function; for every one-way function, see the circuit-compiled learner in `lean/HardHalf.lean`. The converse is trivial: average-case hard manufacture is a one-way function.
 - So, given write-integrity, **objects unclonable under full read access exist iff one-way functions exist**, and learning matter realises them.
 - Prior-art search (author's audit): certificates of authenticity and physical one-way functions rest on physical randomness. No computational "hardness of manufacture" through a learning write channel was found.
 
@@ -194,6 +194,41 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a one-way function evaluated by matter;
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
+
+## The two halves of the dichotomy, proved in general (Lean: `lean/General.lean`, `lean/HardHalf.lean`, `lean/OrderGoldreichL.lean`)
+
+The full package builds with warnings as errors and no `sorry`. The audit covers 1,513 declarations and finds only propext, Classical.choice and Quot.sound. Details are in `lean/notes/`.
+
+**Structural half, for every deterministic transition system (`General.lean`).**
+- **Commuting lessons and predictability.** Lessons commute on reachable states iff the final state is order-independent from every reachable state (`commuteOn_iff_orderFree`).
+- **No secret without competition.** A predictable system has no secret path: every admissible order, including the published listing of the curriculum, is a path to the final (`published_order_is_path`).
+- **A secret past needs non-commuting lessons** at some reachable state (`secret_needs_noncommuting`).
+- **Bridge to the guarded Net.** No competition implies commuting lessons, which implies predictability (`commuteOn_of_noCompetition`). This re-proves `order_trace_needs_competition` independently.
+- **Two proved counterexamples separate the notions.** Predictability does not imply commutation, and competition does not imply non-commutation.
+
+The abstract core is known: the permutation lemma, Mazurkiewicz traces and abelian-sandpile arguments. The bridge and the separations are new here.
+
+**Hard half, in three forms (`HardHalf.lean`, `OrderGoldreichL.lean`).**
+1. **Unconditional lower bound against resolution and CDCL.**
+   - *Lean:* an abstract Ben-Sasson–Wigderson width theorem (`width_lower_bound`, `width_lower_bound_of_expansion`); forgery as constraint satisfaction (`key_iff_sat`); and the learner instance (`gold_width_lower_bound`). With predicate x0⊕x1⊕x2⊕x3x4 and an expanding wiring, every refutation has a clause of width at least e.
+   - *Paper:* random wiring with m = Δn expands with high probability, and size ≥ exp(Ω(width²/n)).
+   - *Consequence:* with random wiring and Δ > 1, almost every public state is not an image, and every CDCL solver needs 2^Ω(n) steps to certify that it cannot be forged.
+   - *Limit:* there is no such bound on satisfiable (genuine) keys, and the bound is specific to the race-bit encoding.
+2. **One-way functions exist iff recovering a guarded learner's past is hard on average.**
+   - *Lean:* every Boolean circuit compiles into a guarded network with locality-3 checks, and success-counting transfer holds in both directions (`circuit_transfer`, `converse_transfer`).
+   - *Paper:* only the polynomial-time bookkeeping.
+   - *Consequence:* guarded learning with competition is complete for one-way functions.
+3. **NP-hardness on the native model.** On `OrderNecessity.Net` with one cell of threshold 1 and cap 1, the all-ports state is lived iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`). Exact cover by 3-sets reduces to the inverse problem by the identity map.
+
+**Open.**
+
+| Item | Odds | Effort |
+|---|---|---|
+| Lean proof of random-wiring expansion | 60 % | 2–4 weeks |
+| Lean proof of the size–width relation | 70 % | 1–3 weeks |
+| Linking the race-bit and timed-history encodings | 70 % | — |
+| Resolution lower bound for the natural keys' exact-cover encoding | 40–55 % | — |
+| Average-case hardness of the natural key from a standard assumption | 10–15 % | — |
 
 ## A window where the lived past is unique and hard to find: c ≈ 3.2–3.35 (checked, `natural/unique-hard-window/`)
 

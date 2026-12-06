@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -25,3 +25,12 @@ name = "Headline"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "General"
+
+[[lean_lib]]
+name = "OrderGoldreichL"
+
+[[lean_lib]]
+name = "HardHalf"
