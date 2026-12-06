@@ -195,6 +195,45 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Stress test of the natural key: c = 4–5 survive, c = 3 is exposed (checked, `natural/lsa-stress/`)
+
+Natural greedy ensemble, c = k/n ∈ {3, 4, 4.5, 5}, n up to 1,500–2,000.
+
+**Survey propagation with decimation.**
+- **SP collapses to BP** on the useful fixed point (all variables frozen).
+- **Complexity Σ per port of W:**
+
+| c | Σ per port of W |
+|---|---|
+| 3 | −0.04 to −0.09 |
+| 4 | +0.03 to +0.05 |
+| 4.5 | +0.05 to +0.08 |
+| 5 | +0.10 to +0.13 |
+
+  A positive Σ means exponentially many isolated, frozen solution clusters, the classical hard phase.
+- **Decimation:**
+  - c = 4 and 4.5: 0 of 72 instances solved at n ≥ 120;
+  - c = 5: 0 solved at n ≥ 300;
+  - c = 3: BP/SP lands exactly on P for about 8–17% of keys, still seen at n = 1,500. **c = 3 is exposed.**
+
+**Low-degree features** (24 local features, logistic regression and gradient boosting, n = 60 to 960).
+- **Test AUC for "triple ∈ P" is flat in n:**
+
+| c | Logistic regression | BP marginal |
+|---|---|---|
+| 3 | 0.77 | 0.85 |
+| 4 | 0.705 | 0.725 |
+| 4.5 | 0.69 | 0.70 |
+| 5 | 0.67 | 0.68 |
+
+- **Most of the signal is port degree inside W:** 0.65–0.68 on its own. Richer features add only 0.02–0.03.
+- **Recovery is weak:** taking the top |P| triples recovers 23–30% of P, against base rates of 9–12%.
+
+**Real keys against a planted null.**
+- **What is detectable:** real keys can be told apart from a null in which all other triples meet W and the count inside W is matched. The AUC rises from 0.67–0.74 at n = 120 to 0.97–0.99 at n = 1,920, and the effect grows like √n.
+- **Cause:** greedy covers high-degree ports preferentially, so fewer outside triples meet W in exactly one port, and there are about 2% more triples inside W per port.
+- **What it means:** the full natural key is not a quiet planting, and a reduction must use a degree-corrected null. The signal is global and has given no gain for recovery so far.
+
 ## Plurality: one public key, many valid secrets, no second lived secret (checked, `natural/plurality/`)
 
 Natural greedy key: a random curriculum of k = c·n triples, a random order, greedy maximal packing P, and W = ∪P.
