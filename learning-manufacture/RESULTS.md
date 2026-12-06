@@ -195,6 +195,29 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Bridge M1 toward the native cell: more than half proved (Lean, `lean-native/`)
+
+`NativeBatch.lean` lives in kernel-R's native hybrid-cell semantics. It has no `sorry` and uses only standard axioms. It was checked inside kernel-R's native package, with the native audit passing.
+
+**Proved, for a 3-port cell at rest, in the ±0.3 % and ±10 % fabrication boxes:**
+- **FIRE branch, for every batch of 1–3 ports:** the cell fires once, and gains and b are unchanged.
+- **A fire never writes b** (`early_quiet`).
+- **The silent branch up to the end of the pulse.**
+- **Both branches for a single port.**
+- **Firing is monotone** in the summed drive, which is the monotone score that M2 needs.
+
+**Remaining:**
+
+| Obligation | Content | Estimate |
+|---|---|---|
+| O1 | the multi-port ERROR write | 1.5–3 weeks |
+| O3 | clipping at the cap | about 1 week |
+| — | uniqueness | 1–2 days |
+
+**Two corrections to the plan:**
+- **No firing margin is needed** for the step itself.
+- **The dose is 8 × (ERROR entry − ERROR exit threshold),** which equals 0.6 only at the nominal thresholds.
+
 ## The two halves of the dichotomy, proved in general (Lean: `lean/General.lean`, `lean/HardHalf.lean`, `lean/OrderGoldreichL.lean`)
 
 The full package builds with warnings as errors and no `sorry`. The audit covers 1,513 declarations and finds only propext, Classical.choice and Quot.sound. Details are in `lean/notes/`.
