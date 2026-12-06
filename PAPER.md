@@ -8,6 +8,8 @@ Draft, December 2026.
 
 ## Abstract
 
+*In one sentence:* predictable before the run, or untraceable after it, never both. In guarded learning, a final state computable before the run and a past that cannot be traced back exclude each other, and competition between lessons is the exact boundary (Lean, `Headline.lean`). With competition, recovering any admissible history from the final state can be exactly as hard as inverting Goldreich's one-way function.
+
 We ask whether a cryptographic key can be *lived* rather than chosen. In the keys we study, the secret is a learning history (which lessons were kept, and in what order) and the public key is the state that history leaves in a learning device. The device obeys the kernel-R guarded learning law: a cell writes only while it is silent, stops once it succeeds, learns forward only, and writes in whole doses.
 
 We prove two results in Lean 4, with no `sorry` and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). (i) For a curriculum wired from Goldreich's local function, breaking the learned key is *exactly* inverting Goldreich's function: both directions of the reduction are proved, the conversion maps are explicit and linear-time, and the reduction is tight on the key-generation distribution. Given a write-integrity assumption, objects that stay unclonable under full read access therefore exist if and only if one-way functions exist, and guarded learning matter realises them. (ii) For the *natural* key, made from a random curriculum and a greedy learner with threshold 1, the valid secrets of a public key are exactly the exact covers of the written set W. Every exact cover can be reached by some lived order. Dropping either the silence guard or monotone writes makes the inverse trivial.
@@ -427,7 +429,7 @@ Exponential and high-degree polynomial growth cannot be separated at n ≤ 180. 
 
 ## Reproducibility
 
-All material is in the public repository *Kernel-R-Cryptography*, under `learning-manufacture/`. Code is MIT-licensed; documents, proofs and data are CC BY 4.0.
+All material is in the public repository *Kernel-R-Unforgeable-Learning* (https://github.com/HevisNico/Kernel-R-Unforgeable-Learning), under `learning-manufacture/`. Code is MIT-licensed; documents, proofs and data are CC BY 4.0.
 
 | Path | Contents |
 |---|---|

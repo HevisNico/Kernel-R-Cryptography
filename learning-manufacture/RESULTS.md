@@ -195,6 +195,147 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - a secret distributed by a dealer or a common source;
   - a stored secret readable through the interface.
 
+## Read at entry into the present (0+): not a one-bit, write-on-read interface in the native law (checked, `dichotomy/read-at-entry/`)
+
+**Hypothesis (owner).** The only read of the lived (the learned gains z) is the entry into the present at 0+, each read writes a whole dose into b, and a cell kept in the present seals its lived.
+
+**Simulator.** A new event-exact integrator of the CELL.md equations, with exact threshold crossings, cap projection and energy tracking. It reproduces the full-dose identities exactly (Δz = 0.6, Δb = 0.1), MARK at [0.020, 0.040] after onset, and SLOW lasting ln(2.5)/b. Energy stayed at or above 96.7 in every run.
+
+**T1, one bit per read: killed.**
+- From rest, the cell fires iff the summed gain of the pulsed ports G ≥ 1.614.
+- Firing latency is then a strictly monotone, continuous function of G (h(L) = 0.9/G).
+- Bits per probe out of 7.755: 1.79 with one port, 3.84 with two, 5.57 with three. For continuous z, a single probe gives about 6.3 / 9.5 / ≥ 11.6 bits at timing resolution 10⁻² / 10⁻³ / 10⁻⁴.
+- Exact readout of z takes 3–6 probes; half of the states are read without any write.
+
+**T2, each read writes b: killed.**
+- The triggering pulse's MARK ends at 0.04, before the earliest firing (0.057), so a read that fires from rest writes nothing. 1,512 runs gave Δb = Δz = 0, and repeated identical reads gave identical results.
+- A failed read writes exactly one z dose per pulsed port.
+- b grows only from MARK sections that overlap protection: knocks during the present (whole doses), pre-charged entries (partial or whole doses, depending on timing) and re-admission. b caps after about 10–11 doses.
+
+**T3, sealed present: impossible from any reachable state.**
+- Reopen happens when ∫b dt over SLOW reaches ln 2.5. Since b ≥ 0.08 and never decreases, the present always ends.
+- b = 0 locks the cell, but that state is unreachable from birth.
+- Inputs during the present shorten it rather than lengthen it.
+- Natively, re-entry needs no reset and erases nothing.
+
+**Leak channels:**
+1. firing latency;
+2. reopen time;
+3. reads that fire from rest, which change no state and can be repeated without limit;
+4. failed probes as a staircase (+0.6 each);
+5. residual sub-threshold charge, which shifts the next latency;
+6. b doses, which are partial or whole depending on timing.
+
+**What holds:** the output pulse carries nothing beyond its firing date, SLOW duration says nothing about z, all writes are monotone, and a firing read from rest never writes z.
+
+**Consequence.** "Reading is living" is not a property of the native law. It would need a modified interface:
+- output quantised to "fired within a window";
+- firing gated by energy;
+- MARK starting no earlier than the fire.
+
+Even then, analog probing (the clone barrier) remains.
+
+## Dichotomy D1: order collapses only at t = 1; for t ≥ 2 the order becomes a degeneracy condition (checked and proved, `dichotomy/order-collapse/`)
+
+**Question.** For which rules is the inverse problem of learning just a per-port constraint problem (CSP) over writer variables, i.e. where every count-consistent writer set is reachable by some lived order?
+
+**Method.** Exact enumeration of every writer assignment: 9,000 random curricula, n = 8–12, k = n–1.5n. A subset DP decides reachability. Three independent cross-checks (all lived orders on small instances, random orders, closed forms) gave 0 mismatches.
+
+**Theorem** (dose 1, t ≤ C; proved, then verified). A writer set S is the writer set of some lived order iff:
+1. each port's final value equals the number of writers covering it;
+2. every non-writer has summed final state ≥ t;
+3. the co-port multigraph G(S) is (t − 1)-degenerate. G(S) has one vertex per writer, and |T ∩ U| edges between writers T and U.
+
+**Proof idea.** The last writer sees exactly its degree in G(S), so greedy peeling decides reachability.
+- **At t = 1,** condition 3 says "no edges", which is the exact-cover condition of `Plurality.lean`: order collapses.
+- **At t = 2,** condition 3 says G(S) is a forest. This is M1's forest condition, now characterised.
+
+**Results.**
+
+| Rule | Order collapses? | Instances with spurious solutions |
+|---|---|---|
+| t = 1, any lesson size (2, 3, 4) | yes: exact cover | 0 / 1,800 |
+| dose 2 on an empty state, else 1 | yes, reduces to t = 1 | 217 / 800 (unary constraint only) |
+| t = 2, C = 2 or 3, dose 1 | no: forest condition | 633 / 900 (C = 2), 632 / 900 (C = 3) |
+| doses {1, 2} (fixed or hidden) | no | 827 / 900 and 794 / 800 |
+| t = 3, C = 3 | no: 2-degenerate | 702 / 900 |
+| guard with per-port saturation, (3, 2) and (4, 2) | no, and the count CSP is very loose | 899 / 900 and 900 / 900 |
+
+- **Explicit counterexample families.** At t = 2, the cycle family of every length L is count-consistent and fully blocked, but unreachable. At t = 3, writers on 3-regular graphs (K4, prism) do the same.
+- **Minimal obstructions grow with n:** up to 4 lessons at t = 2, 8 at t = 3, 11 at (4, 2), for n = 12.
+- **The order condition carries real weight.** Spurious count-solutions are 8–9 % of the reachable ones for dose-1 rules, 33–50 % with doses {1, 2}, and 4.8–15.7× as many as the reachable ones under saturation.
+
+**Consequence for the dichotomy programme.** For t ≥ 2 the inverse problem is CSP(Γ_R) plus a global hereditary order constraint: (t − 1)-degeneracy, or capped peeling under saturation.
+- **It stays in NP,** because the order constraint is checkable in polynomial time for a given S.
+- **It is not a finite-template CSP,** because the minimal obstructions are unbounded. So the polymorphism dichotomy applies as stated only to the order-collapsing class (t = 1 and rules reducing to it).
+- **The hardness side is unaffected.** The three kernel-R ingredients still give "exactly one of k ≥ 3".
+- **Lemma for D4:** every (t − 1)-degenerate solution of Γ_R is reachable.
+
+## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
+
+Binding asks whether a cheater can find a *switch*: two disjoint families of lessons that exactly cover the same ports, on an unplanted random curriculum.
+
+**Protocol.**
+- k = c·n distinct uniform triples; c ∈ {3, 4, 5, 6, 8}; n from 60 up to 600–1,200.
+- Attacks, run on the 2-core:
+  - CDCL (CaDiCaL);
+  - dedicated growth search;
+  - LP dive;
+  - LLL and BKZ-20 on the integer kernel;
+  - GF(2) even covers with repair;
+  - dense core.
+- Every reported switch was verified.
+
+**Result.**
+- **No attack is polynomial.** The cost per switch grows exponentially in n for every attack. Large-n points separate this from a power law (LP dive: 0/32 at n = 450 for c = 4).
+- **But the security constant is tiny, and it falls as c grows.** The smallest switch has about α(c)·n ports, with α = 0.035 / 0.0195 / 0.012 / 0.0085 / 0.0048 at c = 3 / 4 / 5 / 6 / 8, and the growth search pays a few bits per extra lesson pair. Estimated cost per port:
+
+| c | 3 | 4 | 5 | 6 | 8 |
+|---|---|---|---|---|---|
+| bits per port | 0.04–0.09 | 0.023–0.052 | 0.014–0.033 | 0.010–0.023 | 0.006–0.013 |
+
+  A meet-in-the-middle variant would roughly halve these values.
+- **Lattice reduction is polynomial per run** and finds verified switches at every size tried (BKZ-20: four 27-port switches at c = 4, n = 300 in about 5 minutes). Its yield decays at roughly 0.016–0.022 bits per port.
+- **Finite sizes are worse.** Six-port switches exist with constant probability whenever n ≲ 9c², and are found in milliseconds.
+
+**Verdict.**
+- **The window clashes.** Inside the hiding window (c ≥ 4.5, from B2), binding is at most about 0.03 bits per port, so the kill clause (< 0.03 bits per port) triggers. Binding is strongest at c = 3, which is below the hiding threshold c₁ ≈ 3.65: hiding and binding pull in opposite directions.
+- **Cost of 80-bit security:** about 2,500–4,000 ports at c = 4, before meet-in-the-middle.
+- **The lived commitment is not a viable cryptographic primitive at useful parameters.** It remains a valid, exponentially binding construction with a small constant.
+
+## Lived commitment, B2: hiding holds for c ≥ 4.5 (checked, `lived-commitment/hiding/`)
+
+The lived commitment hides the lived packing P behind the public state W. Hiding is measured by H∞(P | W), with the exact greedy posterior over the exact covers of W.
+
+**The exact weighting.** A random order outputs a cover P′ iff every lesson outside P′ comes after some P′ lesson it meets. This gives a recursion:
+- f(∅) = 1;
+- f(T) = Σ_{x∈T} f(T∖x) / (|T| + a(T)), where a(T) is the number of non-P′ lessons all of whose P′-neighbours lie in T.
+
+It is computed exactly for |P′| ≤ 21 and by tuned importance sampling above that. Against 10⁸ simulated orders on three instances, χ² p = 0.34 / 0.65 / 0.78.
+
+**Results** (570 instances, n = 30–120, c = 3.5–6).
+- **The greedy weighting barely concentrates the posterior.** The heaviest and lightest covers differ by at most ×30, and log₂Z − H∞ ≤ 2.5 bits. Hiding is governed by the number of covers.
+- **H∞/|W| (bits per port of W), at n = 90 / 120:**
+
+| c | n = 90 | n = 120 |
+|---|---|---|
+| 3.5 | 0.015 | 0.007 (→ 0) |
+| 4 | 0.065 | 0.058 |
+| 4.5 | 0.097 | 0.095 |
+| 5 | 0.146 (≈0.155 by estimate) | — |
+| 6 | ≈0.26 (estimate) | — |
+
+  Values with c ≥ 4.5 at n = 120 hit the enumeration cap and are lower bounds.
+- **Backbone** (lived lessons present in every cover): it rises at c = 3.5 (0.33–0.54); falls to 0.004 at c = 4 (n = 120); and is about 0 at c ≥ 4.5.
+- **The lived P is a typical draw from the posterior,** not its most likely cover. Its mean marginal is 0.09–0.43.
+- **Parity bias of a public XOR hash of P:** median 0.004–0.009 at c ≥ 5 (n ≥ 60), heavy-tailed at c = 4, and 0.2–0.5 at c = 3.5.
+
+**Verdict.**
+- **c ≥ 4.5 passes:** about 0.10–0.26 bits per port, no backbone, negligible bias.
+- **c = 4 passes marginally:** about 0.03 bits per port projected asymptotically.
+- **c = 3.5 fails,** as expected below c₁ ≈ 3.65.
+- **Caveat:** the asymptotic statements assume log Z per port converges to the first-moment rate, i.e. the open plurality conjecture.
+
 ## M2 on paper: the uniqueness threshold is proved; plurality is not yet (`natural/moments/`)
 
 **Setup.**

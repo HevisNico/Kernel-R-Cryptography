@@ -1,0 +1,35 @@
+states 216 H(z)=7.755 bits
+probe | I(fire) | I(fire,lat) d=exact,1e-3,1e-2,0.05 | I(reopen) exact | I(slowdur) exact | max |dz|,|db| written
+(0,) 1.000 1.792 1.792 1.792 1.792 | 1.792 | 1.000 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(1,) 1.000 1.792 1.792 1.792 1.792 | 1.792 | 1.000 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(2,) 1.000 1.792 1.792 1.792 1.792 | 1.792 | 1.000 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(0, 1) 0.764 3.837 3.725 3.614 2.905 | 3.837 | 0.764 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(0, 2) 0.764 3.837 3.725 3.614 2.905 | 3.837 | 0.764 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(1, 2) 0.764 3.837 3.725 3.614 2.905 | 3.837 | 0.764 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+(0, 1, 2) 0.270 5.571 5.279 4.414 2.751 | 5.571 | 0.270 | fired: dz 0.0 db 0.0 | nonfired dz 1.000  nfires {0, 1}  slowdur set [11.453634]
+joint 7 probes d=0: 7.507 bits of 7.755
+joint 7 probes d=0.001: 7.507 bits of 7.755
+joint 7 probes d=0.01: 7.507 bits of 7.755
+joint 7 probes d=0.05: 7.181 bits of 7.755
+fire threshold G between 0 ; min G fired 1.639907 lat 0.9053175055873792 ; max G 12.0 lat 0.05708773681483237
+  G=1.6399 lat=0.905318
+  G=2.0893 lat=0.488956
+  G=2.4149 lat=0.384481
+  G=2.9082 lat=0.293644
+  G=3.3576 lat=0.242604
+  G=3.8536 lat=0.203918
+  G=4.1536 lat=0.186075
+  G=4.4002 lat=0.173620
+  G=4.6258 lat=0.163620
+  G=5.0933 lat=0.146209
+  G=5.4218 lat=0.136052
+  G=5.8149 lat=0.125625
+  G=6.3615 lat=0.113540
+  G=6.9367 lat=0.103114
+  G=7.6099 lat=0.093116
+  G=8.3000 lat=0.084704
+  G=8.9960 lat=0.077634
+  G=10.6139 lat=0.065026
+latency strictly decreasing in G: True
+min latency gap between distinct G: 3.311085742452313e-05
+minE 96.74526156266658

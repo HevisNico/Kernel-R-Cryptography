@@ -1,36 +1,29 @@
-# Kernel-R-Cryptography
+# Kernel-R-Unforgeable-Learning
 
-**Can a key be lived rather than chosen?**
+> **Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
 
-Cryptographic keys are normally chosen: a random number, drawn and stored. A learner holds another kind of secret, its own past. This repository builds keys out of that past. A learning device follows the [kernel-R](https://github.com/HevisNico/kernel-R) law. The *secret* is the history it lived: which lessons it kept, in what order. The *public key* is the state that history leaves behind.
+**Main theorem.** In guarded learning, a final state that can be computed before the run and a past that cannot be traced back exclude each other, and the boundary is exact: whether lessons compete for the same cell. The core is machine-checked in Lean 4 (`learning-manufacture/lean/Headline.lean`, theorem `prediction_excludes_secret`):
+- **Without competition, the state is predictable and the past is public.** Every reachable final state equals a closed formula computed from the curriculum alone. This is the regime of [kernel-R](https://github.com/HevisNico/kernel-R), whose memory is computed before the run. A secret-free round-robin run reaches every final state, so any path is as good as the lived one.
+- **The past can be secret only with competition.** Two distinct reachable finals imply competition (`order_trace_needs_competition`).
+- **With competition, tracing the past can be exactly as hard as inverting a one-way function.** In the Goldreich-wired guarded network, every race cell has competition (`goldNet_competition`). The learning stops by itself, and the final state is easy to compute from the history that produced it. Yet producing *any* admissible history from the final state alone is exactly inverting Goldreich's function: both directions are proved, and the state reveals f(x) and nothing else (`headline`).
 
-The work uses theory, simulation and machine-checked proofs in Lean 4. The full write-up is [`PAPER.md`](PAPER.md): *Learning-only manufacture: a machine-checked OWF equivalence and a guarded-learning hardness law*.
+The work uses theory, simulation and machine-checked proofs in Lean 4. The full write-up is [`PAPER.md`](PAPER.md).
 
----
+## Scope — what is proved, and what is not
 
-## The main result
-
-> **Recovering the past of a guarded learner is exactly as hard as inverting a one-way function. The hardness comes from three ingredients of the kernel-R law: the silence guard, forward-only writes and whole doses.**
-
-## How a lived key works
-
-A kernel-R cell has four properties:
-- it writes only while it is **silent** (it errs);
-- it **stops** once it succeeds;
-- it learns **forward only**;
-- it writes in **whole doses**.
-
-A lived key is made in three steps:
-
-| Step | What happens | Who sees it |
-|---|---|---|
-| 1. Live | The device goes through a curriculum of lessons in a private random order. A lesson writes only where the device was silent, and each write is a whole dose. | private |
-| 2. Publish | The final state W: *what* was learned. | public key |
-| 3. Remember | The lessons that wrote, i.e. the learner's mistakes P: *how* it was learned. | secret key |
-
-Breaking the key means finding *some* history that a genuine device could have lived and that ends in W. This is the inverse problem of learning.
-
----
+- **The model.** The idealised guarded network of `OrderNecessity.lean` (cap 1). It is not kernel-R's analog cell, and not gradient descent.
+- **Proved in Lean:**
+  - the dichotomy;
+  - learning stops by itself (`run_final`, at most |Port| writing lessons);
+  - the forward map is easy;
+  - the inversion equivalence.
+- **Conditional:** the hardness of tracing back rests on Goldreich's one-way-function conjecture, for suitable predicates and wiring, e.g. P5 with random wiring and m = n.
+- **Not claimed:**
+  - **No second-history resistance.** f need not be injective, and above c₁ natural curricula have many valid histories.
+  - **One-shot proof.** Presenting a history proves knowledge of a preimage, not that anyone lived it, and revealing it reveals the secret.
+  - **No standard assumption for natural random curricula.** Their hardness is measured (NP-complete in the worst case, exponential-looking at c = 4–5), but not reduced to a standard assumption.
+- **The curriculum is fixed and public.** Write integrity is needed only to read a device's state as evidence that a history was lived, not for the equivalence itself.
+- **A hostile review** of an earlier, stronger wording, and the fixes applied, is in [`reviews/hostile-review-headline.md`](reviews/hostile-review-headline.md).
 
 ## What we have
 
@@ -39,6 +32,7 @@ No `sorry`, only the standard axioms (`propext`, `Classical.choice`, `Quot.sound
 
 | Result | File |
 |---|---|
+| **Predictable or untraceable, never both.** Without competition every reachable final equals a formula of the curriculum and a secret-free run reaches it; distinct finals need competition; the Goldreich net has competition, stops by itself, and inverting its final state is inverting Goldreich's function. | [`Headline.lean`](learning-manufacture/lean/Headline.lean) |
 | **A learned key is a Goldreich one-way function.** Any secret history yields a preimage, any preimage yields a secret history, the public state reveals f(x) and nothing else, and the reduction is tight with linear-time maps. | [`GoldKey.lean`](learning-manufacture/lean/GoldKey.lean) |
 | **A guarded network computes Goldreich's local function.** Manufacture by learning is OWF-complete. | [`OrderGoldreich.lean`](learning-manufacture/lean/OrderGoldreich.lean) |
 | **The secrets of a natural learned key are exactly the exact covers of what was learned.** Every cover is reachable by some lived order: the state keeps the content and erases the authorship. | [`Plurality.lean`](learning-manufacture/lean/Plurality.lean) |
@@ -64,7 +58,7 @@ Sizes and protocols are in [`RESULTS.md`](learning-manufacture/RESULTS.md).
 | guard + clipped doses | at most ≈ n^2.5 |
 | standard stop-learning synapse (Brader–Senn–Fusi type) | polynomial, ≈ P^3 |
 
-- **Plurality.** At c ≥ 4, one public key has many valid secrets. Knowing the lived one does not help find another, and re-living never reproduces the same state.
+- **Plurality.** At c ≥ 4, one set of final weights has many valid training paths. Knowing the lived one does not help find another, and re-living never reproduces the same weights.
 
 ### What this is not
 - **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between *learning* and *one-way functions*, and which parts of the learning law carry the hardness.
@@ -96,16 +90,13 @@ The research runs as a kill loop: propose, look for prior art and killers, test,
 | A key generator that forgets by law | same as a classical streaming generator, and analog residues leak |
 | Resilient Goldreich predicates from random guarded networks | guarded cells are monotone threshold gates, never resilient |
 
-### In progress: the lived commitment
-Commit by living on a public random curriculum, publish the learned state, and open by revealing the mistakes.
-- **Hiding** comes from the plurality of lived pasts.
-- **Binding** comes from the hardness of finding two lives that end in the same state.
+### Closed: keys and commitments
+The research first looked for a cryptographic key, then for a commitment grown by learning. Both were tested to the end and recorded:
+- **B2 (hiding by plurality)** passed at c ≥ 4.5.
+- **B1 (binding)** failed, because hiding and binding pull in opposite directions.
+- **Reading at entry into the present** leaks the gains through latency in the native law.
 
-Two kill tests are running:
-- **B1:** attacks on binding (SAT, dedicated search, GF(2) with repair, lattices, LP).
-- **B2:** the min-entropy of the secret given the state.
-
-Milestones: [`ROADMAP.md`](learning-manufacture/ROADMAP.md).
+They are kept in `RESULTS.md` and `ROADMAP.md`. The focus is now the claim above.
 
 ### Open problems
 - Prove plurality above c₁ (closing a small second-moment gap).
@@ -128,7 +119,7 @@ Milestones: [`ROADMAP.md`](learning-manufacture/ROADMAP.md).
 
 ## Reproduce
 
-[![Lean proofs](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Cryptography/actions/workflows/lean.yml)
+[![Lean proofs](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml)
 
 The Lean proofs form a standalone Lake package in `learning-manufacture/lean/`. It pins Lean v4.35.0 and Mathlib v4.35.0, the same as kernel-R.
 
