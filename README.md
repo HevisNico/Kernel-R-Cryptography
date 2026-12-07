@@ -14,7 +14,7 @@ The theorem is machine-checked in Lean 4 at three levels:
    - With spaced lessons, the native cell executes a discrete system of whole doses, step by step.
    - The dichotomy applies to every device whose own firing level is cleared with a 1/8000 margin.
    - A gadget made only of native cells keeps the exact correspondence between histories and preimages.
-   - With the timing between cells (M4), the native key equivalence is proved up to one single-cell statement. The drift of the recovery variable b across lessons (M5) is the remaining bridge.
+   - With the timing between cells (M4), the native key equivalence is proved for every device in the ±0.3 % box, with the recovery variable b restarted at each lesson. Carrying b across lessons (M5) is the remaining bridge: a redesign passes event-exact simulation and is being formalised.
 
 The work uses theory, simulation and machine-checked proofs. The full write-up is [`PAPER.md`](PAPER.md); every result, with its protocol, is in [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md).
 
@@ -28,8 +28,8 @@ The work uses theory, simulation and machine-checked proofs. The full write-up i
 | M2, native lesson system | spaced native lessons execute a discrete whole-dose system; dichotomy per device; every device of the ±0.3 % box realises the same system (certified interval check) | Lean (`lean-native/NativeLesson*.lean`) |
 | M3, native gadget | a gadget of native cells (≤ 3 ports, threshold ≤ 1) keeps histories ↔ preimages for Goldreich and every circuit | Lean (`lean/NativeGadget.lean`) |
 | M2 on the gadget | every gadget cell matches the native cell along admissible histories; native parameters per cell type certified over the box | Lean (`lean-native/NativeGadgetM2.lean`) |
-| M4, timing between cells | native execution composed cell by cell; arrival and FIRE windows layer by layer (depth 5, worst slack 0.131); `native_keys_iff_preimage` | Lean (`lean-native/M4/`), assuming the single-cell `SkewedFireStep` |
-| M5, b across lessons | the recovery variable b drifts upward over a life; timing must hold for every reachable b | in progress |
+| M4, timing between cells | native execution composed cell by cell; arrival and FIRE windows layer by layer (depth 5, worst slack 0.131); `native_keys_iff_preimage` | Lean (`lean-native/M4/`), for every device in the box, with b restarted at each lesson |
+| M5, b across lessons | b rises by 1/10 per protected MARK section, up to 11/10; the current delays fail once b is carried, and a redesign (saturated OR ports, re-aligned delays, bounded interface) passes 54 event-exact runs | simulation; Lean in progress |
 
 **Tolerance.** All 41 constants of `CELL.md` are perturbed independently, and the cell's law is kept fixed. With design choices alone:
 - the bridges hold up to **±7.76 %** in simulation (`dichotomy/native-robustness/wide-box/`);
@@ -67,7 +67,7 @@ The provable constants are weak, so these bounds are exponential only asymptotic
 
 ## Next steps
 
-- **`SkewedFireStep` and M5.** Close the single-cell statement and the drift of b across lessons, so that the native key equivalence holds on the real device with no remaining hypothesis.
+- **M5.** Formalise the redesign that keeps the timing for every reachable b, so that the native key equivalence holds on the real device across a whole life.
 - **Pang's relation in Lean**, building on Braun's Lean development, so that the general Res(⊕) bound has no remaining hypothesis.
 - **The predicate.** Adopt a predicate with both stifling and resilience (MAJ5∘XOR) in the gadget, and extend the Res(⊕) bounds to the AND term of x₀⊕x₁⊕x₂⊕x₃x₄.
 - **Wider boxes in Lean.** Bring the Lean certificates to the wide-box designs.
