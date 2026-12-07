@@ -6,6 +6,8 @@
 
 > In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case — one guarded cell already suffices — and, on average, exactly as hard as inverting a one-way function.
 
+**In this repository, "unforgeable" means that producing *an* admissible history reaching the public state is hard — not merely recovering the one that was lived.** The precise definitions are [below](#what-unforgeable-means-here).
+
 Each half has known relatives. Order-independence without competition is a theme of abelian networks. Learning hard to reverse echoes Goldreich's local one-way functions, and hardness of certificates is studied in proof complexity. What is specific here is the combination:
 - the boundary is proved exact for **every deterministic learning system**;
 - it is carried down, bridge by bridge, to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R), not a model of it;
