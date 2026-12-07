@@ -1,0 +1,31 @@
+018fb3ab:5 refute Delta 1.5 n 12 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 12 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 12 axdeg 3 PCdeg 3
+018fb3ab:5 refute Delta 1.5 n 16 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 16 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 16 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 20 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 20 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 20 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 24 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 24 axdeg 3 PCdeg 4
+018fb3ab:5 refute Delta 1.5 n 24 axdeg 3 PCdeg 4
+maj5 refute Delta 1.5 n 12 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 12 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 12 axdeg 4 PCdeg 4
+maj5 refute Delta 1.5 n 16 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 16 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 16 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 20 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 20 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 20 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 24 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 24 axdeg 4 PCdeg 5
+maj5 refute Delta 1.5 n 24 axdeg 4 PCdeg 5
+018fb3ab:5 planted Delta 1.5 n 16 d 4 codim 2 linear_facts 15 of 16 secs 0.05
+018fb3ab:5 planted Delta 1.5 n 16 d 5 codim 2 linear_facts 15 of 16 secs 0.74
+018fb3ab:5 planted Delta 1.5 n 20 d 4 codim 3 linear_facts 18 of 20 secs 0.40
+018fb3ab:5 planted Delta 1.5 n 20 d 5 codim 3 linear_facts 18 of 20 secs 21.30
+018fb3ab:5 planted Delta 1.5 n 24 d 4 codim 1 linear_facts 24 of 24 secs 3.87
+018fb3ab:5 planted Delta 1.5 n 24 d 5 codim 1 linear_facts 24 of 24 secs 308.67
+018fb3ab:5 planted Delta 1.5 n 30 d 4 codim 6 linear_facts 27 of 30 secs 50.42

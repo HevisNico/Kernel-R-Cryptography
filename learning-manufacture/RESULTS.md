@@ -276,6 +276,22 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
+## General Res(⊕): an exponential lower bound for 2-stifled predicates, on paper (`hardness/reslin-general/`)
+
+**Status.** This is a paper proof, not in Lean. It uses Pang's degree–size relation (arXiv 2610.00837), an unrefereed preprint. A Lean formalisation of Lemma G is in progress.
+
+**The chain.**
+1. **The object.** A 2-stifled predicate: for every pair of positions and either output bit, the other positions can be fixed to force that bit. For k = 5 this is `Forcing3` of `lean/TreeResLin*.lean`; maj5 is an example. The wiring has bounded variable degree and |N(T)| ≥ (k−1−ε)|T| for |T| ≤ s, with ε < 1/2. `Expands` gives this with ε = 1/4.
+2. **Lemma G.** For every target y, Polynomial Calculus over every field (GF(2) included) needs degree > (1−2ε)s/(6·d₀·C(k−1,2)) = Ω(n) to refute the canonical CNF. The proof applies Mikša–Nordström, Thm 3.8 (no excluded clauses; (k−2)-subsets of the scopes as variable groups). The core step was checked exactly: 0 violations on the 59 small clusters where a constant fix exists.
+3. **Pang.** PC degree > D ≥ max(32, 8w) gives Res(⊕) size ≥ exp(D²/(2048n)). Hence size exp(Ω(n)) for DAG-like Res(⊕).
+4. **The learner.** `key_iff_sat` and the native gadget of `lean/NativeGadget.lean` cover any 5-input predicate. Certifying that a public state cannot be forged is therefore exactly refuting this CNF.
+
+**Scope.**
+- **Constants.** The provable constants are tiny: degree > 4·10⁻¹¹·n at k = 5, Δ = 1.5, from the first-moment expansion bound. The bound is exponential only asymptotically. Measured expansion is much better (smallest zero-boundary sets of size 14, 42, 135, 470 at n = 1000–8000), but that is evidence from a greedy search, not a proof.
+- **Small sizes.** Exact PC degrees at n ≤ 30 sit at axiom degree + 1 for every predicate and show nothing at those sizes.
+- **xorAnd.** For xorAnd the lemma stays open. Constant, affine and polynomial repair arguments all have zero boundary on random wirings up to size 200, because chains of constraints share linear variables.
+- **Cost on the one-way side.** All 97,536 five-input 2-stifled predicates correlate with a single input (≥ 1/4). The composition MAJ5∘XOR_r is 2-stifled and (r−1)-resilient, at arity 5r. It is being evaluated as the learner's predicate.
+
 ## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
 
 **Question.** Do solvers that reason with parities (CryptoMiniSat with Gauss–Jordan elimination on native XOR clauses, which is Res(⊕)-type reasoning) exploit the linear part of xorAnd on the learner's unsatisfiable instances (m = Δn, random wiring, random output)?
