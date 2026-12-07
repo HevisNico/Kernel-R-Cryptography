@@ -19,11 +19,17 @@ def Prot (s : Snapshot 1) (q : Port) : Prop := s.aux 0 q = .mark ∧ s.main 0 �
 
 noncomputable instance (s : Snapshot 1) (q : Port) : Decidable (Prot s q) := Classical.dec _
 
+/-- A protected MARK section that still raises the recovery: the recovery is below its cap
+`11/10` at the start of the flow (M5: the cap gate `1[b < 11/10]` of CELL.md). -/
+def ProtB (s : Snapshot 1) (q : Port) : Prop := s.x 0 .b < 11 / 10 ∧ Prot s q
+
+noncomputable instance (s : Snapshot 1) (q : Port) : Decidable (ProtB s q) := Classical.dec _
+
 noncomputable def genB (θ : Fin 1 → Parameters) (s : Snapshot 1) (t : ℝ) : ℝ :=
-  s.x 0 .b + ∑ q : Port, if Prot s q then (1 / 2) * (s.x 0 (.m q) - drivenSensor θ s q t) else 0
+  s.x 0 .b + ∑ q : Port, if ProtB s q then (1 / 2) * (s.x 0 (.m q) - drivenSensor θ s q t) else 0
 
 noncomputable def genBRate (θ : Fin 1 → Parameters) (s : Snapshot 1) (t : ℝ) : ℝ :=
-  ∑ q : Port, if Prot s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0
+  ∑ q : Port, if ProtB s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0
 
 noncomputable def genCharge (θ : Fin 1 → Parameters) (s : Snapshot 1) (t : ℝ) : ℝ :=
   match s.main 0 with
@@ -73,7 +79,7 @@ theorem genB_continuous (θ : Fin 1 → Parameters) (s : Snapshot 1) : Continuou
   apply continuous_const.add
   apply continuous_finsetSum
   intro q _
-  by_cases h : Prot s q
+  by_cases h : ProtB s q
   · simp only [h, ite_true]
     exact continuous_const.mul (continuous_const.sub (drivenSensor_continuous θ s q))
   · simp only [h, ite_false]; exact continuous_const
@@ -83,7 +89,7 @@ theorem genBRate_continuous (θ : Fin 1 → Parameters) (s : Snapshot 1) :
   unfold genBRate
   apply continuous_finsetSum
   intro q _
-  by_cases h : Prot s q
+  by_cases h : ProtB s q
   · simp only [h, ite_true]
     exact continuous_const.mul (drivenSensor_continuous θ s q)
   · simp only [h, ite_false]; exact continuous_const
@@ -92,15 +98,15 @@ theorem genB_derivative (θ : Fin 1 → Parameters) (s : Snapshot 1) (t : ℝ) :
     HasDerivAt (genB θ s) (genBRate θ s t) t := by
   unfold genB genBRate
   have h : HasDerivAt (fun v => ∑ q : Port,
-      (if Prot s q then (1 / 2) * (s.x 0 (.m q) - drivenSensor θ s q v) else 0))
-      (∑ q : Port, if Prot s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0) t := by
+      (if ProtB s q then (1 / 2) * (s.x 0 (.m q) - drivenSensor θ s q v) else 0))
+      (∑ q : Port, if ProtB s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0) t := by
     apply HasDerivAt.fun_sum
     intro q _
-    by_cases hp : Prot s q
+    by_cases hp : ProtB s q
     · simp only [hp, ite_true]
       have d := ((drivenSensor_derivative θ s q t).const_sub (s.x 0 (.m q))).const_mul (1 / 2)
       convert d using 1
-      simp [drivenRhs, sensorRate, protectedReadyRate, hp.1]
+      simp [drivenRhs, sensorRate, protectedReadyRate, hp.2.1]
       ring
     · simp only [hp, ite_false]; exact hasDerivAt_const t 0
   simpa using h.const_add (s.x 0 .b)
@@ -198,21 +204,32 @@ theorem genValues_initial (θ : Fin 1 → Parameters) (s : Snapshot 1) :
   | b => simp [genValues, genB, drivenSensor_initial]
   | energy => simp [genValues, genEnergy, relax_initial, linearConvolution_initial]
 
-/-- The gate of the protected MARK sections: energy and recovery headroom. -/
+/-- The gate of the protected MARK sections: energy and recovery headroom (only while the
+recovery is below its cap; at the cap the MARK sections no longer act). -/
 def Gate (θ : Fin 1 → Parameters) (s : Snapshot 1) (t : ℝ) : Prop :=
-  (∃ q, Prot s q) → 0 < genEnergy θ s t ∧ genB θ s t < 11 / 10
+  (∃ q, ProtB s q) → 0 < genEnergy θ s t ∧ genB θ s t < 11 / 10
+
+theorem genB_capped {θ : Fin 1 → Parameters} {s : Snapshot 1} (h : ¬ s.x 0 .b < 11 / 10)
+    (t : ℝ) : genB θ s t = s.x 0 .b := by
+  unfold genB
+  rw [Finset.sum_eq_zero fun q _ => by simp [ProtB, h]]
+  ring
 
 theorem gen_markAct {θ : Fin 1 → Parameters} {s : Snapshot 1} {t : ℝ} (gate : Gate θ s t)
     (q : Port) : markAct θ s (genValues θ s t) 0 q =
-      if Prot s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0 := by
+      if ProtB s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0 := by
   unfold markAct
-  by_cases hp : Prot s q
+  by_cases hp : ProtB s q
   · obtain ⟨e, b⟩ := gate ⟨q, hp⟩
     simp only [hp, ite_true]
-    rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨hp.1, hp.2, e, b⟩)]
+    rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨hp.2.1, hp.2.2, e, b⟩)]
     rfl
   · simp only [hp, ite_false]
-    rw [ite_eq_right_of_eq_false _ _ (eq_false fun h => hp ⟨h.1, h.2.1⟩)]
+    by_cases hb : s.x 0 .b < 11 / 10
+    · have hn : ¬ Prot s q := fun h => hp ⟨hb, h⟩
+      rw [ite_eq_right_of_eq_false _ _ (eq_false fun h => hn ⟨h.1, h.2.1⟩)]
+    · have e : genValues θ s t 0 .b = s.x 0 .b := genB_capped hb t
+      rw [ite_eq_right_of_eq_false _ _ (eq_false fun h => hb (by rw [← e]; exact h.2.2.2))]
 
 /-- The kernel field is the explicit one. -/
 theorem gen_field {θ : Fin 1 → Parameters} {s : Snapshot 1} (hs : Tame s) {t : ℝ}
@@ -278,7 +295,7 @@ theorem gen_field {θ : Fin 1 → Parameters} {s : Snapshot 1} (hs : Tame s) {t 
 noncomputable def genDynamics {θ : Fin 1 → Parameters} (s : Snapshot 1) {T : ℝ}
     (ht : s.time < T) (hs : Tame s)
     (support : ∀ q o, s.raw 0 q = some o → o ≤ s.time ∧ T ≤ o + 1)
-    (hp : ∀ d ∈ s.pending, T ≤ d.due) (gate : ∀ t ∈ Icc s.time T, Gate θ s t) :
+    (hp : ∀ d ∈ s.pending, T ≤ d.due) (gate : ∀ t ∈ Ico s.time T, Gate θ s t) :
     FlowDynamics θ s (genAt θ s T) where
   positive := ht
   path := genValues θ s
@@ -297,19 +314,19 @@ noncomputable def genDynamics {θ : Fin 1 → Parameters} (s : Snapshot 1) {T : 
     rw [uIoo_of_lt (show s.time < (genAt θ s T).time from ht)] at ht'
     exact (gen_field hs (fun q o h =>
       ⟨(support q o h).1.trans ht'.1.le, ht'.2.trans_le (support q o h).2⟩)
-      (gate t ⟨ht'.1.le, ht'.2.le⟩) i c).symm
+      (gate t ⟨ht'.1.le, ht'.2⟩) i c).symm
   mark_integrable := by
     intro i q
     rw [Subsingleton.elim i 0]
     have hc : Continuous (fun t =>
-        if Prot s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0) := by
-      by_cases hp : Prot s q
+        if ProtB s q then (1 / 2) * (θ 0).lm q * drivenSensor θ s q t else 0) := by
+      by_cases hp : ProtB s q
       · simp only [hp, ite_true]; exact continuous_const.mul (drivenSensor_continuous θ s q)
       · simp only [hp, ite_false]; exact continuous_const
     apply (hc.intervalIntegrable _ _).congr_uIoo
     intro t ht'
     rw [uIoo_of_lt (show s.time < (genAt θ s T).time from ht)] at ht'
-    exact (gen_markAct (gate t ⟨ht'.1.le, ht'.2.le⟩) q).symm
+    exact (gen_markAct (gate t ⟨ht'.1.le, ht'.2⟩) q).symm
   integral_eq := by
     intro t ht' i c
     have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -322,7 +339,7 @@ noncomputable def genDynamics {θ : Fin 1 → Parameters} (s : Snapshot 1) {T : 
       intro v hv
       exact gen_field hs (fun q o h =>
         ⟨(support q o h).1.trans hv.1.le, (hv.2.trans_le ht'.2).trans_le (support q o h).2⟩)
-        (gate v ⟨hv.1.le, hv.2.le.trans ht'.2⟩) i c
+        (gate v ⟨hv.1.le, hv.2.trans_le ht'.2⟩) i c
     rw [eq, h]
     ring
   raw_support := by

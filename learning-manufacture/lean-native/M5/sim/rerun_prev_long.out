@@ -1,0 +1,10 @@
+nom long xa  len 38 nbad 19 [('E', 'offgrid', "('oE', 0)", '0.6641276552077787')] 1.1 0.98
+nom long and  len 38 nbad 2 [('E', 'offgrid', "('oE', 0)", '0.8676770805704054')] 1.1 0.863
+slow long xa  len 38 nbad 12 [('E', 'offgrid', "('oE', 0)", '0.7026397441622746')] 1.1 0.96
+slow long and  len 38 nbad 5 [('E', 'offgrid', "('oE', 0)", '0.8386686806596837')] 1.1 0.945
+fast long xa  len 38 nbad 2 [('E', 'offgrid', "('oE', 0)", '1.2036000000000293')] 1.1 0.856
+fast long and  len 38 nbad 2 [('E', 'offgrid', "('oE', 0)", '0.8989617110866913')] 1.1 1.084
+{'r': 'fast' long xa  len 38 nbad 12 [('E', 'offgrid', "('oE', 0)", '1.171642195952865')] 1.1 0.999
+{'r': 'fast' long and  len 38 nbad 2 [('E', 'offgrid', "('oE', 0)", '0.8690100449505042')] 1.1 0.975
+{'r': 'slow' long xa  len 38 nbad 5 [('E', 'offgrid', "('oE', 0)", '1.1964000000000077')] 1.1 0.956
+{'r': 'slow' long and  len 38 nbad 2 [('E', 'offgrid', "('oE', 0)", '0.8658272568496421')] 1.1 0.769

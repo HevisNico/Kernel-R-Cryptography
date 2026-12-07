@@ -87,9 +87,12 @@ noncomputable def mhi (p : Port) : ℝ := max (mlo L p) (sil θ L p)
 noncomputable def clp (p : Port) (t : ℝ) : ℝ := max (mlo L p) (min t (mhi θ L p))
 noncomputable def mk (p : Port) (t : ℝ) : ℝ := Real.exp (-(θ 0).lm p * (t - L.M p))
 
-/-- The recovery rate: raised by the protected MARK sections. -/
-noncomputable def bF (t : ℝ) : ℝ :=
+/-- The recovery rate without its cap: raised by the protected MARK sections. -/
+noncomputable def bU (t : ℝ) : ℝ :=
   L.b0 + ∑ p ∈ L.S, (1 / 2) * (mk θ L p (mlo L p) - mk θ L p (clp θ L p t))
+
+/-- The recovery rate: `bU`, projected onto the cap `11/10` (CELL.md: `1[b < 1.1]`). -/
+noncomputable def bF (t : ℝ) : ℝ := min (11 / 10) (bU θ L t)
 
 noncomputable def qSlow (t : ℝ) : ℝ := 1 / 4 * Real.exp (-∫ v in tE L..t, bF θ L v)
 
@@ -174,9 +177,31 @@ theorem R_restart_after {o t τ : ℝ} (ho : o + 1 ≤ t) (ht : t ≤ τ) :
   rw [R_after (by linarith), R_after (by linarith), mul_assoc, ← Real.exp_add]
   congr 2; ring
 
-theorem bF_continuous : Continuous (bF θ L) := by
-  unfold bF clp mk
+theorem bU_continuous : Continuous (bU θ L) := by
+  unfold bU clp mk
   fun_prop
+
+theorem bF_continuous : Continuous (bF θ L) := continuous_const.min (bU_continuous θ L)
+
+theorem bF_le_cap (t : ℝ) : bF θ L t ≤ 11 / 10 := min_le_left _ _
+
+theorem bF_le_bU (t : ℝ) : bF θ L t ≤ bU θ L t := min_le_right _ _
+
+theorem bF_of_le {t : ℝ} (h : bU θ L t ≤ 11 / 10) : bF θ L t = bU θ L t := min_eq_right h
+
+/-- The uncapped recovery only rises. -/
+theorem bU_mono (hlm : ∀ p, 0 ≤ (θ 0).lm p) : Monotone (bU θ L) := by
+  intro t t' h
+  unfold bU
+  have : ∀ p ∈ L.S, (1 / 2) * (mk θ L p (mlo L p) - mk θ L p (clp θ L p t)) ≤
+      (1 / 2) * (mk θ L p (mlo L p) - mk θ L p (clp θ L p t')) := by
+    intro p _
+    have c : clp θ L p t ≤ clp θ L p t' := by
+      unfold clp; exact max_le_max le_rfl (min_le_min h le_rfl)
+    have e : mk θ L p (clp θ L p t') ≤ mk θ L p (clp θ L p t) := by
+      unfold mk; apply Real.exp_le_exp.2; nlinarith [hlm p]
+    linarith
+  linarith [Finset.sum_le_sum this]
 
 theorem clp_low {p : Port} {t : ℝ} (h : t ≤ mlo L p) : clp θ L p t = mlo L p := by
   unfold clp
