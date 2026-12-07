@@ -216,6 +216,27 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## Bridge M3: a gadget made only of native cells keeps the key equivalence (Lean: `lean/NativeCells.lean`, `lean/NativeGadget.lean`)
+
+**Claim.** There is a gadget whose cells all have at most 3 ports and threshold 0, or threshold 1 with cap 1. That is exactly the fragment the native cell realises (bridge M2). For Goldreich's function and for every circuit, the gadget keeps the same correspondence between lived histories and preimages as the original gadget.
+
+**Proved in Lean** (no `sorry`; the audit covers 2811 declarations, standard axioms only).
+- `Net.NativeCells` defines the native fragment, and `Net.step_eq_cell` decomposes one network lesson cell by cell. Each cell then acts as M2's single cell on its pulsed ports.
+- **Design.** With θ ≤ 1, firing alone cannot compute an AND, so the gadget computes it with a write: a detector writes its port only when its inhibitor (an OR of the disagreeing literals) is silent. A read lesson carries the written minterm through 2-input OR trees and erases it. This works for arbitrary per-output predicates and any wiring.
+- `keys_iff_preimage`, `key_iff_sat`, `gold_key_iff_sat`: histories reaching `post y` correspond exactly to preimages of y. The constraint system is the same as `HardHalf.goldCSP`, so the resolution bounds apply unchanged.
+- `circuit_transfer`, `converse_transfer`, `goldEmbedding`: the circuit compiler, both counting inequalities, and a `Universal.Embedding`.
+- **Size.** 2n + 159m cells (the original gadget has 2n + 35m), keys of length 2n + 3. Logic depth: 2 non-learning layers in the write lesson, 5 in the read lesson.
+
+**Findings.**
+- **The original two-port race cell has no native counterpart, even on reachable states.** It would need one dose to at least double a gain, but e^dose ≈ 1.82 < 2. The new race cell has a third port and satisfies M2's matching condition as stated.
+- **Detector and readout cells are realisable only on reachable states.** M2's matching condition must therefore be stated on an invariant set.
+
+**Open, as named statements in `NativeGadgetScaffold.lean`.**
+- `M2CellMatch`: M2 at the reachable (state, pulsed set) pairs of each cell. As stated it is too strong: it also covers states reached by non-admissible orders, where a native detector fires and the `Net` cell does not. So it is false for native cells, and `native_keys_iff_preimage` in the scaffold is vacuous for them. The follow-up proves the restricted form along admissible histories, which is all the key equivalence uses.
+- `M4Coincidence`: timing between cells.
+
+`native_keys_iff_preimage`, the key equivalence for the native network, is proved from these two statements.
+
 ## Bridge M2: the native cell realises a discrete lesson system, and the dichotomy applies to it (Lean, `lean-native/NativeLesson*.lean`)
 
 **Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is OWF-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
@@ -286,6 +307,22 @@ The temporal mechanism goes past 8.139 % because its outcome is stored in b and 
 - Event-exact runs at the worst points and on a constructed worst-case device.
 - An event-exact failure just past each ceiling.
 - The event-exact runs added one M1 condition: ERROR must start after every pulse of the lesson has ended.
+
+## Degree-3 algebraic attack on the Goldreich learner: a small-size effect (checked, `hardness/pc-degree/`)
+
+**Question.** Does Polynomial Calculus over GF(2) invert the learner's constraints (xorAnd, m = Δn, public wiring and output) in bounded degree?
+
+**Measured.**
+- For n ≤ 62 and Δ ∈ {1.5, 2, 3}, degree 3 refutes random outputs and recovers planted secrets completely.
+- Degree 3 succeeds only above a density threshold Δ*₃(n), which rises with n: about 0.9 at n = 30, 1.2 at n = 50, 1.3 at n = 62, above 1.5 at n = 80. At Δ = 1.5 it still solves n = 70 and fails at n = 80 (at most 3 linear facts out of 80, on three planted instances).
+- At m = n, degree 3 fails from n ≈ 50.
+- Over the measured range the threshold grows roughly like n^0.6–0.7.
+- Small instances are easy because they are dense. At n = 62, 98.5 % of constraints share at least two variables with another constraint, against 2.8 % at n = 10⁴.
+
+**Conclusion.**
+- This is a small-size effect, consistent with the known regime of algebraic attacks on local generators.
+- No theorem is affected.
+- Concrete instances need n well above 45–50·Δ.
 
 ## The native cell under parameter perturbation: M1, M2, M4 and temporal competition survive a ±0.3% box (checked, `dichotomy/native-robustness/`)
 
