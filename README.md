@@ -4,12 +4,12 @@
 
 **Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
 
-> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history can be exactly as hard as inverting a one-way function.
+> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case — one guarded cell already suffices — and, on average, exactly as hard as inverting a one-way function.
 
 Each half has known relatives. Order-independence without competition is a theme of abelian networks. Learning hard to reverse echoes Goldreich's local one-way functions, and hardness of certificates is studied in proof complexity. What is specific here is the combination:
 - the boundary is proved exact for **every deterministic learning system**;
 - it is carried down, bridge by bridge, to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R), not a model of it;
-- the hard side comes with **unconditional lower bounds** against resolution, tree-like resolution over parities and polynomial calculus;
+- the hard side is proved three ways: **NP-complete** in the worst case (one guarded cell suffices); **equivalent to one-way functions** on average, in both directions and for every system with a moving lesson; and **unconditionally hard** for resolution, tree-like resolution over parities and polynomial calculus;
 - all of it is checked in Lean 4.
 
 To our knowledge no earlier work has all four; the search was not exhaustive.
@@ -38,6 +38,8 @@ There is no chip. The physical claims are about kernel-R's cell as specified in 
 |---|---|---|---|
 | Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`Universal.lean`, `Headline.lean`) | | |
 | A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`) | | the polynomial running time of the compiler stated as a theorem |
+| Recovering a lived past is NP-complete | one guarded cell (threshold 1, cap 1): a state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
+| Average-case hardness of recovering the past = existence of one-way functions | both directions, explicit maps, every adversary (`circuit_transfer`, `converse_transfer`, `Embedding.transfer`) | | |
 | Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget, both directions (`GoldKey.lean`, `NativeGadget.lean`) | | |
 | The native cell realises the discrete system (M1, M2) | every device of the ±0.3 % box; per device with a 1/8000 margin | 41 constants perturbed: bridges hold to ±7.76 % by design | Lean certificates for the wide boxes |
 | A gadget of native cells (M3), its cell match and timing (M4) | every device in the box, b reset per lesson | | |
@@ -79,7 +81,9 @@ There is no chip. The physical claims are about kernel-R's cell as specified in 
 
 ## 3. How hard is tracing the past?
 
-**Conditional.** Recovering a lived history is equivalent to inverting a one-way function, with both counting inequalities proved for every adversary.
+**Worst case: NP-complete, proved.** On a single guarded cell (threshold 1, cap 1), a public state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`, Lean). Through the native gadget, the same holds for networks of native cells, which have at most 3 ports each.
+
+**Average case: exactly one-way functions, proved in both directions.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions. That implies P ≠ NP, which is not claimed here.
 
 **Unconditional, against proof systems.** These bounds hold for certificates that a public state has no lived history:
 
