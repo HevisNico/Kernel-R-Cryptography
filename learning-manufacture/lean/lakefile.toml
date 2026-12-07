@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -43,3 +43,6 @@ name = "HardHalfExpansion"
 
 [[lean_lib]]
 name = "HardHalfScaffold"
+
+[[lean_lib]]
+name = "Universal"
