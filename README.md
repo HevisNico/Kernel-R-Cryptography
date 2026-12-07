@@ -16,6 +16,41 @@ To our knowledge no earlier work has all four; the search was not exhaustive.
 
 There is no chip. The physical claims are about kernel-R's cell as specified in [`model/CELL.md`](https://github.com/HevisNico/kernel-R/blob/main/model/CELL.md), within stated tolerance boxes.
 
+## What "unforgeable" means here
+
+**Setting.** A learning system, a public curriculum `K`, and its admissible histories (orders of presentation of the lessons of `K`). Running a history `h` gives a final state `run(h)`. A device lives a history `h*` drawn by the honest procedure, and its final state `y = run(h*)` is public.
+
+| Notion | Definition | Kind of statement |
+|---|---|---|
+| **Forgery** | any admissible history `h` with `run(h) = y` | the object an adversary must produce |
+| **Unforgeable** | no efficient adversary given `(K, y)` outputs a forgery, except with negligible probability over the honest `h*` | average case, against all efficient algorithms |
+| **Untraceable** | no efficient adversary given `(K, y)` recovers the lived history `h*` itself | weaker than unforgeable: a forger may find another history |
+| **NP-hard** | deciding whether `y` has any admissible history is NP-complete | worst case, over instances |
+| **One-way** | the honest map from inputs to public states is hard to invert on average | the standard assumption; here equivalent to unforgeability, both directions (Lean) |
+| **Hard to certify** | every proof, in a given proof system, that `y` has no admissible history is large | unconditional, per proof system (resolution, Res(⊕), PC) |
+| **Unclonable** | producing a second device in state `y` requires a forgery | needs write integrity (a device is written only by learning) and an interface (below) |
+| **Predictable** | `run(h)` is the same for every admissible `h` and computable from `K` | the opposite regime: no competition |
+
+What is proved:
+- **Predictable vs. unforgeable** are exclusive for every system (Lean).
+- **NP-hardness** holds for one guarded cell (Lean).
+- **Unforgeable ⇔ one-way** holds for every system with a moving lesson, in both directions, with explicit maps (Lean).
+- **Hard to certify** holds for resolution, tree-like Res(⊕) and polynomial calculus (Lean), and for DAG-like Res(⊕) assuming Pang's relation.
+- **Unforgeability itself** is the one-way-function assumption.
+- **Unclonability** is conditional on write integrity and on the interface; neither is proved.
+
+## The adversary
+
+Each statement holds against a named adversary.
+
+| Adversary | Capabilities | What holds against it |
+|---|---|---|
+| **A0, full read, offline** | reads the whole public state `y` and the curriculum `K`; unlimited offline computation | NP-hardness (worst case); unforgeable ⇔ one-way (average case); certificate lower bounds for the proof systems above |
+| **A1, limited read** | reads at most δ·n outputs of `y`, adaptively | zero advantage on every input bit for expanding wirings with a resilient predicate (paper; the standard expansion-plus-resilience argument); a native learner running fewer than about log n rounds learns nothing about input bits |
+| **A2, presents curriculum lessons** | drives a genuine device only through lessons of `K`, in any admissible order of the honest shape (each pair at most twice; E, R, F once) | the device follows the discrete model: histories ↔ preimages on the real cell, with b carried (Lean, assuming the timing certificate `NetCertB`, checked numerically) |
+| **A2⁺, presents arbitrary lessons** | drives the device with any lesson, including single lines or repeats outside the honest shape | **no claim**: the raw gadget reaches any public state (230 of 256 checked cases), and repeated E after R breaks the readout. An interface that admits only the honest shape is required and is not yet built |
+| **A3, physical control** | chooses timing, writes cells directly, probes analog residues or firing latency | **no claim**: write integrity is assumed, and firing latency is known to leak gains (`dichotomy/read-at-entry/`) |
+
 ## Words used here
 
 | Word | Meaning |
