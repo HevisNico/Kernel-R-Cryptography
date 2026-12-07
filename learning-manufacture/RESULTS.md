@@ -308,6 +308,37 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
+## MAJ5∘XOR₃: one predicate for both the proof bounds and one-way resilience (Lean: `lean/MajXor*.lean`, `lean/PCSubst.lean`; checked: `hardness/majxor/`)
+
+**The predicate.** 15 inputs in 5 blocks of 3. Each block gives its parity, and the output is the majority of the 5 parities. It is 2-stifled, balanced, of algebraic immunity 3 and 2-resilient. r = 3 is the smallest block size with resiliency ≥ 2.
+
+**Proved in Lean** (no `sorry`; the audit checks 3758 declarations, standard axioms only; the only named hypothesis is `PangDegreeSize`).
+- `ext_csp_iff`, `mx_keys_iff_preimage`, `mx_nativeCells`, `mx_size`. The native gadget (`NativeGold.net`, unchanged) runs on an extended CSP in which the 5m block parities are extra race bits, forced by XOR checks. Lived histories correspond exactly to preimages of MAJ5∘XOR₃. Size: 2n + 964m cells, logic depth unchanged.
+- `stifled2_majXor` for every r ≥ 1.
+- `majXor3_pc_degree`: PC degree > s/(1092·d₀) on expanding wirings. With `PCSubst` (Boolean and local completeness, substitution), the bound carries over to the extended CNF (`ext_pc_degree_char2`).
+- `pc_hardness_random15`, `ext_pc_hardness_random`: the random-wiring version for 15-ary scopes.
+- Assuming `PangDegreeSize`: `resLin_ext_random` gives Res(⊕) size exp(Ω(n)) on the extended CNF, and `resLin_certifies_no_mxkey`.
+
+**Measured** (fits at small n).
+- CDCL: log₂ time ≈ 0.32–0.40·n.
+- Gauss–Jordan CDCL: 0.36–0.42·n, never faster than plain CDCL.
+- Guess-and-determine: 0.60–0.62·n, against 0.09–0.16·n for xorAnd.
+- At equal time (about 60 s), r = 3 stops near n ≈ 45–50, xorAnd near n ≈ 200–300.
+- **r = 2 is broken:** a spectral attack plus clean-up finds preimages in polynomial time at Δ ≥ 2.
+
+**The noisy-quadratic structure** (`hardness/majxor/noisy-quadratic/`). MAJ5 equals 1 + e₁ + e₂ of the block parities except on all-equal blocks, so each output is a quadratic equation true with probability 15/16. Three attacks fail at linear stretch:
+- Degree-2 linearisation keeps an n-dimensional null space at every m.
+- The noisy outputs are unobservable, and the exact relation has degree 7.
+- The spectral attack that breaks r = 2 sees no signal up to n = 2000 for Δ from 1.5 to 10, because 2-resilience kills every Walsh coefficient of weight ≤ 2.
+
+The known sub-n² tools act only from m ≳ n^1.5.
+
+**Scope.**
+- Pang's relation is assumed.
+- The random version covers r = 3 only.
+- The general-field transfer loses a factor r.
+- The constants are astronomical (M ≈ 10³³Δ⁴).
+
 ## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
 
 **Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.

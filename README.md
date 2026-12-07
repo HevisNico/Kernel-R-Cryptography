@@ -49,7 +49,13 @@ The work uses theory, simulation and machine-checked proofs. The full write-up i
 | Polynomial Calculus, every field | degree Ω(n) for almost all wirings, for 2-stifled predicates (e.g. maj5) | Lean (`PCBasic.lean`, `PCExpander.lean`, `LemmaG*.lean`) |
 | General (DAG-like) Res(⊕) | exp(Ω(n)) for the same predicates and wirings | Lean from the degree bound, assuming Pang's degree–size relation (`PangDegreeSize`, an unrefereed preprint) |
 
-The provable constants are weak, so these bounds are exponential only asymptotically. For the predicate x₀⊕x₁⊕x₂⊕x₃x₄ used so far, the resolution bound holds. The Res(⊕) bounds must use its AND term, and that case is open. A predicate that carries both the proof bounds and one-way resilience, MAJ5∘XOR, is being evaluated.
+The provable constants are weak, so these bounds are exponential only asymptotically. For the predicate x₀⊕x₁⊕x₂⊕x₃x₄ used so far, the resolution bound holds. The Res(⊕) bounds must use its AND term, and that case is open.
+
+**One predicate for both sides: MAJ5∘XOR₃** (majority of 5 block parities, 15 inputs).
+- It is 2-stifled and 2-resilient.
+- The native gadget computes it through an extended CSP, and lived histories ↔ preimages is proved in Lean.
+- The PC degree bound and, assuming Pang, the Res(⊕) bound hold for it in Lean.
+- It resists every attack measured so far, including its noisy-quadratic structure, far better than xorAnd (`lean/MajXor*.lean`, `hardness/majxor/`).
 
 **Measured.**
 - **Parity-aware solvers.** CryptoMiniSat with Gauss–Jordan scales exponentially, like plain CDCL. The best attack found, guess-and-determine, costs 2^(0.09–0.16·n), and concrete parameters must be set against it (`hardness/parity-solvers/`).
@@ -69,7 +75,7 @@ The provable constants are weak, so these bounds are exponential only asymptotic
 
 - **M5.** Formalise the redesign that keeps the timing for every reachable b, so that the native key equivalence holds on the real device across a whole life.
 - **Pang's relation in Lean**, building on Braun's Lean development, so that the general Res(⊕) bound has no remaining hypothesis.
-- **The predicate.** Adopt a predicate with both stifling and resilience (MAJ5∘XOR) in the gadget, and extend the Res(⊕) bounds to the AND term of x₀⊕x₁⊕x₂⊕x₃x₄.
+- **The predicate.** Carry the native bridges (M2–M5) over to the MAJ5∘XOR₃ gadget, and extend the Res(⊕) bounds to the AND term of x₀⊕x₁⊕x₂⊕x₃x₄.
 - **Wider boxes in Lean.** Bring the Lean certificates to the wide-box designs.
 - **Better constants** in the unconditional bounds.
 
