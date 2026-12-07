@@ -38,7 +38,23 @@ All files are proved, with no `sorry`; the main theorems use only the standard a
 - **`CarriedTimingStar`.** The network timing certificate with per-lesson, per-cell FIRE windows. It is checked numerically, with minimum margin 0.40 at `O`. Windows valid for every predicate at once cannot exist, so the certificate must be computed per predicate.
 - **The bounded-shape condition.** The proof needs it; the device does not. Extra doses on `oE` leave the exact grid that the invariant tracks.
 
-Both are being closed.
+## Update: a certificate framework, and the device theorem
+
+| File | Content |
+|---|---|
+| `SkewT.lean`, `CellT.lean`, `StarT.lean` | A sharper skewed step (`skewedFireStepCarriedT`, and `skewedFireStepCarriedW` with no leading pulse), with a per-port recovery bound. `CarriedTimingStar.toT`: the old timing hypothesis implies the new one. |
+| `Cert.lean` | Rational cell checks run by `decide +kernel` (`skewOK`, `sameOK`, `singleOK`, response enclosed to about 1e-5), with soundness. |
+| `NetCert.lean`, `StarB.lean` | `netCertB_sound`: a network certificate `NetCertB` gives the timing statement, with a recovery budget tracked by the invariant `devRun_invSB`. Nothing is assumed about the actual b. |
+| `CertXorAnd.lean`, `CertMaj.lean` | 1944 local certificates for the xorAnd and MAJ5 per-output predicates, checked in Lean. |
+| `Device.lean` | `native_keys_iff_preimage_device` (every admissible history, b carried, every device in the box) and `native_keys_iff_preimage_bounded` (the bounded interface), both assuming `NetCertB` on the histories considered. The single-cell write step for repeated lessons is stated as `SkewedFireStepWrite`. |
+
+**What the certificates show.**
+- No predicate-uniform, b-free certificate exists: late tree children need up to 0.37, above the cap allowance 3/10, so the recovery budget is required.
+- On 352 bounded lives (11 predicates), every local check and budget check passes numerically.
+
+**Still open.**
+- **`NetCertB` coverage.** Covering every reachable (state, lesson) pair needs a cone abstraction and an enumeration.
+- **Unbounded lives.** A repeated E after R fires O 0.64 before the guard, beyond the capped allowance, so `NetCertB` is false for those lives under this design. The gadget's `Admissible` interface allows them. Restricting the interface to the honest shape keeps the key equivalence in both directions, and is the natural fix.
 
 ## Build
 
@@ -51,5 +67,5 @@ roots = ["M4.Latency", "M4.Cell", "M4.SkewFlow", "M4.SkewTimeline", "M4.SkewRun"
 
 [[lean_lib]]
 name = "GadgetM5"
-roots = ["M5.Carry", "M5.CellBand", "M5.Wide", "M5.GadgetCarry", "M5.Star"]
+roots = ["M5.Carry", "M5.CellBand", "M5.Wide", "M5.GadgetCarry", "M5.Star", "M5.SkewT", "M5.CellT", "M5.StarT", "M5.Cert", "M5.NetCert", "M5.StarB", "M5.Device", "M5.CertXorAnd", "M5.CertMaj"]
 ```
