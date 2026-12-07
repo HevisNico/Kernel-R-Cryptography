@@ -1,0 +1,122 @@
+cms_plain 2.0 40 median 0.01 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 60 median 0.01 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 80 median 0.02 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 100 median 0.05 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 120 median 0.13 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 140 median 0.33 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 160 median 0.56 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 200 median 4.41 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 2.0 250 median 180.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 40 median 0.04 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 60 median 0.05 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 80 median 0.08 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 100 median 0.21 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 120 median 0.62 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 140 median 2.32 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 160 median 5.78 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 2.0 200 median 43.78 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/789434347176/scratchpad/kill_parity/sweep.py", line 16, in <module>
+    rs = list(ex.map(run, [(cfg, n, delta, s) for s in range(5)]))
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/tmp/claude-0/s/789434347176/scratchpad/kill_parity/sweep.py", line 10, in run
+    out = subprocess.run([sys.executable, 'run1.py', *map(str, args), str(TL)], capture_output=True, text=True, timeout=TL + 120)
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/usr/local/bin/python', 'run1.py', 'cms_gj_xor', '250', '2.0', '0', '600']' timed out after 720 seconds
+cms_gj_xor 2.0 250 median 630.00 TO 4 ['TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'UNSAT']
+cadical 2.0 40 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 60 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 80 median 0.03 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 100 median 0.10 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 120 median 0.19 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 140 median 0.45 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 160 median 0.77 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 200 median 5.81 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 2.0 250 median 113.75 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 40 median 0.03 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 60 median 0.04 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 80 median 0.06 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 100 median 0.14 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 120 median 0.31 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 140 median 0.85 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 160 median 0.81 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_cnf 2.0 200 median 4.61 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 40 median 0.01 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 60 median 0.02 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 80 median 0.02 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 100 median 0.04 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 120 median 0.05 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 140 median 0.10 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 160 median 0.23 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 200 median 1.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 250 median 8.49 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 300 median 52.84 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 3.0 400 median 630.00 TO 5 ['TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'TIMEOUT']
+cms_gj_xor 3.0 40 median 0.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 60 median 0.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 80 median 0.19 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 100 median 0.63 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 120 median 1.86 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 140 median 2.50 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 160 median 9.30 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 200 median 46.56 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 3.0 250 median 297.22 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 40 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 60 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 80 median 0.03 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 100 median 0.24 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 120 median 0.29 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 140 median 0.45 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 160 median 1.39 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 200 median 5.02 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 250 median 22.82 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 3.0 300 median 161.66 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 40 median 0.07 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 60 median 0.07 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 80 median 0.24 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 100 median 0.55 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 120 median 1.72 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 140 median 2.71 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 160 median 20.98 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_plain 1.5 200 median 543.91 TO 2 ['UNSAT', 'TIMEOUT', 'UNSAT', 'TIMEOUT', 'UNSAT']
+cms_gj_xor 1.5 40 median 0.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 60 median 0.22 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 80 median 0.35 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 100 median 0.97 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 120 median 3.52 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 140 median 8.02 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 160 median 47.12 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cms_gj_xor 1.5 200 median 510.26 TO 2 ['UNSAT', 'TIMEOUT', 'UNSAT', 'TIMEOUT', 'UNSAT']
+cadical 1.5 40 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 60 median 0.01 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 80 median 0.16 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 100 median 0.35 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 120 median 1.17 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 140 median 2.39 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 160 median 22.70 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+cadical 1.5 200 median 259.97 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+DONE
