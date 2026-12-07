@@ -17,8 +17,10 @@ score); 3 singleton batch, both branches; 4 FIRE branch for every batch;
 5 silent branch up to the end of the pulse for every batch; 6–7 assembly
 of the target from the named obligation O1/O3 (`SettleWrite`,
 `SettleWriteClipped`), stated as `Prop`s and taken as hypotheses; 8 O2
-(early quiet) discharged. This file contains no `sorry`; the open
-obligations are left as `sorry` only in `Training/NativeBatchScaffold.lean`. -/
+(early quiet) discharged. This file contains no `sorry`. The obligations
+O1 and O3 are proved in `Training/NativeBatchWrite.lean` and
+`Training/NativeBatchClip.lean`; the full target `native_batch_step` is in
+`Training/NativeBatchClip.lean`. -/
 
 namespace RecursiveLearning.Native.Batch
 open KernelR.Hybrid Set MeasureTheory RecursiveLearning.Native
@@ -71,7 +73,7 @@ def BatchOutcome (θ : Fin 1 → Parameters) (level : ℝ) (s : Snapshot 1) (S :
 
 /-- **Target statement of M1** (`native_batch_step`). The batch is given as
 a duplicate-free list `L` of ports, so that the queue is a concrete list.
-The margin of the original sketch is not needed for the dichotomy itself:
+No firing margin is needed for the dichotomy itself:
 `BatchFires` is decided by excluded middle. The margin is what makes the
 branch *predictable* from discrete data (see `batchFires_mono`). -/
 def NativeBatchStep : Prop :=
