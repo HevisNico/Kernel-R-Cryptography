@@ -54,6 +54,10 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 - `NativeGadgetM2.lean`: `gadget_M2CellMatchOn`, and **`native_keys_iff_preimage_M4On`**: the native gadget's key ↔ preimage equivalence, assuming only the timing obligation M4 along admissible histories.
 - `gadgetCells_not_M2CellMatch`: the scaffold's `M2CellMatch`, which quantifies over all reachable states including non-admissible orders, is false for native cells. The restricted form above is what the key equivalence uses.
 
+## Bridge M4: timing between cells
+
+See [`M4/README.md`](M4/README.md). The native key equivalence `native_keys_iff_preimage` is proved for every device in the ±0.3 % box; the single-cell statement `SkewedFireStep` is a theorem. The drift of b across lessons (M5) is open.
+
 ## Files
 
 | File | Content |

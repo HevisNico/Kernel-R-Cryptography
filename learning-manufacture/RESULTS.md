@@ -235,6 +235,20 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
+## Bridge M4: timing between cells; the native key equivalence on the native network (Lean, `lean-native/M4/`)
+
+**Claim.** Run in kernel-R's native semantics, the native gadget's network realises every gadget lesson cell by cell. Hence lived histories correspond exactly to preimages on the native network, for every device in the ±0.3 % box.
+
+**Proved in Lean** (no `sorry`; the 29 main theorems use only the standard axioms).
+- `Network.lean`: the native execution of one lesson of any `Net`, composed cell by cell through kernel-R's acyclic-network lemma (`phys_eq_of_cells`).
+- `Latency.lean`: the FIRE-date window and 7 rational latency certificates.
+- `Gadget.lean`: arrival and FIRE windows for every cell type and lesson (`timing_*`). In the read lesson, at depth 5, the root fires in [1.833, 2.441] and the readout in [1.96, 2.922]. The worst slack is 0.131. Then `gadget_M4CoincidenceOn` and **`native_keys_iff_preimage`**, whose only hypothesis is a `Device` in the box.
+- `SkewFire.lean` (with `SkewFlow`, `SkewTimeline`, `SkewRun`): `skewedFireStep`, M1's FIRE branch for pulses on different dates, with a minimal arrival lead of 1/20. All M4 certificates use leads ≥ 0.055.
+- **Design change:** the physical OR cells use gains 39/10 with cap count 1. Gains of 2 break the readout when one read lesson follows another. `fire_match` and `step_match` show the `Net` model is unchanged. No re-timing cell is needed.
+
+**Open.**
+- **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over: it rises by exactly 1/10 per protected MARK section, up to 11/10, and only in FIRE batches whose pulses arrive on several dates. Race cells keep b = 2/25. An event-exact network simulation with b carried shows that the current delays fail: the nominal device writes a wrong readout port in an honest lesson. A redesign keeps the same `Net` and passes 54 event-exact runs, with minimum slack 0.34 at the readout. It saturates the OR ports, re-aligns the delays and bounds the interface to the curriculum's shape. Formalising it is the next step.
+
 ## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
 
 **Claim.** Every cell of the native gadget behaves as its `Net` counterpart on every (state, lesson) pair that an admissible history presents. Hence the native gadget's key ↔ preimage equivalence holds assuming only the timing between cells (M4).
