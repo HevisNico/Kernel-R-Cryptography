@@ -216,6 +216,19 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
+
+**Claim.** Every cell of the native gadget behaves as its `Net` counterpart on every (state, lesson) pair that an admissible history presents. Hence the native gadget's key ↔ preimage equivalence holds assuming only the timing between cells (M4).
+
+**Proved in Lean** (no `sorry`; the 42 main theorems use only the standard axioms).
+- `NetMatchOn`, `agreeOn`: M2's agreement on an invariant set.
+- `race_table`, `det_table`, `read_table`: the per-cell pulsed-set table along admissible histories.
+- Native parameters per cell type (dose 3/5, cap 4), each certified for the ±0.3 % box by a `decide +kernel` interval check, with slack 8–25 %.
+- `gadget_M2CellMatchOn` and **`native_keys_iff_preimage_M4On`**.
+- `gadgetCells_not_M2CellMatch`: the unrestricted `M2CellMatch` of the M3 scaffold is false for native cells, because non-admissible orders can make a native detector fire where the `Net` cell stays silent. The restricted form is what the key equivalence needs.
+
+**Remaining.** M4, the timing between cells along admissible histories.
+
 ## Bridge M3: a gadget made only of native cells keeps the key equivalence (Lean: `lean/NativeCells.lean`, `lean/NativeGadget.lean`)
 
 **Claim.** There is a gadget whose cells all have at most 3 ports and threshold 0, or threshold 1 with cap 1. That is exactly the fragment the native cell realises (bridge M2). For Goldreich's function and for every circuit, the gadget keeps the same correspondence between lived histories and preimages as the original gadget.
