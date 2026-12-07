@@ -276,6 +276,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
+## A wide tolerance box for the native bridges, with competition kept (checked, `dichotomy/native-robustness/wide-box*/`)
+
+**Question.** How wide can the fabrication box be, all 41 constants of `model/CELL.md` perturbed independently, if the law stays fixed and only design parameters are chosen? The design parameters are gains, caps, dose grids, pulse skew, spacing, the b range and which cells learn.
+
+**Bridges M1, per-device M2 and M4 at depth 4** (`wide-box/`).
+- With design A, all three hold up to **±7.76 %**, a certified worst case. They hold at ±1 % and ±3 % with two different designs.
+- **M2 has a ceiling from the law itself: ±8.139 %**, if all devices of the box must share one fire/silent table. The proof takes a few lines from `CELL.md`.
+- M4 binds first: 7.79 % at depth 4, 7.40 % at depth 5 and 7.02 % at depth 6, unless a clock or re-timing input is added.
+- M1 is limited by design, not by the law.
+- **At ±10 %** M2 and M4 fail for every design.
+
+**Competition kept** (`wide-box-competition/`). Designs A and B have no non-commuting pair of lessons (exhaustive check), so they fall on the predictable side. Designs that keep genuine competition:
+
+| Mechanism | Best certified box |
+|---|---|
+| Race inside one cell, winner readable in the cell | 5.01 % (ceiling 5.04 %) |
+| Race inside one cell, winner stored but not readable | 8.09 % (→ 8.139 %) |
+| Composition: a flag cell drives two guarded learners | 8.139 % (the ceiling) |
+| Temporal competition (blocked regime), b₀ = 0.08 | 7.16 % |
+| Temporal competition, b₀ chosen by design | 10.82 % (law ceiling 1/9 ≈ 11.11 %) |
+
+The temporal mechanism goes past 8.139 % because its outcome is stored in b and read by timing. The price is a refractory time that grows like 1/b₀.
+
+**If devices may differ** (the per-device statement proved in Lean), M2 has no ceiling. The margin holds on 99.6–100 % of devices at any width, and 99.6 % of nominal devices keep competition at ±20 %. The price is that a fixed curriculum no longer gives the same table on every device: each device would need calibration.
+
+**Validation.**
+- An exact certificate.
+- 801 sampled devices per box.
+- Event-exact runs at the worst points and on a constructed worst-case device.
+- An event-exact failure just past each ceiling.
+- The event-exact runs added one M1 condition: ERROR must start after every pulse of the lesson has ended.
+
 ## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
 
 **Question.** Do solvers that reason with parities (CryptoMiniSat with Gauss–Jordan elimination on native XOR clauses, which is Res(⊕)-type reasoning) exploit the linear part of xorAnd on the learner's unsatisfiable instances (m = Δn, random wiring, random output)?

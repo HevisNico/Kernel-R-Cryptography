@@ -1,0 +1,14 @@
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps=  0.3%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table  81.03%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps=  1.0%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table  61.45%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps=  3.0%: OwnMargin  99.85%   own system has a flip  99.85%   own table == centre table  45.48%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps=  8.1%: OwnMargin  99.48%   own system has a flip  99.48%   own table == centre table   7.52%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps= 10.0%: OwnMargin  99.58%   own system has a flip  99.58%   own table == centre table   4.03%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps= 15.0%: OwnMargin  99.62%   own system has a flip  99.62%   own table == centre table   1.00%
+nominal (g0 .3/1.2/.3, C 4, 3 ports)     eps= 20.0%: OwnMargin  99.62%   own system has a flip  99.62%   own table == centre table   0.40%
+design A cell (g0 1.287, C 2.084)        eps=  0.3%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table 100.00%
+design A cell (g0 1.287, C 2.084)        eps=  1.0%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table 100.00%
+design A cell (g0 1.287, C 2.084)        eps=  3.0%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table 100.00%
+design A cell (g0 1.287, C 2.084)        eps=  8.1%: OwnMargin 100.00%   own system has a flip 100.00%   own table == centre table  92.38%
+design A cell (g0 1.287, C 2.084)        eps= 10.0%: OwnMargin 100.00%   own system has a flip  99.88%   own table == centre table  87.50%
+design A cell (g0 1.287, C 2.084)        eps= 15.0%: OwnMargin 100.00%   own system has a flip  92.20%   own table == centre table  69.83%
+design A cell (g0 1.287, C 2.084)        eps= 20.0%: OwnMargin 100.00%   own system has a flip  78.88%   own table == centre table  52.45%

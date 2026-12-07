@@ -1,0 +1,13 @@
+law: knock dose exists for eps < 1/9; dmin per port: {0.05: 0.05225, 0.08: 0.02576, 0.1: 0.009, 0.105: 0.00492, 0.11: 0.00089}
+b0=0.08 knocks/port=1: certified eps* = 0.07159; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=9.00
+b0=0.08 knocks/port=2: certified eps* = 0.07954; binding: [(0.0, 'b_below_cap'), (0.05, 'B.burst_spacing')]  tp=8.12
+b0=0.08 knocks/port=4: certified eps* = 0.01168; binding: [(0.0, 'b_below_cap'), (0.05, 'B.burst_spacing')]  tp=6.86
+b0=0.08: infeasible
+b0=0.07 knocks/port=1: certified eps* = 0.07585; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=10.12
+b0=0.04 knocks/port=1: certified eps* = 0.08968; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=16.83
+b0=0.02 knocks/port=1: certified eps* = 0.09992; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=32.44
+b0=0.01 knocks/port=1: certified eps* = 0.10539; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=63.64
+b0=0.005 knocks/port=1: certified eps* = 0.10822; binding: [(0.0, 'probe.kn_reopened_before_tp'), (0.0, 'probe.unk_inside_refractory')]  tp=126.03
+b0=0.002 knocks/port=1: certified eps* = 0.10947; binding: [(0.0, 'A.F_minus_markend'), (0.05, 'ba.alpha_after_beta_aux')]  tp=286.56
+b0=0.001 knocks/port=1: certified eps* = 0.10947; binding: [(0.0, 'A.F_minus_markend'), (0.05, 'ba.alpha_after_beta_aux')]  tp=476.14
+b0=0.0005 knocks/port=1: certified eps* = 0.10947; binding: [(0.0, 'A.F_minus_markend'), (0.05, 'ba.alpha_after_beta_aux')]  tp=813.43
