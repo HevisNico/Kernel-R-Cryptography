@@ -1,0 +1,9 @@
+race design R, box +-5.010% (801 devices): certified exact: ok=True
+  M2 per-device margin min 7.390e-04 (need >= 1.250e-04) at #601; devices below: 0; devices whose own table differs from the certified table: 0; devices without the race+readout: 0
+  M1 F_minus_markend          min +0.12897 at #665 (#<=0: 0)
+  M1 errstart_minus_F         min +0.20020 at #630 (#<=0: 0)
+  M1 reopen_minus_errend      min +0.35216 at #676 (#<=0: 0)
+  M1 F_minus_arrival          min +0.15595 at #665 (#<=0: 0)
+  M1 auxend_minus_pulseend    min +0.26019 at #717 (#<=0: 0)
+  M1 errstart_minus_pulseend  min +0.11970 at #622 (#<=0: 0)
+  latency range [0.1559, 0.9788]

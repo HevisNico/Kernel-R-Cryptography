@@ -1,0 +1,16 @@
+design A, single learning cell: 2 reachable states, 1 lessons, non-commuting (state, pair): 0
+design A, 2 learning cells -> AND, AND creep impossible: 4 reachable states, 3 lessons, non-commuting (state, pair): 0
+design A, 2 learning cells -> AND, AND creep possible (C_j > g0_j on this device): 9 reachable states, 3 lessons, non-commuting (state, pair): 4
+    e.g. state ((1,), (0,), (0, 0))  lessons ((1, 0),) ((0, 0), (1, 0))
+    e.g. state ((1,), (0,), (1, 0))  lessons ((1, 0),) ((0, 0), (1, 0))
+    e.g. state ((0,), (1,), (0, 0))  lessons ((0, 0),) ((0, 0), (1, 0))
+    e.g. state ((0,), (1,), (0, 1))  lessons ((0, 0),) ((0, 0), (1, 0))
+    pairs whose learning-cell counts differ: 0 by construction (learning cells see only their own lines); all 4 differ only in the AND creep flags
+design B, single learning cell: 8 reachable states, 7 lessons, non-commuting (state, pair): 0
+design B, 2 learning cells -> AND, AND creep impossible: 64 reachable states, 63 lessons, non-commuting (state, pair): 0
+design B, 2 learning cells -> AND, AND creep possible (C_j > g0_j on this device): 256 reachable states, 63 lessons, non-commuting (state, pair): 7488
+    e.g. state ((0, 0, 1), (0, 1, 0), (0, 0))  lessons ((0, 0),) ((0, 0), (1, 1))
+    e.g. state ((0, 0, 1), (0, 1, 0), (0, 0))  lessons ((0, 0),) ((0, 0), (1, 0), (1, 1))
+    e.g. state ((0, 0, 1), (0, 1, 0), (0, 0))  lessons ((0, 0),) ((0, 0), (1, 0), (1, 2))
+    e.g. state ((0, 0, 1), (0, 1, 0), (0, 0))  lessons ((0, 0),) ((0, 0), (1, 1), (1, 2))
+    pairs whose learning-cell counts differ: 0 by construction (learning cells see only their own lines); all 7488 differ only in the AND creep flags

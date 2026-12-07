@@ -1,4 +1,4 @@
-# Native bridges M1 and M2
+# Native bridges M1 and M2, and the cell-level match of the M3 gadget
 
 This folder proves, in kernel-R's native hybrid-cell semantics (`model/CELL.md`), that a guarded cell responds to a batch lesson exactly as the idealised `Net` cell of `learning-manufacture/lean/` does. It is the first bridge between the cryptographic Lean, which lives on `Net`, and the physical cell model.
 
@@ -40,6 +40,20 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
   - `nominal_dichotomy`: the dichotomy holds for that system.
 - **Per device** (`NativeLessonDevice.lean`). `device_realises_own_system`, `device_dichotomy`, `device_final_formula`: any device whose own reachable scores clear its own firing level with relative margin 1/8000 realises its own discrete system, with cap counts computed from its own constants, and the dichotomy applies to it. The only box-dependent hypotheses left are those of M1.
 
+## The M3 gadget's cells match the native cell along admissible histories
+
+**Statements** (proved, no `sorry`; the 42 main theorems use only the standard axioms).
+- `NativeLessonOn.lean`: `NetMatchOn D θ C I A` (agreement on an invariant set I and occurring pulsed sets A), `step_eq`, `agreeOn`, `reach_agreeOn`, `NetMatch.toOn`, and `of_fire` (for θ ≤ 1 only fire decisions need checking).
+- `GadgetTable.lean`: the per-cell table along admissible histories. `race_table`: the race cell's pulsed set is one of {rL,rC}, {rC}, {rL,rW}, {rW}, ∅. `det_table` and `read_table` give the analogous tables for detector and readout cells, and dose counts stay ≤ 1.
+- `NativeCellDesigns.lean`: native parameters per cell type: dose 3/5, cap 4, FIRE level 1.
+  - Race cell: birth gains (0.43, 1, 1), cap counts (4, 3, 3).
+  - Detector and readout cells: gains 1.2, cap count 3.
+  - θ = 0 cells: gains 2, cap count 2.
+
+  Each design is certified for the whole ±0.3 % box by a `decide +kernel` interval check, with minimum slack 8–25 %.
+- `NativeGadgetM2.lean`: `gadget_M2CellMatchOn`, and **`native_keys_iff_preimage_M4On`**: the native gadget's key ↔ preimage equivalence, assuming only the timing obligation M4 along admissible histories.
+- `gadgetCells_not_M2CellMatch`: the scaffold's `M2CellMatch`, which quantifies over all reachable states including non-admissible orders, is false for native cells. The restricted form above is what the key equivalence uses.
+
 ## Files
 
 | File | Content |
@@ -54,6 +68,10 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 | `NativeLessonNominal.lean` | M2: the nominal design (cap counts 5, 3, 5) and the box statement `T2BoxMargin`, with its consequences as hypotheses (`*_of_t2`). |
 | `NativeLessonT2.lean` | M2: `t2BoxMargin` proved by a certified interval check; unconditional `box_realises_nominal` and `nominal_dichotomy`. |
 | `NativeLessonDevice.lean` | M2: per-device results (`OwnMargin`, `device_realises_own_system`, `device_dichotomy`, `device_final_formula`). |
+| `NativeLessonOn.lean` | M2 on an invariant set: `NetMatchOn`, `agreeOn`. |
+| `NativeCellDesigns.lean` | Native parameters per gadget cell type, certified over the ±0.3 % box. |
+| `GadgetTable.lean` | The per-cell (state, pulsed set) table of the M3 gadget along admissible histories. |
+| `NativeGadgetM2.lean` | `gadget_M2CellMatchOn`, `native_keys_iff_preimage_M4On`, `gadgetCells_not_M2CellMatch`. |
 
 ## Checks
 
@@ -88,6 +106,21 @@ lake build Dichotomy
 for f in NativeLesson NativeLessonDichotomy NativeLessonNet NativeLessonNominal NativeLessonT2 NativeLessonDevice; do
   lake env lean -DwarningAsError=true Training/$f.lean
 done
+```
+
+For the gadget-level files, also copy the M3 modules and add one more library:
+
+```bash
+cp NativeLessonOn.lean NativeCellDesigns.lean <kernel-R>/research/recursive-learning/native/Training/
+cp GadgetTable.lean NativeGadgetM2.lean ../lean/{NativeCells,NativeGadget,NativeGadgetScaffold}.lean <kernel-R>/research/recursive-learning/native/
+cat >> <kernel-R>/research/recursive-learning/native/lakefile.toml <<'TOML'
+
+[[lean_lib]]
+name = "GadgetM2"
+roots = ["NativeCells", "NativeGadget", "NativeGadgetScaffold", "GadgetTable", "NativeGadgetM2"]
+TOML
+cd <kernel-R>/research/recursive-learning/native
+lake build Training.NativeLessonOn Training.NativeCellDesigns GadgetM2
 ```
 
 These files are not part of this repository's own Lake package or CI.

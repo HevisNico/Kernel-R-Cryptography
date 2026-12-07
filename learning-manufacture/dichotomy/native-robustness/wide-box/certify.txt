@@ -1,0 +1,14 @@
+design A: certified eps* = 0.07758
+  eps=0.0030 ok=True  M1 slacks: b +0.4561 zpre +0.7290 zpost +0.9101 readmit +0.3754 es-1 +0.2284 | M2 table ok=True margins sil +0.24305 fire +0.28006 | M4 worst +0.24305  F in [0.483,0.499]
+  eps=0.0100 ok=True  M1 slacks: b +0.4371 zpre +0.6920 zpost +0.8388 readmit +0.3576 es-1 +0.2116 | M2 table ok=True margins sil +0.21794 fire +0.25417 | M4 worst +0.21794  F in [0.465,0.520]
+  eps=0.0300 ok=True  M1 slacks: b +0.3883 zpre +0.5787 zpost +0.6416 readmit +0.3080 es-1 +0.1649 | M2 table ok=True margins sil +0.14899 fire +0.18296 | M4 worst +0.14899  F in [0.420,0.586]
+  eps=0.0776 ok=True  M1 slacks: b +0.2951 zpre +0.1957 zpost +0.2008 readmit +0.1975 es-1 +0.0607 | M2 table ok=True margins sil +0.00013 fire +0.02845 | M4 worst +0.00013  F in [0.335,0.865]
+  eps=0.0800 ok=False  M1 slacks: b +0.2910 zpre +0.1496 zpost +0.1791 readmit +0.1921 es-1 +0.0556 | M2 table ok=False margins sil -0.00693 fire +0.01755 | M4 worst -1.00000  F in [0.332,0.906]
+  eps=0.1000 ok=False  M1 slacks: b +0.2589 zpre +0.0146 zpost +0.0021 readmit +0.1487 es-1 +0.0146 | M2 table ok=False margins sil -0.06342 fire -0.06794 | M4 worst -1.00000  F in [0.304,1.000]
+design B: certified eps* = 0.07361
+  eps=0.0030 ok=True  M1 slacks: b +0.0913 zpre +0.7367 zpost +0.6040 readmit +0.3100 es-1 +0.2205 | M2 table ok=True margins sil +0.22873 fire +0.30278 | M4 worst +0.22873  F in [0.112,0.484]
+  eps=0.0100 ok=True  M1 slacks: b +0.0878 zpre +0.7009 zpost +0.5482 readmit +0.2927 es-1 +0.2037 | M2 table ok=True margins sil +0.20391 fire +0.27644 | M4 worst +0.20391  F in [0.110,0.503]
+  eps=0.0300 ok=True  M1 slacks: b +0.0781 zpre +0.5920 zpost +0.3906 readmit +0.2445 es-1 +0.1573 | M2 table ok=True margins sil +0.13576 fire +0.20397 | M4 worst +0.13576  F in [0.102,0.565]
+  eps=0.0736 ok=True  M1 slacks: b +0.0583 zpre +0.2816 zpost +0.0529 readmit +0.1456 es-1 +0.0619 | M2 table ok=True margins sil +0.00013 fire +0.05877 | M4 worst +0.00013  F in [0.088,0.780]
+  eps=0.0800 ok=False  M1 slacks: b +0.0555 zpre +0.1865 zpost +0.0040 readmit +0.1318 es-1 +0.0485 | M2 table ok=False margins sil -0.01837 fire +0.02941 | M4 worst -1.00000  F in [0.086,0.862]
+  eps=0.1000 ok=False  M1 slacks: b +0.0471 zpre +0.0077 zpost -0.1489 readmit +0.0895 es-1 +0.0077 | M2 table ok=False margins sil -0.07421 fire -0.05708 | M4 worst -1.00000  F in [0.080,1.000]

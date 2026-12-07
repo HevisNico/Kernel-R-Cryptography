@@ -1,0 +1,14 @@
+design B box +-10.00%: event-exact learning-cell runs
+  #0 nominal                         runs=672 fires=600 silent=72 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=2.5e-15 minE=96.69 violations=0 sim-fires-but-closed-form-silent=0
+  #784 worst F_minus_markend         runs=672 fires=600 silent=72 max dose err=6.7e-16 G-rule mismatches=0 max|F_sim-F_ana|=5.7e-14 minE=96.91 violations=0 sim-fires-but-closed-form-silent=0
+  #738 worst errstart_minus_F        runs=672 fires=600 silent=72 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=4.5e-12 minE=96.63 violations=0 sim-fires-but-closed-form-silent=0
+  #655 worst reopen_minus_errend     runs=672 fires=600 silent=72 max dose err=4.4e-16 G-rule mismatches=0 max|F_sim-F_ana|=6.0e-14 minE=96.57 violations=0 sim-fires-but-closed-form-silent=0
+  #784 worst F_minus_arrival         runs=672 fires=600 silent=72 max dose err=6.7e-16 G-rule mismatches=0 max|F_sim-F_ana|=5.7e-14 minE=96.91 violations=0 sim-fires-but-closed-form-silent=0
+  #686 worst auxend_minus_pulseend   runs=672 fires=600 silent=72 max dose err=1.3e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.2e-13 minE=96.80 violations=0 sim-fires-but-closed-form-silent=0
+  #698 worst errstart_minus_pulseend runs=672 fires=600 silent=72 max dose err=3.9e-16 G-rule mismatches=0 max|F_sim-F_ana|=1.2e-11 minE=96.88 violations=0 sim-fires-but-closed-form-silent=0
+  #602 worst M2 margin               runs=672 fires=552 silent=120 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=7.5e-14 minE=96.20 violations=0 sim-fires-but-closed-form-silent=0
+  #535 random                        runs=672 fires=600 silent=72 max dose err=1.1e-15 G-rule mismatches=0 max|F_sim-F_ana|=2.1e-14 minE=96.83 violations=0 sim-fires-but-closed-form-silent=0
+  #18 random                         runs=672 fires=600 silent=72 max dose err=6.7e-16 G-rule mismatches=0 max|F_sim-F_ana|=3.3e-14 minE=96.56 violations=0 sim-fires-but-closed-form-silent=0
+  #647 random                        runs=1008 fires=864 silent=144 max dose err=7.8e-16 G-rule mismatches=0 max|F_sim-F_ana|=1.9e-12 minE=97.33 violations=0 sim-fires-but-closed-form-silent=0
+  #643 random                        runs=672 fires=600 silent=72 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=7.5e-12 minE=97.01 violations=0 sim-fires-but-closed-form-silent=0
+  event-exact AND cells (inputs at skew = that layer's input spread):

@@ -1,0 +1,2 @@
+task1 event-exact (C_AND = w (design A): creep possible), state L1 dosed / L2 undosed: order y,x -> AND dz [0.155311 0.155311], fires 0;  order x,y -> AND dz [0. 0.], fires 1
+task1 event-exact (C_AND = w(1-e)/(1+e): creep impossible), state L1 dosed / L2 undosed: order y,x -> AND dz [0. 0.], fires 0;  order x,y -> AND dz [0. 0.], fires 1

@@ -1,0 +1,13 @@
+design A, box +-3.00%  (801 points)
+  M1 F_minus_markend        min +0.39029  (#points < 0: 0)  at vertex #800 ((1,), (0,), (0.0,), 0.07)
+  M1 errstart_minus_F       min +0.58433  (#points < 0: 0)  at vertex #768 ((1,), (0,), (0.0,), 0.07)
+  M1 reopen_minus_errend    min +0.73920  (#points < 0: 0)  at vertex #634 ((1,), (0,), (0.0,), 1.1330000000000002)
+  M1 F_minus_arrival        min +0.41995  (#points < 0: 0)  at vertex #764 ((1,), (0,), (0.0,), 0.07)
+  M1 auxend_minus_pulseend  min +0.30893  (#points < 0: 0)  at vertex #665 ((0,), (0,), (0.0,))
+  M1 errstart_minus_pulseend min +0.16489  (#points < 0: 0)  at vertex #780 ((0,), (0,), (0.0,))
+  M2 per-device margin min 0.129674 (need >= 0.000125; #points below: 0) at #640; points whose outcome table differs from nominal: 0
+  M4 layer 1 latency range [0.4199,0.5862] spread 0.1662
+  M4 layer 2: input spread 0.1662: single-input margin +0.14899 (#640), both-input margin +0.43535 (#609); output [0.7257,0.9881]
+  M4 layer 3: input spread 0.2624: single-input margin +0.14899 (#640), both-input margin +0.40944 (#609); output [1.0315,1.3901]
+  M4 layer 4: input spread 0.3586: single-input margin +0.14899 (#640), both-input margin +0.37504 (#609); output [1.3372,1.7921]
+  VERDICT: M1 holds; M2 per-device holds; M4 depth 4 holds (worst +0.14899)

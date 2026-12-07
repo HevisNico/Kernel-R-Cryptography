@@ -1,0 +1,57 @@
+race design R box +-5.010%: event-exact
+  nominal                                            single-lesson runs 204 (G-rule mismatches 0, max dose err 8.9e-16, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  worst F_minus_markend #665                         single-lesson runs 204 (G-rule mismatches 0, max dose err 1.6e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  worst errstart_minus_F #630                        single-lesson runs 204 (G-rule mismatches 0, max dose err 1.4e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.8
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.8
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.8
+  worst reopen_minus_errend #676                     single-lesson runs 204 (G-rule mismatches 0, max dose err 1.1e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  worst F_minus_arrival #665                         single-lesson runs 204 (G-rule mismatches 0, max dose err 1.6e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  worst auxend_minus_pulseend #717                   single-lesson runs 204 (G-rule mismatches 0, max dose err 1.1e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  worst errstart_minus_pulseend #622                 single-lesson runs 204 (G-rule mismatches 0, max dose err 8.9e-16, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 98.0
+  worst M2 #601                                      single-lesson runs 204 (G-rule mismatches 0, max dose err 1.1e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  random #535                                        single-lesson runs 204 (G-rule mismatches 0, max dose err 1.1e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 98.0
+  random #18                                         single-lesson runs 204 (G-rule mismatches 0, max dose err 8.9e-16, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.9
+  random #647                                        single-lesson runs 204 (G-rule mismatches 0, max dose err 1.1e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.8
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.8
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.8
+  random #643                                        single-lesson runs 204 (G-rule mismatches 0, max dose err 1.0e-15, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 97.9
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 97.8
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 97.8
+  constructed: min silent margin + earliest ERROR    single-lesson runs 204 (G-rule mismatches 0, max dose err 5.6e-16, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 98.0
+  constructed: min fire margin + earliest ERROR      single-lesson runs 204 (G-rule mismatches 0, max dose err 5.6e-16, violations 0)
+      history 02 12 12 02 0 0 0: fires [0, 1, 1, 1, 0, 1, 1] final counts (2, 0, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 12 02 02 12 0 0 0: fires [0, 1, 1, 1, 0, 0, 1] final counts (2, 1, 1) ok=True b drift 0.0e+00 minE 98.0
+      history 0 02 12 1 0 12: fires [0, 1, 0, 0, 0, 1] final counts (2, 2, 1) ok=True b drift 0.0e+00 minE 98.0

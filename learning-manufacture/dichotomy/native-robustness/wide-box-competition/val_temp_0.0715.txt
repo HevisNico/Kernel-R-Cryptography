@@ -1,0 +1,15 @@
+temporal (knock) race, box +-7.150%, b0=0.08, gA=3.9803, wB=0.5241, Delta=1.6149, tp=8.998 (801 devices); exact certificate ok=True
+  margin A_fire min 1.0000
+  margin B_sil min 0.2500
+  all ports fixed (z0 >= ln C): True
+  A.F_minus_markend              min +0.02030 at #602 (#<=0: 0)
+  A.auxend_minus_pulseend        min +0.18654 at #786 (#<=0: 0)
+  B.auxend_minus_pulseend        min +0.18621 at #606 (#<=0: 0)
+  ba.alpha_after_beta_aux        min +0.05000 at #632 (#<=0: 0)
+  ab.beta_after_FIRE             min +1.36893 at #716 (#<=0: 0)
+  ab.beta_inside_refractory      min +7.48960 at #666 (#<=0: 0)
+  b_below_cap                    min +0.40733 at #715 (#<=0: 0)
+  probe.kn_reopened_before_tp    min +0.16177 at #610 (#<=0: 0)
+  probe.unk_inside_refractory    min +0.10657 at #666 (#<=0: 0)
+  probe.A_aux_ready              min +7.43689 at #679 (#<=0: 0)
+  T_unk range [9.952,15.341]  T_kn range [2.911,8.619]

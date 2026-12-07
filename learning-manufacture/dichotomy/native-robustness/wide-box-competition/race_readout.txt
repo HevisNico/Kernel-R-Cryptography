@@ -1,0 +1,15 @@
+  eps=0.04070: feasible [0.6653 0.7299 2.5918 3.6896]
+  eps=0.06105: none
+  eps=0.05088: none
+  eps=0.04579: feasible [0.6721 0.7353 3.0426 1.8674]
+  eps=0.04833: feasible [ 0.7066  0.6831 50.     50.    ]
+  eps=0.04960: feasible [0.7016 0.6909 3.5618 2.4572]
+  eps=0.05024: none
+  eps=0.04992: feasible [ 0.7031  0.6916 50.     50.    ]
+  eps=0.05008: feasible [ 0.7003  0.6931 50.     50.    ]
+  eps=0.05016: none
+  eps=0.05012: none
+  eps=0.05010: feasible [0.6985 0.6958 3.5383 2.6781]
+  eps=0.05011: none
+  eps=0.05010: feasible [0.7006 0.693  3.1726 2.2684]
+variant readout: widest certified eps found = 0.05010; design a=0.7006 c=0.6930 C01=3.1726 C2=2.2684; states 17; margins silent 6.83e-04 fire 2.33e-04

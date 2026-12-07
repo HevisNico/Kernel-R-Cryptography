@@ -235,6 +235,19 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
+## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
+
+**Claim.** Every cell of the native gadget behaves as its `Net` counterpart on every (state, lesson) pair that an admissible history presents. Hence the native gadget's key ↔ preimage equivalence holds assuming only the timing between cells (M4).
+
+**Proved in Lean** (no `sorry`; the 42 main theorems use only the standard axioms).
+- `NetMatchOn`, `agreeOn`: M2's agreement on an invariant set.
+- `race_table`, `det_table`, `read_table`: the per-cell pulsed-set table along admissible histories.
+- Native parameters per cell type (dose 3/5, cap 4), each certified for the ±0.3 % box by a `decide +kernel` interval check, with slack 8–25 %.
+- `gadget_M2CellMatchOn` and **`native_keys_iff_preimage_M4On`**.
+- `gadgetCells_not_M2CellMatch`: the unrestricted `M2CellMatch` of the M3 scaffold is false for native cells, because non-admissible orders can make a native detector fire where the `Net` cell stays silent. The restricted form is what the key equivalence needs.
+
+**Remaining.** M4, the timing between cells along admissible histories.
+
 ## Bridge M3: a gadget made only of native cells keeps the key equivalence (Lean: `lean/NativeCells.lean`, `lean/NativeGadget.lean`)
 
 **Claim.** There is a gadget whose cells all have at most 3 ports and threshold 0, or threshold 1 with cap 1. That is exactly the fragment the native cell realises (bridge M2). For Goldreich's function and for every circuit, the gadget keeps the same correspondence between lived histories and preimages as the original gadget.
@@ -294,6 +307,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Starting state.** Copies start at a reachable state. A setup phase from the initial state is not formalised; it is not needed when that state is the initial one, as in `netRace`.
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
+
+## A wide tolerance box for the native bridges, with competition kept (checked, `dichotomy/native-robustness/wide-box*/`)
+
+**Question.** How wide can the fabrication box be, all 41 constants of `model/CELL.md` perturbed independently, if the law stays fixed and only design parameters are chosen? The design parameters are gains, caps, dose grids, pulse skew, spacing, the b range and which cells learn.
+
+**Bridges M1, per-device M2 and M4 at depth 4** (`wide-box/`).
+- With design A, all three hold up to **±7.76 %**, a certified worst case. They hold at ±1 % and ±3 % with two different designs.
+- **M2 has a ceiling from the law itself: ±8.139 %**, if all devices of the box must share one fire/silent table. The proof takes a few lines from `CELL.md`.
+- M4 binds first: 7.79 % at depth 4, 7.40 % at depth 5 and 7.02 % at depth 6, unless a clock or re-timing input is added.
+- M1 is limited by design, not by the law.
+- **At ±10 %** M2 and M4 fail for every design.
+
+**Competition kept** (`wide-box-competition/`). Designs A and B have no non-commuting pair of lessons (exhaustive check), so they fall on the predictable side. Designs that keep genuine competition:
+
+| Mechanism | Best certified box |
+|---|---|
+| Race inside one cell, winner readable in the cell | 5.01 % (ceiling 5.04 %) |
+| Race inside one cell, winner stored but not readable | 8.09 % (→ 8.139 %) |
+| Composition: a flag cell drives two guarded learners | 8.139 % (the ceiling) |
+| Temporal competition (blocked regime), b₀ = 0.08 | 7.16 % |
+| Temporal competition, b₀ chosen by design | 10.82 % (law ceiling 1/9 ≈ 11.11 %) |
+
+The temporal mechanism goes past 8.139 % because its outcome is stored in b and read by timing. The price is a refractory time that grows like 1/b₀.
+
+**If devices may differ** (the per-device statement proved in Lean), M2 has no ceiling. The margin holds on 99.6–100 % of devices at any width, and 99.6 % of nominal devices keep competition at ±20 %. The price is that a fixed curriculum no longer gives the same table on every device: each device would need calibration.
+
+**Validation.**
+- An exact certificate.
+- 801 sampled devices per box.
+- Event-exact runs at the worst points and on a constructed worst-case device.
+- An event-exact failure just past each ceiling.
+- The event-exact runs added one M1 condition: ERROR must start after every pulse of the lesson has ended.
 
 ## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
 

@@ -1,0 +1,18 @@
+temporal race box +-10.800% b0=0.005 Delta=1.7321 tp=123.855: event-exact (race episode both orders, then probe)
+  nominal                                        a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst A.F_minus_markend #602                   a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst A.auxend_minus_pulseend #786             a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst B.auxend_minus_pulseend #606             a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst ba.alpha_after_beta_aux #632             a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst ab.beta_after_FIRE #716                  a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst ab.beta_inside_refractory #666           a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst b_below_cap #715                         a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst probe.kn_reopened_before_tp #610         a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst probe.unk_inside_refractory #666         a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  worst probe.A_aux_ready #679                   a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  random #754                                    a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  random #499                                    a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  random #718                                    a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  random #547                                    a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  constructed: latest knocked reopen             a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
+  constructed: earliest unknocked reopen         a->b: fires 1 db/knock 1.000000 ok=True probe fires 2 ok=True | b->a: fires 1 db/knock 0.0e+00 ok=True probe fires 1 (probe knock 1.0000) ok=True
