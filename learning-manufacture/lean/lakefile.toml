@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -46,3 +46,18 @@ name = "HardHalfScaffold"
 
 [[lean_lib]]
 name = "Universal"
+
+[[lean_lib]]
+name = "TreeResLin"
+
+[[lean_lib]]
+name = "TreeResLinBound"
+
+[[lean_lib]]
+name = "TreeResLinBarrier"
+
+[[lean_lib]]
+name = "TreeResLinMain"
+
+[[lean_lib]]
+name = "TreeResLinScaffold"

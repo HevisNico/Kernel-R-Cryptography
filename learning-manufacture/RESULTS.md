@@ -216,6 +216,25 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
+
+**Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; the audit checks 2270 declarations, standard axioms only).
+- **The model.** Linear clauses over GF(2), tree-like Res(⊕) proof trees and parity decision trees, with soundness and size-preserving conversions both ways. Also a general Prover–Delayer lemma: a Delayer that scores K points forces 2^K leaves.
+- **`pdt_lower_bound`.** For a 3-forcing predicate on a wiring satisfying `Expands S s`, every refutation has at least 2^K leaves whenever 4K ≤ 3s.
+- **`treeResLin_exp_linear`, `treeResLin_exp_linear_maj5`.** The random-wiring statement, with size ≥ 2^⌊n/(2M)⌋ and M = ⌈64K⁴⌉. It reuses `card_not_expands_le`. Refutations exist for unsatisfiable targets (`canonCNF_pdt_complete`), so the bound is not vacuous.
+- **What the bound for xorAnd must use.**
+  - `xorAnd_not_forcing`: xorAnd is not 3-forcing.
+  - `xor5_pdt_refutation`: pure parity has the same resolution lower bounds, yet a parity-tree refutation with 32m + 1 leaves.
+
+  So a bound for xorAnd must use its x₃x₄ term. It is stated as `XorAndTreeResLinHard` in `TreeResLinScaffold.lean`.
+
+**Scope.**
+- **Constants.** The exponent is about n/(1.6·10¹³Δ⁴). It is consistent with the measured guess-and-determine rates for xorAnd, which are an upper bound for a different predicate.
+- **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
+- **Next.** Regular and DAG-like Res(⊕).
+
 ## Bridge M2: the native cell realises a discrete lesson system, and the dichotomy applies to it (Lean, `lean-native/NativeLesson*.lean`)
 
 **Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is OWF-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
