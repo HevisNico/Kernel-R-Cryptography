@@ -62,6 +62,7 @@ name = "TreeResLinMain"
 [[lean_lib]]
 name = "TreeResLinScaffold"
 
+[[lean_lib]]
 name = "NativeCells"
 
 [[lean_lib]]
