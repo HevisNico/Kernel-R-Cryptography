@@ -1,0 +1,4 @@
+b0 0.2 True [(0.0, 'merged'), (0.16, 'partial'), (0.18, 'blocked'), (3.4, 'partial'), (3.65, 'leak'), (5.9, 'free')] {'merged/blocked': (0.1463, 0.1705), 'blocked/leak': (3.3058, 3.6059), 'leak/free': (5.7259, 5.7563)}
+b0 0.3 True [(0.0, 'merged'), (0.16, 'partial'), (0.18, 'blocked'), (2.4, 'partial'), (2.65, 'leak'), (4.4, 'free')] {'merged/blocked': (0.1463, 0.1705), 'blocked/leak': (2.1855, 2.4355), 'leak/free': (4.2021, 4.2291)}
+b0 0.6 True [(0.0, 'merged'), (0.16, 'partial'), (0.18, 'blocked'), (1.15, 'partial'), (1.4, 'leak'), (2.9, 'free')] {'merged/blocked': (0.1463, 0.1705), 'blocked/leak': (1.0901, 1.2652), 'leak/free': (2.6784, 2.702)}
+b0 1.1 False [(0.0, 'merged'), (0.9, 'partial'), (1.15, 'free')] {}

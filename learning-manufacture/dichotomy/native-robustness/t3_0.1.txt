@@ -1,0 +1,10 @@
+box ±10.0%: 131 points, regime order merged/blocked/leak/free intact at 117
+  non-standard sequence: [[0.0, 'merged'], [0.14, 'partial'], [0.18, 'blocked'], [5.9, 'partial'], [6.65, 'mixed'], [6.9, 'partial'], [7.65, 'leak'], [11.65, 'free']]
+  non-standard sequence: [[0.0, 'merged'], [0.14, 'partial'], [0.16, 'blocked'], [7.65, 'partial'], [8.15, 'mixed'], [8.65, 'partial'], [9.15, 'leak'], [12.4, 'free']]
+  non-standard sequence: [[0.0, 'merged'], [0.16, 'partial'], [0.18, 'blocked'], [7.65, 'partial'], [7.9, 'mixed'], [8.15, 'partial'], [8.65, 'leak'], [11.65, 'free']]
+  non-standard sequence: [[0.0, 'merged'], [0.14, 'partial'], [0.16, 'blocked'], [11.15, 'partial'], [11.65, 'mixed'], [11.9, 'partial'], [12.4, 'leak'], [15.15, 'free']]
+  non-standard sequence: [[0.0, 'merged'], [0.14, 'partial'], [0.16, 'blocked'], [6.65, 'partial'], [7.15, 'mixed'], [7.65, 'partial'], [8.15, 'leak'], [11.15, 'free']]
+  merged/blocked: window lo in [0.0850,0.2325], hi in [0.1170,0.2610], width [0.0029,0.0573]; nominal (0.14632812500000003, 0.170546875)
+  blocked/leak: window lo in [2.2101,14.8072], hi in [3.3807,15.0160], width [0.2089,1.6986]; nominal (8.347479248046875, 8.8725341796875)
+  leak/free: window lo in [9.0974,16.6298], hi in [9.1964,16.6324], width [0.0026,0.1752]; nominal (12.5824951171875, 12.62845458984375)
+  sampled-safe 'blocked' Delta range: (0.2610, 2.2101)
