@@ -1,143 +1,160 @@
 # Kernel-R-Unforgeable-Learning
 
-> **Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
+[![Lean proofs](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml)
 
-**Main theorem.** In guarded learning, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete for the same cell.
+**Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
 
-The theorem is machine-checked in Lean 4 at three levels:
-1. **Every deterministic learning system** (`learning-manufacture/lean/Universal.lean`, `dichotomy_all_systems`):
-   - **Without competition** (lessons commute on reachable states), the final state is a closed formula of the curriculum, and every admissible history is a valid path to it.
-   - **Otherwise,** compositions of the system can carry every one-way function **if and only if** some lesson moves some reachable state (`owfComplete_iff_moves`). Recovering a history is then exactly inverting a circuit.
-   - **A frozen system** carries nothing hard.
-2. **The idealised guarded network** (`Headline.lean`, `GoldKey.lean`). In the Goldreich-wired network, the learning stops by itself and the final state is easy to compute from the history. Yet producing *any* admissible history from the final state alone is exactly inverting Goldreich's function. Both directions are proved, and the state reveals f(x) and nothing else.
-3. **The native kernel-R cell** (`learning-manufacture/lean-native/`, `lean/NativeGadget.lean`). This is the hybrid analog cell of [kernel-R](https://github.com/HevisNico/kernel-R) (`model/CELL.md`), not a model of it:
-   - With spaced lessons, the native cell executes a discrete system of whole doses, step by step.
-   - The dichotomy applies to every device whose own firing level is cleared with a 1/8000 margin.
-   - A gadget made only of native cells keeps the exact correspondence between histories and preimages.
-   - With the timing between cells (M4) and the recovery variable b carried across lessons (M5), the native key equivalence holds on the real device, with b never reset, for lives of the honest shape. One per-predicate timing certificate and the removal of the shape condition remain.
+> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history can be exactly as hard as inverting a one-way function.
 
-The work uses theory, simulation and machine-checked proofs. The full write-up is [`PAPER.md`](PAPER.md); every result, with its protocol, is in [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md).
+Each half has known relatives. Order-independence without competition is a theme of abelian networks. Learning hard to reverse echoes Goldreich's local one-way functions, and hardness of certificates is studied in proof complexity. What is specific here is the combination:
+- the boundary is proved exact for **every deterministic learning system**;
+- it is carried down, bridge by bridge, to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R), not a model of it;
+- the hard side comes with **unconditional lower bounds** against resolution, tree-like resolution over parities and polynomial calculus;
+- all of it is checked in Lean 4.
 
-## From the abstract theorem to the native cell
+To our knowledge no earlier work has all four; the search was not exhaustive.
 
-| Step | Statement | Status |
+There is no chip. The physical claims are about kernel-R's cell as specified in [`model/CELL.md`](https://github.com/HevisNico/kernel-R/blob/main/model/CELL.md), within stated tolerance boxes.
+
+## Words used here
+
+| Word | Meaning |
+|---|---|
+| **lesson**, **curriculum** | one presentation of input pulses to a set of ports; the list of lessons a system is trained on |
+| **history**, **lived history** | the order in which the lessons were actually presented |
+| **final state**, **public state** | the memory left after training (the gains), which anyone may read |
+| **competition** | two lessons whose order changes the final state (they do not commute on a reachable state) |
+| **guard**, **whole dose** | kernel-R's rule: a cell that fires writes nothing; a silent read writes one fixed dose on each pulsed port |
+| **native cell** | kernel-R's continuous hybrid cell (`CELL.md`), as opposed to the discrete guarded network `Net` |
+| **gadget** | a network of native cells whose admissible histories encode the inputs of a circuit |
+| **forging**, **non-forgeability certificate** | producing a history that reaches a given public state; a proof that none exists |
+| **one-way function (OWF)** | a function easy to compute and hard to invert on average; Goldreich's local functions are standard candidates |
+| **proof system** | resolution, Res(⊕) (lines are disjunctions of linear equations over GF(2)), polynomial calculus (PC); a lower bound says every certificate in that system is large |
+| **Lean** | a proof assistant: a Lean result is a theorem checked by a machine |
+
+## What is proved, what is checked by simulation, what is not done
+
+| Claim | Proved in Lean | Checked (simulation or exact computation) | Not done |
+|---|---|---|---|
+| Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`Universal.lean`, `Headline.lean`) | | |
+| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`) | | the polynomial running time of the compiler stated as a theorem |
+| Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget, both directions (`GoldKey.lean`, `NativeGadget.lean`) | | |
+| The native cell realises the discrete system (M1, M2) | every device of the ±0.3 % box; per device with a 1/8000 margin | 41 constants perturbed: bridges hold to ±7.76 % by design | Lean certificates for the wide boxes |
+| A gadget of native cells (M3), its cell match and timing (M4) | every device in the box, b reset per lesson | | |
+| b carried across lessons (M5) | the key equivalence on the real device for lives of the honest shape, assuming a per-predicate timing certificate | the certificate holds numerically (margin 0.40) on 352 lives; event-exact runs with b carried | the certificate for all reachable states; lives outside the honest shape |
+| Resolution lower bound | exp(Ω(n)) for almost all wirings | degree-3 algebra inverts small instances only | |
+| Tree-like Res(⊕) lower bound | 2^Ω(n) for 3-forcing predicates | | the predicate x₀⊕x₁⊕x₂⊕x₃x₄ |
+| Polynomial calculus lower bound | degree Ω(n), every field, 2-stifled predicates | | |
+| General Res(⊕) lower bound | exp(Ω(n)), assuming Pang's degree–size relation (an unrefereed preprint) | | Pang's relation in Lean |
+| MAJ5∘XOR₃ as the predicate | the gadget computes it; PC degree bound | parity-aware solvers exponential; the noisy-quadratic structure gives no attack at linear stretch; r = 2 broken | |
+| Hardness against all algorithms | | | conditional on one-way functions existing |
+
+## 1. The dichotomy, for every system
+
+**Structural half.** For any deterministic system and curriculum, if the lessons commute on reachable states, every admissible order ends at a closed formula of the curriculum, and every admissible history is a valid path to it.
+
+**Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. A race suffices but is not necessary, and a frozen system carries nothing hard.
+
+[`Universal.lean`](learning-manufacture/lean/Universal.lean) · [`Headline.lean`](learning-manufacture/lean/Headline.lean) · [`GoldKey.lean`](learning-manufacture/lean/GoldKey.lean)
+
+## 2. Down to kernel-R's native cell
+
+| Bridge | Statement | Status |
 |---|---|---|
-| Dichotomy, all systems | structural half for every system; hard half iff a lesson moves a reachable state | Lean (`Universal.lean`) |
-| Idealised network | the Goldreich net stops by itself; inverting its final state is inverting Goldreich's function | Lean (`Headline.lean`, `GoldKey.lean`, `OrderGoldreich.lean`) |
-| M1, native batch lesson | from rest, a batch either fires (nothing written) or writes exactly one whole dose per port, with clipping and uniqueness | Lean (`lean-native/NativeBatch*.lean`) |
-| M2, native lesson system | spaced native lessons execute a discrete whole-dose system; dichotomy per device; every device of the ±0.3 % box realises the same system (certified interval check) | Lean (`lean-native/NativeLesson*.lean`) |
-| M3, native gadget | a gadget of native cells (≤ 3 ports, threshold ≤ 1) keeps histories ↔ preimages for Goldreich and every circuit | Lean (`lean/NativeGadget.lean`) |
-| M2 on the gadget | every gadget cell matches the native cell along admissible histories; native parameters per cell type certified over the box | Lean (`lean-native/NativeGadgetM2.lean`) |
-| M4, timing between cells | native execution composed cell by cell; arrival and FIRE windows layer by layer (depth 5, worst slack 0.131); `native_keys_iff_preimage` | Lean (`lean-native/M4/`), for every device in the box, with b restarted at each lesson |
-| M5, b across lessons | b rises by 1/10 per protected MARK section, up to 11/10, only in skewed FIRE batches; with the guard `oE` at 49/20 it changes nothing observable; `native_keys_iff_preimage_star` | Lean (`lean-native/M5/`) for lives of the honest shape, assuming a per-predicate timing certificate checked numerically (margin 0.40) |
+| M1, batch lesson | from rest, a batch either fires (nothing written) or writes exactly one whole dose per port | Lean |
+| M2, lesson system | spaced native lessons execute a discrete whole-dose system; dichotomy per device | Lean, ±0.3 % box and per device |
+| M3, native gadget | cells with ≤ 3 ports and threshold ≤ 1 keep histories ↔ preimages for every circuit | Lean |
+| M2 on the gadget | every cell matches the native cell along admissible histories | Lean |
+| M4, timing | the native network realises every lesson cell by cell (depth 5, worst slack 0.131) | Lean, b reset per lesson |
+| M5, b across lessons | b rises only in skewed FIRE batches; with the guard `oE` at 49/20 it changes nothing observable | Lean for the honest shape, with a per-predicate timing certificate checked numerically |
 
-**Tolerance.** All 41 constants of `CELL.md` are perturbed independently, and the cell's law is kept fixed. With design choices alone:
-- the bridges hold up to **±7.76 %** in simulation (`dichotomy/native-robustness/wide-box/`);
-- competition, which the hard half needs, survives up to **5–10.8 %** depending on the mechanism (`wide-box-competition/`);
-- the Lean certificates currently cover **±0.3 %**.
+[`lean-native/`](learning-manufacture/lean-native/README.md) · [bridge map](learning-manufacture/lean-bridges/lean_map.md)
 
-## How hard is tracing the past?
+**Tolerance.** All 41 constants of `CELL.md` are perturbed independently, with the law fixed:
+- with design choices, the bridges hold up to ±7.76 % in simulation;
+- competition survives up to 5–10.8 %, depending on the mechanism;
+- the Lean certificates cover ±0.3 %.
 
-**Conditional.** Recovering a lived history is *equivalent* to inverting a one-way function. The two counting inequalities are proved in both directions, for every adversary. Hardness against all algorithms is therefore the one-way-function assumption, e.g. Goldreich's function with a suitable predicate, random wiring and m = n.
+[`dichotomy/native-robustness/`](learning-manufacture/dichotomy/native-robustness/)
 
-**Unconditional, against proof systems.** These bounds concern certificates that a public state has *no* lived history:
+## 3. How hard is tracing the past?
+
+**Conditional.** Recovering a lived history is equivalent to inverting a one-way function, with both counting inequalities proved for every adversary.
+
+**Unconditional, against proof systems.** These bounds hold for certificates that a public state has no lived history:
 
 | Proof system | Bound | Status |
 |---|---|---|
-| Resolution (hence CDCL, through the Beame–Kautz–Sabharwal simulation) | exp(Ω(n)) for all but a 128K⁴/n fraction of wirings | Lean (`HardHalfSize.lean`, `HardHalfExpansion.lean`) |
-| Tree-like resolution over parities, Res(⊕) | 2^Ω(n) for almost all wirings, for predicates where 3 positions force the output (e.g. maj5) | Lean (`TreeResLin*.lean`) |
-| Polynomial Calculus, every field | degree Ω(n) for almost all wirings, for 2-stifled predicates (e.g. maj5) | Lean (`PCBasic.lean`, `PCExpander.lean`, `LemmaG*.lean`) |
-| General (DAG-like) Res(⊕) | exp(Ω(n)) for the same predicates and wirings | Lean from the degree bound, assuming Pang's degree–size relation (`PangDegreeSize`, an unrefereed preprint) |
+| Resolution (hence CDCL, through the Beame–Kautz–Sabharwal simulation) | exp(Ω(n)), almost all wirings | Lean |
+| Tree-like Res(⊕) | 2^Ω(n), 3-forcing predicates (maj5) | Lean |
+| Polynomial calculus, every field | degree Ω(n), 2-stifled predicates (maj5, MAJ5∘XOR₃) | Lean (via Mikša–Nordström) |
+| General Res(⊕) | exp(Ω(n)), same predicates | Lean, assuming Pang's degree–size relation |
 
-The provable constants are weak, so these bounds are exponential only asymptotically. For the predicate x₀⊕x₁⊕x₂⊕x₃x₄ used so far, the resolution bound holds. The Res(⊕) bounds must use its AND term, and that case is open.
+The provable constants are weak, so these bounds are exponential only asymptotically.
 
-**One predicate for both sides: MAJ5∘XOR₃** (majority of 5 block parities, 15 inputs).
-- It is 2-stifled and 2-resilient.
-- The native gadget computes it through an extended CSP, and lived histories ↔ preimages is proved in Lean.
-- The PC degree bound and, assuming Pang, the Res(⊕) bound hold for it in Lean.
-- It resists every attack measured so far, including its noisy-quadratic structure, far better than xorAnd (`lean/MajXor*.lean`, `hardness/majxor/`).
+**The predicate MAJ5∘XOR₃.** It is the majority of five block parities, with 15 inputs. It is 2-stifled, so the proof bounds apply, and 2-resilient, the usual requirement on the one-way side. The native gadget computes it.
 
 **Measured.**
-- **Parity-aware solvers.** CryptoMiniSat with Gauss–Jordan scales exponentially, like plain CDCL. The best attack found, guess-and-determine, costs 2^(0.09–0.16·n), and concrete parameters must be set against it (`hardness/parity-solvers/`).
-- **Degree-3 algebraic attack.** It inverts small instances only. The density it needs rises with n: it fails at m = n from n ≈ 50, and at Δ = 1.5 from n = 80 (`hardness/pc-degree/`).
-- **The natural learned key at c = 4–5** survives SAT, MILP and message-passing solvers up to n = 1,500. Its hardness is specific to the law: without the silence guard there is no secret, and with depression or clipped doses the past is recovered in polynomial time.
+- Parity-aware CDCL and guess-and-determine are exponential (2^(0.32–0.62·n) for MAJ5∘XOR₃, against 2^(0.05–0.16·n) for x₀⊕x₁⊕x₂⊕x₃x₄).
+- Degree-3 algebra inverts small instances only.
+- The noisy-quadratic structure of MAJ5 gives no attack at linear stretch.
 
-## Scope — what is claimed, and what is not
+[`hardness/`](learning-manufacture/hardness/) · [`RESULTS.md`](learning-manufacture/RESULTS.md)
 
-- **The model.** At the native level, the claims concern kernel-R's hybrid cell as specified in `model/CELL.md`, within stated tolerance boxes and design rules. They do not concern gradient descent.
-- **Curriculum and integrity.** The curriculum is fixed and public. Write integrity is needed only to read a device's state as evidence that a history was lived, not for the equivalence itself.
-- **Not claimed:**
-  - **No second-history resistance.** f need not be injective, and above c₁ ≈ 3.65 natural curricula have many valid histories.
-  - **One-shot proof.** Presenting a history proves knowledge of a preimage, not that anyone lived it.
-  - **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between a physical learning law and one-way functions, and which parts of the law carry the hardness.
+## Limits
 
-## Next steps
+- **Physical scope.** The native results concern the cell of `CELL.md` within stated boxes. There are no transistor-level runs of the gadget and no chip.
+- **M5.** The equivalence on the real device covers lives of the honest shape: each pair at most twice; E, R and F at most once. It assumes a per-predicate timing certificate that is checked numerically, not yet in Lean for all reachable states. Repeated E lessons after R break the readout physically.
+- **The proof-complexity bounds.**
+  - **Constants.** They are astronomically small.
+  - **Pang's relation.** The general Res(⊕) bound rests on it, and it is not refereed.
+  - **The predicate x₀⊕x₁⊕x₂⊕x₃x₄.** The Res(⊕) bounds do not cover it: they must use its AND term.
+- **Hardness against all algorithms** is the one-way-function assumption. No unconditional statement of that kind is claimed.
+- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between a physical learning law and one-way functions.
 
-- **M5.** Prove the per-predicate timing certificate and drop the shape condition, so that the native key equivalence holds on the real device for every admissible life.
-- **Pang's relation in Lean**, building on Braun's Lean development, so that the general Res(⊕) bound has no remaining hypothesis.
-- **The predicate.** Carry the native bridges (M2–M5) over to the MAJ5∘XOR₃ gadget, and extend the Res(⊕) bounds to the AND term of x₀⊕x₁⊕x₂⊕x₃x₄.
-- **Wider boxes in Lean.** Bring the Lean certificates to the wide-box designs.
-- **Better constants** in the unconditional bounds.
+## How to check it
 
----
+Lean 4.35.0 and Mathlib v4.35.0:
 
-## The exploration around it
-
-The research runs as a kill loop: propose, look for prior art and killers, test, and either keep the idea or record why it died.
-
-**Kept:**
-- the learned key and its Goldreich equivalence;
-- the natural key at c = 4–5;
-- the three-ingredient law (silence guard, forward-only writes, whole doses);
-- authorship erasure: content kept, author erased.
-
-**Tested and closed** (reasons in [`RESULTS.md`](learning-manufacture/RESULTS.md)):
-
-| Idea | Why it closed |
-|---|---|
-| A learned PUF | no fabrication entropy |
-| "Physical" no-cloning by a new law | any classical state that can be read and rewritten can be cloned |
-| Partial doses as extra entropy | a cut write signs its author |
-| Re-living as key rotation or group key | re-living never returns the same state |
-| A key generator that forgets by law | same as a classical streaming generator, and analog residues leak |
-| Resilient Goldreich predicates from random guarded networks | guarded cells are monotone threshold gates, never resilient |
-| A commitment grown by learning | hiding by plurality passes at c ≥ 4.5; binding fails, because the two pull in opposite directions |
-| Reading at entry into the present | the gains leak through firing latency in the native law |
-
-## Repository map
-
-| Path | Content |
-|---|---|
-| [`PAPER.md`](PAPER.md) | paper draft |
-| [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | full synthesis: methods, tables, closed ideas |
-| [`learning-manufacture/ROADMAP.md`](learning-manufacture/ROADMAP.md) | milestones and kill tests |
-| `learning-manufacture/lean/` | the Lean package: dichotomy, Goldreich equivalence, universality, native gadget, and the resolution, tree-like Res(⊕) and Polynomial Calculus bounds; `notes/` holds detailed write-ups |
-| `learning-manufacture/lean-native/` | Lean bridges in kernel-R's native cell semantics (M1, M2, the gadget's cell match, M4, M5) |
-| `learning-manufacture/lean-bridges/` | the map of bridges between the idealised network and the native cell |
-| `learning-manufacture/dichotomy/` | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
-| `learning-manufacture/hardness/` | attacks and lower bounds: algebraic degree, parity solvers, general Res(⊕), solver baselines |
-| `learning-manufacture/natural/` | natural learners: plurality, stress tests, moments, density thresholds |
-| `learning-manufacture/classification/` | which learning laws make the past hard to recover |
-| `learning-manufacture/*/` | other studies, one folder each |
-
-## Reproduce
-
-[![Lean proofs](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml)
-
-The main Lean proofs form a standalone Lake package in `learning-manufacture/lean/`. It pins Lean v4.35.0 and Mathlib v4.35.0, the same as kernel-R.
-
-```bash
+```sh
 cd learning-manufacture/lean
 lake exe cache get   # download the prebuilt Mathlib
 lake build           # builds every proof with warnings as errors, then runs the axiom audit
 ```
 
-`Audit.lean` checks every declaration of the package. It fails the build if any of them depends on anything other than `propext`, `Classical.choice` and `Quot.sound`; a `sorry` would show up as `sorryAx`. GitHub Actions runs the same build on every push to `main` and on every pull request ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)).
+`Audit.lean` checks every declaration of the package and fails on anything other than `propext`, `Classical.choice` and `Quot.sound`; a `sorry` would show up as `sorryAx`. GitHub Actions runs the same build on every push to `main` and on every pull request.
 
-The native bridges in `learning-manufacture/lean-native/` import kernel-R's native cell semantics. They compile inside kernel-R's `research/recursive-learning/native` package; the steps are in [`lean-native/README.md`](learning-manufacture/lean-native/README.md).
+The native bridges import kernel-R's native cell semantics and compile inside kernel-R's `research/recursive-learning/native` package; the steps are in [`lean-native/README.md`](learning-manufacture/lean-native/README.md). Simulations run from their own folders; scripts that need the kernel-R model read its location from `KERNEL_R`.
 
-Simulations: run each script from its own folder. Scripts that need the kernel-R model read its location from `KERNEL_R`; by default they look for a `kernel-R` checkout next to this repository.
+## The exploration around it
 
-## License
+The research runs as a kill loop: propose, look for prior art and killers, test, and either keep the idea or record why it closed. Closed so far:
+- a learned PUF;
+- physical no-cloning by a new law;
+- partial doses as entropy;
+- re-living as key rotation;
+- a forgetting key generator;
+- resilient predicates from random guarded networks;
+- a commitment grown by learning (binding fails);
+- reading at entry into the present (latency leaks the gains).
 
-Source code is [MIT](LICENSE). Documents, proofs, data and other non-code material are CC BY 4.0, under [LICENSE-docs.md](LICENSE-docs.md). This matches kernel-R.
+Reasons and data are in [`RESULTS.md`](learning-manufacture/RESULTS.md); milestones in [`ROADMAP.md`](learning-manufacture/ROADMAP.md); the write-up in [`PAPER.md`](PAPER.md).
+
+## Repository map
+
+| Path | Content |
+|---|---|
+| [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package: dichotomy, universality, Goldreich equivalence, native gadget, MAJ5∘XOR₃, and the resolution, Res(⊕) and PC bounds; `notes/` holds detailed write-ups |
+| [`learning-manufacture/lean-native/`](learning-manufacture/lean-native/README.md) | bridges in kernel-R's native cell semantics (M1–M5) |
+| [`learning-manufacture/dichotomy/`](learning-manufacture/dichotomy/) | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
+| [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | attacks and lower bounds: algebraic degree, parity solvers, general Res(⊕), MAJ5∘XOR₃ |
+| [`learning-manufacture/natural/`](learning-manufacture/natural/) | natural learners: plurality, stress tests, moments, density thresholds |
+| [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
+
+## Origin, AI assistance and license
+
+This repository is the companion of [kernel-R](https://github.com/HevisNico/kernel-R), which computes a network's final memory before the run. Here the question is the other side: when the past can be secret, and how hard it is to recover.
+
+Nicolas Breuillaud directs the work with assistance from **Claude** (Anthropic) on models, code, proofs and documentation. Lean checks the proof terms against their definitions and hypotheses. Physical assumptions, cited results that are not formalised (such as Pang's degree–size relation) and claims outside those proofs remain subject to independent review.
+
+Source code is [MIT](LICENSE). Documents, proofs, data and other non-code material are CC BY 4.0 under [LICENSE-docs.md](LICENSE-docs.md).
