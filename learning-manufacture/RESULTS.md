@@ -247,7 +247,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Design change:** the physical OR cells use gains 39/10 with cap count 1. Gains of 2 break the readout when one read lesson follows another. `fire_match` and `step_match` show the `Net` model is unchanged. No re-timing cell is needed.
 
 **Open.**
-- **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over and drifts upward. Near its cap the late-pulse allowance falls to about 0.2, and the readout of the pair, E and F lessons would fail. A design that keeps the timing for every reachable b is the next step.
+- **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over: it rises by exactly 1/10 per protected MARK section, up to 11/10, and only in FIRE batches whose pulses arrive on several dates. Race cells keep b = 2/25. An event-exact network simulation with b carried shows that the current delays fail: the nominal device writes a wrong readout port in an honest lesson. A redesign keeps the same `Net` and passes 54 event-exact runs, with minimum slack 0.34 at the readout. It saturates the OR ports, re-aligns the delays and bounds the interface to the curriculum's shape. Formalising it is the next step.
 
 ## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
 
