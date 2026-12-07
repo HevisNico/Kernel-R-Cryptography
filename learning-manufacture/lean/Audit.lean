@@ -12,6 +12,9 @@ import TreeResLinBound
 import TreeResLinBarrier
 import TreeResLinMain
 import TreeResLinScaffold
+import NativeCells
+import NativeGadget
+import NativeGadgetScaffold
 
 /-! # Axiom audit
 
@@ -24,7 +27,7 @@ open Lean Elab Command
 def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
 
 /-- The modules whose declarations are audited. -/
-def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold]
+def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold, `NativeCells, `NativeGadget, `NativeGadgetScaffold]
 
 /-- Fails unless every declaration of the audited modules uses only allowed axioms. -/
 elab "#audit_project" : command => do
