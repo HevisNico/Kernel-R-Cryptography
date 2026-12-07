@@ -84,7 +84,7 @@ There is no chip. The physical claims are about kernel-R's cell as specified in 
 
 **Worst case: NP-complete, proved.** On a single guarded cell (threshold 1, cap 1), a public state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`, Lean). Through the native gadget, the same holds for networks of native cells, which have at most 3 ports each.
 
-**Average case: exactly one-way functions, proved in both directions.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions. That implies P ≠ NP, which is not claimed here.
+**Average case: exactly one-way functions, proved in both directions.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions, which is not proved here.
 
 **Unconditional, against proof systems.** These bounds hold for certificates that a public state has no lived history:
 
