@@ -235,6 +235,26 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
+## Bridge M5: b carried across lessons; the key equivalence on the real device for lives of the honest shape (Lean + simulation, `lean-native/M5/`)
+
+**Claim.** b only rises, by 1/10 per protected MARK section up to 11/10, and only in FIRE batches whose pulses arrive on several dates. Race cells keep b = 2/25. With one change to M4, the guard `oE` arriving at 49/20 instead of 7/10, carrying b changes nothing observable. The native key equivalence then holds on the real device with b never reset, for lives of the honest shape.
+
+**A correction.** An earlier reading attributed M4's failure under carried b to the drift of b itself. The cause is the guard's timing. With the guard at 7/10, the tree roots reach the readout 0.78–0.90 after its FIRE, and each such lesson adds two protected MARK sections there. The bounded interface that reading proposed is not needed by the device: its flagged failures were extra doses on `oE`, a port already at its `Net` cap.
+
+**Validation.**
+- The single-cell simulator is identical bit for bit to `cell.py`.
+- Event-exact network runs with b carried: 36/36 bounded histories exact on every port, and 24/24 unbounded 47-lesson lives with no functional failure.
+
+**Proved in Lean** (no `sorry`, standard axioms only).
+- `skewedFireStepCarried`: the skewed FIRE step at any carried b in [0.07, 1.1].
+- `sameDateStepWide` and `skewedFireStepBand_at`.
+- The b invariant along every life.
+- **`native_keys_iff_preimage_star`**: the key equivalence on the real device, for lives of the honest shape (each pair at most twice; E, R, F at most once).
+
+**Open.**
+- **`CarriedTimingStar`.** The per-predicate network timing certificate, checked numerically with minimum margin 0.40.
+- **Removing the bounded-shape condition.** It is needed by the proof, not by the device.
+
 ## Bridge M4: timing between cells; the native key equivalence on the native network (Lean, `lean-native/M4/`)
 
 **Claim.** Run in kernel-R's native semantics, the native gadget's network realises every gadget lesson cell by cell. Hence lived histories correspond exactly to preimages on the native network, for every device in the ±0.3 % box.
@@ -247,7 +267,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Design change:** the physical OR cells use gains 39/10 with cap count 1. Gains of 2 break the readout when one read lesson follows another. `fire_match` and `step_match` show the `Net` model is unchanged. No re-timing cell is needed.
 
 **Open.**
-- **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over: it rises by exactly 1/10 per protected MARK section, up to 11/10, and only in FIRE batches whose pulses arrive on several dates. Race cells keep b = 2/25. An event-exact network simulation with b carried shows that the current delays fail: the nominal device writes a wrong readout port in an honest lesson. A redesign keeps the same `Net` and passes 54 event-exact runs, with minimum slack 0.34 at the readout. It saturates the OR ports, re-aligns the delays and bounds the interface to the curriculum's shape. Formalising it is the next step.
+- **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over. Only the guard `oE` needs to move, to 49/20; see the M5 section above.
 
 ## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
 

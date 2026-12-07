@@ -1,0 +1,4 @@
+b0=0.48 bitwise-equal max|dy|=0 fires [np.float64(1.1515240885653188)] b->0.680000 dz [0. 0. 0.]
+b0=0.08 bitwise-equal max|dy|=0 fires [np.float64(1.1515240885653195)] b->0.280000 dz [0. 0. 0.]
+b0=1.10 bitwise-equal max|dy|=0 fires [np.float64(1.151524088565319)] b->1.100000 dz [0.6 0.6 0. ]
+b0=0.28 bitwise-equal max|dy|=0 fires [np.float64(0.38818390820521204)] b->0.280000 dz [0. 0. 0.]

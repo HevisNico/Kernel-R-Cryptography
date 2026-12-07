@@ -292,15 +292,33 @@ theorem contrib_zero (h : sil θ L p ≤ L.tf) (t : ℝ) :
   have : clp θ L p t = mlo L p := by unfold clp; rw [e]; exact max_eq_left (min_le_right _ _)
   rw [this]; ring
 
-theorem bF_ge (box : @PhysicalBox 1 θ ε) (t : ℝ) : L.b0 ≤ bF θ L t := by
-  unfold bF
+theorem bU_ge (box : @PhysicalBox 1 θ ε) (t : ℝ) : L.b0 ≤ bU θ L t := by
+  unfold bU
   have := Finset.sum_nonneg (s := L.S) fun p _ =>
     (contrib_bounds (L := L) (box.rates_positive 0 p).1 t).1
   linarith
 
+theorem bF_ge (box : @PhysicalBox 1 θ ε) (hb : L.b0 ≤ 11 / 10) (t : ℝ) : L.b0 ≤ bF θ L t :=
+  le_min hb (bU_ge box t)
+
+/-- Each protected MARK section raises the uncapped recovery by at most `1/10`; the earliest
+pulse's own MARK section is never protected (`hz`). -/
+theorem bU_le_card (box : @PhysicalBox 1 θ ε) {pm : Port} (hpm : pm ∈ L.S) (hz : sil θ L pm ≤ L.tf)
+    (t : ℝ) : bU θ L t ≤ L.b0 + ((L.S.card : ℝ) - 1) / 10 := by
+  unfold bU
+  rw [← Finset.add_sum_erase _ _ hpm, contrib_zero hz]
+  have s1 := Finset.sum_le_sum (s := L.S.erase pm) fun p _ =>
+    (contrib_bounds (L := L) (box.rates_positive 0 p).1 t).2
+  rw [Finset.sum_const, nsmul_eq_mul] at s1
+  have card : ((L.S.erase pm).card : ℝ) = (L.S.card : ℝ) - 1 := by
+    rw [Finset.card_erase_of_mem hpm, Nat.cast_sub (Finset.card_pos.2 ⟨pm, hpm⟩)]; norm_num
+  rw [card] at s1
+  linarith
+
 theorem bF_le (box : @PhysicalBox 1 θ ε) {pm : Port} (hpm : pm ∈ L.S) (hz : sil θ L pm ≤ L.tf)
     (t : ℝ) : bF θ L t ≤ L.b0 + 2 / 10 := by
-  unfold bF
+  refine (bF_le_bU θ L t).trans ?_
+  unfold bU
   rw [← Finset.add_sum_erase _ _ hpm, contrib_zero hz]
   have s1 := Finset.sum_le_sum (s := L.S.erase pm) fun p _ =>
     (contrib_bounds (L := L) (box.rates_positive 0 p).1 t).2
@@ -383,7 +401,7 @@ theorem skewedFireStep : SkewedFireStep := by
   have silZero : sil θ L1 pm ≤ L1.tf := by
     have := silM pm hpm; show sil θ L1 pm ≤ tf; norm_num at this ⊢; linarith
   -- the reopening date
-  have bLo := fun t => bF_ge (L := L1) box t
+  have bLo := fun t => bF_ge (L := L1) box (by show s.x 0 .b ≤ 11 / 10; linarith [recovery.2]) t
   have bHi := fun t => bF_le (L := L1) box hpm silZero t
   have b0e : L1.b0 = s.x 0 .b := rfl
   have qEnd : qSlow θ L1 (tE L1 + 14) ≤ 1 / 10 := by
@@ -470,7 +488,6 @@ theorem skewedFireStep : SkewedFireStep := by
       have t2 : tR ≤ tf + decayTime level (1 / 4) KernelR.Hybrid.a + 14 := tR2
       show tR < rest
       linarith [dF.2]
-    bBound := fun t => by have := bHi t; show bF θ L1 t < 11 / 10; linarith [recovery.2]
     markShort := fun p => by have := (dM p).2; norm_num at this ⊢; linarith }
   -- the start
   have start : On θ L rest (fun _ => 0) 0 s := {
@@ -491,9 +508,10 @@ theorem skewedFireStep : SkewedFireStep := by
     charge := (qPre_T0 L (fun p hp => (arr p hp).1)).symm
     recov := by
       show s.x 0 .b = bF θ L s.time
-      unfold bF
+      unfold bF bU
       rw [Finset.sum_eq_zero]
-      · show s.x 0 .b = s.x 0 .b + 0; ring
+      · show s.x 0 .b = min (11 / 10) (s.x 0 .b + 0)
+        rw [add_zero, min_eq_right (by linarith [recovery.2])]
       intro p hp
       have m := hM p hp
       have : s.time ≤ mlo L p :=

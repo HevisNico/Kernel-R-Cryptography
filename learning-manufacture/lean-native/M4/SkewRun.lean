@@ -32,7 +32,6 @@ structure Sch (θ : Fin 1 → Parameters) (L : Tl) (rest : ℝ) : Prop where
   errAfter : ∀ p ∈ L.S, L.tf < errD θ L p
   rdyBefore : ∀ p ∈ L.S, rdy θ L p < L.tR
   tRrest : L.tR < rest
-  bBound : ∀ t, bF θ L t < 11 / 10
   markShort : ∀ p, decayTime 1 (4 / 5) ((θ 0).lm p) ≤ 1 / 45
 
 section
@@ -124,6 +123,8 @@ structure Ahead (θ : Fin 1 → Parameters) (L : Tl) (k : Port → ℕ) (j : ℕ
   le : u.time ≤ τ
   port : ∀ p ∈ L.S, k p < 6 → τ ≤ ev θ L p (k p)
   main : j < 3 → τ ≤ evM L j
+  /-- The flow does not cross the date at which the uncapped recovery reaches the cap. -/
+  clamp : bU θ L u.time < 11 / 10 → (∀ v ∈ Ico u.time τ, bU θ L v < 11 / 10) ∧ bU θ L τ ≤ 11 / 10
 
 section
 variable {rest ε : ℝ} {k : Port → ℕ} {j : ℕ} {u : Snapshot 1} {τ : ℝ}
@@ -200,11 +201,19 @@ theorem tf_le (sch : Sch θ L rest) (on : On θ L rest k j u) (hj : 0 < j) : L.t
   rcases (show j = 1 ∨ j = 2 ∨ j = 3 by have := on.jle; omega) with h | h | h <;>
     subst h <;> simp [evM] at l <;> linarith
 
-theorem rec_flow (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L rest k j u)
-    (ah : Ahead θ L k j u τ) {v : ℝ} (hv : u.time ≤ v ∧ v ≤ τ) : genB θ u v = bF θ L v := by
-  unfold genB
-  rw [on.recov]
-  unfold bF
+theorem recU (on : On θ L rest k j u) (hb : u.x 0 .b < 11 / 10) : u.x 0 .b = bU θ L u.time := by
+  have r := on.recov
+  unfold bF at r
+  rcases le_total (bU θ L u.time) (11 / 10) with h | h
+  · rw [min_eq_right h] at r; exact r
+  · rw [min_eq_left h] at r; linarith
+
+theorem rec_flowU (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L rest k j u)
+    (ah : Ahead θ L k j u τ) (hrec : u.x 0 .b = bU θ L u.time) {v : ℝ} (hv : u.time ≤ v ∧ v ≤ τ) :
+    u.x 0 .b + ∑ q : Port, (if Prot u q then (1 / 2) * (u.x 0 (.m q) - drivenSensor θ u q v)
+      else 0) = bU θ L v := by
+  rw [hrec]
+  unfold bU
   rw [← Finset.sum_subset (Finset.subset_univ L.S) (f := fun q =>
     if Prot u q then (1 / 2) * (u.x 0 (.m q) - drivenSensor θ u q v) else 0)]
   · rw [add_assoc, ← Finset.sum_add_distrib]
@@ -276,6 +285,29 @@ theorem rec_flow (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ 
     have : ¬ Prot u p := by rw [Prot_iff on p, on.kS p hp]; omega
     simp [this]
 
+/-- The recovery along a flow: the capped timeline rate. -/
+theorem rec_flow (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L rest k j u)
+    (ah : Ahead θ L k j u τ) {v : ℝ} (hv : u.time ≤ v ∧ v ≤ τ) : genB θ u v = bF θ L v := by
+  have hlm : ∀ p, 0 ≤ (θ 0).lm p := fun p => (box.rates_positive 0 p).1.le
+  by_cases hb : u.x 0 .b < 11 / 10
+  · have hrec := recU on hb
+    have e : genB θ u v = u.x 0 .b + ∑ q : Port,
+        (if Prot u q then (1 / 2) * (u.x 0 (.m q) - drivenSensor θ u q v) else 0) := by
+      unfold genB
+      congr 1
+      exact Finset.sum_congr rfl fun q _ => by simp [ProtB, hb]
+    rw [e, rec_flowU sch box on ah hrec hv]
+    have hU : bU θ L u.time < 11 / 10 := hrec ▸ hb
+    have c := ah.clamp hU
+    exact (bF_of_le θ L ((bU_mono θ L hlm hv.2).trans c.2)).symm
+  · rw [genB_capped hb v]
+    have r := on.recov
+    have e1 : u.x 0 .b = 11 / 10 := le_antisymm (r ▸ bF_le_cap θ L _) (not_lt.1 hb)
+    have e2 : 11 / 10 ≤ bU θ L u.time := by
+      have := bF_le_bU θ L u.time; rw [← r] at this; linarith
+    have e3 : 11 / 10 ≤ bU θ L v := e2.trans (bU_mono θ L hlm hv.1)
+    rw [e1]; unfold bF; rw [min_eq_left e3]
+
 end
 
 section
@@ -318,8 +350,14 @@ theorem tame (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L re
   · rw [on.kS q hq]; decide
 
 theorem Ahead.mono {k : Port → ℕ} {j : ℕ} {u : Snapshot 1} {τ v : ℝ}
-    (ah : Ahead θ L k j u τ) (h0 : u.time ≤ v) (h1 : v ≤ τ) : Ahead θ L k j u v :=
-  ⟨h0, fun p hp hk => h1.trans (ah.port p hp hk), fun hj => h1.trans (ah.main hj)⟩
+    (ah : Ahead θ L k j u τ) (h0 : u.time ≤ v) (h1 : v ≤ τ) : Ahead θ L k j u v := by
+  refine ⟨h0, fun p hp hk => h1.trans (ah.port p hp hk), fun hj => h1.trans (ah.main hj), ?_⟩
+  intro hU
+  obtain ⟨c1, c2⟩ := ah.clamp hU
+  refine ⟨fun w hw => c1 w ⟨hw.1, hw.2.trans_le h1⟩, ?_⟩
+  rcases h1.lt_or_eq with h | h
+  · exact (c1 v ⟨h0, h⟩).le
+  · rw [h]; exact c2
 
 theorem charge_flow (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L rest k j u)
     (ah : Ahead θ L k j u τ) : genCharge θ u τ = mainTl θ L j τ := by
@@ -455,16 +493,16 @@ theorem work_bound (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On �
       · have := mul_le_mul m1 d1 (Real.exp_pos _).le (by norm_num)
         have := mul_le_mul sr.2 this p0 (by norm_num)
         linarith
-  have bB (q : Port) : 0 ≤ (if Prot u q then (1 / 2) * (θ 0).lm q * drivenSensor θ u q w else 0) ∧
-      (if Prot u q then (1 / 2) * (θ 0).lm q * drivenSensor θ u q w else 0) ≤ 8 := by
-    by_cases hp : Prot u q
+  have bB (q : Port) : 0 ≤ (if ProtB u q then (1 / 2) * (θ 0).lm q * drivenSensor θ u q w else 0) ∧
+      (if ProtB u q then (1 / 2) * (θ 0).lm q * drivenSensor θ u q w else 0) ≤ 8 := by
+    by_cases hp : ProtB u q
     · simp only [hp, ite_true]
-      have hr : u.aux 0 q ≠ .ready := by rw [hp.1]; decide
+      have hr : u.aux 0 q ≠ .ready := by rw [hp.2.1]; decide
       obtain ⟨m0, m1⟩ := busy_bounds sch on hr
       have lm := (box.coarse_upper 0 q).2.1
       have l0 := (box.rates_positive 0 q).1
       have ds : drivenSensor θ u q w = u.x 0 (.m q) * Real.exp (-(θ 0).lm q * (w - u.time)) :=
-        drivenSensor_mark hp.1 w
+        drivenSensor_mark hp.2.1 w
       have d1 : Real.exp (-(θ 0).lm q * (w - u.time)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
       rw [ds]
       have p0 : 0 ≤ u.x 0 (.m q) * Real.exp (-(θ 0).lm q * (w - u.time)) :=
@@ -484,15 +522,20 @@ theorem work_bound (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On �
   constructor <;> push_cast at s1 s3 <;> linarith [mainB.1, mainB.2]
 
 theorem gate_ok (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (on : On θ L rest k j u)
-    (ah : Ahead θ L k j u τ) {v : ℝ} (hv : v ∈ Icc u.time τ) : Gate θ u v := by
-  rintro ⟨p, hp⟩
+    (ah : Ahead θ L k j u τ) {v : ℝ} (hv : v ∈ Ico u.time τ) : Gate θ u v := by
+  rintro ⟨p, hpB⟩
+  have hp := hpB.2
   obtain ⟨hk, hj⟩ := (Prot_iff on p).1 hp
   have pS := inS on (show k p ≠ 0 by omega)
   have l1 : L.M p ≤ u.time := by simpa [hk, ev] using on.kLo p pS (by omega)
   have l2 : τ ≤ sil θ L p := by simpa [hk, ev] using ah.port p pS (by omega)
   have short := sch.markShort p
   have dur : v - u.time ≤ 1 / 45 := by unfold sil at l2; linarith [hv.2]
-  refine ⟨?_, by rw [rec_flow sch box on ah hv]; exact sch.bBound v⟩
+  refine ⟨?_, ?_⟩
+  rotate_left
+  · rw [rec_flow sch box on ah ⟨hv.1, hv.2.le⟩]
+    have hU : bU θ L u.time < 11 / 10 := recU on hpB.1 ▸ hpB.1
+    exact lt_of_le_of_lt (bF_le_bU θ L v) ((ah.clamp hU).1 v hv)
   have E := on.phys.reserve 0
   have hexp : Real.exp (-10 * (v - u.time)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [hv.1])
   have hbase : 50 ≤ relax 10 100 (u.x 0 .energy) u.time v := by
@@ -1012,9 +1055,12 @@ theorem not_pre_at_rest (sch : Sch θ L rest) {k : Port → ℕ} {j : ℕ} {u : 
 
 /-- **The run to the horizon.** -/
 theorem run (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (n : ℕ) :
-    ∀ {k : Port → ℕ} {j : ℕ} {u : Snapshot 1}, On θ L rest k j u → rem L k j = n →
+    ∀ {k : Port → ℕ} {j : ℕ} {u : Snapshot 1}, On θ L rest k j u →
+      2 * rem L k j + (if bU θ L u.time < 11 / 10 then 1 else 0) = n →
       ∃ v k' j', Emits θ u v (if j = 0 then [(0, L.tf)] else []) ∧ On θ L rest k' j' v ∧
         v.time = rest := by
+  have hlm : ∀ p, 0 ≤ (θ 0).lm p := fun p => (box.rates_positive 0 p).1.le
+  have flag1 : ∀ t, (if bU θ L t < 11 / 10 then 1 else 0) ≤ 1 := fun t => by split_ifs <;> omega
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro k j u on hn
@@ -1024,6 +1070,8 @@ theorem run (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (n : ℕ) :
         v.time = rest := by
     intro u on due
     obtain ⟨u', k', j', em, on', less, step⟩ := jump_step sch box on due
+    have f1 := flag1 u'.time
+    have f0 : 0 ≤ (if bU θ L u.time < 11 / 10 then 1 else 0) := Nat.zero_le _
     obtain ⟨v, k'', j'', em', on'', date⟩ := ih _ (by omega) on' rfl
     exact ⟨v, k'', j'', by rw [← emit_comb step]; exact em.append em', on'', date⟩
   by_cases due : Due θ L k j u.time
@@ -1055,7 +1103,24 @@ theorem run (sch : Sch θ L rest) (box : @PhysicalBox 1 θ ε) (n : ℕ) :
         rw [h]
         exact lt_of_le_of_ne (on.jHi hj) (fun e => due (Or.inr ⟨hj, e.symm⟩))
       · simp [hj] at h
-  have ah : Ahead θ L k j u τ := ⟨later.le, portLe, mainLe⟩
+  by_cases cross : bU θ L u.time < 11 / 10 ∧ 11 / 10 ≤ bU θ L τ
+  · -- the uncapped recovery reaches the cap before the next event: flow to that date first
+    obtain ⟨c, c1, c2, c3, c4⟩ := first_hit (bU_continuous θ L) later.le cross.1 cross.2
+    have ahc : Ahead θ L k j u c :=
+      ⟨c1.le, fun p hp hk => c2.trans (portLe p hp hk), fun hj => c2.trans (mainLe hj),
+        fun _ => ⟨c4, c3.le⟩⟩
+    obtain ⟨em, on'⟩ := flow_step sch box on ahc c1 (c2.trans restLe)
+    have hflag : (if bU θ L (genAt θ u c).time < 11 / 10 then 1 else 0) = 0 := by
+      show (if bU θ L c < 11 / 10 then 1 else 0) = 0
+      rw [c3]; norm_num
+    have hflag0 : (if bU θ L u.time < 11 / 10 then 1 else 0) = 1 := by simp [cross.1]
+    obtain ⟨v, k', j', em', on'', date⟩ := ih (2 * rem L k j) (by omega) on' (by rw [hflag]; ring)
+    exact ⟨v, k', j', by simpa using em.append em', on'', date⟩
+  have ah : Ahead θ L k j u τ := by
+    refine ⟨later.le, portLe, mainLe, fun hU => ?_⟩
+    have hτ : bU θ L τ < 11 / 10 := by
+      by_contra h; exact cross ⟨hU, not_lt.1 h⟩
+    exact ⟨fun v hv => lt_of_le_of_lt (bU_mono θ L hlm hv.2.le) hτ, hτ.le⟩
   obtain ⟨em, on'⟩ := flow_step sch box on ah later restLe
   rcases restLe.eq_or_lt with atRest | beforeRest
   · refine ⟨genAt θ u τ, k, j, ?_, on', atRest⟩
