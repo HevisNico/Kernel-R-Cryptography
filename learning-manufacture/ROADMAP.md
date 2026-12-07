@@ -8,7 +8,7 @@ Each milestone below has a kill test, and a failure stops the line it belongs to
 - **No reduction to LWR.** LWR (learning with rounding) needs a public matrix, outputs linear over Z_q and wrap-around arithmetic. Here the matrix is the secret P and the cap saturates.
 - **"Swallow, never cut" adds no hardness.** The attacker only needs some consistent history, and swallowing gives them more freedom. It is still useful as the cut-free interface mechanism.
 - **Interface model where every read writes.** This is essentially stateful tamper-proof hardware, where Goyal et al. (TCC'10) already obtain one-time memories and one-time programs. So it is a model result. The one new twist is Lamport keys made of lived packings.
-- **Classification conjecture.** The claim is that guarded laws are one-way above c*(t, C), while unguarded laws stay polynomial; the BSF control supports the unguarded half. It must be stated against restricted algorithms (low-degree, SQ, SoS), not as a theorem implying P ≠ NP. It belongs to the planted-CSP / Goldreich family; prior art includes Applebaum, Feldman–Perkins–Vempala, Allen–O'Donnell–Witmer and Kothari–Mori–O'Donnell–Witmer.
+- **Classification conjecture.** The claim is that guarded laws are one-way above c*(t, C), while unguarded laws stay polynomial; the BSF control supports the unguarded half. It is stated against restricted algorithms (low-degree, SQ, SoS). It belongs to the planted-CSP / Goldreich family; prior art includes Applebaum, Feldman–Perkins–Vempala, Allen–O'Donnell–Witmer and Kothari–Mori–O'Donnell–Witmer.
 
 ## Milestones
 
@@ -74,7 +74,7 @@ The first route has been written up in `PAPER.md`. The second route targets the 
 
 **Classical position.** This is a Halevi–Micali-type commitment, statistically hiding and computationally binding, with the learning law as the hash. Statistical hiding is not known from one-way functions alone without many rounds (Haitner et al.).
 
-**What the review settled.**
+**What is settled.**
 - **Switch size.** A union-bound first moment gives a smallest switch of about 0.0195·n ports at c = 4 and 0.0085·n at c = 6. So collisions are linear-size and short alternating cycles are not an attack.
 - **A GF(2) collision is easy,** so all hardness rests on the integer, exactly-two-per-port constraints. Nearest relatives: SIS-type and FSB-type hashes (with Wagner and linearization attacks), and low-complexity CRH (Applebaum–Haramaty–Ishai–Kushilevitz–Vaikuntanathan).
 - **Dead idea: resilient Goldreich predicates from random guarded networks.** A guarded cell is a positive threshold gate, hence unate, so depth-1 readouts are never 1-resilient. Random depth-2 networks gave at most 0.07% 1-resilient readouts at k = 5 and 7, and 0 of 2,400 at k = 9. The test with gains learned by the real rule is still open.
@@ -156,7 +156,7 @@ A ranked plan. Every new object was invented from our own material first and con
 
 # Third route: a dichotomy theorem of memory
 
-After B1 failed, we asked for the most important claim our ingredients support, in any field. The answer is not a key; it is a **classification of learning rules by the status of their own past**.
+After B1 failed, the question became the most important claim these ingredients support, in any field. The answer is not a key; it is a **classification of learning rules by the status of their own past**.
 
 ## The claim
 - **Rule-to-constraint map.** Every learning rule R is mapped to the constraint its writes leave at a single port, its *history language* Γ_R. Examples: "exactly one writer", "at least one writer", a pairing, or nothing.

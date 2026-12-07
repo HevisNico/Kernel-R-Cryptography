@@ -23,7 +23,6 @@ The work uses theory, simulation and machine-checked proofs in Lean 4. The full 
   - **One-shot proof.** Presenting a history proves knowledge of a preimage, not that anyone lived it, and revealing it reveals the secret.
   - **No standard assumption for natural random curricula.** Their hardness is measured (NP-complete in the worst case, exponential-looking at c = 4–5), but not reduced to a standard assumption.
 - **The curriculum is fixed and public.** Write integrity is needed only to read a device's state as evidence that a history was lived, not for the equivalence itself.
-- **A hostile review** of an earlier, stronger wording, and the fixes applied, is in [`reviews/hostile-review-headline.md`](reviews/hostile-review-headline.md).
 
 ## What we have
 
