@@ -342,6 +342,60 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
+## MAJ5∘XOR₃: one predicate for both the proof bounds and one-way resilience (Lean: `lean/MajXor*.lean`, `lean/PCSubst.lean`; checked: `hardness/majxor/`)
+
+**The predicate.** 15 inputs in 5 blocks of 3. Each block gives its parity, and the output is the majority of the 5 parities. It is 2-stifled, balanced, of algebraic immunity 3 and 2-resilient. r = 3 is the smallest block size with resiliency ≥ 2.
+
+**Proved in Lean** (no `sorry`; the audit checks 3758 declarations, standard axioms only; the only named hypothesis is `PangDegreeSize`).
+- `ext_csp_iff`, `mx_keys_iff_preimage`, `mx_nativeCells`, `mx_size`. The native gadget (`NativeGold.net`, unchanged) runs on an extended CSP in which the 5m block parities are extra race bits, forced by XOR checks. Lived histories correspond exactly to preimages of MAJ5∘XOR₃. Size: 2n + 964m cells, logic depth unchanged.
+- `stifled2_majXor` for every r ≥ 1.
+- `majXor3_pc_degree`: PC degree > s/(1092·d₀) on expanding wirings. With `PCSubst` (Boolean and local completeness, substitution), the bound carries over to the extended CNF (`ext_pc_degree_char2`).
+- `pc_hardness_random15`, `ext_pc_hardness_random`: the random-wiring version for 15-ary scopes.
+- Assuming `PangDegreeSize`: `resLin_ext_random` gives Res(⊕) size exp(Ω(n)) on the extended CNF, and `resLin_certifies_no_mxkey`.
+
+**Measured** (fits at small n).
+- CDCL: log₂ time ≈ 0.32–0.40·n.
+- Gauss–Jordan CDCL: 0.36–0.42·n, never faster than plain CDCL.
+- Guess-and-determine: 0.60–0.62·n, against 0.09–0.16·n for xorAnd.
+- At equal time (about 60 s), r = 3 stops near n ≈ 45–50, xorAnd near n ≈ 200–300.
+- **r = 2 is broken:** a spectral attack plus clean-up finds preimages in polynomial time at Δ ≥ 2.
+
+**The noisy-quadratic structure** (`hardness/majxor/noisy-quadratic/`). MAJ5 equals 1 + e₁ + e₂ of the block parities except on all-equal blocks, so each output is a quadratic equation true with probability 15/16. Three attacks fail at linear stretch:
+- Degree-2 linearisation keeps an n-dimensional null space at every m.
+- The noisy outputs are unobservable, and the exact relation has degree 7.
+- The spectral attack that breaks r = 2 sees no signal up to n = 2000 for Δ from 1.5 to 10, because 2-resilience kills every Walsh coefficient of weight ≤ 2.
+
+The known sub-n² tools act only from m ≳ n^1.5.
+
+**Scope.**
+- Pang's relation is assumed.
+- The random version covers r = 3 only.
+- The general-field transfer loses a factor r.
+- The constants are astronomical (M ≈ 10³³Δ⁴).
+
+## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
+
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+
+**In Lean.**
+- `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.
+- `PCExpander`: the Mikša–Nordström theorem (Thm 3.8) in the case used here (`Frame.mn_no_refutation`).
+- `lemmaG_degree`: for every target and every field, PC degree > (1−2ε)s/(6·d₀·C(k−1,2)). `lemmaG_forcing3` gives degree > s/(72·d₀) for 3-forcing predicates such as maj5 on `Expands` wirings.
+- `pc_hardness_random`, `maj5_pc_hardness_random`: for all but a (128K⁴ + 144MΛ)/n fraction of wirings, PC degree > ⌊n/(72MΛ)⌋. A union bound on variable occurrences replaces the bounded-degree hypothesis.
+- `ResLin` (DAG-like Res(⊕)) with its soundness. Assuming `PangDegreeSize`, `resLin_hardness_random` gives Res(⊕) size ≥ exp(⌊n/(72MΛ)⌋²/(2048n)), and `resLin_certifies_no_key` links refutations to "post y has no lived history".
+
+**The chain.**
+1. **The object.** A 2-stifled predicate: for every pair of positions and either output bit, the other positions can be fixed to force that bit. For k = 5 this is `Forcing3` of `lean/TreeResLin*.lean`; maj5 is an example. The wiring has bounded variable degree and |N(T)| ≥ (k−1−ε)|T| for |T| ≤ s, with ε < 1/2. `Expands` gives this with ε = 1/4.
+2. **Lemma G.** For every target y, Polynomial Calculus over every field (GF(2) included) needs degree > (1−2ε)s/(6·d₀·C(k−1,2)) = Ω(n) to refute the canonical CNF. The proof applies Mikša–Nordström, Thm 3.8 (no excluded clauses; (k−2)-subsets of the scopes as variable groups). The core step was checked exactly: 0 violations on the 59 small clusters where a constant fix exists.
+3. **Pang.** PC degree > D ≥ max(32, 8w) gives Res(⊕) size ≥ exp(D²/(2048n)). Hence size exp(Ω(n)) for DAG-like Res(⊕).
+4. **The learner.** `key_iff_sat` and the native gadget of `lean/NativeGadget.lean` cover any 5-input predicate. Certifying that a public state cannot be forged is therefore exactly refuting this CNF.
+
+**Scope.**
+- **Constants.** The provable constants are tiny: degree > 4·10⁻¹¹·n at k = 5, Δ = 1.5, from the first-moment expansion bound. The bound is exponential only asymptotically. Measured expansion is much better (smallest zero-boundary sets of size 14, 42, 135, 470 at n = 1000–8000), but that is evidence from a greedy search, not a proof.
+- **Small sizes.** Exact PC degrees at n ≤ 30 sit at axiom degree + 1 for every predicate and show nothing at those sizes.
+- **xorAnd.** For xorAnd the lemma stays open. Constant, affine and polynomial repair arguments all have zero boundary on random wirings up to size 200, because chains of constraints share linear variables.
+- **Cost on the one-way side.** All 97,536 five-input 2-stifled predicates correlate with a single input (≥ 1/4). The composition MAJ5∘XOR_r is 2-stifled and (r−1)-resilient, at arity 5r. It is being evaluated as the learner's predicate.
+
 ## A wide tolerance box for the native bridges, with competition kept (checked, `dichotomy/native-robustness/wide-box*/`)
 
 **Question.** How wide can the fabrication box be, all 41 constants of `model/CELL.md` perturbed independently, if the law stays fixed and only design parameters are chosen? The design parameters are gains, caps, dose grids, pulse skew, spacing, the b range and which cells learn.

@@ -1,0 +1,8 @@
+2 3.0 20 median nodes 183 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 25 median nodes 469 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 30 median nodes 1123 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 35 median nodes 3915 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 40 median nodes 9257 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 45 median nodes 45319 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 50 median nodes 151601 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 3.0 55 median nodes 311775 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']

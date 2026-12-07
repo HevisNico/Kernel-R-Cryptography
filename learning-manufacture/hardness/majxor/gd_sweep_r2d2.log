@@ -1,0 +1,8 @@
+2 2.0 20 median nodes 297 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 25 median nodes 769 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 30 median nodes 2021 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 35 median nodes 5955 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 40 median nodes 25029 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 45 median nodes 136119 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 50 median nodes 396849 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
+2 2.0 55 median nodes 1328761 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
