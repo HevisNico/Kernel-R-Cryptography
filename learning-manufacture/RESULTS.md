@@ -216,6 +216,19 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
+
+**Claim.** Every cell of the native gadget behaves as its `Net` counterpart on every (state, lesson) pair that an admissible history presents. Hence the native gadget's key ↔ preimage equivalence holds assuming only the timing between cells (M4).
+
+**Proved in Lean** (no `sorry`; the 42 main theorems use only the standard axioms).
+- `NetMatchOn`, `agreeOn`: M2's agreement on an invariant set.
+- `race_table`, `det_table`, `read_table`: the per-cell pulsed-set table along admissible histories.
+- Native parameters per cell type (dose 3/5, cap 4), each certified for the ±0.3 % box by a `decide +kernel` interval check, with slack 8–25 %.
+- `gadget_M2CellMatchOn` and **`native_keys_iff_preimage_M4On`**.
+- `gadgetCells_not_M2CellMatch`: the unrestricted `M2CellMatch` of the M3 scaffold is false for native cells, because non-admissible orders can make a native detector fire where the `Net` cell stays silent. The restricted form is what the key equivalence needs.
+
+**Remaining.** M4, the timing between cells along admissible histories.
+
 ## Bridge M3: a gadget made only of native cells keeps the key equivalence (Lean: `lean/NativeCells.lean`, `lean/NativeGadget.lean`)
 
 **Claim.** There is a gadget whose cells all have at most 3 ports and threshold 0, or threshold 1 with cap 1. That is exactly the fragment the native cell realises (bridge M2). For Goldreich's function and for every circuit, the gadget keeps the same correspondence between lived histories and preimages as the original gadget.
@@ -236,6 +249,23 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - `M4Coincidence`: timing between cells.
 
 `native_keys_iff_preimage`, the key equivalence for the native network, is proved from these two statements.
+
+## Bridge M2: the native cell realises a discrete lesson system, and the dichotomy applies to it (Lean, `lean-native/NativeLesson*.lean`)
+
+**Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is OWF-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
+
+**Proved in Lean** (no `sorry`; the 39 main theorems use only the standard axioms).
+- `native_lesson_step`, `native_lesson_run` and their uniqueness versions: the step-for-step realisation, with b unchanged along any spaced lesson sequence.
+- `native_final_formula`, `native_owfComplete`, `native_dichotomy`: the two halves for the native cell.
+- `agree`, `nativeRace`: agreement with a one-cell `Net` for θ ≤ 1 at fan-in ≤ 3, including the race cell.
+- `one_dose_cap_fires`: a port that caps in one dose always fires, so cap-1 cells with θ ≥ 2 need a re-design (bridge M3).
+- `t2BoxMargin`, `box_realises_nominal`, `nominal_dichotomy`: every device in the ±0.3 % box realises the same nominal system. The proof is a certified rational interval check over 1152 cases, run by `decide +kernel`.
+- `device_realises_own_system`, `device_dichotomy`: the per-device version, needing only a 1/8000 relative margin.
+
+**Scope.**
+- **Remaining box dependence.** It is only in M1's hypotheses: `BatchConfig` thresholds, rest, the b band, spacing ≥ 24, same-date pulses.
+- **How the boxes compare.** The box in the M1 statement perturbs fewer constants than the 41-constant simulation box of `dichotomy/native-robustness/`. Aligning the two is the next step.
+- **Still open.** Bridges M3 (a fan-in-3 gadget), M4 (timing at depth) and M5 (spacing in long lives) remain.
 
 ## Universality for every deterministic system (Lean: `lean/Universal.lean`)
 
