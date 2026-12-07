@@ -276,6 +276,21 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
+## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
+
+**Question.** Do solvers that reason with parities (CryptoMiniSat with Gauss–Jordan elimination on native XOR clauses, which is Res(⊕)-type reasoning) exploit the linear part of xorAnd on the learner's unsatisfiable instances (m = Δn, random wiring, random output)?
+
+**Measured** (medians of 5, cap 600 s, every solved instance UNSAT).
+- The parity-aware solver is never faster than plain CDCL (CryptoMiniSat, CaDiCaL), and often 10–35× slower at the top of the range. At Δ = 2 and n = 250 it times out on 4 of 5 instances.
+- Times grow as log₂(time) ≈ b·n, with b = 0.056–0.072 for the parity-aware solver and 0.048–0.091 for plain CDCL. The exponential fit beats the polynomial fit everywhere, and the local log–log slope keeps rising.
+- XOR detection on the plain CNF finds no XOR, so it reduces to plain CDCL.
+- **Guess-and-determine** (guess enough variables to linearise every AND, then Gaussian elimination) costs 2^(α·n)·poly, with α ≈ 0.159 / 0.124 / 0.089 for Δ = 1.5 / 2 / 3. This is also a tree-like Res(⊕) refutation of that size.
+
+**Conclusion.**
+- The predicate resists parity reasoning exponentially, but with a small exponent that decreases as Δ grows.
+- Concrete security must be computed against the guess-and-determine exponent, not against 2^n.
+- These are measurements. A Res(⊕) lower bound remains to be proved.
+
 ## Degree-3 algebraic attack on the Goldreich learner: a small-size effect (checked, `hardness/pc-degree/`)
 
 **Question.** Does Polynomial Calculus over GF(2) invert the learner's constraints (xorAnd, m = Δn, public wiring and output) in bounded degree?

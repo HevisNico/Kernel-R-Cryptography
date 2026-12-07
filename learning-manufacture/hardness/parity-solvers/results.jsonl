@@ -1,0 +1,445 @@
+{"cfg": "cms_plain", "n": 40, "delta": 2.0, "seed": 0, "time": 0.011995077133178711, "answer": "UNSAT", "conflicts": 146, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 2.0, "seed": 1, "time": 0.011752843856811523, "answer": "UNSAT", "conflicts": 211, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 2.0, "seed": 2, "time": 0.011696815490722656, "answer": "UNSAT", "conflicts": 149, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 2.0, "seed": 3, "time": 0.012207269668579102, "answer": "UNSAT", "conflicts": 311, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 2.0, "seed": 4, "time": 0.010984659194946289, "answer": "UNSAT", "conflicts": 235, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 2.0, "seed": 0, "time": 0.015572071075439453, "answer": "UNSAT", "conflicts": 767, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 2.0, "seed": 1, "time": 0.014653921127319336, "answer": "UNSAT", "conflicts": 816, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 2.0, "seed": 2, "time": 0.014388084411621094, "answer": "UNSAT", "conflicts": 767, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 2.0, "seed": 3, "time": 0.014620780944824219, "answer": "UNSAT", "conflicts": 665, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 2.0, "seed": 4, "time": 0.014684915542602539, "answer": "UNSAT", "conflicts": 777, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 2.0, "seed": 0, "time": 0.030212879180908203, "answer": "UNSAT", "conflicts": 2636, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 2.0, "seed": 1, "time": 0.01902031898498535, "answer": "UNSAT", "conflicts": 1137, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 2.0, "seed": 2, "time": 0.02267622947692871, "answer": "UNSAT", "conflicts": 1733, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 2.0, "seed": 3, "time": 0.01852583885192871, "answer": "UNSAT", "conflicts": 1159, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 2.0, "seed": 4, "time": 0.03929328918457031, "answer": "UNSAT", "conflicts": 3651, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 2.0, "seed": 0, "time": 0.050398826599121094, "answer": "UNSAT", "conflicts": 3847, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 2.0, "seed": 1, "time": 0.055069923400878906, "answer": "UNSAT", "conflicts": 4760, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 2.0, "seed": 2, "time": 0.044126272201538086, "answer": "UNSAT", "conflicts": 3774, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 2.0, "seed": 3, "time": 0.040075063705444336, "answer": "UNSAT", "conflicts": 3382, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 2.0, "seed": 4, "time": 0.09571242332458496, "answer": "UNSAT", "conflicts": 7899, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 2.0, "seed": 0, "time": 0.07447695732116699, "answer": "UNSAT", "conflicts": 6288, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 2.0, "seed": 1, "time": 0.17559599876403809, "answer": "UNSAT", "conflicts": 13223, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 2.0, "seed": 2, "time": 0.10687017440795898, "answer": "UNSAT", "conflicts": 6458, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 2.0, "seed": 3, "time": 0.1271824836730957, "answer": "UNSAT", "conflicts": 9582, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 2.0, "seed": 4, "time": 0.14899682998657227, "answer": "UNSAT", "conflicts": 11065, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 2.0, "seed": 0, "time": 0.5100531578063965, "answer": "UNSAT", "conflicts": 29853, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 2.0, "seed": 1, "time": 0.256244421005249, "answer": "UNSAT", "conflicts": 17596, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 2.0, "seed": 2, "time": 0.3677189350128174, "answer": "UNSAT", "conflicts": 23768, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 2.0, "seed": 3, "time": 0.24649715423583984, "answer": "UNSAT", "conflicts": 16933, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 2.0, "seed": 4, "time": 0.3349308967590332, "answer": "UNSAT", "conflicts": 22952, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 2.0, "seed": 0, "time": 1.37229585647583, "answer": "UNSAT", "conflicts": 60082, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 2.0, "seed": 1, "time": 0.3736686706542969, "answer": "UNSAT", "conflicts": 24999, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 2.0, "seed": 2, "time": 0.3078734874725342, "answer": "UNSAT", "conflicts": 21059, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 2.0, "seed": 3, "time": 0.7617716789245605, "answer": "UNSAT", "conflicts": 44338, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 2.0, "seed": 4, "time": 0.5615441799163818, "answer": "UNSAT", "conflicts": 33067, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 2.0, "seed": 0, "time": 15.513014078140259, "answer": "UNSAT", "conflicts": 498314, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 2.0, "seed": 1, "time": 2.8517537117004395, "answer": "UNSAT", "conflicts": 118284, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 2.0, "seed": 2, "time": 2.739147901535034, "answer": "UNSAT", "conflicts": 112458, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 2.0, "seed": 3, "time": 4.763926982879639, "answer": "UNSAT", "conflicts": 186146, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 2.0, "seed": 4, "time": 4.413893461227417, "answer": "UNSAT", "conflicts": 163560, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 2.0, "seed": 0, "time": 195.81462502479553, "answer": "UNSAT", "conflicts": 2458064, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 2.0, "seed": 1, "time": 42.61162972450256, "answer": "UNSAT", "conflicts": 825316, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 2.0, "seed": 2, "time": 290.54293513298035, "answer": "UNSAT", "conflicts": 3641597, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 2.0, "seed": 3, "time": 155.97088146209717, "answer": "UNSAT", "conflicts": 2150103, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 2.0, "seed": 4, "time": 180.15845274925232, "answer": "UNSAT", "conflicts": 2344882, "gauss_matrices": 0}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 2.0, "seed": 0, "time": 0.020407438278198242, "answer": "UNSAT", "conflicts": 95, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 2.0, "seed": 1, "time": 0.053214073181152344, "answer": "UNSAT", "conflicts": 87, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 2.0, "seed": 2, "time": 0.043419599533081055, "answer": "UNSAT", "conflicts": 96, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 2.0, "seed": 3, "time": 0.04545712471008301, "answer": "UNSAT", "conflicts": 108, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 2.0, "seed": 4, "time": 0.020731449127197266, "answer": "UNSAT", "conflicts": 133, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 2.0, "seed": 0, "time": 0.054386138916015625, "answer": "UNSAT", "conflicts": 668, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 2.0, "seed": 1, "time": 0.0237274169921875, "answer": "UNSAT", "conflicts": 259, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 2.0, "seed": 2, "time": 0.06293153762817383, "answer": "UNSAT", "conflicts": 369, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 2.0, "seed": 3, "time": 0.0708467960357666, "answer": "UNSAT", "conflicts": 613, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 2.0, "seed": 4, "time": 0.02465343475341797, "answer": "UNSAT", "conflicts": 365, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 2.0, "seed": 0, "time": 0.12276983261108398, "answer": "UNSAT", "conflicts": 1476, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 2.0, "seed": 1, "time": 0.08205056190490723, "answer": "UNSAT", "conflicts": 1155, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 2.0, "seed": 2, "time": 0.11542057991027832, "answer": "UNSAT", "conflicts": 1381, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 2.0, "seed": 3, "time": 0.03303718566894531, "answer": "UNSAT", "conflicts": 706, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 2.0, "seed": 4, "time": 0.035574913024902344, "answer": "UNSAT", "conflicts": 790, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 2.0, "seed": 0, "time": 0.21227312088012695, "answer": "UNSAT", "conflicts": 2744, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 2.0, "seed": 1, "time": 0.239335298538208, "answer": "UNSAT", "conflicts": 3605, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 2.0, "seed": 2, "time": 0.1798865795135498, "answer": "UNSAT", "conflicts": 2822, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 2.0, "seed": 3, "time": 0.265902042388916, "answer": "UNSAT", "conflicts": 4081, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 2.0, "seed": 4, "time": 0.16809487342834473, "answer": "UNSAT", "conflicts": 5418, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 2.0, "seed": 0, "time": 0.4695603847503662, "answer": "UNSAT", "conflicts": 6352, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 2.0, "seed": 1, "time": 0.6921308040618896, "answer": "UNSAT", "conflicts": 9137, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 2.0, "seed": 2, "time": 0.623471736907959, "answer": "UNSAT", "conflicts": 7647, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 2.0, "seed": 3, "time": 0.9418432712554932, "answer": "UNSAT", "conflicts": 12812, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 2.0, "seed": 4, "time": 0.5677015781402588, "answer": "UNSAT", "conflicts": 9934, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 2.0, "seed": 0, "time": 2.6814534664154053, "answer": "UNSAT", "conflicts": 25599, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 2.0, "seed": 1, "time": 3.0259859561920166, "answer": "UNSAT", "conflicts": 26774, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 2.0, "seed": 2, "time": 2.3208587169647217, "answer": "UNSAT", "conflicts": 17526, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 2.0, "seed": 3, "time": 1.817225456237793, "answer": "UNSAT", "conflicts": 14669, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 2.0, "seed": 4, "time": 1.4578649997711182, "answer": "UNSAT", "conflicts": 24102, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 2.0, "seed": 0, "time": 9.410051107406616, "answer": "UNSAT", "conflicts": 58277, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 2.0, "seed": 1, "time": 5.4943718910217285, "answer": "UNSAT", "conflicts": 34545, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 2.0, "seed": 2, "time": 3.7759387493133545, "answer": "UNSAT", "conflicts": 26538, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 2.0, "seed": 3, "time": 10.245291709899902, "answer": "UNSAT", "conflicts": 67316, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 2.0, "seed": 4, "time": 5.782348155975342, "answer": "UNSAT", "conflicts": 37509, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 2.0, "seed": 0, "time": 64.70989775657654, "answer": "UNSAT", "conflicts": 371386, "gauss_matrices": 4}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 2.0, "seed": 1, "time": 43.78226113319397, "answer": "UNSAT", "conflicts": 204231, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 2.0, "seed": 2, "time": 34.148019790649414, "answer": "UNSAT", "conflicts": 166090, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 2.0, "seed": 3, "time": 46.89405918121338, "answer": "UNSAT", "conflicts": 197131, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 2.0, "seed": 4, "time": 29.017487049102783, "answer": "UNSAT", "conflicts": 191734, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 2.0, "seed": 0, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 2.0, "seed": 1, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 2.0, "seed": 2, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 2.0, "seed": 3, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 2.0, "seed": 4, "time": 466.8782787322998, "answer": "UNSAT", "conflicts": 2936582, "gauss_matrices": 12}
+{"cfg": "cadical", "n": 40, "delta": 2.0, "seed": 0, "time": 0.0009207725524902344, "answer": "UNSAT", "conflicts": 199}
+{"cfg": "cadical", "n": 40, "delta": 2.0, "seed": 1, "time": 0.0011262893676757812, "answer": "UNSAT", "conflicts": 258}
+{"cfg": "cadical", "n": 40, "delta": 2.0, "seed": 2, "time": 0.0009429454803466797, "answer": "UNSAT", "conflicts": 213}
+{"cfg": "cadical", "n": 40, "delta": 2.0, "seed": 3, "time": 0.0014045238494873047, "answer": "UNSAT", "conflicts": 304}
+{"cfg": "cadical", "n": 40, "delta": 2.0, "seed": 4, "time": 0.0008208751678466797, "answer": "UNSAT", "conflicts": 205}
+{"cfg": "cadical", "n": 60, "delta": 2.0, "seed": 0, "time": 0.006918191909790039, "answer": "UNSAT", "conflicts": 984}
+{"cfg": "cadical", "n": 60, "delta": 2.0, "seed": 1, "time": 0.0044896602630615234, "answer": "UNSAT", "conflicts": 861}
+{"cfg": "cadical", "n": 60, "delta": 2.0, "seed": 2, "time": 0.004445314407348633, "answer": "UNSAT", "conflicts": 882}
+{"cfg": "cadical", "n": 60, "delta": 2.0, "seed": 3, "time": 0.003332853317260742, "answer": "UNSAT", "conflicts": 673}
+{"cfg": "cadical", "n": 60, "delta": 2.0, "seed": 4, "time": 0.005419015884399414, "answer": "UNSAT", "conflicts": 1015}
+{"cfg": "cadical", "n": 80, "delta": 2.0, "seed": 0, "time": 0.05447077751159668, "answer": "UNSAT", "conflicts": 3843}
+{"cfg": "cadical", "n": 80, "delta": 2.0, "seed": 1, "time": 0.013830900192260742, "answer": "UNSAT", "conflicts": 1823}
+{"cfg": "cadical", "n": 80, "delta": 2.0, "seed": 2, "time": 0.028599023818969727, "answer": "UNSAT", "conflicts": 2243}
+{"cfg": "cadical", "n": 80, "delta": 2.0, "seed": 3, "time": 0.011062383651733398, "answer": "UNSAT", "conflicts": 1064}
+{"cfg": "cadical", "n": 80, "delta": 2.0, "seed": 4, "time": 0.0263974666595459, "answer": "UNSAT", "conflicts": 3502}
+{"cfg": "cadical", "n": 100, "delta": 2.0, "seed": 0, "time": 0.019880294799804688, "answer": "UNSAT", "conflicts": 2535}
+{"cfg": "cadical", "n": 100, "delta": 2.0, "seed": 1, "time": 0.11887478828430176, "answer": "UNSAT", "conflicts": 5438}
+{"cfg": "cadical", "n": 100, "delta": 2.0, "seed": 2, "time": 0.09814810752868652, "answer": "UNSAT", "conflicts": 5849}
+{"cfg": "cadical", "n": 100, "delta": 2.0, "seed": 3, "time": 0.10398554801940918, "answer": "UNSAT", "conflicts": 4111}
+{"cfg": "cadical", "n": 100, "delta": 2.0, "seed": 4, "time": 0.07267212867736816, "answer": "UNSAT", "conflicts": 7763}
+{"cfg": "cadical", "n": 120, "delta": 2.0, "seed": 0, "time": 0.062341928482055664, "answer": "UNSAT", "conflicts": 6334}
+{"cfg": "cadical", "n": 120, "delta": 2.0, "seed": 1, "time": 0.35274839401245117, "answer": "UNSAT", "conflicts": 13163}
+{"cfg": "cadical", "n": 120, "delta": 2.0, "seed": 2, "time": 0.1875476837158203, "answer": "UNSAT", "conflicts": 7065}
+{"cfg": "cadical", "n": 120, "delta": 2.0, "seed": 3, "time": 0.3333592414855957, "answer": "UNSAT", "conflicts": 12329}
+{"cfg": "cadical", "n": 120, "delta": 2.0, "seed": 4, "time": 0.14806532859802246, "answer": "UNSAT", "conflicts": 9165}
+{"cfg": "cadical", "n": 140, "delta": 2.0, "seed": 0, "time": 0.8221526145935059, "answer": "UNSAT", "conflicts": 32329}
+{"cfg": "cadical", "n": 140, "delta": 2.0, "seed": 1, "time": 0.44887709617614746, "answer": "UNSAT", "conflicts": 15774}
+{"cfg": "cadical", "n": 140, "delta": 2.0, "seed": 2, "time": 0.5809535980224609, "answer": "UNSAT", "conflicts": 18779}
+{"cfg": "cadical", "n": 140, "delta": 2.0, "seed": 3, "time": 0.4381568431854248, "answer": "UNSAT", "conflicts": 15661}
+{"cfg": "cadical", "n": 140, "delta": 2.0, "seed": 4, "time": 0.3412158489227295, "answer": "UNSAT", "conflicts": 22098}
+{"cfg": "cadical", "n": 160, "delta": 2.0, "seed": 0, "time": 1.4730515480041504, "answer": "UNSAT", "conflicts": 44213}
+{"cfg": "cadical", "n": 160, "delta": 2.0, "seed": 1, "time": 0.5717442035675049, "answer": "UNSAT", "conflicts": 19397}
+{"cfg": "cadical", "n": 160, "delta": 2.0, "seed": 2, "time": 0.7714328765869141, "answer": "UNSAT", "conflicts": 22370}
+{"cfg": "cadical", "n": 160, "delta": 2.0, "seed": 3, "time": 1.4055006504058838, "answer": "UNSAT", "conflicts": 44581}
+{"cfg": "cadical", "n": 160, "delta": 2.0, "seed": 4, "time": 0.6612567901611328, "answer": "UNSAT", "conflicts": 31617}
+{"cfg": "cadical", "n": 200, "delta": 2.0, "seed": 0, "time": 10.185869216918945, "answer": "UNSAT", "conflicts": 279477}
+{"cfg": "cadical", "n": 200, "delta": 2.0, "seed": 1, "time": 5.811688184738159, "answer": "UNSAT", "conflicts": 142409}
+{"cfg": "cadical", "n": 200, "delta": 2.0, "seed": 2, "time": 6.189464569091797, "answer": "UNSAT", "conflicts": 142208}
+{"cfg": "cadical", "n": 200, "delta": 2.0, "seed": 3, "time": 5.717970848083496, "answer": "UNSAT", "conflicts": 136949}
+{"cfg": "cadical", "n": 200, "delta": 2.0, "seed": 4, "time": 3.968914031982422, "answer": "UNSAT", "conflicts": 167083}
+{"cfg": "cadical", "n": 250, "delta": 2.0, "seed": 0, "time": 154.25412797927856, "answer": "UNSAT", "conflicts": 2235511}
+{"cfg": "cadical", "n": 250, "delta": 2.0, "seed": 1, "time": 36.82003998756409, "answer": "UNSAT", "conflicts": 725177}
+{"cfg": "cadical", "n": 250, "delta": 2.0, "seed": 2, "time": 248.95776343345642, "answer": "UNSAT", "conflicts": 3411214}
+{"cfg": "cadical", "n": 250, "delta": 2.0, "seed": 3, "time": 107.65887498855591, "answer": "UNSAT", "conflicts": 1810152}
+{"cfg": "cadical", "n": 250, "delta": 2.0, "seed": 4, "time": 113.74642872810364, "answer": "UNSAT", "conflicts": 1963788}
+{"cfg": "cms_gj_cnf", "n": 40, "delta": 2.0, "seed": 0, "time": 0.029824018478393555, "answer": "UNSAT", "conflicts": 146, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 40, "delta": 2.0, "seed": 1, "time": 0.0263674259185791, "answer": "UNSAT", "conflicts": 211, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 40, "delta": 2.0, "seed": 2, "time": 0.03028273582458496, "answer": "UNSAT", "conflicts": 149, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 40, "delta": 2.0, "seed": 3, "time": 0.012951374053955078, "answer": "UNSAT", "conflicts": 311, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 40, "delta": 2.0, "seed": 4, "time": 0.011471986770629883, "answer": "UNSAT", "conflicts": 235, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 60, "delta": 2.0, "seed": 0, "time": 0.06123781204223633, "answer": "UNSAT", "conflicts": 767, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 60, "delta": 2.0, "seed": 1, "time": 0.0551760196685791, "answer": "UNSAT", "conflicts": 816, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 60, "delta": 2.0, "seed": 2, "time": 0.0275115966796875, "answer": "UNSAT", "conflicts": 767, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 60, "delta": 2.0, "seed": 3, "time": 0.03753089904785156, "answer": "UNSAT", "conflicts": 665, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 60, "delta": 2.0, "seed": 4, "time": 0.023642539978027344, "answer": "UNSAT", "conflicts": 777, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 80, "delta": 2.0, "seed": 0, "time": 0.06133079528808594, "answer": "UNSAT", "conflicts": 2636, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 80, "delta": 2.0, "seed": 1, "time": 0.061901092529296875, "answer": "UNSAT", "conflicts": 1137, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 80, "delta": 2.0, "seed": 2, "time": 0.07967019081115723, "answer": "UNSAT", "conflicts": 1733, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 80, "delta": 2.0, "seed": 3, "time": 0.042672157287597656, "answer": "UNSAT", "conflicts": 1159, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 80, "delta": 2.0, "seed": 4, "time": 0.04917573928833008, "answer": "UNSAT", "conflicts": 3651, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 100, "delta": 2.0, "seed": 0, "time": 0.16994094848632812, "answer": "UNSAT", "conflicts": 3847, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 100, "delta": 2.0, "seed": 1, "time": 0.18245601654052734, "answer": "UNSAT", "conflicts": 4760, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 100, "delta": 2.0, "seed": 2, "time": 0.10838484764099121, "answer": "UNSAT", "conflicts": 3774, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 100, "delta": 2.0, "seed": 3, "time": 0.14183759689331055, "answer": "UNSAT", "conflicts": 3382, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 100, "delta": 2.0, "seed": 4, "time": 0.12555718421936035, "answer": "UNSAT", "conflicts": 7899, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 120, "delta": 2.0, "seed": 0, "time": 0.25394535064697266, "answer": "UNSAT", "conflicts": 6288, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 120, "delta": 2.0, "seed": 1, "time": 0.3666536808013916, "answer": "UNSAT", "conflicts": 13223, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 120, "delta": 2.0, "seed": 2, "time": 0.18077445030212402, "answer": "UNSAT", "conflicts": 6458, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 120, "delta": 2.0, "seed": 3, "time": 0.4065706729888916, "answer": "UNSAT", "conflicts": 9582, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 120, "delta": 2.0, "seed": 4, "time": 0.31255221366882324, "answer": "UNSAT", "conflicts": 11065, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 140, "delta": 2.0, "seed": 0, "time": 1.1593539714813232, "answer": "UNSAT", "conflicts": 29853, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 140, "delta": 2.0, "seed": 1, "time": 0.8484501838684082, "answer": "UNSAT", "conflicts": 17596, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 140, "delta": 2.0, "seed": 2, "time": 1.0515224933624268, "answer": "UNSAT", "conflicts": 23768, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 140, "delta": 2.0, "seed": 3, "time": 0.8174448013305664, "answer": "UNSAT", "conflicts": 16933, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 140, "delta": 2.0, "seed": 4, "time": 0.5087807178497314, "answer": "UNSAT", "conflicts": 22952, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 160, "delta": 2.0, "seed": 0, "time": 1.5878803730010986, "answer": "UNSAT", "conflicts": 60082, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 160, "delta": 2.0, "seed": 1, "time": 0.8060145378112793, "answer": "UNSAT", "conflicts": 24999, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 160, "delta": 2.0, "seed": 2, "time": 0.5696752071380615, "answer": "UNSAT", "conflicts": 21059, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 160, "delta": 2.0, "seed": 3, "time": 1.267857551574707, "answer": "UNSAT", "conflicts": 44338, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 160, "delta": 2.0, "seed": 4, "time": 0.6592042446136475, "answer": "UNSAT", "conflicts": 33067, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 200, "delta": 2.0, "seed": 0, "time": 17.658347845077515, "answer": "UNSAT", "conflicts": 510782, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 200, "delta": 2.0, "seed": 1, "time": 3.793402910232544, "answer": "UNSAT", "conflicts": 118284, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 200, "delta": 2.0, "seed": 2, "time": 3.9311821460723877, "answer": "UNSAT", "conflicts": 112458, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 200, "delta": 2.0, "seed": 3, "time": 6.16682243347168, "answer": "UNSAT", "conflicts": 176130, "gauss_matrices": 0}
+{"cfg": "cms_gj_cnf", "n": 200, "delta": 2.0, "seed": 4, "time": 4.6095006465911865, "answer": "UNSAT", "conflicts": 166309, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 3.0, "seed": 0, "time": 0.015458106994628906, "answer": "UNSAT", "conflicts": 202, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 3.0, "seed": 1, "time": 0.011896848678588867, "answer": "UNSAT", "conflicts": 160, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 3.0, "seed": 2, "time": 0.01184988021850586, "answer": "UNSAT", "conflicts": 116, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 3.0, "seed": 3, "time": 0.02172064781188965, "answer": "UNSAT", "conflicts": 121, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 3.0, "seed": 4, "time": 0.012597322463989258, "answer": "UNSAT", "conflicts": 107, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 3.0, "seed": 0, "time": 0.024318218231201172, "answer": "UNSAT", "conflicts": 282, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 3.0, "seed": 1, "time": 0.030596017837524414, "answer": "UNSAT", "conflicts": 380, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 3.0, "seed": 2, "time": 0.02695608139038086, "answer": "UNSAT", "conflicts": 309, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 3.0, "seed": 3, "time": 0.013542890548706055, "answer": "UNSAT", "conflicts": 385, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 3.0, "seed": 4, "time": 0.014940738677978516, "answer": "UNSAT", "conflicts": 390, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 3.0, "seed": 0, "time": 0.022380352020263672, "answer": "UNSAT", "conflicts": 861, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 3.0, "seed": 1, "time": 0.01647472381591797, "answer": "UNSAT", "conflicts": 734, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 3.0, "seed": 2, "time": 0.03157377243041992, "answer": "UNSAT", "conflicts": 1091, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 3.0, "seed": 3, "time": 0.03140115737915039, "answer": "UNSAT", "conflicts": 1353, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 3.0, "seed": 4, "time": 0.01839613914489746, "answer": "UNSAT", "conflicts": 959, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 3.0, "seed": 0, "time": 0.04277920722961426, "answer": "UNSAT", "conflicts": 2629, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 3.0, "seed": 1, "time": 0.03620624542236328, "answer": "UNSAT", "conflicts": 2768, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 3.0, "seed": 2, "time": 0.04690122604370117, "answer": "UNSAT", "conflicts": 2723, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 3.0, "seed": 3, "time": 0.02996659278869629, "answer": "UNSAT", "conflicts": 2093, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 3.0, "seed": 4, "time": 0.03578782081604004, "answer": "UNSAT", "conflicts": 2703, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 3.0, "seed": 0, "time": 0.06903910636901855, "answer": "UNSAT", "conflicts": 2550, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 3.0, "seed": 1, "time": 0.054976463317871094, "answer": "UNSAT", "conflicts": 1807, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 3.0, "seed": 2, "time": 0.04077577590942383, "answer": "UNSAT", "conflicts": 2959, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 3.0, "seed": 3, "time": 0.10295701026916504, "answer": "UNSAT", "conflicts": 7554, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 3.0, "seed": 4, "time": 0.03831934928894043, "answer": "UNSAT", "conflicts": 2749, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 3.0, "seed": 0, "time": 0.10063910484313965, "answer": "UNSAT", "conflicts": 7522, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 3.0, "seed": 1, "time": 0.10024333000183105, "answer": "UNSAT", "conflicts": 4487, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 3.0, "seed": 2, "time": 0.08365035057067871, "answer": "UNSAT", "conflicts": 6241, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 3.0, "seed": 3, "time": 0.09509539604187012, "answer": "UNSAT", "conflicts": 4744, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 3.0, "seed": 4, "time": 0.1165628433227539, "answer": "UNSAT", "conflicts": 8177, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 3.0, "seed": 0, "time": 0.33782172203063965, "answer": "UNSAT", "conflicts": 15247, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 3.0, "seed": 1, "time": 0.2849140167236328, "answer": "UNSAT", "conflicts": 13231, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 3.0, "seed": 2, "time": 0.2308025360107422, "answer": "UNSAT", "conflicts": 12041, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 3.0, "seed": 3, "time": 0.14616966247558594, "answer": "UNSAT", "conflicts": 7562, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 3.0, "seed": 4, "time": 0.21654605865478516, "answer": "UNSAT", "conflicts": 13858, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 3.0, "seed": 0, "time": 1.1567299365997314, "answer": "UNSAT", "conflicts": 40989, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 3.0, "seed": 1, "time": 1.435276746749878, "answer": "UNSAT", "conflicts": 44861, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 3.0, "seed": 2, "time": 0.898155927658081, "answer": "UNSAT", "conflicts": 40252, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 3.0, "seed": 3, "time": 1.2042336463928223, "answer": "UNSAT", "conflicts": 42661, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 3.0, "seed": 4, "time": 0.6190927028656006, "answer": "UNSAT", "conflicts": 33989, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 3.0, "seed": 0, "time": 4.521690368652344, "answer": "UNSAT", "conflicts": 129411, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 3.0, "seed": 1, "time": 8.588442087173462, "answer": "UNSAT", "conflicts": 231793, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 3.0, "seed": 2, "time": 6.798248291015625, "answer": "UNSAT", "conflicts": 155344, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 3.0, "seed": 3, "time": 14.568399429321289, "answer": "UNSAT", "conflicts": 355592, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 250, "delta": 3.0, "seed": 4, "time": 8.486809730529785, "answer": "UNSAT", "conflicts": 240273, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 300, "delta": 3.0, "seed": 0, "time": 63.471810817718506, "answer": "UNSAT", "conflicts": 924802, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 300, "delta": 3.0, "seed": 1, "time": 121.19528222084045, "answer": "UNSAT", "conflicts": 1702227, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 300, "delta": 3.0, "seed": 2, "time": 52.8374879360199, "answer": "UNSAT", "conflicts": 816957, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 300, "delta": 3.0, "seed": 3, "time": 42.21473455429077, "answer": "UNSAT", "conflicts": 674997, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 300, "delta": 3.0, "seed": 4, "time": 34.723349809646606, "answer": "UNSAT", "conflicts": 617202, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 400, "delta": 3.0, "seed": 0, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 400, "delta": 3.0, "seed": 1, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 400, "delta": 3.0, "seed": 2, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 400, "delta": 3.0, "seed": 3, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 400, "delta": 3.0, "seed": 4, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 3.0, "seed": 0, "time": 0.17978811264038086, "answer": "UNSAT", "conflicts": 81, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 3.0, "seed": 1, "time": 0.1915891170501709, "answer": "UNSAT", "conflicts": 61, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 3.0, "seed": 2, "time": 0.15579533576965332, "answer": "UNSAT", "conflicts": 49, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 3.0, "seed": 3, "time": 0.10161352157592773, "answer": "UNSAT", "conflicts": 46, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 3.0, "seed": 4, "time": 0.0779871940612793, "answer": "UNSAT", "conflicts": 48, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 3.0, "seed": 0, "time": 0.16266775131225586, "answer": "UNSAT", "conflicts": 81, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 3.0, "seed": 1, "time": 0.16911530494689941, "answer": "UNSAT", "conflicts": 157, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 3.0, "seed": 2, "time": 0.14371919631958008, "answer": "UNSAT", "conflicts": 128, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 3.0, "seed": 3, "time": 0.17645597457885742, "answer": "UNSAT", "conflicts": 181, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 3.0, "seed": 4, "time": 0.05613064765930176, "answer": "UNSAT", "conflicts": 182, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 3.0, "seed": 0, "time": 0.18993115425109863, "answer": "UNSAT", "conflicts": 325, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 3.0, "seed": 1, "time": 0.1907823085784912, "answer": "UNSAT", "conflicts": 231, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 3.0, "seed": 2, "time": 0.27134132385253906, "answer": "UNSAT", "conflicts": 585, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 3.0, "seed": 3, "time": 0.2988920211791992, "answer": "UNSAT", "conflicts": 960, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 3.0, "seed": 4, "time": 0.0798797607421875, "answer": "UNSAT", "conflicts": 312, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 3.0, "seed": 0, "time": 0.6308183670043945, "answer": "UNSAT", "conflicts": 1627, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 3.0, "seed": 1, "time": 0.7069923877716064, "answer": "UNSAT", "conflicts": 1727, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 3.0, "seed": 2, "time": 0.732032299041748, "answer": "UNSAT", "conflicts": 1687, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 3.0, "seed": 3, "time": 0.45724034309387207, "answer": "UNSAT", "conflicts": 925, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 3.0, "seed": 4, "time": 0.20854926109313965, "answer": "UNSAT", "conflicts": 948, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 3.0, "seed": 0, "time": 0.8915238380432129, "answer": "UNSAT", "conflicts": 1673, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 3.0, "seed": 1, "time": 1.8570318222045898, "answer": "UNSAT", "conflicts": 4020, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 3.0, "seed": 2, "time": 2.102360725402832, "answer": "UNSAT", "conflicts": 5066, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 3.0, "seed": 3, "time": 1.8620822429656982, "answer": "UNSAT", "conflicts": 3958, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 3.0, "seed": 4, "time": 1.170478343963623, "answer": "UNSAT", "conflicts": 3722, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 3.0, "seed": 0, "time": 3.262885808944702, "answer": "UNSAT", "conflicts": 6351, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 3.0, "seed": 1, "time": 2.216481924057007, "answer": "UNSAT", "conflicts": 3555, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 3.0, "seed": 2, "time": 3.4071242809295654, "answer": "UNSAT", "conflicts": 5918, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 3.0, "seed": 3, "time": 0.8649916648864746, "answer": "UNSAT", "conflicts": 1329, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 3.0, "seed": 4, "time": 2.4954311847686768, "answer": "UNSAT", "conflicts": 5816, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 3.0, "seed": 0, "time": 8.620222330093384, "answer": "UNSAT", "conflicts": 10760, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 3.0, "seed": 1, "time": 11.240492820739746, "answer": "UNSAT", "conflicts": 14821, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 3.0, "seed": 2, "time": 9.29918909072876, "answer": "UNSAT", "conflicts": 12085, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 3.0, "seed": 3, "time": 10.934346914291382, "answer": "UNSAT", "conflicts": 14001, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 3.0, "seed": 4, "time": 3.958691358566284, "answer": "UNSAT", "conflicts": 11855, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 3.0, "seed": 0, "time": 35.005589962005615, "answer": "UNSAT", "conflicts": 28440, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 3.0, "seed": 1, "time": 56.774113178253174, "answer": "UNSAT", "conflicts": 50182, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 3.0, "seed": 2, "time": 56.261768102645874, "answer": "UNSAT", "conflicts": 50582, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 3.0, "seed": 3, "time": 46.56169605255127, "answer": "UNSAT", "conflicts": 37600, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 3.0, "seed": 4, "time": 23.520967721939087, "answer": "UNSAT", "conflicts": 30696, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 3.0, "seed": 0, "time": 190.9990758895874, "answer": "UNSAT", "conflicts": 115277, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 3.0, "seed": 1, "time": 305.866418838501, "answer": "UNSAT", "conflicts": 161258, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 3.0, "seed": 2, "time": 296.44257044792175, "answer": "UNSAT", "conflicts": 157127, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 3.0, "seed": 3, "time": 558.8241426944733, "answer": "UNSAT", "conflicts": 500422, "gauss_matrices": 5}
+{"cfg": "cms_gj_xor", "n": 250, "delta": 3.0, "seed": 4, "time": 297.22012162208557, "answer": "UNSAT", "conflicts": 241397, "gauss_matrices": 3}
+{"cfg": "cadical", "n": 40, "delta": 3.0, "seed": 0, "time": 0.0009655952453613281, "answer": "UNSAT", "conflicts": 185}
+{"cfg": "cadical", "n": 40, "delta": 3.0, "seed": 1, "time": 0.0009734630584716797, "answer": "UNSAT", "conflicts": 216}
+{"cfg": "cadical", "n": 40, "delta": 3.0, "seed": 2, "time": 0.0006628036499023438, "answer": "UNSAT", "conflicts": 115}
+{"cfg": "cadical", "n": 40, "delta": 3.0, "seed": 3, "time": 0.0008623600006103516, "answer": "UNSAT", "conflicts": 163}
+{"cfg": "cadical", "n": 40, "delta": 3.0, "seed": 4, "time": 0.00047707557678222656, "answer": "UNSAT", "conflicts": 122}
+{"cfg": "cadical", "n": 60, "delta": 3.0, "seed": 0, "time": 0.0018138885498046875, "answer": "UNSAT", "conflicts": 349}
+{"cfg": "cadical", "n": 60, "delta": 3.0, "seed": 1, "time": 0.0031778812408447266, "answer": "UNSAT", "conflicts": 527}
+{"cfg": "cadical", "n": 60, "delta": 3.0, "seed": 2, "time": 0.01517796516418457, "answer": "UNSAT", "conflicts": 543}
+{"cfg": "cadical", "n": 60, "delta": 3.0, "seed": 3, "time": 0.02646660804748535, "answer": "UNSAT", "conflicts": 616}
+{"cfg": "cadical", "n": 60, "delta": 3.0, "seed": 4, "time": 0.002399921417236328, "answer": "UNSAT", "conflicts": 529}
+{"cfg": "cadical", "n": 80, "delta": 3.0, "seed": 0, "time": 0.027468442916870117, "answer": "UNSAT", "conflicts": 1098}
+{"cfg": "cadical", "n": 80, "delta": 3.0, "seed": 1, "time": 0.014328241348266602, "answer": "UNSAT", "conflicts": 883}
+{"cfg": "cadical", "n": 80, "delta": 3.0, "seed": 2, "time": 0.04784536361694336, "answer": "UNSAT", "conflicts": 1125}
+{"cfg": "cadical", "n": 80, "delta": 3.0, "seed": 3, "time": 0.05536293983459473, "answer": "UNSAT", "conflicts": 1427}
+{"cfg": "cadical", "n": 80, "delta": 3.0, "seed": 4, "time": 0.016759157180786133, "answer": "UNSAT", "conflicts": 1259}
+{"cfg": "cadical", "n": 100, "delta": 3.0, "seed": 0, "time": 0.24292755126953125, "answer": "UNSAT", "conflicts": 3447}
+{"cfg": "cadical", "n": 100, "delta": 3.0, "seed": 1, "time": 0.17558670043945312, "answer": "UNSAT", "conflicts": 2623}
+{"cfg": "cadical", "n": 100, "delta": 3.0, "seed": 2, "time": 0.2571854591369629, "answer": "UNSAT", "conflicts": 3914}
+{"cfg": "cadical", "n": 100, "delta": 3.0, "seed": 3, "time": 0.30947017669677734, "answer": "UNSAT", "conflicts": 5012}
+{"cfg": "cadical", "n": 100, "delta": 3.0, "seed": 4, "time": 0.06891870498657227, "answer": "UNSAT", "conflicts": 2750}
+{"cfg": "cadical", "n": 120, "delta": 3.0, "seed": 0, "time": 0.2937641143798828, "answer": "UNSAT", "conflicts": 3084}
+{"cfg": "cadical", "n": 120, "delta": 3.0, "seed": 1, "time": 0.15520977973937988, "answer": "UNSAT", "conflicts": 2693}
+{"cfg": "cadical", "n": 120, "delta": 3.0, "seed": 2, "time": 0.30545735359191895, "answer": "UNSAT", "conflicts": 3548}
+{"cfg": "cadical", "n": 120, "delta": 3.0, "seed": 3, "time": 0.3836092948913574, "answer": "UNSAT", "conflicts": 5225}
+{"cfg": "cadical", "n": 120, "delta": 3.0, "seed": 4, "time": 0.16695761680603027, "answer": "UNSAT", "conflicts": 5401}
+{"cfg": "cadical", "n": 140, "delta": 3.0, "seed": 0, "time": 0.5620357990264893, "answer": "UNSAT", "conflicts": 6442}
+{"cfg": "cadical", "n": 140, "delta": 3.0, "seed": 1, "time": 0.44866371154785156, "answer": "UNSAT", "conflicts": 5396}
+{"cfg": "cadical", "n": 140, "delta": 3.0, "seed": 2, "time": 0.7174482345581055, "answer": "UNSAT", "conflicts": 8359}
+{"cfg": "cadical", "n": 140, "delta": 3.0, "seed": 3, "time": 0.44953179359436035, "answer": "UNSAT", "conflicts": 5118}
+{"cfg": "cadical", "n": 140, "delta": 3.0, "seed": 4, "time": 0.20675086975097656, "answer": "UNSAT", "conflicts": 8641}
+{"cfg": "cadical", "n": 160, "delta": 3.0, "seed": 0, "time": 1.389620304107666, "answer": "UNSAT", "conflicts": 11540}
+{"cfg": "cadical", "n": 160, "delta": 3.0, "seed": 1, "time": 1.411217212677002, "answer": "UNSAT", "conflicts": 11536}
+{"cfg": "cadical", "n": 160, "delta": 3.0, "seed": 2, "time": 1.5191023349761963, "answer": "UNSAT", "conflicts": 12406}
+{"cfg": "cadical", "n": 160, "delta": 3.0, "seed": 3, "time": 0.7690026760101318, "answer": "UNSAT", "conflicts": 8200}
+{"cfg": "cadical", "n": 160, "delta": 3.0, "seed": 4, "time": 0.5693657398223877, "answer": "UNSAT", "conflicts": 12245}
+{"cfg": "cadical", "n": 200, "delta": 3.0, "seed": 0, "time": 5.314476251602173, "answer": "UNSAT", "conflicts": 36167}
+{"cfg": "cadical", "n": 200, "delta": 3.0, "seed": 1, "time": 4.669896602630615, "answer": "UNSAT", "conflicts": 31269}
+{"cfg": "cadical", "n": 200, "delta": 3.0, "seed": 2, "time": 5.023774862289429, "answer": "UNSAT", "conflicts": 33781}
+{"cfg": "cadical", "n": 200, "delta": 3.0, "seed": 3, "time": 5.6347925662994385, "answer": "UNSAT", "conflicts": 40217}
+{"cfg": "cadical", "n": 200, "delta": 3.0, "seed": 4, "time": 1.195420503616333, "answer": "UNSAT", "conflicts": 25384}
+{"cfg": "cadical", "n": 250, "delta": 3.0, "seed": 0, "time": 17.633384227752686, "answer": "UNSAT", "conflicts": 101335}
+{"cfg": "cadical", "n": 250, "delta": 3.0, "seed": 1, "time": 28.2927668094635, "answer": "UNSAT", "conflicts": 158013}
+{"cfg": "cadical", "n": 250, "delta": 3.0, "seed": 2, "time": 22.78661823272705, "answer": "UNSAT", "conflicts": 127439}
+{"cfg": "cadical", "n": 250, "delta": 3.0, "seed": 3, "time": 32.481778621673584, "answer": "UNSAT", "conflicts": 183710}
+{"cfg": "cadical", "n": 250, "delta": 3.0, "seed": 4, "time": 22.81569790840149, "answer": "UNSAT", "conflicts": 254701}
+{"cfg": "cadical", "n": 300, "delta": 3.0, "seed": 0, "time": 163.3301146030426, "answer": "UNSAT", "conflicts": 778997}
+{"cfg": "cadical", "n": 300, "delta": 3.0, "seed": 1, "time": 167.62660121917725, "answer": "UNSAT", "conflicts": 748937}
+{"cfg": "cadical", "n": 300, "delta": 3.0, "seed": 2, "time": 161.6568443775177, "answer": "UNSAT", "conflicts": 728613}
+{"cfg": "cadical", "n": 300, "delta": 3.0, "seed": 3, "time": 152.18734216690063, "answer": "UNSAT", "conflicts": 681329}
+{"cfg": "cadical", "n": 300, "delta": 3.0, "seed": 4, "time": 35.605966567993164, "answer": "UNSAT", "conflicts": 566260}
+{"cfg": "cms_plain", "n": 40, "delta": 1.5, "seed": 0, "time": 0.08548688888549805, "answer": "UNSAT", "conflicts": 282, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 1.5, "seed": 1, "time": 0.020582199096679688, "answer": "UNSAT", "conflicts": 343, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 1.5, "seed": 2, "time": 0.07414865493774414, "answer": "UNSAT", "conflicts": 372, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 1.5, "seed": 3, "time": 0.06907367706298828, "answer": "UNSAT", "conflicts": 247, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 40, "delta": 1.5, "seed": 4, "time": 0.02187061309814453, "answer": "UNSAT", "conflicts": 232, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 1.5, "seed": 0, "time": 0.05876469612121582, "answer": "UNSAT", "conflicts": 428, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 1.5, "seed": 1, "time": 0.07085585594177246, "answer": "UNSAT", "conflicts": 841, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 1.5, "seed": 2, "time": 0.07791018486022949, "answer": "UNSAT", "conflicts": 966, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 1.5, "seed": 3, "time": 0.12617278099060059, "answer": "UNSAT", "conflicts": 2397, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 60, "delta": 1.5, "seed": 4, "time": 0.06034111976623535, "answer": "UNSAT", "conflicts": 904, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 1.5, "seed": 0, "time": 0.17187166213989258, "answer": "UNSAT", "conflicts": 1897, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 1.5, "seed": 1, "time": 0.24499869346618652, "answer": "UNSAT", "conflicts": 3822, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 1.5, "seed": 2, "time": 0.24499130249023438, "answer": "UNSAT", "conflicts": 4011, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 1.5, "seed": 3, "time": 0.43369245529174805, "answer": "UNSAT", "conflicts": 7329, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 80, "delta": 1.5, "seed": 4, "time": 0.1593637466430664, "answer": "UNSAT", "conflicts": 3378, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 1.5, "seed": 0, "time": 0.5527091026306152, "answer": "UNSAT", "conflicts": 8913, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 1.5, "seed": 1, "time": 0.6857707500457764, "answer": "UNSAT", "conflicts": 9116, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 1.5, "seed": 2, "time": 0.5573525428771973, "answer": "UNSAT", "conflicts": 9355, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 1.5, "seed": 3, "time": 0.3985469341278076, "answer": "UNSAT", "conflicts": 7187, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 100, "delta": 1.5, "seed": 4, "time": 0.363253116607666, "answer": "UNSAT", "conflicts": 9772, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 1.5, "seed": 0, "time": 1.4327898025512695, "answer": "UNSAT", "conflicts": 18628, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 1.5, "seed": 1, "time": 1.0539441108703613, "answer": "UNSAT", "conflicts": 13761, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 1.5, "seed": 2, "time": 2.5784220695495605, "answer": "UNSAT", "conflicts": 36074, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 1.5, "seed": 3, "time": 2.938387393951416, "answer": "UNSAT", "conflicts": 43378, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 120, "delta": 1.5, "seed": 4, "time": 1.7222957611083984, "answer": "UNSAT", "conflicts": 34960, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 1.5, "seed": 0, "time": 5.433252811431885, "answer": "UNSAT", "conflicts": 75443, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 1.5, "seed": 1, "time": 2.477579355239868, "answer": "UNSAT", "conflicts": 32432, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 1.5, "seed": 2, "time": 4.513199806213379, "answer": "UNSAT", "conflicts": 54823, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 1.5, "seed": 3, "time": 1.8130295276641846, "answer": "UNSAT", "conflicts": 22645, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 140, "delta": 1.5, "seed": 4, "time": 2.7116591930389404, "answer": "UNSAT", "conflicts": 43808, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 1.5, "seed": 0, "time": 20.983970403671265, "answer": "UNSAT", "conflicts": 153956, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 1.5, "seed": 1, "time": 6.114229917526245, "answer": "UNSAT", "conflicts": 53728, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 1.5, "seed": 2, "time": 26.06108331680298, "answer": "UNSAT", "conflicts": 228537, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 1.5, "seed": 3, "time": 22.769685745239258, "answer": "UNSAT", "conflicts": 170888, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 160, "delta": 1.5, "seed": 4, "time": 18.54107427597046, "answer": "UNSAT", "conflicts": 160542, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 1.5, "seed": 0, "time": 90.47388672828674, "answer": "UNSAT", "conflicts": 410143, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 1.5, "seed": 1, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 200, "delta": 1.5, "seed": 2, "time": 366.0872187614441, "answer": "UNSAT", "conflicts": 1262342, "gauss_matrices": 0}
+{"cfg": "cms_plain", "n": 200, "delta": 1.5, "seed": 3, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_plain", "n": 200, "delta": 1.5, "seed": 4, "time": 543.9062056541443, "answer": "UNSAT", "conflicts": 1824068, "gauss_matrices": 0}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 1.5, "seed": 0, "time": 0.16396808624267578, "answer": "UNSAT", "conflicts": 153, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 1.5, "seed": 1, "time": 0.13666224479675293, "answer": "UNSAT", "conflicts": 112, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 1.5, "seed": 2, "time": 0.17781734466552734, "answer": "UNSAT", "conflicts": 168, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 1.5, "seed": 3, "time": 0.1601426601409912, "answer": "UNSAT", "conflicts": 196, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 40, "delta": 1.5, "seed": 4, "time": 0.06330537796020508, "answer": "UNSAT", "conflicts": 164, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 1.5, "seed": 0, "time": 0.22849798202514648, "answer": "UNSAT", "conflicts": 399, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 1.5, "seed": 1, "time": 0.21610641479492188, "answer": "UNSAT", "conflicts": 491, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 1.5, "seed": 2, "time": 0.20839142799377441, "answer": "UNSAT", "conflicts": 523, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 1.5, "seed": 3, "time": 0.259624719619751, "answer": "UNSAT", "conflicts": 850, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 60, "delta": 1.5, "seed": 4, "time": 0.08344388008117676, "answer": "UNSAT", "conflicts": 436, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 1.5, "seed": 0, "time": 0.3453817367553711, "answer": "UNSAT", "conflicts": 1422, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 1.5, "seed": 1, "time": 0.23813700675964355, "answer": "UNSAT", "conflicts": 2394, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 1.5, "seed": 2, "time": 0.41127538681030273, "answer": "UNSAT", "conflicts": 3504, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 1.5, "seed": 3, "time": 0.46709394454956055, "answer": "UNSAT", "conflicts": 4736, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 80, "delta": 1.5, "seed": 4, "time": 0.20363926887512207, "answer": "UNSAT", "conflicts": 3674, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 1.5, "seed": 0, "time": 1.1470355987548828, "answer": "UNSAT", "conflicts": 9758, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 1.5, "seed": 1, "time": 1.0943357944488525, "answer": "UNSAT", "conflicts": 8181, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 1.5, "seed": 2, "time": 0.9701104164123535, "answer": "UNSAT", "conflicts": 6804, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 1.5, "seed": 3, "time": 0.9004538059234619, "answer": "UNSAT", "conflicts": 6677, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 100, "delta": 1.5, "seed": 4, "time": 0.3281424045562744, "answer": "UNSAT", "conflicts": 12231, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 1.5, "seed": 0, "time": 2.4302473068237305, "answer": "UNSAT", "conflicts": 17761, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 1.5, "seed": 1, "time": 1.7269134521484375, "answer": "UNSAT", "conflicts": 11944, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 1.5, "seed": 2, "time": 5.232056379318237, "answer": "UNSAT", "conflicts": 36475, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 1.5, "seed": 3, "time": 5.31734299659729, "answer": "UNSAT", "conflicts": 38285, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 120, "delta": 1.5, "seed": 4, "time": 3.520380735397339, "answer": "UNSAT", "conflicts": 27773, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 1.5, "seed": 0, "time": 13.473206758499146, "answer": "UNSAT", "conflicts": 87809, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 1.5, "seed": 1, "time": 6.652205228805542, "answer": "UNSAT", "conflicts": 30530, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 1.5, "seed": 2, "time": 13.162694692611694, "answer": "UNSAT", "conflicts": 78436, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 1.5, "seed": 3, "time": 4.497862339019775, "answer": "UNSAT", "conflicts": 26247, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 140, "delta": 1.5, "seed": 4, "time": 8.015526294708252, "answer": "UNSAT", "conflicts": 53730, "gauss_matrices": 1}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 1.5, "seed": 0, "time": 57.00043535232544, "answer": "UNSAT", "conflicts": 241394, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 1.5, "seed": 1, "time": 12.168262958526611, "answer": "UNSAT", "conflicts": 65607, "gauss_matrices": 2}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 1.5, "seed": 2, "time": 61.14302635192871, "answer": "UNSAT", "conflicts": 312737, "gauss_matrices": 4}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 1.5, "seed": 3, "time": 47.12414622306824, "answer": "UNSAT", "conflicts": 195215, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 160, "delta": 1.5, "seed": 4, "time": 42.84832406044006, "answer": "UNSAT", "conflicts": 183252, "gauss_matrices": 3}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 1.5, "seed": 0, "time": 191.0028431415558, "answer": "UNSAT", "conflicts": 567585, "gauss_matrices": 5}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 1.5, "seed": 1, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 1.5, "seed": 2, "time": 442.26652097702026, "answer": "UNSAT", "conflicts": 1227048, "gauss_matrices": 7}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 1.5, "seed": 3, "time": 630.0, "answer": "TIMEOUT", "conflicts": null}
+{"cfg": "cms_gj_xor", "n": 200, "delta": 1.5, "seed": 4, "time": 510.2627718448639, "answer": "UNSAT", "conflicts": 2364816, "gauss_matrices": 10}
+{"cfg": "cadical", "n": 40, "delta": 1.5, "seed": 0, "time": 0.0010418891906738281, "answer": "UNSAT", "conflicts": 255}
+{"cfg": "cadical", "n": 40, "delta": 1.5, "seed": 1, "time": 0.0025441646575927734, "answer": "UNSAT", "conflicts": 449}
+{"cfg": "cadical", "n": 40, "delta": 1.5, "seed": 2, "time": 0.001794576644897461, "answer": "UNSAT", "conflicts": 462}
+{"cfg": "cadical", "n": 40, "delta": 1.5, "seed": 3, "time": 0.0012946128845214844, "answer": "UNSAT", "conflicts": 269}
+{"cfg": "cadical", "n": 40, "delta": 1.5, "seed": 4, "time": 0.0009491443634033203, "answer": "UNSAT", "conflicts": 237}
+{"cfg": "cadical", "n": 60, "delta": 1.5, "seed": 0, "time": 0.012229442596435547, "answer": "UNSAT", "conflicts": 757}
+{"cfg": "cadical", "n": 60, "delta": 1.5, "seed": 1, "time": 0.014386177062988281, "answer": "UNSAT", "conflicts": 849}
+{"cfg": "cadical", "n": 60, "delta": 1.5, "seed": 2, "time": 0.02657461166381836, "answer": "UNSAT", "conflicts": 2049}
+{"cfg": "cadical", "n": 60, "delta": 1.5, "seed": 3, "time": 0.0471501350402832, "answer": "UNSAT", "conflicts": 1880}
+{"cfg": "cadical", "n": 60, "delta": 1.5, "seed": 4, "time": 0.01006174087524414, "answer": "UNSAT", "conflicts": 1352}
+{"cfg": "cadical", "n": 80, "delta": 1.5, "seed": 0, "time": 0.07354283332824707, "answer": "UNSAT", "conflicts": 1833}
+{"cfg": "cadical", "n": 80, "delta": 1.5, "seed": 1, "time": 0.17218637466430664, "answer": "UNSAT", "conflicts": 4476}
+{"cfg": "cadical", "n": 80, "delta": 1.5, "seed": 2, "time": 0.19618964195251465, "answer": "UNSAT", "conflicts": 3802}
+{"cfg": "cadical", "n": 80, "delta": 1.5, "seed": 3, "time": 0.1641089916229248, "answer": "UNSAT", "conflicts": 4913}
+{"cfg": "cadical", "n": 80, "delta": 1.5, "seed": 4, "time": 0.05991935729980469, "answer": "UNSAT", "conflicts": 2782}
+{"cfg": "cadical", "n": 100, "delta": 1.5, "seed": 0, "time": 0.3461132049560547, "answer": "UNSAT", "conflicts": 7114}
+{"cfg": "cadical", "n": 100, "delta": 1.5, "seed": 1, "time": 0.3489110469818115, "answer": "UNSAT", "conflicts": 7281}
+{"cfg": "cadical", "n": 100, "delta": 1.5, "seed": 2, "time": 0.3624691963195801, "answer": "UNSAT", "conflicts": 5864}
+{"cfg": "cadical", "n": 100, "delta": 1.5, "seed": 3, "time": 0.369966983795166, "answer": "UNSAT", "conflicts": 7456}
+{"cfg": "cadical", "n": 100, "delta": 1.5, "seed": 4, "time": 0.26711058616638184, "answer": "UNSAT", "conflicts": 9900}
+{"cfg": "cadical", "n": 120, "delta": 1.5, "seed": 0, "time": 1.0378773212432861, "answer": "UNSAT", "conflicts": 19775}
+{"cfg": "cadical", "n": 120, "delta": 1.5, "seed": 1, "time": 1.1700446605682373, "answer": "UNSAT", "conflicts": 14847}
+{"cfg": "cadical", "n": 120, "delta": 1.5, "seed": 2, "time": 1.9300463199615479, "answer": "UNSAT", "conflicts": 30927}
+{"cfg": "cadical", "n": 120, "delta": 1.5, "seed": 3, "time": 1.7461986541748047, "answer": "UNSAT", "conflicts": 33488}
+{"cfg": "cadical", "n": 120, "delta": 1.5, "seed": 4, "time": 0.769500732421875, "answer": "UNSAT", "conflicts": 22007}
+{"cfg": "cadical", "n": 140, "delta": 1.5, "seed": 0, "time": 4.587209939956665, "answer": "UNSAT", "conflicts": 74024}
+{"cfg": "cadical", "n": 140, "delta": 1.5, "seed": 1, "time": 2.3491945266723633, "answer": "UNSAT", "conflicts": 28728}
+{"cfg": "cadical", "n": 140, "delta": 1.5, "seed": 2, "time": 4.344627618789673, "answer": "UNSAT", "conflicts": 56826}
+{"cfg": "cadical", "n": 140, "delta": 1.5, "seed": 3, "time": 1.9818120002746582, "answer": "UNSAT", "conflicts": 26712}
+{"cfg": "cadical", "n": 140, "delta": 1.5, "seed": 4, "time": 2.393932819366455, "answer": "UNSAT", "conflicts": 46057}
+{"cfg": "cadical", "n": 160, "delta": 1.5, "seed": 0, "time": 18.919902563095093, "answer": "UNSAT", "conflicts": 139390}
+{"cfg": "cadical", "n": 160, "delta": 1.5, "seed": 1, "time": 5.177948474884033, "answer": "UNSAT", "conflicts": 58717}
+{"cfg": "cadical", "n": 160, "delta": 1.5, "seed": 2, "time": 28.979248762130737, "answer": "UNSAT", "conflicts": 224077}
+{"cfg": "cadical", "n": 160, "delta": 1.5, "seed": 3, "time": 25.415009021759033, "answer": "UNSAT", "conflicts": 170796}
+{"cfg": "cadical", "n": 160, "delta": 1.5, "seed": 4, "time": 22.69700264930725, "answer": "UNSAT", "conflicts": 164106}
+{"cfg": "cadical", "n": 200, "delta": 1.5, "seed": 0, "time": 48.90949273109436, "answer": "UNSAT", "conflicts": 382583}
+{"cfg": "cadical", "n": 200, "delta": 1.5, "seed": 1, "time": 318.27551436424255, "answer": "UNSAT", "conflicts": 1906549}
+{"cfg": "cadical", "n": 200, "delta": 1.5, "seed": 2, "time": 183.83564829826355, "answer": "UNSAT", "conflicts": 1010735}
+{"cfg": "cadical", "n": 200, "delta": 1.5, "seed": 3, "time": 393.6091935634613, "answer": "UNSAT", "conflicts": 2591656}
+{"cfg": "cadical", "n": 200, "delta": 1.5, "seed": 4, "time": 259.9738039970398, "answer": "UNSAT", "conflicts": 1617624}
