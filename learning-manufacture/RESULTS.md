@@ -235,18 +235,18 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
-## Bridge M4: timing between cells; the native key equivalence up to one single-cell statement (Lean, `lean-native/M4/`)
+## Bridge M4: timing between cells; the native key equivalence on the native network (Lean, `lean-native/M4/`)
 
-**Claim.** Run in kernel-R's native semantics, the native gadget's network realises every gadget lesson cell by cell. Hence lived histories correspond exactly to preimages on the native network, for devices in the ±0.3 % box. One single-cell statement remains as a hypothesis.
+**Claim.** Run in kernel-R's native semantics, the native gadget's network realises every gadget lesson cell by cell. Hence lived histories correspond exactly to preimages on the native network, for every device in the ±0.3 % box.
 
 **Proved in Lean** (no `sorry`; the 29 main theorems use only the standard axioms).
 - `Network.lean`: the native execution of one lesson of any `Net`, composed cell by cell through kernel-R's acyclic-network lemma (`phys_eq_of_cells`).
 - `Latency.lean`: the FIRE-date window and 7 rational latency certificates.
-- `Gadget.lean`: arrival and FIRE windows for every cell type and lesson (`timing_*`). In the read lesson, at depth 5, the root fires in [1.833, 2.441] and the readout in [1.96, 2.922]. The worst slack is 0.131. Then `gadget_M4CoincidenceOn` and **`native_keys_iff_preimage`**, whose only hypotheses are a `Device` in the box and `SkewedFireStep`.
+- `Gadget.lean`: arrival and FIRE windows for every cell type and lesson (`timing_*`). In the read lesson, at depth 5, the root fires in [1.833, 2.441] and the readout in [1.96, 2.922]. The worst slack is 0.131. Then `gadget_M4CoincidenceOn` and **`native_keys_iff_preimage`**, whose only hypothesis is a `Device` in the box.
+- `SkewFire.lean` (with `SkewFlow`, `SkewTimeline`, `SkewRun`): `skewedFireStep`, M1's FIRE branch for pulses on different dates, with a minimal arrival lead of 1/20. All M4 certificates use leads ≥ 0.055.
 - **Design change:** the physical OR cells use gains 39/10 with cap count 1. Gains of 2 break the readout when one read lesson follows another. `fire_match` and `step_match` show the `Net` model is unchanged. No re-timing cell is needed.
 
 **Open.**
-- **`SkewedFireStep`.** M1's FIRE branch for pulses arriving on slightly different dates. Its same-date case is proved from M1.
 - **Drift of b across lessons (bridge M5).** M4's interface restarts each lesson at b = 2/25. On the real device b carries over and drifts upward. Near its cap the late-pulse allowance falls to about 0.2, and the readout of the pair, E and F lessons would fail. A design that keeps the timing for every reachable b is the next step.
 
 ## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)

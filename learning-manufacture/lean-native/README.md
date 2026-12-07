@@ -56,7 +56,7 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 
 ## Bridge M4: timing between cells
 
-See [`M4/README.md`](M4/README.md). The native key equivalence `native_keys_iff_preimage` is proved assuming a device in the ±0.3 % box and the single-cell statement `SkewedFireStep`. The drift of b across lessons (M5) is open.
+See [`M4/README.md`](M4/README.md). The native key equivalence `native_keys_iff_preimage` is proved for every device in the ±0.3 % box; the single-cell statement `SkewedFireStep` is a theorem. The drift of b across lessons (M5) is open.
 
 ## Files
 

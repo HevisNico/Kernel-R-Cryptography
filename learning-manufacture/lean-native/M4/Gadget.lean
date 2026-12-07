@@ -1,4 +1,5 @@
 import M4.Network
+import M4.SkewFire
 
 /-! # M4 for the native gadget: devices, delays, windows, and the cell-level match
 
@@ -403,7 +404,8 @@ theorem timing_or {level W0 W1 A0 A1 lo hi Gmax Gmin score : ℝ} {T : Finset Ke
     (clo : ∀ G, 0 ≤ G → G ≤ Gmax → 1 / 10 + 1 / 10000 + G * response lo < level)
     (chi : ∀ G, Gmin ≤ G → level ≤ 1 / 10 + G * response hi)
     (harr : ∀ q ∈ T, A0 ≤ a q ∧ a q ≤ A1) (spread : A1 ≤ A0 + lo + 12 / 5)
-    (w0 : W0 ≤ A0 + lo) (w1 : A1 + hi ≤ W1) (l0 : 0 ≤ lo) (l1 : lo ≤ 1) (h0 : 0 ≤ hi) (h1 : hi ≤ 1)
+    (w0 : W0 ≤ A0 + lo) (w1 : A1 + hi ≤ W1) (l0 : 1 / 20 ≤ lo) (l1 : lo ≤ 1) (h0 : 0 ≤ hi)
+    (h1 : hi ≤ 1)
     (gpos : ∀ q, 0 ≤ gain q) :
     M4.Timing level T a W0 W1 score gain fire := by
   have s0 : 0 ≤ score := by rw [hscore]; exact Finset.sum_nonneg fun q _ => gpos q
@@ -416,7 +418,7 @@ theorem timing_or {level W0 W1 A0 A1 lo hi Gmax Gmin score : ℝ} {T : Finset Ke
     refine .same (a q) lo hi (fun q' hq' => by rw [Finset.mem_singleton.1 hq']) fun _ => ?_
     have sc : score = gain q := by rw [hscore, Finset.sum_singleton]
     have aq := harr q (Finset.mem_singleton_self q)
-    exact ⟨l0, l1, h0, h1, clo _ s0 hsmax, by rw [sc]; exact chi _ (hgain q (Finset.mem_singleton_self q)),
+    exact ⟨by linarith, l1, h0, h1, clo _ s0 hsmax, by rw [sc]; exact chi _ (hgain q (Finset.mem_singleton_self q)),
       by linarith, by linarith⟩
   · obtain ⟨p0, hp0, hmin⟩ := Finset.exists_min_image T a hne
     have hf : fire = true := by rw [hfire, decide_eq_true hne]
@@ -579,7 +581,7 @@ theorem timing_orKind {κ : Kind n m} (hJ : AdmPair P S g L) (hor : physDesign �
       ∑ q ∈ Tc (P := P) (S := S) g L κ, f q ≤ Gmax)
     (clo : ∀ G, 0 ≤ G → G ≤ Gmax → 1 / 10 + 1 / 10000 + G * response lo < level)
     (spread : A1 ≤ A0 + lo + 12 / 5) (w0 : (winOf (decide (L = lessonR)) κ).1 ≤ A0 + lo)
-    (w1 : A1 + 51 / 250 ≤ (winOf (decide (L = lessonR)) κ).2) (l0 : 0 ≤ lo) (l1 : lo ≤ 1) :
+    (w1 : A1 + 51 / 250 ≤ (winOf (decide (L = lessonR)) κ).2) (l0 : 1 / 20 ≤ lo) (l1 : lo ≤ 1) :
     TimingAt (P := P) (S := S) dev g L a level κ := by
   have he := dev_encl dev κ
   rw [hor] at he
@@ -719,7 +721,7 @@ theorem timing_unit_skew {κ : Kind n m} (hJ : AdmPair P S g L) (hu : physDesign
     (hsmax : ∀ f : KernelR.Hybrid.Port → ℝ, (∀ q, f q ≤ 22001808 / 10000000) →
       ∑ q ∈ Tc (P := P) (S := S) g L κ, f q ≤ Gmax)
     (clo : ∀ G, 0 ≤ G → G ≤ Gmax → 1 / 10 + 1 / 10000 + G * response lo < level)
-    (l0 : 0 ≤ lo) (l1 : lo ≤ 1)
+    (l0 : 1 / 20 ≤ lo) (l1 : lo ≤ 1)
     (H1 : ∀ p ∈ Tc (P := P) (S := S) g L κ, a p0 + 461 / 1000 < a p + 6 / 5)
     (H2 : ∀ p ∈ Tc (P := P) (S := S) g L κ, ∀ q ∈ Tc (P := P) (S := S) g L κ,
       a p ≤ a q + lo + 12 / 5)
@@ -1009,9 +1011,9 @@ theorem delay_pos (p : Port n m) (u : Fin (size n m)) (h : (net P S).src p = .ce
   cases p <;> simp only [delayOf] <;> first | (simp [Port.src] at h; done) | norm_num
 
 /-- **One cell of one lesson of the gadget**, in the native semantics: the hypothesis of the
-composition theorem, for every cell, from M1 (same-date batches), the named obligation
-`SkewedFireStep` (several dates) and the timing certificates. -/
-theorem cell_run (skewed : SkewedFireStep) (dev : Device n m) {g : State (Port n m)}
+composition theorem, for every cell, from M1 (same-date batches), the theorem
+`Skew.skewedFireStep` (several dates) and the timing certificates. -/
+theorem cell_run (dev : Device n m) {g : State (Port n m)}
     {L : Lesson (Line n)} (hJ : AdmPair P S g L) (dates : Fin (size n m) → List ℝ)
     (j : Fin (size n m)) (below : ∀ i, i < j → Spec P S g L i dates) :
     ∃ (Pq : List (Delivery 1)) (u : Snapshot 1) (out : List ℝ) (count : ℕ),
@@ -1087,7 +1089,7 @@ theorem cell_run (skewed : SkewedFireStep) (dev : Device n m) {g : State (Port n
     | t j v i => exact timing_t j v i hJ below arrOK lv
     | o j => exact timing_o j hJ below arrOK lv bdd cert
   obtain ⟨u, out, count, reach, rested, date, pend, corr2, hout, shape, win⟩ :=
-    cell_step skewed (dev.box κ.idx) (dev.config κ.idx) state (by show 7 / 100 ≤ (2 / 25 : ℝ) ∧ (2 / 25 : ℝ) ≤ 1 / 10; norm_num)
+    cell_step RecursiveLearning.Native.M4.Skew.skewedFireStep (dev.box κ.idx) (dev.config κ.idx) state (by show 7 / 100 ≤ (2 / 25 : ℝ) ∧ (2 / 25 : ℝ) ≤ 1 / 10; norm_num)
       capCount cert corr bdd rfl arr (by show (0 : ℝ) ≤ 0 + 30; norm_num) timing
   refine ⟨_, u, out, count, hq, reach, rested, date, pend, ?_, ?_⟩
   · unfold Spec
@@ -1111,9 +1113,9 @@ theorem cell_run (skewed : SkewedFireStep) (dev : Device n m) {g : State (Port n
 
 /-- **M4 for the native gadget**, on the admissible pairs: the physical lesson (`Phys`, the
 native execution of the whole network, read in counts) is, cell by cell, the native cell system
-`gadgetCells` presented with its synchronous pulsed set. Assumes only the single-cell physical
-obligation `SkewedFireStep` and a device in the stated box. -/
-theorem gadget_M4CoincidenceOn (skewed : SkewedFireStep) (dev : Device n m) :
+`gadgetCells` presented with its synchronous pulsed set. Assumes only a device in the stated
+box. -/
+theorem gadget_M4CoincidenceOn (dev : Device n m) :
     (net P S).M4CoincidenceOn (gadgetCells P S) ((realisation P S dev).Phys 0 30) (AdmPair P S) := by
   intro g L hJ c p
   by_cases pos : 0 < size n m
@@ -1122,7 +1124,7 @@ theorem gadget_M4CoincidenceOn (skewed : SkewedFireStep) (dev : Device n m) :
         (fun c q => min_le_right _ _) (fun j dates => Spec P S g L j dates)
         (fun j dates dates' h sp => by
           unfold Spec at sp ⊢; rw [← h j le_rfl]; exact sp)
-        (cell_run skewed dev hJ)
+        (cell_run dev hJ)
     rw [hphys, (net P S).step_eq_cell g L c p, gadget_M2CellMatchOn g L hJ c]
     rfl
   · exact absurd c.isLt (by omega)
@@ -1140,14 +1142,14 @@ box (`Device`: M1's threshold family, FIRE level and ERROR thresholds ±0.3 %, b
 of the designs `physDesign`), with the line schedules and wire delays `delayOf`, the native
 execution of the whole network, lesson by lesson (`Phys`), satisfies: a physical admissible
 history containing `R` and `F` reaches `post y` iff its race input is a preimage of `y`.
-The only hypothesis beyond the box and the design is `SkewedFireStep`, the single-cell physical
-obligation for FIRE batches whose pulses arrive on several dates (see `M4/Cell.lean`). -/
-theorem native_keys_iff_preimage (skewed : SkewedFireStep) (dev : Device n m)
+There is no hypothesis beyond the box and the design: the single-cell obligation for FIRE
+batches whose pulses arrive on several dates is the theorem `Skew.skewedFireStep`. -/
+theorem native_keys_iff_preimage (dev : Device n m)
     (y : Fin m → Bool) (x : Fin n → Bool) :
     (∃ h : List (Lsn n), Admissible h ∧ Lsn.R ∈ h ∧ Lsn.F ∈ h ∧
         (h.map Lsn.lesson).foldl ((realisation P S dev).Phys 0 30) (fun _ => 0) = post y ∧
         xOf h = x) ↔
       GoldLocal.f P S x = y :=
-  native_keys_iff_preimage_M4On (gadget_M4CoincidenceOn skewed dev) y x
+  native_keys_iff_preimage_M4On (gadget_M4CoincidenceOn dev) y x
 
 end OrderNecessity.NativeGold.M4

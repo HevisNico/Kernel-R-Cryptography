@@ -1,6 +1,6 @@
 # M4 for the native gadget: timing between cells
 
-**Status.** M4 is proved, with **one named physical hypothesis** left open: `SkewedFireStep`. This is a single-cell statement about FIRE batches whose pulses arrive on several dates.
+**Status.** M4 is proved. The single-cell statement `SkewedFireStep` (FIRE batches whose pulses arrive on several dates) is now a theorem (`M4/SkewFire.lean`), so `native_keys_iff_preimage` takes only a `Device` in the ±0.3 % box. The drift of b across lessons (M5) remains open, see below.
 
 What is proved:
 - `M4CoincidenceOn (net P S) (gadgetCells P S) Phys (AdmPair P S)`, for an explicit `Phys`: the native execution of the whole network, in kernel-R's parameterized semantics.
@@ -20,7 +20,7 @@ The files compile inside kernel-R's `research/recursive-learning/native` package
 ```toml
 [[lean_lib]]
 name = "GadgetM4"
-roots = ["M4.Latency", "M4.Cell", "M4.Network", "M4.Gadget"]
+roots = ["M4.Latency", "M4.Cell", "M4.SkewFlow", "M4.SkewTimeline", "M4.SkewRun", "M4.SkewFire", "M4.Network", "M4.Gadget"]
 ```
 
 Files, in `lean-native/M4/`:
@@ -142,3 +142,13 @@ FIRE windows are given relative to the lesson date. `R` is the read lesson; "oth
    - **Not formalised.** Changing the `Net` and redoing its run analysis was not attempted. A faithful version would need an M4 with every rest start, `b ∈ [7/100, 11/10]`, and a contract with the smaller allowances.
 
 3. **Inherited and unchanged.** The M1/M2 regime: the ±0.3 % box, `BatchConfig`, and lessons spaced by `≥ 24`. Here each lesson occupies `[0, 30]`.
+
+
+## Update: `SkewedFireStep` proved
+
+- `SkewFlow.lean`: one general flow for every mode of the cell, covering a protected MARK section that raises b while the cell is in FAST or SLOW.
+- `SkewTimeline.lean`: a fixed timeline of 6 events per port and 3 for the main cell.
+- `SkewRun.lean`: an induction that takes the due events one at a time and flows between them.
+- `SkewFire.lean`: `skewedFireStep`.
+- **Stronger hypothesis.** The theorem needs a minimal arrival lead of 1/20 instead of 0. Otherwise the earliest pulse's MARK can still be running at the FIRE. Every M4 skew certificate uses a lead of at least 0.055, so the `lo` hypotheses of `timing_or`, `timing_orKind` and `timing_unit_skew` (in `Gadget.lean`), and of `Timing.skew` (in `Cell.lean`), were tightened accordingly.
+- **Margins.** About 0.007 on the leader condition and 0.024 on the spread condition: a sensor is READY again at most 1.592 after its pulse, and the cell reopens at least 4.016 after the FIRE.

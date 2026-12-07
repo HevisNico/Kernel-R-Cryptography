@@ -12,8 +12,9 @@ pulsed port, port `p` due at its arrival date `a p ≥ T` (`arrivalQueue`). Thre
   `batch_fire_exists` for the FIRE branch); the FIRE date is bounded by the latency window
   `fire_date_window`;
 * **deliveries on several dates, FIRE branch** (`SkewedFireStep`, the named physical
-  obligation of M4, *not* proved here): a leader port `p0` whose pulse alone reaches the level
-  by `hi`, every other pulse arriving no earlier than `6/5 - hi` before the leader (so no
+  obligation of M4, stated here and proved in `M4/SkewFire.lean` as `Skew.skewedFireStep`):
+  a leader port `p0` whose pulse alone reaches the level
+  by `hi`, `lo ≥ 1/20`, every other pulse arriving no earlier than `6/5 - hi` before the leader (so no
   ERROR section starts before the FIRE) and the arrivals spread by at most `lo + 12/5` (so a
   late pulse ends its ERROR section during the protection that follows the FIRE). Then the cell
   fires exactly once, in `(a q + lo, a p0 + hi]`, writes no gain and is back at rest.
@@ -39,7 +40,7 @@ def SkewedFireStep : Prop :=
     @PhysicalBox 1 θ (3 / 1000) → BatchConfig θ level → RestState θ s →
     (7 / 100 ≤ s.x 0 .b ∧ s.x 0 .b ≤ 1 / 10) →
     s.pending = arrivalQueue S a → p0 ∈ S → (∀ p ∈ S, s.time ≤ a p ∧ a p + 24 ≤ rest) →
-    0 ≤ lo → lo ≤ 1 → 0 ≤ hi → hi ≤ 1 →
+    1 / 20 ≤ lo → lo ≤ 1 → 0 ≤ hi → hi ≤ 1 →
     1 / 10 + 1 / 10000 + batchDrive s S * response lo < level →
     level ≤ 1 / 10 + Real.exp (s.x 0 (.z p0)) * response hi →
     (∀ p ∈ S, a p0 + hi < a p + 6 / 5) →
@@ -157,7 +158,8 @@ inductive Timing (level : ℝ) (S : Finset Port) (a : Port → ℝ) (W0 W1 : ℝ
         W0 ≤ t + lo ∧ t + hi ≤ W1) →
       Timing level S a W0 W1 score gain fires
   /-- several dates, FIRE branch, leader `p0` -/
-  | skew (p0 : Port) (lo hi : ℝ) : fires = true → p0 ∈ S → 0 ≤ lo → lo ≤ 1 → 0 ≤ hi → hi ≤ 1 →
+  | skew (p0 : Port) (lo hi : ℝ) : fires = true → p0 ∈ S → 1 / 20 ≤ lo → lo ≤ 1 → 0 ≤ hi →
+      hi ≤ 1 →
       1 / 10 + 1 / 10000 + score * response lo < level →
       level ≤ 1 / 10 + gain p0 * response hi →
       (∀ p ∈ S, a p0 + hi < a p + 6 / 5) → (∀ p ∈ S, ∀ q ∈ S, a p ≤ a q + lo + 12 / 5) →
