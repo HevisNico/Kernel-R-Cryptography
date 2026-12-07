@@ -232,7 +232,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Detector and readout cells are realisable only on reachable states.** M2's matching condition must therefore be stated on an invariant set.
 
 **Open, as named statements in `NativeGadgetScaffold.lean`.**
-- `M2CellMatch`: M2 at the reachable (state, pulsed set) pairs of each cell.
+- `M2CellMatch`: M2 at the reachable (state, pulsed set) pairs of each cell. As stated it is too strong: it also covers states reached by non-admissible orders, where a native detector fires and the `Net` cell does not. So it is false for native cells, and `native_keys_iff_preimage` in the scaffold is vacuous for them. The follow-up proves the restricted form along admissible histories, which is all the key equivalence uses.
 - `M4Coincidence`: timing between cells.
 
 `native_keys_iff_preimage`, the key equivalence for the native network, is proved from these two statements.
