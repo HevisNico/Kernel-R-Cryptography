@@ -1,0 +1,11 @@
+design B, box +-10.00%  (801 points)
+  M1 F_minus_markend        min +0.05612  (#points < 0: 0)  at vertex #784 ((1, 1, 1), (0, 1, 2), (0, 0.001, 0), 0.07)
+  M1 errstart_minus_F       min +0.14517  (#points < 0: 0)  at vertex #738 ((0, 1, 1), (1,), (0.0,), 0.07)
+  M1 reopen_minus_errend    min +0.03156  (#points < 0: 0)  at vertex #655 ((1, 1, 1), (0, 1, 2), (0, 0, 0.001), 1.2100000000000002)
+  M1 F_minus_arrival        min +0.08485  (#points < 0: 0)  at vertex #784 ((1, 1, 1), (0, 1, 2), (0, 0, 0.001), 0.07)
+  M1 auxend_minus_pulseend  min +0.09091  (#points < 0: 0)  at vertex #686 ((0, 0, 0), (2,), (0.0,))
+  M1 errstart_minus_pulseend min +0.00776  (#points < 0: 0)  at vertex #698 ((0, 0, 0), (0, 1), (0.001, 0))
+  M2 per-device margin min 0.000782 (need >= 0.000125; #points below: 0) at #602; points whose outcome table differs from nominal: 66
+  M4 layer 1 latency range [0.0855,0.9830] spread 0.8975
+  M4 layer 2: input spread 0.8975: a coincident pair stays SILENT at some device
+  VERDICT: M1 holds; M2 per-device FAILS (sampled margins ok, but outcome flips => zero-margin devices in the box); M4 depth 4 FAILS (worst -1.00000)

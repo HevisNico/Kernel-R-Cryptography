@@ -1,0 +1,9 @@
+composition race: certified eps* = 0.081392 (fixed aux, t0=0.7804)
+  eps=0.03000 ok=True g0=w=1.47857 C0=2.57018 C1=1.39244 F latency [0.3064,0.4029] min margin 1.251e-04 min slack +0.0154 coinc margin 0.5328 energy 400
+     binding slacks: [(0.0154, 'D.F_minus_markend0'), (0.0434, 'U.F_minus_markend0'), (0.0474, 'D.F_minus_last_arrival'), (0.0754, 'U.F_minus_last_arrival')]
+  eps=0.06000 ok=True g0=w=1.35477 C0=2.25069 C1=1.20140 F latency [0.3244,0.6040] min margin 1.251e-04 min slack +0.0142 coinc margin 0.2892 energy 417
+     binding slacks: [(0.0142, 'D.F_minus_markend0'), (0.0414, 'U.F_minus_markend0'), (0.0516, 'D.F_minus_last_arrival'), (0.0788, 'U.F_minus_last_arrival')]
+  eps=0.07500 ok=True g0=w=1.29673 C0=2.10743 C1=1.11579 F latency [0.3338,0.8067] min margin 1.251e-04 min slack +0.0136 coinc margin 0.1822 energy 425
+     binding slacks: [(0.0136, 'D.F_minus_markend0'), (0.0404, 'U.F_minus_markend0'), (0.0539, 'D.F_minus_last_arrival'), (0.0555, 'A0.errstart_minus_pulseend')]
+  eps=0.08139 ok=True g0=w=1.27273 C0=2.04943 C1=1.08114 F latency [0.3379,0.9991] min margin 1.250e-04 min slack +0.0134 coinc margin 0.1393 energy 429
+     binding slacks: [(0.0134, 'D.F_minus_markend0'), (0.0148, 'D.F_minus_markend1'), (0.0274, 'D.reopen_minus_errend0'), (0.0288, 'D.reopen_minus_errend1')]

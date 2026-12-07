@@ -1,0 +1,79 @@
+race design R: g0=[0.7006, 0.7006, 0.693] C=[3.1726, 3.1726, 2.2684] aux={'M': 46.0, 'Lm': 20.0, 'Ls': 1.72, 'Le': 9.4}: certified eps* = 0.05012
+   eps=0.01000: ok=True  states=17 margins={'sil': 0.12478, 'fire': 0.169565} readout=(1, 2) F=(0.2073, 0.5982) M1 min slack=+0.1790
+   eps=0.03000: ok=True  states=17 margins={'sil': 0.061105, 'fire': 0.081489} readout=(1, 2) F=(0.1797, 0.7271) M1 min slack=+0.1481
+   eps=0.05012: ok=True  states=17 margins={'sil': 0.00068, 'fire': 0.000125} readout=(1, 2) F=(0.1559, 0.999) M1 min slack=+0.1197
+   eps=0.05022: ok=False table not box-constant with margin states=None margins={} readout=None F=() M1 min slack=+nan
+   reachable table (state, lesson) -> fire, next state:
+      (0, 0, 0) (0,): silent -> (1, 0, 0)
+      (0, 0, 0) (0, 2): silent -> (1, 0, 1)
+      (0, 0, 0) (1,): silent -> (0, 1, 0)
+      (0, 0, 0) (1, 2): silent -> (0, 1, 1)
+      (0, 1, 0) (0,): silent -> (1, 1, 0)
+      (0, 1, 0) (0, 2): silent -> (1, 1, 1)
+      (0, 1, 0) (1,): silent -> (0, 2, 0)
+      (0, 1, 0) (1, 2): FIRE
+      (0, 1, 1) (0,): silent -> (1, 1, 1)
+      (0, 1, 1) (0, 2): FIRE
+      (0, 1, 1) (1,): silent -> (0, 2, 1)
+      (0, 1, 1) (1, 2): FIRE
+      (0, 2, 0) (0,): silent -> (1, 2, 0)
+      (0, 2, 0) (0, 2): silent -> (1, 2, 1)
+      (0, 2, 0) (1,): FIRE
+      (0, 2, 0) (1, 2): FIRE
+      (0, 2, 1) (0,): silent -> (1, 2, 1)
+      (0, 2, 1) (0, 2): FIRE
+      (0, 2, 1) (1,): FIRE
+      (0, 2, 1) (1, 2): FIRE
+      (1, 0, 0) (0,): silent -> (2, 0, 0)
+      (1, 0, 0) (0, 2): FIRE
+      (1, 0, 0) (1,): silent -> (1, 1, 0)
+      (1, 0, 0) (1, 2): silent -> (1, 1, 1)
+      (1, 0, 1) (0,): silent -> (2, 0, 1)
+      (1, 0, 1) (0, 2): FIRE
+      (1, 0, 1) (1,): silent -> (1, 1, 1)
+      (1, 0, 1) (1, 2): FIRE
+      (1, 1, 0) (0,): silent -> (2, 1, 0)
+      (1, 1, 0) (0, 2): FIRE
+      (1, 1, 0) (1,): silent -> (1, 2, 0)
+      (1, 1, 0) (1, 2): FIRE
+      (1, 1, 1) (0,): silent -> (2, 1, 1)
+      (1, 1, 1) (0, 2): FIRE
+      (1, 1, 1) (1,): silent -> (1, 2, 1)
+      (1, 1, 1) (1, 2): FIRE
+      (1, 2, 0) (0,): silent -> (2, 2, 0)
+      (1, 2, 0) (0, 2): FIRE
+      (1, 2, 0) (1,): FIRE
+      (1, 2, 0) (1, 2): FIRE
+      (1, 2, 1) (0,): silent -> (2, 2, 1)
+      (1, 2, 1) (0, 2): FIRE
+      (1, 2, 1) (1,): FIRE
+      (1, 2, 1) (1, 2): FIRE
+      (2, 0, 0) (0,): FIRE
+      (2, 0, 0) (0, 2): FIRE
+      (2, 0, 0) (1,): silent -> (2, 1, 0)
+      (2, 0, 0) (1, 2): silent -> (2, 1, 1)
+      (2, 0, 1) (0,): FIRE
+      (2, 0, 1) (0, 2): FIRE
+      (2, 0, 1) (1,): silent -> (2, 1, 1)
+      (2, 0, 1) (1, 2): FIRE
+      (2, 1, 0) (0,): FIRE
+      (2, 1, 0) (0, 2): FIRE
+      (2, 1, 0) (1,): silent -> (2, 2, 0)
+      (2, 1, 0) (1, 2): FIRE
+      (2, 1, 1) (0,): FIRE
+      (2, 1, 1) (0, 2): FIRE
+      (2, 1, 1) (1,): silent -> (2, 2, 1)
+      (2, 1, 1) (1, 2): FIRE
+      (2, 2, 0) (0,): FIRE
+      (2, 2, 0) (0, 2): FIRE
+      (2, 2, 0) (1,): FIRE
+      (2, 2, 0) (1, 2): FIRE
+      (2, 2, 1) (0,): FIRE
+      (2, 2, 1) (0, 2): FIRE
+      (2, 2, 1) (1,): FIRE
+      (2, 2, 1) (1, 2): FIRE
+race design F: g0=[0.0112, 0.0112, 1.263] C=[0.03, 0.03, 2.15] aux={'M': 46.0, 'Lm': 20.0, 'Ls': 1.72, 'Le': 9.4}: certified eps* = 0.08089
+   eps=0.01000: ok=True  states=3 margins={'sil': 0.230179, 'fire': 0.300633} readout=None F=(0.4342, 0.486) M1 min slack=+0.2116
+   eps=0.03000: ok=True  states=3 margins={'sil': 0.160537, 'fire': 0.226786} readout=None F=(0.3932, 0.5445) M1 min slack=+0.1649
+   eps=0.08089: ok=True  states=3 margins={'sil': 0.000425, 'fire': 0.000125} readout=None F=(0.3111, 0.9991) M1 min slack=+0.0537
+   eps=0.08099: ok=False table not box-constant with margin states=None margins={} readout=None F=() M1 min slack=+nan

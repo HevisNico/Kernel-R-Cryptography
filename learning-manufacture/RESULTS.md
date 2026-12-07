@@ -216,6 +216,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
+
+**Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; the audit checks 2270 declarations, standard axioms only).
+- **The model.** Linear clauses over GF(2), tree-like Res(⊕) proof trees and parity decision trees, with soundness and size-preserving conversions both ways. Also a general Prover–Delayer lemma: a Delayer that scores K points forces 2^K leaves.
+- **`pdt_lower_bound`.** For a 3-forcing predicate on a wiring satisfying `Expands S s`, every refutation has at least 2^K leaves whenever 4K ≤ 3s.
+- **`treeResLin_exp_linear`, `treeResLin_exp_linear_maj5`.** The random-wiring statement, with size ≥ 2^⌊n/(2M)⌋ and M = ⌈64K⁴⌉. It reuses `card_not_expands_le`. Refutations exist for unsatisfiable targets (`canonCNF_pdt_complete`), so the bound is not vacuous.
+- **What the bound for xorAnd must use.**
+  - `xorAnd_not_forcing`: xorAnd is not 3-forcing.
+  - `xor5_pdt_refutation`: pure parity has the same resolution lower bounds, yet a parity-tree refutation with 32m + 1 leaves.
+
+  So a bound for xorAnd must use its x₃x₄ term. It is stated as `XorAndTreeResLinHard` in `TreeResLinScaffold.lean`.
+
+**Scope.**
+- **Constants.** The exponent is about n/(1.6·10¹³Δ⁴). It is consistent with the measured guess-and-determine rates for xorAnd, which are an upper bound for a different predicate.
+- **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
+- **Next.** Regular and DAG-like Res(⊕).
+
+## The M3 gadget's cells match the native cell along admissible histories; only M4 remains (Lean, `lean-native/NativeGadgetM2.lean`)
+
+**Claim.** Every cell of the native gadget behaves as its `Net` counterpart on every (state, lesson) pair that an admissible history presents. Hence the native gadget's key ↔ preimage equivalence holds assuming only the timing between cells (M4).
+
+**Proved in Lean** (no `sorry`; the 42 main theorems use only the standard axioms).
+- `NetMatchOn`, `agreeOn`: M2's agreement on an invariant set.
+- `race_table`, `det_table`, `read_table`: the per-cell pulsed-set table along admissible histories.
+- Native parameters per cell type (dose 3/5, cap 4), each certified for the ±0.3 % box by a `decide +kernel` interval check, with slack 8–25 %.
+- `gadget_M2CellMatchOn` and **`native_keys_iff_preimage_M4On`**.
+- `gadgetCells_not_M2CellMatch`: the unrestricted `M2CellMatch` of the M3 scaffold is false for native cells, because non-admissible orders can make a native detector fire where the `Net` cell stays silent. The restricted form is what the key equivalence needs.
+
+**Remaining.** M4, the timing between cells along admissible histories.
+
 ## Bridge M3: a gadget made only of native cells keeps the key equivalence (Lean: `lean/NativeCells.lean`, `lean/NativeGadget.lean`)
 
 **Claim.** There is a gadget whose cells all have at most 3 ports and threshold 0, or threshold 1 with cap 1. That is exactly the fragment the native cell realises (bridge M2). For Goldreich's function and for every circuit, the gadget keeps the same correspondence between lived histories and preimages as the original gadget.
@@ -291,6 +323,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Small sizes.** Exact PC degrees at n ≤ 30 sit at axiom degree + 1 for every predicate and show nothing at those sizes.
 - **xorAnd.** For xorAnd the lemma stays open. Constant, affine and polynomial repair arguments all have zero boundary on random wirings up to size 200, because chains of constraints share linear variables.
 - **Cost on the one-way side.** All 97,536 five-input 2-stifled predicates correlate with a single input (≥ 1/4). The composition MAJ5∘XOR_r is 2-stifled and (r−1)-resilient, at arity 5r. It is being evaluated as the learner's predicate.
+
+## A wide tolerance box for the native bridges, with competition kept (checked, `dichotomy/native-robustness/wide-box*/`)
+
+**Question.** How wide can the fabrication box be, all 41 constants of `model/CELL.md` perturbed independently, if the law stays fixed and only design parameters are chosen? The design parameters are gains, caps, dose grids, pulse skew, spacing, the b range and which cells learn.
+
+**Bridges M1, per-device M2 and M4 at depth 4** (`wide-box/`).
+- With design A, all three hold up to **±7.76 %**, a certified worst case. They hold at ±1 % and ±3 % with two different designs.
+- **M2 has a ceiling from the law itself: ±8.139 %**, if all devices of the box must share one fire/silent table. The proof takes a few lines from `CELL.md`.
+- M4 binds first: 7.79 % at depth 4, 7.40 % at depth 5 and 7.02 % at depth 6, unless a clock or re-timing input is added.
+- M1 is limited by design, not by the law.
+- **At ±10 %** M2 and M4 fail for every design.
+
+**Competition kept** (`wide-box-competition/`). Designs A and B have no non-commuting pair of lessons (exhaustive check), so they fall on the predictable side. Designs that keep genuine competition:
+
+| Mechanism | Best certified box |
+|---|---|
+| Race inside one cell, winner readable in the cell | 5.01 % (ceiling 5.04 %) |
+| Race inside one cell, winner stored but not readable | 8.09 % (→ 8.139 %) |
+| Composition: a flag cell drives two guarded learners | 8.139 % (the ceiling) |
+| Temporal competition (blocked regime), b₀ = 0.08 | 7.16 % |
+| Temporal competition, b₀ chosen by design | 10.82 % (law ceiling 1/9 ≈ 11.11 %) |
+
+The temporal mechanism goes past 8.139 % because its outcome is stored in b and read by timing. The price is a refractory time that grows like 1/b₀.
+
+**If devices may differ** (the per-device statement proved in Lean), M2 has no ceiling. The margin holds on 99.6–100 % of devices at any width, and 99.6 % of nominal devices keep competition at ±20 %. The price is that a fixed curriculum no longer gives the same table on every device: each device would need calibration.
+
+**Validation.**
+- An exact certificate.
+- 801 sampled devices per box.
+- Event-exact runs at the worst points and on a constructed worst-case device.
+- An event-exact failure just past each ceiling.
+- The event-exact runs added one M1 condition: ERROR must start after every pulse of the lesson has ended.
 
 ## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
 
