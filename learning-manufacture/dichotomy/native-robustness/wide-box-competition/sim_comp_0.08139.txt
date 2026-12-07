@@ -1,0 +1,101 @@
+composition race box +-8.1390%: event-exact histories (F, A, B persistent cells, lessons every 40.0)
+  F late #661, A worst #632
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F late #661, A worst #654
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  F late #661, A worst #660
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F late #661, A worst #662
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+  F late #661, A worst #685
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+  F late #661, A worst #716
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+  F late #661, A worst #753
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F late #661, A worst #764
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F late #661, A worst #784
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  F late #661, A worst #787
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+  F late #661, A worst #788
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+  F late #661, A worst #792
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F late #661, A worst #798
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.5
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.4
+  F early #621, A=B worst #632
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  F early #621, A=B worst #654
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  F early #621, A=B worst #660
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.8
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.8
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.8
+  F early #621, A=B worst #662
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+  F early #621, A=B worst #685
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+  F early #621, A=B worst #716
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.9
+  constructed: F min fire margin, A min silent margin, B min fire margin
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  constructed: F min fire margin, A min fire margin, B min silent margin
+      a:F.A.B. b:FFA.BF b:FFA.BF a:FFAFB. rA:F.AFB. rB:F.A.B.  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.7
+      b:F.A.B. a:FFAFB. a:FFAFB. b:FFA.BF rA:F.A.B. rB:F.A.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+      rA:F.A.B. b:F.A.B. a:FFAFB. rB:F.A.BF a:FFAFB. b:FFA.BF  final {'F': 1, 'A': 1, 'B': 1} ok=True minE 98.6
+  guarded-learner cases over the F latency range (9 t1 values x U/D x 3 b values + port 1 alone):
+      A #632                       runs 54 violations 0 []
+      A #654                       runs 54 violations 0 []
+      A #660                       runs 54 violations 0 []
+      A #662                       runs 54 violations 0 []
+      A #685                       runs 54 violations 0 []
+      A #716                       runs 54 violations 0 []
+      A #753                       runs 54 violations 0 []
+      A #764                       runs 54 violations 0 []
+      A #784                       runs 54 violations 0 []
+      A #787                       runs 54 violations 0 []
+      A #788                       runs 54 violations 0 []
+      A #792                       runs 54 violations 0 []
+      A #798                       runs 54 violations 0 []
+      constructed A min silent     runs 54 violations 0 []
+      constructed A min fire       runs 54 violations 0 []

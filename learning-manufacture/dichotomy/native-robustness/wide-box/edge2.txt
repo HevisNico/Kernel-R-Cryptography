@@ -1,0 +1,12 @@
+fan-in 1 (all subsets): depth 1: eps* = 0.08139
+fan-in 1 (all subsets): depth 2: eps* = 0.08139
+fan-in 1 (all subsets): depth 3: eps* = 0.08139
+fan-in 1 (all subsets): depth 4: eps* = 0.07789
+fan-in 2 (all subsets): depth 1: eps* = 0.08139
+fan-in 2 (all subsets): depth 2: eps* = 0.08139
+fan-in 2 (all subsets): depth 3: eps* = 0.07900
+fan-in 2 (all subsets): depth 4: eps* = 0.07478
+fan-in 3 (all subsets): depth 1: eps* = 0.08139
+fan-in 3 (all subsets): depth 2: eps* = 0.08139
+fan-in 3 (all subsets): depth 3: eps* = 0.07820
+fan-in 3 (all subsets): depth 4: eps* = 0.07393

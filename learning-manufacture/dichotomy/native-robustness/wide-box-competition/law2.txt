@@ -1,0 +1,13 @@
+Theorem A ceiling (any reachable flip)                : eps <= 0.081392
+Lemma C ceiling (in-cell race + in-cell readout {0}) : eps <= 0.033495   optimal c/(a+c) = 0.2966
+race without in-cell readout, c/(a+c) = 0.50           : eps <= 0.050407
+race without in-cell readout, c/(a+c) = 0.80           : eps <= 0.070340
+race without in-cell readout, c/(a+c) = 0.90           : eps <= 0.076048
+race without in-cell readout, c/(a+c) = 0.95           : eps <= 0.078763
+race without in-cell readout, c/(a+c) = 0.99           : eps <= 0.080872
+knock (b) dose exists only for eps < 1/9 = 0.111111
+  eps=0.0100: E=e^dmin=1.7934  E^2/(2E-1)=1.2433  needed 1.0603
+  eps=0.0300: E=e^dmin=1.7383  E^2/(2E-1)=1.2201  needed 1.1916
+  eps=0.0335: E=e^dmin=1.7290  E^2/(2E-1)=1.2162  needed 1.2162
+  eps=0.0500: E=e^dmin=1.6862  E^2/(2E-1)=1.1985  needed 1.3394
+  eps=0.0814: E=e^dmin=1.6103  E^2/(2E-1)=1.1677  needed 1.6103

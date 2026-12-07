@@ -1,0 +1,3 @@
+eps=0.0813 fan-in=3 skew=0.001 b<= 1.1: F in [0.0886,0.9943] g0=1.27307 C=2.05025
+  design: {'M': 47.0769, 'Lm': 25.304, 'Ls': 1.7166, 'Le': 44.4639}  energy bound 480.0
+  slacks: {'F_minus_markend': 0.0515, 'errstart_minus_F': 0.0572, 'reopen_minus_errend': 0.0521, 'auxend_minus_pulseend': 0.0813, 'errstart_minus_pulseend': 0.0515, 'me': (0.014, 0.0362), 'es': (1.0525, 1.4511), 'ee': (1.0813, 1.485)}

@@ -1,0 +1,16 @@
+design A box +-10.00%: event-exact learning-cell runs
+  #0 nominal                         runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=1.1e-15 minE=98.93 violations=0 sim-fires-but-closed-form-silent=0
+  #800 worst F_minus_markend         runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=1.0e-15 minE=98.77 violations=0 sim-fires-but-closed-form-silent=0
+  #780 worst errstart_minus_F        runs=3 fires=3 silent=0 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=9.2e-13 minE=99.04 violations=0 sim-fires-but-closed-form-silent=0
+  #634 worst reopen_minus_errend     runs=6 fires=3 silent=3 max dose err=8.9e-16 G-rule mismatches=0 max|F_sim-F_ana|=6.1e-16 minE=98.74 violations=0 sim-fires-but-closed-form-silent=0
+  #800 worst F_minus_arrival         runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=1.0e-15 minE=98.77 violations=0 sim-fires-but-closed-form-silent=0
+  #665 worst auxend_minus_pulseend   runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=3.8e-12 minE=99.04 violations=0 sim-fires-but-closed-form-silent=0
+  #780 worst errstart_minus_pulseend runs=3 fires=3 silent=0 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=9.2e-13 minE=99.04 violations=0 sim-fires-but-closed-form-silent=0
+  #11 worst M2 margin                runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=2.4e-15 minE=98.82 violations=0 sim-fires-but-closed-form-silent=0
+  #535 random                        runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=7.4e-15 minE=99.00 violations=0 sim-fires-but-closed-form-silent=0
+  #18 random                         runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=3.8e-14 minE=98.94 violations=0 sim-fires-but-closed-form-silent=0
+  #647 random                        runs=6 fires=3 silent=3 max dose err=5.6e-16 G-rule mismatches=0 max|F_sim-F_ana|=4.9e-13 minE=99.05 violations=0 sim-fires-but-closed-form-silent=0
+  #643 random                        runs=6 fires=3 silent=3 max dose err=0.0e+00 G-rule mismatches=0 max|F_sim-F_ana|=4.5e-14 minE=99.03 violations=0 sim-fires-but-closed-form-silent=0
+  event-exact AND cells (inputs at skew = that layer's input spread):
+    {'tag': 'layer 2 worst both-input device #609', 'S': 0.6694868412299343, '0 then 1': {'fires': [np.float64(1.16868)], 'analytic': 1.16868, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, '1 then 0': {'fires': [np.float64(1.16868)], 'analytic': 1.16868, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, 'single 0': {'fires': 0, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, 'single 1': {'fires': 0, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}}
+    {'tag': 'layer 2 worst single-input device #640', 'S': 0.6694868412299343, '0 then 1': {'fires': [np.float64(0.680254)], 'analytic': 0.680254, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, '1 then 0': {'fires': [np.float64(0.680254)], 'analytic': 0.680254, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, 'single 0': {'fires': 1, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}, 'single 1': {'fires': 1, 'dz': [np.float64(0.0), np.float64(0.0), np.float64(0.0)]}}

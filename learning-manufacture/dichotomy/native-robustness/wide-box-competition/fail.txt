@@ -1,0 +1,7 @@
+race R at +-6%, constructed sil device: lesson 02 fires=1 (race needs 0), then 12 fires=1 (race needs 1); dose units [0. 0. 0.]
+race R at +-6%, constructed fire device: lesson 02 fires=0 (race needs 0), then 12 fires=0 (race needs 1); dose units [1. 1. 2.]
+race F at +-9%, constructed sil device: lesson 02 fires=1 (race needs 0), then 12 fires=1 (race needs 1); dose units [0. 0. 0.]
+race F at +-9%, constructed fire device: lesson 02 fires=0 (race needs 0), then 12 fires=0 (race needs 1); dose units [1.    1.    1.146]
+composition at +-8.3% (g0 at the silent edge): flag F after its dose, min-fire device: fires=0 (needs 1); G/G* = 0.9884
+composition at +-10.0% (g0 at the silent edge): flag F after its dose, min-fire device: fires=0 (needs 1); G/G* = 0.8728
+temporal at +-11.5%, device with m_mark(1-e) < m_silent(1+e): a->b db/knock-nominal: -0.0, probe fires 1 (race needs 2); b->a probe fires 1
