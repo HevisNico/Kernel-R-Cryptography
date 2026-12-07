@@ -308,9 +308,16 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
 - **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
-## General Res(⊕): an exponential lower bound for 2-stifled predicates, on paper (`hardness/reslin-general/`)
+## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
 
-**Status.** This is a paper proof, not in Lean. It uses Pang's degree–size relation (arXiv 2610.00837), an unrefereed preprint. A Lean formalisation of Lemma G is in progress.
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+
+**In Lean.**
+- `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.
+- `PCExpander`: the Mikša–Nordström theorem (Thm 3.8) in the case used here (`Frame.mn_no_refutation`).
+- `lemmaG_degree`: for every target and every field, PC degree > (1−2ε)s/(6·d₀·C(k−1,2)). `lemmaG_forcing3` gives degree > s/(72·d₀) for 3-forcing predicates such as maj5 on `Expands` wirings.
+- `pc_hardness_random`, `maj5_pc_hardness_random`: for all but a (128K⁴ + 144MΛ)/n fraction of wirings, PC degree > ⌊n/(72MΛ)⌋. A union bound on variable occurrences replaces the bounded-degree hypothesis.
+- `ResLin` (DAG-like Res(⊕)) with its soundness. Assuming `PangDegreeSize`, `resLin_hardness_random` gives Res(⊕) size ≥ exp(⌊n/(72MΛ)⌋²/(2048n)), and `resLin_certifies_no_key` links refutations to "post y has no lived history".
 
 **The chain.**
 1. **The object.** A 2-stifled predicate: for every pair of positions and either output bit, the other positions can be fixed to force that bit. For k = 5 this is `Forcing3` of `lean/TreeResLin*.lean`; maj5 is an example. The wiring has bounded variable degree and |N(T)| ≥ (k−1−ε)|T| for |T| ≤ s, with ε < 1/2. `Expands` gives this with ε = 1/4.
