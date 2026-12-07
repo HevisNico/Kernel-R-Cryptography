@@ -216,6 +216,23 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## Bridge M2: the native cell realises a discrete lesson system, and the dichotomy applies to it (Lean, `lean-native/NativeLesson*.lean`)
+
+**Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is OWF-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
+
+**Proved in Lean** (no `sorry`; the 39 main theorems use only the standard axioms).
+- `native_lesson_step`, `native_lesson_run` and their uniqueness versions: the step-for-step realisation, with b unchanged along any spaced lesson sequence.
+- `native_final_formula`, `native_owfComplete`, `native_dichotomy`: the two halves for the native cell.
+- `agree`, `nativeRace`: agreement with a one-cell `Net` for θ ≤ 1 at fan-in ≤ 3, including the race cell.
+- `one_dose_cap_fires`: a port that caps in one dose always fires, so cap-1 cells with θ ≥ 2 need a re-design (bridge M3).
+- `t2BoxMargin`, `box_realises_nominal`, `nominal_dichotomy`: every device in the ±0.3 % box realises the same nominal system. The proof is a certified rational interval check over 1152 cases, run by `decide +kernel`.
+- `device_realises_own_system`, `device_dichotomy`: the per-device version, needing only a 1/8000 relative margin.
+
+**Scope.**
+- **Remaining box dependence.** It is only in M1's hypotheses: `BatchConfig` thresholds, rest, the b band, spacing ≥ 24, same-date pulses.
+- **How the boxes compare.** The box in the M1 statement perturbs fewer constants than the 41-constant simulation box of `dichotomy/native-robustness/`. Aligning the two is the next step.
+- **Still open.** Bridges M3 (a fan-in-3 gadget), M4 (timing at depth) and M5 (spacing in long lives) remain.
+
 ## Universality for every deterministic system (Lean: `lean/Universal.lean`)
 
 **Claim.** Take any deterministic system and compose copies of it, where a lesson may depend on a bounded number of other copies. Such compositions can carry every Boolean circuit, and so every one-way function, **if and only if** some lesson moves some reachable state.
