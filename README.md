@@ -37,13 +37,14 @@ There is no chip. The physical claims are about kernel-R's cell as specified in 
 | Claim | Proved in Lean | Checked (simulation or exact computation) | Not done |
 |---|---|---|---|
 | Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`Universal.lean`, `Headline.lean`) | | |
-| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`) | | the polynomial running time of the compiler stated as a theorem |
+| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`); the compiler has linear size (`compiler_size`) | | the polynomial running time of the encoder and extractor stated as a theorem |
+| The dichotomy relativizes | for every oracle (`dichotomy_relativizes`): a separation built on it needs a non-relativizing ingredient | | |
 | Recovering a lived past is NP-complete | one guarded cell (threshold 1, cap 1): a state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
 | Average-case hardness of recovering the past = existence of one-way functions | both directions, explicit maps, every adversary (`circuit_transfer`, `converse_transfer`, `Embedding.transfer`) | | |
 | Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget, both directions (`GoldKey.lean`, `NativeGadget.lean`) | | |
 | The native cell realises the discrete system (M1, M2) | every device of the ±0.3 % box; per device with a 1/8000 margin | 41 constants perturbed: bridges hold to ±7.76 % by design | Lean certificates for the wide boxes |
 | A gadget of native cells (M3), its cell match and timing (M4) | every device in the box, b reset per lesson | | |
-| b carried across lessons (M5) | the key equivalence on the real device for lives of the honest shape, assuming a per-predicate timing certificate | the certificate holds numerically (margin 0.40) on 352 lives; event-exact runs with b carried | the certificate for all reachable states; lives outside the honest shape |
+| b carried across lessons (M5) | the key equivalence on the real device for lives of the honest shape, from a decidable timing certificate (`netCertB_sound`); 1944 local certificates for xorAnd and MAJ5 checked | the certificate passes numerically on 352 lives (11 predicates); event-exact runs with b carried | the certificate's coverage of all reachable states; lives outside the honest shape |
 | Resolution lower bound | exp(Ω(n)) for almost all wirings | degree-3 algebra inverts small instances only | |
 | Tree-like Res(⊕) lower bound | 2^Ω(n) for 3-forcing predicates | | the predicate x₀⊕x₁⊕x₂⊕x₃x₄ |
 | Polynomial calculus lower bound | degree Ω(n), every field, 2-stifled predicates | | |

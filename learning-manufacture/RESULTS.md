@@ -235,6 +235,20 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
+## The dichotomy relativizes; the compiler has linear size (Lean, `lean/Oracle.lean`)
+
+**Proved** (no `sorry`, standard axioms only).
+- `dichotomy_relativizes`: for every system whose step may query any oracle (`List Bool → Bool`), adaptively, `owfComplete_iff_moves`, `dichotomy_all_systems` and `secret_needs_noncommuting` hold verbatim. `dichotomy_relativizes_oneQuery` covers the single-query form.
+- `prediction_excludes_secret_rel`: the guarded-network theorem holds with the Goldreich predicate given as an oracle.
+- `flip_side_depends_on_oracle`: an oracle can decide which side of the dichotomy a system falls on, but never breaks the dichotomy.
+- `compiler_size`: the universal compiler uses 2(n+G)+2m copies, total wiring at most 6·(2(n+G)+2m), and admissible histories of exactly 2(n+G)+2m lessons. All three are linear in the circuit size.
+
+**Consequence.** By Baker–Gill–Solovay, any separation argument built on these theorems must add an ingredient that fails relative to some oracle. Candidates in this development:
+- the native cell's dynamics (guard counts, monotone gains, bounded writes);
+- the history ring used combinatorially;
+- the resilience and girth of MAJ5∘XOR₃;
+- proof lengths for fixed formulas.
+
 ## Bridge M5: b carried across lessons; the key equivalence on the real device for lives of the honest shape (Lean + simulation, `lean-native/M5/`)
 
 **Claim.** b only rises, by 1/10 per protected MARK section up to 11/10, and only in FIRE batches whose pulses arrive on several dates. Race cells keep b = 2/25. With one change to M4, the guard `oE` arriving at 49/20 instead of 7/10, carrying b changes nothing observable. The native key equivalence then holds on the real device with b never reset, for lives of the honest shape.
@@ -254,6 +268,8 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 **Open.**
 - **`CarriedTimingStar`.** The per-predicate network timing certificate, checked numerically with minimum margin 0.40.
 - **Removing the bounded-shape condition.** It is needed by the proof, not by the device.
+
+**Update** (`M5/Cert.lean`, `NetCert.lean`, `StarB.lean`, `Device.lean`, `CertXorAnd.lean`, `CertMaj.lean`). The timing statement now follows from a decidable network certificate (`netCertB_sound`), with a recovery budget tracked along the life. 1944 local certificates for xorAnd and MAJ5 are checked in Lean, and 352 bounded lives pass numerically. `native_keys_iff_preimage_device` holds assuming the certificate on the histories considered. Two points stay open: the certificate's coverage of all reachable states, and lives that repeat E after R, which break the readout physically.
 
 ## Bridge M4: timing between cells; the native key equivalence on the native network (Lean, `lean-native/M4/`)
 
