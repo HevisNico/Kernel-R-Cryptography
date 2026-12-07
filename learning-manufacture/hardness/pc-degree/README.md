@@ -23,7 +23,7 @@ Build with `g++ -O2 -o pc pc.cpp` (link M4RI/FLINT as in the header of `pc.cpp`)
 |---|---|---|---|---|---|---|---|
 | Δ*₃(n) | ≈ 0.9 | ≈ 1.0 | ≈ 1.2 | ≈ 1.2 | ≈ 1.3 | > 1.3, ≤ 1.5 | > 1.5 |
 
-- **At Δ = 1.5:** n = 70 is still solved. At n = 80 the closure derives 0 linear facts on a planted instance (codimension 7,509 of 85,401; `big80.log`).
+- **At Δ = 1.5:** n = 70 is still solved. At n = 80 it fails on all three planted instances run, with independent seeds: 0, 2 and 3 linear facts out of 80 (codimensions 11,527, 6,070 and 7,509 of 85,401; the last is `big80.log`).
 - **At m = n (Δ = 1):** degree 3 fails from n ≈ 50.
 - **The fit:** over this range Δ*₃(n) grows roughly like n^0.6–0.7. A lower bound on the threshold of order (ln n)/5 is immediate: once n ≳ e^{5Δ}, some variables appear in no constraint and cannot be recovered.
 

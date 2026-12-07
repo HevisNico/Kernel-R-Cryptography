@@ -244,7 +244,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Measured.**
 - For n ≤ 62 and Δ ∈ {1.5, 2, 3}, degree 3 refutes random outputs and recovers planted secrets completely.
-- Degree 3 succeeds only above a density threshold Δ*₃(n), which rises with n: about 0.9 at n = 30, 1.2 at n = 50, 1.3 at n = 62, above 1.5 at n = 80. At Δ = 1.5 it still solves n = 70 and fails at n = 80 (0 linear facts on a planted instance).
+- Degree 3 succeeds only above a density threshold Δ*₃(n), which rises with n: about 0.9 at n = 30, 1.2 at n = 50, 1.3 at n = 62, above 1.5 at n = 80. At Δ = 1.5 it still solves n = 70 and fails at n = 80 (at most 3 linear facts out of 80, on three planted instances).
 - At m = n, degree 3 fails from n ≈ 50.
 - Over the measured range the threshold grows roughly like n^0.6–0.7.
 - Small instances are easy because they are dense. At n = 62, 98.5 % of constraints share at least two variables with another constraint, against 2.8 % at n = 10⁴.
