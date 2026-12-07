@@ -1,0 +1,48 @@
+nominal                          runs=6408 fires=6266 silent=142 max_dose_err=1.44e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.1e-12 minE=96.75 violations=0
+0.003 worst F_minus_markend      runs=3204 fires=3133 silent=71 max_dose_err=1.67e-15 G-rule mismatches=0 max|F_sim-F_ana|=3.7e-12 minE=96.74 violations=0
+0.003 worst errstart_minus_F     runs=3204 fires=3133 silent=71 max_dose_err=1.67e-15 G-rule mismatches=0 max|F_sim-F_ana|=5.0e-12 minE=96.74 violations=0
+0.003 worst R_minus_errend       runs=3204 fires=3133 silent=71 max_dose_err=1.67e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.6e-12 minE=96.73 violations=0
+0.003 worst F_minus_arrival      runs=3204 fires=3133 silent=71 max_dose_err=1.33e-15 G-rule mismatches=0 max|F_sim-F_ana|=2.6e-12 minE=96.75 violations=0
+0.1 worst F_minus_markend        runs=4303 fires=4239 silent=64 max_dose_err=1.78e-01 G-rule mismatches=0 max|F_sim-F_ana|=1.6e-02 minE=96.75 violations=847
+      {'S': (0, 1), 'k': [0, 0], 'offs': (0.0, 0.0), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.27142), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 1), 'k': [0, 0], 'offs': (0, 0.001), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.27042), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 1), 'k': [0, 0], 'offs': (0.001, 0), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.27244), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 1), 'k': [0, 0], 'offs': (0, 0.01), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.2616), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+0.1 worst errstart_minus_F       runs=1739 fires=1683 silent=56 max_dose_err=5.35e-01 G-rule mismatches=0 max|F_sim-F_ana|=1.4e-02 minE=96.70 violations=5
+      {'S': (0, 2), 'k': [0, 2], 'offs': (0.0, 0.0), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.65654), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 2), 'k': [0, 2], 'offs': (0, 0.001), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.66054), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 2), 'k': [0, 2], 'offs': (0.001, 0), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.6525), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+      {'S': (0, 2), 'k': [0, 2], 'offs': (0, 0.01), 'b': 0.08800000000000001, 'nf': 1, 'dz_doses': [np.float64(0.69533), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.0)}
+0.1 worst R_minus_errend         runs=3713 fires=3662 silent=51 max_dose_err=1.15e-01 G-rule mismatches=0 max|F_sim-F_ana|=3.5e-12 minE=96.28 violations=353
+      {'S': (0, 1, 2), 'k': [0, 3, 5], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.00521)}
+      {'S': (0, 1, 2), 'k': [1, 2, 5], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.03364)}
+      {'S': (0, 1, 2), 'k': [1, 3, 5], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.05357)}
+      {'S': (0, 1, 2), 'k': [2, 2, 5], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.11489)}
+0.1 worst F_minus_arrival        runs=2267 fires=2237 silent=30 max_dose_err=8.29e-02 G-rule mismatches=0 max|F_sim-F_ana|=1.1e-12 minE=96.92 violations=177
+      {'S': (0, 1, 2), 'k': [0, 3, 4], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.08912)}
+      {'S': (0, 1, 2), 'k': [1, 3, 4], 'offs': (0.01, 0, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.17925)}
+      {'S': (0, 1, 2), 'k': [1, 3, 4], 'offs': (0.01, 0, 0.005), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.08345)}
+      {'S': (0, 1, 2), 'k': [1, 3, 4], 'offs': (0.01, 0.005, 0), 'b': 0.07200000000000001, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.08345)}
+0.003 rand                       runs=2457 fires=2386 silent=71 max_dose_err=1.33e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.3e-12 minE=96.74 violations=0
+0.003 rand                       runs=2457 fires=2386 silent=71 max_dose_err=7.77e-16 G-rule mismatches=0 max|F_sim-F_ana|=1.2e-12 minE=96.75 violations=0
+0.003 rand                       runs=2457 fires=2386 silent=71 max_dose_err=1.44e-15 G-rule mismatches=0 max|F_sim-F_ana|=2.0e-12 minE=96.75 violations=0
+0.003 rand                       runs=3204 fires=3133 silent=71 max_dose_err=1.33e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.4e-12 minE=96.74 violations=0
+0.003 rand                       runs=3204 fires=3133 silent=71 max_dose_err=1.22e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.1e-12 minE=96.75 violations=0
+0.003 rand                       runs=3204 fires=3133 silent=71 max_dose_err=1.22e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.7e-12 minE=96.75 violations=0
+0.003 rand                       runs=3204 fires=3133 silent=71 max_dose_err=1.55e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.5e-12 minE=96.75 violations=0
+0.003 rand                       runs=2457 fires=2386 silent=71 max_dose_err=1.33e-15 G-rule mismatches=0 max|F_sim-F_ana|=2.8e-12 minE=96.75 violations=0
+0.1 rand                         runs=2457 fires=2406 silent=51 max_dose_err=1.78e-15 G-rule mismatches=0 max|F_sim-F_ana|=3.6e-12 minE=97.00 violations=0
+0.1 rand                         runs=3204 fires=3130 silent=74 max_dose_err=1.11e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.6e-11 minE=96.89 violations=0
+0.1 rand                         runs=2457 fires=2383 silent=74 max_dose_err=1.05e-02 G-rule mismatches=0 max|F_sim-F_ana|=2.5e-12 minE=96.76 violations=3
+      {'S': (0, 1, 2), 'k': [5, 2, 5], 'offs': (0, 0.01, 0), 'b': 0.07913850040918449, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.10505)}
+      {'S': (0, 1, 2), 'k': [5, 2, 5], 'offs': (0, 0.01, 0.005), 'b': 0.07913850040918449, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.04055)}
+      {'S': (0, 1, 2), 'k': [5, 2, 5], 'offs': (0.005, 0.01, 0), 'b': 0.07913850040918449, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.04366)}
+0.1 rand                         runs=3204 fires=3148 silent=56 max_dose_err=5.69e-02 G-rule mismatches=0 max|F_sim-F_ana|=2.0e-12 minE=96.70 violations=76
+      {'S': (0, 1, 2), 'k': [4, 2, 5], 'offs': (0.0, 0.0, 0.0), 'b': 0.0775499168725574, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.01501)}
+      {'S': (0, 1, 2), 'k': [4, 2, 5], 'offs': (0, 0, 0.001), 'b': 0.0775499168725574, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.03959)}
+      {'S': (0, 1, 2), 'k': [4, 2, 5], 'offs': (0, 0.0005, 0.001), 'b': 0.0775499168725574, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.03351)}
+      {'S': (0, 1, 2), 'k': [4, 2, 5], 'offs': (0, 0.001, 0), 'b': 0.0775499168725574, 'nf': 1, 'dz_doses': [np.float64(0.0), np.float64(0.0), np.float64(0.0)], 'db_doses': np.float64(0.00291)}
+0.1 rand                         runs=2395 fires=2321 silent=74 max_dose_err=1.22e-15 G-rule mismatches=0 max|F_sim-F_ana|=4.0e-12 minE=96.77 violations=0
+0.1 rand                         runs=3713 fires=3639 silent=74 max_dose_err=1.11e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.5e-12 minE=96.74 violations=0
+0.1 rand                         runs=2395 fires=2311 silent=84 max_dose_err=1.44e-15 G-rule mismatches=0 max|F_sim-F_ana|=2.5e-12 minE=96.80 violations=0
+0.1 rand                         runs=2067 fires=2021 silent=46 max_dose_err=1.55e-15 G-rule mismatches=0 max|F_sim-F_ana|=1.5e-12 minE=96.86 violations=0

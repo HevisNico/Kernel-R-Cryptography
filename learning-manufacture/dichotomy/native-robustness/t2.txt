@@ -1,0 +1,47 @@
+dh/da>0: True  dh/dk<0: True
+G* nominal 1.6138685415267096 K [5, 3, 5]
+nominal: closest grid G to G*:
+   (0, 2) (1, 2) 1.54267 -4.412%
+   (0, 2) (2, 1) 1.54267 -4.412%
+   (0, 1) (0, 0) 1.5 -7.056%
+   (1, 2) (0, 0) 1.5 -7.056%
+   (0, 1) (1, 0) 1.74664 +8.227%
+   (1, 2) (0, 1) 1.74664 +8.227%
+   (0, 1, 2) (0, 0, 0) 1.8 +11.533%
+   (0,) (3,) 1.81489 +12.456%
+   (2,) (3,) 1.81489 +12.456%
+   (0, 2) (0, 2) 1.29604 -19.694%
+box ±0.3%: G* in [1.60461,1.62317]  uniform margin mu = 2.789% at ((0, 2), (1, 2), 1.54267); ambiguous (S,k): 0
+    cap-contact ambiguous (port,k,[g range]): [(1, 2, 3.9343, 4.0347)]
+box ±1.0%: G* in [1.58317,1.64504]  uniform margin mu = -100.000% at ((0, 2), (1, 2), 1.54267); ambiguous (S,k): 2
+    ambiguous ((0, 2), (1, 2), 1.4878, 1.6)
+    ambiguous ((0, 2), (2, 1), 1.4878, 1.6)
+    cap-contact ambiguous (port,k,[g range]): [(1, 2, 3.8208, 4.1557)]
+box ±3.0%: G* in [1.52312,1.70883]  uniform margin mu = -100.000% at ((0, 2), (1, 2), 1.54267); ambiguous (S,k): 8
+    ambiguous ((0, 2), (1, 2), 1.3851, 1.7226)
+    ambiguous ((0, 2), (2, 1), 1.3851, 1.7226)
+    ambiguous ((0, 1), (0, 0), 1.455, 1.545)
+    ambiguous ((1, 2), (0, 0), 1.455, 1.545)
+    ambiguous ((0, 1), (1, 0), 1.6698, 1.8273)
+    ambiguous ((1, 2), (0, 1), 1.6698, 1.8273)
+    ambiguous ((0,), (3,), 1.5285, 2.1647)
+    ambiguous ((2,), (3,), 1.5285, 2.1647)
+    cap-contact ambiguous (port,k,[g range]): [(0, 4, 2.6569, 4.142), (1, 2, 3.5172, 4.5253), (2, 4, 2.6569, 4.142)]
+box ±10.0%: G* in [1.32592,1.94899]  uniform margin mu = -100.000% at ((0, 2), (1, 2), 1.54267); ambiguous (S,k): 31
+    ambiguous ((0, 2), (1, 2), 1.0875, 2.252)
+    ambiguous ((0, 2), (2, 1), 1.0875, 2.252)
+    ambiguous ((0, 1), (0, 0), 1.35, 1.65)
+    ambiguous ((1, 2), (0, 0), 1.35, 1.65)
+    ambiguous ((0, 1), (1, 0), 1.5034, 2.0327)
+    ambiguous ((1, 2), (0, 1), 1.5034, 2.0327)
+    ambiguous ((0, 1, 2), (0, 0, 0), 1.62, 1.98)
+    ambiguous ((0,), (3,), 1.0415, 3.3246)
+    ambiguous ((2,), (3,), 1.0415, 3.3246)
+    ambiguous ((0, 2), (0, 2), 0.9341, 1.8693)
+    ambiguous ((0, 2), (2, 0), 0.9341, 1.8693)
+    ambiguous ((0, 2), (2, 2), 1.3282, 3.0786)
+    cap-contact ambiguous (port,k,[g range]): [(0, 4, 1.6334, 7.1803), (0, 5, 2.5617, 15.5077), (0, 6, 4.0175, 33.493), (1, 2, 2.6564, 6.1573), (1, 3, 4.166, 13.2982), (2, 4, 1.6334, 7.1803), (2, 5, 2.5617, 15.5077), (2, 6, 4.0175, 33.493)]
+sampled ±0.3% (2000 pts): min margin 3.276%, fraction of points with a sign flip vs nominal 0.000
+sampled ±10.0% (2000 pts): min margin -43.682%, fraction of points with a sign flip vs nominal 0.899
+critical relative box half-width for a uniform fire margin on the nominal grid: 0.8108%
+port1 k=2 cap contact becomes box-dependent at eps = 0.0764% (nominal gap 0.396%)

@@ -1,0 +1,5 @@
+F_minus_markend min -0.030326 at vertex {'S': (0, 1, 2), 'k': [6, 3, 6], 'capped': [True, True, True], 'offs': (0.01, 0, 0), 'b': 0.1, 'port': 0, 'F': 0.04430415846545494}
+errstart_minus_F min -0.092872 at vertex {'S': (0, 2), 'k': [0, 2], 'capped': [False, False], 'offs': (0, 0.01), 'b': 0.1, 'port': 0, 'F': 0.9998157616600315}
+R_minus_errend min 0.06762 at vertex {'S': (0, 1, 2), 'k': [6, 3, 5], 'capped': [True, True, True], 'offs': (0, 0, 0.01), 'b': -1, 'port': 2, 'F': 0.045294006935088955}
+F_minus_arrival min 0.034215 at vertex {'S': (0, 1, 2), 'k': [4, 3, 4], 'capped': [True, True, True], 'offs': (0, 0.01, 0), 'b': 0.1, 'port': 1, 'F': 0.044215105466660215}
+auxend_minus_pulseend min 0.043203 at vertex None

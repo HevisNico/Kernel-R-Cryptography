@@ -1,0 +1,7 @@
+reference: A g=4 port1, B={0,2} | order ok: True | edges: {'merged/blocked': (0.1463, 0.1705, 0.0242), 'blocked/leak': (8.3475, 8.8725, 0.5251), 'leak/free': (12.5825, 12.6285, 0.046)}
+A g=3.98 (k=2) | order ok: True | edges: {'merged/blocked': (0.1473, 0.1715, 0.0242), 'blocked/leak': (8.3484, 8.8734, 0.5251), 'leak/free': (12.5834, 12.6294, 0.046)}
+A g=2.19 (k=1) | order ok: True | edges: {'merged/blocked': (0.385, 0.4178, 0.0328), 'blocked/leak': (8.6042, 9.1293, 0.5251), 'leak/free': (12.8392, 12.8852, 0.046)}
+A g=1.8149 (port1 at weakest firing single) | order ok: True | edges: {'merged/blocked': (0.5609, 0.6056, 0.0447), 'blocked/leak': (8.8058, 9.331, 0.5251), 'leak/free': (13.0409, 13.0868, 0.046)}
+B={0} only | order ok: True | edges: {'merged/blocked': (0.1505, 0.1727, 0.0221), 'blocked/leak': (9.8729, 10.2105, 0.3376), 'leak/free': (12.5954, 12.6285, 0.033)}
+b0=0.07 | order ok: True | edges: {'merged/blocked': (0.1463, 0.1705, 0.0242), 'blocked/leak': (9.5479, 10.1265, 0.5786), 'leak/free': (14.215, 14.2647, 0.0497)}
+b0=0.10 | order ok: True | edges: {'merged/blocked': (0.1463, 0.1705, 0.0242), 'blocked/leak': (6.6669, 7.117, 0.4501), 'leak/free': (10.2969, 10.3377, 0.0408)}
