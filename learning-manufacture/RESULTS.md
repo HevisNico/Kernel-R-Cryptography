@@ -1013,24 +1013,13 @@ We ran the same inverse problem ("given the initial and final states, find an or
 | Idea | Killer |
 |---|---|
 | Remainder ρ as a key | A timed teacher steers it; latency reads it. |
-| Inexpressible subspace as a computational key | Its security is physical only. |
 | Twins that resemble each other (shared remainder, native cell) | A positive secrecy rate needs an eavesdropper coarser than about 0.05 pulse-width. At fine timing, a perfect nominal cell beats the imperfect twins. |
 | Twins that tune to each other (sum public, difference secret) | Speed-up-only learning moves the meeting point to the fastest cell; the transient leaks. Prior art: KLJN. |
 | Write-side no-cloning by the room budget | An emulator needs no room; physical constants are measurable. |
-| SIMPL-style speed advantage | An analog emulator with trims. |
-| Two-device relation secret | Use implies computability; it is just secret sharing. |
-| Native 0+ fragility | Criticality exists only during a lesson; storage is static at rest. |
-| Reverberating 0+ ring | EM sensing; thermal noise dilemma. |
-| Verify the history (remainder field) | Copying copies the field. |
-| Chaos read/write asymmetry | Synchronisation and OGY control. |
-| Moving-state bound | Tracking plus tolerance. |
-| Barrier seal | Engineering only. |
-| Thermodynamic and causal floor on the present | A cost, not a floor; the emulator escapes. |
 | Learning-consumed strong PUF (body certification) | Mismatch carries no entropy (full-dose identities); history gives only a few bits per cell, below the interface budget. |
-| "Identity = history" as a key; exact twins sharing a secret order | Twins need a dealer or a common source; per cell, B > H makes the state readable; after E only f(x) remains. |
-| Storage as the integral of a gated current; living tissue as a seal; one-time memory plus OWF manufacture | Other physical write paths exist (FIB, e-beam, UV; glutamate uncaging); the verifiable state is public; an emulator never touches the original. |
+| "Identity = history" as a key | Per cell, B > H makes the state readable; after E only f(x) remains. |
 
-General lesson: classical physics prices manufacture (energy, power, time) but never forbids it. Every route to a *law* of classical unclonability so far reduces to a read/write resolution gap or a seal.
+General lesson: classical physics prices manufacture but never forbids it. Unclonability here therefore rests on computational hardness (one-way functions), not on a physical law.
 
 ## Interface built from the learning law (checked, `interface/`)
 
@@ -1070,15 +1059,21 @@ These must exclude partial doses. This has not been simulated.
 
 | Folder | Contents |
 |---|---|
-| `lean/` | Goldreich gadget proof. `OrderNecessity.lean` is an unchanged copy from kernel-R. `build.sh` expects kernel-R's pinned `proof/lean` package; adjust the paths inside. |
-| `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations. |
-| `hardness/` | Planted generator and attacks: CDCL, Algorithm X, local search, BP, MILP, leak test, X3C equivalence. Plus raw logs. |
-| `quietness/` | Quietness test, survey propagation, basin test, and their logs. |
-| `one-time-memory/` | Learning-law one-time memories: atomic, analog, dual-rail, spike-level searches. |
-| `timed-presents/` | Cell-local presents: shield attack, synchronisation, learning-proportional presents. |
-| `keys/` | Twin-cell experiments (abstraction and native R engine) and the inexpressible-subspace search. |
+| `lean/` | the Lean package (`lake build` runs every proof and the axiom audit); `notes/` holds detailed write-ups |
+| `lean-native/` | bridges M1–M5 in kernel-R's native cell semantics; build steps in its README |
+| `lean-bridges/` | Lean map and missing bridges |
+| `dichotomy/` | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
+| `hardness/` | planted generator and attacks (CDCL, Algorithm X, local search, BP, MILP, X3C), algebraic degree, parity solvers, Res(⊕), MAJ5∘XOR₃ |
+| `natural/` | natural learners: plurality, stress tests, moments, the unique-and-hard window |
+| `classification/` | guarded laws against depression, and the unguarded control |
+| `lived-commitment/` | binding and hiding tests |
+| `interface/` | interface built from the learning law |
+| `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations |
+| `quietness/` | quietness test, survey propagation, basin test |
+| `bsf-comparison/` | control: a standard stop-learning synapse |
+| `puf-entropy/`, `one-time-memory/`, `timed-presents/`, `keys/` | closed explorations (PUF entropy, one-time memories, cell-local presents, twin cells) |
 
 **Running the scripts.**
-- Scripts that use the kernel-R model (`closure.py`, or the native engine in `archive/reciprocal/experiments/reciprocal/`) look for kernel-R in the `KERNEL_R` environment variable. By default they look for a `kernel-R` checkout next to this repository.
+- Scripts that use the kernel-R model look for kernel-R in the `KERNEL_R` environment variable. By default they look for a `kernel-R` checkout next to this repository.
 - Run each script from its own folder, e.g. `cd hardness && python3 x3c.py 1 200`.
-- Lean: `cd lean && KERNEL_R=/path/to/kernel-R ./build.sh OrderGoldreich && ./build.sh GoldAudit`.
+- Lean: see "How to check it" in the main README.

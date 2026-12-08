@@ -15,38 +15,7 @@ cms_gj_xor 2.0 120 median 0.62 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT'
 cms_gj_xor 2.0 140 median 2.32 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
 cms_gj_xor 2.0 160 median 5.78 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
 cms_gj_xor 2.0 200 median 43.78 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/789434347176/scratchpad/kill_parity/sweep.py", line 16, in <module>
-    rs = list(ex.map(run, [(cfg, n, delta, s) for s in range(5)]))
-  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
-    return fut.result(timeout)
-           ~~~~~~~~~~^^^^^^^^^
-  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
-    raise self._exception
-  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
-    result = self.fn(*self.args, **self.kwargs)
-  File "/tmp/claude-0/s/789434347176/scratchpad/kill_parity/sweep.py", line 10, in run
-    out = subprocess.run([sys.executable, 'run1.py', *map(str, args), str(TL)], capture_output=True, text=True, timeout=TL + 120)
-  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
-    stdout, stderr = process.communicate(input, timeout=timeout)
-                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
-    stdout, stderr = self._communicate(input, endtime, timeout)
-                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/subprocess.py", line 2156, in _communicate
-    self._check_timeout(endtime, orig_timeout, stdout, stderr)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/subprocess.py", line 1270, in _check_timeout
-    raise TimeoutExpired(
-    ...<2 lines>...
-            stderr=b''.join(stderr_seq) if stderr_seq else None)
-subprocess.TimeoutExpired: Command '['/usr/local/bin/python', 'run1.py', 'cms_gj_xor', '250', '2.0', '0', '600']' timed out after 720 seconds
+# one seed of cms_gj_xor at n=250 exceeded the 720 s wall clock; recorded as TIMEOUT below
 cms_gj_xor 2.0 250 median 630.00 TO 4 ['TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'TIMEOUT', 'UNSAT']
 cadical 2.0 40 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
 cadical 2.0 60 median 0.00 TO 0 ['UNSAT', 'UNSAT', 'UNSAT', 'UNSAT', 'UNSAT']
