@@ -444,6 +444,25 @@ The temporal mechanism goes past 8.139 % because its outcome is stored in b and 
 - An event-exact failure just past each ceiling.
 - The event-exact runs added one M1 condition: ERROR must start after every pulse of the lesson has ended.
 
+## The history ring: first-writer-wins as zero products does not raise the PC degree (checked, `hardness/history-ring/`)
+
+**Question.** In the history ring, two lessons that share a port multiply to zero (x_a·x_b = 0), so monomials are packings. Does this raise the polynomial-calculus degree D needed to refute a forgery of the natural key, relative to the mode K* of the face count?
+
+**Measured** (exact closures over F2 and F3, clean far forgeries; K* from the exact face profile, MCMC at m ≈ 96).
+
+| m | 31.5 | 50 | 57 | 96 |
+|---|---|---|---|---|
+| D | 2–3 | 3 | 3 | ≥ 3, open |
+| K* | 5.75 | ≈ 9.2 | 10 | ≈ 17.4 |
+| D/K* | 0.41–0.43 | 0.33 | 0.30 | ≥ 0.17 |
+
+- D/K* ≤ 0.5 on every finished instance and decreases with m; K* ≈ 0.6·ν grows linearly.
+- **Why.** The conflict zeros are derivable at degree 2 from the Boolean encoding. Ring and cube give the same D and the same Hilbert function H(k) for every k ≤ D − 1, checked exactly on 5 instances: the ring removes only monomials the cube's closure has already made zero.
+- **Controls.** Sparse Count3 dies at degree 1 over F3, PHP gives D = ⌈n/2⌉ + 1, satisfiable instances are never refuted, and the C++ engine matches a pure-Python one.
+- **Goldreich one-hot encoding** (n = 8–14): D = 2, D/K* = 0.10–0.17, degenerate at these sizes.
+
+**Verdict.** Closed: the ring changes the ambient count, not the derivable space.
+
 ## Parity-aware solvers on the Goldreich learner: exponential, with a guess-and-determine exponent of 0.09–0.16·n (checked, `hardness/parity-solvers/`)
 
 **Question.** Do solvers that reason with parities (CryptoMiniSat with Gauss–Jordan elimination on native XOR clauses, which is Res(⊕)-type reasoning) exploit the linear part of xorAnd on the learner's unsatisfiable instances (m = Δn, random wiring, random output)?

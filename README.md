@@ -162,7 +162,7 @@ lake build           # builds every proof with warnings as errors, then runs the
 | [`learning-manufacture/sgd-forgery/`](learning-manufacture/sgd-forgery/sms/results.md) | exact deniability on real and synthetic data, the critical density, the lattice attack; [`gradients/`](learning-manufacture/sgd-forgery/gradients/results.md): real update vectors against uniform SIS |
 | [`learning-manufacture/dichotomy/`](learning-manufacture/dichotomy/) | order collapse and its checks, polymorphism census, native competition, read at entry, tolerance boxes |
 | [`learning-manufacture/lean-native/`](learning-manufacture/lean-native/README.md) | bridges in kernel-R's native cell semantics (M1–M5) |
-| [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | attacks and lower bounds for the original dichotomy |
+| [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | attacks and lower bounds for the original dichotomy; the history ring (closed) |
 | [`learning-manufacture/natural/`](learning-manufacture/natural/) | natural learners: plurality, deniability, stress tests, moments, density thresholds |
 | [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
 
