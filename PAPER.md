@@ -100,6 +100,10 @@ The cell has 41 constants: fixed law constants, charge thresholds and five per-p
 
 In the cryptographic reading, the attacker may read the full state of a genuine device. A genuine copy can be produced only by living a history on a genuine body; this *write-integrity* assumption is a hardware assumption, and we do not claim that it follows from physics (§10). Under it, cloning means producing a lived history that reaches a public state. Whether a history is admissible is enforced by an interface; §10.1 records what is and is not known about removing a trusted arbiter for that interface.
 
+### 2.5 Fabrication model
+
+Each device carries fixed parameters, drawn once at fabrication inside a tolerance box and never changed by use. The Lean bridges cover the ±0.3 % box on the constants of `CELL.md`; event-exact simulation extends the bridges to ±7.76 % by design (§5.7). The law's centres — whole doses Δz = 0.6 and Δb = 0.1, the silence guard, stop on success — do not depend on these parameters, so fabrication mismatch carries no entropy (§10.2). Firing and timing margins are certified per lesson: a uniform fire margin of 2.79 % at ±0.3 %, and a worst timing slack of 0.131 at depth 5 (M4). Analog noise during a lesson, and drift of parameters over the device's life, are not modelled.
+
 ---
 
 ## 3. The dichotomy for every system
@@ -113,6 +117,8 @@ In the cryptographic reading, the attacker may read the full state of a genuine 
 3. `secret_needs_noncommuting`: if two admissible histories of K end at different states, there are a reachable state s and distinct lessons a, b of K with `step (step s a) b ≠ step (step s b) a`.
 
 The three notions involved are distinct. Predictability does not imply commutation (`predictable_not_commuteOn`: an explicit system where differences cancel later), and on the guarded network competition does not imply non-commutation (`competition_not_noncommuting`). The bridge `commuteOn_of_noCompetition` shows that a guarded network without competition commutes on reachable states, which gives a second, independent proof of kernel-R's `order_trace_needs_competition`.
+
+*Per curriculum, the line is one final versus several.* Item 3 is one direction only. On one guarded cell (threshold 1, cap 1) the curriculum {12, 34, 13, 24} has competing lessons and still a single final, so per curriculum the exact dividing line is whether all admissible orders end at the same state; competition is necessary for a second final, not sufficient. kernel-R's room condition (`TieRoom` in `dated_network_memory`: every read keeps its side of the threshold after any other eligible write) gives a sufficient local test: room implies that the lessons commute, hence a single final [proved on paper; checked on 12 000 random curricula with threshold ≤ 3 and cap ≤ 2]. At threshold 1 room coincides with the absence of competition; from threshold 2 on it can hold with competition (e.g. {01, 12}), so kernel-R's predictions extend to curricula that compete. For a fixed threshold t, room is decided in polynomial time, since a violation appears within t − 1 steps [checked].
 
 The abstract core is folklore: the permutation lemma for commuting actions, Mazurkiewicz traces, and the abelian property of chip-firing [Dha90, BLS91]. The restriction to reachable states, the bridge to the guarded network and the two separating counterexamples are specific to this work.
 
