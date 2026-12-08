@@ -1,0 +1,10 @@
+m30_3 ring: D=3 H=1,28,110 monomials of degree <= D-1: 1557
+m30_3 cube: D=3 H=1,28,110 monomials of degree <= D-1: 2017
+m30_7 ring: D=3 H=1,35,225 monomials of degree <= D-1: 1878
+m30_7 cube: D=3 H=1,35,225 monomials of degree <= D-1: 2486
+m30_11 ring: D=3 H=1,26,38 monomials of degree <= D-1: 1508
+m30_11 cube: D=3 H=1,26,38 monomials of degree <= D-1: 2017
+m48_1 ring: D=3 H=1,24,35 monomials of degree <= D-1: 4499
+m48_1 cube: D=3 H=1,24,35 monomials of degree <= D-1: 5357
+m48_7 ring: D=3 H=1,26,82 monomials of degree <= D-1: 2978
+m48_7 cube: D=3 H=1,26,82 monomials of degree <= D-1: 3571
