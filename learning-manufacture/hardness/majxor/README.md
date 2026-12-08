@@ -165,7 +165,7 @@ Each cell lists the minimal degree for each of 3 instances.
 
 Degree 4 never refutes.
 
-Throughout, the minimal degree is axiom degree + 1 = 5, for both r. This is the same plateau `../reslin-general/` found for P5* (4) and maj5 (5); it is not a hardness signal. Degree 5 at n = 24 costs 2–8 min, and degree 6 at n = 24 (190k columns) is out of reach.
+Throughout, the minimal degree is axiom degree + 1 = 5, for both r. This is the same plateau `../reslin-general/` found for P5* (4) and maj5 (5); it is not a hardness signal. Degree 5 at n = 24 costs 2–8 min, and degree 6 at n = 24 (190k columns) was not run.
 
 ### (d) Correlation attack on planted instances (`spectral.py`)
 

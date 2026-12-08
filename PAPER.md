@@ -507,7 +507,7 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 - **Physical scope.** The native results concern the cell of `CELL.md` within stated boxes. There is no transistor-level simulation of the gadget and no chip. Lean covers ±0.3 %; the wider boxes of §5.7 are measured.
 - **Interface confinement.** The key theorems quantify over curriculum lessons in the right phase order. On the raw original gadget, single-line lessons reach post y for many y, including y outside the image of f (230 of 256 small cases) [measured]. The theorems remain correct, but the device reading needs the companion interface (garble detectors that turn every multi-line lesson into a no-op), which is checked by exhaustive search for n ≤ 5 and has no Lean proof; its timed version has not been simulated.
 - **Leakage.** Firing latency is a strictly monotone function of the summed gain, so timed probes read the gains (about 1.8–5.6 bits per probe of a 7.8-bit state, by number of pulsed ports), and the energy reserve relaxes only asymptotically. "The device holds nothing but y" is proved on `Net` (`final_hiding`) but not natively.
-- **The seal.** Write-integrity is a hardware assumption. Other physical write paths exist (focused ion beam, electron beam, ultraviolet; glutamate uncaging in tissue). Any classical law whose state can be read and rewritten at its working precision can be cloned, so security must come from complexity, not from the substrate.
+- **The seal.** Write-integrity is a hardware assumption. Other physical write paths exist (focused ion beam, electron beam, ultraviolet). Any classical law whose state can be read and rewritten at its working precision can be cloned, so security must come from complexity, not from the substrate.
 - **Natural keys.** Thresholds are proved for planted and configuration models; the natural-to-planted transfer is measured; plurality is a conjecture; sizes reach n ≤ 3000 for message passing and n ≤ 600 for complete solvers; exponential and high-degree polynomial growth cannot always be separated. The work is exploratory and was not preregistered.
 - **Not new cryptography.** Any one-way function already gives identification and signatures.
 
@@ -516,17 +516,13 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 | Idea | Why it failed |
 |---|---|
 | Learned strong PUF (body certification) | Whole doses make fabrication mismatch carry no entropy (H = 0 without history; 400 devices per setting, 0.3–3 % mismatch). History gives 0.6–2 bits per cell, below the 31–46-bit interface budget; a model-based attacker predicts 0.97–0.99 after 5–10 queries. |
-| Physical no-cloning by a new law | An emulator needs no room, and physical constants are measurable. Classical physics prices manufacture but never forbids it; every route reduced to a read/write resolution gap or a seal. |
 | Partial doses as extra entropy | The opposite: every port written by a cut lesson gets the same fractional part, so a cut write signs its author. Anonymity needs whole doses. |
 | Re-living as key rotation or group keys | P(W′ = W) ≈ e^{−0.38n}; 0 hits in 2.04·10⁶ re-lives at n ≥ 60. |
 | Resilient predicates from random guarded networks | A guarded cell is a positive threshold gate, hence unate, so depth-1 readouts are never 1-resilient; random depth-2 networks gave at most 0.07 % 1-resilient readouts at arity 5 and 7, and 0 of 2,400 at arity 9. Resilience is obtained by design instead (§7). |
 | A commitment grown by learning | Binding fails: switches of about α(c)·n ports (α = 0.035 at c = 3 down to 0.0048 at c = 8) are found at an estimated 0.006–0.09 bits per port; lattice reduction finds verified switches at every size tried. Hiding holds only for c ≥ 4.5, where binding is weakest. |
 | Reading at entry into the present | Latency leaks the gains; a firing read from rest writes nothing and can be repeated without limit; a sealed present is unreachable from birth. |
-| Twin cells (shared remainder; mutual tuning) | A positive secrecy rate needs an eavesdropper coarser than about 0.05 pulse width; speed-up-only learning leaks through the transient [Kis06]. |
-| Remainder or hidden-subspace keys; chaos asymmetry; reverberating ring | Steerable and readable by timing; physical-only security; synchronisation and control; electromagnetic sensing. |
 | Anchor-trapdoor public-key encryption | Anchors were only 4.5–10 % of the kept packing, and peeling from them recovered nothing more. |
 | "Swallow, never cut" as hardness | The attacker needs only some consistent history, and swallowing adds freedom. It survives only as the cut-free interface mechanism. |
-| "Identity = history" shared between exact twins | Twins need a dealer or a common source; per cell, the interface budget exceeds the entropy, so the state is readable. |
 | An interface where every read writes, as a new primitive | Essentially stateful tamper-proof hardware, where one-time memories and programs are known [GISVW10]. |
 
 ---
@@ -595,7 +591,6 @@ Nicolas Breuillaud directs the work with assistance from Claude (Anthropic) on m
 - [IS20] D. Itsykson, D. Sokolov. Resolution over linear equations modulo two. *Ann. Pure Appl. Logic* 171(1), 2020.
 - [Jan95] S. Janson. Random regular graphs: asymptotic distributions and contiguity. *Combin. Probab. Comput.* 4, 1995.
 - [Kar72] R. M. Karp. Reducibility among combinatorial problems. In *Complexity of Computer Computations*, 1972.
-- [Kis06] L. B. Kish. Totally secure classical communication utilizing Johnson(-like) noise and Kirchhoff's law. *Phys. Lett. A* 352, 2006.
 - [KMOW17] P. K. Kothari, R. Mori, R. O'Donnell, D. Witmer. Sum of squares lower bounds for refuting any CSP. *STOC* 2017.
 - [KR] kernel-R: a guarded learning law. https://github.com/HevisNico/kernel-R
 - [Lam79] L. Lamport. Constructing digital signatures from a one-way function. SRI Technical Report CSL-98, 1979.

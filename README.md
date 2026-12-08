@@ -170,13 +170,8 @@ The native bridges import kernel-R's native cell semantics and compile inside ke
 
 ## The exploration around it
 
-The research runs as a kill loop: propose, look for prior art and killers, test, and either keep the idea or record why it closed. Closed so far:
-- a learned PUF;
-- physical no-cloning by a new law;
-- partial doses as entropy;
-- re-living as key rotation;
-- a forgetting key generator;
-- resilient predicates from random guarded networks;
+The research runs as a kill loop: propose, look for prior art and killers, test, and either keep the idea or record why it closed. The closures that shaped the results:
+- a learned PUF (fabrication mismatch carries no entropy; the history gives only a few bits per cell);
 - a commitment grown by learning (binding fails);
 - reading at entry into the present (latency leaks the gains).
 

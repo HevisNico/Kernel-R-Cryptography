@@ -99,7 +99,7 @@ theorem dichotomy_relativizes (T : OracleSystem σ α) (O : Orc) :
    fun _ hc _ _ hg fg hg' fg' => final_unique_of_commuteOn hc hg fg hg' fg',
    fun _ _ _ hg fg hg' fg' ne => noncommuting_of_two_finals hg fg hg' fg' ne⟩
 
-/-- The one-query form (`step s a := if O (q s a) then … else …`, the auditor's Check 1) is a
+/-- The one-query form (`step s a := if O (q s a) then … else …`) is a
 special case. -/
 theorem dichotomy_relativizes_oneQuery (q : σ → α → List Bool) (st : σ → α → Bool → σ) (i : σ)
     (O : Orc) :

@@ -228,7 +228,7 @@ occur at small n with Δ=1.5, are excluded):
 | 12 | – | – | TIMEOUT (1200 s, seed 0) |
 
 **Why not n ≤ 16.** The state space is the set of affine subspaces of F_2^n of codimension ≤ depth. Search time
-grows about 8–10× per added variable (n=10: 4 s, n=11: ~40–400 s, n=12: >1200 s), so n=13–16 is out of reach
+grows about 8–10× per added variable (n=10: 4 s, n=11: ~40–400 s, n=12: >1200 s), so n=13–16 was not run
 with this exact method. **Reading.** At n ≤ 11 the PDT depth is 2–4 and the DT depth is 5–6. A parity query saves
 about 2 levels, because querying x3 and then x0⊕x1⊕x2 already pins one constraint, while a variable query needs up
 to all 5 variables. The depths are dominated by small-n effects: with m ≥ n tuples of size 5 on ≤ 11 variables,
