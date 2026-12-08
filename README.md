@@ -107,7 +107,7 @@ The median solver time reaches the 60 s limit in the middle band of every datase
 
 ## 6. The origin: predictable before the run, or untraceable after it
 
-> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case, and on average exactly as hard as inverting a one-way function.
+> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. Competition decides at the level of systems, exactly: a system can hide a past if and only if one of its lessons moves a reachable state, and on any curriculum two different finals require two competing lessons. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case, and on average exactly as hard as inverting a one-way function.
 
 | Claim | Proved in Lean | Checked | Not done |
 |---|---|---|---|
