@@ -271,6 +271,13 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Update** (`M5/Cert.lean`, `NetCert.lean`, `StarB.lean`, `Device.lean`, `CertXorAnd.lean`, `CertMaj.lean`). The timing statement now follows from a decidable network certificate (`netCertB_sound`), with a recovery budget tracked along the life. 1944 local certificates for xorAnd and MAJ5 are checked in Lean, and 352 bounded lives pass numerically. `native_keys_iff_preimage_device` holds assuming the certificate on the histories considered. Two points stay open: the certificate's coverage of all reachable states, and lives that repeat E after R, which break the readout physically.
 
+**Coverage by the lower cells** (`M5/CoverTab.lean`, `M5/Cover.lean`). Proved, with no `native_decide` and standard axioms only:
+- **`netCertB_of_upper`.** On every device of the box, for every predicate and wiring, the race cells and, per output, the `U'`, `U` and detector cells meet `NetCertB` along every life of the honest shape. So the certificate of `D*` follows from that of the tree nodes and readouts (`UpperCert`), and so does the key equivalence (`native_keys_iff_preimage_upper`).
+- **Method.** A cone abstraction: each lower batch is built from its sources' windows, so coverage holds by construction. `phaseB` puts the honest-shape states in closed form. In each phase every lower batch is one of 292 table entries, checked by `decide +kernel`.
+- **Budget.** Allowances are at most 3/10 except one `U` batch, which needs 0.3575 for wirings that repeat a variable. That batch is paid by a budget potential.
+
+**Still open:** `UpperCert`, the 62 tree nodes and the readout of each output, per predicate. With these windows it passes numerically on the 352 lives, with largest allowance 0.38.
+
 ## Bridge M4: timing between cells; the native key equivalence on the native network (Lean, `lean-native/M4/`)
 
 **Claim.** Run in kernel-R's native semantics, the native gadget's network realises every gadget lesson cell by cell. Hence lived histories correspond exactly to preimages on the native network, for every device in the ±0.3 % box.

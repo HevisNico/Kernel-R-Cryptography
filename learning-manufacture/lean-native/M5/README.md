@@ -52,8 +52,21 @@ All files are proved, with no `sorry`; the main theorems use only the standard a
 - No predicate-uniform, b-free certificate exists: late tree children need up to 0.37, above the cap allowance 3/10, so the recovery budget is required.
 - On 352 bounded lives (11 predicates), every local check and budget check passes numerically.
 
+## Update: coverage of the certificate by the lower cells
+
+| File | Content |
+|---|---|
+| `CoverTab.lean` | The finite certificate tables of the race cells (27 batches), `U'` (53), `U` (125) and detectors (87), each with plan, FIRE decision, allowance and window, and the checks, all by `decide +kernel`: every entry passes `planOK`, and every batch the parameterisation below can present is in its table. |
+| `Cover.lean` | The cone abstraction and the reduction. A lower cell's batch is built from its counts, its pulsed set and its sources' windows (`lowB`), so coverage holds at every state (`lower_covers`). `phaseB` gives the (state, lesson) pairs of the bounded interface in closed form (`pre`, `mid`, `out`). In each phase every lower batch is a closed term found in its table (`lower_found`). A budget potential pays for the declared late pulses (`pot_step`). |
+
+**Proved** (no `sorry`, no `native_decide`, standard axioms only).
+- `netCertB_of_upper`: on every device of the box, for every predicate `P` and wiring `S`, `NetCertB P S ifaceB dev` holds as soon as the tree nodes and readouts meet their part of it (`UpperCert`), with the lower cells' windows as inputs. Hence `native_keys_iff_preimage_upper`.
+- The `2n` race cells and, per output, the 96 cells `U'`, `U` and `D` need no further hypothesis. Every lower allowance is at most 3/10, valid at any recovery, except one `U` batch (a wiring that repeats a variable at positions 0, 1 and one of 2, 3, 4), which needs 0.3575 and is paid by the potential.
+
+**Numerically.** With these lower windows, on the 352 bounded lives (11 predicates) every lower batch lies in the tables, and every tree and readout batch has a passing plan within `lamOf`/`lamW` of the accumulated budget (largest allowance 0.38).
+
 **Still open.**
-- **`NetCertB` coverage.** Covering every reachable (state, lesson) pair needs a cone abstraction and an enumeration.
+- **`UpperCert`.** The 62 tree nodes and the readout of each output, per predicate. Their windows depend on which of the 32 detectors fire, and their allowances exceed 3/10 in some pair lessons, so the budget must be counted along the life.
 - **Unbounded lives.** A repeated E after R fires O 0.64 before the guard, beyond the capped allowance, so `NetCertB` is false for those lives under this design. The gadget's `Admissible` interface allows them. Restricting the interface to the honest shape keeps the key equivalence in both directions, and is the natural fix.
 
 ## Build
@@ -67,5 +80,5 @@ roots = ["M4.Latency", "M4.Cell", "M4.SkewFlow", "M4.SkewTimeline", "M4.SkewRun"
 
 [[lean_lib]]
 name = "GadgetM5"
-roots = ["M5.Carry", "M5.CellBand", "M5.Wide", "M5.GadgetCarry", "M5.Star", "M5.SkewT", "M5.CellT", "M5.StarT", "M5.Cert", "M5.NetCert", "M5.StarB", "M5.Device", "M5.CertXorAnd", "M5.CertMaj"]
+roots = ["M5.Carry", "M5.CellBand", "M5.Wide", "M5.GadgetCarry", "M5.Star", "M5.SkewT", "M5.CellT", "M5.StarT", "M5.Cert", "M5.NetCert", "M5.StarB", "M5.Device", "M5.CertXorAnd", "M5.CertMaj", "M5.CoverTab", "M5.Cover"]
 ```

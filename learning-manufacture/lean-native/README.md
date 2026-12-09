@@ -56,7 +56,7 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 
 ## Bridge M5: b across lessons
 
-See [`M5/README.md`](M5/README.md). With the guard `oE` at 49/20, `native_keys_iff_preimage_star` gives the key equivalence on the real device with b carried, for lives of the honest shape. A per-predicate timing certificate and the removal of the shape condition are open.
+See [`M5/README.md`](M5/README.md). With the guard `oE` at 49/20, `native_keys_iff_preimage_star` gives the key equivalence on the real device with b carried, for lives of the honest shape. The timing certificate is proved for the race, `U'`, `U` and detector cells (`netCertB_of_upper`). It remains open for the tree nodes and readouts, and so does the removal of the shape condition.
 
 ## Bridge M4: timing between cells
 
