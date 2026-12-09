@@ -1,0 +1,6 @@
+(A) curricula 4000 (with duplicate lessons 1545), ports 22267, of which uncovered 7505; predictable 1224, of which with competition 484 -- all assertions pass
+(B) 2-port per-port decider (max-weight matching) agrees with brute force on 20117 ports
+(C) X3C gadget: v fixed <=> no exact cover, 600 instances (109 with a cover)
+(D) TYZ curriculum: single final <=> CIS <=> UNSAT on 120 3-SAT instances (n = 4, 5; 60 SAT, 60 UNSAT); largest lesson 230 ports
+(E) 3-port census: 3000 curricula, 6 predictable; smallest missability witness (lessons) histogram {1: 2991, 2: 3}
+all checks pass
