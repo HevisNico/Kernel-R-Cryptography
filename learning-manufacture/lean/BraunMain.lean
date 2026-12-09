@@ -175,4 +175,68 @@ theorem resLin_braun_expanding {P : (Fin 5 → Bool) → Bool} (hP : Forcing3 P)
     exact_mod_cast this
   linarith
 
+/-- Every Res(⊕) refutation (every 3-forcing `P`, every `y`) of the canonical CNF has
+`exp(c) ≤ 2(3·size + 32m)`. -/
+def HardResLinBraun (S : Wiring n m) (c : ℝ) : Prop :=
+  ∀ P : (Fin 5 → Bool) → Bool, Forcing3 P → ∀ (y : Fin m → Bool) (l : List (LinClause n)),
+    ResLin (canonCNF (fun _ => P) (fun j k => S j k) y) l → (∅ : LinClause n) ∈ l →
+      Real.exp c ≤ 2 * (3 * l.length + 32 * m)
+
+open Classical in
+/-- **Unconditional Res(⊕) lower bound for uniformly random wirings.** Let `m ≤ Δn`
+(`Δ ≥ 1`, `m ≥ 1`), `n ≥ 40`, `64K⁴s ≤ n` (`K = 4e⁵Δ`), `d₀ + 1 ≥ 20eΔ`, and `h, k` satisfy
+the conditions of `resLin_braun_expanding` for `s` and `d₀`. Then all but a
+`128K⁴/n + e·n·2^{−(d₀+1)}` fraction of the `(n)₅^m` wirings satisfy `HardResLinBraun` with
+exponent `(h−1)k²/n`. (Uniform wirings have unbounded maximum degree; the second term pays for
+the maximum degree `≤ d₀`, so `d₀ ≈ 2 log₂ n` makes it `O(1/n)`.) -/
+theorem resLin_braun_random {Δ : ℝ} (hΔ : 1 ≤ Δ) (hm : (m : ℝ) ≤ Δ * n) (hm1 : 0 < m)
+    (hn : 40 ≤ n) {s d₀ : ℕ} (hsn : 64 * Kc Δ ^ 4 * s ≤ n) (hd₀ : 20 * Real.exp 1 * Δ ≤ d₀ + 1)
+    (h k : ℕ) (hh : 1 ≤ h) (hk : 1 ≤ k)
+    (hB : 72 * d₀ * (k * (max (2 * h + 5) (4 * h + 1) + 1)) ≤ s) (hs : 360 * d₀ ≤ s)
+    (hhk : h * (k + 1) + 1 ≤ n)
+    (hz : ((1024 * (5 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n) ≤ 1 / 4)
+    (hz2 : 64 * m * ((((1024 * (5 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2) ≤ 1) :
+    ((univ.filter fun S : Wiring n m =>
+        ¬ HardResLinBraun S (((h - 1 : ℕ) : ℝ) * k ^ 2 / n)).card : ℝ) ≤
+      (128 * Kc Δ ^ 4 / n + n * Real.exp 1 * (1 / 2) ^ (d₀ + 1)) * Fintype.card (Wiring n m) := by
+  have hd₁ : 1 ≤ d₀ := by
+    -- `d₀ + 1 ≥ 20eΔ ≥ 20e > 2`
+    have h2 : (2 : ℝ) < d₀ + 1 := by
+      have := Real.add_one_le_exp (1 : ℝ); nlinarith
+    have : (1 : ℝ) < d₀ := by linarith
+    exact_mod_cast this.le
+  have hsub : (univ.filter fun S : Wiring n m =>
+        ¬ HardResLinBraun S (((h - 1 : ℕ) : ℝ) * k ^ 2 / n)) ⊆
+      (univ.filter fun S : Wiring n m => ¬ Expands S s) ∪
+        (univ.filter fun S : Wiring n m => ¬ HeavyOK S 1 d₀) := by
+    intro S hS
+    simp only [mem_filter, mem_univ, true_and, mem_union] at hS ⊢
+    by_contra hc
+    push Not at hc
+    apply hS
+    intro P hP y l hl hbot
+    have hdeg : ∀ v, (univ.filter fun q : Fin m × Fin 5 => S q.1 q.2 = v).card ≤ d₀ := by
+      intro v
+      have := hc.2 {v} (by simp)
+      have e : slots (k := 5) S {v} = univ.filter fun q : Fin m × Fin 5 => S q.1 q.2 = v := by
+        ext q; simp [slots]
+      rwa [e] at this
+    exact resLin_braun_expanding hP S hm1 hc.1 hd₁ hdeg h k hh hk hB hs hhk hz hz2 y hl hbot
+  refine (Nat.cast_le.2 ((card_le_card hsub).trans (card_union_le _ _))).trans ?_
+  push_cast
+  have hE := card_not_expands_le hΔ hm (by omega) hsn
+  have hH := card_not_heavy_le (m := m) hn (a := 1) (L := d₀) (by omega)
+  have hT := heavy_term hΔ hm (by omega) (a := 1) (ℓ := d₀ + 1) (Λ := d₀ + 1) le_rfl (by omega)
+    (by exact_mod_cast hd₀)
+  simp only [Nat.cast_one, div_one, pow_one] at hT
+  have hW : (0 : ℝ) ≤ Fintype.card (Wiring n m) := by positivity
+  have hH' : ((univ.filter fun S : Wiring n m => ¬ HeavyOK S 1 d₀).card : ℝ) ≤
+      n * Real.exp 1 * (1 / 2) ^ (d₀ + 1) * Fintype.card (Wiring n m) := by
+    refine hH.trans ?_
+    simp only [Nat.cast_one] at hT ⊢
+    exact mul_le_mul_of_nonneg_right hT hW
+  calc _ ≤ 128 * Kc Δ ^ 4 / n * Fintype.card (Wiring n m) +
+        n * Real.exp 1 * (1 / 2) ^ (d₀ + 1) * Fintype.card (Wiring n m) := add_le_add hE hH'
+    _ = _ := by ring
+
 end PCLower
