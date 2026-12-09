@@ -42,6 +42,10 @@ import MajXorRandom
 import MajXorScaffold
 import Oracle
 import LawReduce
+import LawCapped
+import LawBands
+import LawPreload
+import LawGadget
 
 /-! # Axiom audit
 
@@ -54,7 +58,7 @@ open Lean Elab Command
 def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
 
 /-- The modules whose declarations are audited. -/
-def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `OrderDegeneracy, `OrderHamilton, `Deniability, `Perceptron, `HingeSGD, `MinibatchSGD, `Pegasos, `BiasSGD, `ForgerySIS, `OwnerCheck, `ZeroPort, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold, `NativeCells, `NativeGadget, `NativeGadgetScaffold, `PCBasic, `PCReduce, `PCExpander, `LemmaG, `LemmaGRandom, `LemmaGScaffold, `MajXor, `PCSubst, `MajXorPC, `MajXorRandom, `MajXorScaffold, `Oracle, `NativeHonest, `NetFront, `NativeInterface, `LawReduce]
+def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `OrderDegeneracy, `OrderHamilton, `Deniability, `Perceptron, `HingeSGD, `MinibatchSGD, `Pegasos, `BiasSGD, `ForgerySIS, `OwnerCheck, `ZeroPort, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold, `NativeCells, `NativeGadget, `NativeGadgetScaffold, `PCBasic, `PCReduce, `PCExpander, `LemmaG, `LemmaGRandom, `LemmaGScaffold, `MajXor, `PCSubst, `MajXorPC, `MajXorRandom, `MajXorScaffold, `Oracle, `NativeHonest, `NetFront, `NativeInterface, `LawReduce, `LawCapped, `LawBands, `LawPreload, `LawGadget]
 
 /-- Fails unless every declaration of the audited modules uses only allowed axioms. -/
 elab "#audit_project" : command => do
