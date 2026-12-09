@@ -58,7 +58,7 @@ every non-empty `C_v` is strong.
     (1979), each component is then `K_{2n}` or `K_{n,n}`.
   - Check (B) compared this test with brute force on 20,117 ports.
 - **PRED is coNP-complete for unbounded lesson size** (new here, as a corollary).
-  - Tao, Yang and Zang (arXiv:2608.11289, Aug. 2026) prove that CIS recognition is
+  - Tao, Yang and Zang (arXiv:2608.11289, Aug. 2026, preprint, not peer-reviewed) prove that CIS recognition is
     coNP-complete. Their reduction maps 3-SAT to a graph `G` such that:
     - in the unsatisfiable case, `G` is CIS;
     - in the satisfiable case, the clause clique `{c_1, …, c_m}` (maximal by their (14)) misses

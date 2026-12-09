@@ -1186,7 +1186,7 @@ Every cheat found is verified by exact simulation.
 - With lessons of at most 2 ports, missability is a matching-saturation question (`twoPort_not_strong_iff`). It is therefore polynomial, by Edmonds' algorithm.
 - With lessons of at most 3 ports, port `v` of `H ∪ {{v,u} : u ∈ U}` is fixed iff `H` has no exact cover of `U` (`gadget_fixed_iff`). So deciding whether one bit is fixed before the run is coNP-complete.
 
-**Paper, from Tao–Yang–Zang 2026 (CIS recognition is coNP-complete, arXiv:2608.11289).** With unbounded lessons, deciding whether a curriculum has a single final is coNP-complete. The curriculum is built as follows:
+**Paper, from Tao–Yang–Zang 2026 (CIS recognition is coNP-complete, arXiv:2608.11289, preprint, not peer-reviewed).** With unbounded lessons, deciding whether a curriculum has a single final is coNP-complete. The curriculum is built as follows:
 - lessons are the vertices of their graph;
 - ports are the clause clique plus one maximal clique per edge, which makes polynomially many ports.
 
