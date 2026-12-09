@@ -154,4 +154,76 @@ theorem affine_lower_bound_random {Δ : ℝ} (hΔ : 1 ≤ Δ) (hm : (m : ℝ) �
         Fintype.card (Wiring 5 n m) := by
   exact StatementProof.affine_random hΔ hm hm1 hd hn
 
+/-! ## Asymptotic forms -/
+
+/-- Every AffineDAG refutation of `F(P, W, b)` (every 3-forcing `P`, every `b`) has size
+at least `exp(e)`. -/
+def SizeAtLeast (W : Wiring 5 n m) (e : ℝ) : Prop :=
+  ∀ P : (Fin 5 → Bool) → Bool, ThreeForcing P → ∀ (b : Fin m → Bool) (S : ℕ)
+    (L : Fin S → LinClause n), IsAffineRefutation (cspCNF P W b) L → Real.exp e ≤ S
+
+/-- The threshold of the expander corollary:
+`⌈max(N₀, 2(ln(256Δ/c) + 5)/c)⌉`, `c = rate d Δ σ`. -/
+noncomputable def NExp (d : ℕ) (Δ σ : ℝ) : ℕ :=
+  ⌈max (N0 d Δ σ) (2 * (Real.log (256 * Δ / rate d Δ σ) + 5) / rate d Δ σ)⌉₊
+
+/-- **(a) Expanders, explicit.** For `n ≥ NExp d Δ σ`, under the hypotheses of
+`affine_lower_bound`, every AffineDAG refutation has size `≥ exp(c n / 2)`, `c = rate d Δ σ`. -/
+theorem affine_size_expander {P : (Fin 5 → Bool) → Bool} (hP : ThreeForcing P)
+    (W : Wiring 5 n m) (b : Fin m → Bool) {d s : ℕ} {Δ σ : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ)
+    (hσ : 1 ≤ σ) (hm1 : 1 ≤ m) (hm : (m : ℝ) ≤ Δ * n) (hdeg : DegreeLE W d)
+    (hexp : Expanding W s) (hs : (n : ℝ) ≤ σ * s) (hn : NExp d Δ σ ≤ n) {S : ℕ}
+    (L : Fin S → LinClause n) (hL : IsAffineRefutation (cspCNF P W b) L) :
+    Real.exp (rate d Δ σ / 2 * n) ≤ S := by
+  exact StatementProof.affine_expander_asymp hP W b hd hΔ hσ hm1 hm hdeg hexp hs hn L hL
+
+/-- **(a) Expanders, asymptotic.** For fixed `d, Δ, σ ≥ 1`: `∃ c > 0, ∃ N, ∀ n ≥ N`, every
+wiring with `1 ≤ m ≤ Δn` constraints, variable degree `≤ d`, expanding up to size `s ≥ n/σ`, has
+every AffineDAG refutation of size `≥ exp(c n)` (`c = rate d Δ σ / 2`, `N = NExp d Δ σ`). -/
+theorem affine_size_expander_asymp {d : ℕ} {Δ σ : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ) (hσ : 1 ≤ σ) :
+    ∃ c > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, ∀ (m : ℕ) (W : Wiring 5 n m) (s : ℕ), 1 ≤ m →
+      (m : ℝ) ≤ Δ * n → DegreeLE W d → Expanding W s → (n : ℝ) ≤ σ * s →
+        SizeAtLeast W (c * n) := by
+  exact StatementProof.expander_exists hd hΔ hσ
+
+/-- `μ(Δ) = 36960 σ (ln(36960 σ) + 1) + 3`, `σ = 128 K⁴`. -/
+noncomputable def muR (Δ : ℝ) : ℝ :=
+  36960 * (128 * K Δ ^ 4) * (Real.log (36960 * (128 * K Δ ^ 4)) + 1) + 3
+
+/-- `Γ(Δ) = 128 Δ · 25600⁴ · 4⁸ · μ²`. -/
+noncomputable def GamR (Δ : ℝ) : ℝ := 128 * Δ * 25600 ^ 4 * 4 ^ 8 * muR Δ ^ 2
+
+/-- The rate of the random corollary, `1 / (2Γ)`. -/
+noncomputable def cRand (Δ : ℝ) : ℝ := 1 / (2 * GamR Δ)
+
+/-- The threshold of the random corollary:
+`max(⌈(Γ (ln(128Δ) + 7) 260¹³)^{20/19}⌉, ⌈e^{3+50Δ}⌉, ⌈2(128K⁴ + 3)⌉)`. -/
+noncomputable def NRand (Δ : ℝ) : ℕ :=
+  max (max ⌈(GamR Δ * (Real.log (128 * Δ) + 7) * 260 ^ 13) ^ ((20 : ℝ) / 19)⌉₊
+    ⌈Real.exp (3 + 50 * Δ)⌉₊) ⌈2 * (128 * K Δ ^ 4 + 3)⌉₊
+
+open Classical in
+/-- **(b) Uniform random wirings, explicit.** For `n ≥ NRand Δ` and `1 ≤ m ≤ Δn`, at most a
+`(128K⁴ + 3)/n ≤ 1/2` fraction of the `(n)₅^m` wirings have some AffineDAG refutation (some
+3-forcing `P`, some `b`) of size `< exp(c n / ln¹² n)`, `c = cRand Δ`. (Inside the proof, the
+degree cut-off is `d₀ = 2(⌊log₂ n⌋ + 1) + ⌈55Δ⌉`, so that `n e 2^{−(d₀+1)} ≤ 3/n`.) -/
+theorem affine_size_random {Δ : ℝ} (hΔ : 1 ≤ Δ) (hn : NRand Δ ≤ n) (hm1 : 1 ≤ m)
+    (hm : (m : ℝ) ≤ Δ * n) :
+    ((univ.filter fun W : Wiring 5 n m =>
+        ¬ SizeAtLeast W (cRand Δ * n / Real.log n ^ 12)).card : ℝ) ≤
+      (128 * K Δ ^ 4 + 3) / n * Fintype.card (Wiring 5 n m) ∧
+      (128 * K Δ ^ 4 + 3) / n ≤ 1 / 2 := by
+  exact StatementProof.affine_random_asymp hΔ hn hm1 hm
+
+open Classical in
+/-- **(b) Uniform random wirings, asymptotic.** For fixed `Δ ≥ 1`: `∃ c > 0, ∃ N, ∀ n ≥ N`,
+for `1 ≤ m ≤ Δn`, at most half of the wirings have an AffineDAG refutation of size
+`< exp(c n / ln¹² n)` (`c = cRand Δ`, `N = NRand Δ`). -/
+theorem affine_size_random_asymp {Δ : ℝ} (hΔ : 1 ≤ Δ) :
+    ∃ c > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ Δ * n →
+      ((univ.filter fun W : Wiring 5 n m =>
+        ¬ SizeAtLeast W (c * n / Real.log n ^ 12)).card : ℝ) ≤
+        1 / 2 * Fintype.card (Wiring 5 n m) := by
+  exact StatementProof.random_exists hΔ
+
 end Statement

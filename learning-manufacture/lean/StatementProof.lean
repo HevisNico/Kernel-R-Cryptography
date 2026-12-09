@@ -466,4 +466,344 @@ theorem affine_random {Δ : ℝ} (hΔ : 1 ≤ Δ) (hm : (m : ℝ) ≤ Δ * n) (h
         n * Real.exp 1 * (1 / 2) ^ (d + 1) * Fintype.card (Wiring n m) := add_le_add hE hH'
     _ = _ := by ring
 
+/-! ## From `exp(r n) ≤ 6S + 64m` to `S ≥ exp(r n / 2)` -/
+
+theorem size_of_bound {r Δ : ℝ} {S : ℕ} (hΔ : 1 ≤ Δ) (hn : 1 ≤ n) (hm : (m : ℝ) ≤ Δ * n)
+    (hb : Real.exp (r * n) ≤ 6 * S + 64 * m) (hy : Real.log (128 * Δ * n) + 6 ≤ r * n) :
+    Real.exp (r * n / 2) ≤ S := by
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hpos : (0 : ℝ) < 128 * Δ * n := by positivity
+  have h1 : 128 * Δ * n ≤ Real.exp (r * n) := by
+    calc 128 * Δ * n = Real.exp (Real.log (128 * Δ * n)) := (Real.exp_log hpos).symm
+      _ ≤ Real.exp (r * n) := Real.exp_le_exp.2 (by linarith)
+  have h12 : (12 : ℝ) ≤ Real.exp (r * n / 2) := by
+    have hl : 0 ≤ Real.log (128 * Δ * n) := Real.log_nonneg (by nlinarith)
+    have : (3 : ℝ) ≤ r * n / 2 := by linarith
+    have h5 : Real.exp 3 ≤ Real.exp (r * n / 2) := Real.exp_le_exp.2 this
+    have : (12 : ℝ) ≤ Real.exp 3 := by
+      have h := Real.exp_one_gt_d9
+      have e : Real.exp 3 = Real.exp 1 * Real.exp 1 * Real.exp 1 := by
+        rw [← Real.exp_add, ← Real.exp_add]; norm_num
+      nlinarith
+    linarith
+  have hsq : Real.exp (r * n) = Real.exp (r * n / 2) * Real.exp (r * n / 2) := by
+    rw [← Real.exp_add]; ring_nf
+  have hS : Real.exp (r * n) ≤ 12 * S := by nlinarith
+  nlinarith [Real.exp_pos (r * n / 2)]
+
+/-! ## (a) Bounded-degree expanders -/
+
+/-- The threshold of the expander corollary. -/
+noncomputable def NExp (d : ℕ) (Δ σ : ℝ) : ℕ :=
+  ⌈max (N0 d Δ σ) (2 * (Real.log (256 * Δ / rate d Δ σ) + 5) / rate d Δ σ)⌉₊
+
+theorem rate_pos {d : ℕ} {Δ σ : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ) : 0 < rate d Δ σ := by
+  have := one_le_cA hd hΔ
+  unfold rate
+  have : (0 : ℝ) < (cM d σ : ℝ) ^ 2 := by
+    have : 0 < cM d σ := by unfold cM; omega
+    positivity
+  have : (0 : ℝ) < 128 * cA d Δ * (cM d σ : ℝ) ^ 2 := by positivity
+  positivity
+
+theorem affine_expander_asymp {P : (Fin 5 → Bool) → Bool} (hP : Forcing3 P) (W : Wiring n m)
+    (y : Fin m → Bool) {d s : ℕ} {Δ σ : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ) (hσ : 1 ≤ σ)
+    (hm1 : 1 ≤ m) (hm : (m : ℝ) ≤ Δ * n)
+    (hdeg : ∀ v, (univ.filter fun q : Fin m × Fin 5 => W q.1 q.2 = v).card ≤ d)
+    (hexp : ∀ T : Finset (Fin m), 1 ≤ T.card → T.card ≤ s →
+      (4 * 5 - 5) * T.card < 4 * (T.biUnion fun j => univ.image fun i => W j i).card)
+    (hs : (n : ℝ) ≤ σ * s) (hn : NExp d Δ σ ≤ n) {N : ℕ}
+    (L : Fin N → FiniteParityClause (Fin n))
+    (hL : AffRef (canonCNF (fun _ => P) (fun j k => W j k) y) L) :
+    Real.exp (rate d Δ σ / 2 * n) ≤ N := by
+  have hr := rate_pos (σ := σ) hd hΔ
+  set r := rate d Δ σ with hrdef
+  have hn' : max (N0 d Δ σ) (2 * (Real.log (256 * Δ / r) + 5) / r) ≤ n :=
+    (Nat.le_ceil _).trans (by exact_mod_cast hn)
+  have hN0 : N0 d Δ σ ≤ n := (le_max_left _ _).trans hn'
+  have hN1 : 2 * (Real.log (256 * Δ / r) + 5) / r ≤ n := (le_max_right _ _).trans hn'
+  have hb := affine_expander hP W y hd hΔ hσ hm1 hm hdeg hexp hs hN0 L hL
+  have hnpos : (1 : ℝ) ≤ n := by
+    have := hd; have hA := one_le_cA hd hΔ
+    obtain ⟨-, -, hM⟩ := cM_ge hd hσ
+    have : (2 : ℝ) ≤ cM d σ := by exact_mod_cast hM
+    have : 1 ≤ N0 d Δ σ := by unfold N0; nlinarith
+    linarith
+  have hn1 : 1 ≤ n := by exact_mod_cast hnpos
+  -- tangent: `log n ≤ r n / 2 − 1 + log (2 / r)`
+  have htan : Real.log n ≤ r * n / 2 - 1 + Real.log (2 / r) := by
+    have h := Real.log_le_sub_one_of_pos (show 0 < r * n / 2 by positivity)
+    have e : Real.log (r * n / 2) = Real.log n - Real.log (2 / r) := by
+      rw [show r * n / 2 = n / (2 / r) by field_simp, Real.log_div (by positivity) (by positivity)]
+    linarith
+  have hy : Real.log (128 * Δ * n) + 6 ≤ r * n := by
+    rw [Real.log_mul (by positivity) (by positivity)]
+    have e : Real.log (256 * Δ / r) = Real.log (128 * Δ) + Real.log (2 / r) := by
+      rw [← Real.log_mul (by positivity) (by positivity)]; congr 1; field_simp; ring
+    have : 2 * (Real.log (256 * Δ / r) + 5) ≤ r * n := by
+      rwa [div_le_iff₀ hr, mul_comm (n : ℝ)] at hN1
+    linarith
+  have := size_of_bound hΔ hn1 hm hb hy
+  rwa [show r / 2 * n = r * n / 2 by ring]
+
+/-! ## (b) Uniform random wirings, `d₀ = 2(⌊log₂ n⌋ + 1) + ⌈55Δ⌉` -/
+
+/-- `d₀(n) = 2(⌊log₂ n⌋ + 1) + ⌈55 Δ⌉`. -/
+noncomputable def d0 (Δ : ℝ) (n : ℕ) : ℕ := 2 * (Nat.log 2 n + 1) + ⌈55 * Δ⌉₊
+
+/-- `μ = 36960 σ (ln(36960 σ) + 1) + 3`, `σ = 128 K⁴`. -/
+noncomputable def muR (Δ : ℝ) : ℝ :=
+  36960 * (128 * Kc Δ ^ 4) * (Real.log (36960 * (128 * Kc Δ ^ 4)) + 1) + 3
+
+/-- `Γ = 128 Δ 25600⁴ 4⁸ μ²`. -/
+noncomputable def GamR (Δ : ℝ) : ℝ := 128 * Δ * 25600 ^ 4 * 4 ^ 8 * muR Δ ^ 2
+
+/-- The rate of the random corollary, `1 / (2Γ)`. -/
+noncomputable def cRand (Δ : ℝ) : ℝ := 1 / (2 * GamR Δ)
+
+/-- The threshold of the random corollary. -/
+noncomputable def NRand (Δ : ℝ) : ℕ :=
+  max (max ⌈(GamR Δ * (Real.log (128 * Δ) + 7) * 260 ^ 13) ^ ((20 : ℝ) / 19)⌉₊
+    ⌈Real.exp (3 + 50 * Δ)⌉₊) ⌈2 * (128 * Kc Δ ^ 4 + 3)⌉₊
+
+/-- Every `AffRef` (every 3-forcing `P`, every `y`) has at least `exp(e)` lines. -/
+def SizeW (W : Wiring n m) (e : ℝ) : Prop :=
+  ∀ P : (Fin 5 → Bool) → Bool, Forcing3 P → ∀ (y : Fin m → Bool) (N : ℕ)
+    (L : Fin N → FiniteParityClause (Fin n)), AffRef (canonCNF (fun _ => P) (fun j k => W j k) y) L →
+      Real.exp e ≤ N
+
+theorem one_le_muR {Δ : ℝ} (hΔ : 1 ≤ Δ) : 1 ≤ muR Δ := by
+  have hK := one_le_pow₀ (n := 4) (one_le_Kc hΔ)
+  have hl : 0 ≤ Real.log (36960 * (128 * Kc Δ ^ 4)) := Real.log_nonneg (by nlinarith)
+  unfold muR; nlinarith
+
+theorem one_le_GamR {Δ : ℝ} (hΔ : 1 ≤ Δ) : 1 ≤ GamR Δ := by
+  have := one_le_muR hΔ
+  have : 1 ≤ muR Δ ^ 2 := one_le_pow₀ this
+  unfold GamR; nlinarith
+
+theorem d0_le {Δ : ℝ} (hΔ : 1 ≤ Δ) (hn : 1 ≤ n) (hu : 3 + 50 * Δ ≤ Real.log n) :
+    (d0 Δ n : ℝ) ≤ 4 * Real.log n := by
+  have h2 : 2 ^ Nat.log 2 n ≤ n := Nat.pow_log_le_self 2 (by omega)
+  have h2' : ((2 : ℝ) ^ Nat.log 2 n) ≤ n := by exact_mod_cast h2
+  have hL : (Nat.log 2 n : ℝ) * Real.log 2 ≤ Real.log n := by
+    rw [← Real.log_pow]; exact Real.log_le_log (by positivity) h2'
+  have hl2 := Real.log_two_gt_d9
+  have hL' : (Nat.log 2 n : ℝ) * 0.6931471803 ≤ Real.log n := by
+    have : (0 : ℝ) ≤ Nat.log 2 n := by positivity
+    nlinarith
+  have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 55 * Δ by linarith)
+  unfold d0; push_cast
+  linarith
+
+theorem frac_le {Δ : ℝ} (hn : 1 ≤ n) :
+    (n : ℝ) * Real.exp 1 * (1 / 2) ^ (d0 Δ n + 1) ≤ 3 / n := by
+  have hlt : n < 2 ^ (Nat.log 2 n + 1) := Nat.lt_pow_succ_log_self (by norm_num) n
+  have hlt' : (n : ℝ) ≤ 2 ^ (Nat.log 2 n + 1) := by exact_mod_cast hlt.le
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hp : (1 / 2 : ℝ) ^ (d0 Δ n + 1) ≤ (1 / 2) ^ (2 * (Nat.log 2 n + 1)) :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) (by unfold d0; omega)
+  have e : ((1 / 2 : ℝ) ^ (2 * (Nat.log 2 n + 1))) = 1 / ((2 : ℝ) ^ (Nat.log 2 n + 1)) ^ 2 := by
+    rw [pow_mul, one_div_pow, one_div_pow, ← pow_mul, ← pow_mul, mul_comm]
+  have hq : (1 / 2 : ℝ) ^ (d0 Δ n + 1) ≤ 1 / (n : ℝ) ^ 2 := by
+    refine hp.trans (le_of_eq_of_le e ?_)
+    exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) hlt' 2)
+  have he := Real.exp_one_lt_d9
+  have h0 : (0 : ℝ) ≤ n * Real.exp 1 := by positivity
+  calc (n : ℝ) * Real.exp 1 * (1 / 2) ^ (d0 Δ n + 1) ≤ n * Real.exp 1 * (1 / (n : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_left hq h0
+    _ = Real.exp 1 / n := by field_simp
+    _ ≤ 3 / n := by gcongr; linarith
+
+theorem rate_le {d : ℕ} {Δ u : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ) (hu : 1 ≤ u) (hdu : (d : ℝ) ≤ 4 * u) :
+    128 * cA d Δ * (cM d (128 * Kc Δ ^ 4) : ℝ) ^ 2 ≤ GamR Δ * u ^ 12 := by
+  set σ : ℝ := 128 * Kc Δ ^ 4 with hσ
+  have hK := one_le_pow₀ (n := 4) (one_le_Kc hΔ)
+  have hσ1 : 1 ≤ σ := by rw [hσ]; linarith
+  have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
+  have hd0 : (0 : ℝ) ≤ d := by linarith
+  -- `A ≤ Δ 25600⁴ 4⁸ u⁸`
+  have hA : cA d Δ ≤ Δ * 25600 ^ 4 * 4 ^ 8 * u ^ 8 := by
+    have e : cA d Δ = Δ * 25600 ^ 4 * (d : ℝ) ^ 8 := by unfold cA; push_cast; ring
+    rw [e]
+    have : (d : ℝ) ^ 8 ≤ (4 * u) ^ 8 := pow_le_pow_left₀ hd0 hdu 8
+    have e2 : (4 * u) ^ 8 = 4 ^ 8 * u ^ 8 := by ring
+    rw [e2] at this
+    have hc : (0 : ℝ) ≤ Δ * 25600 ^ 4 := by positivity
+    nlinarith
+  -- `M ≤ μ u²`
+  have hM : (cM d σ : ℝ) ≤ muR Δ * u ^ 2 := by
+    have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 2 * cB d σ * Real.log (2 * cB d σ) by
+      have := one_le_log_two_cB hd hσ1
+      have : 0 ≤ cB d σ := by unfold cB; positivity
+      positivity)
+    have hM1 : (cM d σ : ℝ) ≤ 2 * cB d σ * Real.log (2 * cB d σ) + 3 := by
+      unfold cM; push_cast; linarith
+    have h2B : 2 * cB d σ ≤ 36960 * σ * u := by unfold cB; nlinarith
+    have hBpos : 0 < 2 * cB d σ := by unfold cB; positivity
+    have hlog1 := one_le_log_two_cB hd hσ1
+    have hLσ : 0 ≤ Real.log (36960 * σ) := Real.log_nonneg (by nlinarith)
+    have hlog : Real.log (2 * cB d σ) ≤ (Real.log (36960 * σ) + 1) * u := by
+      have h1 : Real.log (2 * cB d σ) ≤ Real.log (36960 * σ * u) := Real.log_le_log hBpos h2B
+      rw [Real.log_mul (x := 36960 * σ) (y := u) (by linarith) (by linarith)] at h1
+      have h3 : Real.log u ≤ u - 1 := Real.log_le_sub_one_of_pos (by linarith)
+      nlinarith
+    have hx : 2 * cB d σ * Real.log (2 * cB d σ) ≤
+        36960 * σ * u * ((Real.log (36960 * σ) + 1) * u) := by
+      apply mul_le_mul h2B hlog (by linarith) (by positivity)
+    unfold muR; rw [← hσ]
+    nlinarith
+  have hM0 : (0 : ℝ) ≤ (cM d σ : ℝ) := by positivity
+  have hM2 : (cM d σ : ℝ) ^ 2 ≤ (muR Δ * u ^ 2) ^ 2 := pow_le_pow_left₀ hM0 hM 2
+  have hA0 : 0 ≤ cA d Δ := by have := one_le_cA hd hΔ; linarith
+  calc 128 * cA d Δ * (cM d σ : ℝ) ^ 2 ≤ 128 * (Δ * 25600 ^ 4 * 4 ^ 8 * u ^ 8) *
+        (muR Δ * u ^ 2) ^ 2 := by gcongr
+    _ = GamR Δ * u ^ 12 := by unfold GamR; ring
+
+theorem thr {Δ : ℝ} (hΔ : 1 ≤ Δ) (hn : NRand Δ ≤ n) :
+    3 + 50 * Δ ≤ Real.log n ∧
+      GamR Δ * (Real.log (128 * Δ) + 7) * Real.log n ^ 13 ≤ n ∧
+      2 * (128 * Kc Δ ^ 4 + 3) ≤ n ∧ 1 ≤ n := by
+  have hn' : ((NRand Δ : ℕ) : ℝ) ≤ n := by exact_mod_cast hn
+  unfold NRand at hn'
+  push_cast at hn'
+  set X := GamR Δ * (Real.log (128 * Δ) + 7) * 260 ^ 13 with hX
+  have h1 : X ^ ((20 : ℝ) / 19) ≤ n :=
+    (Nat.le_ceil _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hn'))
+  have h2 : Real.exp (3 + 50 * Δ) ≤ n :=
+    (Nat.le_ceil _).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hn'))
+  have h3 : 2 * (128 * Kc Δ ^ 4 + 3) ≤ (n : ℝ) :=
+    (Nat.le_ceil _).trans ((le_max_right _ _).trans hn')
+  have hG := one_le_GamR hΔ
+  have hl128 : 0 ≤ Real.log (128 * Δ) := Real.log_nonneg (by linarith)
+  have hX1 : 1 ≤ X := by
+    rw [hX]
+    have : (1 : ℝ) ≤ 260 ^ 13 := by norm_num
+    have : 1 ≤ GamR Δ * (Real.log (128 * Δ) + 7) := by nlinarith
+    nlinarith
+  have hnpos : (0 : ℝ) < n := lt_of_lt_of_le (Real.exp_pos _) h2
+  have hn1 : 1 ≤ n := by
+    have : (1 : ℝ) ≤ n := by
+      have := Real.add_one_le_exp (3 + 50 * Δ); linarith
+    exact_mod_cast this
+  refine ⟨?_, ?_, h3, hn1⟩
+  · rw [← Real.log_exp (3 + 50 * Δ)]; exact Real.log_le_log (Real.exp_pos _) h2
+  · have hlog0 : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn1)
+    have hlog : Real.log n ≤ (n : ℝ) ^ ((1 : ℝ) / 260) / (1 / 260) :=
+      Real.log_le_rpow_div hnpos.le (by norm_num)
+    have hlog' : Real.log n ≤ 260 * (n : ℝ) ^ ((1 : ℝ) / 260) := by
+      rw [div_div_eq_mul_div, div_one] at hlog; linarith
+    have hp : Real.log n ^ 13 ≤ 260 ^ 13 * (n : ℝ) ^ ((1 : ℝ) / 20) := by
+      have := pow_le_pow_left₀ hlog0 hlog' 13
+      rw [mul_pow, ← Real.rpow_natCast ((n : ℝ) ^ ((1 : ℝ) / 260)), ← Real.rpow_mul hnpos.le]
+        at this
+      norm_num at this ⊢; linarith
+    have hXn : X ≤ (n : ℝ) ^ ((19 : ℝ) / 20) := by
+      have := Real.rpow_le_rpow (by positivity) h1 (show (0 : ℝ) ≤ 19 / 20 by norm_num)
+      rwa [← Real.rpow_mul (by positivity), show (20 : ℝ) / 19 * (19 / 20) = 1 by norm_num,
+        Real.rpow_one] at this
+    have hsplit : (n : ℝ) = (n : ℝ) ^ ((19 : ℝ) / 20) * (n : ℝ) ^ ((1 : ℝ) / 20) := by
+      rw [← Real.rpow_add hnpos]; norm_num
+    have hc : 0 ≤ GamR Δ * (Real.log (128 * Δ) + 7) := by positivity
+    have hr0 : 0 ≤ (n : ℝ) ^ ((1 : ℝ) / 20) := by positivity
+    calc GamR Δ * (Real.log (128 * Δ) + 7) * Real.log n ^ 13
+        ≤ GamR Δ * (Real.log (128 * Δ) + 7) * (260 ^ 13 * (n : ℝ) ^ ((1 : ℝ) / 20)) :=
+          mul_le_mul_of_nonneg_left hp hc
+      _ = X * (n : ℝ) ^ ((1 : ℝ) / 20) := by rw [hX]; ring
+      _ ≤ (n : ℝ) ^ ((19 : ℝ) / 20) * (n : ℝ) ^ ((1 : ℝ) / 20) :=
+          mul_le_mul_of_nonneg_right hXn hr0
+      _ = n := hsplit.symm
+
+open Classical in
+/-- **(b)** All but a `(128K⁴ + 3)/n ≤ 1/2` fraction of the uniform wirings have every
+AffineDAG refutation of size `≥ exp(c n / ln¹² n)`, `c = 1/(2Γ)`, for `n ≥ NRand Δ`. -/
+theorem affine_random_asymp {Δ : ℝ} (hΔ : 1 ≤ Δ) (hn : NRand Δ ≤ n) (hm1 : 1 ≤ m)
+    (hm : (m : ℝ) ≤ Δ * n) :
+    ((univ.filter fun W : Wiring n m => ¬ SizeW W (cRand Δ * n / Real.log n ^ 12)).card : ℝ) ≤
+      (128 * Kc Δ ^ 4 + 3) / n * Fintype.card (Wiring n m) ∧
+      (128 * Kc Δ ^ 4 + 3) / n ≤ 1 / 2 := by
+  obtain ⟨hu, hX, h2, hn1⟩ := thr hΔ hn
+  set u := Real.log n with hudef
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
+  have hu1 : 1 ≤ u := by linarith
+  set d := d0 Δ n with hddef
+  have hd1 : 1 ≤ d := by rw [hddef]; unfold d0; omega
+  have hdu := d0_le hΔ hn1 hu
+  rw [← hddef] at hdu
+  have hd : 20 * Real.exp 1 * Δ ≤ d + 1 := by
+    have he := Real.exp_one_lt_d9
+    have hc := Nat.le_ceil (55 * Δ)
+    have : ((⌈55 * Δ⌉₊ : ℕ) : ℝ) ≤ d := by rw [hddef]; unfold d0; push_cast; linarith
+    nlinarith
+  have hG := one_le_GamR hΔ
+  have hl128 : 0 ≤ Real.log (128 * Δ) := Real.log_nonneg (by linarith)
+  have hrate := rate_le hd1 hΔ hu1 hdu
+  have hu12 : 0 < u ^ 12 := by positivity
+  have hGu : GamR Δ * u ^ 12 ≤ GamR Δ * (Real.log (128 * Δ) + 7) * u ^ 13 := by
+    have : u ^ 12 ≤ (Real.log (128 * Δ) + 7) * u ^ 13 := by
+      have : u ^ 12 ≤ u ^ 13 := pow_le_pow_right₀ hu1 (by norm_num)
+      nlinarith
+    nlinarith
+  have hN0 : N0 d Δ (128 * Kc Δ ^ 4) ≤ n := by
+    have : N0 d Δ (128 * Kc Δ ^ 4) = 128 * cA d Δ * (cM d (128 * Kc Δ ^ 4) : ℝ) ^ 2 / 2 := by
+      unfold N0; ring
+    rw [this]; linarith
+  have hcard := affine_random hΔ hm hm1 hd hN0
+  have hfr := frac_le (Δ := Δ) hn1
+  rw [← hddef] at hfr
+  have hpos : 0 < 128 * cA d Δ * (cM d (128 * Kc Δ ^ 4) : ℝ) ^ 2 := by
+    have := one_le_cA hd1 hΔ
+    have : 0 < cM d (128 * Kc Δ ^ 4) := by unfold cM; omega
+    positivity
+  have hsub : (univ.filter fun W : Wiring n m => ¬ SizeW W (cRand Δ * n / u ^ 12)) ⊆
+      univ.filter fun W : Wiring n m => ¬ HardW W (rate d Δ (128 * Kc Δ ^ 4)) := by
+    intro W hW
+    simp only [mem_filter, mem_univ, true_and] at hW ⊢
+    intro hH
+    apply hW
+    intro P hP y N L hL
+    have hb := hH P hP y N L hL
+    set r := rate d Δ (128 * Kc Δ ^ 4) with hr
+    have hr1 : 1 / (GamR Δ * u ^ 12) ≤ r := by
+      rw [hr, rate]; exact one_div_le_one_div_of_le hpos hrate
+    have hrn : n / (GamR Δ * u ^ 12) ≤ r * n := by
+      rw [div_eq_mul_one_div, mul_comm]; exact mul_le_mul_of_nonneg_right hr1 (by positivity)
+    have hbig : (Real.log (128 * Δ) + 7) * u ≤ n / (GamR Δ * u ^ 12) := by
+      rw [le_div_iff₀ (by positivity)]; nlinarith
+    have hy : Real.log (128 * Δ * n) + 6 ≤ r * n := by
+      rw [Real.log_mul (by positivity) (by positivity), ← hudef]
+      nlinarith
+    have hS := size_of_bound hΔ hn1 hm hb hy
+    refine le_trans (Real.exp_le_exp.2 ?_) hS
+    rw [cRand]
+    have : 1 / (2 * GamR Δ) * n / u ^ 12 = n / (GamR Δ * u ^ 12) / 2 := by field_simp
+    rw [this]; linarith
+  refine ⟨?_, ?_⟩
+  · refine (Nat.cast_le.2 (card_le_card hsub)).trans (hcard.trans ?_)
+    have hW : (0 : ℝ) ≤ Fintype.card (Wiring n m) := by positivity
+    apply mul_le_mul_of_nonneg_right _ hW
+    rw [add_div]; linarith
+  · rw [div_le_iff₀ (by positivity)]; linarith
+
+theorem expander_exists {d : ℕ} {Δ σ : ℝ} (hd : 1 ≤ d) (hΔ : 1 ≤ Δ) (hσ : 1 ≤ σ) :
+    ∃ c > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, ∀ (m : ℕ) (W : Wiring n m) (s : ℕ), 1 ≤ m →
+      (m : ℝ) ≤ Δ * n →
+      (∀ v, (univ.filter fun q : Fin m × Fin 5 => W q.1 q.2 = v).card ≤ d) →
+      (∀ T : Finset (Fin m), 1 ≤ T.card → T.card ≤ s →
+        (4 * 5 - 5) * T.card < 4 * (T.biUnion fun j => univ.image fun i => W j i).card) →
+      (n : ℝ) ≤ σ * s → SizeW W (c * n) := by
+  refine ⟨rate d Δ σ / 2, by have := rate_pos (σ := σ) hd hΔ; positivity, NExp d Δ σ,
+    fun n hn m W s hm1 hm hdeg hexp hs P hP y N L hL => ?_⟩
+  exact affine_expander_asymp hP W y hd hΔ hσ hm1 hm hdeg hexp hs hn L hL
+
+open Classical in
+theorem random_exists {Δ : ℝ} (hΔ : 1 ≤ Δ) :
+    ∃ c > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ Δ * n →
+      ((univ.filter fun W : Wiring n m => ¬ SizeW W (c * n / Real.log n ^ 12)).card : ℝ) ≤
+        1 / 2 * Fintype.card (Wiring n m) := by
+  refine ⟨cRand Δ, by have := one_le_GamR hΔ; unfold cRand; positivity, NRand Δ,
+    fun n hn m hm1 hm => ?_⟩
+  obtain ⟨h1, h2⟩ := affine_random_asymp hΔ hn hm1 hm
+  exact h1.trans (mul_le_mul_of_nonneg_right h2 (by positivity))
+
 end StatementProof
