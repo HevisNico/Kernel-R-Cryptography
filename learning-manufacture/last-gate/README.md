@@ -4,8 +4,8 @@
 far and will be extended as the route advances.
 
 Tags:
-- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`),
-  with no `sorry` and covered by `#audit_project`.
+- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`,
+  `lean/CspGadgetMajXor.lean`), with no `sorry` and covered by `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
   scripts in this folder.
 - **[measured]**: measured with the scripts in this folder.
@@ -222,9 +222,50 @@ The ladder of relaxations maps onto the ladder of circuit classes.
   can be augmented to cover a. The thresholds are δ < 1/5 at d = 4 and δ < 1/3 at d = 5. The
   expansion holds with high probability by a union bound shaped like `card_not_expands_le`.
 
-**Missing**
-- [open] **Lemma 5**: every augmenting derivation can be pruned to a conflict-free one. With it, κ₁
-  is at least εn/(d+1), hence depth Ω(n).
+**Round 8: Lemma 5's conclusion, by peeling and counting** [paper; checked by hand; Lean pending]
+- **Setting.** Fix IN (a set of lessons, with Z = ∪IN) and OUT (a set of lessons). A lesson is
+  *available* if it is not in OUT and misses Z. a(u) is the number of available lessons through u.
+  An *obstruction* is a set G ⊆ V∖Z that no packing of available lessons covers. It is *minimal*
+  if every G − u is covered. Every uncovered set contains a minimal obstruction.
+- **Peel step.** Suppose G − u is covered, and some available L ∋ u has L∖{u} disjoint from every
+  available lesson meeting G − u. Then G is covered: keep the lessons of the packing that meet
+  G − u (none contains u, since G is uncovered) and add L. So in a minimal obstruction, every
+  available lesson through u shares a port outside G with another available lesson meeting G. The
+  forest criterion of `ForestCover.lean` is the special case of a leaf.
+- **Key Lemma.** Assume 3-uniform lessons and 7|X| < 4|N(X)| for every family X of 1..s lessons
+  (δ = 1/4, the repo's `Expands3` / `LessonExpanding 3`). Let G be a minimal obstruction whose
+  available lessons H_G number at most s. Then Σ_{u∈G} a(u) + |F₂| < 4|G|, where F₂ is the set of
+  lessons of H_G with ≥ 2 ports in G.
+  - Proof: each lesson meeting G once has an outside port of degree ≥ 2 in H_G (peel step), so
+    the outside ports absorb at least |F₁|/2 excess incidences. Double counting gives
+    4|N(H_G)| + Σa + |F₂| ≤ 7|H_G| + 4|G|; then apply expansion.
+  - [measured] 403 minimal obstructions on random 4- and 5-regular curricula (n = 15–36, random
+    IN/OUT) all satisfy the expansion-free inequality 7|F| − 4|N(F)| ≥ Σ(a(u) − 4) + |F₂|
+    (`keylemma_check.py`). Expansion itself fails at these sizes, as expected.
+- **Lemma 5 (conclusion).** With minimum degree ≥ 4, maximum degree Δ and IN = OUT = ∅, every
+  a(u) ≥ 4, which contradicts the Key Lemma. So every S with Δ|S| ≤ s is covered: **κ₁ > s/Δ**,
+  and every separating decision tree has depth > s/Δ. It is linear in n whenever the expansion
+  radius s is.
+- **Lemma 5′, corrected.** The literal form is false (§8). The true form: if Δ|S| ≤ s and
+  Σ_{u∈I}(a(u) − 4) ≥ 0 for every I ⊆ S∖Z (pointwise: each port of S∖Z has ≤ d − 4 lessons that are
+  in OUT or meet Z), then S is covered.
+- **Expansion of random regular curricula.** [derived] In the configuration model, t lesson slots
+  fall inside r ports with probability ≤ (r/n)^{3t}, the bound of `card_boxed3_le`. So `term3_le`
+  applies: `Expands3` holds up to s = ⌊n/M⌋, M = ⌈32K⁴⌉, K = 2e³d/3. That is M ≈ 2.6·10⁸ at d = 4
+  and 6.4·10⁸ at d = 5. The resulting depth bound is about n/(1.1·10⁹) at d = 4: linear, with a
+  tiny constant.
+- **Res for d ≥ 5.** [derived, round 8] Take the CSP whose constraint at port v is "at least one
+  lesson through v" together with "at most one" at every port of N(H_v). A medium clause D of a
+  refutation gives a minimal obstruction G (s′/2 < |G| ≤ s′, s′ = ⌊s/d⌋) with IN and OUT read off
+  D. The budget (d − 4)|G| < 3|OUT| + 6(d − 1)|IN| then gives width > (d − 4)s′/(12(d − 1)), and
+  `size_of_width` gives size exp(Ω(n)). The constants make the bound vacuous below about 10¹¹
+  ports, which is consistent with the kill test of §8 (width d at n ≤ 120). At d = 4 the surplus
+  d − 4 is 0, so only depth follows.
+
+**Superseded** (the routes tried before round 8)
+- [superseded] **Lemma 5** as first stated: every augmenting derivation can be pruned to a
+  conflict-free one. With it, κ₁ is at least εn/(d+1), hence depth Ω(n). Round 8 reaches the
+  conclusion without it.
   - [paper] For d ≥ 5 and δ < 1/5, every node of the augmentation tree has at least 2 successful
     alternatives. What is missing is a conflict-free choice among them: a 2-choice constraint
     problem on a sparse conflict graph, where odd conflict cycles are the danger.
@@ -237,8 +278,8 @@ The ladder of relaxations maps onto the ladder of circuit classes.
   - [measured] (`expansion_check.py`) At n = 30 and 60, (2 − 0.19)-expansion holds only up to 2
     lessons. The lemma's hypothesis is therefore empty at brute-forceable sizes, so small instances
     can neither confirm nor refute it.
-- [open] **Lemma 5′** (lesson level): any ≤ εn ports can be covered while ≤ εn prescribed lessons
-  are forced in and ≤ εn forced out. It contains Lemma 5's conclusion. Together with the
+- [superseded; literal form false, corrected form above] **Lemma 5′** (lesson level): any ≤ εn
+  ports can be covered while ≤ εn prescribed lessons are forced in and ≤ εn forced out. It contains Lemma 5's conclusion. Together with the
   Atserias–Dalmau game and the Ben-Sasson–Wigderson size–width relation, it would give Res width εn
   and Res size exp(3ε²n/64) for "this curriculum has an exact cover". **One lemma would give two
   rungs: Ω(n) decision-tree depth for the separator and an exponential Res bound for the natural
@@ -269,9 +310,30 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
 
 ## 8. Open items, and what would kill the route
 
-- **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6).
+- **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6). Conclusion proved on
+  paper in round 8 (peeling and counting); Lean pending.
 - **Lemma 5′ ⇒ Ω(n) decision-tree depth and an exponential Res bound** for the natural encoding
-  (§6).
+  (§6). Its literal form is false at size d + 1 (kill test below). Round 8 proves a corrected form,
+  which gives linear Res width for d ≥ 5 with tiny constants (§6).
+- **Kill test: Res hardness of the natural encoding on the filtered regular family.** [measured,
+  `killtests/`; the family passes GF(2) and GF(3), half-weight not checked] **Negative for §6.**
+  - The minimal resolution width of the exact-cover CNF equals d, the width of its port clauses, at
+    every size tested: d = 4 up to n = 120, d = 5 up to n = 36, on random and on girth-switched
+    curricula. Width-d refutations have polynomial size; the measured sizes grow like n^2.4 (random)
+    and n^2.75 (girth-switched).
+  - This is not a small local obstruction: on the same unsatisfiable instances κ₁ ≈ 0.43–0.46 n
+    (n ≤ 24). Static coverability (κ₁, decision trees on port states) does not control resolution
+    width on lesson variables.
+  - CDCL conflicts do grow exponentially (≈ 0.03 per port at d = 4, ≈ 0.07 at d = 5), but that is
+    a solver effect: width-bounded saturation refutes the same instances in polynomial time.
+  - Lemma 5′ as stated fails with S = {p}, IN = {K} (K blocks some lessons through p) and OUT = the
+    other lessons through p: size d + 1, matching the measured width d. Weakened forms
+    (compatibility levels C1, C2 in `killtests/t2.py`) held in samples up to about 0.2 n, with no
+    proof.
+  - Consequence: at the sizes tested, curricula without an embedded CSP are easy for resolution.
+    Round 8's linear width bound for d ≥ 5 (§6) only starts to bite around 10¹¹ ports, so the two
+    are consistent. In practice, the hardness used by the route comes from the CSP that the gadget
+    of §8ter embeds.
 - **Lift to AC⁰.** The obstruction:
   - a random restriction keeps a lesson only with probability ≈ p², so sparse curricula lose their
     degree and local reasons reappear;
@@ -367,7 +429,7 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
 - **What it does not give.** Interpolation still runs one way only, so this gives no
   inseparability. The arrow pair of C_F could still have a cheap reason outside the dictionary.
   Through §8bis it rules out invariants *with provable closure* only. And C_F is a gadget family,
-  not the random regular family of §6, where Lemma 5 and 5′ stay open.
+  not the random regular family of §6 (where round 8 now gives linear depth on paper).
 - **Lean.** `lean/CspGadget.lean` (454 lines) formalises the gadget for every CSP of
   `HardHalf.lean`:
   - exact cover ⇔ satisfiable, and arrow pair disjoint ⇔ unsatisfiable;
@@ -377,9 +439,15 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
     random wirings and every target y, separating depth > ⌊n/M⌋, linear in n
     (`gadget_depth_linear`).
 
+  `lean/CspGadgetMajXor.lean` (321 lines) does the same for the 15-ary MAJ5∘XOR₃ CSP:
+  - the gadget curriculum's arrow pair is disjoint iff y ∉ Im f (`mx_arrow_disjoint_iff`);
+  - a forcing peel (`locallySat_of_force`): a constraint with private variables in 3 of its 5
+    blocks can be forced, and expansion `Expands15` gives such a constraint in every small family
+    (`exists_uniq13`, through `PCLower.uniq_count`), so `mxK_locallySat`;
+  - for all but a 448K₁₅⁴/n fraction of random 15-ary wirings and every y, every separating tree
+    is deeper than ⌊n/M₁₅⌋ (`mx_gadget_depth_linear`).
+
   Still on paper:
-  - the MAJ5∘XOR₃ instantiation, which needs a `LocallySat` theorem for its extended CSP; Lemma G
-    proves the expansion it needs only internally;
   - the pull-back of the GF(q) and half-weight filters;
   - κ₁ ≥ μ(F) as such;
   - the PC-degree and Res(⊕) bounds, through `pc_subst`, `majXor3_pc_degree` and
@@ -415,6 +483,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `invariant_check.py` | SepZ = inductive invariant; I_C closed under Z_C-steps; correctness needed for Z_f | `python3 invariant_check.py` |
 | `lemma5_probe.py`, `lemma5_derivations.py` | augmentation derivations at minimal uncoverable sets: successful vs blocked, derivation sizes | `python3 lemma5_probe.py 12,16,20 6 1` |
 | `transfer/gadget.py`, `transfer/tiny_check.py`, `transfer/medium_check.py`, `transfer/kappa_check.py`, `transfer/affhull.py`, `transfer/blp_scan.py` | §8ter: CSP → curriculum gadget, cover ⇔ sat, filters ⇔ relaxations, κ₁ vs μ(F); raw outputs in `transfer/logs/` | `python3 transfer/tiny_check.py 1`; `python3 transfer/medium_check.py ext 115 120 3 1` |
+| `killtests/` (`common.py`, `t1.py`, `t2.py`, `t3c.py`, `wsat.c`, summaries) | §8 kill test: CDCL conflicts, minimal resolution width by width-bounded saturation, Lemma 5′ compatibility levels; raw outputs in `killtests/logs/` | `gcc -O2 -o killtests/wsat killtests/wsat.c && python3 killtests/t3c.py 24 4 2 1 rand 7 60` |
+| `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 
 ## Changelog
@@ -431,6 +501,14 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-09: the CSP-to-curriculum gadget in Lean (`CspGadget.lean`): cover ⇔ sat for every CSP,
   and linear separating depth for the gadget curricula of Goldreich's `xorAnd` learner on almost
   all wirings.
+- 2026-12-09: MAJ5∘XOR₃ gadget in Lean (`CspGadgetMajXor.lean`): forcing peel, local satisfiability
+  from expansion, linear separating depth on almost all 15-ary wirings.
+- 2026-12-09: kill test of §6 (`killtests/`): the natural encoding of the filtered regular family has
+  resolution width d at every size tested, so it is easy for resolution there; Lemma 5′ as stated is
+  false.
+- 2026-12-09: round 8 (sparring): Lemma 5's conclusion proved on paper by peeling and counting
+  under the repo's 7/4 lesson expansion, so κ₁ and separating depth are linear on random regular
+  curricula of minimum degree 4; corrected Lemma 5′; linear Res width for d ≥ 5 (tiny constants).
 - 2026-12-09: round 7 added. Covers SepZ = Inv_Z with explicit factors, invariants in learning terms,
   the transfer to proofs (unrolling, and the provable-correctness condition that cannot be dropped),
   Lemma 5 and Lemma 5′, fractional half-weight, and the high-density check (Keevash–Knox–Mycroft).

@@ -277,7 +277,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The bound is a monotone bound in disguise: parity on the low layers uses up every state of the NOT vector, so the circuit is monotone on the upper layers, where Andreev's function sits. The seed is our machine-checked Andreev bound, in place of clique with an unformalised monotone clique bound.
 - Fischer's theorem, Kardeş's Thm 6.3 and the NP membership of F are cited, not formalised. Since Andreev's function is not known to be NP-complete, a bound for this F at Fisch(n) − 1 would imply NP ⊄ P/poly, but not conversely.
 
-## The last gate pays for an inductive invariant, and the learner defines the pair it must separate (paper + checked, `last-gate/`; Lean, `lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`)
+## The last gate pays for an inductive invariant, and the learner defines the pair it must separate (paper + checked, `last-gate/`; Lean, `lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`, `lean/CspGadgetMajXor.lean`)
 
 **Claim.** One NOT gate separates `FischPoly.lean` from NP ⊄ P/poly.
 - **What the gate pays for.** At Fisch(n) − 1 NOTs nothing negation-specific is left: up to polynomial factors, the size is the larger of the unrestricted size and the size of an *inductive invariant*. That is a set containing 0ⁿ, closed under steps inside Z = {f = [|x| even]}, and excluding 1ⁿ.
@@ -286,7 +286,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **The dictionary.** Cheap reasons for "no exact cover" map to small separators: local reasons to juntas (AC⁰), GF(q) certificates to AC⁰[q], half-weight failures to one threshold gate. A hard curriculum must avoid all three.
 - **Nothing here proves NP ⊄ P/poly.** The full account, with tags for what is proved, checked, measured or open, is `last-gate/README.md`, a living document.
 
-**Proved in Lean** (no `sorry`; the audit checks 8711 declarations, standard axioms only; details in `lean/notes/ArrowPair.md`, `lean/notes/ForestCover.md` and `lean/notes/CspGadget.md`).
+**Proved in Lean** (no `sorry`; the audit checks 8743 declarations, standard axioms only; details in `lean/notes/ArrowPair.md`, `lean/notes/ForestCover.md` and `lean/notes/CspGadget.md`).
 - `arrow_inter_nonempty_iff`, `arrow_disjoint_iff`: the pair meets iff some packing covers every port. No hypothesis on the curriculum.
 - `exists_uncovered_of_separates`, `kappaOne_le_depth`, `depth_gt_of_covered`: every decision tree separating the pair has depth ≥ κ₁(C), the least size of a port set lying in no packing union (all-ones Delayer).
 - `separates_of_free_port`: a free port is a depth-1 separator.
@@ -294,12 +294,14 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - `threshold_separates`: the threshold row, "⇒" direction.
 - `forest_cover`, `covered_of_girth`, `div_lt_depth_of_girth` (`lean/ForestCover.lean`): the forest criterion (a Berge-acyclic sub-curriculum giving every port of S degree ≥ 2 covers S, by peeling), and the girth corollary: if every family of ≤ g lessons is acyclic and degrees lie in [2, d], every separating decision tree has depth > ⌊g/d⌋.
 - `exactCover_iff_sat`, `arrow_disjoint_iff_unsat`, `depth_gt_of_locallySat`, `gadget_depth_linear` (`lean/CspGadget.lean`): a gadget turns any CSP of `HardHalf.lean` into a curriculum whose exact covers are the CSP's solutions, so its arrow-of-time pair is disjoint iff the CSP is unsatisfiable. If every ≤ s constraints are satisfiable, every separating decision tree has depth > s. For Goldreich's `xorAnd` learner this gives, for all but a 128K⁴/n fraction of wirings and every target, separating depth > ⌊n/M⌋, linear in n.
+- `mxK_locallySat`, `mx_gadget_depth_linear` (`lean/CspGadgetMajXor.lean`): the same for the 15-ary MAJ5∘XOR₃ CSP, the predicate that passes every filter. A forcing peel (free bits in 3 of the 5 blocks force the output) turns expansion into local satisfiability, so for all but a 448K₁₅⁴/n fraction of wirings and every target, every separating tree has depth > ⌊n/M₁₅⌋.
 
 **Proved on paper, checked by brute force** (`last-gate/`, n ≤ 7 for the gate and small N for the gadget).
 - The Lex Lemma, state compression, and Prop C (the gap can only exist in the hard case n = 2^m − 1, f(0ⁿ) = 1, f(1ⁿ) = 0).
 - The Last-Gate Theorem with explicit factors: max(L(f), Inv_Z(f)/(n log n)) ≤ L_{≤Fisch−1}(f) ≤ n^{6+c₀}(max(L(f), Inv_Z(f)) + 1).
 - The gadget theorem and its corollary: some f ∈ P has a superpolynomial last-gate jump iff some disjoint NP pair is P/poly-inseparable.
 - Depth Ω(log n) on random d-regular curricula: the probabilistic girth step. The forest criterion and the girth corollary are in Lean.
+- Linear κ₁ and separating depth on curricula of minimum degree ≥ 4 with 7/4 lesson expansion (round 8): a minimal uncovered set has no private lesson, and double counting against expansion gives Σ a(u) + |F₂| < 4|G|, impossible when every port has ≥ 4 lessons. Random regular curricula expand up to a linear radius by the repo's first-moment count.
 - The transfer to proofs. An invariant with S-provable closure unrolls into an S-refutation, and every circuit with Fisch(n) − 1 NOTs needs long proofs of its own correctness when the path formula is hard. The provable-correctness condition cannot be dropped: the gadget applied to the Goldreich pair gives a counterexample.
 
 **Measured** (`last-gate/reg.py`, `dt2.c`, `kappa_cegar.py`, `prover_sim*.py`). On random 4- and 5-regular curricula that pass every filter (GF(2), GF(3), half-weight):
@@ -308,7 +310,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - no sublinear uncoverable set found up to n = 150.
 
 **Scope.**
-- Ω(n) depth needs one more lemma (conflict-free derivations). Its lesson-level form would also give the first Res bound for the natural encoding.
+- On random regular curricula of minimum degree 4, linear separating depth is now proved on paper (round 8: peeling and counting under the 7/4 lesson expansion; Lean pending). For d ≥ 5 the same argument gives linear resolution width for their natural encoding, but with constants that only bite around 10¹¹ ports: at the sizes tested (n ≤ 120 at d = 4), the minimal resolution width stays at d (`last-gate/README.md` §6, §8). The gadget curricula, with linear depth in Lean, carry the route.
 - Lifting to AC⁰ meets a density obstruction: sparse curricula lose degree under restriction, and at codegree ≥ n/3 only divisibility barriers remain (Keevash–Knox–Mycroft), which fall in the GF(q) row.
 - Fischer's inverter and Kardeş's Lemma 5.1 are not formalised, so neither is the Last-Gate Theorem.
 

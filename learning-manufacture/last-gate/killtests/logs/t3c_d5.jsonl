@@ -1,0 +1,6 @@
+{"n": 30, "d": 5, "fam": "rand", "girth": 2, "width": 5, "log": ["w=5 clauses=193473 REFUTED"], "wtime": 13.3}
+{"n": 30, "d": 5, "fam": "rand", "girth": 2, "width": 5, "log": ["w=5 clauses=216965 REFUTED"], "wtime": 16.1}
+{"n": 30, "d": 5, "fam": "girth", "girth": 3, "width": 5, "log": ["w=5 clauses=274021 REFUTED"], "wtime": 28.9}
+{"n": 30, "d": 5, "fam": "girth", "girth": 3, "width": 5, "log": ["w=5 clauses=291809 REFUTED", "proof_size=4870 (derived 4560, initial 310)"], "wtime": 33.4}
+{"n": 36, "d": 5, "fam": "rand", "girth": 2, "width": 5, "log": ["w=5 clauses=859250 REFUTED", "proof_size=7085 (derived 6729, initial 356)"], "wtime": 153.8}
+{"n": 36, "d": 5, "fam": "rand", "girth": 2, "width": 5, "log": ["w=5 clauses=896535 REFUTED", "proof_size=7936 (derived 7578, initial 358)"], "wtime": 204.8}

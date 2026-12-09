@@ -58,16 +58,28 @@ Examples, checked through the theorems (the curriculum is noncomputable, so not 
 5. **Goldreich.** `locallySat_of_peel` with `expands_peel` and `sens_of_xorAt` gives local
    satisfiability. The count of non-expanding wirings is `card_not_expands_le`.
 
+## CspGadgetMajXor.lean: the MAJ5∘XOR₃ instantiation
+
+Build: `lake build CspGadgetMajXor` (321 lines; imports `CspGadget` and `MajXorRandom`; added to
+`lakefile.toml` and `Audit.lean` like `CspGadget`). With it, the full audit reports "8743
+declarations checked; only propext, Classical.choice, Quot.sound".
+
+| statement | Lean |
+|---|---|
+| `mxK S y`: the 15-ary CSP majXor 3 (x restricted to scope j) = y j, as a `HardHalf.CSP` | `mxK` |
+| it is satisfiable iff y ∈ Im f, so the gadget's arrow pair is disjoint iff y ∉ Im f | `mxK_sat_iff`, `mx_arrow_disjoint_iff` |
+| forcing peel: if every small nonempty family has a member that can be forced by changing only variables no other member uses, the CSP is locally satisfiable | `locallySat_of_force` (the old peel is `locallySat_of_peel'`) |
+| MAJ5∘XOR_r: free bits in 3 distinct blocks force the output | `majXor_force`, `three_blocks`, `mxK_forcible` |
+| expansion `Expands15` gives a member with ≥ 13 private positions, hence 3 private blocks | `exists_uniq13` (via `PCLower.uniq_count`) |
+| so expanding wirings are s-locally satisfiable for every y | `mxK_locallySat` |
+| decision trees: depth > s, κ₁ > s if y ∉ Im f; all but a 448K₁₅⁴/n fraction of wirings have depth > ⌊n/M₁₅⌋ for every y | `mx_gadget_depth_of_expands`, `mx_gadget_kappaOne_of_expands`, `mx_gadget_depth_random`, `mx_gadget_depth_linear` |
+
+`mxK` is not tied to the learner's extended 5-ary CSP (`ext_csp_iff`); the link to f goes through
+`mxF` directly.
+
 ## What is not covered
 
-- **MAJ5∘XOR₃.** Its extended CSP is already a `HardHalf.CSP` (`goldCSP (extP r m) (extS r S)
-  (extY y)`, `ext_csp_iff`), but the repository has no `LocallySat` theorem for it. Its random-wiring
-  results (`MajXorRandom`, `MajXorPC`) are PC-degree bounds through Lemma G and
-  `PCExpander.Frame.locally_sat`. Three pieces are missing:
-  - the 15-ary x-CSP as a `HardHalf.CSP`;
-  - Lemma G's boundary-expansion bound, which it proves only internally, turned into
-    `LocallySat`;
-  - a local forcing step that sets the block-parity variables from x.
+- **MAJ5∘XOR₃** is done in `CspGadgetMajXor.lean` (section below).
 - **The filters.** The pull-back of the GF(q) and half-weight filters to the affine and basic LP
   relaxations (§8ter) is not formalised, so neither is "the gadget family passes every filter".
 - **κ₁(C_F) ≥ μ(F)** for the smallest unsatisfiable sub-CSP μ(F) is not stated as such. Here
