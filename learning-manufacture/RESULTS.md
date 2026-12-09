@@ -1184,6 +1184,31 @@ Every cheat found is verified by exact simulation.
 
 **Limits.** Synthetic data, n ≤ 1,200; search counts are lower bounds; zero rates are 95 % bounds; the relation test is untested on real data and against an adaptive forger; hinge SGD with binary features only.
 
+## The boundary of the dichotomy is a strong-clique condition (Lean: `lean/StrongClique.lean`; checked: `dichotomy/strong-clique/`)
+
+**Setting.** One guarded cell, threshold 1, cap 1. The competition graph has the lessons as vertices and an edge between lessons that share a port. `C_v` is the clique of lessons that contain port `v`. A clique is *strong* if it meets every maximal independent set.
+
+**Proved in Lean** (lessons non-empty; also stated on the native cell):
+- The finals are exactly the unions of maximal packings, i.e. of maximal independent sets (`lived_iff_maxPacking`).
+- Port `v` is written in every final iff `C_v` is strong (`fixed_iff_strong`).
+- `v` has the same value in every final iff no lesson contains `v` or `C_v` is strong (`determined_iff`).
+- The curriculum has a single final iff every non-empty `C_v` is strong (`predictable_iff`), iff every maximal packing covers every covered port (`predictable_iff_perfect`).
+- A missable port has a short certificate (`not_strong_iff`).
+- With lessons of at most 2 ports, missability is a matching-saturation question (`twoPort_not_strong_iff`). It is therefore polynomial, by Edmonds' algorithm.
+- With lessons of at most 3 ports, port `v` of `H ∪ {{v,u} : u ∈ U}` is fixed iff `H` has no exact cover of `U` (`gadget_fixed_iff`). So deciding whether one bit is fixed before the run is coNP-complete.
+
+**Paper, from Tao–Yang–Zang 2026 (CIS recognition is coNP-complete, arXiv:2608.11289, preprint, not peer-reviewed).** With unbounded lessons, deciding whether a curriculum has a single final is coNP-complete. The curriculum is built as follows:
+- lessons are the vertices of their graph;
+- ports are the clause clique plus one maximal clique per edge, which makes polynomially many ports.
+
+**Checked** (`check_strong_clique.py`):
+- The Lean statements agree with all orders on 4,000 random curricula (22,267 ports).
+- The 2-port test agrees with brute force on 20,117 ports.
+- The X3C gadget agrees on 600 instances.
+- For the reduction above, single final ⇔ CIS ⇔ UNSAT on 120 3-SAT instances.
+
+**Open.** It is not known whether deciding a single final is coNP-complete with lessons of at most 3 ports (conjectured). The Tao–Yang–Zang joins need large lessons. The one-port gadget with patches runs into a mod-3 zero-sum obstruction. A search of 1,988 symmetric and 60,000 random patch families found none that works. Details are in `lean/notes/StrongClique.md`.
+
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 
 Binding asks whether a cheater can find a *switch*: two disjoint families of lessons that exactly cover the same ports, on an unplanted random curriculum.
