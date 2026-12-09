@@ -961,7 +961,7 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 
 In every dataset the median solver time reaches the 60 s limit in the undecided band, against 0.02–0.2 s at both ends.
 
-**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, out of reach of exact solvers for both the forger and the auditor. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
+**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, beyond exact solvers, for both the forger and the auditor, within the limits tested. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
 
 **Limits.** 15–20 examples per point. The deniable cases are certified in the any-sequence sense only. Ordering is heuristic. No bias, no regularisation, one epoch.
 
@@ -1103,7 +1103,8 @@ Every cheat found is verified by exact simulation.
 - That the body is the state of a retraining without T: that needs the data, or a proof.
 - A modified copy of T (a port removed, or the tag stripped) escapes the check. This limit is shared by every approach in which the provider encodes the data.
 - The check concerns the body in hand.
-- Novelty: "an intact fuse proves no write" is known in hardware; the application to the learning rule and to unlearning was not searched beyond GitHub-hosted sources.
+- Scope: the check rests on gains that never decrease. It holds for guarded learners and for the perceptron on positive examples, not for SGD with negative examples, whose weights can fall back to 0.
+- Novelty: "an intact fuse proves no write" is known in hardware, and backdoor- or canary-based verification of unlearning (Sommer et al., PETS 2022) is known in machine learning, with probabilistic guarantees. The exact, proved check for guarded learners was not found in the sources searched.
 
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 
