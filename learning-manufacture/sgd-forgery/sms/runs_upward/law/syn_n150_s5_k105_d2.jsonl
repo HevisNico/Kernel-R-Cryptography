@@ -1,0 +1,8 @@
+{"example": 26, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.002, "upward": "UP-Q", "tries": 200, "up_s": 0.4, "honest_mass": 300}
+{"example": 140, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.002, "upward": "UP-Q", "tries": 200, "up_s": 0.33, "honest_mass": 300}
+{"example": 115, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 300}
+{"example": 63, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.002, "upward": "UP-Q", "tries": 200, "up_s": 0.33, "honest_mass": 300}
+{"example": 109, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-Q", "tries": 200, "up_s": 0.43, "honest_mass": 300}
+{"example": 95, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 300}
+{"example": 24, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 300}
+{"example": 139, "verdict_w": "U1", "n": 150, "k": 105, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 300}

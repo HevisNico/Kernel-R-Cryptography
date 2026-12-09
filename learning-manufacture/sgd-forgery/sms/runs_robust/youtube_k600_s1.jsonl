@@ -1,0 +1,16 @@
+{"header": {"format": "youtube", "md5": "5b0521862c2e1a7af7f6aff7469910c6,fc726975bb577da07242ebd370f60705,293126ce6dd2a73c127e9a3590ca22b7,6050acf59d41c4c85ad123df0cf24837,e23b3ba98a76dc6731ef4ea3d3d284f3", "messages": 1760, "spam": 841, "features": 600, "min_df": 1, "max_features": 600, "subsample": 0, "featureless": 32, "dedupe": 1, "seed": 1, "updates": 303, "train_acc": 0.8926136363636363}}
+{"example": 1035, "label": 1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.187, "verdict": "U1"}
+{"example": 69, "label": -1, "nfeat_example": 8, "milp": "infeasible", "milp_s": 0.05, "verdict": "U1"}
+{"example": 971, "label": 1, "nfeat_example": 6, "verdict": "T1"}
+{"example": 483, "label": -1, "nfeat_example": 19, "milp": "infeasible", "milp_s": 0.023, "verdict": "U1"}
+{"example": 1509, "label": -1, "nfeat_example": 4, "milp": "infeasible", "milp_s": 0.137, "verdict": "U1"}
+{"example": 727, "label": -1, "nfeat_example": 17, "milp": "infeasible", "milp_s": 0.042, "verdict": "U1"}
+{"example": 503, "label": -1, "nfeat_example": 11, "milp": "infeasible", "milp_s": 0.016, "verdict": "U1"}
+{"example": 559, "label": 1, "nfeat_example": 4, "verdict": "T1"}
+{"example": 191, "label": 1, "nfeat_example": 35, "milp": "infeasible", "milp_s": 0.022, "verdict": "U1"}
+{"example": 847, "label": -1, "nfeat_example": 1, "verdict": "T1"}
+{"example": 1750, "label": 1, "nfeat_example": 16, "milp": "infeasible", "milp_s": 0.026, "verdict": "U1"}
+{"example": 734, "label": -1, "nfeat_example": 1, "milp": "infeasible", "milp_s": 0.149, "verdict": "U1"}
+{"example": 711, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 298, "label": 1, "nfeat_example": 7, "milp": "sat", "milp_s": 0.147, "milp2_s": 0.135, "S_size": 269, "S_minus_writers": 10, "greedy_stuck": 5, "verdict": "QO"}
+{"example": 843, "label": -1, "nfeat_example": 4, "milp": "infeasible", "milp_s": 0.14, "verdict": "U1"}

@@ -1,0 +1,9 @@
+{"header": {"format": "synthetic", "md5": "600,600,3,1", "messages": 600, "spam": 309, "features": 573, "min_df": 1, "max_features": 0, "subsample": 0, "featureless": 0, "dedupe": 1, "seed": 1, "updates": 311, "train_acc": 0.9216666666666666}}
+{"example": 332, "label": -1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.004, "verdict": "U1"}
+{"example": 313, "label": 1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.003, "verdict": "U1"}
+{"example": 296, "label": 1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.002, "verdict": "U1"}
+{"example": 229, "label": -1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.002, "verdict": "U1"}
+{"example": 289, "label": 1, "nfeat_example": 3, "verdict": "U0"}
+{"example": 36, "label": 1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.002, "verdict": "U1"}
+{"example": 384, "label": 1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.003, "verdict": "U1"}
+{"example": 539, "label": 1, "nfeat_example": 3, "verdict": "U0"}

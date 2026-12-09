@@ -189,6 +189,14 @@ More examples are in the `ex` field of `raw_gamma.jsonl`.
 | `common.py` | Rules, generator, simulator |
 | `run.py`, `summarize.py` | Driver (3 workers) and tables |
 | `verify.py` | Brute force over all orders |
+| `check_lean_statement.py`, `check_lean_statement.log` | The statement of `lean/OrderDegeneracy.lean` against every order, degeneracy by its definition |
+| `check_deniability.py`, `check_deniability.log` | Deniable lessons (`lean/Deniability.lean`): guarded learner, unguarded control, witness gadget, by exact search |
+| `check_perceptron.py`, `check_perceptron.log` | Rosenblatt's perceptron (`lean/Perceptron.lean`): the bridge in exact rationals, the second pass, the witness gadget; a small experiment with negative examples |
+| `check_hinge.py`, `check_hinge.log` | SGD on the hinge loss (`lean/HingeSGD.lean`): the bridge for eight learning rates, the witness gadget at η = 1, Hamiltonian paths at η = 1/2, any sequence with repetitions |
+| `check_minibatch.py`, `check_minibatch.log` | Minibatch SGD on the hinge loss (`lean/MinibatchSGD.lean`): padded and uniform equivalences, the honest step, the unconditional direction, and a bias input (`lean/BiasSGD.lean`) |
+| `check_pegasos.py`, `check_pegasos.log` | Pegasos (`lean/Pegasos.lean`): the order-free average, padded and uniform equivalences, the honest run |
+| `check_sis.py`, `check_sis.log` | Forgery ⇒ short kernel vector (`lean/ForgerySIS.lean`), by simulation in Z_q |
+| `check_hamilton.py`, `check_hamilton.log` | 2-port lessons at t = 2: reachability by exact search against Hamiltonian s–t paths (`lean/OrderHamilton.lean`); t = 1 against perfect matching |
 | `sample_check.py` | Random-order check |
 | `planted.py`, `planted3.py` | Families A and B |
 | `raw_gamma.jsonl` | Per-instance results for S_Γ |

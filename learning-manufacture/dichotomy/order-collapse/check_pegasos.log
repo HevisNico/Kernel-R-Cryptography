@@ -1,0 +1,10 @@
+(a) MISMATCH: 0
+(a) runs: 1500
+pads MISMATCH: 0
+pads instances: 753
+pads with cover: 155
+uniform MISMATCH: 0
+uniform instances: 319
+uniform with cover: 55
+witness MISMATCH: 0
+witness checked: 753

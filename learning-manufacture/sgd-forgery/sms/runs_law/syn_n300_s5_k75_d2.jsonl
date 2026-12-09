@@ -1,0 +1,9 @@
+{"header": {"format": "synthetic", "md5": "300,75,5,2", "messages": 300, "spam": 70, "features": 75, "min_df": 1, "max_features": 0, "subsample": 0, "featureless": 0, "dedupe": 1, "seed": 2, "updates": 84, "train_acc": 0.8866666666666667}}
+{"example": 113, "label": 1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.014, "verdict": "QT"}
+{"example": 77, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.02, "verdict": "QT"}
+{"example": 222, "label": 1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.006, "verdict": "QT"}
+{"example": 157, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.004, "verdict": "QT"}
+{"example": 1, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.008, "verdict": "QT"}
+{"example": 25, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.004, "verdict": "QT"}
+{"example": 181, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.005, "verdict": "QT"}
+{"example": 235, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.015, "verdict": "QT"}

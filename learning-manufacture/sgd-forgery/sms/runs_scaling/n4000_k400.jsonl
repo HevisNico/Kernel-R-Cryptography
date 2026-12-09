@@ -1,0 +1,21 @@
+{"header": {"md5": "1949b64a224790d01335c2bf8a0e48b2", "messages": 4000, "spam": 495, "features": 400, "min_df": 1, "max_features": 400, "subsample": 4000, "featureless": 26, "dedupe": 1, "seed": 0, "updates": 370, "train_acc": 0.939}}
+{"example": 2696, "label": 1, "nfeat_example": 14, "milp": "unknown", "milp_s": 60.04, "verdict": "QT"}
+{"example": 902, "label": -1, "nfeat_example": 3, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 865, "label": -1, "nfeat_example": 11, "milp": "unknown", "milp_s": 60.053, "verdict": "QT"}
+{"example": 3296, "label": -1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 2562, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 2539, "label": -1, "nfeat_example": 3, "milp": "unknown", "milp_s": 60.047, "verdict": "QT"}
+{"example": 2518, "label": -1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.046, "verdict": "QT"}
+{"example": 399, "label": -1, "nfeat_example": 12, "milp": "unknown", "milp_s": 60.012, "verdict": "QT"}
+{"example": 1151, "label": -1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.021, "verdict": "QT"}
+{"example": 1873, "label": -1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.012, "verdict": "QT"}
+{"example": 3052, "label": -1, "nfeat_example": 7, "milp": "unknown", "milp_s": 60.011, "verdict": "QT"}
+{"example": 2391, "label": -1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 603, "label": -1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.015, "verdict": "QT"}
+{"example": 364, "label": -1, "nfeat_example": 1, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 1240, "label": 1, "nfeat_example": 19, "milp": "unknown", "milp_s": 60.014, "verdict": "QT"}
+{"example": 140, "label": 1, "nfeat_example": 12, "milp": "unknown", "milp_s": 60.037, "verdict": "QT"}
+{"example": 2410, "label": -1, "nfeat_example": 1, "milp": "unknown", "milp_s": 60.024, "verdict": "QT"}
+{"example": 2779, "label": -1, "nfeat_example": 10, "milp": "unknown", "milp_s": 60.027, "verdict": "QT"}
+{"example": 2895, "label": 1, "nfeat_example": 16, "verdict": "T1"}
+{"example": 296, "label": -1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}

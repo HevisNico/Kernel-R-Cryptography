@@ -1,0 +1,9 @@
+{"header": {"format": "synthetic", "md5": "300,105,3,1", "messages": 300, "spam": 151, "features": 105, "min_df": 1, "max_features": 0, "subsample": 0, "featureless": 0, "dedupe": 1, "seed": 1, "updates": 128, "train_acc": 0.87}}
+{"example": 219, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 0.498, "milp2_s": 5.008, "S_size": 90, "S_minus_writers": 39, "greedy_stuck": 16, "verdict": "QO"}
+{"example": 136, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 0.537, "milp2_s": 5.008, "S_size": 126, "S_minus_writers": 12, "greedy_stuck": 1, "verdict": "QO"}
+{"example": 286, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 2.479, "milp2_s": 5.007, "S_size": 122, "S_minus_writers": 38, "greedy_stuck": 7, "verdict": "QO"}
+{"example": 80, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 8.51, "milp2_s": 5.008, "S_size": 100, "S_minus_writers": 46, "greedy_stuck": 15, "verdict": "QO"}
+{"example": 64, "label": -1, "nfeat_example": 3, "milp": "sat", "milp_s": 1.142, "milp2_s": 5.004, "S_size": 120, "S_minus_writers": 31, "greedy_stuck": 8, "verdict": "QO"}
+{"example": 113, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 1.612, "milp2_s": 5.011, "S_size": 118, "S_minus_writers": 41, "greedy_stuck": 7, "verdict": "QO"}
+{"example": 27, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 1.908, "milp2_s": 5.006, "S_size": 124, "S_minus_writers": 47, "greedy_stuck": 10, "verdict": "QO"}
+{"example": 279, "label": 1, "nfeat_example": 3, "milp": "sat", "milp_s": 1.566, "milp2_s": 5.005, "S_size": 104, "S_minus_writers": 41, "greedy_stuck": 13, "verdict": "QO"}

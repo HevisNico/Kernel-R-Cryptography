@@ -1,0 +1,16 @@
+{"header": {"format": "youtube", "md5": "5b0521862c2e1a7af7f6aff7469910c6,fc726975bb577da07242ebd370f60705,293126ce6dd2a73c127e9a3590ca22b7,6050acf59d41c4c85ad123df0cf24837,e23b3ba98a76dc6731ef4ea3d3d284f3", "messages": 1760, "spam": 841, "features": 50, "min_df": 1, "max_features": 50, "subsample": 0, "featureless": 145, "dedupe": 1, "seed": 0, "updates": 442, "train_acc": 0.7522727272727273}}
+{"example": 1672, "label": 1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 474, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 1390, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 1169, "label": -1, "nfeat_example": 5, "milp": "sat", "milp_s": 0.057, "milp2_s": 0.188, "S_size": 300, "S_minus_writers": 4, "verdict": "D1"}
+{"example": 520, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 132, "label": -1, "nfeat_example": 8, "milp": "sat", "milp_s": 0.04, "milp2_s": 1.219, "S_size": 293, "S_minus_writers": 2, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 1191, "label": 1, "nfeat_example": 12, "verdict": "T1"}
+{"example": 768, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 699, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 155, "label": 1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 37, "label": 1, "nfeat_example": 12, "milp": "sat", "milp_s": 0.045, "milp2_s": 1.886, "S_size": 296, "S_minus_writers": 3, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 64, "label": -1, "nfeat_example": 4, "milp": "sat", "milp_s": 0.058, "milp2_s": 0.091, "S_size": 294, "S_minus_writers": 0, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 1457, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 160, "label": 1, "nfeat_example": 2, "milp": "sat", "milp_s": 0.053, "milp2_s": 0.071, "S_size": 294, "S_minus_writers": 0, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 1426, "label": -1, "nfeat_example": 2, "milp": "sat", "milp_s": 0.053, "milp2_s": 0.071, "S_size": 295, "S_minus_writers": 1, "greedy_stuck": 0, "verdict": "D1"}

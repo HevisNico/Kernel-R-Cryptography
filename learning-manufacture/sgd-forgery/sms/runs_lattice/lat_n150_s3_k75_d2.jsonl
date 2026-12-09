@@ -1,0 +1,8 @@
+{"example": 36, "milp_verdict": "QO", "dim": 150, "k": 75, "b0": "none (0.3s)", "b10": "none (2.4s)", "b20": "none (2.6s)"}
+{"example": 135, "milp_verdict": "QO", "dim": 150, "k": 75, "b0": "none (0.4s)", "b10": "none (1.6s)", "b20": "none (2.2s)"}
+{"example": 102, "milp_verdict": "U1", "dim": 150, "k": 75, "b0": "none (0.3s)", "b10": "none (1.4s)", "b20": "none (2.1s)"}
+{"example": 80, "milp_verdict": "U1", "dim": 150, "k": 75, "b0": "none (0.4s)", "b10": "none (1.9s)", "b20": "none (2.0s)"}
+{"example": 144, "milp_verdict": "QO", "dim": 150, "k": 75, "b0": "none (0.4s)", "b10": "none (1.5s)", "b20": "none (2.1s)"}
+{"example": 121, "milp_verdict": "U1", "dim": 150, "k": 75, "b0": "none (0.4s)", "b10": "none (1.7s)", "b20": "none (1.9s)"}
+{"example": 35, "milp_verdict": "QO", "dim": 150, "k": 75, "b0": "none (0.3s)", "b10": "none (1.8s)", "b20": "none (1.7s)"}
+{"example": 134, "milp_verdict": "QO", "dim": 150, "k": 75, "b0": "none (0.4s)", "b10": "none (1.5s)", "b20": "none (2.2s)"}

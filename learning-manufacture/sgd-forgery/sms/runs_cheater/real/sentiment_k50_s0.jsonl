@@ -1,0 +1,15 @@
+{"example": 1370, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 254, "port_extra": 2637, "s": 8.59}
+{"example": 2677, "verdict_w": "T1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": true, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 237, "port_extra": 2574, "s": 4.97}
+{"example": 2748, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": true, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 244, "port_extra": 2541, "s": 4.09}
+{"example": 473, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 246, "port_extra": 2611, "s": 8.24}
+{"example": 977, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 242, "port_extra": 2535, "s": 7.78}
+{"example": 1493, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": true, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 235, "port_extra": 2546, "s": 4.99}
+{"example": 962, "verdict_w": "T0", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 41, "PORT": true, "port_target": "honest-order", "port_lessons": 0, "port_extra": 0, "s": 8.24}
+{"example": 2658, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 256, "port_extra": 2628, "s": 7.71}
+{"example": 33, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 238, "port_extra": 2538, "s": 7.59}
+{"example": 2094, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 244, "port_extra": 2566, "s": 9.03}
+{"example": 2204, "verdict_w": "T1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": true, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 245, "port_extra": 2513, "s": 3.64}
+{"example": 1805, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 252, "port_extra": 2556, "s": 8.15}
+{"example": 587, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 249, "port_extra": 2599, "s": 8.19}
+{"example": 1382, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 251, "port_extra": 2546, "s": 8.01}
+{"example": 2010, "verdict_w": "D1", "n": 2983, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": true, "port_target": "one-epoch", "port_lessons": 428, "port_extra": 2591, "s": 7.63}

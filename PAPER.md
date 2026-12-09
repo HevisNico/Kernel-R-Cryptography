@@ -100,6 +100,10 @@ The cell has 41 constants: fixed law constants, charge thresholds and five per-p
 
 In the cryptographic reading, the attacker may read the full state of a genuine device. A genuine copy can be produced only by living a history on a genuine body; this *write-integrity* assumption is a hardware assumption, and we do not claim that it follows from physics (§10). Under it, cloning means producing a lived history that reaches a public state. Whether a history is admissible is enforced by an interface; §10.1 records what is and is not known about removing a trusted arbiter for that interface.
 
+### 2.5 Fabrication model
+
+Each device carries fixed parameters, drawn once at fabrication inside a tolerance box and never changed by use. The Lean bridges cover the ±0.3 % box on the constants of `CELL.md`; event-exact simulation extends the bridges to ±7.76 % by design (§5.7). The law's centres — whole doses Δz = 0.6 and Δb = 0.1, the silence guard, stop on success — do not depend on these parameters, so fabrication mismatch carries no entropy (§10.2). Firing and timing margins are certified per lesson: a uniform fire margin of 2.79 % at ±0.3 %, and a worst timing slack of 0.131 at depth 5 (M4). Analog noise during a lesson, and drift of parameters over the device's life, are not modelled.
+
 ---
 
 ## 3. The dichotomy for every system
@@ -113,6 +117,8 @@ In the cryptographic reading, the attacker may read the full state of a genuine 
 3. `secret_needs_noncommuting`: if two admissible histories of K end at different states, there are a reachable state s and distinct lessons a, b of K with `step (step s a) b ≠ step (step s b) a`.
 
 The three notions involved are distinct. Predictability does not imply commutation (`predictable_not_commuteOn`: an explicit system where differences cancel later), and on the guarded network competition does not imply non-commutation (`competition_not_noncommuting`). The bridge `commuteOn_of_noCompetition` shows that a guarded network without competition commutes on reachable states, which gives a second, independent proof of kernel-R's `order_trace_needs_competition`.
+
+*Per curriculum, the line is one final versus several.* Item 3 is one direction only. On one guarded cell (threshold 1, cap 1) the curriculum {12, 34, 13, 24} has competing lessons and still a single final, so per curriculum the exact dividing line is whether all admissible orders end at the same state; competition is necessary for a second final, not sufficient. kernel-R's room condition (`TieRoom` in `dated_network_memory`: every read keeps its side of the threshold after any other eligible write) gives a sufficient local test: room implies that the lessons commute, hence a single final [proved on paper; checked on 12 000 random curricula with threshold ≤ 3 and cap ≤ 2]. At threshold 1 room coincides with the absence of competition; from threshold 2 on it can hold with competition (e.g. {01, 12}), so kernel-R's predictions extend to curricula that compete. For a fixed threshold t, room is decided in polynomial time, since a violation appears within t − 1 steps [checked].
 
 The abstract core is folklore: the permutation lemma for commuting actions, Mazurkiewicz traces, and the abelian property of chip-firing [Dha90, BLS91]. The restriction to reachable states, the bridge to the guarded network and the two separating counterexamples are specific to this work.
 
@@ -505,7 +511,7 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 - **Encoding.** All lower bounds concern the race-bit encoding of non-forgeability; transfer to a direct encoding of timed histories is open.
 - **M5.** The equivalence on the real device with b carried assumes a per-predicate timing certificate that is checked numerically on 352 lives, not proved for all reachable states, and covers only lives of the honest shape.
 - **Physical scope.** The native results concern the cell of `CELL.md` within stated boxes. There is no transistor-level simulation of the gadget and no chip. Lean covers ±0.3 %; the wider boxes of §5.7 are measured.
-- **Interface confinement.** The key theorems quantify over curriculum lessons in the right phase order. On the raw original gadget, single-line lessons reach post y for many y, including y outside the image of f (230 of 256 small cases) [measured]. The theorems remain correct, but the device reading needs the companion interface (garble detectors that turn every multi-line lesson into a no-op), which is checked by exhaustive search for n ≤ 5 and has no Lean proof; its timed version has not been simulated.
+- **Interface confinement.** The key theorems quantify over curriculum lessons in the right phase order. On the raw original gadget, single-line lessons reach post y for many y, including y outside the image of f (230 of 256 small cases) [measured]. The theorems remain correct, but the device reading needs an interface. For the native gadget, an interface built from the same discrete cells is proved in Lean for every n and m (`NativeInterface.lean`): every history of line presentations ends at the final state of an honest key or fails the public check. Its detector (θ = 2) and E gate (θ = n + 1) are not native cells, and native cells cannot detect two lines at once (`no_pair_detector`); the native and timed interfaces are open.
 - **Leakage.** Firing latency is a strictly monotone function of the summed gain, so timed probes read the gains (about 1.8–5.6 bits per probe of a 7.8-bit state, by number of pulsed ports), and the energy reserve relaxes only asymptotically. "The device holds nothing but y" is proved on `Net` (`final_hiding`) but not natively.
 - **The seal.** Write-integrity is a hardware assumption. Other physical write paths exist (focused ion beam, electron beam, ultraviolet). Any classical law whose state can be read and rewritten at its working precision can be cloned, so security must come from complexity, not from the substrate.
 - **Natural keys.** Thresholds are proved for planted and configuration models; the natural-to-planted transfer is measured; plurality is a conjecture; sizes reach n ≤ 3000 for message passing and n ≤ 600 for complete solvers; exponential and high-degree polynomial growth cannot always be separated. The work is exploratory and was not preregistered.
@@ -529,7 +535,7 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 
 ## 11. Open problems
 
-1. **`NetCertB` coverage and the honest shape.** Prove the network timing certificate for all reachable (state, lesson) pairs, by a cone abstraction and an enumeration, and either restrict the gadget's interface to the honest shape in Lean or redesign the readout so that repeated E after R stays within its allowance.
+1. **`NetCertB` coverage and the honest shape.** Prove the network timing certificate for all reachable (state, lesson) pairs, by a cone abstraction and an enumeration, The interface restricted to the honest shape is proved in Lean (`AdmissibleH`, `keysH_iff_preimage`), and in the discrete model a front end enforces it (`NativeInterface.lean`).
 2. **Wide boxes in Lean.** Certify M1, M2 and M4 for boxes up to the measured ±7.76 %, and align the 41-constant box with the box of the M1 statement.
 3. **Pang's relation.** Formalise the degree–size relation, or obtain a direct DAG-like Res(⊕) lower bound for 3-forcing predicates, for instance from the Hall-slack invariant of §6.2 as a "safe" condition.
 4. **x₀⊕x₁⊕x₂⊕x₃x₄.** Prove `XorAndTreeResLinHard`, which needs a Delayer that uses the quadratic term, and the corresponding PC statement, for which every known substitution-based reducibility argument provably fails on random wirings.
@@ -537,7 +543,7 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 6. **Encodings.** Transfer the lower bounds from the race-bit encoding to an encoding of timed histories.
 7. **Genuine keys.** Formalise the transfer of myopic DPLL lower bounds on satisfiable Goldreich instances to the learner.
 8. **Natural key.** Prove plurality via a conditioned second moment and small-subgraph conditioning, prove natural-to-planted contiguity, and relate the natural ensemble to a standard assumption, or prove lower bounds for restricted algorithm classes (low-degree, statistical query, sum of squares) at c = 4–5.
-9. **Interface and leakage.** Prove interface confinement in Lean, simulate the timed interface, and bound what a timed observer learns from a native device.
+9. **Interface and leakage.** Interface confinement is proved in the discrete model; build a native interface (it cannot use a θ = 2 detector), simulate the timed interface, and bound what a timed observer learns from a native device.
 10. **Resource bounds.** State polynomial running time of the encoder and extractor as theorems.
 
 ---

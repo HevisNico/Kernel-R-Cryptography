@@ -1,0 +1,15 @@
+{"example": 1247, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.26}
+{"example": 625, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.13}
+{"example": 1102, "verdict_w": "QO", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.36}
+{"example": 542, "verdict_w": "D1", "n": 1760, "k": 600, "exact_pn": "sat", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.82}
+{"example": 1486, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.18}
+{"example": 775, "verdict_w": "D1", "n": 1760, "k": 600, "exact_pn": "sat", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.66}
+{"example": 390, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.37}
+{"example": 1676, "verdict_w": "T1", "n": 1760, "k": 600, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 1, "PORT": true, "port_target": "honest-order", "port_lessons": 0, "port_extra": 0, "s": 2.83}
+{"example": 1421, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.51}
+{"example": 1504, "verdict_w": "T1", "n": 1760, "k": 600, "exact_pn": "sat", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.56}
+{"example": 1173, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.32}
+{"example": 865, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.02}
+{"example": 1083, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 2.53}
+{"example": 759, "verdict_w": "T0", "n": 1760, "k": 600, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 1, "PORT": true, "port_target": "honest-order", "port_lessons": 0, "port_extra": 0, "s": 3.25}
+{"example": 1587, "verdict_w": "U1", "n": 1760, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.04}

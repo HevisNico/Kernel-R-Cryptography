@@ -1,0 +1,5 @@
+{"example": 3706, "milp": "U1", "sat": "UNSAT", "vars": 307100, "clauses": 6304564, "seconds": 1.2}
+{"example": 5166, "milp": "U1", "sat": "UNSAT", "vars": 306940, "clauses": 6296059, "seconds": 1.25}
+{"example": 3268, "milp": "U1", "sat": "UNSAT", "vars": 306532, "clauses": 6288457, "seconds": 1.03}
+{"example": 1297, "milp": "U1", "sat": "UNSAT", "vars": 307016, "clauses": 6303054, "seconds": 1.08}
+{"example": 152, "milp": "U1", "sat": "UNSAT", "vars": 307111, "clauses": 6305208, "seconds": 1.2}

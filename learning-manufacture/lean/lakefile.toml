@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -19,6 +19,36 @@ name = "GoldKey"
 
 [[lean_lib]]
 name = "Plurality"
+
+[[lean_lib]]
+name = "OrderDegeneracy"
+
+[[lean_lib]]
+name = "OrderHamilton"
+
+[[lean_lib]]
+name = "Deniability"
+
+[[lean_lib]]
+name = "Perceptron"
+
+[[lean_lib]]
+name = "HingeSGD"
+
+[[lean_lib]]
+name = "MinibatchSGD"
+
+[[lean_lib]]
+name = "Pegasos"
+
+[[lean_lib]]
+name = "BiasSGD"
+
+[[lean_lib]]
+name = "ForgerySIS"
+
+[[lean_lib]]
+name = "OwnerCheck"
 
 [[lean_lib]]
 name = "Headline"
@@ -70,6 +100,15 @@ name = "NativeGadget"
 
 [[lean_lib]]
 name = "NativeGadgetScaffold"
+
+[[lean_lib]]
+name = "NativeHonest"
+
+[[lean_lib]]
+name = "NetFront"
+
+[[lean_lib]]
+name = "NativeInterface"
 
 [[lean_lib]]
 name = "PCBasic"

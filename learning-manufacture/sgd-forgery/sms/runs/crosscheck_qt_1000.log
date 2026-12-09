@@ -1,0 +1,3 @@
+{"example": 3726, "milp": "QT", "sat": "UNKNOWN", "vars": 302975, "clauses": 6294728, "seconds": 300.06}
+{"example": 3175, "milp": "QT", "sat": "UNKNOWN", "vars": 302982, "clauses": 6294769, "seconds": 300.07}
+{"example": 4622, "milp": "QT", "sat": "UNKNOWN", "vars": 302957, "clauses": 6293767, "seconds": 300.1}

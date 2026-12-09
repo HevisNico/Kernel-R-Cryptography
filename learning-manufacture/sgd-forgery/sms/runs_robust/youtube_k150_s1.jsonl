@@ -1,0 +1,16 @@
+{"header": {"format": "youtube", "md5": "5b0521862c2e1a7af7f6aff7469910c6,fc726975bb577da07242ebd370f60705,293126ce6dd2a73c127e9a3590ca22b7,6050acf59d41c4c85ad123df0cf24837,e23b3ba98a76dc6731ef4ea3d3d284f3", "messages": 1760, "spam": 841, "features": 150, "min_df": 1, "max_features": 150, "subsample": 0, "featureless": 86, "dedupe": 1, "seed": 1, "updates": 374, "train_acc": 0.8795454545454545}}
+{"example": 456, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 1519, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 245, "label": -1, "nfeat_example": 3, "milp": "sat", "milp_s": 0.087, "milp2_s": 2.925, "S_size": 286, "S_minus_writers": 3, "greedy_stuck": 1, "verdict": "QO"}
+{"example": 1035, "label": 1, "nfeat_example": 2, "milp": "unknown", "milp_s": 60.006, "verdict": "QT"}
+{"example": 695, "label": -1, "nfeat_example": 11, "milp": "sat", "milp_s": 0.051, "milp2_s": 10.007, "S_size": 193, "S_minus_writers": 108, "greedy_stuck": 35, "verdict": "QO"}
+{"example": 1677, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 272, "label": 1, "nfeat_example": 9, "milp": "sat", "milp_s": 0.086, "milp2_s": 7.659, "S_size": 284, "S_minus_writers": 7, "greedy_stuck": 4, "verdict": "QO"}
+{"example": 269, "label": -1, "nfeat_example": 9, "milp": "sat", "milp_s": 0.066, "milp2_s": 10.011, "S_size": 287, "S_minus_writers": 9, "greedy_stuck": 3, "verdict": "QO"}
+{"example": 1086, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 949, "label": 1, "nfeat_example": 5, "milp": "sat", "milp_s": 0.06, "milp2_s": 4.53, "S_size": 289, "S_minus_writers": 6, "greedy_stuck": 2, "verdict": "QO"}
+{"example": 955, "label": 1, "nfeat_example": 25, "milp": "sat", "milp_s": 30.741, "milp2_s": 10.007, "S_size": 284, "S_minus_writers": 14, "greedy_stuck": 3, "verdict": "QO"}
+{"example": 774, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 356, "label": 1, "nfeat_example": 8, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 1055, "label": -1, "nfeat_example": 8, "milp": "sat", "milp_s": 0.08, "milp2_s": 6.107, "S_size": 285, "S_minus_writers": 4, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 691, "label": -1, "nfeat_example": 2, "verdict": "T1"}

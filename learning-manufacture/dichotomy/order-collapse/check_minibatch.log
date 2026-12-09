@@ -1,0 +1,17 @@
+bias MISMATCH: 0
+bias instances: 395
+bias skipped: 5
+bias with cover: 54
+free MISMATCH (reachable without a cover): 0
+free instances: 356
+free with cover: 53
+free: cover but unreachable (allowed): 27
+pads MISMATCH: 0
+pads instances: 167
+pads with cover: 35
+skipped (too many states): 24
+uniform MISMATCH: 0
+uniform instances: 153
+uniform with cover: 28
+witness MISMATCH: 0
+witness checked: 167
