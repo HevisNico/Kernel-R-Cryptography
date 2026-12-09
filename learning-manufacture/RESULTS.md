@@ -533,6 +533,27 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Scope.** The circuit-size ladder is not formalised (no circuit model in `ArrowPair`). The exact-cover LP is not instantiated; it fits `invariant_of_additive` directly. Twins calibrate the relaxations: the GF(3) cover equations refute the Z₃ twin, while for A₅ they are solvable over every field (kill test above), so they give no invariant there.
 
+## Linear invariants: subspace invariants are exactly unsolvable cover equations, and the fibre lemma for rank-r invariants (Lean, `lean/LinearInvariant.lean`)
+
+**Claim.** This is the first rung of a ladder of restricted invariant classes. Each rung is calibrated: it must contain Gaussian elimination for the Z₃ twin and fail for A₅.
+- **Subspace invariants.** Take a linear map u from port vectors to a K-module and a subspace V. Then {w : u(1_w) ∈ V} is an invariant iff u(1_L) ∈ V for every lesson and u(1_[N]) ∉ V.
+- **Cover equations.** Such an invariant exists, for some u and V, iff the cover equations of all ports are unsolvable over K. One functional suffices (rank 1). This is the Fredholm alternative, i.e. folklore: Gaussian elimination, degree-1 Nullstellensatz. It is stated here as the calibrated base case, not as a new result.
+- **Fibre lemma.** An invariant that is a union of fibres of any map f excludes f([N]) from f(A_C). In particular an invariant that depends on w only through u(1_w), for u of rank r and an arbitrary set S of values, cannot exist when u(1_[N]) ∈ u(A_C). This is the reduction behind the rank-r rung (S2).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,495 declarations, standard axioms only).
+- `invariant_subInv_iff`, `invariant_linInv_iff`: characterisation of subspace and rank-1 invariants.
+- `ind_eq_sum_of_cover`: solvable cover equations of U write 1_U as a combination of lesson vectors, over any semiring.
+- `subInv_subset_compl_testOf`: every subspace invariant lies inside the invariant of the cover equations. `not_invariant_subInv_of_coverEq`: solvable cover equations rule out every subspace invariant.
+- `exists_invariant_linInv_iff`, `exists_invariant_subInv_iff`, `coverEq_univ_iff_forall_not_invariant_subInv`: the equivalence with the cover equations (rank-1 form, and for every module M in the universe `max u v`).
+- `image_univ_notMem_of_saturated`, `not_invariant_preimage`, `not_invariant_of_mem_image`: the fibre lemma and its rank-r form.
+
+**Reading.**
+- For A₅ the cover equations are solvable over every field (kill test above), so no subspace invariant exists. For Z₃ one exists over GF(3).
+- The rank-r rung asks for more: for every u of rank r ≤ εn, some lived state a with u(1_{[N]∖a}) = 0. That is open, and it is the next target.
+- Without the disjointness guard (L ∩ w = ∅), the closure of the states under adding lessons is their linear span. So everything a richer class can add beyond this rung comes from the guard.
+
+**Scope.** Only the subspace case and the reduction are proved. No lower bound for rank r ≥ 2 with arbitrary S is claimed.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

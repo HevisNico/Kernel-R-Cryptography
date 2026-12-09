@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "ArrowPair", "ForestCover", "PeelCover", "CspGadget", "CspGadgetMajXor", "CspGadgetFilters", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "NegPoly", "FischPoly", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "SwitchRadius", "SwitchRandom", "ReceiptFree", "PresenceHard", "PresenceAbsence", "RegularRandom", "SliceBand", "ForcingSwitch", "LatinHost", "SliceCircuit", "ArrowInvariant", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "ArrowPair", "ForestCover", "PeelCover", "CspGadget", "CspGadgetMajXor", "CspGadgetFilters", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "NegPoly", "FischPoly", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "SwitchRadius", "SwitchRandom", "ReceiptFree", "PresenceHard", "PresenceAbsence", "RegularRandom", "SliceBand", "ForcingSwitch", "LatinHost", "SliceCircuit", "ArrowInvariant", "LinearInvariant", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -115,6 +115,9 @@ name = "SliceCircuit"
 
 [[lean_lib]]
 name = "ArrowInvariant"
+
+[[lean_lib]]
+name = "LinearInvariant"
 
 [[lean_lib]]
 name = "Audit"
