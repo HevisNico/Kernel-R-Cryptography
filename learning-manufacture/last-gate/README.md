@@ -1,0 +1,339 @@
+# The last gate: from Fisch(n) − 2 toward NP ⊄ P/poly through lived pasts
+
+**Status: a living document, started on 2026-12-09.** It collects what the route has established so
+far and will be extended as the route advances.
+
+Tags:
+- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`), with no `sorry` and covered by `#audit_project`.
+- **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
+  scripts in this folder.
+- **[measured]**: measured with the scripts in this folder.
+- **[open]**: not proved.
+
+**Nothing here proves NP ⊄ P/poly.** A statement marked "(⇒ NP ⊄ P/poly)" would imply it if it
+were proved.
+
+## 0. Where this starts
+
+`lean/FischPoly.lean` proves an exponential lower bound for an explicit NP function at Fisch(n) − 2
+NOT gates, where Fisch(n) = ⌈log₂(n+1)⌉ (`lean/notes/FischGap.md`). One more gate would be enough:
+a superpolynomial bound at Fisch(n) − 1 NOT gates for an NP family is equivalent to NP ⊄ P/poly
+(Kardeş, arXiv 2612.00464, Thm 6.3).
+
+This folder asks what that last gate pays for. The answer turns out to be a separator of a pair of
+sets that the natural learner already defines: the states a lived past can produce, against the
+states from which a lived future can still complete. We arrived at the problem from the learner, not
+from the literature, and the route keeps building on the repo's own objects (`Plurality.lean`,
+`SwitchFree.lean`, the Res / Res(⊕) / PC bounds).
+
+## 1. Notation
+
+- r is the number of NOT gates, and M = 2^r.
+- L_{≤r}(f) is the minimum circuit size with at most r NOTs, and L(f) the unrestricted minimum.
+- d(f) is the largest number of decreases (1 → 0) of f along a chain 0ⁿ → 1ⁿ. Markov: f has a
+  circuit with r NOTs iff d(f) ≤ M − 1.
+- **Hard case**: n = 2^m − 1, f(0ⁿ) = 1 and f(1ⁿ) = 0.
+- φ = f ⊕ [|x| even] and Z = φ⁻¹(0).
+- P₀ is the set of points reachable from 0ⁿ by a monotone path inside Z. P₂ is the set of points from
+  which 1ⁿ is reachable inside Z. In the hard case with d(f) ≤ M − 1 they are disjoint NP sets.
+
+## 2. What the last gate pays for
+
+All results in this section are [paper], checked at n ≤ 7 by `lastgate_check.py` and
+`lex_check.py`. None of them is in Kardeş's preprint; we have not checked whether any is folklore.
+
+- **Lex Lemma.** For a circuit C with r NOTs and NOT-vector z_C(x), the predicate
+  [z_C(x) ≤_lex s] has a *monotone* circuit of size ≤ r(|C| + 1). The check covered 71k random
+  circuit/input/s cases with no mismatch.
+- **Lemma A (state compression).** If z_C takes K values on a domain D, then some circuit with
+  ⌈log₂ K⌉ NOTs and size O(Kr|C|) + poly(K) agrees with C on D.
+- **Prop C (unconditional).** If n + 1 is not a power of 2, or f(0ⁿ) = 0, or f(1ⁿ) = 1, then
+  L_{≤Fisch(n)−1}(f) ≤ n^{O(1)}(L(f) + 1). So a gap at Fisch(n) − 1 can only exist in the hard case.
+- **Last-Gate Theorem.** Take the hard case with d(f) ≤ M − 1, at r = Fisch(n) − 1. Let SepZ(f) be
+  the least size of a circuit σ such that:
+  - σ = 1 on P₀ and σ = 0 on P₂;
+  - {σ = 1} is closed under cover steps whose two endpoints lie in Z.
+
+  Then
+
+  SepZ(f) ≤ O(nr · L_{≤r}(f)) and L_{≤r}(f) ≤ n^{O(1)}(SepZ(f) + L(f) + 1).
+
+  **What this means.** At Fisch(n) − 1 nothing negation-specific is left. The last gate pays
+  exactly for an *inductive invariant* for "1ⁿ is unreachable from 0ⁿ inside Z": a set that
+  contains 0ⁿ, is closed under Z-steps, and excludes 1ⁿ. Every circuit C with ≤ Fisch(n) − 1 NOTs
+  yields one such invariant through the Lex Lemma, namely [ℓ_C ≤ 0] with ℓ_C = |x| + 1 − f − 2ρ_C.
+- **SepZ is the invariant complexity, with explicit factors.** [paper; checked by
+  `invariant_check.py`, 2064/2064 random σ]
+  - A circuit σ meets the SepZ conditions exactly when {σ = 1} is an inductive invariant, so
+    SepZ(f) = Inv_Z(f).
+  - In the hard case, with r = Fisch(n) − 1 and M = (n+1)/2:
+    - Inv_Z(f) ≤ M·r·(|C| + 1) + |C| + O(n log² n) for every C computing f with r NOTs;
+    - L_{≤r}(f) ≤ n^{6+c₀}·(Inv_Z(f) + L(f) + 1), where c₀ is the constant of Kardeş's Lemma 5.1.
+  - Together: max(L(f), Inv_Z(f)/(n log n)) ≤ L_{≤Fisch−1}(f) ≤ n^{6+c₀}·(max(L(f), Inv_Z(f)) + 1).
+    A family with superpolynomial Inv_Z would imply NP ⊄ P/poly.
+- **Invariants from circuits need correctness.** [paper; checked by `invariant_check.py`] Take any
+  C with r NOTs, C(0ⁿ) = 1 and C(1ⁿ) = 0, and let I_C = {ℓ_C ≤ 0}.
+  - I_C is an invariant for Z_C = {x : C(x) = [|x| even]} by lex monotonicity alone (516/516).
+  - It is a Z_f-invariant whenever C = f on Z_f (516/516).
+  - When C is wrong at a single point of Z_f, I_C fails in 63 of 165 cases. So correctness is
+    genuinely used.
+- **Waste inequality: why forcing cannot do better.** On any subcube of dimension q, every admissible
+  rank takes at least ⌈(q + 1 − W)/2⌉ values, where W = n + 2 + f(0ⁿ) − f(1ⁿ) − 2M (W = 2 in the
+  hard case). Purely combinatorial forcing therefore leaves the residual problem at the same
+  Fisch − 1 regime, one size down.
+- **Remark: a two-output version is true but not new.** With F = [|x| odd] on the low weights and a
+  monotone function H above, any program with ≤ m − 1 NOTs that contains both F and ¬F yields a
+  monotone circuit for H. Checked by `twooutput_check.py`. This is very likely the mechanism of
+  Sung–Tanaka (IPL 2002), so we do not claim it.
+
+## 3. Every disjoint NP pair is a last-gate question
+
+[paper; checked by `gadget_check.py`, `gadget_disjoint_check.py` and `separator_lift_check.py`]
+
+- **Gadget theorem.** Take any disjoint NP pair (A, B) with verifiers V_A, V_B. Then there is
+  f ∈ P on n = 2^m − 1 inputs such that:
+  - the construction uses blocks u₀, v₀, u₁, v₁ and a distance-4 code, on n₀ = 10N + 2N_w live
+    coordinates plus pads;
+  - L_{≤Fisch(n)}(f) is polynomial;
+  - L_{≤Fisch(n)−1}(f) equals the P/poly separation complexity of (A, B), up to n^{O(1)}.
+
+  The two directions:
+  - (Last-Gate Theorem) every circuit with Fisch(n) − 1 NOTs gives a separator;
+  - (`separator_lift_check.py`) every separator τ of (A, B) lifts to a Z-closed separator of size
+    |τ| + poly.
+- **Corollary.** The following are equivalent:
+  - some f ∈ P has a superpolynomial single-output jump from Fisch(n) to Fisch(n) − 1 NOTs;
+  - some disjoint NP pair is P/poly-inseparable (⇒ NP ⊄ P/poly).
+
+  This is a clean reformulation, not progress.
+- **Learning reading.** P₀ is a lived past: the certificate is written first, and the lessons may
+  grow toward it only while the verifier holds. P₂ is the mirror, a *lived future*: the free ports
+  can still be covered exactly by the remaining lessons.
+- **No NP-complete instance.** By Even–Selman–Yacobi, if the separation problem is restricted to a P
+  domain inside P₀ ∪ P₂, it lies in NP ∩ coNP. Making it NP-hard would therefore force NP = coNP.
+  Hardness has to be of the one-way kind, which is the repo's theme.
+- **Interpolation runs one way only.** A short Resolution (or Cutting Planes) proof of disjointness
+  gives a small separator. Inseparability therefore implies that Res proofs of disjointness are
+  long, but Res lower bounds alone do not imply inseparability.
+
+## 4. The pair the learner already defines: the arrow of time
+
+Take the natural learner (`lean/Plurality.lean`) with target t = [n] and a curriculum C.
+
+- **A_C**: the *packing unions*, i.e. the states some lived past produces (`kept_packing`,
+  `kept_of_packing`).
+- **B_C**: the complements of packing unions, i.e. the states from which the learner can still reach
+  the full state (`cover_reachable`).
+- **A_C ∩ B_C = ∅ iff C has no exact cover of [n].** [Lean, `arrow_disjoint_iff`, with no
+  hypothesis on C] Disjointness is a coNP promise.
+
+This is the round-2 pair with P₀ = lived past and P₂ = lived future, read directly on the learner,
+with no gadget.
+
+**Invariants in learning terms.** [paper] An invariant is a set I of states that:
+- contains the blank state;
+- is closed under lived steps w → w ⊔ L;
+- excludes the full state.
+
+The least invariant is A_C (states with a lived past). The greatest is the complement of B_C
+(states with no lived future). Every invariant therefore separates (A_C, B_C). The converse, that a
+small separator gives a small invariant, is open for the native pair, because a separator need not
+be closed outside A_C ∪ B_C. The gadget of §3 closes it by writing the certificate first.
+
+**The Goldreich learner gives the wrong pair.** [paper] Its pair is AC⁰-separable, because its
+states record their past until the end. Interpolating from the repo's proof bounds therefore buys
+nothing there. Hardness needs *opaque* states, and the natural A_C is opaque: membership in it is
+Exact Cover by 3-Sets.
+
+## 5. The dictionary: cheap reasons ↔ small separators
+
+| cheap reason that C has no exact cover | separator of (A_C, B_C) | class |
+|---|---|---|
+| an uncovered port; more generally a local obstruction | a literal; a junta | AC⁰ |
+| ∃a: a(L) = 0 for every lesson, a([n]) ≠ 0 over F_q (⇔ Ax = 1 unsolvable over F_q) | w ↦ a(w), which is 0 on A and a([n]) on B | AC⁰[q] |
+| ∃y: 2·max_P y(∪P) < y([n]) (⇔ ½·1 ∉ conv A_C) | one threshold gate [y(w) > max_P y(∪P)] | TC⁰, first gate |
+
+- [Lean] Proved in `lean/ArrowPair.lean`:
+  - the "⇒" direction of each row, i.e. the cheap reason gives the separator
+    (`separates_of_free_port`, `linear_separates`, `threshold_separates`);
+  - the GF(q) row *in both directions*: over a field, Ax = 1 is solvable iff no certificate a
+    exists (`cover_eq_solvable_iff`, via Mathlib's dual-space separation; the double-counting half
+    is `sum_eq_zero_of_cover_eq`);
+  - the adaptive form of the first row: every separating decision tree has depth ≥ κ₁(C)
+    (`kappaOne_le_depth`). Here κ₁(C) is the least size of a port set contained in no packing
+    union.
+- [paper] The remaining converses:
+  - over F₂, every linear separator has the certificate form, because ∅ ∈ A_C;
+  - for the threshold row, LP duality.
+- LP infeasibility of {x ≥ 0, Ax = 1} is sufficient for the threshold row but not necessary. The Fano
+  plane is LP-feasible, yet weight ≤ 3 vs ≥ 4 separates it [measured].
+
+**Consequence.** A curriculum that is hard for these classes must have the following properties:
+- be solvable over every GF(q);
+- have the *half-weight packing property* (for every y some packing carries y([n])/2);
+- have no local obstruction.
+
+The ladder of relaxations maps onto the ladder of circuit classes.
+
+## 6. First rung: decision trees on regular curricula
+
+**The family.** Random d-regular 3-uniform curricula with d ∈ {4, 5}.
+- [paper] The first-moment rate of exact covers is f(d) = ln d + (2/3)[(d−1)ln(d−1) − d ln d],
+  which gives −0.113, −0.059, −0.011, +0.033 for d = 4, 5, 6, 7. With high probability there is no
+  exact cover for d ≤ 6; this matches the repo's e^(−0.114 n).
+- [paper] Filters:
+  - GF(3) is solvable at d = 4 (x ≡ 1, since 4 ≡ 1 mod 3);
+  - GF(2) and GF(3) are both solvable at d = 5;
+  - the half-weight property follows from a 2d-edge-colouring of the lessons into packings. A
+    fractional colouring is enough: ½·1 ∈ conv A_C follows from fractional chromatic index ≤ 2d.
+    For a linear curriculum free of Berge triangles, the fractional Reed bound on the line graph
+    gives ≤ 2d − 1 [paper, given that theorem]. Random d-regular curricula have these two properties
+    only with probability bounded below, so a high-probability version is [open].
+- [measured] Half-weight never failed. GF(2) at d = 4 failed in 1/70 instances at n = 18.
+
+**Proved**
+- [Lean] Every decision tree separating A_C from B_C has depth ≥ κ₁(C). Proof by the all-ones
+  Delayer: answering 1 keeps [n] ∈ B_C alive, and also keeps alive any packing union containing the
+  queried ports.
+- [paper] Forest criterion: if a Berge-acyclic sub-curriculum gives every port of S degree ≥ 2, some
+  packing union covers S. With Berge girth g, κ₁ ≥ ⌊(g−1)/d⌋ + 1. Hence depth Ω(log n) with high
+  probability for random d-regular curricula; the last step is derived, not fully written.
+- [paper] No local blocking: under (2−δ)-expansion of small lesson sets, every packing covering S − a
+  can be augmented to cover a. The thresholds are δ < 1/5 at d = 4 and δ < 1/3 at d = 5. The
+  expansion holds with high probability by a union bound shaped like `card_not_expands_le`.
+
+**Missing**
+- [open] **Lemma 5**: every augmenting derivation can be pruned to a conflict-free one. With it, κ₁
+  is at least εn/(d+1), hence depth Ω(n).
+  - [paper] For d ≥ 5 and δ < 1/5, every node of the augmentation tree has at least 2 successful
+    alternatives. What is missing is a conflict-free choice among them: a 2-choice constraint
+    problem on a sparse conflict graph, where odd conflict cycles are the danger.
+  - [measured] (`lemma5_probe.py`, `lemma5_derivations.py`, random 4-regular curricula,
+    n = 12–24, at minimal uncoverable sets):
+    - the root has a successful derivation in 77–98% of cases, so most failures are conflicts;
+    - minimal derivations are tiny (median 2–4 lessons);
+    - blocked roots have witnesses covering almost the whole curriculum (|N(F)|/|F| ≤ 1.2), as
+      the no-local-blocking lemma predicts.
+  - [measured] (`expansion_check.py`) At n = 30 and 60, (2 − 0.19)-expansion holds only up to 2
+    lessons. The lemma's hypothesis is therefore empty at brute-forceable sizes, so small instances
+    can neither confirm nor refute it.
+- [open] **Lemma 5′** (lesson level): any ≤ εn ports can be covered while ≤ εn prescribed lessons
+  are forced in and ≤ εn forced out. It contains Lemma 5's conclusion. Together with the
+  Atserias–Dalmau game and the Ben-Sasson–Wigderson size–width relation, it would give Res width εn
+  and Res size exp(3ε²n/64) for "this curriculum has an exact cover". **One lemma would give two
+  rungs: Ω(n) decision-tree depth for the separator and an exponential Res bound for the natural
+  encoding**, for which the repo has no bound yet.
+
+**Measured** (`reg.py`, `dt2.c`, `kappa_cegar.py`, `prover_sim*.py`)
+
+| d | n | exact DT depth | κ₁ |
+|---|---|---|---|
+| 4 | 9 | 5 | 4 |
+| 4 | 12 | 6–7 | 5–6 |
+| 4 | 15 | 6–8 | 5–7 |
+| 4 | 18 | 7–9 (mode 9) | 6–9 |
+| 5 | 18 | 10–11 | 9–11 |
+| 6 | 15 | 9–10 | 9 |
+
+- Depth − κ₁ is always 0, 1 or 2, so the all-ones Delayer is nearly optimal.
+- Exact κ₁ at d = 4: n = 24 → 10–11, n = 30 → 13–14, n = 36 → 14–16, i.e. about 0.43 n.
+- Heuristic Provers against the all-ones Delayer (each result is an upper bound on κ₁): n = 60 →
+  30–34, n = 99 → 59–62, n = 150 → 94–96. No sublinear uncoverable set was found.
+
+## 7. Counting curricula: an AC⁰ rung that is not opaque
+
+[paper] Take the complete 3-uniform curriculum with 3 ∤ n. Then A = {|w| ≡ 0} and B = {|w| ≡ n}
+(mod 3). Every subcube with ≥ 2 free ports is bichromatic, so Håstad's switching lemma gives
+depth-d size exp(Ω(n^{1/(d−1)})). But this pair is in AC⁰[3]: the cheap reason is the GF(3) row of
+the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
+
+## 8. Open items, and what would kill the route
+
+- **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6).
+- **Lemma 5′ ⇒ Ω(n) decision-tree depth and an exponential Res bound** for the natural encoding
+  (§6).
+- **Lift to AC⁰.** The obstruction:
+  - a random restriction keeps a lesson only with probability ≈ p², so sparse curricula lose their
+    degree and local reasons reappear;
+  - dense random curricula have exact covers.
+
+  A lift needs dense curricula with integrality-gap behaviour, plus a switching lemma for packing
+  restrictions. High density does not help:
+  - At codegree ≥ n/3 + γn, perfect matching is decidable in polynomial time, and the only
+    obstructions are divisibility barriers (Keevash–Knox–Mycroft, 2015). A divisibility barrier is a
+    GF(q) or lattice reason, so it falls in the AC⁰[q] row of the dictionary.
+  - Space barriers sit just below n/3. They are threshold reasons.
+  - So density at or above n/3 cannot lift the natural pair [paper].
+  - Open regime: codegree between εn and (1/3 − ε)n, which is NP-hard in the worst case. The known
+    hard instances there are padded sparse cores, which still lose degree under restriction. The
+    lift needs "intrinsically dense" curricula, and we know of no construction.
+
+## 8bis. The transfer to proofs (round 7)
+
+- **Unrolling theorem.** [paper] Suppose every line of I(x′) has an S-derivation of size π from
+  I(x) ∧ Step(x, x′). Then "a history of length T exists" has an S-refutation of size
+  T·π + O(T·|I|).
+  - A line is a clause for Res, a ⊕-clause for Res(⊕), a polynomial of degree ≤ d for PC, and any
+    circuit for extended resolution.
+  - Gadget cube steps give T = n; native learner steps give T = n/3, with lesson selectors.
+- **What it rules out.** [paper] For the Goldreich learner, the history formula contains goldCSP(y).
+  The repo's Res, DAG-like Res(⊕) and PC-degree bounds therefore rule out CNF, ⊕-CNF and low-degree
+  invariants *with short closure proofs* in the matching system.
+- **Consistency check.** The Goldreich pair does have an AC⁰ invariant (§4). But its closure at the
+  last step says "post(f x) ≠ post(y) for every x", which is exactly a refutation of goldCSP(y).
+  **Proof lower bounds kill provably closed invariants, never invariants as such.**
+- **Theorem.** [paper, modulo a sketched Res derivation of lex monotonicity] Assume:
+  - S p-simulates Res over the Tseitin variables of circuits (extended resolution does);
+  - every S-refutation of "a Z-path from 0ⁿ to 1ⁿ exists" has size ≥ T.
+
+  Then every circuit with ≤ Fisch(n) − 1 NOTs and size s needs S-proofs of its own correctness on Z
+  of total size ≥ T − O(n²Ms).
+- **Provable correctness cannot be dropped.** [paper] Apply the gadget to the Goldreich pair. The
+  resulting f_G has polynomial circuits with Fisch(n) − 1 NOTs, because the pair has an AC⁰
+  separator. Yet its path formula is exponentially hard for Res, DAG-like Res(⊕) and PC.
+- **Reading.** The transfer of structure is real: last gate = inductive invariant = what proof
+  systems refute. The gap between circuits and proofs is exactly the provability of correctness,
+  and no reformulation tried so far closes it. In particular, using Z_C instead of Z only moves the
+  gap: Z ⊆ Z_C *is* correctness on Z.
+- **Kill tests.** Any of these would stop the route on this family:
+  - a cheap reason missing from §5 that separates the filtered curricula;
+  - a sublinear uncoverable port set;
+  - a proof that Lemma 5 fails.
+
+## 9. Barriers
+
+- **Relativization.** The arguments here are restriction and adversary arguments on explicit
+  functions, which do not relativize. The learning dichotomy itself does relativize
+  (`lean/Oracle.lean`); the route does not rely on that part.
+- **Natural proofs.** The AC⁰ and AC⁰[p] rungs may be natural, which is allowed. Above TC⁰ the
+  argument must be non-natural, for instance by using the specific structure of the curriculum.
+  This is a constraint on the method, not a refutation.
+- **Algebrization.** Not examined yet.
+
+## 10. Scripts
+
+Requirements: Python 3 with `numpy`, `scipy`, `python-sat` and `highspy`, plus a C compiler. Build the
+decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
+
+| script | checks | example command |
+|---|---|---|
+| `lastgate_check.py` | Prop C, Last-Gate Theorem, waste inequality, at n ≤ 7 | `python3 lastgate_check.py` |
+| `lex_check.py` | Lex Lemma on random circuits; the Last-Gate Theorem on more hard functions | `python3 lex_check.py` |
+| `gadget_check.py`, `gadget_disjoint_check.py` | gadget: P₀ / P₂ on the code words ⇔ A / B; maximal chain in Z ⇔ A ∩ B ≠ ∅ | `python3 gadget_check.py` |
+| `separator_lift_check.py` | every separator of (A, B) lifts to a Z-closed separator | `python3 separator_lift_check.py` |
+| `twooutput_check.py` | two-output pinning; padded gadget hard case | `python3 twooutput_check.py` |
+| `natpair.py`, `dt.c`, `linsep.py` | natural pair on random curricula: filters, DT depth, threshold / GF(3) separators | `python3 natpair.py 9 14 3000 2 1`; `python3 linsep.py 9 14 300 2 1 9` |
+| `reg.py`, `dt2.c` | random d-regular curricula: filters, exact DT depth, κ₁ | `python3 reg.py 12 4 40 1` |
+| `cover.py`, `kappa_cegar.py` | exact κ₁ by SAT + MaxSAT | `python3 kappa_cegar.py 30 4 5 30 90` |
+| `prover_sim.py`, `prover_sim2.py` | heuristic Provers against the all-ones Delayer | `python3 prover_sim2.py 150 4 3 1` |
+| `invariant_check.py` | SepZ = inductive invariant; I_C closed under Z_C-steps; correctness needed for Z_f | `python3 invariant_check.py` |
+| `lemma5_probe.py`, `lemma5_derivations.py` | augmentation derivations at minimal uncoverable sets: successful vs blocked, derivation sizes | `python3 lemma5_probe.py 12,16,20 6 1` |
+| `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
+
+## Changelog
+
+- 2026-12-09: first version. Covers the Last-Gate Theorem, the gadget, the arrow-of-time pair, the
+  dictionary, the decision-tree rung (depth ≥ κ₁ in Lean, Ω(log n) on paper) and the measurements.
+- 2026-12-09: round 7 added. Covers SepZ = Inv_Z with explicit factors, invariants in learning terms,
+  the transfer to proofs (unrolling, and the provable-correctness condition that cannot be dropped),
+  Lemma 5 and Lemma 5′, fractional half-weight, and the high-density check (Keevash–Knox–Mycroft).
