@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StatementProof", "Statement", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StatementProof", "Statement", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "ReceiptFree", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -55,6 +55,9 @@ name = "ZeroPort"
 
 [[lean_lib]]
 name = "Headline"
+
+[[lean_lib]]
+name = "ReceiptFree"
 
 [[lean_lib]]
 name = "Audit"

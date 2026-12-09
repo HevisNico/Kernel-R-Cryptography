@@ -1242,6 +1242,21 @@ Every cheat found is verified by exact simulation.
 
 **Limits.** Synthetic data, n ≤ 1,200; search counts are lower bounds; zero rates are 95 % bounds; the relation test is untested on real data and against an adaptive forger; hinge SGD with binary features only.
 
+## Auditable without receipt: absence certifiable, presence not, and the committed order breaks it (Lean, `lean/ReceiptFree.lean`; notes: `lean/notes/ReceiptFree.md`)
+
+**Question.** The zero-port check certifies absence of a lesson T in a few bits. Is presence ("T was necessary: no admissible past without T reaches the public state") hard to certify, so that a trainer cannot hand a coercer a receipt? And does this survive the committed-order audit protocol of `sgd-forgery/protocol/`?
+
+**Lean** (guarded model of `OrderDegeneracy.lean`; no `sorry`, no `native_decide`, standard axioms).
+- `undeniable_iff_no_history`: T is undeniable iff no order of the curriculum without T reaches g; `undeniable_writer`: then T writes in every lived past ending in g.
+- `undeniable_witness_iff_noExactCover`, `witness_presence`: on the witness gadget (t = 1), W is undeniable iff the rest of the curriculum has no exact cover of W, while a lived history with W as writer is in hand. With 3-port lessons this is co-X3C: certifying presence is coNP-complete (paper), so a short receipt would give NP = coNP.
+- `lived_writer_deniable`, `lived_writer_not_undeniable`: in `{ {0,1}, {0}, {1} }` at t = C = 1, the lived history writes `{0,1}` yet `{0,1}` is deniable. The trainer's lived history certifies that a past with T exists, not that T was needed.
+- `committed_admissible_eq`, `committed_deniable_iff_replay`: under a duplicate-free committed order π, the only admissible history without T is `π.erase T`, for any deterministic learner. `committed_undeniable_iff`: presence at replay(π) is `Mattered` (replay(π) ≠ replay(π.erase T)), decidable; `mattered_written`: a lesson that mattered was written; `written_not_mattered` (t = 2, C = 1): the converse fails.
+- **The pair.** `free_order_receipt_free`: absence by a zero port (sound and complete for the port-only reader, `zero_port_exact`), presence coNP-hard on the gadget, lived histories are not receipts. `committed_order_auditable`: presence is two replays (linear in the data), absence still a zero port.
+
+**Reading.** Receipt-freeness and committed-order auditability exclude each other. The asymmetry is real in free order and, unlike a Bloom filter, presence there is determined by the public data and hard only computationally. The protocol that makes unlearning auditable by replay also gives every replayer a receipt of presence. The primitive survives only where the verifier does not know the order and the data (the zero-port setting), and only for lessons without a private tag port (`tag_iff` is a one-read receipt).
+
+**Limits.** Worst case only (the gadget); on natural keys above c* ≈ 3.55 almost every lesson is deniable (nothing to certify), and below c* average-case hardness of presence is not measured. Unconditional lower bounds for presence certificates in Res, PC and Res(⊕) follow from the package's expander-key bounds only on paper (no Lean reduction from the keyed CSPs to undeniability). Absence needs records that never decrease: weights of guarded learners, split counters (P, N) for hinge SGD and the signed perceptron. Discrete model; nothing measured on SGD.
+
 ## The boundary of the dichotomy is a strong-clique condition (Lean: `lean/StrongClique.lean`; checked: `dichotomy/strong-clique/`)
 
 **Setting.** One guarded cell, threshold 1, cap 1. The competition graph has the lessons as vertices and an edge between lessons that share a port. `C_v` is the clique of lessons that contain port `v`. A clique is *strong* if it meets every maximal independent set.
