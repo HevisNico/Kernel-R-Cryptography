@@ -19,9 +19,9 @@ were proved.
 **The top-down route: [`TOPDOWN.md`](TOPDOWN.md).** It works on the same question from the circuit
 side. It covers the chain from a general slice separator to monotone band functions (the band
 recurrence: a band bound is a general bound up to N^b), the (b, β) chart of known monotone bounds,
-the A₅ host, the obstructions met so far, Lemma T and the abelian twin, and the requirements
-(E1)–(E10) that an escaping argument must meet. Its Lean modules (`lean/SliceBand.lean`,
-`lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
+the A₅ host and its prior work, the obstructions met so far, the barriers, Lemma T and the abelian
+twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its Lean modules
+(`lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
 
 ## 0. Where this starts
 
@@ -502,9 +502,16 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
 - **Relativization.** The arguments here are restriction and adversary arguments on explicit
   functions, which do not relativize. The learning dichotomy itself does relativize
   (`lean/Oracle.lean`); the route does not rely on that part.
-- **Natural proofs.** The AC⁰ and AC⁰[p] rungs may be natural, which is allowed. Above TC⁰ the
-  argument must be non-natural, for instance by using the specific structure of the curriculum.
-  This is a constraint on the method, not a refutation.
+- **Natural proofs.** The AC⁰ and AC⁰[p] rungs may be natural, which is allowed. From TC⁰ of
+  depth 4 on (ACC⁰ and TC⁰ of depth 2–3 are grey) the argument must be non-natural, for instance by
+  using the specific structure of the curriculum. This is a constraint on the method, not a
+  refutation.
+- **Monotone is not an escape on the slice.** [paper, sketch, conditional on PRFs] The slice → band
+  magnification line is the Razborov–Rudich line relative to slice functions: a natural proof of
+  mon(f_b) ≥ 2^β with β > b·log₂N + ω(log N) would break pseudorandom functions, and pseudorandom
+  slice functions are already monotone (1 above the slice, g on it). Monotonicity is not a refuge on
+  the slice; the parameter of the barrier is the distance b to the slice, not the number of NOT
+  gates. Details, locality, bounded arithmetic and a per-rung table: `TOPDOWN.md`, §5ter.
 - **Algebrization.** Not examined yet.
 
 ## 10. Scripts
@@ -528,6 +535,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `transfer/gadget.py`, `transfer/tiny_check.py`, `transfer/medium_check.py`, `transfer/kappa_check.py`, `transfer/affhull.py`, `transfer/blp_scan.py` | §8ter: CSP → curriculum gadget, cover ⇔ sat, filters ⇔ relaxations, κ₁ vs μ(F); raw outputs in `transfer/logs/` | `python3 transfer/tiny_check.py 1`; `python3 transfer/medium_check.py ext 115 120 3 1` |
 | `killtests/` (`common.py`, `t1.py`, `t2.py`, `t3c.py`, `wsat.c`, summaries) | §8 kill test: CDCL conflicts, minimal resolution width by width-bounded saturation, Lemma 5′ compatibility levels; raw outputs in `killtests/logs/` | `gcc -O2 -o killtests/wsat killtests/wsat.c && python3 killtests/t3c.py 24 4 2 1 rand 7 60` |
 | `a5-killtest/` (scripts, raw outputs in `a5-killtest/logs/`, exact commands in `a5-killtest/README.md`); `a5-killtest/gadget/` (the A₅ gadget, with its own `logs/` and `README.md`) | kill test of the selector-cube targets: 3-forcing predicates (model check, predicate census, vote + WalkSAT, CDCL, LP, GF(q) cover equations) against A₅ (CDCL, min-conflicts, pp-definitions, linear consequences, switch lemma, abelian twin). At the gadget level: step 0 at the letter, uniqueness of the planted past, certificate cores, local statistics, exact-cover LP, cover equations over every field, BP, min-conflicts, CDCL on the CSP and on the gadget CNF, guess-and-propagate, pair collisions | `cd a5-killtest && python3 control_a5_reg.py 5 12,24,36,48 4 600`; `cd a5-killtest/gadget && python3 step0b.py` |
+| `a5-killtest/attacks/` (scripts, raw outputs in `a5-killtest/attacks/logs/`, exact commands and reruns in its README) | literature attacks on the A₅ target: CHVW's rank attack as reconstructed (rectangles, rank of the block matrix), an AOW-style spectral norm test and its check with an orthogonal representation, the Z₃ control by GF(3) Gauss | `cd a5-killtest/attacks && python3 z3control.py 30,60,120,240,480 5` |
 | `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 
@@ -580,3 +588,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   level 3 and the cover equations over every field never refute. CDCL and guess-and-propagate are
   exponential, with small constants. Pair collisions kill only at m ≳ 0.8·n^{3/2}. Still open: a
   proof lower bound, SoS, and CDCL on the gadget beyond n = 12.
+- 2026-12-09: prior work, literature attacks and barriers. The A₅ target is the BBKK block-local PRG
+  candidate (`../RESULTS.md`, "Prior work"). CHVW's rank attack, as reconstructed, needs pair
+  collisions and finds nothing on linear hosts; an AOW-style spectral test refutes nothing at
+  m = Θ(n) (`a5-killtest/attacks/`). §9: the magnification line is the Razborov–Rudich line relative
+  to slice functions, so monotonicity is not a refuge on the slice [sketch, conditional on PRFs];
+  details in `TOPDOWN.md`, §5ter.

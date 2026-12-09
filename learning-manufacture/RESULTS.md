@@ -328,6 +328,15 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - CDCL needs 235k conflicts to solve a planted b at n = 48.
   - Min-conflicts local search finds none of 47 planted solutions.
   - At the gadget level, the curriculum is built and checked at the letter. The LP, Sherali–Adams at level 3 and the cover equations over every field never refute, local statistics are at exact chance, and the only kill found (pair collisions) needs m ≳ 0.8·n^{3/2}.
+  - The attacks of the literature on this object (CHVW's rank attack, an AOW-style spectral test) find nothing at m = Θ(n) on linear hosts.
+
+**Prior work.** The A₅ target is not new as an object. What this section adds is the curriculum reading (lived states on the selector cube, the gadget, the invariants of `last-gate/`) and the measurements.
+- **BBKK** (Barak, Brakerski, Komargodski, Kothari, EUROCRYPT 2018; IACR ePrint 2017/312 = ECCC TR17-060). Our A₅ instances are their block-local PRG candidate over a non-abelian simple group, output j = x_i ∗ x_j ∗ x_k, except that our index triples come from a random d-regular (linear) hypergraph rather than uniformly, at m = Θ(n). The abstract claims that the candidate resists Gaussian elimination and SoS whenever m = n^{1.5−ε}. In §7 the SoS part follows from KMOW, since the predicate supports a pairwise-uniform distribution. The Gaussian-elimination part rests on evidence (equations over non-abelian groups are NP-hard), and the authors say they have not studied the candidate's security extensively. Verified: the ePrint abstract, and §1.1 and §7 of the full text of ECCC TR17-060, revision 1. The ePrint PDF was not reachable, so section numbers may differ in its 2019 revision.
+- **CHVW** (Chen, Hhan, Vaikuntanathan, Wee, TCC 2019; IACR ePrint 2019/1085). A subclass of the BBKK candidate is broken "using simple matrix algebra" (a rank attack). Verified: the ePrint abstract only. That it needs an efficient map of G into a matrix group (A_w, w ≥ 5, included) and a specific index pattern, found in a non-negligible fraction of uniformly drawn index layouts, is from search excerpts. The pattern used below is collaborator Z's reconstruction.
+- **AOW** (Allen, O'Donnell, Witmer, FOCS 2015; arXiv 1505.04383; full text read by Z). If P supports no t-wise uniform distribution, random CSP(P) is refuted efficiently from Õ(n^{t/2}) constraints (Theorem 2.4; larger alphabets in Appendix B). R_b supports a pairwise-uniform distribution but no 3-wise uniform one, so refutation needs m ≫ n^{3/2}, consistent with the pair collisions at 0.8·n^{3/2}.
+- **KMOW** (Kothari, Mori, O'Donnell, Witmer, STOC 2017; arXiv 1701.04521, abstract verified) and **BGMT** (Benabbas, Georgiou, Magen, Tulsiani, Theory of Computing 8, 2012, art. 12; abstract verified). SoS, and Sherali–Adams with the canonical SDP, lower bounds for predicates that support a pairwise-uniform distribution. They hold for the Z₃ twin x + y + z = b too, which Gauss solves, so they are not calibrated: they do not separate A₅ from Z₃.
+- **Bhangale–Khot** (arXiv 2009.02815 v2; v1 had an error in its soundness analysis, fixed in v2; statement verified in the v2 introduction). For every finite non-abelian G, on satisfiable 3-LIN over G it is NP-hard to satisfy more than a 1/|[G,G]| + ε fraction of the equations. For a perfect group such as A₅ this is random assignment. The 1/|[G,G]| algorithm goes through the abelianisation, the same obstruction as our cover equations. This is worst-case hardness, not hardness of random sparse instances.
+- **Goldmann–Russell** (Information and Computation 178, 2002). Solving systems of equations over G is NP-complete for every non-abelian G, and in P for abelian G (from search excerpts).
 
 **Measured, 3-forcing predicates.** Scripts: `e1`–`e5`, `step0.py`, census. PA = `0x18fb3ab` is one of the 384 3-forcing predicates of least maximal single-input correlation; the others are PB = `0x18bf1bb` and MAJ5.
 - **The model** (`step0.log`).
@@ -424,6 +433,21 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 - **Verdict at the gadget level.** At m = Θ(n), d = 4 and 5, no polynomial engine tested inverts or refutes. The only kill found is the expected one: pair collisions at m ≳ 0.8·n^{3/2}, outside the gadget's regime. d = 4 is the best setting measured, and d = 3 loses uniqueness. The collaborator recommends linear H, which removes the collisions behind the small Con-absence certificates.
 
+**Measured, literature attacks** (collaborator Z; `a5-killtest/attacks/`, exact commands and the reruns in its README). The instances are those of the gadget block, at the CSP level.
+- **CHVW's rank attack is built on pair collisions.** As reconstructed (CHVW's text was not read), it uses a *rectangle*: four constraints (u_i, s, w_k), i, k ∈ {1, 2}, with a shared middle variable s. For a planted b the 8 × 8 matrix [ρ(b_{ik})] in the 4-dimensional representation has rank ≤ 4, which is the exact consequence b₁₁b₂₁⁻¹b₂₂b₁₂⁻¹ = 1. Two constraints of a rectangle share two vertices {u_i, s}. So a rectangle is made of pair collisions, it is a special case of the pair-collision attack above, and a linear host has none at any m [paper].
+  - Linear d = 4 and d = 5 hosts, n = 30–240, 3 instances per cell: 0 rectangles. Simple but non-linear d = 4 hosts, n = 60 and 120: 0 rectangles.
+  - Uniform triples with m = c·n^{3/2}: 0 rectangles at c ≤ 0.8 (n = 60, 120). At n = 40 and n = 60, rectangles appear in 1 and 0 of 3 instances at c = 1.6, in 2 and 1 of 3 at c = 3.2, and in all 3 at c = 6.4 (7–17 rectangles).
+  - Wherever a rectangle exists, a planted b has rank 4 on each of them, and a random b is refuted (rank 6 or 8; the 4-cycle check fails).
+  - The constant grows with n. A first-moment count gives about m⁴/(4n⁷) rectangles on uniform triples, so the attack needs m ≈ n^{7/4} [paper, sketch; added at integration]. It fires later than the pair collisions (≈ 0.8·n^{3/2}).
+- **An AOW-style spectral test refutes nothing at m = Θ(n).** It is built from pairs of constraints that share their third vertex.
+  - Linear d = 4, 5 hosts, n = 60–360, one instance each: ‖A‖ = 14–24 against thresholds 5.3–6.7, so 0 refutations.
+  - Linear hosts with m = c·n^{3/2}, c ≤ 0.6 (n = 60), and uniform triples up to c = 10 (n = 40, m = 2,529): 0 refutations. At c = 10 the random ‖A‖ is still about 1.3 times the threshold, and the matrix is nearly dense.
+  - No threshold value is claimed (finite-size effects). AOW's theorem puts it at m ≫ n^{3/2}.
+  - The scalar-character version separates nothing up to c = 0.6 (planted/random ratio ≈ 1.0, n = 60).
+  - **Normalisation caveat.** Z's threshold m·d/n, with an integer, non-orthogonal basis of the representation, is not a proved certificate: with an orthogonal ρ it would reject planted b. Planted b never fell below it in the runs. With an orthogonal ρ and the Cauchy–Schwarz threshold m²/(n_piv·P), planted and random b give the same ‖A‖ at m = Θ(n) (the largest pivot degree, 3–5), so nothing is refuted either (`spectral_orth.log`, added at integration).
+- **Z₃ control.** GF(3) Gauss on linear d = 4 hosts at m = 4n/3, n = 30–480: planted b consistent in 5 of 5, random b refuted in 5 of 5, at every n. The abelian twin falls at m = Θ(n) on the same hosts.
+- **Scope.** Small sizes: n ≤ 480, and n ≤ 60 where rectangles appear, with 1 to 5 instances per cell. The rectangle is a reconstruction of CHVW's pattern, not checked against their text. These are the attacks on this candidate that we know of from the literature, not all attacks, and nothing here is a lower bound.
+
 **Proved on paper.**
 - **The cube.** The encoding has a constraint port c_j: Var(v, g) = {e_{v,j,h} : j ∋ v, h ≠ g}, and Con(j, a) = {c_j, σ_{j,a₁a₂a₃}} ∪ {e_{W(j,r),j,a_r}}. On the cube, lived ⇔ the system x_{W(j,1)}x_{W(j,2)}x_{W(j,3)} = b_j is solvable, and lived pasts ↔ solutions.
 - **No WNU.** The selector language Γ = {R_b} pp-defines the multiplication graph and the constants. So for every finite simple non-abelian group, Pol(Γ) consists of the projections alone. There is no WNU, and the language is NP-complete (also by Goldmann–Russell, cited). Without selectors the CSP is trivial.
@@ -468,7 +492,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - The e5 runs and `twin.py` were stopped by hand.
   - A first A₅ run (n = 8–32) was lost and is not used.
   - The gadget scripts use fixed seeds. The reruns listed in `last-gate/a5-killtest/gadget/README.md` reproduce their records. Several gadget runs were stopped by hand or by their time budget, and that README says which.
-  - Exact commands are in `last-gate/a5-killtest/README.md` and `last-gate/a5-killtest/gadget/README.md`.
+  - Exact commands are in `last-gate/a5-killtest/README.md`, `last-gate/a5-killtest/gadget/README.md` and `last-gate/a5-killtest/attacks/README.md`.
 
 ## The top-down chain in Lean: Berkowitz on the slice, the band recurrence, Lemma T and latin hosts (Lean, `lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`; notes: `last-gate/TOPDOWN.md`)
 

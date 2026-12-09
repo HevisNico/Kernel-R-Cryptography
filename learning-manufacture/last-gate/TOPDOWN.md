@@ -21,7 +21,7 @@ Tags, as in `README.md`, with three more:
   recalled or read in an abstract only, not checked.
 - **[open]**: not proved.
 
-The letters A, C, D, E, F, G, H, I, J, K, L, M, Q name the working notes each result came from. They are
+The letters A, C, D, E, F, G, H, I, J, K, L, M, Q, W, Z name the working notes each result came from. They are
 kept so that later rounds can refer to them (for example "obstruction M" or "requirement (E8)").
 
 **Nothing here proves NP ⊄ P/poly.** A statement marked "(⇒ NP ⊄ P/poly)" would imply it if it
@@ -44,6 +44,9 @@ were proved.
   which Gaussian elimination solves (obstruction M).
 - **Every known technique reads a local handle, and a handle is an algorithm** (obstruction L).
   An argument for A₅ must be global, must use the circuit, and must see non-commutativity.
+- **The line is the Razborov–Rudich line on the slice.** A natural proof of a band bound above the
+  line would break pseudorandom functions, and pseudorandom slice functions are already monotone:
+  monotonicity is not a refuge on the slice. [paper, sketch, conditional on PRFs; §5ter]
 
 ## 1. The chain
 
@@ -292,6 +295,27 @@ constraints, injective scopes W(j, r).
   - CDCL and guess-and-propagate are exponential, with small constants (2^{0.15n}–2^{0.34n} for
     guess-and-propagate).
   - Pair collisions kill only at m ≳ 0.8·n^{3/2}. The notes of I recommend linear H.
+- **Prior work: the host is BBKK's candidate (Z).** The host is not new as an object; what is new
+  here is the curriculum reading and the measurements. Numbers in `../RESULTS.md`, blocks "Prior work"
+  and "Measured, literature attacks".
+  - [cited: BBKK, ECCC TR17-060 rev. 1, §1.1 and §7; ePrint 2017/312 abstract] It is the
+    block-local PRG candidate of Barak–Brakerski–Komargodski–Kothari (EUROCRYPT 2018) over a
+    non-abelian simple group, output x_i ∗ x_j ∗ x_k, with the index triples taken from a random
+    d-regular (linear) hypergraph instead of uniformly, at m = Θ(n). They claim resistance to Gaussian
+    elimination and SoS for m = n^{1.5−ε}. The SoS part follows from KMOW; the Gaussian-elimination
+    part rests on evidence, and the authors say they have not studied the candidate extensively.
+  - [recalled: CHVW, TCC 2019, ePrint 2019/1085, abstract read] A subclass of the candidate falls to
+    a rank attack. As reconstructed by Z, it needs a 2 × 2 rectangle of constraints (u_i, s, w_k),
+    two of which share two vertices: it is built on pair collisions and is empty on every linear
+    host [paper]. Measured: 0 rectangles on linear d = 4, 5 hosts with n ≤ 240 and on non-linear
+    regular hosts; on uniform triples it fires from m ≈ 3–6·n^{3/2} at n = 40–60, with a constant
+    that grows with n, later than the pair collisions [measured, `a5-killtest/attacks/`].
+  - [cited: AOW, Theorem 2.4] R_b supports a pairwise-uniform but no 3-wise uniform distribution, so
+    AOW refutes from m ≫ n^{3/2}. An AOW-style spectral test refutes nothing at m = Θ(n) on linear
+    hosts with n ≤ 360; no threshold value is claimed [measured]. The Z₃ control is killed there:
+    Gauss refutes 5 of 5 random b and keeps 5 of 5 planted b at m = 4n/3, n = 30–480 [measured].
+  - The SoS and Sherali–Adams lower bounds (KMOW, BGMT [recalled, abstracts read]) hold for the Z₃
+    twin as well, so they fail the twin test (E8).
 
 What the host lacks: any unconditional lower bound, and NP-hardness for a *fixed* H. The latter is
 a Goldreich-type average-case assumption; a bound for one K still suffices by §1.3.
@@ -310,7 +334,8 @@ a Goldreich-type average-case assumption; a bound for one K still suffices by §
 | J | Forcing is excluded; on a sparse expander no pp-reduction fits; the dense host is easy | the pp / lifting route for A₅ | [paper, sketches]; J1 [paper modulo cited] |
 | L | A tractable exact local handle is an algorithm (Theorem M); handle-free hosts are characterised | every technique that reads such a handle | [paper]; L1, L3, L4 [Lean]; converse of Theorem C [open] |
 | M | The abelian twin: every rigidity fact holds for Z_p, which is in P | rigidity-based arguments | [paper] + [measured]; the non-commutation lemma [open] |
-| Q | Four easy twins on the same hypergraph (abelian, Barrington, binary shadow, tree), one per channel W / C / A; hosts without a channel exist | measures of non-commutativity around cycles; host invariants | [paper + checked, unreviewed]; Goldreich literature not checked |
+| Q | Four easy twins on the same hypergraph (abelian, Barrington, binary shadow, tree), one per channel W / C / A; hosts without a channel exist | measures of non-commutativity around cycles; host invariants | [paper + checked, unreviewed]; Goldreich literature partly checked (§4, Z) |
+| W | Barriers: the line is the Razborov–Rudich line relative to slice functions; invariants are constructive but not large; bounded arithmetic exposes rather than shields (§5ter) | natural proofs above the line, monotone or not | [paper, sketch, conditional on PRFs]; literature [recalled] |
 
 ### A. The audit of the chain
 
@@ -656,8 +681,9 @@ A₅ on these hosts. The classical attacks on Goldreich's function match the twi
 - locality-2 propagation ↔ W;
 - no stretch (collapse) ↔ the tree host.
 
-The literature on Goldreich's function, or planted CSPs, over non-abelian groups has **not yet been
-checked**.
+The literature on Goldreich's function, or planted CSPs, over non-abelian groups is **partly
+checked** (Z, §4): the A₅ host is the BBKK candidate, and CHVW's rank attack on it is built on pair
+collisions. CHVW's full text has not been read.
 
 **What remains.** (i) remains the wall: every calibrated candidate known is either a proof measure
 (laws) or a formula measure (programs over A₅), and a circuit has no group structure to exploit
@@ -687,6 +713,91 @@ source whose hardness is specific to the model (monotone, resolution) but which 
 local structure and aggregate it by a tractable rule. On the slice, monotone ≈ general (Lemma B), so
 a hardness that is "only monotone" does not exist there.
 
+## 5ter. Barriers (W)
+
+Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes. None of it is in Lean or has been reviewed by a
+second collaborator. The literature items are [recalled]: W read their abstracts, and the CHOPRS
+text. (E7) of §6 already asked for a non-natural argument; this section says where the known
+barriers sit on the route.
+
+- **Invariants are constructive but not large.** [paper] For a fixed curriculum C, the property "σ
+  is an invariant of C" has density at most 2^{−(|A_C|+|B_C|)}; for the A₅ gadget this is at most
+  2^{−2·61^n}, far below the 2^{−O(N)} of Razborov–Rudich (RR) and below Chow's quasi-polynomial
+  relaxation [recalled]. Closure can be checked on a truth table, so the property is constructive.
+  RR therefore does not apply to it directly. But non-largeness is cheap (every explicit partial
+  function is non-large); the question is whether the argument passes through a large property.
+  The information in A_C is capped by |C| = poly(N), so a counting or compression step of the form
+  "an invariant encodes many bits" gains at most poly(N) bits [paper].
+- **The magnification line is the RR line relative to slice functions.** [paper, sketch; conditional
+  on PRFs of polynomial size secure against 2^{O(N)}-time distinguishers, as in RR]
+  - Take as positives {x on slice w : F_s(x) = 1} for a PRF F_s. By `slice_to_band` [Lean],
+    mon(f_b) ≤ N^b·(2L(F_s) + O(N³)). With random positives, mon(f_b) is exponential (counting).
+  - A property of positive families that is large for random families, 2^{O(N)}-constructive and
+    useful against mon(f_b) ≤ N^b·p(N) for every polynomial p tells the two apart, so it breaks F.
+    Hence a natural proof of mon(f_b) ≥ 2^β with β > b·log₂N + ω(log N), the line of §2.4, breaks
+    PRFs.
+  - **Monotonicity is not a refuge on the slice.** For any slice function g on slice k, the function
+    that is 1 above slice k, g on slice k and 0 below is monotone, of monotone size L(g) + poly(N)
+    (Lemma B). So slice PRFs are already monotone. The parameter of the barrier is the distance b to
+    the slice, not the number of NOT gates.
+  - This fits the chart (§3): the known monotone bounds are natural and still not blocked because
+    they sit below the line, with negatives far off the slice.
+- **The host powers the barrier.** [paper, sketch; GGM and RR recalled] The A₅ instances are the
+  BBKK candidate (§4). If it is a PRG with subexponential security against circuits, GGM gives PRFs
+  in P/poly, and RR rules out P/poly-natural properties useful against P/poly. A natural proof of the
+  route's bound would then be, through these reductions, an attack on the A₅ candidate itself. This
+  is the converse side of Q's Goldreich link (§5, Q).
+- **Locality.** [paper, sketch] The CHOPRS barrier does not apply as stated (§5, L): the oracle form of
+  slice → band has N^b oracle gates of fan-in ≈ N. A monotone oracle of fan-in k is simulable at size
+  O(2^k/√k), so robustness to fan-in O(log N) oracles is vacuous. The barrier would bite only if an
+  unconditional monotone circuit for f_b of size 2^{o(β)}, with oracles of fan-in ω(log N), existed;
+  none is known. The operative obstructions are K's slope (T2, T3) and the RR line above.
+- **Bounded arithmetic.** [paper, sketch; witnessing theorems and Razborov 1995 recalled]
+  - "No invariant of size s" is ∀σ ∃(w, L) Viol(σ, w, L) with Viol polynomial-time: σ(∅) = 0, or
+    σ([N]) = 1, or a lesson L ∈ C disjoint from w has σ(w) = 1 and σ(w ⊔ L) = 0. A proof in PV or S¹₂
+    would give, by witnessing, a polynomial-time finder of counterexamples to induction. That is not
+    known to be impossible; it is the analogue of the open refuter question for NP ⊄ P/poly.
+  - S²₂(α). With the true universal axiom "C_b has no exact cover", a small search-SAT circuit α gives
+    an invariant of size |α| + poly(N): the states in which α finds a packing. So an S²₂(α) proof of
+    "no small invariant" would refute "α is a SAT circuit of size n^{log* n}", which Razborov 1995 rules
+    out under strong PRGs. Two caveats: his theorem must survive the added universal axiom, and the
+    formalisations (search or decision SAT) must match.
+  - Both points are generic: Razborov's unprovability concerns every proof of NP ⊄ P/poly. Closure
+    makes the matrix polynomial-time, which exposes the statement to witnessing rather than shielding
+    it. The unprovability results of Pich–Santhanam (2019, 2021), Li–Oliveira (2023) and
+    Chen–Li–Oliveira (2024) concern strong, average-case or co-nondeterministic bounds, not
+    superpolynomial worst-case ones.
+- **Per rung.** The invariant classes are named as in W's notes: S1, subspace invariants
+  (`LinearInvariant.lean`); S2, functions of r ≤ εn linear forms over F_p; S3, zero sets of
+  polynomials of degree ≤ d over F_q.
+
+  | rung | barrier | status |
+  |---|---|---|
+  | S1 | none: linear algebra, provable in PV | [paper] |
+  | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural | [paper, sketch] |
+  | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1 | [paper, sketch] |
+  | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
+  | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
+  | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
+  | band above the line | RR relative to slice functions | [paper, sketch, conditional on PRFs] |
+  | P/poly | RR, also through the host; Razborov 1995-type unprovability (conditional transfer, two caveats); non-relativizing and non-algebrizing techniques needed (generic) | [recalled] + [paper, sketch] |
+
+- **What an escaping argument needs.** [paper, sketch] W lists six requirements:
+  - (P1) use closure on superpolynomially many states, across layers (M's pins obstruction);
+  - (P2) rest on a driving inequality that is false both for random slice families and for slice
+    families built from PRFs;
+  - (P3) fail on the four easy twins ((E8)–(E10));
+  - (P4) not be formalisable in S²₂(α);
+  - (P5) use the structure of fan-in-2 gates (non-relativizing);
+  - (P6) not rest on a gate-by-gate union bound (a slope, as in K).
+
+  The core is (P2), which forces the use of cross-layer closure (pins) and of non-commutativity.
+  W's conclusion: the closure property is constructive, useful and not large, which is the shape Williams shows to be
+  unavoidable (NEXP ⊄ C iff some polynomial-time algorithm tells some function from all C-functions
+  [recalled, abstract]). The only known non-natural technique compatible with it is Williams'
+  algorithmic method, and it yields NEXP or NQP lower bounds, not NP ⊄ P/poly [recalled]. No known
+  technique turns global closure into size without naturalizing.
+
 ## 6. Requirements on an argument that escapes
 
 Each requirement comes from a statement above. Together they describe the goal itself; they are
@@ -709,7 +820,8 @@ recorded to prune attempts early.
 - **(E6) Not gate-by-gate approximation of σ.** σ is a general circuit, and Razborov's limitation
   caps such methods at ρ ≤ O(n·n₀) = O(n²) [cited, through Pich].
 - **(E7) Non-natural.** On D the argument is a general bound (Lemma B), so Razborov–Rudich applies.
-  The property must be specific to the curriculum, hence not large.
+  The property must be specific to the curriculum, hence not large. Non-largeness alone is cheap,
+  and on the band the natural line is the magnification line, monotone or not (§5ter).
 - **(E8) The twin test.** An argument whose every step also holds for the abelian twin (x + y + z = b
   over Z_p) proves a lower bound for a problem in P, so it is wrong. The argument must use a
   property the twin lacks: non-commutativity (obstruction M). Q extends the test to the four easy
@@ -834,10 +946,13 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
 - **The AC⁰[p] side product** (M).
 - **Q's lemmas** (F, 2C, C and the hosts without a channel) need a review. Further questions:
   channel C beyond B-forest orientations, Lemma C without linearity, and whether law tests cut out
-  Im φ. The Goldreich literature over non-abelian groups is still to be checked.
+  Im φ. The Goldreich literature over non-abelian groups is partly checked (§4); CHVW's full text
+  has not been read.
 - **The A₅ gadget at scale** (I). It is built and kill-tested (`a5-killtest/gadget/`). Still open:
   CDCL on the gadget CNF beyond n = 12, SoS (untested), the worst case at fixed H, and the small
   exponential constants.
+- **Barriers** (W). The RR line on the slice is a sketch conditional on PRFs; the transfer to
+  Razborov 1995 has two caveats; no argument meeting (P1)–(P6) is known.
 
 ## Changelog
 
@@ -851,3 +966,10 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   shadow refutes the phrasing "errors cannot commute around host cycles".
 - 2026-12-09: the A₅ gadget, built and kill-tested (I, `a5-killtest/gadget/`): a bullet in §4 and
   updated open items.
+- 2026-12-09: prior work and literature attacks (Z, `a5-killtest/attacks/`): the host is the BBKK
+  candidate; CHVW's rank attack, as reconstructed, is built on pair collisions and empty on linear
+  hosts; an AOW-style spectral test refutes nothing at m = Θ(n). §5ter, barriers (W): the
+  magnification line is the Razborov–Rudich line relative to slice functions, so monotonicity is not
+  a refuge on the slice [sketch, conditional on PRFs]; invariants are constructive but not large;
+  locality, bounded arithmetic and a per-rung table. Row W of §5, a summary bullet, (E7) and open
+  items updated.

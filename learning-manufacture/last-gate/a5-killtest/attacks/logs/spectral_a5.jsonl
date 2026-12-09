@@ -1,0 +1,9 @@
+{"mode": "a5", "n": 60, "m": 46, "c": 0.1, "trial": 0, "sigma_planted": 1.0, "sigma_random": 1.0000000000000002, "dim": 40}
+{"mode": "a5", "n": 60, "m": 46, "c": 0.1, "trial": 1, "sigma_planted": 0.25, "sigma_random": 1.0, "dim": 26}
+{"mode": "a5", "n": 60, "m": 46, "c": 0.1, "trial": 2, "sigma_planted": 1.0, "sigma_random": 0.25, "dim": 34}
+{"mode": "a5", "n": 60, "m": 139, "c": 0.3, "trial": 0, "sigma_planted": 1.0, "sigma_random": 1.0307764064044151, "dim": 314}
+{"mode": "a5", "n": 60, "m": 139, "c": 0.3, "trial": 1, "sigma_planted": 1.0307764064044151, "sigma_random": 1.0, "dim": 310}
+{"mode": "a5", "n": 60, "m": 139, "c": 0.3, "trial": 2, "sigma_planted": 0.9999999999999999, "sigma_random": 1.0, "dim": 270}
+{"mode": "a5", "n": 60, "m": 278, "c": 0.6, "trial": 0, "sigma_planted": 1.0, "sigma_random": 1.0349241641484752, "dim": 1066}
+{"mode": "a5", "n": 60, "m": 278, "c": 0.6, "trial": 1, "sigma_planted": 1.0349149264877247, "sigma_random": 1.0590169943749472, "dim": 978}
+{"mode": "a5", "n": 60, "m": 278, "c": 0.6, "trial": 2, "sigma_planted": 1.0326621467201456, "sigma_random": 1.0881254497414106, "dim": 1084}

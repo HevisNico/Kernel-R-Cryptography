@@ -19,7 +19,8 @@ decides "planted b" against "random b".
 - **A₅.** The relations are xyz = b over A₅. They live on a random 3-uniform hypergraph with m = 1.5n, or on a
   random 3-uniform d-regular hypergraph (d = 4, 5). Everything in this folder is run at the CSP level, which
   equals lived-or-not on the cube. The A₅ gadget curriculum itself is built and kill-tested in `gadget/`, with its
-  own scripts, logs and README.
+  own scripts, logs and README. The attacks of the literature on the same instances (CHVW's rank attack, an
+  AOW-style spectral test, the Z₃ control) are in `attacks/`.
 
 **Requirements.** Python 3 with `numpy`, `scipy` and `python-sat`, and `gcc` for `forcing.c`. Run every script
 from this folder; outputs go to `logs/`.

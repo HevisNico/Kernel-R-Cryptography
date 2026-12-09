@@ -1,0 +1,9 @@
+max |rho rho^T - I|: orthogonal basis 8.9e-16, integer basis of spectral_cert.py 3.0
+d=4 n=  60 m=  80 P=  80 | thr m^2/(n_piv P)  1.60 (spectral_cert.py: m*4/n  5.33) | max pivot degree 3 | ||A|| planted  3.00 random  3.00 | refuted 0 false 0
+d=4 n= 120 m= 160 P= 160 | thr m^2/(n_piv P)  1.76 (spectral_cert.py: m*4/n  5.33) | max pivot degree 4 | ||A|| planted  4.00 random  4.00 | refuted 0 false 0
+d=4 n= 240 m= 320 P= 320 | thr m^2/(n_piv P)  1.68 (spectral_cert.py: m*4/n  5.33) | max pivot degree 4 | ||A|| planted  4.00 random  4.00 | refuted 0 false 0
+d=4 n= 360 m= 480 P= 480 | thr m^2/(n_piv P)  1.68 (spectral_cert.py: m*4/n  5.33) | max pivot degree 4 | ||A|| planted  4.00 random  4.00 | refuted 0 false 0
+d=5 n=  60 m= 100 P= 100 | thr m^2/(n_piv P)  1.92 (spectral_cert.py: m*4/n  6.67) | max pivot degree 4 | ||A|| planted  4.00 random  4.00 | refuted 0 false 0
+d=5 n= 120 m= 200 P= 200 | thr m^2/(n_piv P)  1.89 (spectral_cert.py: m*4/n  6.67) | max pivot degree 4 | ||A|| planted  4.00 random  4.00 | refuted 0 false 0
+d=5 n= 240 m= 400 P= 400 | thr m^2/(n_piv P)  1.93 (spectral_cert.py: m*4/n  6.67) | max pivot degree 5 | ||A|| planted  5.00 random  5.00 | refuted 0 false 0
+d=5 n= 360 m= 600 P= 600 | thr m^2/(n_piv P)  1.90 (spectral_cert.py: m*4/n  6.67) | max pivot degree 5 | ||A|| planted  5.00 random  5.00 | refuted 0 false 0
