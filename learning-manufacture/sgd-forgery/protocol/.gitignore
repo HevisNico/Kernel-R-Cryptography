@@ -1,0 +1,10 @@
+/latred
+/mc
+/mc2
+/*.in
+/bout_*.txt
+/bdump_*.txt
+/adump_*.txt
+/commit_found_*.json
+/commit_steer_found_*.json
+/commit_direct_hits_*.json

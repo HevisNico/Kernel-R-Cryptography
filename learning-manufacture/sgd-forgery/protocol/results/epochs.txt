@@ -1,0 +1,4 @@
+# Several epochs (mc2.c mode 0, E = 2, 3, 5 epochs carried over), model A datasets, n = 300 and the
+# n-scaling runs. epochs.py over the verified forgeries dumped by random_model_a.py (at most 3 per target
+# and configuration, so a sample). "legal" = datasets without exact duplicate rows.
+{"legal": {"forgeries": 2412, "e_updates_in_epoch_1_only": 1812, "equal_from_epoch_1_on": 2081, "epoch_1_only_and_equal_from_epoch_1": 1583}, "with_duplicates": {"forgeries": 4219, "e_updates_in_epoch_1_only": 4047, "equal_from_epoch_1_on": 4143, "epoch_1_only_and_equal_from_epoch_1": 3984}}
