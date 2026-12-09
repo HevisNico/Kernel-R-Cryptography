@@ -17,6 +17,8 @@ Main results
 1. `card_not_expands3_le` : with `m ≤ Δn`, `Δ ≥ 1`, `K = 2e³Δ`, `n ≥ 1` and `32K⁴s ≤ n`, at most
                             `(64K⁴/n) · #wirings` wirings fail `Expands3 S s` (every set `T` of
                             `1 ≤ |T| ≤ s` lessons has `7|T| < 4|N(T)|`).
+   `card_not_expands3_le_of_box` : the same count for any random wiring `W ω` whose boxes have
+                            probability at most `(|R|/n)^{3|T|}` (used by `RegularRandom.lean`).
 2. `curr_nodup`, `lessonExpanding_curr` : an expanding wiring (`s ≥ 2`) has distinct lessons and
                             its curriculum satisfies `LessonExpanding 3 (curr S) s`.
 3. `pastRigid_of_expands` : the conclusions of `switch_radius`, `secret_perm_or_far` and
@@ -190,13 +192,19 @@ theorem term3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {n m t : ℕ} (hm : (m : ℝ) ≤ �
     _ = 32 * K ^ 4 / n * (t / 2 ^ t) := by rw [hz']; field_simp; ring
 
 open Classical in
-/-- **Random 3-port wirings expand (first moment, counting form).** Let `m ≤ Δn` with `Δ ≥ 1`,
-`K = 2e³Δ`, `n ≥ 1` and `32K⁴s ≤ n`. Among all `(n)₃^m` wirings, at most a `64K⁴/n` fraction
-fail `Expands3 S s`. -/
-theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : ℝ) ≤ Δ * n) (hn : 1 ≤ n)
+/-- **First moment from a box bound.** Let `W` map a finite probability space `Ω` (uniform
+measure) to wirings, and suppose every box has probability at most `(|R|/n)^{3|T|}`: the points
+`ω` whose wiring `W ω` lies in `boxed3 T R` are at most a `(|R|/n)^{3|T|}` fraction of `Ω`. Then,
+with `m ≤ Δn`, `Δ ≥ 1`, `K = 2e³Δ`, `n ≥ 1` and `32K⁴s ≤ n`, at most a `64K⁴/n` fraction of `Ω`
+has a wiring failing `Expands3 (W ω) s`. (`card_not_expands3_le` is the case `W = id`.) -/
+theorem card_not_expands3_le_of_box {Ω : Type*} [Fintype Ω] (W : Ω → Wiring3 n m)
+    (hbox : ∀ (T : Finset (Fin m)) (R : Finset (Fin n)),
+      ((univ.filter fun ω => W ω ∈ boxed3 T R).card : ℝ) ≤
+        ((R.card : ℝ) / n) ^ (3 * T.card) * Fintype.card Ω)
+    {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : ℝ) ≤ Δ * n) (hn : 1 ≤ n)
     (hs : 32 * Kc3 Δ ^ 4 * s ≤ n) :
-    ((univ.filter fun S : Wiring3 n m => ¬ Expands3 S s).card : ℝ) ≤
-      64 * Kc3 Δ ^ 4 / n * Fintype.card (Wiring3 n m) := by
+    ((univ.filter fun ω => ¬ Expands3 (W ω) s).card : ℝ) ≤
+      64 * Kc3 Δ ^ 4 / n * Fintype.card Ω := by
   classical
   have hK1 := one_le_Kc3 hΔ
   have hs2 : 2 * s ≤ n := by
@@ -205,18 +213,22 @@ theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : �
       have hs0 : (0 : ℝ) ≤ s := by positivity
       nlinarith
     exact_mod_cast this
-  set total := (Fintype.card (Wiring3 n m) : ℝ)
-  have hsub : (univ.filter fun S : Wiring3 n m => ¬ Expands3 S s) ⊆
+  set total := (Fintype.card Ω : ℝ)
+  have hsub : (univ.filter fun ω => ¬ Expands3 (W ω) s) ⊆
       (Icc 1 s).biUnion fun t => (powersetCard t (univ : Finset (Fin m))).biUnion fun T =>
-        (powersetCard (7 * t / 4) (univ : Finset (Fin n))).biUnion fun R => boxed3 T R := by
-    intro S hS
+        (powersetCard (7 * t / 4) (univ : Finset (Fin n))).biUnion fun R =>
+          univ.filter fun ω => W ω ∈ boxed3 T R := by
+    intro ω hS
     have hS := (mem_filter.1 hS).2
+    set S := W ω with hSdef
     simp only [Expands3, not_forall, not_lt] at hS
     obtain ⟨T, h1, h2, h3⟩ := hS
     have hN : (nbhd3 S T).card ≤ 7 * T.card / 4 := by omega
     obtain ⟨R, hNR, hR⟩ := exists_superset_card_eq hN (by simp; omega)
     simp only [mem_biUnion, mem_Icc, mem_powersetCard]
-    refine ⟨T.card, ⟨h1, h2⟩, T, ⟨subset_univ _, rfl⟩, R, ⟨subset_univ _, hR⟩, ?_⟩
+    refine ⟨T.card, ⟨h1, h2⟩, T, ⟨subset_univ _, rfl⟩, R, ⟨subset_univ _, hR⟩,
+      mem_filter.2 ⟨mem_univ _, ?_⟩⟩
+    rw [← hSdef]
     simp only [boxed3, Fintype.mem_piFinset]
     intro j
     split_ifs with hj
@@ -224,9 +236,10 @@ theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : �
         ⟨j, hj, mem_image.2 ⟨k, mem_univ _, rfl⟩⟩)⟩
     · exact mem_univ _
   have hc := card_le_card hsub
-  have hc' : ((univ.filter fun S : Wiring3 n m => ¬ Expands3 S s).card : ℝ) ≤
+  have hc' : ((univ.filter fun ω => ¬ Expands3 (W ω) s).card : ℝ) ≤
       ∑ t ∈ Icc 1 s, ∑ T ∈ powersetCard t (univ : Finset (Fin m)),
-        ∑ R ∈ powersetCard (7 * t / 4) (univ : Finset (Fin n)), ((boxed3 T R).card : ℝ) := by
+        ∑ R ∈ powersetCard (7 * t / 4) (univ : Finset (Fin n)),
+          ((univ.filter fun ω => W ω ∈ boxed3 T R).card : ℝ) := by
     refine (Nat.cast_le.2 (hc.trans card_biUnion_le)).trans ?_
     push_cast
     refine sum_le_sum fun t _ => ?_
@@ -239,7 +252,7 @@ theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : �
         ∑ R ∈ powersetCard (7 * t / 4) (univ : Finset (Fin n)),
           (((7 * t / 4 : ℕ) : ℝ) / n) ^ (3 * t) * total := by
         refine sum_le_sum fun t _ => sum_le_sum fun T hT => sum_le_sum fun R hR => ?_
-        have := card_boxed3_le T R hn
+        have := hbox T R
         rw [(mem_powersetCard.1 hT).2, (mem_powersetCard.1 hR).2] at this
         exact this
     _ = ∑ t ∈ Icc 1 s, ((m.choose t : ℝ) * (n.choose (7 * t / 4)) *
@@ -259,6 +272,17 @@ theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : �
     _ ≤ 32 * Kc3 Δ ^ 4 / n * 2 * total := by
         gcongr; exact HardHalf.sum_Icc_div_two_pow_le s
     _ = 64 * Kc3 Δ ^ 4 / n * total := by ring
+
+open Classical in
+/-- **Random 3-port wirings expand (first moment, counting form).** Let `m ≤ Δn` with `Δ ≥ 1`,
+`K = 2e³Δ`, `n ≥ 1` and `32K⁴s ≤ n`. Among all `(n)₃^m` wirings, at most a `64K⁴/n` fraction
+fail `Expands3 S s`. -/
+theorem card_not_expands3_le {Δ : ℝ} (hΔ : 1 ≤ Δ) {s : ℕ} (hm : (m : ℝ) ≤ Δ * n) (hn : 1 ≤ n)
+    (hs : 32 * Kc3 Δ ^ 4 * s ≤ n) :
+    ((univ.filter fun S : Wiring3 n m => ¬ Expands3 S s).card : ℝ) ≤
+      64 * Kc3 Δ ^ 4 / n * Fintype.card (Wiring3 n m) :=
+  card_not_expands3_le_of_box id (fun T R => by
+    simpa only [id, filter_mem_eq_inter, univ_inter] using card_boxed3_le T R hn) hΔ hm hn hs
 
 /-! ### Bridge to curricula -/
 

@@ -1,0 +1,2 @@
+maj5 nv=12 m=24 ports=276 lessons=408 maxdeg=16 mindeg=2 | 3-unif ports=5487 lessons=4330 | blp=False hw=False (LP-infeasible certifies failure) lp=False 106.8s
+maj5 nv=12 m=24 ports=276 lessons=408 maxdeg=16 mindeg=2 | 3-unif ports=5457 lessons=4310 | blp=False hw=False (LP-infeasible certifies failure) lp=False 67.7s

@@ -1,0 +1,1 @@
+{"n": 75, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=2079070 REFUTED", "proof_size=10745 (derived 10220, initial 525)"], "wtime": 253.5}

@@ -1,0 +1,1 @@
+xorand nv=14 m=28 ports=322 lessons=476 maxdeg=16 mindeg=2 | 3-unif ports=6399 lessons=5050 | blp=True hw=True (cert 109 packings, err 1.5e-15) lp=True 166.8s
