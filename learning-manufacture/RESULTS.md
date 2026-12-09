@@ -1286,6 +1286,24 @@ Every cheat found is verified by exact simulation.
 
 **Limits.** Synthetic data, n ≤ 1,200; search counts are lower bounds; zero rates are 95 % bounds; the relation test is untested on real data and against an adaptive forger; hinge SGD with binary features only.
 
+## Verifiable deletion, deniable membership: absence certifiable without order, presence without receipt in free order (Lean, `lean/ReceiptFree.lean`; notes: `lean/notes/ReceiptFree.md`)
+
+**Question.** The zero-port check certifies absence of a lesson T in a few bits. Is presence ("T was necessary: no admissible past without T reaches the public state") hard to certify, so that a trainer cannot hand a coercer a receipt? And does this survive the committed-order audit protocol of `sgd-forgery/protocol/`?
+
+**Lean** (guarded model of `OrderDegeneracy.lean`; no `sorry`, no `native_decide`, standard axioms).
+- `undeniable_iff_no_history`: T is undeniable iff no order of the curriculum without T reaches g; `undeniable_writer`: then T writes in every lived past ending in g.
+- `undeniable_witness_iff_noExactCover`, `witness_presence`: on the witness gadget (t = 1), W is undeniable iff the rest of the curriculum has no exact cover of W, while a lived history with W as writer is in hand. With 3-port lessons this is co-X3C: certifying presence is coNP-complete (paper), so a short receipt would give NP = coNP.
+- `lived_writer_deniable`, `lived_writer_not_undeniable`: in `{ {0,1}, {0}, {1} }` at t = C = 1, the lived history writes `{0,1}` yet `{0,1}` is deniable. The trainer's lived history certifies that a past with T exists, not that T was needed.
+- `committed_admissible_eq`, `committed_deniable_iff_replay`: under a duplicate-free committed order π, the only admissible history without T is `π.erase T`, for any deterministic learner. `committed_undeniable_iff`: presence at replay(π) is `Mattered` (replay(π) ≠ replay(π.erase T)), decidable; `mattered_written`: a lesson that mattered was written; `written_not_mattered` (t = 2, C = 1): the converse fails.
+- **The pair.** `free_order_receipt_free`: absence by a zero port (sound and complete for the port-only reader, `zero_port_exact`), presence coNP-hard on the gadget, lived histories are not receipts. `committed_order_auditable`: presence is two replays (linear in the data), absence still a zero port.
+- **Free deletion.** `free_deletion_complete` (t ≤ C): a lived past of the curriculum without T whose writers avoid a port p of T ends with p at 0, and that reading certifies for every history that T is not written; `free_deletion_iff`: some order without T leaves a port of T at 0 iff some lived writer set without T avoids a port of T. On the one cell (t = C = 1): `oneCell_free_deletion_complete`, `oneCell_free_deletion_iff` (iff some maximal packing of the rest avoids a port of T, via `lived_iff_maxPacking`), `oneCell_free_deletion_iff_not_strong` (iff some port of T has a non-strong clique in the rest, via `fixed_iff_strong`).
+- **Deniable membership.** `deniable_no_receipt` (abstract), `no_receipt_of_indistinguishable` (same public view as a world without T: no sound certificate accepts, unconditionally), `presence_sound_iff`, `deniable_no_receipt_free`, `lived_writer_no_receipt`.
+- **Design theorem.** `verifiable_deletion_deniable_membership` (t ≤ C, 1 ≤ C): deletion certified by a zero port, exactly characterised, the reader exact, and every sound presence certificate rejects every deniable state. Contrast `committed_membership_receipt`: on `{0}, {1}, {0,1}` with committed order `{0}, {1}, {0,1}`, `{0}` mattered (a replay receipt) and is deniable in free order on the same public data.
+
+**Reading (corrected).** An earlier reading said that receipt-freeness and committed-order auditability exclude each other, so the primitive does not survive. That conflated two audits: unlearning needs an audit of absence, and the zero-port audit uses no order. In free order the primitive lives: deletion verifiable unconditionally, membership without receipt; above c* deniability makes receipt-freeness information-theoretic, below c* it is computational (worst case, NP ≠ coNP). A committed order with public data gives presence receipts (one replay), so the primitive needs the order to stay free. Lessons with a private tag port have a one-read receipt (`tag_iff`).
+
+**Limits.** Presence hardness is worst case (the gadget); on natural keys above c* ≈ 3.55 almost every lesson is deniable (no receipt exists), and below c* average-case hardness of presence is not measured. Unconditional lower bounds for presence certificates in Res, PC and Res(⊕) follow from the package's expander-key bounds only on paper (no Lean reduction from the keyed CSPs to undeniability). Absence needs records that never decrease: weights of guarded learners, split counters (P, N) for hinge SGD and the signed perceptron. The zero port certifies the published state: a seal and write integrity are assumed. A modified copy of T that differs on the zero port escapes the certificate. Deletion is uncertifiable when every port of T is in a strong clique of the rest. Discrete natural-learner model; nothing measured on SGD.
+
 ## The boundary of the dichotomy is a strong-clique condition (Lean: `lean/StrongClique.lean`; checked: `dichotomy/strong-clique/`)
 
 **Setting.** One guarded cell, threshold 1, cap 1. The competition graph has the lessons as vertices and an edge between lessons that share a port. `C_v` is the clique of lessons that contain port `v`. A clique is *strong* if it meets every maximal independent set.
@@ -1455,8 +1473,37 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 **Scope.**
 - **Random curricula are not switch-free.** In the hard window, random curricula have switches. B1 (`lived-commitment/binding/`) found and verified switches at every size tried. Their existence at every size rests on a first-moment estimate (`fm.py`), not on a proof. Binding against a committer who picks the order is therefore collision resistance. That is a computational assumption, which B1 measured as exponential with a small constant; it is not proved here.
 - **An honest random order needs less.** It needs uniqueness only at the lived state, not at every state. "M2 on paper" proves that the lived packing is then the only exact cover of W with high probability, for c below c₁ ≈ 3.645 (`natural/moments/`). The proof is rigorous for the planted model, and the map to c uses a measured density. This statement is not formalised.
-- **Receipts are partial.** Degree-one receipts need no uniqueness, but not every lived lesson has one. They cover about 1 − (1 − e^(−3δ))³ of lived lessons, where δ is the number of decoys inside W per port of W. This figure was measured in a session and is not in the repository.
+- **Receipts are partial.** Degree-one receipts need no uniqueness, but not every lived lesson has one. They cover about 1 − (1 − e^(−3δ))³ of lived lessons, where δ is the number of decoys inside W per port of W (`natural/receipts/degree_one.py`, `degree_one.txt`). At n = 3000, 20 keys per density, 196 of 15,596 lived lessons have a receipt at c = 3.2 and 122 of 15,652 at c = 3.35, against 1.13 % and 0.82 % predicted. At c = 2.5 the count is 786 of 14,973; at c = 4.0 it is 22 of 15,976.
 - Only the greedy t = 1, cap 1 law is covered. No hardness statement is proved.
+
+## Every switch is large in an expanding curriculum (Lean, `lean/SwitchRadius.lean`)
+
+**Claim.** Take the greedy t = 1 learner and a curriculum of distinct k-port lessons, k ≥ 3, that expands up to s: every family of 1 ≤ r ≤ s lessons covers more than (k − 5/4)·r ports, the inequality of `Statement.Expanding`. Then every switch has more than s lessons. Two lived secrets of one public state are the same family, or each has more than s/2 lessons outside the other. A denial of a lived lesson replaces more than s/2 lessons of the lived secret. The past can be replaced, but not edited locally.
+
+**Proved in Lean** (no `sorry`, standard axioms only; details in `lean/notes/SwitchRadius.md`).
+- `switch_balanced`: the two sides of a switch of k-port lessons have the same length.
+- `switch_radius`: a switch (M₁, M₂) has s < |M₁| + |M₂|. Both sides tile the same 3r ports with 2r lessons, which expansion forbids when 2r ≤ s.
+- `perm_or_switch`, `perm_or_far`, `secret_perm_or_far`: two exact covers, or two lived secrets, of one state are the same family or differ in more than s/2 lessons on each side.
+- `denial_far`: in the counter model of `Deniability.lean` (threshold 1, cap 1, one dose on W), a denial of a lesson T of a lived secret P is an exact cover of W without T that misses more than s/2 lessons of P.
+
+**Scope.**
+- **Expansion of random 3-port curricula is proved** in `lean/SwitchRandom.lean` (next section): for all but a 64K⁴/n fraction of random 3-port curricula with m ≤ Δn lessons, the hypothesis holds with s = ⌊n/⌈32K⁴⌉⌋, K = 2e³Δ.
+- **Measured radius** (`natural/receipts/minrad.py`, `minrad.txt`; radius = lessons of the denial outside the lived secret). On natural keys (10 keys per cell, all searches exact) the minimum denial radius grows with n at c ≤ 5: at c = 3.5 it is 3, 5, 14 lessons for n = 30, 60, 90; at c = 3.0 it is 2, 9, 18. At n = 60, no denial of radius ≤ 3 was found for c = 3.0 to 5.0, against 7 to 12 per cell at n = 30. At c = 6.0, n = 60, 2 of 166 denials have radius 2, consistent with an expansion radius ε(c)·n that shrinks as c grows.
+- **A large switch is not a hard one.** The theorem bounds the size of every collision, not the time to find one. Collision search remains the computational assumption of the binding statement above.
+
+## Random 3-port curricula have a rigid past (Lean, `lean/SwitchRandom.lean`)
+
+**Claim.** Draw m ≤ Δn lessons, each a uniform injective 3-tuple of ports (Δ ≥ 1). Let K = 2e³Δ, M = ⌈32K⁴⌉, n ≥ 2M and s = ⌊n/M⌋. Then for all but a 64K⁴/n fraction of curricula, a fraction that tends to 0, the conclusions of the previous section hold with no hypothesis on the curriculum: every switch has more than s lessons, two lived secrets of one public state are the same family or each has more than s/2 lessons outside the other, and every denial of a lived lesson misses more than s/2 lessons of the lived secret.
+
+**Proved in Lean** (no `sorry`, standard axioms only; details in `lean/notes/SwitchRandom.md`).
+- `card_not_expands3_le`: with m ≤ Δn and 32K⁴s ≤ n, at most a 64K⁴/n fraction of 3-port wirings fail expansion up to s (every set T of 1 ≤ |T| ≤ s lessons covers more than 7|T|/4 ports). This is the first-moment count of `card_not_expands_le` with 5 ports replaced by 3; the exponent of the bad event is t/4 in both cases.
+- `curr_nodup`, `lessonExpanding_curr`: an expanding wiring (s ≥ 2) has distinct lessons, and its curriculum satisfies `LessonExpanding 3`.
+- `pastRigid_of_expands`, `card_not_pastRigid_le`: the combination with `switch_radius`, `secret_perm_or_far` and `denial_far`. `exceptional_fraction3_tendsto`: the exceptional fraction tends to 0.
+
+**Scope.**
+- **Model.** The Lean model draws m independent uniform injective 3-tuples, so lessons may repeat; a repeated lesson violates expansion, so such curricula fall in the exceptional fraction. The experiments in `natural/` use c·n distinct random 3-sets. Transferring the bound by conditioning on distinct lessons is not formalised.
+- **Constants.** M ≈ 8.3·10⁷·Δ⁴: the statement applies from n ≈ 1.7·10⁸·Δ⁴, with radius s ≈ n/(8.3·10⁷·Δ⁴). The theorem says nothing at the sizes of the measured radii of the previous section (n ≤ 90).
+- As in the previous section, the radius bounds the size of every collision, not the time to find one.
 
 ## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
 
