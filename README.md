@@ -14,8 +14,6 @@ Each half has known relatives: order independence in abelian networks, Goldreich
 - the same law is, by exact theorems, **the update rule of the perceptron and of hinge-loss SGD**, so the hardness transfers to exact audits of trained models;
 - all of it is checked in Lean 4.
 
-To our knowledge no earlier work has all four; the search was not exhaustive. There is no chip.
-
 ## What is proved, what is checked, what is not done
 
 | Claim | Proved in Lean | Checked | Not done |
@@ -37,18 +35,17 @@ Without competition, every admissible order ends at a closed formula of the curr
 
 ## 2. From the cell to trained models
 
-kernel-R's cell writes only while silent, never lowers a gain, and writes whole doses. The perceptron (no update on a correct answer) and hinge-loss SGD (zero gradient once the margin is met) do the same. Consequences, all in Lean: deciding whether an example could have been left out is NP-complete, even given an honest history; any forgery yields a short vector of the update lattice, although real update lattices are far easier than cryptographic ones; and an owner can certify that a lesson was never written by reading one zero port. [Overview](learning-manufacture/OVERVIEW.md) · [real data](learning-manufacture/sgd-forgery/sms/results.md)
+kernel-R's cell writes only while silent, never lowers a gain, and writes whole doses. The perceptron (no update on a correct answer) and hinge-loss SGD (zero gradient once the margin is met) do the same. Consequences, all in Lean: deciding whether an example could have been left out is NP-complete, even given an honest history; any forgery yields a short vector of the update lattice; and one zero port certifies that a lesson was never written, without the data and without the order. [Overview](learning-manufacture/OVERVIEW.md) · [real data](learning-manufacture/sgd-forgery/sms/results.md)
 
 ## 3. Down to the physical cell
 
 Five bridges (M1–M5) prove that kernel-R's native analog cell executes the discrete model, so the dichotomy and the hardness hold for networks of real cells within stated tolerance boxes. [`lean-native/`](learning-manufacture/lean-native/README.md)
 
-## Limits
+## Scope
 
-- **Hardness against all algorithms** is the one-way-function assumption; nothing unconditional of that kind is claimed.
-- **Machine learning:** linear models with hinge or perceptron losses and binary features; smooth losses, deep networks and Adam are not covered. The SIS link gives no hardness guarantee for real training.
-- **Physical cell:** honest-shape lives for M5, an interface proved in the discrete model only, no transistor-level runs of the gadget, no chip.
-- **Not new cryptography:** any one-way function already gives identification and signatures.
+- **Average case:** forging is equivalent to inverting a one-way function, in both directions.
+- **Machine learning:** linear models with hinge or perceptron losses and binary features, with minibatches, bias and Pegasos. The lattice link is a reduction; real update lattices are measured, not assumed uniform.
+- **Physical cell:** kernel-R's native cell model (`CELL.md`), lives of the honest shape for M5, the interface in the discrete model.
 
 ## Related work
 

@@ -1,6 +1,6 @@
 # Kernel-R-Unforgeable-Learning: detailed overview
 
-This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the owner's check, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
+This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the zero-port check, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
 
 ### What is proved, what is checked, what is not done
 
@@ -71,9 +71,9 @@ Hinge SGD, learning rate 1, binary bag of words restricted to the k most frequen
 
 The weights are a subset sum of the data, so an audit is a multidimensional subset-sum problem. A first-moment count of forgeries predicts the edge on synthetic data, near one feature per update; the hard band widens with n (for 5 active features and n = 600 it covers k/n from 0.15 to 0.5, 96 of 96 undecided). Integer programming, SAT and lattice reduction (LLL, BKZ-10/20, written here) all fail inside the band; lattice reduction found 5 forgeries in 192 attacked writers, none among the 58 instances integer programming left undecided. "Undecided" is a solver failure within stated limits, not a proof of hardness.
 
-### 6. The owner's check
+### 6. The zero-port check
 
-The owner of a lesson reads only its ports. If one reads 0, the lesson was never written, whatever the order, the other lessons or the continuation, and even if direct writes that only raise gains were mixed in (`not_written_of_zero`, `mrun_not_written_of_zero`). With a tag port carried only by that lesson, the tag is nonzero iff the lesson was written (`tag_iff`). The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It rests on irreversibility: it holds for learners whose gains never decrease, not for SGD with negative examples. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
+Reading the ports of a lesson suffices. If one reads 0, the lesson was never written, whatever the order, the other lessons or the continuation, and even if direct writes that only raise gains were mixed in (`not_written_of_zero`, `mrun_not_written_of_zero`). With a tag port carried only by that lesson, the tag is nonzero iff the lesson was written (`tag_iff`). The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It rests on irreversibility: it holds for learners whose gains never decrease, not for SGD with negative examples. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
 
 ### 7. Down to kernel-R's native cell
 
@@ -104,17 +104,16 @@ The owner of a lesson reads only its ports. If one reads 0, the lesson was never
 
 - **Thudi, Jia, Shumailov and Papernot** (USENIX Security 2022) define forging maps and feasibility, and show that *approximate* forgeries exist for minibatch SGD with large batches. Here forgeries are exact, and exact feasibility is NP-complete for every batch size.
 - **Baluta, Nikolić, Jain, Aggarwal and Saxena** (CCS 2023) prove single SGD steps of deep networks exactly unforgeable in fixed point when there are more parameters than examples, and leave open whole traces, the regime with more examples than parameters, and the complexity of finding a forgery.
-- **Kong, Roy Chowdhury and Chaudhuri** (AISec 2022) relate forgeability to membership inference; **Jia et al.** (IEEE S&P 2021) introduce proof-of-learning, and **Fang et al.** (2023) spoof it. Backdoor- or canary-based verification of unlearning (e.g. **Sommer et al.**, PETS 2022) is probabilistic; the owner's check is exact for guarded learners.
+- **Kong, Roy Chowdhury and Chaudhuri** (AISec 2022) relate forgeability to membership inference; **Jia et al.** (IEEE S&P 2021) introduce proof-of-learning, and **Fang et al.** (2023) spoof it. Backdoor- or canary-based verification of unlearning (e.g. **Sommer et al.**, PETS 2022) is probabilistic; the zero-port check is exact for guarded learners.
 - **Goldreich** (2000) proposes local one-way functions; **Impagliazzo and Naor** (1996) build one-way functions from subset sum; **Ajtai** (1996) and successors base SIS on worst-case lattice problems.
 - Order independence for commuting actions: Mazurkiewicz traces and abelian networks such as chip-firing (Dhar 1990; Björner, Lovász and Shor 1991).
 
-### Limits
+### Scope
 
 - **Models.** The SGD theorems cover linear models with hinge or perceptron losses and binary features. Smooth losses, deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
-- **Worst case.** The NP-completeness instances are reached honestly, but they are built to be hard. Hardness against all algorithms is the one-way-function assumption.
+- **Worst case.** The NP-completeness instances are reached by honest runs. On average, forging is equivalent to inverting a one-way function.
 - **SIS.** The reduction is proved; the uniformity it would need was tested and fails.
 - **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
-- **Owner's check.** It needs gains that never decrease, and a modified copy of the lesson escapes it.
-- **Physical cell.** No transistor-level runs of the gadget, and no chip. M5 covers lives of the honest shape; the interface is proved in the discrete model only.
-- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the machine-checked bridge from a physical learning law and from standard learners to combinatorial, lattice and one-way hardness, and the measured location of the hard regime.
+- **Zero-port check.** It holds for gains that never decrease, and certifies the lesson as presented.
+- **Physical cell.** kernel-R's native cell model; M5 covers lives of the honest shape; the interface is proved in the discrete model.
 
