@@ -411,7 +411,7 @@ The known sub-n² tools act only from m ≳ n^1.5.
 
 ## General Res(⊕) without Pang's relation: exp(Ω(n)) by Braun's method (Lean: `lean/BraunPort/`, `lean/Braun*.lean`; notes: `lean/notes/ReslinUnconditional.md`)
 
-**Status.** Proved in Lean with no named hypothesis (no `sorry`; the audit checks 6689 declarations, standard axioms only). Braun's generic CNF subspace criterion (K. Braun, arXiv:2609.23015, Thm 7.1; preprint, not peer-reviewed) is used through his own Lean code, vendored unmodified up to import paths in `lean/BraunPort/` (MIT, Copyright (c) 2026 Kamil Braun).
+**Status.** Proved in Lean with no named hypothesis (no `sorry`; the audit checks 7015 declarations, standard axioms only). Braun's generic CNF subspace criterion (K. Braun, arXiv:2609.23015 v2, Theorem 9.1; preprint, not peer-reviewed) is used through his own Lean code, vendored unmodified up to import paths in `lean/BraunPort/` (MIT, Copyright (c) 2026 Kamil Braun).
 
 **Unconditional versions** (a = (1024(5d₀)²)² at arity 5, a = (4^15(15d₀)²)² at arity 15).
 - `resLin_braun_expanding_lin`: on a wiring with `Expands S s`, variable degree ≤ d₀ and m ≤ Δn, for every 3-forcing P (maj5) and every y, every DAG-like Res(⊕) refutation of the canonical CNF satisfies exp(n/(128Δa²M²)) ≤ 2(3·size + 32m), for any naturals M, h ≥ 2 with h − 1 ≥ 1024Δa²(1 + ln M), 72d₀(4h+2)n ≤ 64Δa²M·s, 360d₀ ≤ s ≤ n, n ≥ 64Δa²M². With d₀ = O(1) and s = Θ(n) the conditions on M, h are independent of n: size **exp(Ω(n))**.
@@ -419,6 +419,12 @@ The known sub-n² tools act only from m ≳ n^1.5.
 - `resLin_ext_braun_expanding_lin`, `resLin_ext_braun_random_lin`: the same for the learner's extended CNF of MAJ5∘XOR₃ (15-wirings, 1092 in place of 72), via substitution of the block parities at the Res(⊕) level (`resLin_ext_pullback`).
 - Parametric forms: `resLin_braun_linear`, `resLin_ext_braun_linear`: exp((h−1)(k−w)²/n) ≤ 2C(k,w)(3·size + 32m).
 - Superseded: `resLin_braun_expanding`, `resLin_braun_random` (union-bound density, exp(Ω(√n)) and exp(Ω(√n/log⁵n))).
+
+**The statement for a referee (`lean/Statement.lean`).** The file has only textbook definitions (CNF, wiring, the CSP's canonical CNF, expansion, degree, 3-forcing) and Braun's AffineDAG system, restated semantically. In that system each line is a disjunction of affine equations over 𝔽₂, implied either by one clause of the formula or by two earlier lines. This is at least as strong as DAG-like Res(⊕): `resLin_isRefutation` maps every Res(⊕) refutation to one of the same size. The file also gives the theorems, each with a one-line proof from `lean/StatementProof.lean`.
+- `affine_lower_bound`: with explicit constants c = 1/(128AM²), N₀ = 64AM² (A = Δ(1024(5d)²)⁴, M = ⌈2B ln 2B⌉ + 2, B = 4620dσ), every AffineDAG refutation of size S satisfies exp(c·n) ≤ 6S + 64m.
+- `affine_size_expander_asymp`: ∃ c > 0, ∃ N, ∀ n ≥ N, size ≥ exp(c·n) on bounded-degree expanders.
+- `affine_size_random_asymp`: ∃ c > 0, ∃ N, ∀ n ≥ N, at most a (128K⁴+3)/n ≤ 1/2 fraction of uniform wirings have a refutation of size < exp(c·n/ln¹²n). Here d₀ = 2(⌊log₂n⌋+1) + ⌈55Δ⌉ is chosen inside the proof.
+- The proved N for the random corollary is ≈ 10^101 (Δ = 1). The non-asymptotic theorem applies from n ≈ 10^85, and forces size ≥ e^100 from n ≈ 10^88.
 
 **The chain.** Braun's criterion bounds the size by the dimension of a degree-k space separated from the low-degree consequences of the CNF. The Mikša–Nordström operator fixes the multilinear monomials with empty MN support and kills every derivable line (`Frame.mn_separated`), so these monomials span such a space. **Density at k = Θ(n) (L4)** is proved by alteration rather than by Harris/FKG and local LYM: the k-sets contain on average at most 32m(ρ²k/n)² witnesses (connected constraint sets with enough hits, counted by covering walks; `sum_wcount_le`); deleting one variable per witness leaves a good (k−w)-set, whence C(n, k−w) ≤ 2C(k,w)·#good (`card_good_ge`), and C(k,w) ≤ e^{w(1+ln(k/w))} (`choose_le_exp`) is e^{O(k²/n)} for w = Θ(k²/n), k = Θ(n).
 
