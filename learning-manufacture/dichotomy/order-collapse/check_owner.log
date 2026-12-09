@@ -1,0 +1,2 @@
+trials 20000 (half with direct upward writes), zero-port cases 14760, tag cases 20000
+violations: (a) writer ports >= 1: 0; (b) zero port => not written: 0; (c) tag iff written: 0

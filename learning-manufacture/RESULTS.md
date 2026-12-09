@@ -935,7 +935,7 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 
 In every dataset the median solver time reaches the 60 s limit in the undecided band, against 0.02–0.2 s at both ends.
 
-**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, beyond exact solvers, for both the forger and the auditor, within the limits tested. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
+**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, out of reach of exact solvers for both the forger and the auditor. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
 
 **Limits.** 15–20 examples per point. The deniable cases are certified in the any-sequence sense only. Ordering is heuristic. No bias, no regularisation, one epoch.
 
@@ -1047,6 +1047,37 @@ Every cheat found is verified by exact simulation.
 - **Pumping.** The rule admits lessons that only add to the record: with differential counters, +{f} when w_f ≤ 0 then −{f} when w_f ≥ 0 raises P_f and N_f and leaves w unchanged. The guard confines this to weights near 0 and the target must be hit exactly, which is why most attempts fail. A certificate that holds for every writer needs a single door **and** a rule without such lessons; that is a property of the rule, to be proved.
 
 **Limits.** Heuristic cheaters: "not found" is not impossibility (in the stronger search, 494 certified writers have no second-door verdict). Single-door lessons are unrestricted; restricting them to the training examples would only make cheating harder.
+
+## Private data: the owner's check (Lean, `lean/OwnerCheck.lean`; checked, `dichotomy/order-collapse/check_owner.py`, `natural/door.py`, `natural/committed.py`, `natural/private_check.py`)
+
+**Question.** Can anyone verify that a body has unlearned a lesson T? Natural learner of `natural/`: one guarded cell, threshold 1, cap 1, keys = c·n random 3-sets on n ports, one epoch.
+
+**Free order is trivial** (`door.py`). If the prover may choose the order of the epoch without T, the body can be brought to the state of such an epoch through its only door, with 0 to 3 extra lessons, for almost every lived lesson (n = 30 and 60, c = 2 to 6; for example 136 of 136 at n = 60, c = 2, where none passes as is). The check "reachable without T" is the deniability notion criticised by Thudi et al.
+
+**Committed order** (`committed.py`; about 24,000 lived lessons, n = 30 to 120, 30 instances per cell). The target is unique: the epoch without T in the committed order, recomputed by one replay.
+- It is never reached as is (0 or 1 lesson per cell), and in place, through the door, for only 2 to 5 % of lessons.
+- For 95 to 98 % a fresh body is needed: removing T leaves a written port unwritten, and gains never decrease.
+- Removing T changes the fate of 2 to 5 other lessons in median, up to 33.
+- The verifier needs the rest of the data to recompute the target.
+
+**Private data: the owner's check.** The owner of T reads only the ports of T.
+- **Lean** (every threshold, cap ≥ 1):
+  - `run_writer_ports`: a written lesson leaves every one of its ports at 1 or more, at the end of any run;
+  - `not_written_of_zero`: if a port of T reads 0, T was never written, whatever the order, the other lessons or the continuation;
+  - `mrun_not_written_of_zero`: the same when the life mixes lessons with direct writes that only raise gains (a second door that cannot lower a gain);
+  - `tag_iff`: with a tag port carried by T only, the tag is nonzero iff T was written.
+- **Check** (`check_owner.py`): 20,000 random lives (half with direct upward writes), 14,760 zero-port cases, 0 violations of any statement.
+- **Completeness** (`private_check.py`; about 13,000 lived lessons): after an honest unlearning in the committed order, the check concludes for 66 to 84 % of lessons. With one private tag port per lesson, it concludes for 100 %.
+
+**Reading.**
+- The check needs neither the data nor the order, no key and no proof system; the owner reads three bits. Irreversibility makes it sound: a gain never returns to 0.
+- With information, a weight reset to 0 proves nothing about the past; the same guarantee needs a committed log and a zero-knowledge proof.
+
+**What it does not certify.**
+- That the body is the state of a retraining without T: that needs the data, or a proof.
+- A modified copy of T (a port removed, or the tag stripped) escapes the check. This limit is shared by every approach in which the provider encodes the data.
+- The check concerns the body in hand.
+- Novelty: "an intact fuse proves no write" is known in hardware; the application to the learning rule and to unlearning was not searched beyond GitHub-hosted sources.
 
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 

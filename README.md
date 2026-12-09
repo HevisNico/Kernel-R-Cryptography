@@ -27,6 +27,7 @@ This repository grew out of [kernel-R](https://github.com/HevisNico/kernel-R), a
 | The same for minibatch SGD, for every batch size, learning rate and feature value | `MinibatchSGD.lean` | Lean |
 | The same with a bias input, and for Pegasos (L2 regularisation, η_t = 1/(λt)), whose weights are an order-free average | `BiasSGD.lean`, `Pegasos.lean` | Lean |
 | A forgery of any run whose steps add fixed update vectors, with weights in any ring such as ZMod 2^B, yields a short nonzero vector of the update lattice (SIS) | `ForgerySIS.lean` | Lean |
+| A lesson with a port at 0 was never written, whatever the history, even with direct writes that only raise gains. The owner of a lesson checks unlearning by reading its ports, without the rest of the data; a private tag port makes the check always conclude after an honest unlearning | `OwnerCheck.lean`, `natural/private_check.py` | Lean; checked |
 | Real update vectors are not uniform modulo q: lattice reduction finds vectors about 8 times shorter (median) than for uniform matrices, so SIS hardness does not carry over to real training | `sgd-forgery/gradients/` | checked; kill test fired |
 | On three text datasets and three seeds, exact deniability has three regimes: deniable, undecided, certified undeniable | `sgd-forgery/sms/` | checked |
 | The transition sits near one feature per update; a first-moment count predicts it; the hard band resists integer programming, SAT and LLL/BKZ, and widens with n | `sgd-forgery/sms/` | checked |
@@ -131,6 +132,7 @@ The adversary model for the physical cell (full read, limited read, curriculum l
 ## Limits
 
 - **Models.** The hardness theorems cover linear models with hinge or perceptron losses: constant gradient where it is not zero, binary features. Smooth losses (logistic, squared), deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
+- **Owner's check.** It certifies that the lesson, as presented, was never written; not that the body is a retraining without it. A modified copy of the lesson escapes it, as it escapes every approach in which the provider encodes the data.
 - **Worst case.** The NP-completeness instances are reached honestly, but they are built to be hard.
 - **SIS.** The reduction is proved. The uniformity of real update vectors modulo q, which would make forging as hard as lattice problems, was tested and fails; no hardness guarantee for real training follows from SIS.
 - **Experiments.** n ≤ 600 synthetic for the law and the lattice test (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. The order of a forgery is found by heuristics, and certified forgeries are in the any-sequence sense. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
@@ -158,7 +160,7 @@ lake build           # builds every proof with warnings as errors, then runs the
 
 | Path | Content |
 |---|---|
-| [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package: the dichotomy, universality, Goldreich equivalence, native gadget, proof-complexity bounds; degeneracy, Hamiltonian paths, deniability; perceptron, hinge SGD, minibatch SGD, bias, Pegasos; the SIS reduction |
+| [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package: the dichotomy, universality, Goldreich equivalence, native gadget, proof-complexity bounds; degeneracy, Hamiltonian paths, deniability; perceptron, hinge SGD, minibatch SGD, bias, Pegasos; the SIS reduction; the owner's check |
 | [`learning-manufacture/sgd-forgery/`](learning-manufacture/sgd-forgery/sms/results.md) | exact deniability on real and synthetic data, the critical density, the lattice attack; [`gradients/`](learning-manufacture/sgd-forgery/gradients/results.md): real update vectors against uniform SIS |
 | [`learning-manufacture/dichotomy/`](learning-manufacture/dichotomy/) | order collapse and its checks, polymorphism census, native competition, read at entry, tolerance boxes |
 | [`learning-manufacture/lean-native/`](learning-manufacture/lean-native/README.md) | bridges in kernel-R's native cell semantics (M1–M5) |
