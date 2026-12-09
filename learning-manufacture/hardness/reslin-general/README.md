@@ -1,6 +1,6 @@
 # Lemma G: a route to an exponential DAG-like Res(⊕) lower bound for the learner
 
-Date: 2026-12-07. Status: Lemma G is now proved in Lean (`lean/PCBasic.lean`, `PCReduce.lean`, `PCExpander.lean`, `LemmaG.lean`, `LemmaGRandom.lean`; see `lean/notes/LemmaG_results.md`). Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint) is stated as `PangDegreeSize` in `LemmaGScaffold.lean`; it is needed only for exp(Ω(n)). Without it, Braun's method (arXiv 2609.23015, Lean code vendored in `lean/BraunPort/`) gives Res(⊕) size exp(Ω(√n)) on bounded-degree expanders and exp(Ω(√n/log⁵n)) on random wirings (`resLin_braun_expanding`, `resLin_braun_random`; `lean/notes/ReslinUnconditional.md`). Scripts and logs are in this folder.
+Date: 2026-12-07. Status: Lemma G is now proved in Lean (`lean/PCBasic.lean`, `PCReduce.lean`, `PCExpander.lean`, `LemmaG.lean`, `LemmaGRandom.lean`; see `lean/notes/LemmaG_results.md`). Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint) is stated as `PangDegreeSize` in `LemmaGScaffold.lean`; it is needed only for exp(Ω(n)) on uniform random wirings. Without it, Braun's method (arXiv 2609.23015, Lean code vendored in `lean/BraunPort/`) gives Res(⊕) size exp(Ω(n)) on bounded-degree expanders and exp(Ω(n/(log¹⁰n·(log log n)²))) on random wirings (`resLin_braun_expanding_lin`, `resLin_braun_random_lin`, and `resLin_ext_*_lin` for MAJ5∘XOR₃; `lean/notes/ReslinUnconditional.md`). Scripts and logs are in this folder.
 
 ## 0. Bottom line
 
