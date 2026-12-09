@@ -1,4 +1,4 @@
-# Auditable without receipt: asymmetric membership for guarded learners
+# Verifiable deletion, deniable membership: auditable without receipt for guarded learners
 
 Date: 2026-12-09. Lean: `lean/ReceiptFree.lean` (in `Audit.lean`; no `sorry`, no `native_decide`,
 standard axioms only). Model of `OrderDegeneracy.lean`: dose 1, threshold `t`, cap `C`, ports `α`,
@@ -9,11 +9,20 @@ has a certificate of a few bits (one zero port), while its presence, in the stro
 necessary to reach this state", has no short certificate unless NP = coNP. The question is whether
 this asymmetry survives an audit protocol that commits the order of training.
 
-**Verdict.** It does not survive the committed order. The two properties exclude each other:
-with a free order, absence is certified in `O(|T|)` reads and presence is coNP-hard to certify;
-with a committed (or public random) order and public data, presence is decided by one replay, so
-anyone who can replay holds a receipt. Receipt-freeness exists only where the order is not fixed
-by the audit, and only for lessons without a private port (worst case, conditional on NP ≠ coNP).
+**Verdict (corrected).** The primitive lives in free order: *verifiable deletion, deniable
+membership*. An earlier version of this note said that it does not survive because
+receipt-freeness and committed-order auditability exclude each other. That verdict conflated two
+audits. Unlearning needs an audit of **absence** (deletion), not of presence, and the absence
+audit (the zero port, `zero_port_exact`) uses no order at all. So in free order both hold at once:
+absence is verifiable unconditionally (one read, sound for every history), and presence has no
+receipt (`free_order_receipt_free`, `verifiable_deletion_deniable_membership`). Above the
+plurality threshold c* almost every lived lesson is deniable, and there receipt-freeness is
+information-theoretic: a world without `T` has the same public data, so no verifier of any power
+can accept (`no_receipt_of_indistinguishable`). Below c* and in the worst case it is
+computational (coNP-hard, conditional on NP ≠ coNP). What still holds of the earlier verdict: a
+committed order with public data gives presence receipts (one replay), so the primitive needs the
+order to stay free; the committed-order protocol is the right tool for presence audits, not for
+this primitive.
 
 ## 1. The game
 
@@ -110,9 +119,52 @@ It needs no hint from the trainer, only the committed data and order.
   exactly `Mattered`; (ii) `Mattered` is decidable; (iii) a lesson that mattered was written;
   (iv) absence is still certified by a zero port.
 
-So receipt-freeness and committed-order auditability exclude each other: the protocol that makes
-unlearning auditable by replay (`sgd-forgery/protocol/`) also hands every replayer a receipt of
-presence. What separates them is whether the verifier knows the order and the data.
+The committed order turns presence into a replay: the protocol of `sgd-forgery/protocol/` that
+fixes the order also hands every replayer a receipt of presence. This is a contrast between order
+models, not an obstruction to the primitive: the deletion audit below needs no order.
+
+## 2'. Verifiable deletion, deniable membership (free order)
+
+**(d) Deletion is certifiable without the order** (any `t ≤ C`, `1 ≤ C`).
+- `cnt_eq_zero_iff`, `lived_zero_iff_avoid`: in a lived past, a port reads 0 iff no writer
+  carries it.
+- `free_deletion_complete`: if a lived past of `c.erase T` (some order of the curriculum without
+  `T`) has a writer set that avoids a port `p` of `T`, that past ends with `p` at 0, and the reading
+  certifies for every history that `T` is not written (`not_written_of_zero`).
+- `free_deletion_iff`: some order of `c.erase T` leaves a port of `T` at 0 iff some lived writer
+  set of `c.erase T` avoids a port of `T`.
+- One cell (`t = C = 1`, `HardHalf.oneCell`, the native network): `oneCell_zero_port_sound`,
+  `oneCell_free_deletion_complete` (a maximal packing of `c'` avoiding `p ∈ T` gives an order of
+  `c'` whose cell state is the indicator of the packing, with `p` at 0);
+  `oneCell_free_deletion_iff`: some free-order retraining without `T` leaves a port of `T` at 0 iff
+  some maximal packing of `c'` avoids a port of `T` (via `lived_iff_maxPacking`);
+  `oneCell_free_deletion_iff_not_strong`: iff some port of `T` has a clique in `c'` that is not
+  strong (via `fixed_iff_strong`). If every port of `T` lies in a strong clique of `c'`, every
+  retraining without `T` writes all ports of `T` and the zero port cannot certify the deletion;
+  deciding this is the coNP-hard FIXED-PORT question of `StrongClique.lean` (in the worst case),
+  but the trainer who retrains holds the certificate (the zero port) and the verifier reads it.
+
+**(e) Membership is deniable.**
+- `deniable_no_receipt` (abstract): a certificate on public data that accepts only data with no
+  lived past without `T` rejects every datum at which `T` is deniable.
+- `no_receipt_of_indistinguishable` (worlds): if a world without `T` has the same public view as
+  `ω`, no sound certificate accepts the view of `ω`; no computing assumption.
+- `presence_sound_iff`: for the guarded learner, "accepts only undeniable states" is the same as
+  "accepts no final state of an order of `c.erase T`".
+- `deniable_no_receipt_free`: instance; `lived_writer_no_receipt`: in `{W, {0}, {1}}`, `W`
+  writes in a lived past and every sound presence certificate rejects the state.
+
+**(f) The design theorem.** `verifiable_deletion_deniable_membership` (`t ≤ C`, `1 ≤ C`): (i) a
+retraining without `T` whose writers avoid a port of `T` leaves that port at 0, and the reading
+certifies non-writing for every history; (ii) exactly when this is possible
+(`free_deletion_iff`); (iii) the zero-port reader is exact (`zero_port_exact`); (iv) every sound
+presence certificate rejects every state at which `T` is deniable.
+Contrast, `committed_membership_receipt` (`t = C = 1`, `T = {0}`, `B = {1}`, `A = {0, 1}`,
+committed order `T, B, A`): `T` mattered, so the replay is a sound receipt of committed presence,
+and `T` wrote; on the same public data in free order `T` is deniable (`A, B` reach the same
+state) and every sound free-order presence certificate rejects it. With
+`committed_order_auditable`, this is the separation: committed order gives presence receipts,
+free order does not, and deletion is certified by the zero port in both.
 
 ## 3. Positioning
 
@@ -151,22 +203,32 @@ rest of the package (`GoldKey.lean`).
 
 ## 4. Scope and limits
 
-- **Absence needs records that never decrease.** Guarded learners and the perceptron on positive
-  examples on the weights; hinge SGD and the signed perceptron only on the split counters `(P, N)`
-  (`hinge_weight_zero_unsound`: a zero weight proves nothing).
-- **Presence hardness is worst case** and is proved on the `t = 1` gadget (X3C). On natural keys
-  (`natural/deniability.py`, RESULTS section "Deniable lessons") the share of deniable lived lessons
-  goes to 100 % above c* ≈ 3.55: there `T` is deniable and there is no presence to certify. Below
-  c*, most lived lessons are undeniable, and whether certifying it is hard on average is not
-  measured (Algorithm X finishes at n ≤ 120).
+- **Monotone records.** Absence needs records that never decrease: guarded learners and the
+  perceptron on positive examples on the weights; hinge SGD and the signed perceptron only on the
+  split counters `(P, N)` (`hinge_weight_zero_unsound`: a zero weight proves nothing).
+- **Seal and write integrity.** The zero port certifies the published state. That this state is
+  the trained model, and that the learner wrote by the guarded rule, is an assumption (a seal on the
+  state, integrity of the writes); nothing here proves it.
+- **A modified copy of `T` escapes.** The certificate is about the lesson `T` exactly. A copy
+  that differs on the zero port (a shifted or perturbed `T`) can have been written while `p` reads
+  0; the zero port certifies deletion of `T`, not of everything derived from it.
+- **Natural learner model.** Discrete guarded model (dose 1, threshold, cap); the one-cell results
+  are the `t = C = 1` network. Nothing is measured on SGD.
+- **Deletion can be uncertifiable.** If every port of `T` is in a strong clique of `c'`, no
+  retraining without `T` leaves a port of `T` at 0 (`oneCell_free_deletion_iff_not_strong`): the
+  deletion is then true but not certifiable by the zero port.
+- **Deniability regimes.** Above c* ≈ 3.55 (natural keys, `natural/deniability.py`, RESULTS
+  section "Deniable lessons") the share of deniable lived lessons goes to 100 %: receipt-freeness
+  is information-theoretic there. Below c*, most lived lessons are undeniable; presence then is
+  determined by the public data and only hard to certify in the worst case (the `t = 1` gadget,
+  X3C; NP ≠ coNP); average-case hardness is not measured (Algorithm X finishes at n ≤ 120).
 - **Private ports break receipt-freeness**: if a port is carried by `T` alone (and `T` occurs
-  once in the curriculum), no history
-  without `T` touches it (`run_untouched`), so a nonzero reading there is a one-read receipt of
-  presence (`tag_iff`).
-- **Committed model**: duplicate-free order (the protocol bans exact duplicates). With repeated
-  lessons, different copies of `T` can be removed and `committed_admissible_eq` fails; the
-  committed notion is then a disjunction over the copies, still decided by `|π|` replays.
+  once in the curriculum), no history without `T` touches it (`run_untouched`), so a nonzero
+  reading there is a one-read receipt of presence (`tag_iff`).
+- **Committed order gives receipts**: under a duplicate-free committed order with public data,
+  presence is one replay (`committed_order_auditable`, `committed_membership_receipt`). The
+  primitive needs the order to stay free. With repeated lessons `committed_admissible_eq` fails and
+  the committed notion is a disjunction over the copies, still decided by `|π|` replays.
 - **Presence vs. writing.** `Mattered` and `Undeniable` both differ from "written"
   (`written_not_mattered`, `lived_writer_deniable`); a receipt of writing (a tag port, the lived
   history) is not a receipt of necessity.
-- Discrete guarded model only; nothing here is measured on SGD.

@@ -1,5 +1,6 @@
 import ZeroPort
 import Deniability
+import StrongClique
 
 /-! # Auditable without receipt: absence is certifiable, presence is not (free order)
 
@@ -22,6 +23,19 @@ Main results
    presence ("`T` mattered") is decided by one replay; `mattered_written`: a lesson that mattered was
    written; `written_not_mattered`: the converse fails.
 5. `free_order_receipt_free`, `committed_order_auditable`: the theorem pair.
+6. `free_deletion_complete`, `free_deletion_iff` (`t ≤ C`): if some lived past of `c.erase T` has a
+   writer set that avoids a port `p` of `T`, that past ends with `p` at 0, and the zero port then
+   certifies that `T` is not written; some free-order retraining without `T` leaves a port of `T` at
+   0 iff some lived writer set of `c.erase T` avoids a port of `T`. On the one-cell network
+   (`t = C = 1`): `oneCell_free_deletion_complete`, `oneCell_free_deletion_iff` (maximal packings,
+   via `lived_iff_maxPacking`), `oneCell_free_deletion_iff_not_strong` (iff some port of `T` has a
+   clique in `c.erase T` that is not strong, via `fixed_iff_strong`).
+7. `deniable_no_receipt` (abstract), `no_receipt_of_indistinguishable` (worlds),
+   `presence_sound_iff`, `deniable_no_receipt_free`, `lived_writer_no_receipt`: every sound presence
+   certificate rejects a state at which `T` is deniable, even when `T` wrote there.
+8. `verifiable_deletion_deniable_membership`: the design theorem in free order;
+   `committed_membership_receipt`: on the same public data, the committed order gives a presence
+   receipt (`Mattered`) for a lesson that free order denies.
 -/
 
 namespace D1
@@ -228,4 +242,237 @@ theorem committed_order_auditable [Fintype α] (t : ℕ) {C : ℕ} (hC : 1 ≤ C
   ⟨committed_undeniable_iff t C hπ T, ⟨inferInstance⟩, mattered_written,
     fun _ hp h0 => not_written_of_zero hC π hp h0⟩
 
+/-! ## 5. Verifiable deletion in free order (any `t ≤ C`) -/
+
+/-- A port carried by no writer reads 0. -/
+theorem cnt_eq_zero_iff (S : Multiset (Finset α)) (p : α) : cnt S p = 0 ↔ ∀ U ∈ S, p ∉ U := by
+  simp only [cnt, Multiset.card_eq_zero, Multiset.filter_eq_nil]
+
+/-- In a lived past, a port avoided by every writer reads 0, and conversely. -/
+theorem lived_zero_iff_avoid {t C : ℕ} (htC : t ≤ C) {c : Multiset (Finset α)} {g : α → ℕ}
+    {S : Multiset (Finset α)} (hL : Lived t C c g S) (p : α) : g p = 0 ↔ ∀ U ∈ S, p ∉ U := by
+  obtain ⟨-, -, rfl, -, -⟩ := (lived_iff htC c g S).1 hL
+  exact cnt_eq_zero_iff S p
+
+/-- **Deletion is certifiable in free order.** If some lived past of `c.erase T` (an order of the
+curriculum without one copy of `T`) has a writer set that avoids a port `p` of `T`, then that past
+ends with `p` at 0, and this reading certifies, for every history whatsoever, that `T` is not
+written (`not_written_of_zero`). -/
+theorem free_deletion_complete {t C : ℕ} (htC : t ≤ C) (hC : 1 ≤ C) {c : Multiset (Finset α)}
+    {T : Finset α} {g : α → ℕ} {S : Multiset (Finset α)} (hL : Lived t C (c.erase T) g S)
+    {p : α} (hpT : p ∈ T) (hp : ∀ U ∈ S, p ∉ U) :
+    ∃ h : List (Finset α), (h : Multiset (Finset α)) = c.erase T ∧ (run t C 0 h).1 = g ∧
+      g p = 0 ∧ ∀ h' : List (Finset α), (run t C 0 h').1 p = g p → T ∉ (run t C 0 h').2 := by
+  have h0 := (lived_zero_iff_avoid htC hL p).2 hp
+  obtain ⟨h, hh, hr⟩ := hL
+  exact ⟨h, hh, by rw [hr], h0,
+    fun h' hread => not_written_of_zero hC h' hpT (by rw [hread, h0])⟩
+
+/-- **When can the deletion of `T` be certified in free order.** Some order of `c.erase T` leaves a
+port of `T` at 0 iff some lived writer set of `c.erase T` avoids a port of `T`. -/
+theorem free_deletion_iff {t C : ℕ} (htC : t ≤ C) (c : Multiset (Finset α)) (T : Finset α) :
+    (∃ h : List (Finset α), (h : Multiset (Finset α)) = c.erase T ∧
+        ∃ p ∈ T, (run t C 0 h).1 p = 0) ↔
+      ∃ g S, Lived t C (c.erase T) g S ∧ ∃ p ∈ T, ∀ U ∈ S, p ∉ U := by
+  constructor
+  · rintro ⟨h, hh, p, hp, h0⟩
+    have hL : Lived t C (c.erase T) (run t C 0 h).1 (run t C 0 h).2 := ⟨h, hh, rfl⟩
+    exact ⟨_, _, hL, p, hp, (lived_zero_iff_avoid htC hL p).1 h0⟩
+  · rintro ⟨g, S, hL, p, hp, hav⟩
+    have h0 := (lived_zero_iff_avoid htC hL p).2 hav
+    obtain ⟨h, hh, hr⟩ := hL
+    exact ⟨h, hh, p, hp, by rw [hr]; exact h0⟩
+
+/-! ## 6. Deniable membership: no sound presence certificate accepts a deniable state -/
+
+section Abstract
+
+variable {X Ω : Type*}
+
+/-- **Deniable, hence no receipt (abstract).** Let `NoPastWithout x` say that the public data `x`
+have no lived past without `T`. A presence certificate `cert` on public data is sound if it accepts
+only such data. Then it rejects every `x` at which `T` is deniable. -/
+theorem deniable_no_receipt (NoPastWithout cert : X → Prop)
+    (hsound : ∀ x, cert x → NoPastWithout x) {x : X} (hd : ¬ NoPastWithout x) : ¬ cert x :=
+  fun hc => hd (hsound x hc)
+
+/-- **The information-theoretic form.** Worlds `ω` are seen through a public view. A certificate
+is sound if it accepts the view of a world only when `T` is present in that world. If a world
+without `T` has the same view as `ω`, no sound certificate accepts the view of `ω`, whatever the
+verifier's computing power. -/
+theorem no_receipt_of_indistinguishable (view : Ω → X) (Present : Ω → Prop) (cert : X → Prop)
+    (hsound : ∀ ω, cert (view ω) → Present ω) {ω ω' : Ω} (hview : view ω' = view ω)
+    (habs : ¬ Present ω') : ¬ cert (view ω) :=
+  fun hc => habs (hsound ω' (hview ▸ hc))
+
+end Abstract
+
+/-- The two soundness notions coincide for the guarded learner in free order: a certificate on
+public data `(c, g, T)` accepts only undeniable states iff it accepts no final state of a
+retraining without `T` (an order of `c.erase T`). -/
+theorem presence_sound_iff (t C : ℕ)
+    (cert : Multiset (Finset α) → (α → ℕ) → Finset α → Prop) :
+    (∀ c g T, cert c g T → Undeniable t C c g T) ↔
+      ∀ c T (h : List (Finset α)), (h : Multiset (Finset α)) = c.erase T →
+        ¬ cert c (run t C 0 h).1 T := by
+  constructor
+  · intro hs c T h hh hc
+    exact (undeniable_iff_no_history t C c _ T).1 (hs c _ T hc) h hh rfl
+  · intro hs c g T hc
+    rw [undeniable_iff_no_history]
+    intro h hh hg
+    exact hs c T h hh (hg ▸ hc)
+
+/-- **Deniable membership (instance).** Every sound presence certificate for the guarded learner
+in free order rejects `(c, g, T)` when `T` is deniable at `g`. -/
+theorem deniable_no_receipt_free {t C : ℕ}
+    (cert : Multiset (Finset α) → (α → ℕ) → Finset α → Prop)
+    (hsound : ∀ c g T, cert c g T → Undeniable t C c g T) {c : Multiset (Finset α)}
+    {g : α → ℕ} {T : Finset α} (hd : Deniable t C c g T) : ¬ cert c g T :=
+  deniable_no_receipt (fun x : Multiset (Finset α) × (α → ℕ) × Finset α =>
+      Undeniable t C x.1 x.2.1 x.2.2) (fun x => cert x.1 x.2.1 x.2.2)
+    (fun _ hx => hsound _ _ _ hx) (x := (c, g, T)) (fun hu => hu hd)
+
+/-- **A writer without a receipt.** In the curriculum `{W, {0}, {1}}` at `t = C = 1`, `W` writes in
+a lived past of the state "one dose on `W`", and every sound presence certificate rejects that
+state. -/
+theorem lived_writer_no_receipt
+    (cert : Multiset (Finset (Fin 2)) → (Fin 2 → ℕ) → Finset (Fin 2) → Prop)
+    (hsound : ∀ c g T, cert c g T → Undeniable 1 1 c g T) :
+    Lived 1 1 (rfW ::ₘ rfC0) (ind rfW) {rfW} ∧ ¬ cert (rfW ::ₘ rfC0) (ind rfW) rfW :=
+  ⟨lived_writer_deniable.1, deniable_no_receipt_free cert hsound lived_writer_deniable.2.2⟩
+
+/-! ## 7. The design theorem: verifiable deletion, deniable membership -/
+
+/-- **Verifiable deletion, deniable membership (free order).** For the guarded learner with
+`t ≤ C`, `1 ≤ C`:
+(i) *deletion is verifiable*: if a retraining without `T` has writers that avoid a port `p` of `T`,
+its final state reads 0 at `p`, and that reading certifies, for every history, that `T` is not
+written;
+(ii) *exactly when*: some order of `c.erase T` leaves a port of `T` at 0 iff some lived writer set
+of `c.erase T` avoids a port of `T`;
+(iii) the zero-port reader is exact for its position (`zero_port_exact`);
+(iv) *membership is deniable*: every sound presence certificate rejects every state at which `T`
+is deniable. -/
+theorem verifiable_deletion_deniable_membership {t C : ℕ} (htC : t ≤ C) (hC : 1 ≤ C) :
+    (∀ (c : Multiset (Finset α)) (T : Finset α) (g : α → ℕ) (S : Multiset (Finset α)) (p : α),
+      Lived t C (c.erase T) g S → p ∈ T → (∀ U ∈ S, p ∉ U) →
+        g p = 0 ∧ ∀ h : List (Finset α), (run t C 0 h).1 p = g p → T ∉ (run t C 0 h).2) ∧
+    (∀ (c : Multiset (Finset α)) (T : Finset α),
+      (∃ h : List (Finset α), (h : Multiset (Finset α)) = c.erase T ∧
+          ∃ p ∈ T, (run t C 0 h).1 p = 0) ↔
+        ∃ g S, Lived t C (c.erase T) g S ∧ ∃ p ∈ T, ∀ U ∈ S, p ∉ U) ∧
+    (∀ (T : Finset α) (r : α → ℕ), T.Nonempty → (∀ p ∈ T, r p ≤ t ∧ r p ≤ C) →
+      ((∀ h : List (Finset α), T ∈ h → (∀ p ∈ T, (run t C 0 h).1 p = r p) →
+        T ∉ (run t C 0 h).2) ↔ ∃ p ∈ T, r p = 0)) ∧
+    (∀ cert : Multiset (Finset α) → (α → ℕ) → Finset α → Prop,
+      (∀ c g T, cert c g T → Undeniable t C c g T) →
+        ∀ c g T, Deniable t C c g T → ¬ cert c g T) := by
+  refine ⟨fun c T g S p hL hpT hav => ?_, fun c T => free_deletion_iff htC c T,
+    fun T r hT hr => zero_port_exact hC hT hr,
+    fun cert hs c g T hd => deniable_no_receipt_free cert hs hd⟩
+  obtain ⟨-, -, -, h0, hcert⟩ := free_deletion_complete htC hC hL hpT hav
+  exact ⟨h0, hcert⟩
+
+/-! ## 8. Contrast: the committed order gives a presence receipt -/
+
+/-- The lessons of the contrast: `T = {0}`, `B = {1}`, `A = {0, 1}`, committed order `T, B, A`. -/
+def cxT : Finset (Fin 2) := {0}
+def cxB : Finset (Fin 2) := {1}
+def cxA : Finset (Fin 2) := {0, 1}
+def cxπ : List (Finset (Fin 2)) := [cxT, cxB, cxA]
+
+/-- **Committed order: a receipt; free order: deniable.** At `t = C = 1`, under the committed
+order `T, B, A`, `T` mattered (the replay without `T` ends elsewhere), so the replay is a sound
+receipt of committed presence (`committed_undeniable_iff`); `T` wrote. On the same public data
+`(c, g)` in free order, `T` is deniable (`A, B` reach `g`), so every sound free-order presence
+certificate rejects it. -/
+theorem committed_membership_receipt
+    (cert : Multiset (Finset (Fin 2)) → (Fin 2 → ℕ) → Finset (Fin 2) → Prop)
+    (hsound : ∀ c g T, cert c g T → Undeniable 1 1 c g T) :
+    Mattered 1 1 cxπ cxT ∧
+      (¬ ∃ h, CommittedAdmissible cxπ cxT h ∧ (run 1 1 0 h).1 = (run 1 1 0 cxπ).1) ∧
+      cxT ∈ (run 1 1 0 cxπ).2 ∧
+      Deniable 1 1 (cxπ : Multiset (Finset (Fin 2))) (run 1 1 0 cxπ).1 cxT ∧
+      ¬ cert (cxπ : Multiset (Finset (Fin 2))) (run 1 1 0 cxπ).1 cxT := by
+  have hm : Mattered 1 1 cxπ cxT := by decide
+  have hd : Deniable 1 1 (cxπ : Multiset (Finset (Fin 2))) (run 1 1 0 cxπ).1 cxT :=
+    ⟨{cxA}, [cxA, cxB], by decide, by decide⟩
+  exact ⟨hm, (committed_undeniable_iff 1 1 (by decide) cxT).2 hm, mattered_written hm, hd,
+    deniable_no_receipt_free cert hsound hd⟩
+
 end D1
+
+/-! ## 9. The one-cell network: deletion by maximal packings and strong cliques -/
+
+namespace StrongClique
+
+open M2
+open scoped List
+
+variable {α : Type} [Fintype α] [DecidableEq α]
+
+/-- **Zero-port soundness on the cell.** If a port of `T` reads 0 after any history, `T` was not
+kept (written) by the greedy learner along that history. -/
+theorem oneCell_zero_port_sound (h : List (Finset α)) {T : Finset α} {p : α} (hp : p ∈ T)
+    (h0 : h.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0) :
+    T ∉ kept ∅ h := by
+  intro hT
+  rw [oneCell_run] at h0
+  have : p ∈ W h := by rw [W_eq]; exact mem_bigU.2 ⟨T, hT, hp⟩
+  simp [HardHalf.ind, this] at h0
+
+theorem oneCell_run_zero (c : List (Finset α)) (p : α) :
+    c.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0 ↔ p ∉ W c := by
+  rw [oneCell_run]
+  by_cases h : p ∈ W c <;> simp [HardHalf.ind, h]
+
+/-- **Free deletion on the cell.** Let `c'` be the curriculum without `T` (non-empty lessons).
+If some maximal packing `P` of `c'` avoids a port `p` of `T`, some order of `c'` lived on the cell
+ends in the indicator of `⋃ P`, with `p` at 0, and that reading certifies for every history that
+`T` was not written. -/
+theorem oneCell_free_deletion_complete {c' P : List (Finset α)} (hP : MaxPacking c' P)
+    {T : Finset α} {p : α} (hpT : p ∈ T) (hp : p ∉ bigU P) :
+    ∃ c'', c'' ~ c' ∧
+      c''.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) = HardHalf.ind (bigU P) ∧
+      c''.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0 ∧
+      ∀ h : List (Finset α),
+        h.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0 → T ∉ kept ∅ h := by
+  obtain ⟨c'', hp'', hw⟩ := lived_of_maxPacking hP
+  refine ⟨c'', hp'', by rw [oneCell_run, hw], (oneCell_run_zero c'' p).2 (hw ▸ hp),
+    fun h h0 => oneCell_zero_port_sound h hpT h0⟩
+
+/-- **Characterisation by maximal packings.** Some order of `c'` (the curriculum without `T`) lived
+on the cell leaves a port of `T` at 0 iff some maximal packing of `c'` avoids a port of `T`. -/
+theorem oneCell_free_deletion_iff {c' : List (Finset α)} (hne : ∀ L ∈ c', L.Nonempty)
+    (T : Finset α) :
+    (∃ c'', c'' ~ c' ∧ ∃ p ∈ T,
+        c''.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0) ↔
+      ∃ P, MaxPacking c' P ∧ ∃ p ∈ T, p ∉ bigU P := by
+  constructor
+  · rintro ⟨c'', hp, p, hpT, h0⟩
+    obtain ⟨hP, hU⟩ := maxPacking_of_perm hne hp
+    exact ⟨_, hP, p, hpT, by rw [hU]; exact (oneCell_run_zero c'' p).1 h0⟩
+  · rintro ⟨P, hP, p, hpT, hp⟩
+    obtain ⟨c'', hp'', -, h0, -⟩ := oneCell_free_deletion_complete hP hpT hp
+    exact ⟨c'', hp'', p, hpT, h0⟩
+
+/-- **Deletion is certifiable in free order iff not every port of `T` is fixed.** Some order of
+`c'` leaves a port of `T` at 0 on the cell iff some port of `T` has a clique in `c'` that is not
+strong (`fixed_iff_strong`). If every port of `T` lies in a strong clique of `c'`, every retraining
+without `T` writes all of `T`'s ports, and the zero port cannot certify the deletion. -/
+theorem oneCell_free_deletion_iff_not_strong {c' : List (Finset α)} (hne : ∀ L ∈ c', L.Nonempty)
+    (T : Finset α) :
+    (∃ c'', c'' ~ c' ∧ ∃ p ∈ T,
+        c''.foldl (fun g L => (HardHalf.oneCell α).step g L) (fun _ => 0) p = 0) ↔
+      ∃ p ∈ T, ¬ Strong c' p := by
+  constructor
+  · rintro ⟨c'', hp, p, hpT, h0⟩
+    refine ⟨p, hpT, fun hs => (oneCell_run_zero c'' p).1 h0 ((fixed_iff_strong hne p).2 hs c'' hp)⟩
+  · rintro ⟨p, hpT, hs⟩
+    rw [← fixed_iff_strong hne p] at hs
+    simp only [Fixed, not_forall] at hs
+    obtain ⟨c'', hp, hw⟩ := hs
+    exact ⟨c'', hp, p, hpT, (oneCell_run_zero c'' p).2 hw⟩
+
+end StrongClique
