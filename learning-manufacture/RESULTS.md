@@ -1074,7 +1074,7 @@ Every cheat found is verified by exact simulation.
 
 **Limits.** Heuristic cheaters: "not found" is not impossibility (in the stronger search, 494 certified writers have no second-door verdict). Single-door lessons are unrestricted; restricting them to the training examples would only make cheating harder.
 
-## Private data: the zero-port check (Lean, `lean/OwnerCheck.lean`; checked, `dichotomy/order-collapse/check_owner.py`, `natural/door.py`, `natural/committed.py`, `natural/private_check.py`)
+## Private data: the zero-port check (Lean, `lean/OwnerCheck.lean`, `lean/ZeroPort.lean`; checked, `dichotomy/order-collapse/check_owner.py`, `natural/door.py`, `natural/committed.py`, `natural/private_check.py`)
 
 **Question.** Can anyone verify that a body has unlearned a lesson T? Natural learner of `natural/`: one guarded cell, threshold 1, cap 1, keys = c·n random 3-sets on n ports, one epoch.
 
@@ -1092,8 +1092,21 @@ Every cheat found is verified by exact simulation.
   - `not_written_of_zero`: if a port of T reads 0, T was never written, whatever the order, the other lessons or the continuation;
   - `mrun_not_written_of_zero`: the same when the life mixes lessons with direct writes that only raise gains (a second door that cannot lower a gain);
   - `tag_iff`: with a tag port carried by T only, the tag is nonzero iff T was written.
+- **Completeness** (Lean, `ZeroPort.lean`; every threshold t, cap C ≥ 1, T nonempty, every curriculum that contains T possible):
+  - `run_le_threshold`, `run_le_cap`: a port never exceeds min(t, C);
+  - `zero_port_complete`: if every port of T reads a value in [1, min(t, C)], the history "T, then singletons on its ports" contains T, writes T and produces exactly these readings on the ports of T;
+  - `zero_port_exact`: hence, reading only the ports of T, "T certainly not written" holds iff some port of T reads 0. The check is complete for this position, not only sound.
+- **Signed learners: split counters** (Lean, `ZeroPort.lean`; labels ±1, binary features, each update adds a fixed vector ±η·1_x):
+  - `hrun_counters`, `prun_counters`: hinge SGD (batch size 1, every learning rate) and the perceptron (every threshold) have weights w = η(P − N) and w = P − N, where P sums the positive-label updates and N the negative-label updates;
+  - `crun_mono`: in a life of minibatches with any guard (any function of the counters, hence of the weights), mixed with direct writes that only raise counters, P and N never decrease;
+  - `counter_zero_port`: if some feature of x reads 0 in the counter of x's label, x never updated, for every order, batching and continuation (`counter_zero_port_prefix`: a zero read later excludes every earlier update);
+  - `hinge_weight_zero_unsound`, `perceptron_weight_zero_unsound`: the same test on w is unsound. With one feature, a positive then a negative example both update and leave w = 0, while P = N = 1.
+- **Single pass over a committed order** (Lean, `ZeroPort.lean`; any guard, any batching, weights in any commutative ring):
+  - `single_pass_nodup`, `run_single_pass_nodup`: if each example is presented at most once, it updates 0 or 1 times;
+  - `single_pass_weights`: the final weights are the initial weights plus the sum of the update vectors over a set of presented examples;
+  - `committed_forgery_subset`: an honest epoch in which e updates and a forged epoch that never presents e, ending at the same weights, give two sets S ∋ e and S′ ∌ e with ∑_{i∈S} u_i = ∑_{i∈S′} u_i. Under a committed order, deciding whether a forgery exists is a 0/1 subset question.
 - **Check** (`check_owner.py`): 20,000 random lives (half with direct upward writes), 14,760 zero-port cases, 0 violations of any statement.
-- **Completeness** (`private_check.py`; about 13,000 lived lessons): after an honest unlearning in the committed order, the check concludes for 66 to 84 % of lessons. With one private tag port per lesson, it concludes for 100 %.
+- **How often it concludes** (`private_check.py`; about 13,000 lived lessons): after an honest unlearning in the committed order, the check concludes for 66 to 84 % of lessons. With one private tag port per lesson, it concludes for 100 %.
 
 **Reading.**
 - The check needs neither the data nor the order, no key and no proof system; three bits are read. Irreversibility makes it sound: a gain never returns to 0.
@@ -1103,7 +1116,7 @@ Every cheat found is verified by exact simulation.
 - That the body is the state of a retraining without T: that needs the data, or a proof.
 - A modified copy of T (a port removed, or the tag stripped) escapes the check. This limit is shared by every approach in which the provider encodes the data.
 - The check concerns the body in hand.
-- Scope: the check rests on gains that never decrease. It holds for guarded learners and for the perceptron on positive examples, not for SGD with negative examples, whose weights can fall back to 0.
+- Scope: the check rests on records that never decrease. It holds for guarded learners and for the perceptron on positive examples. For hinge SGD and the perceptron with negative examples it holds on the split counters (P, N), not on the weights w = η(P − N), which can fall back to 0 after updates (`hinge_weight_zero_unsound`). Irreversibility is a property of the stored representation, not of the learning rule.
 - Novelty: "an intact fuse proves no write" is known in hardware, and backdoor- or canary-based verification of unlearning (Sommer et al., PETS 2022) is known in machine learning, with probabilistic guarantees. The exact, proved check for guarded learners was not found in the sources searched.
 
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)

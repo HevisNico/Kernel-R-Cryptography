@@ -16,7 +16,7 @@ This page holds the detail behind the [README](../README.md): every claim with i
 | Perceptron and hinge SGD are guarded learners; exact feasibility without an example is NP-complete | batch size 1, minibatches, bias, Pegasos (`HingeSGD.lean`, `MinibatchSGD.lean`, `BiasSGD.lean`, `Pegasos.lean`) | brute force | smooth losses, deep networks, Adam |
 | A forgery gives a short nonzero vector of the update lattice (SIS) | any ring, fixed point included (`forgery_gives_short_kernel_vector`) | real update lattices are far from uniform (kill test fired) | a hardness guarantee for real training |
 | Exact audits on real data have three regimes, with the edge near one feature per update | | three text datasets, three seeds; first-moment prediction | proofs for the undecided band |
-| A zero port proves a lesson was never written | every threshold, with direct upward writes (`OwnerCheck.lean`) | 20,000 random lives | learners whose weights can decrease |
+| A zero port proves a lesson was never written, and is the only proof from those reads | every threshold, with direct upward writes; complete for the position that reads only the ports; signed SGD and perceptron on split counters (`OwnerCheck.lean`, `ZeroPort.lean`) | 20,000 random lives | weights w = P − N, where the test is unsound |
 | The native cell realises the discrete system (bridges M1–M5) | ±0.3 % box; M5 for lives of the honest shape, timing certificate proved for the race, `U'`, `U` and detector cells (`netCertB_of_upper`) | bridges hold to ±7.76 % in simulation; the rest of the certificate passes on 352 lives | tree nodes and readouts in Lean; wide boxes in Lean |
 | An interface admits only honest-shape histories | discrete model, atomic cells (`iface_post_or_fail`, `iface_keys_iff_preimage`) | | an interface built from native cells; its timed version |
 | Certificates of non-forgeability are large | resolution exp(Ω(n)); tree-like Res(⊕) 2^Ω(n); polynomial calculus degree Ω(n); DAG-like Res(⊕) assuming Pang's relation | parity-aware solvers exponential on MAJ5∘XOR₃ | Pang's relation in Lean |
@@ -73,7 +73,15 @@ The weights are a subset sum of the data, so an audit is a multidimensional subs
 
 ### 6. The zero-port check
 
-Reading the ports of a lesson suffices. If one reads 0, the lesson was never written, whatever the order, the other lessons or the continuation, and even if direct writes that only raise gains were mixed in (`not_written_of_zero`, `mrun_not_written_of_zero`). With a tag port carried only by that lesson, the tag is nonzero iff the lesson was written (`tag_iff`). The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It rests on irreversibility: it holds for learners whose gains never decrease, not for SGD with negative examples. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
+Reading the ports of a lesson suffices. If one reads 0, the lesson was never written, whatever the order, the other lessons or the continuation, and even if direct writes that only raise gains were mixed in (`not_written_of_zero`, `mrun_not_written_of_zero`). With a tag port carried only by that lesson, the tag is nonzero iff the lesson was written (`tag_iff`).
+
+**Complete for what it reads.** Reading only the ports of a lesson T, with every curriculum that contains T possible, "T certainly not written" holds exactly when some port of T reads 0, for every threshold t and cap C ≥ 1 (`zero_port_exact`). Ports never exceed min(t, C) (`run_le_threshold`), and any readings in [1, min(t, C)] on the ports of T are produced by a history that writes T (`zero_port_complete`). No other conclusion about absence can be drawn from these reads.
+
+**Signed learners.** Hinge SGD and the perceptron with labels ±1 and binary features have weights w = η(P − N), where P sums the positive-label updates and N the negative-label ones (`hrun_counters`, `prun_counters`). Stored as split counters, both never decrease (`crun_mono`), and a feature of x that reads 0 in the counter of x's label proves that x never updated, for any guard, batching, order, continuation and direct upward writes (`counter_zero_port`). On w itself the same test is unsound: a positive then a negative example on one feature both update and leave w = 0 (`hinge_weight_zero_unsound`, `perceptron_weight_zero_unsound`). Irreversibility is a choice of representation.
+
+**Single pass.** In one epoch over a committed order, each example updates 0 or 1 times, whatever the guard (`single_pass_nodup`), the weights are a subset sum of the update vectors (`single_pass_weights`), and a forgery is a 0/1 subset relation: two sets S ∋ e and S′ ∌ e with equal sums of update vectors (`committed_forgery_subset`).
+
+The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
 
 ### 7. Down to kernel-R's native cell
 
@@ -114,6 +122,6 @@ Reading the ports of a lesson suffices. If one reads 0, the lesson was never wri
 - **Worst case.** The NP-completeness instances are reached by honest runs. On average, forging is equivalent to inverting a one-way function.
 - **SIS.** The reduction is proved; the uniformity it would need was tested and fails.
 - **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
-- **Zero-port check.** It holds for gains that never decrease, and certifies the lesson as presented.
+- **Zero-port check.** It holds for records that never decrease (gains, or the split counters of signed SGD, not its weights), and certifies the lesson as presented.
 - **Physical cell.** kernel-R's native cell model; M5 covers lives of the honest shape; the interface is proved in the discrete model.
 
