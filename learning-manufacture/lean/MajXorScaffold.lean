@@ -14,8 +14,8 @@ import LemmaGScaffold
   `(448K⁴ + 2184MΛ)/n` fraction of the 15-wirings have, for every `y`, every Res(⊕) refutation of
   the extended CNF of size `≥ exp(⌊n/(1092MΛ)⌋²/(2048(n+5m)))`, i.e. `exp(Ω(n))` for `m = O(n)`.
 
-The only unproved ingredient is `PCLower.PangDegreeSize` (Pang, arXiv 2610.00837, Thm 1.1 with
-`p = 2`, `r = 1`), stated as a named `Prop` in `LemmaGScaffold`.
+The hypothesis `PCLower.PangDegreeSize` (Pang, arXiv 2610.00837, Thm 1.1 with `p = 2`, `r = 1`)
+is proved in `PangBridge.lean`, which also states the unconditional versions.
 -/
 
 set_option linter.unusedSectionVars false

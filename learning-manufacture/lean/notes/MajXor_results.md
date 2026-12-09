@@ -15,7 +15,7 @@ Build: `lake build` in `learning-manufacture/lean`.
 | `PCSubst.lean` | Generic PC toolkit: Boolean completeness, local completeness, substitution |
 | `MajXorPC.lean` | 2-stifling, Lemma G at k = 5r, and the transfer to the extended CNF |
 | `MajXorRandom.lean` | First-moment expansion and occurrence bounds at arity 15, and the random-wiring theorem |
-| `MajXorScaffold.lean` | Res(⊕) corollaries, conditional on `PangDegreeSize` |
+| `MajXorScaffold.lean` | Res(⊕) corollaries from `PangDegreeSize` (proved in `PangBridge.lean`) |
 
 ## 1. Predicate, extended CSP, learner (`MajXor.lean`)
 
@@ -96,12 +96,12 @@ The first-moment machinery was redone at arity 15, as concrete copies of the k =
 
 **Corollary: `ext_pc_hardness_random`.** The same holds for `majXor 3`, together with every char-2 refutation of the learner's extended CNF.
 
-## 3. Res(⊕) (`MajXorScaffold.lean`, conditional on `PangDegreeSize`)
+## 3. Res(⊕) (`MajXorScaffold.lean` from `PangDegreeSize`; unconditional in `PangBridge.lean`)
 
 - `extCNF_width`: the extended CNF has width ≤ 5.
 - `resLin_certifies_no_mxkey`: a Res(⊕) refutation of `extCNF r S y` certifies that the learner has no lived key for y.
 - `resLin_ext_expanding`: fixed wiring, with the hypotheses of `majXor3_pc_degree` and 40 ≤ D₀ ≤ s/(1092 d₀). Every Res(⊕) refutation of the extended CNF has size ≥ exp(D₀²/(2048(n+5m))).
-- **`resLin_ext_random`**: assume m ≤ Δn and n ≥ 43680MΛ. Then all but a (448K⁴ + 2184MΛ)/n fraction of the wirings satisfy: for every y, every Res(⊕) refutation of the extended CNF has size **≥ exp(⌊n/(1092MΛ)⌋² / (2048(n + 5m)))**. For m = O(n) this is exp(Ω(n)).
+- **`resLin_ext_random`**: assume m ≤ Δn and n ≥ 43680MΛ. Then all but a (448K⁴ + 2184MΛ)/n fraction of the wirings satisfy: for every y, every Res(⊕) refutation of the extended CNF has size **≥ exp(⌊n/(1092MΛ)⌋² / (2048(n + 5m)))**. For m = O(n) this is exp(Ω(n)). Unconditional: `resLin_ext_random_unconditional` and `resLin_ext_expanding_unconditional` (`PangBridge.lean`).
 
 ## Constants
 
@@ -118,11 +118,11 @@ These are astronomically worse than the k = 5 constants, through e^{4(k+1)}. As 
 
 ## What remains
 
-1. **`PangDegreeSize`** (Pang, preprint) is still the only unproved step in the Res(⊕) corollaries. The PC results do not depend on it.
+1. **`PangDegreeSize`** is proved (`pangDegreeSize_holds`, from Ahmed's Lean proof of Pang's theorem; the paper is a preprint). The PC results do not depend on it.
 2. **Scope of the random version.** It is formalised only for arity 15 (r = 3), by copying the k = 5 first-moment proofs. A parametric-k version was not written. The deterministic statements, the gadget and the transfer all hold for every r with 1 ≤ r ≤ 4.
 3. **The general-field transfer loses a factor r.** The substitution then has degree r. In characteristic 2 there is no loss beyond max(D, 5r), and characteristic 2 is what Pang needs.
 4. **Not addressed:**
    - the history encoding (as for Lemma G);
    - better constants;
    - the noisy-quadratic structure of MAJ5 (majxor/results.md §0).
-5. No named Props were added beyond the existing `PangDegreeSize`. Everything else listed above is proved.
+5. No named Props were added. Everything listed above is proved.
