@@ -23,9 +23,13 @@ This module completes the dichotomy of `General` for an **arbitrary** determinis
   encoder `enc` (inputs to histories) and an extractor `ex` (histories to inputs) such that
   `enc x` is an admissible history reaching `pub (C x)`, `ex (enc x) = x`, and **every**
   admissible history reaching `pub y` is mapped by `ex` to a preimage of `y`.
-* `OWFComplete T`: every Boolean circuit (`HardHalf.Circuit`) has an embedding into some
-  `6`-local wiring of copies of `T` prepared at a reachable state, with the curriculum
-  "every composite lesson once" as the admissibility condition.
+* `CircuitComplete T` (historical alias `OWFComplete T`): every Boolean circuit
+  (`HardHalf.Circuit`) has an embedding into some `6`-local wiring of copies of `T` prepared at
+  a reachable state, with the curriculum "every composite lesson once" as the admissibility
+  condition. No running-time condition is imposed on the maps of an embedding: the predicate is
+  combinatorial. The compiler's maps are explicit and of linear size (`Oracle.compiler_size`);
+  their polynomial running time, hence the equivalence with one-way functions in the
+  cryptographic sense, is argued on paper, not proved in Lean.
 
 ## Main results
 
@@ -39,17 +43,17 @@ This module completes the dichotomy of `General` for an **arbitrary** determinis
   (`circuitEmbedding`).
 * `Race.moves`, `owfComplete_of_race`: a race gives a moving lesson, hence universality.
   `counter_no_race_but_owfComplete`: the converse fails (a one-lesson counter has no race and
-  is OWF-complete); under composition with enabling conditions the race is produced by the
+  is circuit-complete); under composition with enabling conditions the race is produced by the
   composite itself (`Embedding.not_commuteOn`).
 * `not_owfComplete_of_frozen`, `owfComplete_iff_moves`: the moving-lesson hypothesis is
   necessary. If every lesson fixes every reachable state, every composite is constant and only
   constant circuits embed. So `OWFComplete T ↔ ∃ reachable s, ∃ a, T.step s a ≠ s`.
 * `netRace`, `net_owfComplete`: the guarded `Net` (one cell of `HardHalf.oneCell`) has a race,
-  hence is OWF-complete; `goldEmbedding`: the native per-circuit networks of `HardHalf` are
+  hence is circuit-complete; `goldEmbedding`: the native per-circuit networks of `HardHalf` are
   embeddings in the sense of this module (interface admissibility).
 * `dichotomy_all_systems`: for every system and curriculum, (A) commutation on reachable states
   gives predictability and makes every admissible order a path; (B) a race (with composition)
-  gives OWF-completeness with both transfer inequalities; (C) without any moving lesson, no
+  gives circuit-completeness with both transfer inequalities; (C) without any moving lesson, no
   non-constant circuit embeds.
 
 ## How the compiler works
@@ -206,12 +210,24 @@ theorem not_commuteOn {K : Multiset α} (E : Embedding T (Admissible K) C) {x x'
 
 end Embedding
 
-/-- **OWF-completeness.** Every circuit embeds into some `6`-local wiring of copies of `T`
-prepared at a reachable state, with the curriculum "every composite lesson once". -/
-def OWFComplete (T : System σ α) : Prop :=
+/-- **Circuit-completeness.** Every circuit embeds into some `6`-local wiring of copies of `T`
+prepared at a reachable state, with the curriculum "every composite lesson once".
+
+Scope: the maps `enc`, `dec`, `ex`, `pub` of an `Embedding` carry no efficiency condition. The
+predicate states only that every circuit embeds, with histories corresponding exactly to
+preimages and both counting inequalities (`Embedding.transfer`, `Embedding.converse_transfer`).
+The maps of the universal compiler are explicit and of linear size (`Oracle.compiler_size`);
+their polynomial running time, hence the equivalence with one-way functions in the
+cryptographic sense, is argued on paper, not proved in Lean. -/
+def CircuitComplete (T : System σ α) : Prop :=
   ∀ (n G m : ℕ) (C : Circuit n G m), ∃ s₀, T.Reach Set.univ s₀ ∧
     ∃ (ι Λ : Type) (_ : DecidableEq ι) (_ : Fintype Λ) (W : Wiring σ α ι Λ), W.Local 6 ∧
       Nonempty (Embedding (W.sys T s₀) (Admissible (univ : Finset Λ).val) C)
+
+/-- Historical name of `CircuitComplete`, kept so that existing statements are unchanged. It
+asserts exact circuit embeddings, not cryptographic one-wayness: running time is not part of
+the definition (see `CircuitComplete`). -/
+abbrev OWFComplete (T : System σ α) : Prop := CircuitComplete T
 
 /-! ## The compiler -/
 
@@ -847,7 +863,7 @@ end Compiler
 
 /-! ## Universality and its converse -/
 
-/-- **Universality.** A reachable state moved by some lesson makes `T` OWF-complete: every
+/-- **Universality.** A reachable state moved by some lesson makes `T` circuit-complete: every
 circuit embeds into a `6`-local wiring of copies of `T` (`circuitEmbedding`). -/
 theorem owfComplete_of_moves (h : ∃ s, T.Reach Set.univ s ∧ ∃ a, T.step s a ≠ s) :
     OWFComplete T := by
@@ -907,7 +923,7 @@ theorem idCircuit_eval (x : Fin 1 → Bool) : idCircuit.eval x 0 = x 0 := by
   rw [Circuit.wire]
   simp
 
-/-- **Necessity.** A frozen system is not OWF-complete: no composite embeds the identity
+/-- **Necessity.** A frozen system is not circuit-complete: no composite embeds the identity
 circuit. -/
 theorem not_owfComplete_of_frozen (fz : Frozen T) : ¬ OWFComplete T := by
   intro H
@@ -916,7 +932,7 @@ theorem not_owfComplete_of_frozen (fz : Frozen T) : ¬ OWFComplete T := by
   rw [idCircuit_eval, idCircuit_eval] at this
   exact Bool.noConfusion this
 
-/-- **Characterisation.** `T` is OWF-complete iff some lesson moves some reachable state. -/
+/-- **Characterisation.** `T` is circuit-complete iff some lesson moves some reachable state. -/
 theorem owfComplete_iff_moves :
     OWFComplete T ↔ ∃ s, T.Reach Set.univ s ∧ ∃ a, T.step s a ≠ s := by
   refine ⟨fun H => ?_, owfComplete_of_moves⟩
@@ -998,7 +1014,7 @@ def netRace : Race (NetBridge.sys (oneCell (Fin 3))) where
     rw [z, e0, keep l hl]
     simp [ind]
 
-/-- The guarded network is OWF-complete (through `netRace`). -/
+/-- The guarded network is circuit-complete (through `netRace`). -/
 theorem net_owfComplete : OWFComplete (NetBridge.sys (oneCell (Fin 3))) :=
   owfComplete_of_race netRace
 
@@ -1095,13 +1111,13 @@ end Embedding
 and every admissible order is a path to the final of every admissible order: there is no
 secret past.
 
-(B) If `T` has a race, then (with composition) `T` is OWF-complete: for every circuit `C` there
+(B) If `T` has a race, then (with composition) `T` is circuit-complete: for every circuit `C` there
 is a `6`-local wiring of copies of `T`, prepared at a reachable state, and an embedding of `C`
 into it with the curriculum "every composite lesson once"; keys for `pub y` correspond exactly to
 preimages of `y`, both transfer inequalities hold, and when `C` is not constant the composite
 has a non-commuting pair at a reachable state.
 
-(C) If no lesson moves a reachable state, `T` is not OWF-complete. -/
+(C) If no lesson moves a reachable state, `T` is not circuit-complete. -/
 theorem dichotomy_all_systems (T : System σ α) (K : Multiset α) :
     (T.CommuteOn {x | x ∈ K} →
       T.Predictable K ∧ ∀ h h', Admissible K h → Admissible K h' → h' ∈ T.Paths K (T.run h)) ∧
@@ -1133,16 +1149,18 @@ theorem dichotomy_net (K : Multiset (OrderNecessity.Lesson (Fin 3))) :
 /-! ## Scaffold: what is not proved here (comments only; nothing below is claimed)
 
 * **S1 (resource bounds).** The wiring `C.wiring s a` has `2 (n + G) + 2 m` copies and every
-  enabling condition reads at most `6` copies; the encoder writes each rail once and the
-  extractor replays the flag run once. That these maps run in time polynomial in the size of
-  `C` is evident from the definitions but is not stated as a complexity-theoretic theorem.
+  enabling condition reads at most `6` copies (proved: `Oracle.compiler_size`); the encoder
+  writes each rail once and the extractor replays the flag run once. That these maps run in
+  time polynomial in the size of `C` is argued on paper, not stated or proved in Lean; the
+  equivalence of average-case recovery with one-way functions in the cryptographic sense rests
+  on it.
 * **S2 (preparation phase).** Copies are prepared at a reachable state `s₀` (`Wiring.sys` starts
   every copy at `s₀`). Reaching `s₀` from `T.init` by a guarded setup phase inside the composite
   is not formalised; when `s₀ = T.init` (as in `netRace`) nothing is needed.
 * **S3 (single native network).** The composite of copies of the one-cell network is a guarded
   product, not itself proved to be one `OrderNecessity.Net`. The native statement is
   `goldEmbedding` (one network per circuit, from `HardHalf`).
-* **S4 (hardness).** OWF-completeness is a reduction (both transfer inequalities). Whether any
+* **S4 (hardness).** Circuit-completeness is a reduction (both transfer inequalities). Whether any
   circuit family is hard to invert is an assumption, not a theorem. -/
 
 end Universal

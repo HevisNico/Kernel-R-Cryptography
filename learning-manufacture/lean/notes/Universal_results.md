@@ -17,7 +17,7 @@ For an arbitrary deterministic system `T : General.System σ α`:
 * **The hypothesis is necessary.** If no lesson moves any reachable state, no composition of
   `T` embeds a non-constant circuit. So, for composition as defined here,
   `OWFComplete T ↔ ∃ reachable s, ∃ a, T.step s a ≠ s`.
-* **A race is not necessary.** A one-lesson counter has no race and is OWF-complete. The race
+* **A race is not necessary.** A one-lesson counter has no race and is circuit-complete. The race
   that hiding needs (`General.secret_needs_noncommuting`) is created by the enabling conditions
   of the composite. This is proved: an embedding of a non-constant circuit forces a
   non-commuting pair in the composite.
@@ -54,11 +54,16 @@ These combine with `General` into `dichotomy_all_systems`.
   * `∀ h y, adm h → run h = pub y → C.eval (ex h) = y`.
 
   `Key y h := adm h ∧ run h = pub y`.
-* **OWF-completeness** (`OWFComplete T`): for every `n G m` and `C : Circuit n G m`, there are
+* **Circuit-completeness** (`CircuitComplete T`; historical alias `OWFComplete T`): for every `n G m` and `C : Circuit n G m`, there are
   a reachable `s₀`, types `ι Λ` (with `DecidableEq ι` and `Fintype Λ`) and `W : Wiring σ α ι Λ`
   such that `W.Local 6` holds and `Nonempty (Embedding (W.sys T s₀) (Admissible univ.val) C)`.
   The admissible histories are the enumerations of the curriculum "every composite lesson
   once", which is `General.System.Admissible`.
+  No running-time condition is imposed on `enc`, `dec`, `ex`, `pub`: the predicate says only
+  that every circuit embeds, with histories ↔ preimages and both counting inequalities. The
+  compiler's maps are explicit and of linear size (`Oracle.compiler_size`); their polynomial
+  running time, hence the equivalence with one-way functions in the cryptographic sense, is
+  argued on paper, not proved in Lean.
 * `Frozen T := ∀ s, Reach univ s → ∀ a, step s a = s`.
 
 ## Statements proved
@@ -126,7 +131,7 @@ These combine with `General` into `dichotomy_all_systems`.
 * `netRace : Race (NetBridge.sys (oneCell (Fin 3)))`: one cell (threshold 1, cap 1), with
   `s = 0`, `a = {0, 2}`, `b = {1, 2}` and `obs g = (g 0 = 1)`. The first lesson writes its
   ports, and the shared port 2 blocks the other lesson forever.
-* `net_owfComplete`: the guarded net is OWF-complete.
+* `net_owfComplete`: the guarded net is circuit-complete.
 * `goldEmbedding C h2`: for every circuit with `2 ≤ n + G` wires, the native network
   `GoldLocal.net C.chkP (C.chkS h2)` of `HardHalf` is an `Embedding` with:
   * admissibility "interface condition and `E` presented";
@@ -153,7 +158,7 @@ These combine with `General` into `dichotomy_all_systems`.
   universality needs only a moving lesson, and this is exactly necessary
   (`owfComplete_iff_moves`). The competition that `General` shows to be necessary for a secret
   past is supplied by the enabling conditions of the composite (`Embedding.not_commuteOn`), not
-  by the base system. A statement "race + composition ⇒ OWF-complete" is therefore true
+  by the base system. A statement "race + composition ⇒ circuit-complete" is therefore true
   (`owfComplete_of_race`), but its race hypothesis can be weakened to a moving lesson and no
   further.
 * **Forgetting comes from the order of writes.** Each wire is held on two rails. Once both
@@ -161,12 +166,12 @@ These combine with `General` into `dichotomy_all_systems`.
   is required of the base system.
 * **What is not formalised** (scaffold at the end of `Universal.lean`):
   * **S1, resource bounds.** The wiring has `2(n+G) + 2m` copies, and each enabling condition
-    reads at most 6 copies. Polynomial time for `enc`, `ex` and the wiring is not stated as a
-    theorem.
+    reads at most 6 copies (`Oracle.compiler_size`). Polynomial time for `enc`, `ex` and the
+    wiring is argued on paper, not stated or proved in Lean.
   * **S2, preparation.** Copies start at a reachable `s₀`. A guarded setup phase from
     `T.init` is not formalised; it is not needed when `s₀ = T.init`, as in `netRace`.
   * **S3, single network.** The composite of network copies is a guarded product. It is not
     proved to be a single `OrderNecessity.Net`. The native one-network statement is
     `goldEmbedding`.
-  * **S4, hardness.** OWF-completeness is a reduction. That some circuit family is hard to
+  * **S4, hardness.** Circuit-completeness is a reduction. That some circuit family is hard to
     invert remains an assumption.

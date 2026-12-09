@@ -12,6 +12,8 @@ Results are tagged:
 | **checked** | exhaustive or measured |
 | **conjecture** | open |
 
+Lean statements are combinatorial. For a reduction, Lean proves its correctness; membership in NP and polynomial running time are standard and argued on paper. For the one-way-function equivalence, Lean proves an exact embedding of every circuit with explicit maps of linear size (`compiler_size`); the polynomial running time of those maps, hence the equivalence in the cryptographic sense, is argued on paper.
+
 ## The model in one paragraph
 
 - A DAG of cells. Each port carries an integer gain in [0, C].
@@ -27,7 +29,7 @@ Results are tagged:
 - A genuine copy can be written only by learning, i.e. by living a history. That is the write-integrity seal, discussed below.
 - Cloning therefore means finding a lived history that reaches a public target state: the *inverse problem of learning*.
 
-**1. The inverse problem is NP-complete** (checked, with a paper proof).
+**1. The inverse problem is NP-complete** (Lean for the reduction: `oneCell_lived_iff_exactCover`, `lived_iff_exactCover`; checked; NP membership on paper).
 - At one cell with t = 1, a lesson writes iff all its ports are 0, so the written lessons are pairwise disjoint.
 - The all-ones state is reachable iff the 3-set curriculum has an exact cover (X3C).
 - Check: 6,000 random instances, 0 disagreements (`hardness/x3c.py`).
@@ -46,7 +48,7 @@ Results are tagged:
 - Axioms used: `propext`, `Classical.choice`, `Quot.sound`.
 - Exhaustive Python check (`goldreich/`): n = 6–8, m = 2–4, 0 spurious finals, 0 mismatches.
 - Consequence: finding a lived history that reaches the public state is as hard as inverting Goldreich's function. By Applebaum–Ishai–Kushilevitz, this extends to one-way functions computable in ⊕L/poly (which include factoring, discrete log and LWE), not to every one-way function; for every one-way function, see the circuit-compiled learner in `lean/HardHalf.lean`. The converse is trivial: average-case hard manufacture is a one-way function.
-- So, given write-integrity, **objects unclonable under full read access exist iff one-way functions exist**, and learning matter realises them.
+- So, given write-integrity, **objects unclonable under full read access exist iff one-way functions exist**, and learning matter realises them. The counting transfers are in Lean; the polynomial running time of the maps is argued on paper.
 - Prior-art search (author's audit): certificates of authenticity and physical one-way functions rest on physical randomness. No computational "hardness of manufacture" through a learning write channel was found.
 
 **3. Average-case hardness of planted X3C** (checked; `hardness/`, `quietness/`).
@@ -235,7 +237,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **maj5 and the one-way side.** maj5 correlates with its inputs, which weakens it as a one-way predicate. Joining a forcing part to a resilient part is the next step.
 - **Next.** Regular and DAG-like Res(⊕).
 
-## The dichotomy relativizes; the compiler has linear size (Lean, `lean/Oracle.lean`)
+## The dichotomy holds with oracles; the compiler has linear size (Lean, `lean/Oracle.lean`)
 
 **Proved** (no `sorry`, standard axioms only).
 - `dichotomy_relativizes`: for every system whose step may query any oracle (`List Bool → Bool`), adaptively, `owfComplete_iff_moves`, `dichotomy_all_systems` and `secret_needs_noncommuting` hold verbatim. `dichotomy_relativizes_oneQuery` covers the single-query form.
@@ -243,11 +245,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - `flip_side_depends_on_oracle`: an oracle can decide which side of the dichotomy a system falls on, but never breaks the dichotomy.
 - `compiler_size`: the universal compiler uses 2(n+G)+2m copies, total wiring at most 6·(2(n+G)+2m), and admissible histories of exactly 2(n+G)+2m lessons. All three are linear in the circuit size.
 
-**Consequence.** By Baker–Gill–Solovay, any separation argument built on these theorems must add an ingredient that fails relative to some oracle. Candidates in this development:
-- the native cell's dynamics (guard counts, monotone gains, bounded writes);
-- the history ring used combinatorially;
-- the resilience and girth of MAJ5∘XOR₃;
-- proof lengths for fixed formulas.
+**Scope.** The content is combinatorial: the dichotomy and the circuit embeddings hold for oracle-augmented systems. No statement involves running time or a complexity class, so there is no Baker–Gill–Solovay-type consequence and no constraint on separations of complexity classes. `compiler_size` bounds sizes, not running times.
 
 ## Bridge M5: b carried across lessons; the key equivalence on the real device for lives of the honest shape (Lean + simulation, `lean-native/M5/`)
 
@@ -328,7 +326,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 ## Bridge M2: the native cell realises a discrete lesson system, and the dichotomy applies to it (Lean, `lean-native/NativeLesson*.lean`)
 
-**Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is OWF-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
+**Claim.** If lessons are spaced, kernel-R's native cell executes, lesson by lesson, a discrete system of whole doses with certified cap counts. That system satisfies the dichotomy: without competition the final gains are given by a formula of the curriculum, and with a moving lesson the system is circuit-complete. This holds for every device in the ±0.3 % box, and for any device with a 1/8000 margin around its own firing level.
 
 **Proved in Lean** (no `sorry`; the 39 main theorems use only the standard axioms).
 - `native_lesson_step`, `native_lesson_run` and their uniqueness versions: the step-for-step realisation, with b unchanged along any spaced lesson sequence.
@@ -345,10 +343,10 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 ## Universality for every deterministic system (Lean: `lean/Universal.lean`)
 
-**Claim.** Take any deterministic system and compose copies of it, where a lesson may depend on a bounded number of other copies. Such compositions can carry every Boolean circuit, and so every one-way function, **if and only if** some lesson moves some reachable state.
+**Claim.** Take any deterministic system and compose copies of it, where a lesson may depend on a bounded number of other copies. Such compositions can carry every Boolean circuit exactly **if and only if** some lesson moves some reachable state. With the polynomial running time of the maps, argued on paper, they then carry every one-way function.
 
 **Proved in Lean.**
-- `owfComplete_iff_moves`: `OWFComplete T ↔ ∃ reachable s, ∃ a, T.step s a ≠ s`. The compiler `circuitEmbedding` is 6-local. Each copy serves as a write-once flag, and each wire is carried on two rails.
+- `owfComplete_iff_moves`: `OWFComplete T ↔ ∃ reachable s, ∃ a, T.step s a ≠ s`, where `OWFComplete` is the historical alias of `CircuitComplete`: it imposes no running-time condition on the maps. The compiler `circuitEmbedding` is 6-local. Each copy serves as a write-once flag, and each wire is carried on two rails.
 - `Embedding.paths_iff_preimage`, `Embedding.transfer`, `Embedding.converse_transfer`: in a compiled system, the admissible histories reaching the public state of y correspond exactly to the preimages of y. Both counting inequalities hold for every adversary.
 - `owfComplete_of_race`: a race (the first of two lessons decides a recorded bit) suffices. `counter_no_race_but_owfComplete` shows a race is not necessary: composition itself creates the non-commuting pair (`Embedding.not_commuteOn`).
 - `not_owfComplete_of_frozen`: a system in which no lesson moves any reachable state embeds only constant circuits.
@@ -360,10 +358,10 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - `Audit.lean` checks 1938 declarations of the package (including `Universal`) and finds only the standard axioms.
 
 **Scope** (details in `lean/notes/Universal_results.md`).
-- **Resource bounds.** The maps are polynomial-time by construction, with 2(n+G)+2m copies, but this is not stated as a complexity theorem.
+- **Resource bounds.** The maps are explicit and of linear size, with 2(n+G)+2m copies (`compiler_size`). Their polynomial running time, hence the equivalence with one-way functions in the cryptographic sense, is argued on paper, not proved in Lean.
 - **Starting state.** Copies start at a reachable state. A setup phase from the initial state is not formalised; it is not needed when that state is the initial one, as in `netRace`.
 - **One network.** A composite of network copies is not proved to be a single `OrderNecessity.Net`. The single-network statement is `goldEmbedding`.
-- **Hardness.** OWF-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
+- **Hardness.** Circuit-completeness is a reduction. That some circuit family is hard to invert remains the one-way-function assumption.
 
 ## MAJ5∘XOR₃: one predicate for both the proof bounds and one-way resilience (Lean: `lean/MajXor*.lean`, `lean/PCSubst.lean`; checked: `hardness/majxor/`)
 
@@ -398,7 +396,7 @@ The known sub-n² tools act only from m ≳ n^1.5.
 
 ## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
 
-**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Cor. 1.3; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
 
 **In Lean.**
 - `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.

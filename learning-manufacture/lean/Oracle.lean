@@ -17,14 +17,16 @@ with Goldreich predicate `P`, generic in `P`; it holds verbatim for the oracle p
 oracle system (`dichotomy_relativizes`, part 4).
 
 The oracle can change *which side* of the dichotomy a system is on (`flip_frozen`,
-`flip_moves`), but not the dichotomy itself. This is the formal content of "these theorems
-relativize": no argument that uses only them can separate complexity classes that some oracle
-collapses (Baker–Gill–Solovay).
+`flip_moves`), but not the dichotomy itself. The content is combinatorial: the dichotomy and
+the circuit embeddings hold for oracle-augmented systems. No statement here involves running
+time or a complexity class, so the result carries no Baker–Gill–Solovay-type consequence about
+separating complexity classes.
 
 Finally `compiler_size`: the universal compiler uses `2 (n + G) + 2 m` copies, every enabling
 condition reads at most `6` copies (total wiring at most `6 · (2 (n + G) + 2 m)`), and every
 admissible history, in particular the honest encoding, has exactly `2 (n + G) + 2 m` lessons:
-all linear in the circuit size `n + G + m`. -/
+all linear in the circuit size `n + G + m`. This bounds sizes, not running times; the
+polynomial running time of the compiler's maps is argued on paper. -/
 
 namespace Oracle
 
@@ -156,7 +158,7 @@ theorem card_rail (N m : ℕ) : Fintype.card (Rail N m) = 2 * N + 2 * m := by
   simp [Fintype.card_sum, Fintype.card_prod]
   omega
 
-/-- **Polynomial (linear) size of the universal compiler.** For a circuit with `n` inputs,
+/-- **Linear size of the universal compiler.** For a circuit with `n` inputs,
 `G` gates and `m` outputs and any moving lesson `a` at `s`: the wiring `C.wiring s a` has
 `2 (n + G) + 2 m` copies and as many composite lessons; every enabling condition reads at most
 `6` copies, so the total wiring size is at most `6 · (2 (n + G) + 2 m)`; every admissible history

@@ -7,10 +7,10 @@ This page holds the detail behind the [README](../README.md): every claim with i
 | Claim | Proved in Lean | Checked | Not done |
 |---|---|---|---|
 | Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`General.lean`, `Headline.lean`) | | |
-| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`); linear-size compiler (`compiler_size`) | | polynomial running time of encoder and extractor as a theorem |
-| The dichotomy relativizes | every oracle (`dichotomy_relativizes`) | | |
-| Recovering a lived past is NP-complete | one guarded cell (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
-| Average-case hardness = existence of one-way functions | both directions, explicit maps (`GoldKey.lean`, `Universal.lean`) | | the existence of one-way functions |
+| Composites of a system embed every circuit exactly iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`, on `CircuitComplete`, alias `OWFComplete`); explicit maps of linear size (`compiler_size`) | | polynomial running time of the maps as a theorem (argued on paper) |
+| The dichotomy holds verbatim for oracle-augmented systems (combinatorial; no consequence for separating complexity classes) | every oracle (`dichotomy_relativizes`) | | |
+| Recovering a lived past is NP-complete | the reduction: one guarded cell (`oneCell_lived_iff_exactCover`); native networks through the gadget | | NP membership and running time in Lean (standard, on paper) |
+| Average-case hardness = existence of one-way functions | both directions as counting inequalities, explicit maps (`GoldKey.lean`, `Universal.lean`) | | running time of the maps in Lean (on paper); the existence of one-way functions |
 | A lived order is a degeneracy order; with 2-port lessons the order alone is Hamiltonian path | `lived_iff`, `twoPort_lived_iff_hamPath` | brute force (`check_*.py`) | |
 | Deniability is NP-complete, even given an honest history | `deniable_witness_iff_exactCover` | brute force | |
 | Perceptron and hinge SGD are guarded learners; exact feasibility without an example is NP-complete | batch size 1, minibatches, bias, Pegasos (`HingeSGD.lean`, `MinibatchSGD.lean`, `BiasSGD.lean`, `Pegasos.lean`) | brute force | smooth losses, deep networks, Adam |
@@ -22,11 +22,13 @@ This page holds the detail behind the [README](../README.md): every claim with i
 | An interface admits only honest-shape histories | discrete model, atomic cells (`iface_post_or_fail`, `iface_keys_iff_preimage`) | | an interface built from native cells; its timed version |
 | Certificates of non-forgeability are large | resolution exp(Ω(n)); tree-like Res(⊕) 2^Ω(n); polynomial calculus degree Ω(n); DAG-like Res(⊕) assuming Pang's relation | parity-aware solvers exponential on MAJ5∘XOR₃ | Pang's relation in Lean |
 
+Lean proves the combinatorial content: the correctness of each reduction (`oneCell_lived_iff_exactCover`, `twoPort_lived_iff_hamPath`, `deniable_witness_iff_exactCover`, the SGD `*_iff_exactCover` theorems) and an exact embedding of every circuit with explicit maps of linear size (`compiler_size`). Membership in NP and the polynomial running time of reductions and maps are standard and argued on paper; the NP-completeness claims and the equivalence with one-way functions in the cryptographic sense rest on them.
+
 ### 1. The dichotomy, for every system
 
 **Structural half.** For any deterministic system and curriculum, if the lessons commute on reachable states, every admissible order ends at a closed formula of the curriculum, and the published listing is itself a valid history. Per curriculum, the exact line is one final versus several: two different finals require two competing lessons, but competing lessons can still share one final ({12, 34, 13, 24} on one cell). kernel-R's *room* condition — every read keeps its side of the threshold after any other eligible write — is a sufficient local test, and from threshold 2 on it holds even with competition.
 
-**Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. A race suffices but is not necessary; a frozen system carries nothing hard.
+**Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. This is a combinatorial statement (`CircuitComplete`): the maps are explicit and of linear size, and their polynomial running time, hence the equivalence with one-way functions in the cryptographic sense, is argued on paper, not proved in Lean. It holds verbatim for systems with oracle access (`dichotomy_relativizes`); since no running time is involved, this carries no consequence for separating complexity classes. A race suffices but is not necessary; a frozen system carries nothing hard.
 
 [`General.lean`](lean/General.lean) · [`Universal.lean`](lean/Universal.lean) · [`Headline.lean`](lean/Headline.lean) · [`PAPER.md`](../PAPER.md)
 
@@ -34,9 +36,9 @@ This page holds the detail behind the [README](../README.md): every claim with i
 
 **Worst case.** On one guarded cell (threshold 1, cap 1), a public state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`). In general a writer set is lived iff its counts match, the non-writers are blocked, and its co-port multigraph is (t − 1)-degenerate (`lived_iff`; greedy peeling decides the last condition, `peel_exact`). **The order alone creates hardness:** with 2-port lessons at threshold 2, a state has a lived past iff a graph has a Hamiltonian s–t path (`twoPort_lived_iff_hamPath`), while the per-port constraint is a degree factor, in P, and threshold 1 is a perfect matching, also in P.
 
-**Average case.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions, which is not proved here.
+**Average case.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson (Lean: exact embedding of every circuit; paper: the maps run in polynomial time). Average-case hardness against all efficient algorithms is therefore exactly the existence of one-way functions, which is not proved here.
 
-**Against proof systems, unconditionally.** For random expanding wirings, every resolution proof that a forged state has no history has size exp(Ω(n)); tree-like Res(⊕) needs 2^Ω(n) for 3-forcing predicates; polynomial calculus needs degree Ω(n); DAG-like Res(⊕) is exponential assuming Pang's degree–size relation, which is not refereed. The constants are astronomically small.
+**Against proof systems, unconditionally.** For random expanding wirings, every resolution proof that a forged state has no history has size exp(Ω(n)); tree-like Res(⊕) needs 2^Ω(n) for 3-forcing predicates; polynomial calculus needs degree Ω(n); DAG-like Res(⊕) is exponential assuming Pang's degree–size relation (Cor. 1.3 of arXiv:2610.00837, a preprint not peer-reviewed). The constants are astronomically small.
 
 ### 3. From kernel-R's cell to SGD
 
@@ -120,7 +122,7 @@ The hardness above is about a forger who acts **after** training (a second preim
 
 | Adversary | Capabilities | What holds against it |
 |---|---|---|
-| **full read, offline** | reads the public state and the curriculum; unlimited offline computation | NP-hardness; unforgeable ⇔ one-way; certificate lower bounds |
+| **full read, offline** | reads the public state and the curriculum; unlimited offline computation | NP-hardness; unforgeable ⇔ one-way (Lean: exact embedding of every circuit; paper: polynomial running time of the maps); certificate lower bounds |
 | **planning trainer** (SGD audits) | chooses the run before training, possibly adds rows to the data | free or trainer-committed order: none; one public random order after data commitment, duplicates banned, relation test: measured rates in section 7, no proof |
 | **limited read** | reads at most δ·n outputs, adaptively | zero advantage on every input bit for expanding wirings with a resilient predicate (paper) |
 | **curriculum lessons** | drives a genuine device only through lessons of the curriculum, in honest-shape order | histories ↔ preimages on the real cell, with b carried (Lean, under the timing certificate) |
@@ -132,13 +134,15 @@ The hardness above is about a forger who acts **after** training (a second preim
 - **Thudi, Jia, Shumailov and Papernot** (USENIX Security 2022) define forging maps and feasibility, and show that *approximate* forgeries exist for minibatch SGD with large batches. Here forgeries are exact, and exact feasibility is NP-complete for every batch size.
 - **Baluta, Nikolić, Jain, Aggarwal and Saxena** (CCS 2023) prove single SGD steps of deep networks exactly unforgeable in fixed point when there are more parameters than examples, and leave open whole traces, the regime with more examples than parameters, and the complexity of finding a forgery.
 - **Kong, Roy Chowdhury and Chaudhuri** (AISec 2022) relate forgeability to membership inference; **Jia et al.** (IEEE S&P 2021) introduce proof-of-learning, and **Fang et al.** (2023) spoof it. Backdoor- or canary-based verification of unlearning (e.g. **Sommer et al.**, PETS 2022) is probabilistic; the zero-port check is exact for guarded learners.
+- **Liu and Pass** (FOCS 2020) characterise one-way functions by time-bounded Kolmogorov complexity, and (CCC 2022, ECCC TR21-059) give an NP-complete problem, McKtP[ζ], whose average-case hardness is equivalent to one-way functions: the closest prior profile to history recovery.
+- **Braun** (arXiv:2609.23015) proves an exponential DAG-like Res(⊕) lower bound for the bit pigeonhole principle, formalised in Lean 4; **Pang** (arXiv:2610.00837) gives the degree–size relation whose Cor. 1.3 the general Res(⊕) bound here assumes. Both are 2026 preprints, not peer-reviewed.
 - **Goldreich** (2000) proposes local one-way functions; **Impagliazzo and Naor** (1996) build one-way functions from subset sum; **Ajtai** (1996) and successors base SIS on worst-case lattice problems.
 - Order independence for commuting actions: Mazurkiewicz traces and abelian networks such as chip-firing (Dhar 1990; Björner, Lovász and Shor 1991).
 
 ### Scope
 
 - **Models.** The SGD theorems cover linear models with hinge or perceptron losses and binary features. Smooth losses, deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
-- **Worst case.** The NP-completeness instances are reached by honest runs. On average, forging is equivalent to inverting a one-way function.
+- **Worst case.** The NP-completeness instances are reached by honest runs. On average, forging is equivalent to inverting a one-way function; the polynomial running time of the maps is argued on paper.
 - **SIS.** The reduction is proved; the uniformity it would need was tested and fails.
 - **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point; the audit threat model on synthetic data up to n = 1,200. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
 - **Zero-port check.** It holds for records that never decrease (gains, or the split counters of signed SGD, not its weights), and certifies the lesson as presented.
