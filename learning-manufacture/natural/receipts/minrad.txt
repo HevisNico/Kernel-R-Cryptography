@@ -1,0 +1,12 @@
+c=3.0 n=30 lived=77 deniable=26 undeniable=51 timeout=0 |P|~8.3 r: min=2 med=5 max=8 r/|P|: min=0.25 med=0.62 denials with r<=3: 7
+c=3.0 n=60 lived=156 deniable=43 undeniable=113 timeout=0 |P|~16.1 r: min=9 med=11 max=15 r/|P|: min=0.53 med=0.65 denials with r<=3: 0
+c=3.0 n=90 lived=225 deniable=18 undeniable=207 timeout=0 |P|~23.0 r: min=18 med=18 max=18 r/|P|: min=0.78 med=0.78 denials with r<=3: 0
+c=3.5 n=30 lived=77 deniable=53 undeniable=24 timeout=0 |P|~7.9 r: min=3 med=6 max=7 r/|P|: min=0.33 med=0.75 denials with r<=3: 7
+c=3.5 n=60 lived=155 deniable=83 undeniable=72 timeout=0 |P|~16.3 r: min=5 med=11 max=14 r/|P|: min=0.35 med=0.65 denials with r<=3: 0
+c=3.5 n=90 lived=239 deniable=157 undeniable=82 timeout=0 |P|~24.4 r: min=14 med=18 max=22 r/|P|: min=0.56 med=0.72 denials with r<=3: 0
+c=4.0 n=30 lived=80 deniable=76 undeniable=4 timeout=0 |P|~8.1 r: min=2 med=5 max=8 r/|P|: min=0.25 med=0.62 denials with r<=3: 8
+c=4.0 n=60 lived=154 deniable=128 undeniable=26 timeout=0 |P|~15.7 r: min=6 med=9 max=13 r/|P|: min=0.40 med=0.60 denials with r<=3: 0
+c=5.0 n=30 lived=82 deniable=81 undeniable=1 timeout=0 |P|~8.3 r: min=2 med=5 max=6 r/|P|: min=0.22 med=0.56 denials with r<=3: 12
+c=5.0 n=60 lived=160 deniable=160 undeniable=0 timeout=0 |P|~16.0 r: min=4 med=7 max=11 r/|P|: min=0.24 med=0.41 denials with r<=3: 0
+c=6.0 n=30 lived=84 deniable=84 undeniable=0 timeout=0 |P|~8.4 r: min=2 med=4 max=6 r/|P|: min=0.22 med=0.44 denials with r<=3: 29
+c=6.0 n=60 lived=166 deniable=166 undeniable=0 timeout=0 |P|~16.6 r: min=2 med=7 max=8 r/|P|: min=0.12 med=0.41 denials with r<=3: 2

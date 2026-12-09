@@ -1411,8 +1411,23 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 **Scope.**
 - **Random curricula are not switch-free.** In the hard window, random curricula have switches. B1 (`lived-commitment/binding/`) found and verified switches at every size tried. Their existence at every size rests on a first-moment estimate (`fm.py`), not on a proof. Binding against a committer who picks the order is therefore collision resistance. That is a computational assumption, which B1 measured as exponential with a small constant; it is not proved here.
 - **An honest random order needs less.** It needs uniqueness only at the lived state, not at every state. "M2 on paper" proves that the lived packing is then the only exact cover of W with high probability, for c below c₁ ≈ 3.645 (`natural/moments/`). The proof is rigorous for the planted model, and the map to c uses a measured density. This statement is not formalised.
-- **Receipts are partial.** Degree-one receipts need no uniqueness, but not every lived lesson has one. They cover about 1 − (1 − e^(−3δ))³ of lived lessons, where δ is the number of decoys inside W per port of W. This figure was measured in a session and is not in the repository.
+- **Receipts are partial.** Degree-one receipts need no uniqueness, but not every lived lesson has one. They cover about 1 − (1 − e^(−3δ))³ of lived lessons, where δ is the number of decoys inside W per port of W (`natural/receipts/degree_one.py`, `degree_one.txt`). At n = 3000, 20 keys per density, 196 of 15,596 lived lessons have a receipt at c = 3.2 and 122 of 15,652 at c = 3.35, against 1.13 % and 0.82 % predicted. At c = 2.5 the count is 786 of 14,973; at c = 4.0 it is 22 of 15,976.
 - Only the greedy t = 1, cap 1 law is covered. No hardness statement is proved.
+
+## Every switch is large in an expanding curriculum (Lean, `lean/SwitchRadius.lean`)
+
+**Claim.** Take the greedy t = 1 learner and a curriculum of distinct k-port lessons, k ≥ 3, that expands up to s: every family of 1 ≤ r ≤ s lessons covers more than (k − 5/4)·r ports, the inequality of `Statement.Expanding`. Then every switch has more than s lessons. Two lived secrets of one public state are the same family, or each has more than s/2 lessons outside the other. A denial of a lived lesson replaces more than s/2 lessons of the lived secret. The past can be replaced, but not edited locally.
+
+**Proved in Lean** (no `sorry`, standard axioms only; details in `lean/notes/SwitchRadius.md`).
+- `switch_balanced`: the two sides of a switch of k-port lessons have the same length.
+- `switch_radius`: a switch (M₁, M₂) has s < |M₁| + |M₂|. Both sides tile the same 3r ports with 2r lessons, which expansion forbids when 2r ≤ s.
+- `perm_or_switch`, `perm_or_far`, `secret_perm_or_far`: two exact covers, or two lived secrets, of one state are the same family or differ in more than s/2 lessons on each side.
+- `denial_far`: in the counter model of `Deniability.lean` (threshold 1, cap 1, one dose on W), a denial of a lesson T of a lived secret P is an exact cover of W without T that misses more than s/2 lessons of P.
+
+**Scope.**
+- **Expansion of random 3-port curricula is not formalised.** A first-moment count, as in `card_not_expands_le` for 5-port wirings, gives s = ε(c)·n with high probability, with ε(c) shrinking as c grows. The Lean count exists only for k = 5.
+- **Measured radius** (`natural/receipts/minrad.py`, `minrad.txt`; radius = lessons of the denial outside the lived secret). On natural keys (10 keys per cell, all searches exact) the minimum denial radius grows with n at c ≤ 5: at c = 3.5 it is 3, 5, 14 lessons for n = 30, 60, 90; at c = 3.0 it is 2, 9, 18. At n = 60, no denial of radius ≤ 3 was found for c = 3.0 to 5.0, against 7 to 12 per cell at n = 30. At c = 6.0, n = 60, 2 of 166 denials have radius 2, consistent with an expansion radius ε(c)·n that shrinks as c grows.
+- **A large switch is not a hard one.** The theorem bounds the size of every collision, not the time to find one. Collision search remains the computational assumption of the binding statement above.
 
 ## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
 
