@@ -1425,9 +1425,23 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 - `denial_far`: in the counter model of `Deniability.lean` (threshold 1, cap 1, one dose on W), a denial of a lesson T of a lived secret P is an exact cover of W without T that misses more than s/2 lessons of P.
 
 **Scope.**
-- **Expansion of random 3-port curricula is not formalised.** A first-moment count, as in `card_not_expands_le` for 5-port wirings, gives s = ε(c)·n with high probability, with ε(c) shrinking as c grows. The Lean count exists only for k = 5.
+- **Expansion of random 3-port curricula is proved** in `lean/SwitchRandom.lean` (next section): for all but a 64K⁴/n fraction of random 3-port curricula with m ≤ Δn lessons, the hypothesis holds with s = ⌊n/⌈32K⁴⌉⌋, K = 2e³Δ.
 - **Measured radius** (`natural/receipts/minrad.py`, `minrad.txt`; radius = lessons of the denial outside the lived secret). On natural keys (10 keys per cell, all searches exact) the minimum denial radius grows with n at c ≤ 5: at c = 3.5 it is 3, 5, 14 lessons for n = 30, 60, 90; at c = 3.0 it is 2, 9, 18. At n = 60, no denial of radius ≤ 3 was found for c = 3.0 to 5.0, against 7 to 12 per cell at n = 30. At c = 6.0, n = 60, 2 of 166 denials have radius 2, consistent with an expansion radius ε(c)·n that shrinks as c grows.
 - **A large switch is not a hard one.** The theorem bounds the size of every collision, not the time to find one. Collision search remains the computational assumption of the binding statement above.
+
+## Random 3-port curricula have a rigid past (Lean, `lean/SwitchRandom.lean`)
+
+**Claim.** Draw m ≤ Δn lessons, each a uniform injective 3-tuple of ports (Δ ≥ 1). Let K = 2e³Δ, M = ⌈32K⁴⌉, n ≥ 2M and s = ⌊n/M⌋. Then for all but a 64K⁴/n fraction of curricula, a fraction that tends to 0, the conclusions of the previous section hold with no hypothesis on the curriculum: every switch has more than s lessons, two lived secrets of one public state are the same family or each has more than s/2 lessons outside the other, and every denial of a lived lesson misses more than s/2 lessons of the lived secret.
+
+**Proved in Lean** (no `sorry`, standard axioms only; details in `lean/notes/SwitchRandom.md`).
+- `card_not_expands3_le`: with m ≤ Δn and 32K⁴s ≤ n, at most a 64K⁴/n fraction of 3-port wirings fail expansion up to s (every set T of 1 ≤ |T| ≤ s lessons covers more than 7|T|/4 ports). This is the first-moment count of `card_not_expands_le` with 5 ports replaced by 3; the exponent of the bad event is t/4 in both cases.
+- `curr_nodup`, `lessonExpanding_curr`: an expanding wiring (s ≥ 2) has distinct lessons, and its curriculum satisfies `LessonExpanding 3`.
+- `pastRigid_of_expands`, `card_not_pastRigid_le`: the combination with `switch_radius`, `secret_perm_or_far` and `denial_far`. `exceptional_fraction3_tendsto`: the exceptional fraction tends to 0.
+
+**Scope.**
+- **Model.** The Lean model draws m independent uniform injective 3-tuples, so lessons may repeat; a repeated lesson violates expansion, so such curricula fall in the exceptional fraction. The experiments in `natural/` use c·n distinct random 3-sets. Transferring the bound by conditioning on distinct lessons is not formalised.
+- **Constants.** M ≈ 8.3·10⁷·Δ⁴: the statement applies from n ≈ 1.7·10⁸·Δ⁴, with radius s ≈ n/(8.3·10⁷·Δ⁴). The theorem says nothing at the sizes of the measured radii of the previous section (n ≤ 90).
+- As in the previous section, the radius bounds the size of every collision, not the time to find one.
 
 ## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
 
