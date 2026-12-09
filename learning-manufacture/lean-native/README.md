@@ -30,7 +30,7 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 - **Realisation** (`native_lesson_step`, `native_lesson_run`, with `_unique` versions). A native schedule with lessons spaced by at least 24 time units executes the discrete system step for step: same counts, same number of FIREs, and b unchanged. Every complete execution ends in that state.
 - **Dichotomy** (`NativeLessonDichotomy.lean`). The discrete system is a `General.System`.
   - Without competition, every spaced native enumeration of the curriculum ends at the gains of an explicit formula (`run_eq_formula`, `native_final_formula`).
-  - A port with a moving lesson makes the system OWF-complete in the sense of `Universal` (`native_owfComplete`).
+  - A port with a moving lesson makes the system circuit-complete in the sense of `Universal` (`CircuitComplete`, alias `OWFComplete`) (`native_owfComplete`).
   - `native_dichotomy` combines the two.
 - **Relation to `Net`** (`NativeLessonNet.lean`). Under `NetMatch`, the native system and a one-cell `Net` have the same runs, reachable states and admissible paths (`agree`).
   - Covered: θ = 1 with cap 1 at fan-in ≤ 3, which includes the race cell of `netRace` (`nativeRace`), and θ = 0 cells.
@@ -71,7 +71,7 @@ See [`M4/README.md`](M4/README.md). The native key equivalence `native_keys_iff_
 | `NativeBatchClip.lean` | O3, clipping at the cap (`settle_write_clipped`): when a gain reaches log cap inside an ERROR section the write stops there. Also the full target `native_batch_step` and uniqueness `native_batch_step_unique`. |
 | `NativeBatchScaffold.lean` | Restates the former obligations and the target from the proofs (`native_batch_step'`). |
 | `NativeLesson.lean` | M2: the discrete lesson system, the grid and its score, the native fire decision, the step-for-step realisation and its uniqueness. |
-| `NativeLessonDichotomy.lean` | M2: the `General.System` instance, commutation, the closed formula, the moving lesson, OWF-completeness, `native_dichotomy`. |
+| `NativeLessonDichotomy.lean` | M2: the `General.System` instance, commutation, the closed formula, the moving lesson, circuit-completeness, `native_dichotomy`. |
 | `NativeLessonNet.lean` | M2: agreement with a one-cell `Net` (`NetMatch`, `agree`), the native race, the one-dose-cap limit. |
 | `NativeLessonNominal.lean` | M2: the nominal design (cap counts 5, 3, 5) and the box statement `T2BoxMargin`, with its consequences as hypotheses (`*_of_t2`). |
 | `NativeLessonT2.lean` | M2: `t2BoxMargin` proved by a certified interval check; unconditional `box_realises_nominal` and `nominal_dichotomy`. |

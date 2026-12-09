@@ -10,18 +10,18 @@ Here, **forging** means producing *some* admissible history that reaches the pub
 
 Each half has known relatives: order independence in abelian networks, Goldreich's local one-way functions, forged training histories in machine unlearning. What is specific here is the combination:
 - the dichotomy is proved for **every deterministic learning system**, and carried down to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R);
-- the hard side is proved three ways: **NP-complete** in the worst case, **equivalent to one-way functions** on average, and **unconditionally hard** for resolution, Res(⊕) and polynomial calculus;
+- the hard side is established three ways: **NP-complete** in the worst case, **equivalent to one-way functions** on average, and **unconditionally hard** for resolution, Res(⊕) and polynomial calculus;
 - the same law is, by exact theorems, **the update rule of the perceptron and of hinge-loss SGD**, so the hardness transfers to exact audits of trained models against a forger who acts after training (a forger who plans the run is [measured separately](learning-manufacture/sgd-forgery/protocol/README.md));
-- all of it is checked in Lean 4.
+- the combinatorial statements are checked in Lean 4: every reduction's correctness, and an exact embedding of every circuit with explicit maps of linear size (`compiler_size`); polynomial running times and NP membership, on which NP-completeness and the equivalence with one-way functions rest, are argued on paper.
 
 ## What is proved, what is checked, what is not done
 
 | Claim | Proved in Lean | Checked | Not done |
 |---|---|---|---|
 | Predictable and untraceable exclude each other; competition is the boundary | every deterministic system | | |
-| A system carries every one-way function iff a lesson moves a reachable state | every deterministic system | | |
-| Recovering or forging a past is NP-complete | one guarded cell; the order alone already suffices with 2-port lessons | brute force | |
-| On average, forging is exactly as hard as inverting a one-way function | both directions | | the existence of one-way functions |
+| Composites of a system embed every circuit exactly iff a lesson moves a reachable state | every deterministic system; maps of linear size | | polynomial running time of the maps in Lean (argued on paper) |
+| Recovering or forging a past is NP-complete | the reductions: one guarded cell; the order alone already suffices with 2-port lessons | brute force | NP membership and running time in Lean (standard, on paper) |
+| On average, forging is exactly as hard as inverting a one-way function | both directions, as counting inequalities with explicit maps | | running time of the maps in Lean (on paper); the existence of one-way functions |
 | Certificates that no history exists are large | resolution, tree-like Res(⊕), polynomial calculus | parity-aware solvers | general Res(⊕) without Pang's relation |
 | Perceptron and hinge SGD are guarded learners; exact audits without an example are NP-complete | minibatches, bias, Pegasos | three text datasets: three regimes, edge near one feature per update | smooth losses, deep networks |
 | A zero port proves a lesson was never written, and is the only proof from those reads | every threshold; signed SGD and perceptron on split counters | 20,000 random lives | a test on the weights themselves (unsound) |
@@ -35,7 +35,7 @@ Without competition, every admissible order ends at a closed formula of the curr
 
 ## 2. From the cell to trained models
 
-kernel-R's cell writes only while silent, never lowers a gain, and writes whole doses. The perceptron (no update on a correct answer) and hinge-loss SGD (zero gradient once the margin is met) do the same. Consequences, all in Lean: deciding whether an example could have been left out is NP-complete, even given an honest history; any forgery yields a short vector of the update lattice; and one zero port certifies that a lesson was never written, without the data and without the order. [Overview](learning-manufacture/OVERVIEW.md) · [real data](learning-manufacture/sgd-forgery/sms/results.md)
+kernel-R's cell writes only while silent, never lowers a gain, and writes whole doses. The perceptron (no update on a correct answer) and hinge-loss SGD (zero gradient once the margin is met) do the same. Consequences, proved in Lean (for NP-completeness, the reduction; its running time is on paper): deciding whether an example could have been left out is NP-complete, even given an honest history; any forgery yields a short vector of the update lattice; and one zero port certifies that a lesson was never written, without the data and without the order. [Overview](learning-manufacture/OVERVIEW.md) · [real data](learning-manufacture/sgd-forgery/sms/results.md)
 
 ## 3. Down to the physical cell
 
@@ -43,13 +43,13 @@ Five bridges (M1–M5) prove that kernel-R's native analog cell executes the dis
 
 ## Scope
 
-- **Average case:** forging is equivalent to inverting a one-way function, in both directions.
+- **Average case:** forging is equivalent to inverting a one-way function, in both directions. Lean proves the exact embedding of every circuit and both counting inequalities; the polynomial running time of the maps, which the cryptographic equivalence needs, is argued on paper.
 - **Machine learning:** linear models with hinge or perceptron losses and binary features, with minibatches, bias and Pegasos. The lattice link is a reduction; real update lattices are measured, not assumed uniform.
 - **Physical cell:** kernel-R's native cell model (`CELL.md`), lives of the honest shape for M5, the interface in the discrete model.
 
 ## Related work
 
-Thudi et al. (USENIX Security 2022) and Baluta et al. (CCS 2023) on forging SGD traces; Jia et al. (S&P 2021) and Fang et al. (2023) on proof-of-learning; Sommer et al. (PETS 2022) on verifying unlearning; Goldreich (2000) on local one-way functions; Mazurkiewicz traces and chip-firing on order independence. Details in the [overview](learning-manufacture/OVERVIEW.md).
+Thudi et al. (USENIX Security 2022) and Baluta et al. (CCS 2023) on forging SGD traces; Jia et al. (S&P 2021) and Fang et al. (2023) on proof-of-learning; Sommer et al. (PETS 2022) on verifying unlearning; Goldreich (2000) on local one-way functions; Liu and Pass (FOCS 2020, CCC 2022) on an NP-complete problem whose average-case hardness is equivalent to one-way functions; Braun (2026) and Pang (2026), preprints not peer-reviewed, on Res(⊕) lower bounds; Mazurkiewicz traces and chip-firing on order independence. Details in the [overview](learning-manufacture/OVERVIEW.md).
 
 ## How to check it
 
