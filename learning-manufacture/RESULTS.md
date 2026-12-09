@@ -672,7 +672,7 @@ Each was run at lesson size k = 2, 3 and 4. Further rules covered graded doses, 
 
 ## Read at entry into the present (0+): not a one-bit, write-on-read interface in the native law (checked, `dichotomy/read-at-entry/`)
 
-**Hypothesis (owner).** The only read of the lived (the learned gains z) is the entry into the present at 0+, each read writes a whole dose into b, and a cell kept in the present seals its lived.
+**Hypothesis.** The only read of the lived (the learned gains z) is the entry into the present at 0+, each read writes a whole dose into b, and a cell kept in the present seals its lived.
 
 **Simulator.** A new event-exact integrator of the CELL.md equations, with exact threshold crossings, cap projection and energy tracking. It reproduces the full-dose identities exactly (Δz = 0.6, Δb = 0.1), MARK at [0.020, 0.040] after onset, and SLOW lasting ln(2.5)/b. Energy stayed at or above 96.7 in every run.
 
@@ -1074,7 +1074,7 @@ Every cheat found is verified by exact simulation.
 
 **Limits.** Heuristic cheaters: "not found" is not impossibility (in the stronger search, 494 certified writers have no second-door verdict). Single-door lessons are unrestricted; restricting them to the training examples would only make cheating harder.
 
-## Private data: the owner's check (Lean, `lean/OwnerCheck.lean`; checked, `dichotomy/order-collapse/check_owner.py`, `natural/door.py`, `natural/committed.py`, `natural/private_check.py`)
+## Private data: the zero-port check (Lean, `lean/OwnerCheck.lean`; checked, `dichotomy/order-collapse/check_owner.py`, `natural/door.py`, `natural/committed.py`, `natural/private_check.py`)
 
 **Question.** Can anyone verify that a body has unlearned a lesson T? Natural learner of `natural/`: one guarded cell, threshold 1, cap 1, keys = c·n random 3-sets on n ports, one epoch.
 
@@ -1086,7 +1086,7 @@ Every cheat found is verified by exact simulation.
 - Removing T changes the fate of 2 to 5 other lessons in median, up to 33.
 - The verifier needs the rest of the data to recompute the target.
 
-**Private data: the owner's check.** The owner of T reads only the ports of T.
+**Private data: the zero-port check.** Only the ports of T are read.
 - **Lean** (every threshold, cap ≥ 1):
   - `run_writer_ports`: a written lesson leaves every one of its ports at 1 or more, at the end of any run;
   - `not_written_of_zero`: if a port of T reads 0, T was never written, whatever the order, the other lessons or the continuation;
@@ -1096,7 +1096,7 @@ Every cheat found is verified by exact simulation.
 - **Completeness** (`private_check.py`; about 13,000 lived lessons): after an honest unlearning in the committed order, the check concludes for 66 to 84 % of lessons. With one private tag port per lesson, it concludes for 100 %.
 
 **Reading.**
-- The check needs neither the data nor the order, no key and no proof system; the owner reads three bits. Irreversibility makes it sound: a gain never returns to 0.
+- The check needs neither the data nor the order, no key and no proof system; three bits are read. Irreversibility makes it sound: a gain never returns to 0.
 - With information, a weight reset to 0 proves nothing about the past; the same guarantee needs a committed log and a zero-knowledge proof.
 
 **What it does not certify.**
