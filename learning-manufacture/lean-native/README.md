@@ -56,7 +56,7 @@ The dose is 8·(ERROR entry threshold − ERROR exit threshold), which is 0.6 at
 
 ## Bridge M5: b across lessons
 
-See [`M5/README.md`](M5/README.md). With the guard `oE` at 49/20, `native_keys_iff_preimage_star` gives the key equivalence on the real device with b carried, for lives of the honest shape. A per-predicate timing certificate and the removal of the shape condition are open.
+See [`M5/README.md`](M5/README.md). With the guard `oE` at 49/20, `native_keys_iff_preimage_star` gives the key equivalence on the real device with b carried, for lives of the honest shape. A per-predicate timing certificate is open. The shape condition is the gadget's interface restricted to the honest shape (`AdmissibleH` in `lean/NativeHonest.lean`, identical to `AdmissibleB`), on which the key equivalence holds in both directions; a front end that enforces it is proved in the discrete model only (`lean/NativeInterface.lean`).
 
 ## Bridge M4: timing between cells
 

@@ -54,7 +54,7 @@ All files are proved, with no `sorry`; the main theorems use only the standard a
 
 **Still open.**
 - **`NetCertB` coverage.** Covering every reachable (state, lesson) pair needs a cone abstraction and an enumeration.
-- **Unbounded lives.** A repeated E after R fires O 0.64 before the guard, beyond the capped allowance, so `NetCertB` is false for those lives under this design. The gadget's `Admissible` interface allows them. Restricting the interface to the honest shape keeps the key equivalence in both directions, and is the natural fix.
+- **Unbounded lives.** A repeated E after R fires O 0.64 before the guard, beyond the capped allowance, so `NetCertB` is false for those lives under this design. The gadget's `Admissible` interface allows them. Restricting the interface to the honest shape keeps the key equivalence in both directions: `AdmissibleH` and `keysH_iff_preimage` in `lean/NativeHonest.lean` (the same predicate as `AdmissibleB`). A front end enforcing it is proved in the discrete model (`lean/NativeInterface.lean`), not natively.
 
 ## Build
 
