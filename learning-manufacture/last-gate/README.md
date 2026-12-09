@@ -20,7 +20,7 @@ were proved.
 side. It covers the chain from a general slice separator to monotone band functions (the band
 recurrence: a band bound is a general bound up to N^b), the (b, β) chart of known monotone bounds,
 the A₅ host, the obstructions met so far, Lemma T and the abelian twin, and the requirements
-(E1)–(E8) that an escaping argument must meet. Its Lean modules (`lean/SliceBand.lean`,
+(E1)–(E10) that an escaping argument must meet. Its Lean modules (`lean/SliceBand.lean`,
 `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
 
 ## 0. Where this starts
