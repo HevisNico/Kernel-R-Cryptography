@@ -1,0 +1,4 @@
+ext nv=115 m=120 ports=1235 lessons=1350 maxdeg=16 mindeg=2 | 3-unif ports=17235 lessons=13250 | blp=True hw=True (cert 42 packings, err 0.0e+00) lp=True 7.2s
+ext nv=115 m=120 ports=1235 lessons=1350 maxdeg=16 mindeg=2 | 3-unif ports=17235 lessons=13250 | blp=True hw=True (cert 9 packings, err 0.0e+00) lp=True 7.0s
+ext nv=115 m=120 ports=1235 lessons=1350 maxdeg=16 mindeg=2 | 3-unif ports=17235 lessons=13250 | blp=True hw=True (cert 11 packings, err 0.0e+00) lp=True 7.5s
+ext 15 20 {'unsat': 3, 'ec': 0, 'gf2': 3, 'gf3': 3, 'gf5': 3, 'lp': 3, 'blp': 3, 'hw': np.int64(3), 'hw_unk': 0, 'u3_ec': 0, 'u3_gf2': 0, 'u3_gf3': 0, 'u3_skipped': 3}

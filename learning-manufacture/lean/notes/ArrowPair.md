@@ -64,9 +64,8 @@ Two examples are checked `by decide`:
 
 ## What is not covered
 
-- **The forest criterion** (a Berge-acyclic sub-curriculum giving every port of S degree ≥ 2 makes
-  S coverable). It is the paper step behind depth Ω(log n) on random regular curricula. It needs a
-  leaf-peeling induction on the incidence forest, estimated at several hundred lines.
+- **The forest criterion** is in the follow-up file `ForestCover.lean` (notes:
+  `notes/ForestCover.md`), together with the girth corollary for decision trees.
 - **Converses of the threshold row** (LP duality) and the F₂ fact that every linear separator has
   the certificate form.
 - **Probabilistic statements.** Random regular curricula, girth, expansion and Lemma 5 are not

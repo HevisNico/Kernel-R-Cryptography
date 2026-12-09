@@ -1,0 +1,7 @@
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3693 lessons=2910 | blp=False hw=False (LP-infeasible certifies failure) lp=False 40.8s
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3708 lessons=2920 | blp=False hw=False (LP-infeasible certifies failure) lp=False 31.2s
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3693 lessons=2910 | blp=False hw=False (LP-infeasible certifies failure) lp=False 25.3s
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3693 lessons=2910 | blp=False hw=False (LP-infeasible certifies failure) lp=False 26.2s
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3678 lessons=2900 | blp=False hw=False (LP-infeasible certifies failure) lp=False 25.5s
+maj5 nv=12 m=16 ports=188 lessons=280 maxdeg=16 mindeg=2 | 3-unif ports=3693 lessons=2910 | blp=False hw=False (LP-infeasible certifies failure) lp=False 27.9s
+maj5 12 16 {'unsat': 6, 'ec': 0, 'gf2': 6, 'gf3': 6, 'gf5': 6, 'lp': 0, 'blp': 0, 'hw': 0, 'hw_unk': 0, 'u3_ec': 0, 'u3_gf2': 6, 'u3_gf3': 6}

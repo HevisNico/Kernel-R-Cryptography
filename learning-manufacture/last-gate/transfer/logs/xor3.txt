@@ -1,0 +1,5 @@
+xor3 nv=14 m=18 ports=140 lessons=100 maxdeg=4 mindeg=2 | 3-unif ports=1392 lessons=1000 | blp=True hw=True (cert 23 packings, err 8.9e-16) lp=True 5.0s
+xor3 nv=14 m=18 ports=140 lessons=100 maxdeg=4 mindeg=2 | 3-unif ports=1392 lessons=1000 | blp=True hw=True (cert 20 packings, err 5.6e-16) lp=True 3.6s
+xor3 nv=14 m=18 ports=140 lessons=100 maxdeg=4 mindeg=2 | 3-unif ports=1392 lessons=1000 | blp=True hw=True (cert 16 packings, err 2.8e-16) lp=True 3.5s
+xor3 nv=14 m=18 ports=140 lessons=100 maxdeg=4 mindeg=2 | 3-unif ports=1392 lessons=1000 | blp=True hw=True (cert 6 packings, err 0.0e+00) lp=True 4.9s
+xor3 14 18 {'unsat': 4, 'ec': 0, 'gf2': 0, 'gf3': 4, 'gf5': 4, 'lp': 4, 'blp': 4, 'hw': np.int64(4), 'hw_unk': 0, 'u3_ec': 0, 'u3_gf2': 0, 'u3_gf3': 4}

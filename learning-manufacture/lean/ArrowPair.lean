@@ -49,8 +49,9 @@ variable {α : Type*} [DecidableEq α]
 
 /-! ## Packing unions -/
 
-/-- The union of an appended family. -/
-theorem bigU_append (P Q : List (Finset α)) : bigU (P ++ Q) = bigU P ∪ bigU Q := by
+/-- The union of an appended family. (Private: `SwitchRadius.lean` exports the same statement
+under the same name.) -/
+private theorem bigU_append (P Q : List (Finset α)) : bigU (P ++ Q) = bigU P ∪ bigU Q := by
   ext x; simp only [mem_bigU, List.mem_append, Finset.mem_union]
   constructor
   · rintro ⟨L, hL | hL, hx⟩

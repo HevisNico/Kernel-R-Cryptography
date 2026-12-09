@@ -277,7 +277,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The bound is a monotone bound in disguise: parity on the low layers uses up every state of the NOT vector, so the circuit is monotone on the upper layers, where Andreev's function sits. The seed is our machine-checked Andreev bound, in place of clique with an unformalised monotone clique bound.
 - Fischer's theorem, Kardeş's Thm 6.3 and the NP membership of F are cited, not formalised. Since Andreev's function is not known to be NP-complete, a bound for this F at Fisch(n) − 1 would imply NP ⊄ P/poly, but not conversely.
 
-## The last gate pays for an inductive invariant, and the learner defines the pair it must separate (paper + checked, `last-gate/`; Lean, `lean/ArrowPair.lean`)
+## The last gate pays for an inductive invariant, and the learner defines the pair it must separate (paper + checked, `last-gate/`; Lean, `lean/ArrowPair.lean`, `lean/ForestCover.lean`)
 
 **Claim.** One NOT gate separates `FischPoly.lean` from NP ⊄ P/poly.
 - **What the gate pays for.** At Fisch(n) − 1 NOTs nothing negation-specific is left: up to polynomial factors, the size is the larger of the unrestricted size and the size of an *inductive invariant*. That is a set containing 0ⁿ, closed under steps inside Z = {f = [|x| even]}, and excluding 1ⁿ.
@@ -286,18 +286,19 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **The dictionary.** Cheap reasons for "no exact cover" map to small separators: local reasons to juntas (AC⁰), GF(q) certificates to AC⁰[q], half-weight failures to one threshold gate. A hard curriculum must avoid all three.
 - **Nothing here proves NP ⊄ P/poly.** The full account, with tags for what is proved, checked, measured or open, is `last-gate/README.md`, a living document.
 
-**Proved in Lean** (no `sorry`; the audit checks 8578 declarations, standard axioms only; details in `lean/notes/ArrowPair.md`).
+**Proved in Lean** (no `sorry`; the audit checks 8620 declarations, standard axioms only; details in `lean/notes/ArrowPair.md` and `lean/notes/ForestCover.md`).
 - `arrow_inter_nonempty_iff`, `arrow_disjoint_iff`: the pair meets iff some packing covers every port. No hypothesis on the curriculum.
 - `exists_uncovered_of_separates`, `kappaOne_le_depth`, `depth_gt_of_covered`: every decision tree separating the pair has depth ≥ κ₁(C), the least size of a port set lying in no packing union (all-ones Delayer).
 - `separates_of_free_port`: a free port is a depth-1 separator.
 - `linear_separates`, `no_exactCover_of_linear`, `cover_eq_solvable_iff`: the GF(q) row of the dictionary, in both directions over a field (Fredholm alternative).
 - `threshold_separates`: the threshold row, "⇒" direction.
+- `forest_cover`, `covered_of_girth`, `div_lt_depth_of_girth` (`lean/ForestCover.lean`): the forest criterion (a Berge-acyclic sub-curriculum giving every port of S degree ≥ 2 covers S, by peeling), and the girth corollary: if every family of ≤ g lessons is acyclic and degrees lie in [2, d], every separating decision tree has depth > ⌊g/d⌋.
 
 **Proved on paper, checked by brute force** (`last-gate/`, n ≤ 7 for the gate and small N for the gadget).
 - The Lex Lemma, state compression, and Prop C (the gap can only exist in the hard case n = 2^m − 1, f(0ⁿ) = 1, f(1ⁿ) = 0).
 - The Last-Gate Theorem with explicit factors: max(L(f), Inv_Z(f)/(n log n)) ≤ L_{≤Fisch−1}(f) ≤ n^{6+c₀}(max(L(f), Inv_Z(f)) + 1).
 - The gadget theorem and its corollary: some f ∈ P has a superpolynomial last-gate jump iff some disjoint NP pair is P/poly-inseparable.
-- Depth Ω(log n) on random d-regular curricula (forest criterion and girth).
+- Depth Ω(log n) on random d-regular curricula: the probabilistic girth step. The forest criterion and the girth corollary are in Lean.
 - The transfer to proofs. An invariant with S-provable closure unrolls into an S-refutation, and every circuit with Fisch(n) − 1 NOTs needs long proofs of its own correctness when the path formula is hard. The provable-correctness condition cannot be dropped: the gadget applied to the Goldreich pair gives a counterexample.
 
 **Measured** (`last-gate/reg.py`, `dt2.c`, `kappa_cegar.py`, `prover_sim*.py`). On random 4- and 5-regular curricula that pass every filter (GF(2), GF(3), half-weight):

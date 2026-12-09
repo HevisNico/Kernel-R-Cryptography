@@ -4,7 +4,8 @@
 far and will be extended as the route advances.
 
 Tags:
-- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`), with no `sorry` and covered by `#audit_project`.
+- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`), with no `sorry` and
+  covered by `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
   scripts in this folder.
 - **[measured]**: measured with the scripts in this folder.
@@ -40,14 +41,29 @@ from the literature, and the route keeps building on the repo's own objects (`Pl
 ## 2. What the last gate pays for
 
 All results in this section are [paper], checked at n ≤ 7 by `lastgate_check.py` and
-`lex_check.py`. None of them is in Kardeş's preprint; we have not checked whether any is folklore.
+`lex_check.py`.
+
+**Novelty check (2026-12-09, literature search; Jukna's book, Sung's thesis and Kardeş's ECCC
+revision could not be reached and remain to be checked by hand).**
+- Prop C is implicit in Kardeş's proof of Thm 6.3: her rank j and her remark on "one region too
+  many" give it at once. She does not state it, so we credit it as extracted from her proof.
+- The Last-Gate Theorem was not found anywhere. Its upper bound subsumes Kardeş's Thm 6.3:
+  under NP ⊆ P/poly the reachability set is a polynomial invariant. Its lower bound uses the
+  classical lex monotonicity of the NOT-vector (Markov; Kardeş Lemma 6.2).
+- The gadget corollary of §3 was not found. No paper we reached links disjoint NP pairs with
+  negation-limited circuits. Its converse direction is new: for example, NP ∩ coNP ⊄ P/poly would
+  give a *single-output* function in P with a superpolynomial last-gate jump, a conditional
+  single-output form of Sung–Tanaka.
+- The area moves fast (Kardeş and a follow-up appeared on 2026-11-30), so arXiv and ECCC must be
+  rechecked before any write-up.
 
 - **Lex Lemma.** For a circuit C with r NOTs and NOT-vector z_C(x), the predicate
   [z_C(x) ≤_lex s] has a *monotone* circuit of size ≤ r(|C| + 1). The check covered 71k random
   circuit/input/s cases with no mismatch.
 - **Lemma A (state compression).** If z_C takes K values on a domain D, then some circuit with
   ⌈log₂ K⌉ NOTs and size O(Kr|C|) + poly(K) agrees with C on D.
-- **Prop C (unconditional).** If n + 1 is not a power of 2, or f(0ⁿ) = 0, or f(1ⁿ) = 1, then
+- **Prop C (unconditional; implicit in Kardeş's proof of Thm 6.3).** If n + 1 is not a power of
+  2, or f(0ⁿ) = 0, or f(1ⁿ) = 1, then
   L_{≤Fisch(n)−1}(f) ≤ n^{O(1)}(L(f) + 1). So a gap at Fisch(n) − 1 can only exist in the hard case.
 - **Last-Gate Theorem.** Take the hard case with d(f) ≤ M − 1, at r = Fisch(n) − 1. Let SepZ(f) be
   the least size of a circuit σ such that:
@@ -195,9 +211,13 @@ The ladder of relaxations maps onto the ladder of circuit classes.
 - [Lean] Every decision tree separating A_C from B_C has depth ≥ κ₁(C). Proof by the all-ones
   Delayer: answering 1 keeps [n] ∈ B_C alive, and also keeps alive any packing union containing the
   queried ports.
-- [paper] Forest criterion: if a Berge-acyclic sub-curriculum gives every port of S degree ≥ 2, some
-  packing union covers S. With Berge girth g, κ₁ ≥ ⌊(g−1)/d⌋ + 1. Hence depth Ω(log n) with high
-  probability for random d-regular curricula; the last step is derived, not fully written.
+- [Lean, `ForestCover.lean`] Forest criterion: if a Berge-acyclic sub-curriculum gives every port of
+  S degree ≥ 2, some packing union covers S (`forest_cover`). Girth corollary: if every sub-family
+  of ≤ g lessons is acyclic and degrees lie in [2, d], every separating decision tree has depth
+  greater than ⌊g/d⌋ (`div_lt_depth_of_girth`). So with Berge girth g₀, depth ≥ ⌊(g₀−1)/d⌋ + 1.
+- [paper] In a random d-regular curriculum, connected sets of ≤ c·log n lessons carry at most one
+  cycle, and deleting one lesson per cycle costs each port at most 1 ≤ d − 2. Hence depth Ω(log n)
+  with high probability. This probabilistic step is derived, not fully written, and not in Lean.
 - [paper] No local blocking: under (2−δ)-expansion of small lesson sets, every packing covering S − a
   can be augmented to cover a. The thresholds are δ < 1/5 at d = 4 and δ < 1/3 at d = 5. The
   expansion holds with high probability by a union bound shaped like `card_not_expands_le`.
@@ -300,6 +320,62 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
   - a sublinear uncoverable port set;
   - a proof that Lemma 5 fails.
 
+## 8ter. A filtered family that inherits the repo's bounds (round 8: transfer from the socle)
+
+[derived on paper and measured; not in Lean. Scripts: `transfer/`]
+
+The question was whether a bound already proved in the repository transfers to the exact-cover
+encoding of a curriculum family that passes every filter of §5. **It does, for the MAJ5∘XOR₃
+predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
+
+- **The gadget.** It takes a CSP F (variables v, constraints j with scope S_j and target y_j) to a
+  curriculum C_F.
+  - Ports: X_v, C_j and q[v, j, b].
+  - Lessons: Var[v, b] = {X_v} ∪ {q[v, j, b] : j ∋ v}, and Con[j, a] = {C_j} ∪ {q[S_j(i), j, 1 − a_i]}
+    for every a with P_j(a) = y_j.
+  - A 3-uniform version pads each lesson and replaces it by a rigid gadget on a cubic multigraph.
+    That is a literal substitution, so every proof system is closed under it.
+- **Exact cover ⇔ satisfiable.** [derived; checked 300/300 on tiny instances] C_F has an exact
+  cover iff F is satisfiable. For the learner's extended CNF of MAJ5∘XOR₃, that means iff y has a
+  preimage. The arrow-of-time pair of C_F is disjoint exactly when y ∉ Im f.
+- **The filters pull back to standard relaxations of F.** [derived; measured]
+  - The GF(q) filter is the GF(q)-affine relaxation of F.
+  - Half-weight is the basic LP relaxation of F. An explicit certificate was built and verified on
+    every medium instance.
+  - The local filter satisfies μ(F) ≤ κ₁(C_F), where μ(F) is the smallest unsatisfiable
+    sub-CSP (checked 9/9 against the exact κ₁).
+  - Predicates whose fibres are balanced and have full GF(2) affine hull pass all of them for every
+    y. MAJ5∘XOR₃ and xorAnd qualify (`affhull.py`: dimension 15/15 and 5/5, marginals ½).
+  - Controls fail as expected: maj5 fails half-weight (its LP is infeasible from density ≈ 0.7), and
+    xor3 fails GF(2).
+- **What C_F inherits.** [derived] For a MAJ5∘XOR₃ wiring meeting the hypotheses of
+  `majXor3_pc_degree`, and for every y:
+  - every decision tree separating the arrow-of-time pair has depth Ω(s), via κ₁ ≥ μ(F) > s and
+    `kappaOne_le_depth`;
+  - char-2 PC degree Ω(s), via `pc_subst`, on the pattern of `MajXorPC.ext_to_x`;
+  - DAG-like Res(⊕) size, and hence Res size, exp(Ω(D²/N)), via `pangDegreeSize_holds`, which
+    accepts any CNF.
+
+  For random wirings, s = Θ(n) for all but an O(1/n) fraction.
+- **Measured.**
+  - Extended MAJ5∘XOR₃ at 1,235 ports: 3/3 unsatisfiable instances pass GF(2), GF(3), GF(5) and
+    half-weight, with no exact cover.
+  - The 3-uniform image of these instances (17k ports) was not filter-checked. Only tiny instances
+    were.
+- **What it does not give.** Interpolation still runs one way only, so this gives no
+  inseparability. The arrow pair of C_F could still have a cheap reason outside the dictionary.
+  Through §8bis it rules out invariants *with provable closure* only. And C_F is a gadget family,
+  not the random regular family of §6, where Lemma 5 and 5′ stay open.
+- **Lean.** About 700 new lines would formalise it:
+  - the gadget and cover ⇔ sat;
+  - σ as a polynomial substitution;
+  - the width pull-back;
+  - the explicit half-weight certificate;
+  - κ₁ ≥ μ(F).
+
+  It would reuse `pc_subst`, `majXor3_pc_degree`, `pangDegreeSize_holds`, `size_of_width`,
+  `arrow_disjoint_iff`, `kappaOne_le_depth` and `cover_eq_solvable_iff`.
+
 ## 9. Barriers
 
 - **Relativization.** The arguments here are restriction and adversary arguments on explicit
@@ -328,12 +404,20 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `prover_sim.py`, `prover_sim2.py` | heuristic Provers against the all-ones Delayer | `python3 prover_sim2.py 150 4 3 1` |
 | `invariant_check.py` | SepZ = inductive invariant; I_C closed under Z_C-steps; correctness needed for Z_f | `python3 invariant_check.py` |
 | `lemma5_probe.py`, `lemma5_derivations.py` | augmentation derivations at minimal uncoverable sets: successful vs blocked, derivation sizes | `python3 lemma5_probe.py 12,16,20 6 1` |
+| `transfer/gadget.py`, `transfer/tiny_check.py`, `transfer/medium_check.py`, `transfer/kappa_check.py`, `transfer/affhull.py`, `transfer/blp_scan.py` | §8ter: CSP → curriculum gadget, cover ⇔ sat, filters ⇔ relaxations, κ₁ vs μ(F); raw outputs in `transfer/logs/` | `python3 transfer/tiny_check.py 1`; `python3 transfer/medium_check.py ext 115 120 3 1` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 
 ## Changelog
 
 - 2026-12-09: first version. Covers the Last-Gate Theorem, the gadget, the arrow-of-time pair, the
   dictionary, the decision-tree rung (depth ≥ κ₁ in Lean, Ω(log n) on paper) and the measurements.
+- 2026-12-09: §8ter, the transfer of the repo's MAJ5∘XOR₃ bounds to a filtered exact-cover family
+  (paper and measured).
+- 2026-12-09: novelty check of §2–§3 (Prop C implicit in Kardeş; the Last-Gate Theorem and the
+  gadget corollary not found).
+- 2026-12-09: the forest criterion and the girth corollary in Lean (`ForestCover.lean`); depth
+  greater than ⌊g/d⌋ for local acyclicity up to g lessons. Only the probabilistic girth step of Ω(log n)
+  remains on paper.
 - 2026-12-09: round 7 added. Covers SepZ = Inv_Z with explicit factors, invariants in learning terms,
   the transfer to proofs (unrolling, and the provable-correctness condition that cannot be dropped),
   Lemma 5 and Lemma 5′, fractional half-weight, and the high-density check (Keevash–Knox–Mycroft).
