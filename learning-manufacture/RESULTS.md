@@ -409,22 +409,24 @@ The known sub-n² tools act only from m ≳ n^1.5.
 - The general-field transfer loses a factor r.
 - The constants are astronomical (M ≈ 10³³Δ⁴).
 
-## General Res(⊕) without Pang's relation: exp(Ω(√n)) by Braun's method (Lean: `lean/BraunPort/`, `lean/Braun*.lean`; notes: `lean/notes/ReslinUnconditional.md`)
+## General Res(⊕) without Pang's relation: exp(Ω(n)) by Braun's method (Lean: `lean/BraunPort/`, `lean/Braun*.lean`; notes: `lean/notes/ReslinUnconditional.md`)
 
-**Status.** Proved in Lean with no named hypothesis (no `sorry`; the audit checks 6568 declarations, standard axioms only). Braun's generic CNF subspace criterion (K. Braun, arXiv:2609.23015, Thm 7.1; preprint, not peer-reviewed) is used through his own Lean code, vendored unmodified up to import paths in `lean/BraunPort/` (MIT, Copyright (c) 2026 Kamil Braun).
+**Status.** Proved in Lean with no named hypothesis (no `sorry`; the audit checks 6689 declarations, standard axioms only). Braun's generic CNF subspace criterion (K. Braun, arXiv:2609.23015, Thm 7.1; preprint, not peer-reviewed) is used through his own Lean code, vendored unmodified up to import paths in `lean/BraunPort/` (MIT, Copyright (c) 2026 Kamil Braun).
 
-**Unconditional versions.**
-- `resLin_braun_expanding`: on a wiring with `Expands S s` and variable degree ≤ d₀, for every 3-forcing P (maj5) and every y, every DAG-like Res(⊕) refutation of the canonical CNF satisfies exp((h−1)k²/n) ≤ 2(3·size + 32m), for all h, k meeting explicit conditions. With d₀ = O(1), s, m = Θ(n): size **exp(Ω(√n))**.
-- `resLin_braun_random`: uniform wirings (the model of `pc_hardness_random`), all but a 128K⁴/n + e·n·2^−(d₀+1) fraction; with d₀ = 2log₂n + O(1): size **exp(Ω(√n/log⁵n))**.
-- `resLin_ext_braun_expanding`, `resLin_ext_braun_random`: the same for the learner's extended CNF of MAJ5∘XOR₃ (15-wirings), via substitution of the block parities at the Res(⊕) level (`resLin_ext_pullback`).
+**Unconditional versions** (a = (1024(5d₀)²)² at arity 5, a = (4^15(15d₀)²)² at arity 15).
+- `resLin_braun_expanding_lin`: on a wiring with `Expands S s`, variable degree ≤ d₀ and m ≤ Δn, for every 3-forcing P (maj5) and every y, every DAG-like Res(⊕) refutation of the canonical CNF satisfies exp(n/(128Δa²M²)) ≤ 2(3·size + 32m), for any naturals M, h ≥ 2 with h − 1 ≥ 1024Δa²(1 + ln M), 72d₀(4h+2)n ≤ 64Δa²M·s, 360d₀ ≤ s ≤ n, n ≥ 64Δa²M². With d₀ = O(1) and s = Θ(n) the conditions on M, h are independent of n: size **exp(Ω(n))**.
+- `resLin_braun_random_lin`: uniform wirings (the model of `pc_hardness_random`), all but a 128K⁴/n + e·n·2^−(d₀+1) fraction; with d₀ = 2log₂n + O(1) one needs M = Θ(d₀ log d₀), and the size is **exp(Ω(n/(log¹⁰n·(log log n)²)))**.
+- `resLin_ext_braun_expanding_lin`, `resLin_ext_braun_random_lin`: the same for the learner's extended CNF of MAJ5∘XOR₃ (15-wirings, 1092 in place of 72), via substitution of the block parities at the Res(⊕) level (`resLin_ext_pullback`).
+- Parametric forms: `resLin_braun_linear`, `resLin_ext_braun_linear`: exp((h−1)(k−w)²/n) ≤ 2C(k,w)(3·size + 32m).
+- Superseded: `resLin_braun_expanding`, `resLin_braun_random` (union-bound density, exp(Ω(√n)) and exp(Ω(√n/log⁵n))).
 
-**The chain.** Braun's criterion bounds the size by the dimension of a degree-k space separated from the low-degree consequences of the CNF. The Mikša–Nordström operator fixes the multilinear monomials with empty MN support and kills every derivable line (`Frame.mn_separated`), so these monomials span such a space. A union bound over connected constraint sets (counted by covering walks) shows that at least half of all k-sets qualify for k = O(√n) (`card_bad_le`).
+**The chain.** Braun's criterion bounds the size by the dimension of a degree-k space separated from the low-degree consequences of the CNF. The Mikša–Nordström operator fixes the multilinear monomials with empty MN support and kills every derivable line (`Frame.mn_separated`), so these monomials span such a space. **Density at k = Θ(n) (L4)** is proved by alteration rather than by Harris/FKG and local LYM: the k-sets contain on average at most 32m(ρ²k/n)² witnesses (connected constraint sets with enough hits, counted by covering walks; `sum_wcount_le`); deleting one variable per witness leaves a good (k−w)-set, whence C(n, k−w) ≤ 2C(k,w)·#good (`card_good_ge`), and C(k,w) ≤ e^{w(1+ln(k/w))} (`choose_le_exp`) is e^{O(k²/n)} for w = Θ(k²/n), k = Θ(n).
 
-**Scope.** exp(Ω(n)) still assumes `PangDegreeSize` (`resLin_hardness_random`, `resLin_ext_random`). Removing it needs the full density lemma (Harris/FKG and local LYM) for k = Θ(n), which is not formalised. Constants are astronomical (ρ = 1024(5d₀)² enters as ρ⁴).
+**Scope.** exp(Ω(n)) on *uniform* random wirings, without the polylog loss (which comes from the maximum variable degree d₀ = Θ(log n) in Braun's occurrence condition), still assumes `PangDegreeSize` (`resLin_hardness_random`, `resLin_ext_random`). Constants are astronomical (a² ≈ 4·10¹⁷d₀⁸).
 
 ## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
 
-**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Cor. 1.3; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Thm 1.1 with p = 2, r = 1; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
 
 **In Lean.**
 - `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.

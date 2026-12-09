@@ -6,7 +6,7 @@ import LemmaGRandom
   the Boolean axioms `(xᵢ = 0) ∨ (xᵢ = 1)` and `(0 = 0)`, linear combination, weakening,
   deletion of `0 = 1`), as the list of lines; its size is the length. `resLin_sound`.
 * **`PangDegreeSize`** (named `Prop`, *not proved here*): Pang, arXiv 2610.00837, Thm 1.1 with
-  `p = 2`, `r = 1` (Cor. 1.3): if the PC encoding of a width-`w` CNF on `n` variables has no
+  `p = 2`, `r = 1` (Thm 1.1): if the PC encoding of a width-`w` CNF on `n` variables has no
   degree-`D` refutation over `𝔽₂` and `D ≥ max(32, 8w)`, every Res(⊕) refutation has size
   `≥ exp(D²/(2048n))`.
 * **`resLin_hardness_random`** (proved *from* `PangDegreeSize`): all but a
