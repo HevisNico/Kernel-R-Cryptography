@@ -1,9 +1,9 @@
 # PresenceHard.lean: presence of a lesson is exponentially hard to certify in Res(⊕)
 
-Build: `lake build PresenceHard` in this folder (Lean v4.35.0, Mathlib v4.35.0,
-`warningAsError = true`). `PresenceHard` is added to `lakefile.toml` (lib + default target) and
-to `Audit.lean` (import + `auditedModules`). The build has no `sorry`, no `axiom` and no
-`native_decide`; the full `lake build` audit reports "8710 declarations checked; only propext,
+Build: `lake build PresenceHard PresenceAbsence` in this folder (Lean v4.35.0, Mathlib v4.35.0,
+`warningAsError = true`). `PresenceHard` and `PresenceAbsence` are added to `lakefile.toml`
+(lib + default target) and to `Audit.lean` (import + `auditedModules`). The build has no `sorry`, no `axiom` and no
+`native_decide`; the full `lake build` audit reports "8758 declarations checked; only propext,
 Classical.choice, Quot.sound".
 
 ## Setting
@@ -110,8 +110,53 @@ far from any measurable size and are not optimised; the content is the asymptoti
   i.e. when the constraints are unsatisfiable. `card_sat_targets_le` bounds the satisfiable
   targets by `2^n` of `2^m`, which is a vanishing fraction only for `m ≥ n + ω(1)` (e.g. `Δ ≥ 2`
   with `m = Δn`); the theorem is stated for all `y` and all `Δ ≥ 1`.
-- **Absence side.** The one-port deletion certificate is `free_deletion_complete` and
-  `zero_port_exact` (`ReceiptFree.lean`, `ZeroPort.lean`), stated for general curricula. In the
-  state `ind W*` of this gadget every port carries one dose, so no lesson of `E(S, y)` has a zero
-  port there; the gadget itself does not exhibit the deletion certificate.
+- **Absence side.** In the state `ind W*` of `W* ::ₘ E(S, y)` every port carries one dose, so no
+  lesson of `E(S, y)` has a zero port. `PresenceAbsence.lean` (next section) exhibits both halves
+  in one published state by adding fresh ports and decoy lessons; the absent lessons that carry a
+  zero-port certificate there are these added decoys, not lessons of `E(S, y)`. The lessons of
+  `E(S, y)`, which the honest history does not write either, have no zero port and no one-port
+  certificate (the reader is exact, so none exists at that reading).
 - **Model.** Scopes are independent uniform injective 5-tuples (as in `LemmaGRandom.lean`).
+
+## Absence and presence in one published state (`PresenceAbsence.lean`)
+
+**Construction.** Add `r` fresh ports `⊥_i` (`PortX k n m r := Port k n m ⊕ Fin r`) outside `W*`
+and, for every lesson `L` of `E(S, y)` and every `i`, the decoy `decoy S L i = L ∪ {⊥_i}` (a copy
+of the gadget lesson extended by a fresh port). The curriculum is
+`WstarX r ::ₘ currX P S y r`, with `currX = E(S, y) (lifted) + decoys`, and the published state is
+`ind W*` (gadget ports at 1, fresh ports at 0). The honest history writes `W*` first; every other
+lesson then meets a port at 1 and is blocked (`t = 1`).
+
+| statement | Lean | hypotheses |
+|---|---|---|
+| witness with decoys: `ind W` lived with `W` as only writer; `W` undeniable iff `c0` has no exact cover of `W`; each decoy has a zero port certifying, for every history, that it is not written, and the retraining without it lives the same state | `D1.witness_decoy` | `t = 1`, `C ≥ 1`, lessons of `c0` nonempty inside `W`, decoys meet `W` and leave it |
+| an exact cover of `ind W` by `c0 + d` uses no decoy | `D1.exactCover_decoy_iff` | lessons of `c0` inside `W`, decoys leave `W` |
+| the zero-port reader at `ind W` is exact | `D1.ind_reader_exact` | `C ≥ 1`, `T` nonempty |
+| exact covers are invariant under an embedding of the ports | `exactCover_map_iff` | none |
+| the gadget instance: lived, `W*` undeniable iff `G` unsatisfiable iff no solution, one-port certificate for every decoy, exact reader, the lessons with a zero port are exactly the decoys | `presence_absence_gadget` | `n ≥ 1`, `C ≥ 1`, any `r` |
+| the combination on random wirings | `absence_cheap_presence_hard_random` | as `presence_hard_random`, any `r` |
+
+`absence_cheap_presence_hard_random` in words: with the constants of `presence_receipt_random`, for
+all but a `(128K⁴ + 144MΛ)/n` fraction of the `maj5` wirings `S`, for every target `y`, every cap
+`C ≥ 1` and every number `r` of fresh ports, in the single published state `ind W*` of
+`W* ::ₘ (E(S, y) + decoys)`:
+1. the state is lived, with `W*` as its only writer;
+2. every decoy `L ∪ {⊥_i}` is in the curriculum, the retraining without it reaches the same state,
+   its port `⊥_i` reads 0, and for every history, reading 0 at `⊥_i` certifies that the decoy is not
+   written;
+3. `W*` is undeniable iff `maj5(x_{S j}) = y j` has no solution;
+4. every Res(⊕) refutation of `G` has at least `exp(⌊⌊n/(72MΛ)⌋/5⌋² / (2048(2n + 16m)))` lines.
+
+**Why the bound transfers unchanged.** A decoy contains its fresh port, which reads 0 in `ind W*`,
+so it cannot belong to an exact cover of `ind W*` (`exactCover_decoy_iff`). Presence of `W*` is
+therefore equivalent to unsatisfiability of the same CNF `G = gCNF P S y`, and the Res(⊕) bound is
+literally `presence_hard_random`; no restriction argument is needed. The exact-cover CNF of the
+extended curriculum (with decoy variables and fresh-port clauses) is not considered: the stated
+presence certificates are Res(⊕) refutations of `G`.
+
+**Scope.** The absent lessons with a cheap certificate are added decoys, chosen so that their
+fresh port stays at 0. With `r ≥ 1` there are `r·(2n + 16m)` of them for `maj5`. The lessons of
+`E(S, y)` itself are not written by the honest history either, but in `ind W*` all their ports
+read 1, and the reading of their ports does not certify their absence (`zero_port_exact`: some
+history containing such a lesson writes it and matches that reading).
+

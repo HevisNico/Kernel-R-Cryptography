@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "SwitchRadius", "SwitchRandom", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "MonoPoly", "NegPoly", "FischPoly", "ReceiptFree", "PresenceHard", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "SwitchRadius", "SwitchRandom", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "MonoPoly", "NegPoly", "FischPoly", "ReceiptFree", "PresenceHard", "PresenceAbsence", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -76,6 +76,9 @@ name = "ReceiptFree"
 
 [[lean_lib]]
 name = "PresenceHard"
+
+[[lean_lib]]
+name = "PresenceAbsence"
 
 [[lean_lib]]
 name = "Audit"
