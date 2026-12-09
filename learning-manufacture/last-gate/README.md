@@ -4,8 +4,8 @@
 far and will be extended as the route advances.
 
 Tags:
-- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`), with no `sorry` and
-  covered by `#audit_project`.
+- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`),
+  with no `sorry` and covered by `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
   scripts in this folder.
 - **[measured]**: measured with the scripts in this folder.
@@ -322,7 +322,8 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
 
 ## 8ter. A filtered family that inherits the repo's bounds (round 8: transfer from the socle)
 
-[derived on paper and measured; not in Lean. Scripts: `transfer/`]
+[derived on paper and measured. The gadget, cover ⇔ sat and the decision-tree rung are in Lean
+(`lean/CspGadget.lean`); the filters and the proof-system bounds are not. Scripts: `transfer/`]
 
 The question was whether a bound already proved in the repository transfers to the exact-cover
 encoding of a curriculum family that passes every filter of §5. **It does, for the MAJ5∘XOR₃
@@ -335,7 +336,8 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
     for every a with P_j(a) = y_j.
   - A 3-uniform version pads each lesson and replaces it by a rigid gadget on a cubic multigraph.
     That is a literal substitution, so every proof system is closed under it.
-- **Exact cover ⇔ satisfiable.** [derived; checked 300/300 on tiny instances] C_F has an exact
+- **Exact cover ⇔ satisfiable.** [Lean, `exactCover_iff_sat`, `arrow_disjoint_iff_unsat`, for
+  every CSP of `HardHalf.lean`; checked 300/300 on tiny instances] C_F has an exact
   cover iff F is satisfiable. For the learner's extended CNF of MAJ5∘XOR₃, that means iff y has a
   preimage. The arrow-of-time pair of C_F is disjoint exactly when y ∉ Im f.
 - **The filters pull back to standard relaxations of F.** [derived; measured]
@@ -366,15 +368,23 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
   inseparability. The arrow pair of C_F could still have a cheap reason outside the dictionary.
   Through §8bis it rules out invariants *with provable closure* only. And C_F is a gadget family,
   not the random regular family of §6, where Lemma 5 and 5′ stay open.
-- **Lean.** About 700 new lines would formalise it:
-  - the gadget and cover ⇔ sat;
-  - σ as a polynomial substitution;
-  - the width pull-back;
-  - the explicit half-weight certificate;
-  - κ₁ ≥ μ(F).
+- **Lean.** `lean/CspGadget.lean` (454 lines) formalises the gadget for every CSP of
+  `HardHalf.lean`:
+  - exact cover ⇔ satisfiable, and arrow pair disjoint ⇔ unsatisfiable;
+  - s-local satisfiability ⇒ every set of ≤ s ports is covered ⇒ every separating tree is deeper
+    than s, and κ₁ > s when the CSP is unsatisfiable;
+  - for Goldreich's `xorAnd` learner (`HardHalfExpansion`): for all but a 128K⁴/n fraction of
+    random wirings and every target y, separating depth > ⌊n/M⌋, linear in n
+    (`gadget_depth_linear`).
 
-  It would reuse `pc_subst`, `majXor3_pc_degree`, `pangDegreeSize_holds`, `size_of_width`,
-  `arrow_disjoint_iff`, `kappaOne_le_depth` and `cover_eq_solvable_iff`.
+  Still on paper:
+  - the MAJ5∘XOR₃ instantiation, which needs a `LocallySat` theorem for its extended CSP; Lemma G
+    proves the expansion it needs only internally;
+  - the pull-back of the GF(q) and half-weight filters;
+  - κ₁ ≥ μ(F) as such;
+  - the PC-degree and Res(⊕) bounds, through `pc_subst`, `majXor3_pc_degree` and
+    `pangDegreeSize_holds`;
+  - the 3-uniform padding.
 
 ## 9. Barriers
 
@@ -418,6 +428,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-09: the forest criterion and the girth corollary in Lean (`ForestCover.lean`); depth
   greater than ⌊g/d⌋ for local acyclicity up to g lessons. Only the probabilistic girth step of Ω(log n)
   remains on paper.
+- 2026-12-09: the CSP-to-curriculum gadget in Lean (`CspGadget.lean`): cover ⇔ sat for every CSP,
+  and linear separating depth for the gadget curricula of Goldreich's `xorAnd` learner on almost
+  all wirings.
 - 2026-12-09: round 7 added. Covers SepZ = Inv_Z with explicit factors, invariants in learning terms,
   the transfer to proofs (unrolling, and the provable-correctness condition that cannot be dropped),
   Lemma 5 and Lemma 5′, fractional half-weight, and the high-density check (Keevash–Knox–Mycroft).

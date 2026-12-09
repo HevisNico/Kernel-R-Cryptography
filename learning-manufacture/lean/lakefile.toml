@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "ArrowPair", "ForestCover", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "NegPoly", "FischPoly", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "SwitchFree", "ArrowPair", "ForestCover", "CspGadget", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "NegPoly", "FischPoly", "PangBridge", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StatementProof", "Statement", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -34,6 +34,9 @@ name = "ArrowPair"
 
 [[lean_lib]]
 name = "ForestCover"
+
+[[lean_lib]]
+name = "CspGadget"
 
 [[lean_lib]]
 name = "OrderDegeneracy"
