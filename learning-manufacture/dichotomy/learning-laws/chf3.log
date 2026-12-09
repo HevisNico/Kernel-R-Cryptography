@@ -1,0 +1,5 @@
+('E1 lived(3,2,1) <=> block + CHF3', True) 8768
+('E2 covering forest exists', False) 62
+('E2 covering forest exists', True) 849
+('E2 some maximum forest covers (Gallai holds)', True) 849
+E3 NO instances (every vertex in a triple, no covering forest): Counter({9: 28, 7: 20, 11: 8, 5: 6})

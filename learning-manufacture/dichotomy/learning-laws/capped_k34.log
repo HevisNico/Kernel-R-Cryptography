@@ -1,0 +1,3 @@
+C=2 t=3 K_{3,2}: counts ok=True, lived=False
+C=3 t=5 K_{4,3}: counts ok=True, lived=False
+C=4 t=7 K_{5,4}: counts ok=True, lived=False

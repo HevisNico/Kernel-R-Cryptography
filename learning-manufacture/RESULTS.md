@@ -689,7 +689,7 @@ Each was run at lesson size k = 2, 3 and 4. Further rules covered graded doses, 
 - **Predicted NP-hard (46 rules):** 34 measured hard, once the three-ingredient k = 4 rules are re-measured at overlap density. The other 10 easy cases are distributional: random curricula almost never produce the hard relation, as with clipped guards at t > C, although the worst case is still NP-hard.
 
 **Corrections to the roadmap's claim.**
-- **"P iff weak near-unanimity polymorphism" is false at k = 2.** Three-ingredient rules with 2-port lessons have no polymorphism yet are polynomial (perfect or b-matching). The theorem must be indexed by (Γ_R, k): Schaefer and Bulatov–Zhuk for k ≥ 3, edge-CSP and general-factor theory for k = 2.
+- **"P iff weak near-unanimity polymorphism" is false at k = 2.** Three-ingredient rules with 2-port lessons have no polymorphism, yet their per-port constraint is polynomial (perfect or b-matching). The theorem must be indexed by (Γ_R, k): Schaefer and Bulatov–Zhuk for k ≥ 3, edge-CSP and general-factor theory for k = 2. This does not make 2-port lessons easy: with the order included, the guarded rule at k = 2 is known to be polynomial only for t = 1 or t ≥ 2C; it is NP-complete for 2 ≤ t ≤ C and open for C < t < 2C ([classification below](#guarded-learning-laws-on-one-cell-recovering-the-past-is-in-p-or-np-complete-lean-leanlawlean-checked-dichotomylearning-laws)).
 - **Order collapse fails for guarded t ≥ 2,** consistent with D1. The history language there must include ordering, which puts it outside the finite-template dichotomy.
 - **The k = 2 predictions ignore the order.** Rules 11 and 20 (guarded, t = 2, C = 2 or 3, k = 2) were predicted P from Γ_R, an exact degree factor. In the worst case they are NP-complete through the order condition alone ([below](#the-lived-order-alone-can-make-the-past-np-hard-2-port-lessons-at-t--2-lean-leanorderhamiltonlean-checked-dichotomyorder-collapse)). Their measured costs are on random curricula. So k ≥ 3 is not needed for hardness once t ≥ 2.
 - **The silence guard as such is not necessary for hardness.** Unguarded all-or-none rules, where a write is vetoed if any port is saturated, are NP-hard; at C = 1 such a rule is literally the t = 1 guard. What is needed is a hidden per-lesson yes/no choice, whole doses and k ≥ 3, plus forward-only writes for the rule-to-constraint map to exist.
@@ -801,6 +801,41 @@ Even then, analog probing (the clone barrier) remains.
 - A classification of learning rules by the status of their past must therefore be indexed by Γ_R *and* its degeneracy order, as D1 anticipated. This is a first explicit separation.
 
 **Check** (`check_hamilton.py`). 1,259 random graphs with n ≤ 7. Reachability is decided by exact search over every order, not through D1; Hamiltonian paths by brute force. 0 mismatches (428 graphs with a path, 831 without). On the same graphs, every t = 1 state agrees with "perfect matching of its support, every edge blocked": 0 mismatches.
+
+## Guarded learning laws on one cell: recovering the past is in P or NP-complete (Lean, `lean/Law*.lean`; checked, `dichotomy/learning-laws/`)
+
+**Question.** For a guarded law on one cell (threshold t, cap C, dose d, lessons of at most k ports), when is it hard to decide whether a public final state has a lived past?
+
+**Reductions** (Lean, `LawReduce.lean`). Dose d ≥ C behaves as (⌈t/C⌉, 1, 1) and d ∣ C as (⌈t/d⌉, C/d, 1), states scaled (`finals_sum_dose_ge`, `finals_sum_dvd`). The max guard with t ≤ C is the veto at cap t; with t > C it is no guard (`finals_max_eq_veto`, `finals_max_eq_none`). All are equalities of the sets of final states. Doses 1 < d < C with d ∤ C are not reduced.
+
+**Classification** (sum guard, dose 1; full table and proofs in [`lean/notes/LearningLawDichotomy.md`](lean/notes/LearningLawDichotomy.md)).
+
+| Cell | Complexity | Status |
+|---|---|---|
+| t ≥ kC, or k = 1 | P, unique final state | Lean (`orderFree_unique`) |
+| t = 1, k ≤ 2 | P, perfect matching | Lean reduction (`thresholdOne_lived_iff`); Edmonds cited |
+| t = 1, k ≥ 3 | NP-complete | Lean (`thresholdOne_lived_iff`, `oneCell_lived_iff_exactCover`) |
+| k = 2, t = 2 ≤ C | NP-complete | Lean (`twoPort_lived_iff_hamPath`) |
+| k = 2, 3 ≤ t ≤ C | NP-complete, new | Lean (`preload_lived_iff`, `bipartite_lived_iff_hamPath`) |
+| k = 2, 2 ≤ C < t < 2C | open | counts in P (Cornuéjols); the order bites (K_{C+1,C}) |
+| k ≥ 3, C ≥ 2, 2 ≤ t ≤ kC − 1 | NP-complete, new for t > k | Lean gadget correctness (`band_lived_iff`, `band_cover`); SAT encodings of bands 1 and 2 on paper |
+| C = 1, k ≥ t + 2 | NP-complete | Lean (`hub_lived_iff_exactCover`) |
+| C = 1, k = t + 1, t ≥ 2 | open (t = 2: CHF3) | conjecture |
+
+No guard is P (`finals_none`). Veto and max guards are P for k ≤ 2 (exact f-factor, Tutte) and NP-complete for k ≥ 3 (cap 1 in Lean, `finals_veto_one`).
+
+**New reductions.**
+- **k = 2, 3 ≤ t ≤ C.** Preload one side of a bipartite graph with t − 2 doses, each the root edge of a private gadget that cannot be peeled while the vertex keeps an original writer and peels completely once it does not. The target "1 at s, s′, 2 elsewhere, plus t − 2 on one side" is lived iff the graph has a Hamiltonian s–s′ path. Gadgets exist for every t ≥ 3: a double edge for t = 3, two hubs with triple-edge connectors for t ≥ 4 (`gadget_exists`).
+- **k ≥ 3, C ≥ 2, every t ≤ kC − 1.** Exact ports (target below C), colours (target C, one dummy short) and free ports, padded with dummies on private ports: the order never matters (`count_collapse`), and band j (j exact ports per option) is lived iff some options cover every exact port once and every colour. Every t lies in a band j ∈ [1, k] (`band_cover`). The three bands j ∈ {k, 2, 1} alone leave gaps (k = 5, C = 2, t = 6).
+- **C = 1, k ≥ t + 2.** Pad every option with the same t − 1 hubs: after the first write, an option writes iff none of its elements is set, so the all-ones target is lived iff an exact cover exists.
+
+**Open cells.**
+- **CHF3 line** (C = 1, k = t + 1, t ≥ 2). At t = 2: does a 3-uniform family contain a Berge-acyclic sub-family covering W? Conjectured Gallai-type identity: if a covering Berge-forest exists, some maximum one covers W. 0 counterexamples in about 34,600 YES instances (random families and adversarial search). The per-vertex shortcut is false ({012, 023, 024}). A parity lemma (a Berge-tree with e triples has 2e + 1 ports) rules out triple-only gadget encodings into spanning hypertrees; MSO₂ gives P on bounded treewidth.
+- **Capped k = 2** (2 ≤ C < t < 2C). The counts are a general factor with gaps ≤ 1 (P), but K_{C+1,C} with all targets C is count-feasible and not lived; the pseudoforest-witness conjecture is false (5 of 1,589).
+
+**Conjectured dichotomy.** P iff the order is irrelevant (t ≥ kC or k = 1) or t = 1, k ≤ 2; NP-complete otherwise.
+
+**Check** (`dichotomy/learning-laws/`). The order-free solver equals brute force over all orders on 24,000 law–curriculum pairs; every reduction agrees with brute force on its instances (Hamiltonian path t = 2..6, 297 or 298 graphs per cell; bands, 32 cells × 80 instances), and every YES witness is replayed through the simulator (1,915 replays).
 
 ## Deniable lessons: could the state have been reached without a given lesson? (Lean, `lean/Deniability.lean`; checked, `dichotomy/order-collapse/`, `natural/deniability.py`)
 
@@ -1523,7 +1558,7 @@ These must exclude partial doses. This has not been simulated.
 | `lean/` | the Lean package (`lake build` runs every proof and the axiom audit); `notes/` holds detailed write-ups |
 | `lean-native/` | bridges M1–M5 in kernel-R's native cell semantics; build steps in its README |
 | `lean-bridges/` | Lean map and missing bridges |
-| `dichotomy/` | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
+| `dichotomy/` | order collapse, polymorphism census, learning laws on one cell, native competition, read at entry, tolerance boxes |
 | `hardness/` | planted generator and attacks (CDCL, Algorithm X, local search, BP, MILP, X3C), algebraic degree, parity solvers, Res(⊕), MAJ5∘XOR₃ |
 | `natural/` | natural learners: plurality, stress tests, moments, the unique-and-hard window, deniable lessons |
 | `classification/` | guarded laws against depression, and the unguarded control |
