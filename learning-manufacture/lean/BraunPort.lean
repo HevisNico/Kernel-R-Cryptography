@@ -1,0 +1,32 @@
+-- Umbrella module for the vendored Lean closure of Braun's generic CNF subspace criterion
+-- (github.com/kbr-/math-research @8904bf09, Copyright (c) 2026 Kamil Braun, MIT; see BraunPort/LICENSE).
+import BraunPort.AffineBlockRestriction
+import BraunPort.AffineClauseCompression
+import BraunPort.AffineClauseRegistry
+import BraunPort.AffineClauseResolution
+import BraunPort.AffineClauseWeakening
+import BraunPort.AffineDAGRegistry
+import BraunPort.AffineFamilyRemovalWithUnits
+import BraunPort.AffineForm
+import BraunPort.AffineLiteralProduct
+import BraunPort.AffineRestrictionIdeal
+import BraunPort.AffineSystemLinearAlgebra
+import BraunPort.BinaryAffineZeroCover
+import BraunPort.BinarySemanticAffineCover
+import BraunPort.BitPHPClauseTransfer
+import BraunPort.BitPHPInitialBridge
+import BraunPort.BooleanReduction
+import BraunPort.CompactBitDecoder
+import BraunPort.CoordinateRestrictionIdeal
+import BraunPort.FiniteAffineCoordinates
+import BraunPort.FiniteAffinePolynomial
+import BraunPort.FiniteAffineSpan
+import BraunPort.FreshENSBlock
+import BraunPort.GenericAffineSubspaceConsequence
+import BraunPort.GenericCNFSubspaceCriterion
+import BraunPort.LowRankENS
+import BraunPort.MpTelescoping
+import BraunPort.OrdinaryRestrictionDimension
+import BraunPort.PolynomialCalculus
+import BraunPort.PolynomialCalculusReuse
+import BraunPort.PolynomialCalculusSubstitution
