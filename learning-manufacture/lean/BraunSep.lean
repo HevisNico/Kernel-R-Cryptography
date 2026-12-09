@@ -2,7 +2,7 @@ import PCSubst
 
 /-! # MN-separated spaces, the input to Braun's generic criterion
 
-Braun (arXiv 2609.23015, Thm 7.1 = Lean `generic_CNF_subspace_criterion`) turns a space `U` of
+Braun (arXiv 2609.23015 v2, Theorem 9.1 = Lean `generic_CNF_subspace_criterion`) turns a space `U` of
 degree-`≤ k` polynomials with `U ∩ Cons_B(old) = 0`, `B = k(max(2h+w,4h+1)+1)`, into the size bound
 `dim U ≤ (3S+|J|)·C(v-h(k+1)-1+k, k)`.  This file proves the *separation* half for our objects:
 

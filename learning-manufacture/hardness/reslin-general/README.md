@@ -133,7 +133,7 @@ I know of no technique for that. Lemma C's violations, which the earlier study f
 | object | P 2-stifled (P5*, maj5, P6, MAJ5∘XOR_r), wiring (W1)+(W2) | defined; P5* and P6 verified by exhaustive / SAT computation (`stifle5.c`, `satsearch.py`, `boolprops.py`) |
 | wiring | random near-regular wiring satisfies (W2) with s = γn | proved (first moment, §3); measured s* in §4 |
 | Lemma G | PC_F (any field) degree > (1−2ε)s / (6d₀C(k−1,2)) = Ω(n) for every y | **proved** (MN Thm 3.8 + Claims 1–2); core Lemma R tested exactly (0 violations) |
-| Pang | Res(⊕) size ≥ exp(D²/(2048n)) = exp(c²n/2048) once D ≥ max(32, 8k) | cited (arXiv 2610.00837, Cor. 1.3; preprint, not refereed) |
+| Pang | Res(⊕) size ≥ exp(D²/(2048n)) = exp(c²n/2048) once D ≥ max(32, 8k) | cited (arXiv 2610.00837, Thm 1.1 with p = 2, r = 1; preprint, not refereed) |
 | learner | `key_iff_sat`: post y has a key ⇔ goldCSP(P,S,y) is satisfiable; M3 gadget native (≤ 3 ports, θ ∈ {0,1}, cap 1), arbitrary 5-input P | proved in Lean (m3/results.md, modulo the named `M2CellMatch` / `M4Coincidence` hypotheses) |
 | conclusion | every Res(⊕) certificate that a post-state y outside the image has no key, written as canonCNF(goldCSP), has size exp(Ω(n)) | follows (k = 5 today) |
 

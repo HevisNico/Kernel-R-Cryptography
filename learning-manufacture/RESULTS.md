@@ -426,7 +426,7 @@ The known sub-n² tools act only from m ≳ n^1.5.
 
 ## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
 
-**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Cor. 1.3; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Thm 1.1 with p = 2, r = 1; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
 
 **In Lean.**
 - `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.

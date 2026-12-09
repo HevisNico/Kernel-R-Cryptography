@@ -344,7 +344,7 @@ The proof formalises the Mikša–Nordström criterion [MN15, Thm 3.8, with no e
 
 ### 6.4 DAG-like Res(⊕) through Pang's relation
 
-Pang [Pan26, Cor. 1.3] relates PC degree over GF(2) to Res(⊕) size: if a CNF of width w has no GF(2) refutation of degree D ≥ max(32, 8w), every Res(⊕) refutation has size ≥ exp(D²/(2048n)). We state this as the named proposition `PangDegreeSize`. It is a preprint, not peer-reviewed, and is not formalised here. Braun [Bra26], also a preprint not peer-reviewed, proves an exponential DAG-like Res(⊕) lower bound for the bit pigeonhole principle, formalised in Lean 4; Pang's relation adapts its common-multiplier idea.
+Pang [Pan26, Thm 1.1 with p = 2, r = 1] relates PC degree over GF(2) to Res(⊕) size: if a CNF of width w has no GF(2) refutation of degree D ≥ max(32, 8w), every Res(⊕) refutation has size ≥ exp(D²/(2048n)). We state this as the named proposition `PangDegreeSize`. It is a preprint, not peer-reviewed, and is not formalised here. Braun [Bra26], also a preprint not peer-reviewed, proves an exponential DAG-like Res(⊕) lower bound for the bit pigeonhole principle, formalised in Lean 4; Pang's relation adapts its common-multiplier idea.
 
 **Theorem 6.4** [Lean, assuming `PangDegreeSize`, `LemmaGScaffold.lean`]. For m ≤ Δn and n ≥ 2880MΛ, all but a (128K⁴ + 144MΛ)/n fraction of wirings satisfy: for every 3-forcing P and every y, every DAG-like Res(⊕) refutation of the canonical CNF has size ≥ exp(⌊n/(72MΛ)⌋²/(2048n)) = exp(Ω(n)) (`resLin_hardness_random`), and such a refutation certifies that post y has no lived key (`resLin_certifies_no_key`). The PC results of §6.3 do not depend on Pang's relation.
 
@@ -515,7 +515,7 @@ A census of 99 single-cell rules classified by Schaefer's theorem and general-fa
 ### 10.1 Limitations
 
 - **Hardness against all algorithms** is the one-way-function assumption. Theorem 4.3 makes the equivalence exact: its counting core is in Lean, its running-time accounting on paper; no unconditional statement of that kind is claimed.
-- **Proof-complexity constants** are astronomically small (§6.5); the bounds are exponential only asymptotically. The general Res(⊕) bound is unconditional at exp(Ω(n)) on bounded-degree expanders and at exp(Ω(n/polylog n)) on random wirings; exp(Ω(n)) on random wirings rests on Pang's relation [Pan26, Cor. 1.3], a preprint not peer-reviewed and not formalised here. The Res(⊕) and PC bounds do not cover x₀⊕x₁⊕x₂⊕x₃x₄.
+- **Proof-complexity constants** are astronomically small (§6.5); the bounds are exponential only asymptotically. The general Res(⊕) bound is unconditional at exp(Ω(n)) on bounded-degree expanders and at exp(Ω(n/polylog n)) on random wirings; exp(Ω(n)) on random wirings rests on Pang's relation [Pan26, Thm 1.1 with p = 2, r = 1], a preprint not peer-reviewed and not formalised here. The Res(⊕) and PC bounds do not cover x₀⊕x₁⊕x₂⊕x₃x₄.
 - **Encoding.** All lower bounds concern the race-bit encoding of non-forgeability; transfer to a direct encoding of timed histories is open.
 - **M5.** The equivalence on the real device with b carried assumes a per-predicate timing certificate that is checked numerically on 352 lives, not proved for all reachable states, and covers only lives of the honest shape.
 - **Physical scope.** The native results concern the cell of `CELL.md` within stated boxes. There is no transistor-level simulation of the gadget and no chip. Lean covers ±0.3 %; the wider boxes of §5.7 are measured.
@@ -613,6 +613,6 @@ Nicolas Breuillaud directs the work with assistance from Claude (Anthropic) on m
 - [LP22] Y. Liu, R. Pass. On one-way functions from NP-complete problems. *CCC* 2022; ECCC TR21-059.
 - [MN15] M. Mikša, J. Nordström. A generalized method for proving polynomial calculus degree lower bounds. *CCC* 2015; arXiv:1505.01358.
 - [MPZ02] M. Mézard, G. Parisi, R. Zecchina. Analytic and algorithmic solution of random satisfiability problems. *Science* 297, 2002.
-- [Pan26] S. Pang. A degree–size relation for resolution over polynomials. arXiv:2610.00837, 2026. Preprint, not peer-reviewed. The general Res(⊕) bound of §6.4 assumes its Cor. 1.3.
+- [Pan26] S. Pang. A degree–size relation for resolution over polynomials. arXiv:2610.00837, 2026. Preprint, not peer-reviewed. The general Res(⊕) bound of §6.4 assumes its Theorem 1.1 with p = 2, r = 1 (equivalently the explicit form behind its Cor. 1.3).
 - [RW94] R. W. Robinson, N. C. Wormald. Almost all regular graphs are Hamiltonian. *Random Struct. Algorithms* 5, 1994.
 - [Yao82] A. C. Yao. Theory and applications of trapdoor functions. *FOCS* 1982.

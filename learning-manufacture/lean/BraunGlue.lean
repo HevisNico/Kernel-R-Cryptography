@@ -3,7 +3,7 @@ import BraunPort.GenericCNFSubspaceCriterion
 
 /-! # Braun's generic criterion + our MN operator
 
-Composes Braun's machine-checked `generic_CNF_subspace_criterion` (arXiv 2609.23015, Thm 7.1,
+Composes Braun's machine-checked `generic_CNF_subspace_criterion` (arXiv 2609.23015 v2, Theorem 9.1,
 vendored in `BraunPort/` from the math-research repository of K. Braun, commit 8904bf09, MIT) with our MN separation
 (`Frame.mn_separated`, `BraunSep.lean`).
 
