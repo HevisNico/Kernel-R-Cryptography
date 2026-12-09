@@ -1,6 +1,6 @@
 # Lemma G: a route to an exponential DAG-like Res(⊕) lower bound for the learner
 
-Date: 2026-12-07. Status: Lemma G is now proved in Lean (`lean/PCBasic.lean`, `PCReduce.lean`, `PCExpander.lean`, `LemmaG.lean`, `LemmaGRandom.lean`; see `lean/notes/LemmaG_results.md`). Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint) is stated as `PangDegreeSize` in `LemmaGScaffold.lean`; it is needed only for exp(Ω(n)). Without it, Braun's method (arXiv 2609.23015, Lean code vendored in `lean/BraunPort/`) gives Res(⊕) size exp(Ω(√n)) on bounded-degree expanders and exp(Ω(√n/log⁵n)) on random wirings (`resLin_braun_expanding`, `resLin_braun_random`; `lean/notes/ReslinUnconditional.md`). Scripts and logs are in this folder.
+Date: 2026-12-07. Status: Lemma G is now proved in Lean (`lean/PCBasic.lean`, `PCReduce.lean`, `PCExpander.lean`, `LemmaG.lean`, `LemmaGRandom.lean`; see `lean/notes/LemmaG_results.md`). Pang's degree–size relation (arXiv 2610.00837, an unrefereed preprint) is stated as `PangDegreeSize` in `LemmaGScaffold.lean`; it is needed only for exp(Ω(n)) on uniform random wirings. Without it, Braun's method (arXiv 2609.23015, Lean code vendored in `lean/BraunPort/`) gives Res(⊕) size exp(Ω(n)) on bounded-degree expanders and exp(Ω(n/(log¹⁰n·(log log n)²))) on random wirings (`resLin_braun_expanding_lin`, `resLin_braun_random_lin`, and `resLin_ext_*_lin` for MAJ5∘XOR₃; `lean/notes/ReslinUnconditional.md`). Scripts and logs are in this folder.
 
 ## 0. Bottom line
 
@@ -133,7 +133,7 @@ I know of no technique for that. Lemma C's violations, which the earlier study f
 | object | P 2-stifled (P5*, maj5, P6, MAJ5∘XOR_r), wiring (W1)+(W2) | defined; P5* and P6 verified by exhaustive / SAT computation (`stifle5.c`, `satsearch.py`, `boolprops.py`) |
 | wiring | random near-regular wiring satisfies (W2) with s = γn | proved (first moment, §3); measured s* in §4 |
 | Lemma G | PC_F (any field) degree > (1−2ε)s / (6d₀C(k−1,2)) = Ω(n) for every y | **proved** (MN Thm 3.8 + Claims 1–2); core Lemma R tested exactly (0 violations) |
-| Pang | Res(⊕) size ≥ exp(D²/(2048n)) = exp(c²n/2048) once D ≥ max(32, 8k) | cited (arXiv 2610.00837, Cor. 1.3; preprint, not refereed) |
+| Pang | Res(⊕) size ≥ exp(D²/(2048n)) = exp(c²n/2048) once D ≥ max(32, 8k) | cited (arXiv 2610.00837, Thm 1.1 with p = 2, r = 1; preprint, not refereed) |
 | learner | `key_iff_sat`: post y has a key ⇔ goldCSP(P,S,y) is satisfiable; M3 gadget native (≤ 3 ports, θ ∈ {0,1}, cap 1), arbitrary 5-input P | proved in Lean (m3/results.md, modulo the named `M2CellMatch` / `M4Coincidence` hypotheses) |
 | conclusion | every Res(⊕) certificate that a post-state y outside the image has no key, written as canonCNF(goldCSP), has size exp(Ω(n)) | follows (k = 5 today) |
 
