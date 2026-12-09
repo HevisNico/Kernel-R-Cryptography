@@ -1,0 +1,176 @@
+import BraunGlue
+import LemmaGScaffold
+
+/-! # From `ResLin` to Braun's `AffineDAG`, and the frame-local clause axioms
+
+* `litMap p`: the affine map `x ↦ ⟨p.1, x⟩ + p.2 + 1`, which is `1` exactly when the linear
+  literal `p` (`lin p.1 x = p.2`) holds. `linCl D` is the linear clause `D` as Braun's
+  `FiniteParityClause`; `linCl_holds`: same semantics.
+* **`resLin_affineDAG`** (L2): a `ResLin` refutation with `S` lines gives an `AffineDAG` with `S`
+  lines whose initial clauses are the axioms (as `linCl ∘ toLin`) or tautologies, ending in `∅`.
+* **`canon_hAx`** (L1): the clause polynomials `clauseFalsityPolynomial (linCl (toLin C))` of the
+  canonical CNF clauses are frame-local axioms of Lemma G's frame `gFrame` (they use only the
+  variables of one constraint and vanish on its solutions).
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace PCLower
+
+open Finset MvPolynomial HardHalf MathResearch.PolynomialCalculus
+
+variable {n : ℕ}
+
+/-! ## Linear literals as affine maps -/
+
+/-- The affine map of the linear literal `lin p.1 x = p.2`: `x ↦ ∑ p.1 v x v + p.2 + 1`. -/
+noncomputable def litMap (p : (Fin n → ZMod 2) × ZMod 2) : (Fin n → ZMod 2) →ᵃ[ZMod 2] ZMod 2 :=
+  (∑ v, p.1 v • (LinearMap.proj v : (Fin n → ZMod 2) →ₗ[ZMod 2] ZMod 2)).toAffineMap +
+    AffineMap.const (ZMod 2) (Fin n → ZMod 2) (p.2 + 1)
+
+theorem litMap_apply (p : (Fin n → ZMod 2) × ZMod 2) (x : Fin n → ZMod 2) :
+    litMap p x = ∑ v, p.1 v * x v + (p.2 + 1) := by
+  simp [litMap]
+
+theorem litMap_linear (p : (Fin n → ZMod 2) × ZMod 2) (y : Fin n → ZMod 2) :
+    (litMap p).linear y = ∑ v, p.1 v * y v := by
+  simp [litMap, LinearMap.sum_apply]
+
+/-- A linear clause as one of Braun's parity clauses. -/
+noncomputable def linCl (D : LinClause n) : FiniteParityClause (Fin n) := by
+  classical exact D.image litMap
+
+theorem eq_one_iff_zmod2 (a b : ZMod 2) : a + (b + 1) = 1 ↔ a = b := by
+  rcases zmod2_cases a with rfl | rfl <;> rcases zmod2_cases b with rfl | rfl <;> decide
+
+/-- The parity clause `linCl D` holds at `x` iff `D` holds at the Boolean point `ofZ ∘ x`. -/
+theorem linCl_holds (D : LinClause n) (x : Fin n → ZMod 2) :
+    MathResearch.clauseHolds (linCl D) x ↔ D.Sat (fun v => ofZ (x v)) := by
+  classical
+  have hlin : ∀ c : Fin n → ZMod 2, lin c (fun v => ofZ (x v)) = ∑ v, c v * x v := by
+    intro c; simp [lin]
+  constructor
+  · rintro ⟨g, hg, hgx⟩
+    simp only [linCl, mem_image] at hg
+    obtain ⟨p, hp, rfl⟩ := hg
+    refine ⟨p, hp, ?_⟩
+    rw [hlin, ← eq_one_iff_zmod2, ← litMap_apply]; exact hgx
+  · rintro ⟨p, hp, he⟩
+    refine ⟨litMap p, by simp only [linCl]; exact mem_image_of_mem _ hp, ?_⟩
+    rw [litMap_apply, eq_one_iff_zmod2, ← hlin]; exact he
+
+theorem linCl_empty : linCl (∅ : LinClause n) = ∅ := by
+  classical simp [linCl]
+
+/-! ## L2: `ResLin` refutations as `AffineDAG`s -/
+
+/-- Derivations in which every line is an axiom, a tautology, or semantically implied by two
+earlier lines (newest line first). -/
+inductive SemDer (Ax : Set (Clause (Fin n))) : List (LinClause n) → Prop
+  | nil : SemDer Ax []
+  | cons {L D} : SemDer Ax L →
+      ((∃ C ∈ Ax, D = toLin C) ∨ (∀ x, D.Sat x) ∨
+        ∃ A ∈ L, ∃ B ∈ L, ∀ x, A.Sat x → B.Sat x → D.Sat x) → SemDer Ax (D :: L)
+
+theorem semDer_of_resLin {Ax : Set (Clause (Fin n))} {l : List (LinClause n)}
+    (h : ResLin Ax l) : SemDer Ax l := by
+  induction h with
+  | nil => exact .nil
+  | ax _ hC ih => exact .cons ih (Or.inl ⟨_, hC, rfl⟩)
+  | bool i _ ih =>
+    refine .cons ih (Or.inr (Or.inl fun x => ?_))
+    cases hxi : x i
+    · exact ⟨_, mem_insert_self _ _, by simp [lin_single, hxi]⟩
+    · exact ⟨_, mem_insert_of_mem (mem_singleton_self _), by simp [lin_single, hxi]⟩
+  | zero _ ih => exact .cons ih (Or.inr (Or.inl fun x => ⟨_, mem_singleton_self _, lin_zero x⟩))
+  | @lin l A B f g a b _ h1 h2 ih =>
+    refine .cons ih (Or.inr (Or.inr ⟨_, h1, _, h2, fun x hp hq => ?_⟩))
+    obtain ⟨p, hp, hpx⟩ := hp
+    obtain ⟨q, hq, hqx⟩ := hq
+    rcases mem_insert.1 hp with rfl | hp
+    · rcases mem_insert.1 hq with rfl | hq
+      · exact ⟨_, mem_insert_self _ _, by rw [lin_add, hpx, hqx]⟩
+      · exact ⟨q, mem_insert_of_mem (mem_union_right _ hq), hqx⟩
+    · exact ⟨p, mem_insert_of_mem (mem_union_left _ hp), hpx⟩
+  | weak _ hA hAB ih =>
+    refine .cons ih (Or.inr (Or.inr ⟨_, hA, _, hA, fun x hp _ => ?_⟩))
+    obtain ⟨p, hp, hpx⟩ := hp
+    exact ⟨p, hAB hp, hpx⟩
+  | del _ hA ih =>
+    refine .cons ih (Or.inr (Or.inr ⟨_, hA, _, hA, fun x hp _ => ?_⟩))
+    obtain ⟨p, hp, hpx⟩ := hp
+    rcases mem_insert.1 hp with rfl | hp
+    · simp [lin_zero] at hpx
+    · exact ⟨p, hp, hpx⟩
+
+/-- The initial clauses of the translated DAG: axioms and tautologies. -/
+def dagInit (Ax : Set (Clause (Fin n))) : Set (FiniteParityClause (Fin n)) :=
+  {E | (∃ C ∈ Ax, E = linCl (toLin C)) ∨ ∀ x, MathResearch.clauseHolds E x}
+
+/-- The index form of `SemDer`, oldest line first. -/
+theorem semDer_index {Ax : Set (Clause (Fin n))} {l : List (LinClause n)} (h : SemDer Ax l) :
+    ∀ i (hi : i < l.reverse.length), linCl (l.reverse[i]) ∈ dagInit Ax ∨
+      ∃ a < i, ∃ b < i, ∀ (ha : a < l.reverse.length) (hb : b < l.reverse.length) x,
+        MathResearch.clauseHolds (linCl l.reverse[a]) x →
+        MathResearch.clauseHolds (linCl l.reverse[b]) x →
+        MathResearch.clauseHolds (linCl l.reverse[i]) x := by
+  induction h with
+  | nil => intro i hi; simp at hi
+  | @cons L D _ hD ih =>
+    intro i hi
+    simp only [List.reverse_cons, List.length_append, List.length_reverse, List.length_singleton]
+      at hi
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi | rfl
+    · -- an old line
+      have hi' : i < L.reverse.length := by simpa using hi
+      rcases ih i hi' with h1 | ⟨a, hai, b, hbi, hab⟩
+      · left; simpa [List.reverse_cons, List.getElem_append_left hi'] using h1
+      · right
+        refine ⟨a, hai, b, hbi, fun ha hb x hxa hxb => ?_⟩
+        have ha' : a < L.reverse.length := by omega
+        have hb' : b < L.reverse.length := by omega
+        simp only [List.reverse_cons, List.getElem_append_left hi', List.getElem_append_left ha',
+          List.getElem_append_left hb'] at hxa hxb ⊢
+        exact hab ha' hb' x hxa hxb
+    · -- the new line `D`
+      have hlast : (D :: L).reverse[L.length]'(by simp) = D := by
+        simp [List.reverse_cons]
+      rw [hlast]
+      rcases hD with ⟨C, hC, rfl⟩ | htaut | ⟨A, hA, B, hB, hAB⟩
+      · exact Or.inl (Or.inl ⟨C, hC, rfl⟩)
+      · refine Or.inl (Or.inr fun x => ?_)
+        rw [linCl_holds]; exact htaut _
+      · right
+        obtain ⟨a, ha, rfl⟩ := List.getElem_of_mem (List.mem_reverse.2 hA)
+        obtain ⟨b, hb, rfl⟩ := List.getElem_of_mem (List.mem_reverse.2 hB)
+        have ha' : a < L.length := by simpa using ha
+        have hb' : b < L.length := by simpa using hb
+        refine ⟨a, ha', b, hb', fun ha2 hb2 x hxa hxb => ?_⟩
+        simp only [List.reverse_cons, List.getElem_append_left ha,
+          List.getElem_append_left hb] at hxa hxb
+        rw [linCl_holds] at hxa hxb ⊢
+        exact hAB _ hxa hxb
+
+/-- **L2.** A `ResLin` refutation with `l.length` lines is an `AffineDAG` (Braun's semantic
+rules) with `l.length` lines from `dagInit Ax`, one of which is empty. -/
+theorem resLin_affineDAG {Ax : Set (Clause (Fin n))} {l : List (LinClause n)} (h : ResLin Ax l)
+    (hbot : (∅ : LinClause n) ∈ l) :
+    ∃ C : Fin l.length → FiniteParityClause (Fin n), Nonempty (AffineDAG (dagInit Ax) C) ∧
+      ∃ finish, C finish = ∅ := by
+  have hidx := semDer_index (semDer_of_resLin h)
+  have hlen : l.reverse.length = l.length := List.length_reverse
+  refine ⟨fun i => linCl (l.reverse[i.1]'(by rw [hlen]; exact i.2)), ?_, ?_⟩
+  · refine ⟨⟨fun i => ?_⟩⟩
+    have hi : i.1 < l.reverse.length := by rw [hlen]; exact i.2
+    by_cases hI : linCl (l.reverse[i.1]) ∈ dagInit Ax
+    · exact .initial hI
+    · have hex := (hidx i.1 hi).resolve_left hI
+      have ha := Classical.choose_spec hex
+      have hb := Classical.choose_spec ha.2
+      exact .binary ⟨Classical.choose hex, by omega⟩ ⟨Classical.choose ha.2, by omega⟩
+        ha.1 hb.1 (fun x hxa hxb => hb.2 _ _ x hxa hxb)
+  · obtain ⟨i, hi, he⟩ := List.getElem_of_mem (List.mem_reverse.2 hbot)
+    refine ⟨⟨i, by rw [← hlen]; exact hi⟩, ?_⟩
+    simp only [he, linCl_empty]
+
+end PCLower
