@@ -247,6 +247,22 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The bound is classical: Andreev (1985) 2^Ω(N^(1/8−o(1))), Alon–Boppana (1987) 2^Ω(N^(1/4)√(log N)). New here: the machine-checked proof by the switching lemma, without sunflowers, and its transfer to kernel-R networks.
 - For clique the bound stays quasi-polynomial. One frozen state, not the training process. Nothing is said about networks with inverter cells.
 
+## With at most log n − 4 log log n inverter cells anywhere, networks still need superpolynomially many cells (Lean: `lean/NegPoly.lean`)
+
+**Claim.** Kardeş's recursive majority (arXiv 2612.00464, 2026, Lemma 2.1) seeded with Andreev's polynomial function gives a monotone NP function on n inputs such that every circuit with at most j NOT gates has at least 8^t / 2 gates, with n = (2^(j+1) − 1)p² and p ≤ 128t²(log₂ t + 1). Up to log₂ n − 4 log₂ log₂ n − O(log log log n) NOT gates, the size is superpolynomial. The bound transfers to guarded networks with that many inverter cells placed anywhere. No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; standard axioms only; details in `lean/notes/NegLimited_plan.md`).
+- **Model.** `NSeq l k`: straight-line programs over variables, constants, AND, OR and NOT, with exactly k NOT entries; `HasNegCircuit f s t`; `nseq_zero_iff`: no NOT is exactly `MonoSeq`.
+- **Recursive majority.** `recMaj h (j+1) (X, Y, Z) = maj3 (recMaj h j X) (recMaj h j Y) (h Z)` on disjoint blocks (`Blk`, `card_blk`). `recMaj_lower`: if h 0 = 0, h 1 = 1 and every monotone circuit for h has at least S gates, every circuit for `recMaj h j` with at most j NOT gates has at least S gates. Key steps: `NSeq.subst`, `NSeq.first_neg` (the oldest NOT gate reads a strictly shorter monotone program; fixing a block makes it constant).
+- **Instance.** `recMaj_poly_sharp`, `recMaj_poly_exponential`: seeded by `poly_exp_sharp`, 8^t ≤ 2s with at most j NOT gates; the function is monotone (`recMaj_mono`).
+- **Networks.** `NetInv`: `OrderNecessity.Net` with a set of inverter cells anywhere in the DAG (`fires_of_inv_empty`: none gives back `Net`). `netInv_circuit`: |Line| + n(Δ + 1 + cellCost) gates with at most |inv| NOTs. `nativeInv_recMaj_lower`: a native network with at most j inverter cells computing the function has 8^t ≤ 2((2^(j+1) − 1)p² + 33n).
+- Also kept from a first approach: `boundary_cover` (Amano–Maruoka's decomposition, generalised to comparable pairs), `approx_dichotomy`, `MonoSeq.orRestrict`.
+
+**Scope.**
+- Amano–Maruoka (2005) reached (1/6) log log n NOT gates for clique; Andrades (arXiv 2611.41792, 2026) ½ log n − log log n for clique; Kardeş (2026) log n − (4+ε) log log n with perfect matching as seed, whose monotone bound (Rao 2026) is not formalised. Here the seed is Andreev's function, whose monotone bound is machine-checked. Both 2026 papers are preprints.
+- Not P vs NP: a superpolynomial bound at ⌈log₂ n⌉ − c NOT gates for an NP function would give NP ⊄ P/poly (contrapositive of Kardeş, Thm 5.2: monotone families in P/poly have polynomial circuits with ⌈log₂ n⌉ − c NOTs); this stays about 4 log log n below. The function is in NP, not shown NP-complete.
+- `NetInv` is a frozen-state Boolean model of inverter cells anywhere in the network; kernel-R's present inverters are timed front-end cells (`research/learned-coincidence/Inverters.lean`), and the link is not formalised.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

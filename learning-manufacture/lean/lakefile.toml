@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StatementProof", "Statement", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StatementProof", "Statement", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "MonoPoly", "NegPoly", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -217,3 +217,6 @@ name = "MonoNet"
 
 [[lean_lib]]
 name = "MonoPoly"
+
+[[lean_lib]]
+name = "NegPoly"
