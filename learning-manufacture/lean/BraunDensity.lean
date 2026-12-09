@@ -140,4 +140,146 @@ theorem need_le_hits {s : ℕ} (hexp : Expands S s) {T : Finset (Fin m)} {t : Fi
 
 end Hits
 
+section Graph
+
+variable (S : WiringK 5 n m)
+
+/-- Two constraints are adjacent when they are different and share a variable. -/
+def cadj (j j' : Fin m) : Prop := j ≠ j' ∧ ¬ Disjoint (univ.image (S j)) (univ.image (S j'))
+
+theorem cadj_symm {j j' : Fin m} (h : cadj S j j') : cadj S j' j :=
+  ⟨Ne.symm h.1, fun hd => h.2 hd.symm⟩
+
+/-- Connected constraint sets, grown one adjacent constraint at a time. -/
+inductive Conn : Finset (Fin m) → Prop
+  | single (j : Fin m) : Conn {j}
+  | grow {T : Finset (Fin m)} {u w : Fin m} : Conn T → w ∈ T → u ∉ T → cadj S w u →
+      Conn (insert u T)
+
+/-- **Components.** Every nonempty `T` contains a nonempty connected `T'` sharing no variable
+with the rest of `T`. -/
+theorem exists_component {T : Finset (Fin m)} (hT : T.Nonempty) :
+    ∃ T' ⊆ T, T'.Nonempty ∧ Conn S T' ∧
+      ∀ j ∈ T', ∀ j' ∈ T, j' ∉ T' → Disjoint (univ.image (S j)) (univ.image (S j')) := by
+  classical
+  obtain ⟨j₀, hj₀⟩ := hT
+  set F := T.powerset.filter (Conn S)
+  have hF : F.Nonempty := ⟨{j₀}, mem_filter.2 ⟨mem_powerset.2 (singleton_subset_iff.2 hj₀),
+    Conn.single j₀⟩⟩
+  obtain ⟨T', hT'F, hmax⟩ := exists_max_image F card hF
+  obtain ⟨hT'T, hconn⟩ := mem_filter.1 hT'F
+  rw [mem_powerset] at hT'T
+  have hne : T'.Nonempty := by
+    rw [← card_pos]
+    have := hmax {j₀} (mem_filter.2 ⟨mem_powerset.2 (singleton_subset_iff.2 hj₀),
+      Conn.single j₀⟩)
+    rw [card_singleton] at this; omega
+  refine ⟨T', hT'T, hne, hconn, fun j hj j' hj' hj'T => ?_⟩
+  by_contra hd
+  have hadj : cadj S j j' := ⟨fun h => hj'T (h ▸ hj), hd⟩
+  have hmem : insert j' T' ∈ F := mem_filter.2 ⟨mem_powerset.2 (insert_subset hj' hT'T),
+    Conn.grow hconn hj hj'T hadj⟩
+  have := hmax _ hmem
+  rw [card_insert_of_notMem hj'T] at this
+  omega
+
+/-- Inside a component, unique positions are the same as in the whole set. -/
+theorem uniq_component {T T' : Finset (Fin m)} (hsub : T' ⊆ T)
+    (hdisj : ∀ j ∈ T', ∀ j' ∈ T, j' ∉ T' → Disjoint (univ.image (S j)) (univ.image (S j')))
+    {j : Fin m} (hj : j ∈ T') : uniq S T' j = uniq S T j := by
+  ext p
+  simp only [uniq, mem_filter, mem_univ, true_and]
+  constructor
+  · intro h j' hj' hne
+    by_cases hj'T : j' ∈ T'
+    · exact h j' hj'T hne
+    · exact disjoint_left.1 (hdisj j hj j' hj' hj'T) (mem_image_of_mem _ (mem_univ p))
+  · exact fun h j' hj' hne => h j' (hsub hj') hne
+
+/-- A walk: consecutive constraints are adjacent. -/
+def IsWalk (L : List (Fin m)) : Prop := List.IsChain (cadj S) L
+
+/-- **Covering walks.** A connected set of size `r` is the vertex set of a walk with `2r − 1`
+vertices. -/
+theorem walk_of_conn {T : Finset (Fin m)} (h : Conn S T) :
+    ∃ L : List (Fin m), L.length + 1 = 2 * T.card ∧ IsWalk S L ∧ L.toFinset = T := by
+  classical
+  induction h with
+  | single j => exact ⟨[j], by simp, List.isChain_singleton j, by simp⟩
+  | @grow T u w _ hw hu hadj ih =>
+    obtain ⟨L, hlen, hwalk, hset⟩ := ih
+    have hwL : w ∈ L := by rw [← List.mem_toFinset, hset]; exact hw
+    obtain ⟨L₁, L₂, rfl⟩ := List.append_of_mem hwL
+    refine ⟨L₁ ++ w :: u :: w :: L₂, ?_, ?_, ?_⟩
+    · rw [card_insert_of_notMem hu]; simp at hlen ⊢; omega
+    · unfold IsWalk at hwalk ⊢
+      rw [List.isChain_append] at hwalk ⊢
+      obtain ⟨h1, h2, h3⟩ := hwalk
+      refine ⟨h1, ?_, by simpa using h3⟩
+      rw [List.isChain_cons_cons, List.isChain_cons_cons]
+      exact ⟨hadj, cadj_symm S hadj, h2⟩
+    · rw [← hset]; ext v; simp
+
+open Classical in
+/-- The neighbours of a constraint. -/
+noncomputable def nbrs (b : Fin m) : Finset (Fin m) := univ.filter (cadj S b)
+
+open Classical in
+/-- Walks with `ℓ + 1` vertices. -/
+noncomputable def walks : ℕ → Finset (List (Fin m))
+  | 0 => univ.image fun j => [j]
+  | ℓ + 1 => (walks ℓ).biUnion fun L => match L with
+    | [] => ∅
+    | b :: _ => (nbrs S b).image (· :: L)
+
+theorem mem_walks : ∀ (ℓ : ℕ) (L : List (Fin m)), L.length = ℓ + 1 → IsWalk S L →
+    L ∈ walks S ℓ
+  | 0, L, hl, _ => by
+    obtain ⟨j, rfl⟩ := List.length_eq_one_iff.1 hl
+    simp [walks]
+  | ℓ + 1, L, hl, hw => by
+    match L, hl, hw with
+    | a :: b :: L', hl, hw =>
+      unfold IsWalk at hw
+      rw [List.isChain_cons_cons] at hw
+      have ih := mem_walks ℓ (b :: L') (by simpa using hl) hw.2
+      simp only [walks, mem_biUnion]
+      refine ⟨b :: L', ih, ?_⟩
+      simp only [nbrs, mem_image, mem_filter, mem_univ, true_and]
+      exact ⟨a, cadj_symm S hw.1, rfl⟩
+
+theorem card_walks {Dg : ℕ} (hD : ∀ b, (nbrs S b).card ≤ Dg) :
+    ∀ ℓ, (walks S ℓ).card ≤ m * Dg ^ ℓ
+  | 0 => by simp only [walks, pow_zero, mul_one]; exact card_image_le.trans (by simp)
+  | ℓ + 1 => by
+    simp only [walks]
+    refine card_biUnion_le.trans ?_
+    calc ∑ L ∈ walks S ℓ, (match L with
+          | [] => (∅ : Finset (List (Fin m)))
+          | b :: _ => (nbrs S b).image (· :: L)).card
+        ≤ ∑ _L ∈ walks S ℓ, Dg := by
+          refine sum_le_sum fun L _ => ?_
+          match L with
+          | [] => simp
+          | b :: _ => exact card_image_le.trans (hD b)
+      _ = (walks S ℓ).card * Dg := by rw [sum_const, smul_eq_mul]
+      _ ≤ m * Dg ^ ℓ * Dg := Nat.mul_le_mul_right _ (card_walks hD ℓ)
+      _ = m * Dg ^ (ℓ + 1) := by ring
+
+/-- With variable degree `≤ d₀`, a constraint has at most `5 d₀` neighbours. -/
+theorem card_nbrs_le {d₀ : ℕ}
+    (hdeg : ∀ v, (univ.filter fun q : Fin m × Fin 5 => S q.1 q.2 = v).card ≤ d₀) (b : Fin m) :
+    (nbrs S b).card ≤ 5 * d₀ := by
+  classical
+  have hsub : nbrs S b ⊆ (slots S (univ.image (S b))).image Prod.fst := by
+    intro j hj
+    simp only [nbrs, mem_filter, mem_univ, true_and] at hj
+    obtain ⟨v, hv1, hv2⟩ := not_disjoint_iff.1 hj.2
+    obtain ⟨p, -, rfl⟩ := mem_image.1 hv2
+    exact mem_image.2 ⟨(j, p), by simpa [slots] using hv1, rfl⟩
+  refine (card_le_card hsub).trans (card_image_le.trans ((slots_card_le S hdeg _).trans ?_))
+  rw [card_image_of_injective _ (S b).injective]; simp [mul_comm]
+
+end Graph
+
 end PCLower
