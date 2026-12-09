@@ -263,6 +263,20 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - Not P vs NP: a superpolynomial bound at ⌈log₂ n⌉ − c NOT gates for an NP function would give NP ⊄ P/poly (contrapositive of Kardeş, Thm 5.2: monotone families in P/poly have polynomial circuits with ⌈log₂ n⌉ − c NOTs); this stays about 4 log log n below. The function is in NP, not shown NP-complete.
 - `NetInv` is a frozen-state Boolean model of inverter cells anywhere in the network; kernel-R's present inverters are timed front-end cells (`research/learned-coincidence/Inverters.lean`), and the link is not formalised.
 
+## One gate from NP ⊄ P/poly: exponential size at Fisch(n) − 2 NOT gates for an explicit NP function (Lean: `lean/FischPoly.lean`)
+
+**Claim.** With Fisch(n) = ⌈log₂(n+1)⌉ NOT gates every function has circuits of polynomial overhead (Fischer). For an explicit NP function F on n = 2^m − 1 inputs, every circuit with at most Fisch(n) − 2 NOT gates has at least 8^t / 2 = 2^Ω(n^(1/4)/√log n) gates, while F does have circuits with exactly Fisch(n) − 2 NOTs. F is parity on Hamming weights ≤ 2^(m−1) − 3 and Andreev's polynomial function above (Kardeş, arXiv 2612.00464, Lemma 6.2 and Theorem 6.1, there with clique). One more NOT gate would be enough: a superpolynomial bound at Fisch(n) − 1 NOTs for an NP family is equivalent to NP ⊄ P/poly (Kardeş, Thm 6.3 / Cor 6.4).
+
+**Proved in Lean** (no `sorry`; standard axioms only; details in `lean/notes/FischGap.md`).
+- **Lexicographic NOT vector.** `NSeqZ`, `notVal` (NOT outputs read as a binary number, oldest gate most significant); `NSeqZ.lex`, `NSeqZ.lex_lt`: along x ≤ y the NOT vector does not increase, and strictly decreases where an entry drops from 1 to 0; `NSeqZ.zeroWorld`.
+- **Markov's theorem, potential form.** `markov_potential_iff`: φ has a circuit with r NOTs iff some monotone potential D < 2^r makes φ monotone on each level set.
+- **Lemma 6.2.** `NSeqZ.kardes_not_zero`: with parity up to weight 2^(r+1) − 3, every NOT output is 0 from there on; `kardes_restrict`: any subcube above that weight gives a monotone circuit of no larger size; `kardesFn_inversion`: exactly r NOTs are needed and suffice.
+- **Instance.** `fischFn p t m`; `fisch_poly_sharp`; `fisch_poly_exponential`: for every t ≥ 2 there are p, m with n = 2^m − 1 ≤ 65536 t⁴ (log₂ t + 1)², `Nat.clog 2 (n+1) = m`, F computable with m − 2 NOTs and not fewer, and 8^t ≤ 2s for every circuit with at most `Nat.clog 2 (n+1) − 2` NOTs.
+
+**Scope.**
+- The bound is a monotone bound in disguise: parity on the low layers uses up every state of the NOT vector, so the circuit is monotone on the upper layers, where Andreev's function sits. The seed is our machine-checked Andreev bound, in place of clique with an unformalised monotone clique bound.
+- Fischer's theorem, Kardeş's Thm 6.3 and the NP membership of F are cited, not formalised. Since Andreev's function is not known to be NP-complete, a bound for this F at Fisch(n) − 1 would imply NP ⊄ P/poly, but not conversely.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
