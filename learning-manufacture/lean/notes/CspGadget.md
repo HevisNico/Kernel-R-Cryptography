@@ -77,11 +77,43 @@ declarations checked; only propext, Classical.choice, Quot.sound".
 `mxK` is not tied to the learner's extended 5-ary CSP (`ext_csp_iff`); the link to f goes through
 `mxF` directly.
 
+## CspGadgetFilters.lean: the filters
+
+Build: `lake build CspGadgetFilters` (787 lines; imports `CspGadget`; added to `lakefile.toml` and
+`Audit.lean`). With it, the full audit reports "8845 declarations checked; only propext,
+Classical.choice, Quot.sound".
+
+Filter predicates for any curriculum `c` (namespace `CspGadgetFilters`):
+- `CoverSolvable R c`: the cover equations Σ_{L∋p} x_L = 1 have a solution over R;
+- `FracCover F c`: the same with x ≥ 0;
+- `NoLinearCert R c`: no linear certificate (the GF(q) row of `ArrowPair.lean`);
+- `HalfWeight F c`: for every weight y, some packing carries at least half of y(all);
+- `NoThresholdCert F c`: the hypotheses of `threshold_separates` never hold;
+- `PassesFilters c`: all of the above, over every field and every ordered field (in one universe).
+
+| statement | Lean |
+|---|---|
+| solvable cover equations rule out a linear certificate; over a field, iff | `noLinearCert_of_coverSolvable`, `noLinearCert_iff_coverSolvable` |
+| half-weight rules out a threshold certificate | `noThresholdCert_of_halfWeight` |
+| pull-back: cover equations of C_F ⇔ basic affine relaxation of F, over any commutative ring | `coverSolvable_iff_affRelax` |
+| pull-back: fractional cover of C_F ⇔ basic LP of F, over any ordered field | `fracCover_iff_basicLP` |
+| balanced CSP (`BalancedCSP`: fibres nonempty, every marginal ½) ⇒ half-weight, hence no threshold certificate | `halfWeight_of_balanced`, `noThresholdCert_of_balanced` |
+| balanced, 2 ≠ 0 and fibre sizes ≠ 0 ⇒ cover equations solvable (x = ½ on Var, 1/\|fib\| on Con) | `coverSolvable_of_balanced`, `noLinearCert_of_balanced` |
+| characteristic 2: a common point of the fibres' affine hulls suffices | `coverSolvable_of_commonPoint` |
+| xorAnd: balanced for every wiring and target; solvable over every field | `gold_balanced`, `gold_coverSolvable`, `gold_coverSolvable_two` |
+| xorAnd gadget curricula pass every filter | `gold_passesFilters` |
+| all but a 128K⁴/n fraction of wirings: for every y, every filter passes and separating depth > ⌊n/M⌋ | `gadget_filters_depth_linear` |
+
+The half-weight proof uses no probability. The packing {Var v (better b)} and the packing
+{Con j (best a)} carry at least the averages Σ y(X v) + ½ Σ y(q) and Σ y(C j) + ½ Σ y(q). By
+balance these sum to y(all), so one of the two carries half. Collapsed lessons (Var v true = Var v
+false when v is in no constraint) are handled by pushing weights forward to lessons (`xOf`).
+
 ## What is not covered
 
 - **MAJ5∘XOR₃** is done in `CspGadgetMajXor.lean` (section below).
-- **The filters.** The pull-back of the GF(q) and half-weight filters to the affine and basic LP
-  relaxations (§8ter) is not formalised, so neither is "the gadget family passes every filter".
+- **The filters** are done in `CspGadgetFilters.lean` (section below), for xorAnd; MAJ5∘XOR₃ is not
+  instantiated there yet.
 - **κ₁(C_F) ≥ μ(F)** for the smallest unsatisfiable sub-CSP μ(F) is not stated as such. Here
   local satisfiability plays its role.
 - **Proof systems.** Only decision trees are covered. PC degree and Res(⊕) size for the gadget

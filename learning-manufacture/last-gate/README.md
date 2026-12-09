@@ -5,7 +5,8 @@ far and will be extended as the route advances.
 
 Tags:
 - **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`,
-  `lean/CspGadgetMajXor.lean`), with no `sorry` and covered by `#audit_project`.
+  `lean/CspGadgetMajXor.lean`, `lean/CspGadgetFilters.lean`), with no `sorry` and covered by
+  `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
   scripts in this folder.
 - **[measured]**: measured with the scripts in this folder.
@@ -384,8 +385,9 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
 
 ## 8ter. A filtered family that inherits the repo's bounds (round 8: transfer from the socle)
 
-[derived on paper and measured. The gadget, cover ⇔ sat and the decision-tree rung are in Lean
-(`lean/CspGadget.lean`); the filters and the proof-system bounds are not. Scripts: `transfer/`]
+[derived on paper and measured. In Lean: the gadget, cover ⇔ sat and the decision-tree rung
+(`lean/CspGadget.lean`, `lean/CspGadgetMajXor.lean`), and the filters (`lean/CspGadgetFilters.lean`).
+The proof-system bounds are not in Lean. Scripts: `transfer/`]
 
 The question was whether a bound already proved in the repository transfers to the exact-cover
 encoding of a curriculum family that passes every filter of §5. **It does, for the MAJ5∘XOR₃
@@ -402,14 +404,30 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
   every CSP of `HardHalf.lean`; checked 300/300 on tiny instances] C_F has an exact
   cover iff F is satisfiable. For the learner's extended CNF of MAJ5∘XOR₃, that means iff y has a
   preimage. The arrow-of-time pair of C_F is disjoint exactly when y ∉ Im f.
-- **The filters pull back to standard relaxations of F.** [derived; measured]
-  - The GF(q) filter is the GF(q)-affine relaxation of F.
-  - Half-weight is the basic LP relaxation of F. An explicit certificate was built and verified on
-    every medium instance.
+- **The filters pull back to standard relaxations of F.**
+  - [Lean, `coverSolvable_iff_affRelax`] Over any commutative ring, the cover equations of C_F are
+    solvable iff the basic affine relaxation of F is. So the GF(q) filter is the GF(q)-affine
+    relaxation of F.
+  - [Lean, `fracCover_iff_basicLP`] Over an ordered field, a fractional exact cover of C_F is a basic
+    LP solution of F, and conversely. LP feasibility is necessary for the half-weight property but
+    not sufficient (the Fano plane, §5).
+  - [Lean, `halfWeight_of_balanced`, `coverSolvable_of_balanced`, `coverSolvable_of_commonPoint`]
+    For a balanced CSP (every constraint satisfiable, every marginal of its satisfying local
+    assignments exactly ½), C_F has the half-weight property over every ordered field, so no
+    threshold certificate exists. Its cover equations are solvable over every field of
+    characteristic ≠ 2 in which the fibre sizes are nonzero. In characteristic 2 a common point of
+    the fibres' affine hulls suffices.
+  - [measured] An explicit half-weight certificate was also built and verified on every medium
+    instance.
   - The local filter satisfies μ(F) ≤ κ₁(C_F), where μ(F) is the smallest unsatisfiable
     sub-CSP (checked 9/9 against the exact κ₁).
   - Predicates whose fibres are balanced and have full GF(2) affine hull pass all of them for every
     y. MAJ5∘XOR₃ and xorAnd qualify (`affhull.py`: dimension 15/15 and 5/5, marginals ½).
+    [Lean, `gold_passesFilters`] For xorAnd this is proved for every wiring and every y, over every
+    field (for GF(2), 00000 lies in the fibre of 0, and 10010 ⊕ 10001 ⊕ 00011 = 0 with all three in
+    the fibre of 1). `gadget_filters_depth_linear` combines it with linear depth: for all but a
+    128K⁴/n fraction of wirings and every y, C_F passes every filter and every separating tree is
+    deeper than ⌊n/M⌋. MAJ5∘XOR₃ is not instantiated yet.
   - Controls fail as expected: maj5 fails half-weight (its LP is infeasible from density ≈ 0.7), and
     xor3 fails GF(2).
 - **What C_F inherits.** [derived] For a MAJ5∘XOR₃ wiring meeting the hypotheses of
@@ -447,8 +465,11 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
   - for all but a 448K₁₅⁴/n fraction of random 15-ary wirings and every y, every separating tree
     is deeper than ⌊n/M₁₅⌋ (`mx_gadget_depth_linear`).
 
+  `lean/CspGadgetFilters.lean` (787 lines) proves the filter rows above: the two pull-back
+  identities, half-weight and GF(q) for balanced CSPs, and every filter for xorAnd.
+
   Still on paper:
-  - the pull-back of the GF(q) and half-weight filters;
+  - the filters for MAJ5∘XOR₃ (balance follows from the block structure; not yet in Lean);
   - κ₁ ≥ μ(F) as such;
   - the PC-degree and Res(⊕) bounds, through `pc_subst`, `majXor3_pc_degree` and
     `pangDegreeSize_holds`;
@@ -501,6 +522,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-09: the CSP-to-curriculum gadget in Lean (`CspGadget.lean`): cover ⇔ sat for every CSP,
   and linear separating depth for the gadget curricula of Goldreich's `xorAnd` learner on almost
   all wirings.
+- 2026-12-09: the filters in Lean (`CspGadgetFilters.lean`): cover equations ⇔ basic affine
+  relaxation, fractional cover ⇔ basic LP, balanced CSPs pass half-weight and GF(q), and the xorAnd
+  gadget curricula pass every filter with linear separating depth on almost all wirings.
 - 2026-12-09: MAJ5∘XOR₃ gadget in Lean (`CspGadgetMajXor.lean`): forcing peel, local satisfiability
   from expansion, linear separating depth on almost all 15-ary wirings.
 - 2026-12-09: kill test of §6 (`killtests/`): the natural encoding of the filtered regular family has
