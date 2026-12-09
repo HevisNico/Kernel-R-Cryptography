@@ -1,0 +1,4 @@
+{"example": 106, "milp_verdict": "QT", "dim": 300, "k": 150, "b0": "none (3.1s)", "b10": "none (43.0s)", "b20": "none (46.5s)"}
+{"example": 128, "milp_verdict": "QT", "dim": 300, "k": 150, "b0": "none (2.7s)", "b10": "none (41.5s)", "b20": "none (45.8s)"}
+{"example": 285, "milp_verdict": "QT", "dim": 300, "k": 150, "b0": "none (2.8s)", "b10": "none (42.3s)", "b20": "none (47.2s)"}
+{"example": 217, "milp_verdict": "QT", "dim": 300, "k": 150, "b0": "none (2.6s)", "b10": "none (40.8s)", "b20": "none (44.5s)"}

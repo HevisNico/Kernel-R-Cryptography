@@ -1,0 +1,16 @@
+{"header": {"format": "sms", "md5": "1949b64a224790d01335c2bf8a0e48b2", "messages": 5171, "spam": 653, "features": 8745, "min_df": 1, "max_features": 0, "subsample": 0, "featureless": 2, "dedupe": 1, "seed": 2, "updates": 408, "train_acc": 0.9789209050473796}}
+{"example": 3178, "label": 1, "nfeat_example": 16, "verdict": "U0"}
+{"example": 4991, "label": 1, "nfeat_example": 26, "verdict": "U0"}
+{"example": 1113, "label": 1, "nfeat_example": 31, "milp": "infeasible", "milp_s": 0.039, "verdict": "U1"}
+{"example": 5164, "label": -1, "nfeat_example": 3, "milp": "infeasible", "milp_s": 0.052, "verdict": "U1"}
+{"example": 4449, "label": -1, "nfeat_example": 4, "verdict": "U0"}
+{"example": 4389, "label": -1, "nfeat_example": 2, "milp": "infeasible", "milp_s": 0.065, "verdict": "U1"}
+{"example": 4473, "label": -1, "nfeat_example": 5, "milp": "infeasible", "milp_s": 0.052, "verdict": "U1"}
+{"example": 4447, "label": -1, "nfeat_example": 12, "verdict": "U0"}
+{"example": 2753, "label": -1, "nfeat_example": 15, "milp": "infeasible", "milp_s": 0.05, "verdict": "U1"}
+{"example": 2588, "label": -1, "nfeat_example": 8, "milp": "infeasible", "milp_s": 0.036, "verdict": "U1"}
+{"example": 2883, "label": -1, "nfeat_example": 8, "milp": "infeasible", "milp_s": 0.047, "verdict": "U1"}
+{"example": 1382, "label": -1, "nfeat_example": 6, "milp": "infeasible", "milp_s": 0.064, "verdict": "U1"}
+{"example": 2191, "label": -1, "nfeat_example": 5, "milp": "infeasible", "milp_s": 0.065, "verdict": "U1"}
+{"example": 138, "label": 1, "nfeat_example": 31, "verdict": "U0"}
+{"example": 1253, "label": -1, "nfeat_example": 15, "verdict": "U0"}

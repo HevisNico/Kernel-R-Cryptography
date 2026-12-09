@@ -1,0 +1,18 @@
+(a) perceptron = guarded learner on positive examples: 300 training sets, every order, mismatches 0
+(b) second pass at theta = 1: mismatches 0; at theta = 2 the second pass changed the weights in 4245 of 10749 runs
+(c) witness gadget for the perceptron: 300 training sets (78 with an exact cover), mismatches 0
+(d) deniable training examples, n = 9 inputs, 3 active inputs per example, single pass
+    an example that made no update is always deniable (drop it), so the share counts updating examples
+    theta  P  negatives  sets  updating examples  deniable  share
+    1      5  0.0        200   323                18        5.6 %
+    1      5  0.3        200   485                16        3.3 %
+    1      5  0.5        200   497                19        3.8 %
+    1      7  0.0        200   372                27        7.3 %
+    1      7  0.3        200   679                43        6.3 %
+    1      7  0.5        200   681                37        5.4 %
+    2      5  0.0        200   537                19        3.5 %
+    2      5  0.3        200   572                9         1.6 %
+    2      5  0.5        200   513                16        3.1 %
+    2      7  0.0        200   580                38        6.6 %
+    2      7  0.3        200   783                50        6.4 %
+    2      7  0.5        200   702                28        4.0 %

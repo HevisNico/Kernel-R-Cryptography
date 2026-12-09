@@ -637,6 +637,7 @@ Each was run at lesson size k = 2, 3 and 4. Further rules covered graded doses, 
 **Corrections to the roadmap's claim.**
 - **"P iff weak near-unanimity polymorphism" is false at k = 2.** Three-ingredient rules with 2-port lessons have no polymorphism yet are polynomial (perfect or b-matching). The theorem must be indexed by (Γ_R, k): Schaefer and Bulatov–Zhuk for k ≥ 3, edge-CSP and general-factor theory for k = 2.
 - **Order collapse fails for guarded t ≥ 2,** consistent with D1. The history language there must include ordering, which puts it outside the finite-template dichotomy.
+- **The k = 2 predictions ignore the order.** Rules 11 and 20 (guarded, t = 2, C = 2 or 3, k = 2) were predicted P from Γ_R, an exact degree factor. In the worst case they are NP-complete through the order condition alone ([below](#the-lived-order-alone-can-make-the-past-np-hard-2-port-lessons-at-t--2-lean-leanorderhamiltonlean-checked-dichotomyorder-collapse)). Their measured costs are on random curricula. So k ≥ 3 is not needed for hardness once t ≥ 2.
 - **The silence guard as such is not necessary for hardness.** Unguarded all-or-none rules, where a write is vetoed if any port is saturated, are NP-hard; at C = 1 such a rule is literally the t = 1 guard. What is needed is a hidden per-lesson yes/no choice, whole doses and k ≥ 3, plus forward-only writes for the rule-to-constraint map to exist.
 - **Graded doses {0, 1, 2}.** Exact and clipped graded sums are NP-hard; max-level, min-level and mod-3 rules are P. Only continuous doses (an LP) are tractable in general.
 - **Erasure.** Signed overwrite is solved by reverse peeling in milliseconds.
@@ -683,7 +684,7 @@ Each was run at lesson size k = 2, 3 and 4. Further rules covered graded doses, 
 
 Even then, analog probing (the clone barrier) remains.
 
-## Dichotomy D1: order collapses only at t = 1; for t ≥ 2 the order becomes a degeneracy condition (checked and proved, `dichotomy/order-collapse/`)
+## Dichotomy D1: order collapses only at t = 1; for t ≥ 2 the order becomes a degeneracy condition (checked, `dichotomy/order-collapse/`; Lean, `lean/OrderDegeneracy.lean`)
 
 **Question.** For which rules is the inverse problem of learning just a per-port constraint problem (CSP) over writer variables, i.e. where every count-consistent writer set is reachable by some lived order?
 
@@ -697,6 +698,13 @@ Even then, analog probing (the clone barrier) remains.
 **Proof idea.** The last writer sees exactly its degree in G(S), so greedy peeling decides reachability.
 - **At t = 1,** condition 3 says "no edges", which is the exact-cover condition of `Plurality.lean`: order collapses.
 - **At t = 2,** condition 3 says G(S) is a forest. This is M1's forest condition, now characterised.
+
+**Lean** (`lean/OrderDegeneracy.lean`; dose 1, every t ≤ C, lessons of any size, repeated lessons allowed).
+- `lived_iff`: (c, g, S) is lived iff S is a sub-family of nonempty curriculum lessons, g counts its writers, every non-writer is a no-op at g, and G(S) is (t − 1)-degenerate. Degeneracy is stated by its definition: every nonempty sub-family has a member of degree < t inside it. For nonempty lessons and t ≤ C, "no-op at g" is condition 2.
+- `load_cnt_eq`: the degree used is Σ_U |T ∩ U|, the degree in G(S).
+- `peel_exact`: removing any writer of degree < t keeps degeneracy, so greedy peeling decides it.
+- `degenerate_one_iff`: at t = 1, degeneracy is "at most one writer per port". This is order collapse.
+- Check (`dichotomy/order-collapse/check_lean_statement.py`): the Lean statement, with degeneracy by its definition, against every order of 3,000 random curricula (t ≤ 3, C ≤ 3, n ≤ 7, k ≤ 7, repeated and empty lessons included): 0 mismatches.
 
 **Results.**
 
@@ -717,7 +725,328 @@ Even then, analog probing (the clone barrier) remains.
 - **It stays in NP,** because the order constraint is checkable in polynomial time for a given S.
 - **It is not a finite-template CSP,** because the minimal obstructions are unbounded. So the polymorphism dichotomy applies as stated only to the order-collapsing class (t = 1 and rules reducing to it).
 - **The hardness side is unaffected.** The three kernel-R ingredients still give "exactly one of k ≥ 3".
-- **Lemma for D4:** every (t − 1)-degenerate solution of Γ_R is reachable.
+- **Lemma for D4,** now in Lean (`lived_iff`): every (t − 1)-degenerate solution of Γ_R is reachable.
+
+## The lived order alone can make the past NP-hard: 2-port lessons at t = 2 (Lean, `lean/OrderHamilton.lean`; checked, `dichotomy/order-collapse/`)
+
+**Question.** By D1, for t ≥ 2 the inverse problem is CSP(Γ_R) plus a degeneracy condition. Can the order condition alone create hardness where CSP(Γ_R) is easy?
+
+**Setting.** Dose 1, t = 2, any cap C ≥ 2, lessons of two ports: the curriculum is the edge set of a graph on the ports. Γ_R says "port p has exactly g_p writers", an exact degree factor, which is polynomial (Cornuéjols). This is how the polymorphism census classifies rules 11 and 20.
+
+**Theorem** (`twoPort_lived_iff_hamPath`, Lean). For ports s ≠ t, the public state with g = 1 at s and t and g = 2 everywhere else has a lived past iff the curriculum graph has a Hamiltonian s–t path. Repeated lessons are allowed.
+
+**Proof idea.**
+- By D1, a lived writer set has these degrees, and its co-port graph is 1-degenerate, i.e. a forest. With 2-port lessons, writers that form a cycle of the graph form a cycle of the co-port graph.
+- Degrees 1, 2, …, 2, 1 with no cycle leave a single s–t path through every port (`path_of_degrees`, by removing s and its edge).
+- Conversely, the edges of a path lived in path order form a write order: each edge sees at most one dose (`validOrder_path`). Every other lesson sees at least two doses and is blocked.
+
+**Consequence.**
+- **Deciding whether a public state has a lived past is NP-complete for this rule.** Hamiltonian path between two given vertices is NP-complete (Garey–Johnson GT39), and a proposed writer set is checked in polynomial time by greedy peeling (`peel_exact`).
+- **The hardness comes from the order alone.** The per-port constraint is in P, and so is the same rule at t = 1, where the inverse problem is perfect matching (`lived_iff` with `degenerate_one_iff`).
+- **Worst case only.** On random curricula such instances are easy, which is what the census measured. Nothing here is claimed on average.
+- A classification of learning rules by the status of their past must therefore be indexed by Γ_R *and* its degeneracy order, as D1 anticipated. This is a first explicit separation.
+
+**Check** (`check_hamilton.py`). 1,259 random graphs with n ≤ 7. Reachability is decided by exact search over every order, not through D1; Hamiltonian paths by brute force. 0 mismatches (428 graphs with a path, 831 without). On the same graphs, every t = 1 state agrees with "perfect matching of its support, every edge blocked": 0 mismatches.
+
+## Deniable lessons: could the state have been reached without a given lesson? (Lean, `lean/Deniability.lean`; checked, `dichotomy/order-collapse/`, `natural/deniability.py`)
+
+**Question.** When can a training history be forged? Asked the way an audit of machine unlearning asks it: given the curriculum and the public state, could the state have been reached without lesson T? For SGD such forgeries are easy (Thudi et al., USENIX Security 2022), which is why unlearning cannot be audited from the weights alone and why proof-of-learning (Jia et al., IEEE S&P 2021) can be spoofed. The model here is the discrete guarded learner, not SGD.
+
+**Definition.** T is *deniable* at (c, g) if g has a lived past in c without one copy of T (`Deniable`).
+
+**Lean.**
+- `deniable_of_nonwriter`: a lesson that is a non-writer in some lived past is deniable.
+- `lived_of_deniable`: a deniable lesson that is blocked at g is a non-writer in some lived past of the full curriculum. Blocking is needed: in the check below, 32 deniable lessons would write at g and are writers in every lived past of the full curriculum.
+- **Control without the guard** (`runU_order_free`, `unguarded_deniable_iff`). Every order ends in min(C, cnt c). Forging a history is trivial (any order), and deniability is one count check.
+- **Guarded, t = 1** (`witness_lived`, `deniable_witness_iff_exactCover`). Add the witness lesson W to a curriculum of nonempty lessons inside W. The state "one dose on W" is lived with W as its only writer, and W is deniable iff the other lessons contain an exact cover of W. With 3-port lessons this is X3C: **deciding deniability is NP-complete, even when an honest history is handed over.**
+
+**Checks** (`dichotomy/order-collapse/check_deniability.py`, exact search over every order):
+- guarded learner: 4,649 (state, past, lesson) triples, 0 mismatches;
+- unguarded control: every order of 400 curricula, 0 mismatches;
+- witness gadget: 400 curricula (83 with an exact cover), 0 mismatches.
+
+**Natural keys** (`natural/deniability.py`). Natural t = 1 learner as in `natural/`: 30 keys per cell, every lived lesson tested by exact cover (Algorithm X), no budget hit. Share of lived lessons that are deniable:
+
+| n \ c | 2.0 | 2.5 | 3.0 | 3.25 | 3.5 | 3.75 | 4.0 | 4.5 | 5.0 | 6.0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 30 | 2.4 % | 14.9 % | 55.6 % | 73.0 % | 62.5 % | 72.2 % | 89.1 % | 100 % | 100 % | 100 % |
+| 60 | 0 % | 2.4 % | 22.0 % | 40.9 % | 57.0 % | 74.3 % | 93.3 % | 99.8 % | 99.4 % | 100 % |
+| 90 | 0 % | 0 % | 9.9 % | 30.7 % | 39.9 % | 88.0 % | 91.6 % | 99.6 % | 100 % | 100 % |
+| 120 | 0 % | 0.2 % | 8.1 % | 20.5 % | 45.3 % | 84.0 % | 95.7 % | 99.8 % | 99.9 % | 100 % |
+
+- **A transition that sharpens with n.** Below it the share falls with n (c = 3: 55.6 % → 8.1 %); above it, it rises (c = 4: 89.1 % → 95.7 %). The crossing lies between c = 3.5 and 3.75 at these sizes, near the first-moment point c* ≈ 3.55 of `natural/`.
+- **Reading.** Below the transition, almost every lesson that wrote leaves an undeniable trace: the state certifies who taught it. Above it, almost every such lesson is deniable, and a denial is an exact cover of W, the search measured as hard in `natural/`.
+- **Limits.** n ≤ 120 and 30 keys per cell; Algorithm X still finishes at these sizes, so nothing here measures hardness.
+
+**What this says.** For the order-free control, a history is forgeable by anyone and deniability is decided by counts. For the guarded learner, deniability is NP-complete in the worst case. On natural keys, overlap decides between undeniable traces and deniable lessons whose denial is a hard search.
+
+**Not done:** continuous doses and depression for this question (the classification tests suggest both make it easy); a realistic rule, such as a binary-weight perceptron; anything about SGD.
+
+## Rosenblatt's perceptron is the guarded learner on positive examples (Lean, `lean/Perceptron.lean`; checked, `dichotomy/order-collapse/check_perceptron.py`)
+
+**Question.** Do the results on deniable lessons hold for a rule that machine-learning readers recognise?
+
+**Rule.** Rosenblatt's perceptron with binary inputs (an example is the set of its active inputs, with a label), integer weights, threshold θ and learning rate 1. It predicts 1 iff the active weights sum to at least θ. A missed positive adds 1 to its active weights; a false positive subtracts 1. A learning rate η > 0 only rescales weights and threshold.
+
+**Lean.**
+- `prun_positive`: on positive examples, for every order, the perceptron's weights are the state of the guarded learner with t = θ and any cap C ≥ t. A mistake is "summed state below threshold", and the update is one whole dose on every active input.
+- `perceptron_witness`, `perceptron_deniable_witness_iff_exactCover`: at θ = 1, the witness construction of the previous section carries over. Deciding whether a perceptron's weights could have been trained without a given example is **NP-complete**, already with positive examples only. Data with negative examples contain these instances.
+- `second_pass_idle`: at θ = 1, a second pass over the training set, in any order, changes no weight. Training to convergence is one pass, so these statements hold for trained perceptrons, not only for single passes.
+
+**Checks** (`check_perceptron.py`):
+- the bridge with η = 3/7 in exact rationals, every order of 300 training sets: 0 mismatches;
+- second pass at θ = 1: 0 mismatches; at θ = 2 it changed the weights in 4,245 of 10,749 runs, so convergence in one pass is specific to θ = 1;
+- the witness gadget for the perceptron: 300 training sets (78 with an exact cover), 0 mismatches.
+
+**What carries over.**
+- **The deniability table of the previous section is a perceptron table.** By `prun_positive`, the natural t = 1 learner is a perceptron at θ = 1 trained on random sparse positive patterns, each with 3 active inputs out of n. Below about 3.5 patterns per input, almost every pattern that caused an update leaves an undeniable trace in the weights. Above it, almost every such pattern is deniable, and the denial is a hard search.
+- **Synaptic resolution.** A perceptron with binary synapses (weights clipped at 1) and θ = 2 is the regime t > C. There M1b measured flat costs: row (2, 1) of the unguarded control, 28–145 conflicts. With two weight levels, row (2, 2), they look exponential (×4.9–8.7 per +30 ports). Hardness needs synapses fine enough to hold whole doses up to the threshold.
+
+**Small experiment with negative examples** (exhaustive search over orders; n = 9 inputs, 3 active inputs per example, P = 5 or 7 examples, 200 training sets per cell). An example that caused no update is always deniable, so only updating examples are counted. At θ = 1 and 2, 1.6–7.3 % of updating examples are deniable. Negative examples (30 % or 50 %) did not raise the share. These sizes are far below the transition, so this says little beyond them.
+
+**Not done:** the classical perceptron with negative examples at scale; several epochs at θ ≥ 2; real-valued graded updates (SGD), where forgeries are known to be easy.
+
+## SGD on the hinge loss is the guarded learner (Lean, `lean/HingeSGD.lean`; checked, `dichotomy/order-collapse/check_hinge.py`)
+
+**Rule.** A linear model trained by SGD on the hinge loss max(0, 1 − y⟨w, x⟩). Batch size 1, constant learning rate η > 0, binary features (an example is the set of its active features), labels ±1, no bias, no regularisation, subgradient 0 at the kink. A step adds η·y·x when y⟨w, x⟩ < 1 and does nothing otherwise.
+
+**Dictionary.**
+
+| Guarded learner | Hinge SGD |
+|---|---|
+| silence guard | the flat part of the hinge loss: an example classified with margin has zero gradient |
+| whole doses | constant learning rate and binary features |
+| forward-only writes | updates of one sign (positive examples) |
+| threshold t | ⌈1/η⌉ |
+
+**Lean.**
+- `hrun_positive`: on positive examples, for every order, the weights are η times the guarded state with t = ⌈1/η⌉ and any cap C ≥ t.
+- `hinge_reach_iff`: some order of the training set reaches the weights η·g iff g is lived.
+- `hinge_deniable_witness_iff_exactCover` (η = 1): the witness construction carries over. **Deciding whether hinge-SGD weights could have been trained without a given example is NP-complete, even when an honest history is handed over.**
+- `hinge_twoPort_iff_hamPath` (η = 1/2, two active features per example): **deciding whether some order of the training set produces given weights is NP-complete** (Hamiltonian s–t path).
+- `hinge_anySequence_iff_exactCover` (η = 1): the same holds for the feasibility notion of Thudi et al., where a model is feasible from a dataset when *some sequence* of its examples, with repetitions and not necessarily using all of them, produces it. Exact (ε = 0) feasibility without a given example is NP-complete.
+- Data with negative examples contain these instances, so these statements hold for labelled data.
+
+**Checks** (`check_hinge.py`, exact rationals):
+- the bridge for eight learning rates from 1/7 to 2, every order: 10,493 orders, 0 mismatches;
+- the witness gadget at η = 1: 300 training sets (62 with an exact cover), 0 mismatches;
+- η = 1/2: 259 graphs (111 with a Hamiltonian s–t path), 0 mismatches;
+- any sequence with repetitions, η = 1: 300 datasets (43 with an exact cover), 0 mismatches.
+
+**Natural data.** By the bridge, the deniability table of *Deniable lessons* is a table for hinge SGD with η = 1 on random sparse positive examples, with 3 active features out of n.
+
+**Related work.**
+- Thudi et al. (USENIX Security 2022) define feasibility and forging maps, prove that approximate (ε > 0) forging exists for minibatch SGD with large batches, and build approximate forgeries on LeNet5. They note that they do not show what forging examples look like.
+- Baluta et al. (CCS 2023) study exact forgery of a *single step* in fixed-point arithmetic. A step is unforgeable when the least significant bits of the per-example gradients have full rank over GF(2), which their checkpoints of deep networks satisfy. They leave open forgery of whole traces and final models, the regime with more examples than parameters, and the complexity of finding a forgery when one exists.
+- The statements here address those three points for one model: exact forgery of the *final weights*, with more examples than features, and NP-completeness of finding a forgery. In this model single steps are degenerate: an example with zero gradient is replaced by any other, and distinct examples that update give distinct steps. The arithmetic is exact (multiples of η), as Baluta et al. require.
+- Kong et al. (AISec 2022) relate forgeability to membership inference; proof-of-learning (Jia et al., IEEE S&P 2021) and its spoofs (Fang et al., 2023) are further neighbours.
+
+**Not done here:** minibatches (next section); weight decay; smooth losses (logistic, squared), where every example updates the weights; real data.
+
+## Minibatch SGD on the hinge loss: exact feasibility is NP-complete for every batch size and learning rate (Lean, `lean/MinibatchSGD.lean`; checked, `dichotomy/order-collapse/check_minibatch.py`)
+
+**Why this matters.** Thudi et al. obtain approximate forgeries through the averaging of large batches. Does exact forgery stay hard when batches are used?
+
+**Model.** A linear model trained by minibatch SGD on the hinge loss:
+- mean reduction, learning rate η > 0, batch size b ≥ 1, no bias, no regularisation, subgradient 0 at the kink;
+- an example is a set T of active features with value a > 0, so x = a·1_T, and a label ±1;
+- one step on a batch B, all examples read at the same weights: w ← w + (η/b)·Σ over the members with y⟨w, x⟩ < 1 of y·x;
+- weights are *feasible* from a dataset when some sequence of batches of size b produces them from zero. Each batch is a sub-multiset of the dataset, and batches may repeat across steps, as in the sampling of Baluta et al. This is the exact (ε = 0) feasibility of Thudi et al.
+
+**Lean.**
+- `hbrun_positive`: on positive examples the weights are (η/b)·a times the state of a guarded learner that reads each batch at one state, with threshold t = ⌈b/(η a²)⌉.
+- `cover_of_brun`, with no hypothesis on η, b, a or the data: if a run ends at one dose on W, its writers are distinct examples of the dataset whose features partition W.
+- `hinge_minibatch_pads_iff_exactCover`: if the dataset holds b − 1 examples with no active feature, the weights (η/b)·a·1_W are feasible iff the dataset contains an exact cover of W.
+- `hinge_minibatch_witness`: with the example W added, one honest step reaches these weights.
+- `hinge_minibatch_uniform_iff_exactCover`: without featureless examples, the same equivalence holds when every example has s active features and b·s divides |W|. X3C restricted to 3b ∣ |W| stays NP-complete: add forced disjoint triples on new elements.
+- **Consequence.** Deciding whether minibatch-SGD weights could have been trained without a given example is NP-complete, **for every batch size, every learning rate and every feature value**. Exact forgery stays hard where approximate forgery is easy.
+
+**Checks** (`check_minibatch.py`, exhaustive search over batch sequences, exact rationals, b ∈ {1, 2, 3}, η ∈ {1/10, 1/2, 1, 3}, a ∈ {1/2, 1, 2}):
+- with featureless examples: 167 datasets (35 with an exact cover), 0 mismatches; the honest step: 167, 0 mismatches;
+- uniform sizes: 153 datasets (28 with an exact cover), 0 mismatches;
+- outside both hypotheses: "feasible ⇒ exact cover" held on all 356 datasets; the converse failed on 27 of the 53 with a cover, because a batch forces examples to update together;
+- 24 runs were skipped (more than 20,000 reachable weight vectors).
+
+**With a bias term** (Lean, `lean/BiasSGD.lean`). Every example also activates a bias input of value c ≥ 0, and the model has a bias weight β. The bias couples all examples, because every update raises β. `hinge_bias_uniform_iff_exactCover`: in the uniform setting, if (η/b)·c²·|W| < 1, the weights ((η/b)·a·1_W, (η/b)·c·q), with q = |W|/s, are feasible iff an exact cover exists. Checked: 395 datasets (54 with an exact cover), 0 mismatches.
+
+**Limits.**
+- Worst case only. The hard instances are reached honestly, but they are built to be hard.
+- Constant-rate weight decay is not covered; Pegasos, the standard SGD for the regularised SVM, is (next section).
+- Hardness on natural data with small learning rates and batches is not measured.
+
+## Pegasos: with L2 regularisation, exact feasibility is still NP-complete (Lean, `lean/Pegasos.lean`; checked, `dichotomy/order-collapse/check_pegasos.py`)
+
+**Rule.** Pegasos (Shalev-Shwartz, Singer, Srebro and Cotter) minimises (λ/2)‖w‖² plus the mean hinge loss by minibatch SGD with learning rate η_t = 1/(λt). Step t ≥ 1 on a batch B of size b, all examples read at the same weights, without the optional projection:
+
+w ← (1 − 1/t)·w + (1/(λ t b))·Σ over the members with y⟨w, x⟩ < 1 of y·x, with w = 0 before step 1.
+
+The factor 1 − 1/t is the weight decay of the regulariser.
+
+**The key fact** (`pegasos_invariant`). After T steps, T·w = (1/(λb)) times the sum of all updates, whatever their order. Weight decay with this schedule turns the weights into an order-free average, so the counting argument of the minibatch section applies unchanged.
+
+**Feasibility.** The number of steps T fixes the schedule η_t and is logged, so weights are feasible when some T batches of size b from the dataset produce them.
+
+**Lean** (positive examples, features of value a; every λ > 0, b ≥ 1, a > 0):
+- `pegasos_pads_iff_exactCover`: with b featureless examples and T ≥ |W|, the weights (a/(λ b T))·1_W are produced by T steps iff the dataset contains an exact cover of W.
+- `pegasos_witness`: with the example W added, the honest run reaches these weights in T steps.
+- `pegasos_uniform_iff_exactCover`: without featureless examples, the same holds when every example has s active features and b·s·T = |W|.
+- **Consequence.** Deciding whether Pegasos weights could have been trained without a given example is NP-complete, with L2 regularisation, for every regularisation strength, batch size and feature value.
+
+**Checks** (`check_pegasos.py`, exhaustive search over T-step batch sequences, exact rationals, b ∈ {1, 2, 3}, λ ∈ {1/10, 1, 3}, a ∈ {1/2, 1, 2}):
+- the order-free average, with labels ±1: 1,500 runs, 0 mismatches;
+- featureless examples: 753 datasets (155 with an exact cover), 0 mismatches; the honest run: 753, 0 mismatches;
+- uniform sizes: 319 datasets (55 with an exact cover), 0 mismatches.
+
+**Not covered:** the optional projection step of Pegasos; weight decay at a constant rate, where weights keep a trace of when each update happened; smooth losses.
+
+## Real data: exact deniability for hinge-loss SGD on three text datasets (checked, `sgd-forgery/sms/`)
+
+**Question.** The SGD theorems are worst case. On a real dataset, can a training example be denied exactly: could the final weights of hinge-loss SGD have been obtained without it?
+
+**Setting.**
+- 5,171 distinct SMS messages (653 spam), binary bag of words restricted to the k most frequent words.
+- Linear model, no bias, no regularisation, batch size 1, learning rate 1, one epoch; integer weights.
+- For 20 examples that updated, per setting: a necessary *count condition* (a subset of the other examples with the same Σ y·x), decided by HiGHS and cross-checked with CaDiCaL, and certificates of forgery checked by exact simulation.
+- Full protocol and tables in `sgd-forgery/sms/results.md`.
+
+**Results.**
+
+| words | deniable | undeniable | undecided | median solver time |
+|---|---|---|---|---|
+| 30, 50 | 20, 20 | 0, 0 | 0, 0 | 0.1–0.2 s |
+| 100, 200 | 15, 11 | 0, 0 | 5, 9 | 0.2 s |
+| 300 | 8 | 0 | 12 | 27.6 s |
+| 500 | 4 | 0 | 16 | ≥ 60 s |
+| 1,000 | 1 | 7 | 12 | ≥ 60 s |
+| 2,000, 3,000, all 8,745 | 0, 2, 0 | 20, 18, 20 | 0 | 0.06–0.08 s |
+
+- **Three regimes.** With few words, every sampled example is deniable, with a certified forgery. With many words, every non-trivial example is undeniable: rare words make each contribution unique, and a counting bound or an infeasible count condition proves it. In between, most cases are undecided.
+- **The cost peaks between the regimes,** as for the natural keys.
+- **At a fixed ratio of words to messages (10 %),** the median time on the count condition grows from 0.03 s (1,000 messages) to 5 s (2,000) to the 60 s limit (3,000 and 4,000). With 1,200 s, two of four 3,000-message cases were solved, in 525 s and 592 s, and two were not.
+- **Cross-checks with CaDiCaL.** 5 of 5 undeniable verdicts at 2,000 words were confirmed; at 1,000 words, 2 of 5 (3 unknown after 300 s). All undecided cases tried stayed unknown after 300 s.
+
+**Robustness** (three datasets, three seeds; `sgd-forgery/sms/results.md`). The YouTube Spam Collection (1,760 comments) and the Sentiment Labelled Sentences (2,983 sentences) give the same three regimes, with 15 examples per run:
+
+| dataset | small vocabulary: deniable | middle band: undecided | full vocabulary: undeniable |
+|---|---|---|---|
+| SMS (5,171) | 50 of 50 (50 words) | 41 of 50 (500 words) | 50 of 50 |
+| YouTube (1,760) | 44 of 45 (20 words) | 31 of 45 (300 words) | 41 of 45 |
+| sentiment (2,983) | 45 of 45 (20 and 50 words) | 45 of 45 (600 words) | 44 of 45 |
+
+In every dataset the median solver time reaches the 60 s limit in the undecided band, against 0.02–0.2 s at both ends.
+
+**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, beyond exact solvers, for both the forger and the auditor, within the limits tested. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
+
+**Limits.** 15–20 examples per point. The deniable cases are certified in the any-sequence sense only. Ordering is heuristic. No bias, no regularisation, one epoch.
+
+## A critical density for exact audits: features per update (checked, `sgd-forgery/sms/`, section "A critical density")
+
+**Idea.** With hinge or perceptron losses, every update adds the fixed vector y·x of its example, so the final weights are a subset sum of the data. An exact audit asks whether another subset has the same sum: a multidimensional subset-sum problem. Subset sum is hardest near a critical density (Impagliazzo–Naor). This suggests that the deniability transition is governed by k/u, the number of features per update.
+
+**Prediction.** A first-moment count of forgeries (`first_moment.py`) on a synthetic model (n examples, s active features out of k, labels from a linear teacher) predicts an existence edge linear in n: k*/n ≈ 0.50 for s = 3 and ≈ 0.38 for s = 5.
+
+**Test** (`law.py`; n = 150, 300, 600; s = 3, 5; 3 datasets × 8 writers per point).
+- **Measured edges** (s = 3, n = 150 and 300): k/n ≈ 0.59, ratio 1.17–1.19 to the prediction. Where the edge cannot be measured, the predicted edge lies inside the observed bracket in 4 of 5 cases.
+- **In k/u, the edge does not depend on s:** k/u ≈ 1.2 for s = 3 and 0.8–1.3 for s = 5, while in k/n it moves from 0.59 to about 0.35.
+- **Hardness concentrates at the edge and grows with n.** For s = 3, the median solver time at the edge goes from 0.28 s (n = 150) to 20 s (300) and to the 60 s limit (600). For s = 5 the undecided band widens until, at n = 600, it covers k/n from 0.15 to 0.5 (96 of 96 writers). Certified infeasibility always starts at k/n = 0.7.
+- **The real datasets fit the frame.** The count condition is always feasible up to k/u ≈ 1.15, undecided cases concentrate at k/u ≈ 0.6–1.2, and infeasibility dominates from k/u ≈ 2. The edge sits at k/u ≈ 1.6–1.9, against ≈ 1–1.3 on synthetic data.
+
+**Reading.** Exact audits of hinge-SGD training have a critical density near one feature per update. Below it, forgeries exist; above it (from k/u ≈ 2), their absence is certified quickly; around it, exact solvers fail for both sides, increasingly so as data grow. The location is predicted by a first-moment count.
+
+**Limits.** The first moment predicts existence, not hardness, and ignores the order constraint. Sizes are small. Lattice reduction is tested in the next section.
+
+## Kill test passed: the hard band resists lattice reduction (checked, `sgd-forgery/sms/`, section "Kill test: lattice reduction")
+
+**Question.** Is the undecided band an artefact of the solvers? Lattice reduction is the classical attack on subset sum.
+
+**Attack.** LLL and BKZ-10/20 written here (`latred.c`, no external library), on the Lagarias–Odlyzko embedding of each forgery problem. Every hit is verified exactly.
+
+**Calibration.** On planted instances of the same shape (N = 150), the attack solves low-density cases (k/N = 1: 24 of 24; k/N = 0.5 with 5 planted vectors: 11 of 12) and fails at high density (k/N ≤ 0.25: 0 of 24). This is the expected behaviour for subset sum.
+
+**Result** (192 writers of the synthetic law runs, n = 150 and 300):
+- the lattice found 5 forgeries, all on instances the integer program had also solved;
+- on the 58 instances the integer program left undecided, LLL, BKZ-10 and BKZ-20 found nothing (0 of 58).
+
+**Reading.** The hard band resists the three attack families tried: integer programming, SAT and lattice reduction. Each of them works outside the band. Not tried yet: larger BKZ blocks, representation techniques (Howgrave-Graham–Joux, Becker–Coron–Joux), generalised birthday attacks.
+
+## Forging a training run yields a short vector of the update lattice: SIS (Lean, `lean/ForgerySIS.lean`; checked, `dichotomy/order-collapse/check_sis.py`)
+
+**Setting.** Weights in `α → R` for any commutative ring R. The case of interest is R = ZMod q: fixed-point weights with B-bit two's-complement wrap-around (q = 2^B), the arithmetic in which Baluta et al. show exact forgery to be well defined. Each example i has a fixed update vector u_i; for hinge or perceptron loss on a linear model, u_i = η·y_i·x_i. A run presents batches; at each step an arbitrary rule decides which members update, and the step adds their update vectors. This covers batch size 1, minibatches and any stop-on-success rule.
+
+**Lean.**
+- `brunG_eq`: the final weights are Σ (number of updates of i)·u_i, whatever the rule.
+- `forgery_gives_short_kernel_vector`: suppose an honest run in which e updates and a forged run that never presents e end at the same weights. Then z = (update counts of the honest run) − (update counts of the forged run) is a nonzero integer vector with Σ z_i·u_i = 0, and |z_i| ≤ the larger number of updates of the two runs.
+
+**Consequence.** A forger outputs a short nonzero vector of the lattice {z : Σ z_i·u_i ≡ 0 (mod q)}, i.e. a solution of the Short Integer Solution problem (SIS) for the matrix whose columns are the update vectors.
+- When those columns are uniformly random modulo q, SIS is as hard on average as standard lattice problems are in the worst case: Ajtai (1996), Micciancio–Regev (2007), Gentry–Peikert–Vaikuntanathan (2008), and Micciancio–Peikert (2013) for q = 2^B. This is the hardness assumption of post-quantum lattice cryptography; it is assumed, not proved here.
+- This is also the regime Baluta et al. leave open, with more examples than parameters: forgeries then exist, and the reduction says that finding one solves SIS.
+
+**Check** (`check_sis.py`). Random runs in Z_q (q ∈ {3, 4, 5, 8}, random batches, a guard that depends on the weights):
+- the final weights are the sum of updates: 3,000 runs, 0 mismatches;
+- 2,000 forged runs reaching the same weights were found by random search, and every one gave a nonzero short kernel vector: 0 violations.
+
+**What is proved and what is not.**
+- Proved: the reduction (forgery ⇒ short kernel vector), for every update rule of this form.
+- Not proved: that the update vectors of real training behave like uniform columns modulo q. That is the hypothesis under which forging becomes as hard as lattice problems. It was tested next, and it fails.
+
+## Kill test: real update vectors are not uniform SIS columns (checked, `sgd-forgery/gradients/`)
+
+**Question.** Do the fixed-point update vectors of real training behave like uniform columns modulo q, as SIS hardness requires? Kill criterion, fixed before the runs: if lattices from real updates are markedly easier to attack than lattices from uniform matrices of the same shape, the hypothesis falls and only the proved reduction is kept.
+
+**Protocol** (`gradient_sis.py`).
+- Two real datasets bundled with scikit-learn: breast cancer (569 × 30) and digits (1,797 × 64).
+- Linear model, update y_i·x_i (the case of the reduction), and a one-hidden-layer ReLU network (per-example gradients at a checkpoint; outside the reduction).
+- Fixed point with r = 6, 10, 14 bits of dynamic range, q = 2^16.
+- 216 lattices L(A) with N = 60–100 examples and k = 8–16 parameters, reduced by LLL, BKZ-10 and BKZ-20. Null models: uniform modulo q, and the real matrix with each parameter's values shuffled across examples.
+
+**Result: the kill test fires.**
+- **Entries.** Not uniform modulo q: the total variation distance is 0.85–0.997, since gradients are small next to the weight range. Low bits deviate from uniform for the linear models (2.4–18 times the sampling noise); for large network gradients they are close to uniform.
+- **Lattices.** Reduction found a shorter vector for the real matrix than for the uniform one in 214 of 216 instances; the median ratio is 0.12, ranging by group from 0.04 (network) to 0.99 (linear, r = 14).
+- **Cause.** Mostly magnitude: the shuffled matrices are almost as easy (median ratio real/shuffled 0.97). Real structure adds to it: real was shorter than shuffled in 117 instances, equal in 96, longer in 3. On digits, repeated columns on the sampled parameters give vectors of norm √2.
+- **Silent examples.** At the network checkpoint, the whole update of 18–47 % (breast cancer) and 29–70 % (digits) of examples rounds to zero: presenting them leaves no trace. No linear-model example is silent.
+
+**Reading.**
+- The reduction stands: every forgery is a short vector of L(A).
+- The argument "forging real training is as hard as lattice problems" is dropped.
+- This does not show that forging is easy: a short vector of L(A) is a forgery only if it splits into two admissible update-count vectors, and that direction is not proved. The measured hard band of `sgd-forgery/sms/` is a direct test of forgery and is unaffected.
+
+**Limits.** Two small datasets, one network and one checkpoint, random subsets of k parameters, one global fixed-point scale per source, BKZ up to block size 20.
+
+## Irreversible counters: upward forgery, second door and single door (checked, `sgd-forgery/sms/upward.py`, `cheater.py`)
+
+**Question.** In an irreversible substrate a signed weight is a pair of counters that only grow: P_f counts the +1 updates on feature f, N_f the −1 updates (w = P − N). Reading the body gives (P, N). Can a cheater who trained with e make the body read as a state reached without e?
+
+**Two cheaters**, for every writer of `runs_law/` and `runs_robust/` (1,728 writers):
+- **second door:** the cheater writes counters directly, upward only (irreversibility), up to the counters (P', N') ≥ (P, N) of a sequence of examples without e, each updating when presented (a witness);
+- **single door:** the cheater can only present lessons of its choice (any features, any label) through the learning rule, and must reach the counters of a witness exactly.
+
+Two searches (`sgd-forgery/sms/runs_upward/`, `runs_cheater/`):
+- `upward.py`: greedy witnesses, one single-door target per writer;
+- `cheater.py` (stronger): exact forgery of the counters ordered from the integer-program solution; the honest order without e as a seed; up to 40 witness targets per writer (the updating prefix and the full epoch of each greedy restart); 5 randomised single-door attempts per target.
+Every cheat found is verified by exact simulation.
+
+**Results.**
+
+| | count |
+|---|---|
+| writers | 1,728 |
+| signed weights: undeniable (U0, U1) | 666 |
+| counters: exact forgery certified impossible (integer program infeasible) | **1,119** |
+| of the 644 writers undecided for the signed weights, now certified | 417 |
+| certified writers, second door: cheat found (either search) | **62 (5.5 %)** |
+| certified writers, second door: impossible by counting | 573 |
+| certified writers, single door: cheat found (stronger search) | **8 (0.7 %)** |
+
+- The 8 single-door cheats: 7 at low density (n = 150, k = 22 and 38; writers deniable or undecided for the signed weights), 2 to 17 lessons each; 1 at n = 600, k = 573, a writer undeniable for the signed weights (U1), hidden with 2 lessons: the body plus these lessons reads exactly as the honest order without e.
+- Over all writers the stronger single-door cheater succeeds for 306, almost all where an exact forgery of the counters is feasible or undecided.
+
+**Reading.**
+- Irreversible counters record much more than the weights: 1,119 traces certified against 666.
+- Irreversibility alone does not certify: through a second door, 5.5 % of the certified traces can be covered.
+- A single door divides that rate by about 8 but does not make it zero for this rule: 8 certified traces were hidden through the learning rule alone, one of them undeniable for the signed weights.
+- **Pumping.** The rule admits lessons that only add to the record: with differential counters, +{f} when w_f ≤ 0 then −{f} when w_f ≥ 0 raises P_f and N_f and leaves w unchanged. The guard confines this to weights near 0 and the target must be hit exactly, which is why most attempts fail. A certificate that holds for every writer needs a single door **and** a rule without such lessons; that is a property of the rule, to be proved.
+
+**Limits.** Heuristic cheaters: "not found" is not impossibility (in the stronger search, 494 certified writers have no second-door verdict). Single-door lessons are unrestricted; restricting them to the training examples would only make cheating harder.
 
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 
@@ -1018,6 +1347,7 @@ We ran the same inverse problem ("given the initial and final states, find an or
 | Write-side no-cloning by the room budget | An emulator needs no room; physical constants are measurable. |
 | Learning-consumed strong PUF (body certification) | Mismatch carries no entropy (full-dose identities); history gives only a few bits per cell, below the interface budget. |
 | "Identity = history" as a key | Per cell, B > H makes the state readable; after E only f(x) remains. |
+| SIS hardness for real training (update vectors uniform modulo q) | Real fixed-point updates are small and structured; lattice reduction finds vectors about 8 times shorter (median) than for uniform matrices. |
 
 General lesson: classical physics prices manufacture but never forbids it. Unclonability here therefore rests on computational hardness (one-way functions), not on a physical law.
 
@@ -1064,8 +1394,9 @@ These must exclude partial doses. This has not been simulated.
 | `lean-bridges/` | Lean map and missing bridges |
 | `dichotomy/` | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
 | `hardness/` | planted generator and attacks (CDCL, Algorithm X, local search, BP, MILP, X3C), algebraic degree, parity solvers, Res(⊕), MAJ5∘XOR₃ |
-| `natural/` | natural learners: plurality, stress tests, moments, the unique-and-hard window |
+| `natural/` | natural learners: plurality, stress tests, moments, the unique-and-hard window, deniable lessons |
 | `classification/` | guarded laws against depression, and the unguarded control |
+| `sgd-forgery/` | exact deniability of training examples for hinge-loss SGD on real data (SMS, YouTube and sentiment datasets); `gradients/`: are real update vectors uniform SIS columns? |
 | `lived-commitment/` | binding and hiding tests |
 | `interface/` | interface built from the learning law |
 | `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations |

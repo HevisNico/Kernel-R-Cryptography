@@ -1,0 +1,16 @@
+{"header": {"format": "sentiment", "md5": "f737b1e64487b2d2518fcefdb0257e63,ccea809cf06938e64b783737778f5ca0,3a7fe2c38dc373d2ca8e687d6226a82e", "messages": 2983, "spam": 1490, "features": 600, "min_df": 1, "max_features": 600, "subsample": 0, "featureless": 9, "dedupe": 1, "seed": 0, "updates": 1059, "train_acc": 0.8095876634260811}}
+{"example": 1193, "label": 1, "nfeat_example": 13, "milp": "unknown", "milp_s": 60.056, "verdict": "QT"}
+{"example": 2738, "label": 1, "nfeat_example": 7, "milp": "unknown", "milp_s": 60.009, "verdict": "QT"}
+{"example": 1965, "label": 1, "nfeat_example": 16, "milp": "unknown", "milp_s": 60.087, "verdict": "QT"}
+{"example": 1497, "label": -1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.01, "verdict": "QT"}
+{"example": 2403, "label": -1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.06, "verdict": "QT"}
+{"example": 1847, "label": 1, "nfeat_example": 18, "milp": "unknown", "milp_s": 60.008, "verdict": "QT"}
+{"example": 310, "label": -1, "nfeat_example": 2, "milp": "unknown", "milp_s": 60.04, "verdict": "QT"}
+{"example": 1301, "label": -1, "nfeat_example": 19, "milp": "unknown", "milp_s": 60.01, "verdict": "QT"}
+{"example": 1016, "label": -1, "nfeat_example": 8, "milp": "unknown", "milp_s": 60.01, "verdict": "QT"}
+{"example": 130, "label": 1, "nfeat_example": 18, "milp": "unknown", "milp_s": 60.038, "verdict": "QT"}
+{"example": 441, "label": 1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.042, "verdict": "QT"}
+{"example": 2533, "label": 1, "nfeat_example": 15, "milp": "unknown", "milp_s": 60.024, "verdict": "QT"}
+{"example": 2767, "label": 1, "nfeat_example": 5, "milp": "unknown", "milp_s": 60.008, "verdict": "QT"}
+{"example": 520, "label": 1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.011, "verdict": "QT"}
+{"example": 1795, "label": 1, "nfeat_example": 17, "milp": "unknown", "milp_s": 60.015, "verdict": "QT"}

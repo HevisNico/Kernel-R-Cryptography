@@ -1,0 +1,15 @@
+{"example": 1193, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 36.37}
+{"example": 2738, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 36.68}
+{"example": 1965, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 16.67}
+{"example": 1497, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 35.76}
+{"example": 2403, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 36.01}
+{"example": 1847, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 34.47}
+{"example": 310, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 35.49}
+{"example": 1301, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 38.44}
+{"example": 1016, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.03}
+{"example": 130, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 18.53}
+{"example": 441, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 38.23}
+{"example": 2533, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 38.03}
+{"example": 2767, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 37.88}
+{"example": 520, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "unknown", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 38.88}
+{"example": 1795, "verdict_w": "QT", "n": 2983, "k": 600, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 18.55}

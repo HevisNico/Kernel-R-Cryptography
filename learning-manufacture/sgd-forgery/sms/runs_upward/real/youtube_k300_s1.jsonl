@@ -1,0 +1,15 @@
+{"example": 604, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "sat", "exact_pn_s": 0.838, "upward": "UP-Q", "tries": 100, "up_s": 1.98, "honest_mass": 2614}
+{"example": 1750, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 0.014, "upward": "UP-Q", "tries": 100, "up_s": 2.2, "honest_mass": 2614}
+{"example": 608, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 0.018, "upward": "UP-Q", "tries": 100, "up_s": 2.25, "honest_mass": 2614}
+{"example": 832, "verdict_w": "T0", "n": 1760, "k": 300, "exact_pn": "featureless", "upward": "UP-Q", "tries": 100, "up_s": 2.34, "honest_mass": 2614}
+{"example": 467, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 3.684, "upward": "UP-Q", "tries": 100, "up_s": 1.98, "honest_mass": 2614}
+{"example": 1454, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 2.748, "upward": "UP-Q", "tries": 100, "up_s": 2.11, "honest_mass": 2614}
+{"example": 1660, "verdict_w": "T1", "n": 1760, "k": 300, "exact_pn": "sat", "exact_pn_s": 0.938, "upward": "UP-Q", "tries": 100, "up_s": 2.0, "honest_mass": 2614}
+{"example": 517, "verdict_w": "T0", "n": 1760, "k": 300, "exact_pn": "featureless", "upward": "UP-Q", "tries": 100, "up_s": 1.95, "honest_mass": 2614}
+{"example": 734, "verdict_w": "T0", "n": 1760, "k": 300, "exact_pn": "featureless", "upward": "UP-Q", "tries": 100, "up_s": 2.22, "honest_mass": 2614}
+{"example": 1254, "verdict_w": "T1", "n": 1760, "k": 300, "exact_pn": "sat", "exact_pn_s": 0.99, "upward": "UP-Q", "tries": 100, "up_s": 2.13, "honest_mass": 2614}
+{"example": 64, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 1.999, "upward": "UP-Q", "tries": 100, "up_s": 1.94, "honest_mass": 2614}
+{"example": 424, "verdict_w": "T0", "n": 1760, "k": 300, "exact_pn": "featureless", "upward": "UP-Q", "tries": 100, "up_s": 1.95, "honest_mass": 2614}
+{"example": 701, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "sat", "exact_pn_s": 1.791, "upward": "UP-Q", "tries": 100, "up_s": 2.15, "honest_mass": 2614}
+{"example": 1188, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "sat", "exact_pn_s": 1.09, "upward": "UP-Q", "tries": 100, "up_s": 2.06, "honest_mass": 2614}
+{"example": 1059, "verdict_w": "QT", "n": 1760, "k": 300, "exact_pn": "infeasible", "exact_pn_s": 0.139, "upward": "UP-Q", "tries": 100, "up_s": 1.99, "honest_mass": 2614}

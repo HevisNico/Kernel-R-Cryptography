@@ -1,0 +1,15 @@
+{"example": 2767, "verdict_w": "T0", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 41, "PORT": true, "port_target": "honest-order", "port_lessons": 0, "port_extra": 0, "s": 11.41}
+{"example": 162, "verdict_w": "T1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 12.64}
+{"example": 141, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 10.35}
+{"example": 425, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.52}
+{"example": 1208, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 13.88}
+{"example": 1133, "verdict_w": "T1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.06}
+{"example": 2160, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.03}
+{"example": 2367, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.39}
+{"example": 1733, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.52}
+{"example": 4058, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.1}
+{"example": 740, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.37}
+{"example": 2562, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 8.83}
+{"example": 4025, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 9.74}
+{"example": 42, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 10.21}
+{"example": 3373, "verdict_w": "D1", "n": 5171, "k": 50, "exact_pn": "sat", "EX": false, "UP": "D", "targets": 40, "PORT": false, "s": 12.4}

@@ -1,0 +1,8 @@
+{"example": 104, "milp_verdict": "D1", "dim": 149, "k": 52, "b0": "none (0.3s)", "b10": "FORGERY size 13 (2.1s)"}
+{"example": 7, "milp_verdict": "QO", "dim": 149, "k": 52, "b0": "none (0.2s)", "b10": "none (2.0s)", "b20": "none (1.9s)"}
+{"example": 70, "milp_verdict": "QO", "dim": 149, "k": 52, "b0": "none (0.3s)", "b10": "FORGERY size 13 (2.0s)"}
+{"example": 140, "milp_verdict": "QO", "dim": 149, "k": 52, "b0": "none (0.2s)", "b10": "none (2.4s)", "b20": "none (1.4s)"}
+{"example": 94, "milp_verdict": "D1", "dim": 149, "k": 52, "b0": "none (0.2s)", "b10": "none (2.5s)", "b20": "none (2.0s)"}
+{"example": 91, "milp_verdict": "QO", "dim": 149, "k": 52, "b0": "none (0.3s)", "b10": "none (2.0s)", "b20": "none (1.9s)"}
+{"example": 128, "milp_verdict": "D1", "dim": 149, "k": 52, "b0": "none (0.3s)", "b10": "none (2.0s)", "b20": "none (1.5s)"}
+{"example": 106, "milp_verdict": "QO", "dim": 149, "k": 52, "b0": "none (0.3s)", "b10": "none (2.2s)", "b20": "none (1.4s)"}

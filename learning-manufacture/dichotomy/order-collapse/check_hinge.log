@@ -1,0 +1,4 @@
+(a) hinge SGD = eta * guarded state: 10493 orders, mismatches 0
+(b) witness gadget, eta = 1: 300 training sets (62 with an exact cover), mismatches 0
+(c) eta = 1/2, two features per example: 259 graphs (111 with a Hamiltonian s-t path), mismatches 0
+(d) any sequence with repetitions, eta = 1: 300 datasets (43 with an exact cover), mismatches 0

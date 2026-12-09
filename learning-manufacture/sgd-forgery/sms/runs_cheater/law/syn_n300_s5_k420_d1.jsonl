@@ -1,0 +1,8 @@
+{"example": 91, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.01}
+{"example": 266, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.01}
+{"example": 283, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.01}
+{"example": 187, "verdict_w": "U0", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.0}
+{"example": 93, "verdict_w": "U0", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.0}
+{"example": 201, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.0}
+{"example": 274, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "U0", "targets": 0, "PORT": false, "s": 0.0}
+{"example": 71, "verdict_w": "U1", "n": 300, "k": 415, "exact_pn": "infeasible", "EX": false, "UP": "Q", "targets": 0, "PORT": false, "s": 0.6}

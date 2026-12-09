@@ -122,6 +122,7 @@ On top of that:
   - clipped guarded rules with C ≥ 2 and t < kC;
   - exogenous clip2, clip3 and Boolean mod3.
 - **k = 2:** everything is P (gaps ≤ 1: exact b-matching or general factor) except exogenous mod3, whose allowed sets {0,3,6,…} have gap 2 (NP-complete by Cornuéjols/Lovász).
+  - *Later correction:* this reads Γ_R only. For rules whose order does not collapse, such as guarded t = 2 with C = 2 or 3 (rules 11 and 20), the order condition alone makes the worst case NP-complete (`lean/OrderHamilton.lean`, Hamiltonian s–t paths). The easy measurements are on random curricula.
 - **Boundary detail:** for C = 2, k = 3, the guard threshold t = 5 still gives an NP-hard language, and t = 6 = kC collapses to unguarded, hence P.
 
 **Explicit worst-case embeddings for the exactly-g rows** (k = 3; ports outside W have g = 0):

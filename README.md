@@ -2,157 +2,140 @@
 
 [![Lean proofs](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml/badge.svg)](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/actions/workflows/lean.yml)
 
-**Predictable before the run, or untraceable after it — never both. Competition between lessons decides.**
+**Can a trained model's history be forged?** Could the same weights have been produced without a given training example? This is what an audit of machine unlearning, or a proof-of-learning, has to decide.
 
-> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case — one guarded cell already suffices — and, on average, exactly as hard as inverting a one-way function.
+> For learners whose updates are discrete and stop on success, the answer has three layers.
+> - **Worst case.** Deciding it exactly is NP-complete. This covers kernel-R's analog cell, Rosenblatt's perceptron, and SGD on the hinge loss with minibatches, a bias, or L2 regularisation as in Pegasos.
+> - **Lattices.** Any forgery is a short vector of the lattice of update vectors: a solution of SIS, the problem behind post-quantum lattice cryptography. On real data these lattices are measurably easier than cryptographic ones, so this is not a hardness guarantee.
+> - **Random and real data.** Audits change regime near **one feature per update**. Below it, forgeries exist; above it, their absence is certified in seconds. In between, integer programming, SAT and lattice reduction all fail, and the cost grows with the data.
+>
+> Every theorem is checked in Lean 4.
 
-**In this repository, "unforgeable" means that producing *an* admissible history reaching the public state is hard — not merely recovering the one that was lived.** The precise definitions are [below](#what-unforgeable-means-here).
+**"Forge"** here means producing *some* admissible training history that reaches the public state *exactly*. Recovering the one that was lived is a weaker goal. Approximate forgeries are a different question, discussed [below](#related-work).
 
-Each half has known relatives. Order-independence without competition is a theme of abelian networks. Learning hard to reverse echoes Goldreich's local one-way functions, and hardness of certificates is studied in proof complexity. What is specific here is the combination:
-- the boundary is proved exact for **every deterministic learning system**;
-- it is carried down, bridge by bridge, to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R), not a model of it;
-- the hard side is proved three ways: **NP-complete** in the worst case (one guarded cell suffices); **equivalent to one-way functions** on average, in both directions and for every system with a moving lesson; and **unconditionally hard** for resolution, tree-like resolution over parities and polynomial calculus;
-- all of it is checked in Lean 4.
+This repository grew out of [kernel-R](https://github.com/HevisNico/kernel-R), a small analog learning cell whose final memory can be computed before the run. Its starting point is the dichotomy of [section 6](#6-the-origin-predictable-before-the-run-or-untraceable-after-it): a learning system is either predictable before the run or untraceable after it, never both. The results below carry that dichotomy from the cell to standard machine learning.
 
-To our knowledge no earlier work has all four; the search was not exhaustive.
+## Main results
 
-There is no chip. The physical claims are about kernel-R's cell as specified in [`model/CELL.md`](https://github.com/HevisNico/kernel-R/blob/main/model/CELL.md), within stated tolerance boxes.
-
-## What "unforgeable" means here
-
-**Setting.** A learning system, a public curriculum `K`, and its admissible histories (orders of presentation of the lessons of `K`). Running a history `h` gives a final state `run(h)`. A device lives a history `h*` drawn by the honest procedure, and its final state `y = run(h*)` is public.
-
-| Notion | Definition | Kind of statement |
+| Result | Where | Status |
 |---|---|---|
-| **Forgery** | any admissible history `h` with `run(h) = y` | the object an adversary must produce |
-| **Unforgeable** | no efficient adversary given `(K, y)` outputs a forgery, except with negligible probability over the honest `h*` | average case, against all efficient algorithms |
-| **Untraceable** | no efficient adversary given `(K, y)` recovers the lived history `h*` itself | weaker than unforgeable: a forger may find another history |
-| **NP-hard** | deciding whether `y` has any admissible history is NP-complete | worst case, over instances |
-| **One-way** | the honest map from inputs to public states is hard to invert on average | the standard assumption; here equivalent to unforgeability, both directions (Lean) |
-| **Hard to certify** | every proof, in a given proof system, that `y` has no admissible history is large | unconditional, per proof system (resolution, Res(⊕), PC) |
-| **Unclonable** | producing a second device in state `y` requires a forgery | needs write integrity (a device is written only by learning) and an interface (below) |
-| **Predictable** | `run(h)` is the same for every admissible `h` and computable from `K` | the opposite regime: no competition |
+| A guarded learner's lived order is a degeneracy order: a writer set is lived iff its co-port multigraph is (t − 1)-degenerate | `OrderDegeneracy.lean` | Lean |
+| With 2-port lessons, the order alone makes the past NP-hard (Hamiltonian path), while the per-port constraint is in P | `OrderHamilton.lean` | Lean |
+| Deciding whether a lesson is *deniable* is NP-complete, even when an honest history is given; without the guard it is a count | `Deniability.lean` | Lean |
+| Rosenblatt's perceptron is the guarded learner on positive examples; at threshold 1 it converges in one pass | `Perceptron.lean` | Lean |
+| SGD on the hinge loss is the guarded learner with threshold ⌈1/η⌉; exact feasibility without an example is NP-complete, also in Thudi et al.'s any-sequence sense | `HingeSGD.lean` | Lean |
+| The same for minibatch SGD, for every batch size, learning rate and feature value | `MinibatchSGD.lean` | Lean |
+| The same with a bias input, and for Pegasos (L2 regularisation, η_t = 1/(λt)), whose weights are an order-free average | `BiasSGD.lean`, `Pegasos.lean` | Lean |
+| A forgery of any run whose steps add fixed update vectors, with weights in any ring such as ZMod 2^B, yields a short nonzero vector of the update lattice (SIS) | `ForgerySIS.lean` | Lean |
+| Real update vectors are not uniform modulo q: lattice reduction finds vectors about 8 times shorter (median) than for uniform matrices, so SIS hardness does not carry over to real training | `sgd-forgery/gradients/` | checked; kill test fired |
+| On three text datasets and three seeds, exact deniability has three regimes: deniable, undecided, certified undeniable | `sgd-forgery/sms/` | checked |
+| The transition sits near one feature per update; a first-moment count predicts it; the hard band resists integer programming, SAT and LLL/BKZ, and widens with n | `sgd-forgery/sms/` | checked |
+| The original dichotomy, its Goldreich equivalence, and lower bounds against proof systems | [section 6](#6-the-origin-predictable-before-the-run-or-untraceable-after-it) | Lean |
 
-What is proved:
-- **Predictable vs. unforgeable** are exclusive for every system (Lean).
-- **NP-hardness** holds for one guarded cell (Lean).
-- **Unforgeable ⇔ one-way** holds for every system with a moving lesson, in both directions, with explicit maps (Lean).
-- **Hard to certify** holds for resolution, tree-like Res(⊕) and polynomial calculus (Lean), and for DAG-like Res(⊕) assuming Pang's relation.
-- **Unforgeability itself** is the one-way-function assumption.
-- **Unclonability** is conditional on write integrity and on the interface; neither is proved.
+## 1. What "forging" means
 
-## The adversary
+**Setting.** A learning rule, a public training set (the curriculum), and its admissible histories: the orders, or sequences of batches, in which examples are presented. Running a history gives a final state, for example the weights. The honest trainer lives one history; its final state is public.
 
-Each statement holds against a named adversary.
-
-| Adversary | Capabilities | What holds against it |
-|---|---|---|
-| **A0, full read, offline** | reads the whole public state `y` and the curriculum `K`; unlimited offline computation | NP-hardness (worst case); unforgeable ⇔ one-way (average case); certificate lower bounds for the proof systems above |
-| **A1, limited read** | reads at most δ·n outputs of `y`, adaptively | zero advantage on every input bit for expanding wirings with a resilient predicate (paper; the standard expansion-plus-resilience argument); a native learner running fewer than about log n rounds learns nothing about input bits |
-| **A2, presents curriculum lessons** | drives a genuine device only through lessons of `K`, in any admissible order of the honest shape (each pair at most twice; E, R, F once) | the device follows the discrete model: histories ↔ preimages on the real cell, with b carried (Lean, assuming the timing certificate `NetCertB`, checked numerically) |
-| **A2⁺, presents arbitrary lessons** | drives the device with any lesson, including single lines or repeats outside the honest shape | **no claim**: the raw gadget reaches any public state (230 of 256 checked cases), and repeated E after R breaks the readout. An interface that admits only the honest shape is required and is not yet built |
-| **A3, physical control** | chooses timing, writes cells directly, probes analog residues or firing latency | **no claim**: write integrity is assumed, and firing latency is known to leak gains (`dichotomy/read-at-entry/`) |
-
-## Words used here
-
-| Word | Meaning |
+| Notion | Definition |
 |---|---|
-| **lesson**, **curriculum** | one presentation of input pulses to a set of ports; the list of lessons a system is trained on |
-| **history**, **lived history** | the order in which the lessons were actually presented |
-| **final state**, **public state** | the memory left after training (the gains), which anyone may read |
-| **competition** | two lessons whose order changes the final state (they do not commute on a reachable state) |
-| **guard**, **whole dose** | kernel-R's rule: a cell that fires writes nothing; a silent read writes one fixed dose on each pulsed port |
-| **native cell** | kernel-R's continuous hybrid cell (`CELL.md`), as opposed to the discrete guarded network `Net` |
-| **gadget** | a network of native cells whose admissible histories encode the inputs of a circuit |
-| **forging**, **non-forgeability certificate** | producing a history that reaches a given public state; a proof that none exists |
-| **one-way function (OWF)** | a function easy to compute and hard to invert on average; Goldreich's local functions are standard candidates |
-| **proof system** | resolution, Res(⊕) (lines are disjunctions of linear equations over GF(2)), polynomial calculus (PC); a lower bound says every certificate in that system is large |
-| **Lean** | a proof assistant: a Lean result is a theorem checked by a machine |
+| **Forgery** | any admissible history that reaches the public state exactly |
+| **Deniable example** | the public state has a lived past without that example: an audit cannot prove the example was used |
+| **Feasible** (Thudi et al.) | some sequence of examples of a dataset, repetitions allowed, produces the state |
+| **Unforgeable** | no efficient adversary outputs a forgery, except with negligible probability |
+| **Exact** | equal weights, in exact or fixed-point arithmetic, where addition is associative, as Baluta et al. require |
 
-## What is proved, what is checked by simulation, what is not done
+In machine-learning terms, a forgery without an example *x* is a proof-of-unlearning that never touched *x*, or a spoofed proof-of-learning.
 
-| Claim | Proved in Lean | Checked (simulation or exact computation) | Not done |
+## 2. From kernel-R's cell to SGD
+
+kernel-R's rule has three ingredients:
+- **a silence guard:** a cell that fires writes nothing;
+- **forward-only writes;**
+- **whole doses.**
+
+The same three ingredients appear in standard learners:
+
+| kernel-R | Perceptron | SGD on the hinge loss |
+|---|---|---|
+| silence guard | no update on a correct prediction | zero gradient when the margin is met (the flat part of the loss) |
+| whole doses | +1 per active input | constant learning rate, binary features |
+| threshold t | θ | ⌈1/η⌉ (with minibatches, ⌈b/(η·a²)⌉) |
+
+The bridges are exact theorems (`prun_positive`, `hrun_positive`, `hbrun_positive`). On positive examples, the weights are a fixed multiple of the guarded learner's state, for every order. The bias version and Pegasos are proved separately; for Pegasos, `pegasos_invariant` shows that weight decay with η_t = 1/(λt) makes T·w the sum of all updates, whatever their order.
+
+## 3. Worst case: exact audits are NP-complete
+
+- **Lived pasts** (`lived_iff`). A writer set is lived iff its counts match, the non-writers are blocked, and its co-port multigraph is (t − 1)-degenerate. Greedy peeling decides the last condition (`peel_exact`). At t = 1 this is an exact cover.
+- **The order alone creates hardness** (`twoPort_lived_iff_hamPath`). With 2-port lessons at t = 2, a state has a lived past iff a graph has a Hamiltonian s–t path. The per-port constraint is a degree factor, which is in P, and t = 1 is a perfect matching, also in P.
+- **Deniability** (`deniable_witness_iff_exactCover`). Even when an honest history is given, deciding whether an example could have been left out is X3C.
+- **SGD** (`hinge_deniable_witness_iff_exactCover`, `hinge_minibatch_pads_iff_exactCover`, `hinge_minibatch_uniform_iff_exactCover`, `hinge_bias_uniform_iff_exactCover`, `pegasos_pads_iff_exactCover`, `pegasos_uniform_iff_exactCover`). Exact feasibility of hinge-SGD weights without an example is NP-complete for every learning rate, batch size and feature value. This holds with a bias and with L2 regularisation (Pegasos), and with or without featureless padding examples.
+
+## 4. Forgery and lattices: SIS
+
+`forgery_gives_short_kernel_vector`. Take any run whose steps add fixed update vectors u_i, selected by any rule, with weights in any commutative ring; ZMod 2^B is fixed-point arithmetic. If an honest run in which *e* updates and a forged run that never presents *e* end at the same weights, then the difference of their update counts is a nonzero integer vector *z* with Σ z_i·u_i = 0 and small entries.
+
+A forger therefore solves SIS for the matrix of update vectors. When those vectors are uniformly random modulo q, SIS is as hard on average as standard lattice problems are in the worst case (Ajtai 1996; Micciancio–Regev 2007; Gentry–Peikert–Vaikuntanathan 2008; Micciancio–Peikert 2013 for q = 2^B). The reduction is proved. The hypothesis that real update vectors behave like uniform ones was tested and fails ([`sgd-forgery/gradients/`](learning-manufacture/sgd-forgery/gradients/results.md)):
+- fixed-point updates are small next to the weight range, so they are far from uniform modulo q;
+- on two real datasets, for a linear model and a small network, LLL and BKZ find vectors about 8 times shorter (median) in their lattices than in uniform ones.
+
+The SIS link therefore says what a forger must solve, but gives no hardness guarantee for real training. It does not make forging easy either: a short lattice vector is a forgery only if it splits into two admissible runs.
+
+## 5. Real and random data: a critical density
+
+**Real data** (`sgd-forgery/sms/`). Hinge SGD, learning rate 1, binary bag of words restricted to the k most frequent words. For each sampled example that updated, the protocol tries two things: decide whether a subset of the other examples has the same Σ y·x (integer programming, cross-checked with SAT), and build a certified forgery by exact simulation.
+
+| Dataset | Small vocabulary: deniable | Middle band: undecided | Full vocabulary: undeniable |
+|---|---|---|---|
+| SMS Spam Collection (5,171 messages) | 50 of 50 | 41 of 50 (500 words) | 50 of 50 |
+| YouTube Spam Collection (1,760 comments) | 44 of 45 | 31 of 45 (300 words) | 41 of 45 |
+| Sentiment Labelled Sentences (2,983 sentences) | 45 of 45 | 45 of 45 (600 words) | 44 of 45 |
+
+The median solver time reaches the 60 s limit in the middle band of every dataset, against 0.02–0.2 s at both ends. On SMS, at a fixed ratio of words to messages, it grows from 0.03 s (1,000 messages) to 5 s (2,000) to more than 60 s (3,000); with 1,200 s, two of four cases were solved, in 525 s and 592 s.
+
+**Why one feature per update.** With hinge or perceptron losses, the weights are a subset sum of the data, so an audit is a multidimensional subset-sum problem. A first-moment count of forgeries (`first_moment.py`) predicts the edge on synthetic data. Where the edge can be measured, it lies at 1.17–1.19 times the prediction; elsewhere the prediction falls inside the observed bracket in 4 of 5 cases. In features per update (k/u) the edge sits near 1 whatever the sparsity. The hard band widens with n: for 5 active features and n = 600 it covers k/n from 0.15 to 0.5 (96 of 96 cases undecided). Real data fit the same frame, with the edge at k/u ≈ 1.6–1.9.
+
+**Kill test: lattice reduction.** LLL and BKZ-10/20 were written here (`latred.c`). Calibrated on planted instances, they solve low-density cases (24 of 24 at k/N = 1) and fail at high density, as expected. On 192 attacked writers they found 5 forgeries, all on instances integer programming had already solved, and **none of the 58 instances it left undecided**.
+
+| Regime | Forgeries | What decides it |
+|---|---|---|
+| k/u well below 1 | exist | found by integer programming, often trivially |
+| k/u near 1 | exist below the edge, absent above it | nothing tried decides it within the limits: integer programming, SAT, LLL/BKZ |
+| k/u above about 2 | absent | certified in seconds: a counting bound or an infeasible integer program |
+
+"Undecided" is a solver failure within stated limits, not a proof of hardness. The worst-case statements of sections 3 and 4 are the proved part.
+
+## 6. The origin: predictable before the run, or untraceable after it
+
+> In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. The boundary is exact: whether lessons compete. Without competition, the final state is a closed formula of the curriculum. With it, recovering the lived history is NP-complete in the worst case, and on average exactly as hard as inverting a one-way function.
+
+| Claim | Proved in Lean | Checked | Not done |
 |---|---|---|---|
 | Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`Universal.lean`, `Headline.lean`) | | |
-| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`); the compiler has linear size (`compiler_size`) | | the polynomial running time of the encoder and extractor stated as a theorem |
-| The dichotomy relativizes | for every oracle (`dichotomy_relativizes`): a separation built on it needs a non-relativizing ingredient | | |
-| Recovering a lived past is NP-complete | one guarded cell (threshold 1, cap 1): a state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
-| Average-case hardness of recovering the past = existence of one-way functions | both directions, explicit maps, every adversary (`circuit_transfer`, `converse_transfer`, `Embedding.transfer`) | | |
-| Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget, both directions (`GoldKey.lean`, `NativeGadget.lean`) | | |
-| The native cell realises the discrete system (M1, M2) | every device of the ±0.3 % box; per device with a 1/8000 margin | 41 constants perturbed: bridges hold to ±7.76 % by design | Lean certificates for the wide boxes |
-| A gadget of native cells (M3), its cell match and timing (M4) | every device in the box, b reset per lesson | | |
-| b carried across lessons (M5) | the key equivalence on the real device for lives of the honest shape, from a decidable timing certificate (`netCertB_sound`); 1944 local certificates for xorAnd and MAJ5 checked | the certificate passes numerically on 352 lives (11 predicates); event-exact runs with b carried | the certificate's coverage of all reachable states; lives outside the honest shape |
-| Resolution lower bound | exp(Ω(n)) for almost all wirings | degree-3 algebra inverts small instances only | |
-| Tree-like Res(⊕) lower bound | 2^Ω(n) for 3-forcing predicates | | the predicate x₀⊕x₁⊕x₂⊕x₃x₄ |
-| Polynomial calculus lower bound | degree Ω(n), every field, 2-stifled predicates | | |
-| General Res(⊕) lower bound | exp(Ω(n)), assuming Pang's degree–size relation (an unrefereed preprint) | | Pang's relation in Lean |
-| MAJ5∘XOR₃ as the predicate | the gadget computes it; PC degree bound | parity-aware solvers exponential; the noisy-quadratic structure gives no attack at linear stretch; r = 2 broken | |
-| Hardness against all algorithms | | | conditional on one-way functions existing |
+| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`); linear-size compiler | | polynomial running time of encoder and extractor as a theorem |
+| The dichotomy relativizes | every oracle (`dichotomy_relativizes`) | | |
+| Recovering a lived past is NP-complete | one guarded cell (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
+| Average-case hardness = existence of one-way functions | both directions, explicit maps | | |
+| Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget (`GoldKey.lean`, `NativeGadget.lean`) | | |
+| The native cell realises the discrete system (bridges M1–M5) | ±0.3 % box; M5 for lives of the honest shape, from a decidable timing certificate | bridges hold to ±7.76 % in simulation | Lean certificates for wide boxes; lives outside the honest shape |
+| Lower bounds for certificates of non-forgeability | resolution exp(Ω(n)); tree-like Res(⊕) 2^Ω(n); polynomial calculus degree Ω(n); general Res(⊕) assuming Pang's relation | parity-aware solvers exponential on MAJ5∘XOR₃ | Pang's relation in Lean |
 
-## 1. The dichotomy, for every system
+The adversary model for the physical cell (full read, limited read, curriculum lessons only, arbitrary lessons, physical control), the native bridges and the tolerance boxes are detailed in [`RESULTS.md`](learning-manufacture/RESULTS.md), [`lean-native/`](learning-manufacture/lean-native/README.md) and [`PAPER.md`](PAPER.md). `PAPER.md` covers this section; the results of sections 2–5 are written up in `RESULTS.md`.
 
-**Structural half.** For any deterministic system and curriculum, if the lessons commute on reachable states, every admissible order ends at a closed formula of the curriculum, and every admissible history is a valid path to it.
+## Related work
 
-**Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. A race suffices but is not necessary, and a frozen system carries nothing hard.
-
-[`Universal.lean`](learning-manufacture/lean/Universal.lean) · [`Headline.lean`](learning-manufacture/lean/Headline.lean) · [`GoldKey.lean`](learning-manufacture/lean/GoldKey.lean)
-
-## 2. Down to kernel-R's native cell
-
-| Bridge | Statement | Status |
-|---|---|---|
-| M1, batch lesson | from rest, a batch either fires (nothing written) or writes exactly one whole dose per port | Lean |
-| M2, lesson system | spaced native lessons execute a discrete whole-dose system; dichotomy per device | Lean, ±0.3 % box and per device |
-| M3, native gadget | cells with ≤ 3 ports and threshold ≤ 1 keep histories ↔ preimages for every circuit | Lean |
-| M2 on the gadget | every cell matches the native cell along admissible histories | Lean |
-| M4, timing | the native network realises every lesson cell by cell (depth 5, worst slack 0.131) | Lean, b reset per lesson |
-| M5, b across lessons | b rises only in skewed FIRE batches; with the guard `oE` at 49/20 it changes nothing observable | Lean for the honest shape, with a per-predicate timing certificate checked numerically |
-
-[`lean-native/`](learning-manufacture/lean-native/README.md) · [bridge map](learning-manufacture/lean-bridges/lean_map.md)
-
-**Tolerance.** All 41 constants of `CELL.md` are perturbed independently, with the law fixed:
-- with design choices, the bridges hold up to ±7.76 % in simulation;
-- competition survives up to 5–10.8 %, depending on the mechanism;
-- the Lean certificates cover ±0.3 %.
-
-[`dichotomy/native-robustness/`](learning-manufacture/dichotomy/native-robustness/)
-
-## 3. How hard is tracing the past?
-
-**Worst case: NP-complete, proved.** On a single guarded cell (threshold 1, cap 1), a public state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`, Lean). Through the native gadget, the same holds for networks of native cells, which have at most 3 ports each.
-
-**Average case: exactly one-way functions, proved in both directions.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions, which is not proved here.
-
-**Unconditional, against proof systems.** These bounds hold for certificates that a public state has no lived history:
-
-| Proof system | Bound | Status |
-|---|---|---|
-| Resolution (hence CDCL, through the Beame–Kautz–Sabharwal simulation) | exp(Ω(n)), almost all wirings | Lean |
-| Tree-like Res(⊕) | 2^Ω(n), 3-forcing predicates (maj5) | Lean |
-| Polynomial calculus, every field | degree Ω(n), 2-stifled predicates (maj5, MAJ5∘XOR₃) | Lean (via Mikša–Nordström) |
-| General Res(⊕) | exp(Ω(n)), same predicates | Lean, assuming Pang's degree–size relation |
-
-The provable constants are weak, so these bounds are exponential only asymptotically.
-
-**The predicate MAJ5∘XOR₃.** It is the majority of five block parities, with 15 inputs. It is 2-stifled, so the proof bounds apply, and 2-resilient, the usual requirement on the one-way side. The native gadget computes it.
-
-**Measured.**
-- Parity-aware CDCL and guess-and-determine are exponential (2^(0.32–0.62·n) for MAJ5∘XOR₃, against 2^(0.05–0.16·n) for x₀⊕x₁⊕x₂⊕x₃x₄).
-- Degree-3 algebra inverts small instances only.
-- The noisy-quadratic structure of MAJ5 gives no attack at linear stretch.
-
-[`hardness/`](learning-manufacture/hardness/) · [`RESULTS.md`](learning-manufacture/RESULTS.md)
+- **Thudi, Jia, Shumailov and Papernot** (USENIX Security 2022) define forging maps and feasibility, and show that *approximate* forgeries exist for minibatch SGD with large batches. Here forgeries are exact, and exact feasibility is NP-complete for every batch size.
+- **Baluta, Nikolić, Jain, Aggarwal and Saxena** (CCS 2023) prove that single SGD steps of deep networks are exactly unforgeable in fixed point when there are more parameters than examples. They leave open whole traces and final models, the regime with more examples than parameters, and the complexity of finding a forgery. Sections 3–5 address these three points, for linear models with a flat-region loss.
+- **Kong, Roy Chowdhury and Chaudhuri** (AISec 2022) relate forgeability to membership inference. **Jia et al.** (IEEE S&P 2021) introduce proof-of-learning, and **Fang et al.** (2023) spoof it.
+- **Impagliazzo and Naor** (1996) build one-way functions from subset sum near density 1. **Ajtai** (1996) and successors base SIS on worst-case lattice problems.
 
 ## Limits
 
-- **Physical scope.** The native results concern the cell of `CELL.md` within stated boxes. There are no transistor-level runs of the gadget and no chip.
-- **M5.** The equivalence on the real device covers lives of the honest shape: each pair at most twice; E, R and F at most once. It assumes a per-predicate timing certificate that is checked numerically, not yet in Lean for all reachable states. Repeated E lessons after R break the readout physically.
-- **The proof-complexity bounds.**
-  - **Constants.** They are astronomically small.
-  - **Pang's relation.** The general Res(⊕) bound rests on it, and it is not refereed.
-  - **The predicate x₀⊕x₁⊕x₂⊕x₃x₄.** The Res(⊕) bounds do not cover it: they must use its AND term.
-- **Hardness against all algorithms** is the one-way-function assumption. No unconditional statement of that kind is claimed.
-- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the exact, machine-checked bridge between a physical learning law and one-way functions.
+- **Models.** The hardness theorems cover linear models with hinge or perceptron losses: constant gradient where it is not zero, binary features. Smooth losses (logistic, squared), deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
+- **Worst case.** The NP-completeness instances are reached honestly, but they are built to be hard.
+- **SIS.** The reduction is proved. The uniformity of real update vectors modulo q, which would make forging as hard as lattice problems, was tested and fails; no hardness guarantee for real training follows from SIS.
+- **Experiments.** n ≤ 600 synthetic for the law and the lattice test (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. The order of a forgery is found by heuristics, and certified forgeries are in the any-sequence sense. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
+- **Physical cell.** No transistor-level runs of the gadget, and no chip.
+- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the machine-checked bridge from learning rules to combinatorial and lattice hardness, and the measured location of the hard regime.
 
 ## How to check it
 
@@ -166,26 +149,21 @@ lake build           # builds every proof with warnings as errors, then runs the
 
 `Audit.lean` checks every declaration of the package and fails on anything other than `propext`, `Classical.choice` and `Quot.sound`; a `sorry` would show up as `sorryAx`. GitHub Actions runs the same build on every push to `main` and on every pull request.
 
-The native bridges import kernel-R's native cell semantics and compile inside kernel-R's `research/recursive-learning/native` package; the steps are in [`lean-native/README.md`](learning-manufacture/lean-native/README.md). Simulations run from their own folders; scripts that need the kernel-R model read its location from `KERNEL_R`.
-
-## The exploration around it
-
-The research runs as a kill loop: propose, look for prior art and killers, test, and either keep the idea or record why it closed. The closures that shaped the results:
-- a learned PUF (fabrication mismatch carries no entropy; the history gives only a few bits per cell);
-- a commitment grown by learning (binding fails);
-- reading at entry into the present (latency leaks the gains).
-
-Reasons and data are in [`RESULTS.md`](learning-manufacture/RESULTS.md); milestones in [`ROADMAP.md`](learning-manufacture/ROADMAP.md); the write-up in [`PAPER.md`](PAPER.md).
+- **Brute-force checks of the Lean statements:** `learning-manufacture/dichotomy/order-collapse/check_*.py`, with their logs.
+- **Real-data experiments:** `learning-manufacture/sgd-forgery/sms/`; protocol, tables and data sources in its `results.md`. Needs Python 3 with numpy and scipy, a CaDiCaL binary for the SAT cross-checks, and a C compiler for `latred.c`. The datasets are public and not copied here; every run records the md5 of its input files.
+- **Gradient-lattice test:** `learning-manufacture/sgd-forgery/gradients/`; needs numpy and scikit-learn (the datasets ship with it) and `latred`.
+- **The native bridges** compile inside kernel-R's `research/recursive-learning/native` package; see [`lean-native/README.md`](learning-manufacture/lean-native/README.md).
 
 ## Repository map
 
 | Path | Content |
 |---|---|
-| [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package: dichotomy, universality, Goldreich equivalence, native gadget, MAJ5∘XOR₃, and the resolution, Res(⊕) and PC bounds; `notes/` holds detailed write-ups |
+| [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package: the dichotomy, universality, Goldreich equivalence, native gadget, proof-complexity bounds; degeneracy, Hamiltonian paths, deniability; perceptron, hinge SGD, minibatch SGD, bias, Pegasos; the SIS reduction |
+| [`learning-manufacture/sgd-forgery/`](learning-manufacture/sgd-forgery/sms/results.md) | exact deniability on real and synthetic data, the critical density, the lattice attack; [`gradients/`](learning-manufacture/sgd-forgery/gradients/results.md): real update vectors against uniform SIS |
+| [`learning-manufacture/dichotomy/`](learning-manufacture/dichotomy/) | order collapse and its checks, polymorphism census, native competition, read at entry, tolerance boxes |
 | [`learning-manufacture/lean-native/`](learning-manufacture/lean-native/README.md) | bridges in kernel-R's native cell semantics (M1–M5) |
-| [`learning-manufacture/dichotomy/`](learning-manufacture/dichotomy/) | order collapse, polymorphism census, native competition, read at entry, tolerance boxes |
-| [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | attacks and lower bounds: algebraic degree, parity solvers, general Res(⊕), MAJ5∘XOR₃ |
-| [`learning-manufacture/natural/`](learning-manufacture/natural/) | natural learners: plurality, stress tests, moments, density thresholds |
+| [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | attacks and lower bounds for the original dichotomy |
+| [`learning-manufacture/natural/`](learning-manufacture/natural/) | natural learners: plurality, deniability, stress tests, moments, density thresholds |
 | [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
 
 ## Origin, AI assistance and license

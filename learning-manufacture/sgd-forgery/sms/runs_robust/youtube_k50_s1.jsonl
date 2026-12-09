@@ -1,0 +1,16 @@
+{"header": {"format": "youtube", "md5": "5b0521862c2e1a7af7f6aff7469910c6,fc726975bb577da07242ebd370f60705,293126ce6dd2a73c127e9a3590ca22b7,6050acf59d41c4c85ad123df0cf24837,e23b3ba98a76dc6731ef4ea3d3d284f3", "messages": 1760, "spam": 841, "features": 50, "min_df": 1, "max_features": 50, "subsample": 0, "featureless": 145, "dedupe": 1, "seed": 1, "updates": 469, "train_acc": 0.8079545454545455}}
+{"example": 875, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 391, "label": -1, "nfeat_example": 6, "milp": "sat", "milp_s": 0.05, "milp2_s": 0.306, "S_size": 323, "S_minus_writers": 2, "greedy_stuck": 1, "verdict": "QO"}
+{"example": 703, "label": -1, "nfeat_example": 1, "verdict": "T1"}
+{"example": 233, "label": -1, "nfeat_example": 10, "milp": "sat", "milp_s": 0.044, "milp2_s": 1.404, "S_size": 324, "S_minus_writers": 4, "greedy_stuck": 3, "verdict": "QO"}
+{"example": 1125, "label": 1, "nfeat_example": 12, "milp": "sat", "milp_s": 0.046, "milp2_s": 1.26, "S_size": 320, "S_minus_writers": 2, "greedy_stuck": 3, "verdict": "QO"}
+{"example": 749, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 501, "label": -1, "nfeat_example": 3, "milp": "sat", "milp_s": 0.088, "milp2_s": 0.173, "S_size": 325, "S_minus_writers": 3, "greedy_stuck": 1, "verdict": "QO"}
+{"example": 1566, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 1412, "label": -1, "nfeat_example": 4, "milp": "sat", "milp_s": 0.036, "milp2_s": 1.301, "S_size": 321, "S_minus_writers": 2, "greedy_stuck": 3, "verdict": "QO"}
+{"example": 1105, "label": -1, "nfeat_example": 11, "milp": "sat", "milp_s": 0.04, "milp2_s": 0.355, "S_size": 326, "S_minus_writers": 4, "greedy_stuck": 1, "verdict": "QO"}
+{"example": 123, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 623, "label": -1, "nfeat_example": 4, "milp": "sat", "milp_s": 0.05, "milp2_s": 0.72, "S_size": 321, "S_minus_writers": 1, "greedy_stuck": 0, "verdict": "D1"}
+{"example": 1536, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 785, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 205, "label": -1, "nfeat_example": 0, "verdict": "T0"}

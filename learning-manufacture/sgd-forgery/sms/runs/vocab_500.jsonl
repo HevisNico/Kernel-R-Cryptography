@@ -1,0 +1,21 @@
+{"header": {"md5": "1949b64a224790d01335c2bf8a0e48b2", "messages": 5171, "spam": 653, "features": 500, "min_df": 1, "max_features": 500, "subsample": 0, "featureless": 28, "dedupe": 1, "seed": 0, "updates": 430, "train_acc": 0.9609359891703733}}
+{"example": 3772, "label": 1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.017, "verdict": "QT"}
+{"example": 1003, "label": -1, "nfeat_example": 6, "milp": "unknown", "milp_s": 60.019, "verdict": "QT"}
+{"example": 5107, "label": -1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.024, "verdict": "QT"}
+{"example": 213, "label": -1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.08, "verdict": "QT"}
+{"example": 5166, "label": 1, "nfeat_example": 19, "milp": "unknown", "milp_s": 60.198, "verdict": "QT"}
+{"example": 3514, "label": -1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.014, "verdict": "QT"}
+{"example": 231, "label": 1, "nfeat_example": 21, "milp": "unknown", "milp_s": 60.014, "verdict": "QT"}
+{"example": 649, "label": 1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.015, "verdict": "QT"}
+{"example": 2361, "label": -1, "nfeat_example": 2, "milp": "unknown", "milp_s": 60.081, "verdict": "QT"}
+{"example": 1223, "label": -1, "nfeat_example": 12, "milp": "unknown", "milp_s": 60.015, "verdict": "QT"}
+{"example": 4101, "label": -1, "nfeat_example": 1, "milp": "unknown", "milp_s": 60.016, "verdict": "QT"}
+{"example": 3193, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 1412, "label": 1, "nfeat_example": 17, "milp": "unknown", "milp_s": 60.023, "verdict": "QT"}
+{"example": 1696, "label": -1, "nfeat_example": 7, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 737, "label": -1, "nfeat_example": 17, "milp": "unknown", "milp_s": 60.013, "verdict": "QT"}
+{"example": 4118, "label": -1, "nfeat_example": 4, "milp": "unknown", "milp_s": 60.018, "verdict": "QT"}
+{"example": 4724, "label": 1, "nfeat_example": 9, "milp": "unknown", "milp_s": 60.016, "verdict": "QT"}
+{"example": 867, "label": -1, "nfeat_example": 0, "verdict": "T0"}
+{"example": 3184, "label": -1, "nfeat_example": 7, "verdict": "T1"}
+{"example": 2819, "label": -1, "nfeat_example": 0, "verdict": "T0"}

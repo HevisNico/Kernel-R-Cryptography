@@ -1,0 +1,4 @@
+{"run": "n3000_k300.jsonl", "example": 99, "status": "sat", "seconds": 524.9, "tlim": 1200.0}
+{"run": "n3000_k300.jsonl", "example": 1242, "status": "sat", "seconds": 592.0, "tlim": 1200.0}
+{"run": "n3000_k300.jsonl", "example": 2319, "status": "unknown", "seconds": 1200.0, "tlim": 1200.0}
+{"run": "n3000_k300.jsonl", "example": 1892, "status": "unknown", "seconds": 1200.0, "tlim": 1200.0}

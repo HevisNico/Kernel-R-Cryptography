@@ -1,0 +1,8 @@
+{"example": 82, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "sat", "exact_pn_s": 0.154, "upward": "UP-Q", "tries": 200, "up_s": 0.37, "honest_mass": 159}
+{"example": 5, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "sat", "exact_pn_s": 0.015, "upward": "UP-D", "tries": 54, "up_s": 0.08, "extra_mass": 42, "witness_updates": 67, "port": "PORT-Q", "port_lessons": 3, "honest_mass": 159}
+{"example": 71, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 159}
+{"example": 131, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "infeasible", "exact_pn_s": 0.002, "upward": "UP-Q", "tries": 200, "up_s": 0.3, "honest_mass": 159}
+{"example": 88, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "infeasible", "exact_pn_s": 0.012, "upward": "UP-Q", "tries": 200, "up_s": 0.3, "honest_mass": 159}
+{"example": 122, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "infeasible", "exact_pn_s": 0.002, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 159}
+{"example": 118, "verdict_w": "QO", "n": 150, "k": 38, "exact_pn": "sat", "exact_pn_s": 0.013, "upward": "UP-D", "tries": 58, "up_s": 0.09, "extra_mass": 36, "witness_updates": 65, "port": "PORT-Q", "port_lessons": 4, "honest_mass": 159}
+{"example": 100, "verdict_w": "D1", "n": 150, "k": 38, "exact_pn": "infeasible", "exact_pn_s": 0.001, "upward": "UP-U0", "tries": 0, "up_s": 0.0, "honest_mass": 159}
