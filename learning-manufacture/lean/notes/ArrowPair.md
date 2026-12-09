@@ -68,7 +68,7 @@ Two examples are checked `by decide`:
   `notes/ForestCover.md`), together with the girth corollary for decision trees.
 - **Converses of the threshold row** (LP duality) and the F₂ fact that every linear separator has
   the certificate form.
-- **Probabilistic statements.** Random regular curricula, girth, expansion and Lemma 5 are not
+- **Probabilistic statements.** Random regular curricula, girth and expansion are not
   formalised.
 - **The Last-Gate Theorem and the gadget** (`last-gate/README.md` §2–3). They are paper proofs
   checked by brute force. Formalising them needs Fischer's inverter and Kardeş's Lemma 5.1, neither

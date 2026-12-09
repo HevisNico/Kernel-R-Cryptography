@@ -52,4 +52,5 @@ separate treatment.
   forest". It is argued in the docstring only.
 - The probabilistic statement that random d-regular curricula are locally acyclic at scale
   Ω(log n), which gives depth Ω(log n) with high probability.
-- Ω(n) depth, which needs Lemma 5 / 5′ (`../../last-gate/README.md` §6).
+- Ω(n) depth. It is now proved, given 7/4 lesson expansion and degrees ≥ 4, in `PeelCover.lean`
+  (round 8, `../../last-gate/README.md` §6).

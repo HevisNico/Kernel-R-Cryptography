@@ -4,9 +4,9 @@
 far and will be extended as the route advances.
 
 Tags:
-- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/CspGadget.lean`,
-  `lean/CspGadgetMajXor.lean`, `lean/CspGadgetFilters.lean`), with no `sorry` and covered by
-  `#audit_project`.
+- **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/PeelCover.lean`,
+  `lean/CspGadget.lean`, `lean/CspGadgetMajXor.lean`, `lean/CspGadgetFilters.lean`), with no `sorry`
+  and covered by `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
   scripts in this folder.
 - **[measured]**: measured with the scripts in this folder.
@@ -223,7 +223,8 @@ The ladder of relaxations maps onto the ladder of circuit classes.
   can be augmented to cover a. The thresholds are δ < 1/5 at d = 4 and δ < 1/3 at d = 5. The
   expansion holds with high probability by a union bound shaped like `card_not_expands_le`.
 
-**Round 8: Lemma 5's conclusion, by peeling and counting** [paper; checked by hand; Lean pending]
+**Round 8: Lemma 5's conclusion, by peeling and counting** [Lean, `PeelCover.lean`, except the
+probabilistic expansion step and the Res bound, which are derived on paper]
 - **Setting.** Fix IN (a set of lessons, with Z = ∪IN) and OUT (a set of lessons). A lesson is
   *available* if it is not in OUT and misses Z. a(u) is the number of available lessons through u.
   An *obstruction* is a set G ⊆ V∖Z that no packing of available lessons covers. It is *minimal*
@@ -267,6 +268,8 @@ The ladder of relaxations maps onto the ladder of circuit classes.
 - [superseded] **Lemma 5** as first stated: every augmenting derivation can be pruned to a
   conflict-free one. With it, κ₁ is at least εn/(d+1), hence depth Ω(n). Round 8 reaches the
   conclusion without it.
+- [Lean] `covered_of_expanding` needs the curriculum to list each lesson once (`c.Nodup`): with
+  repeated lessons, degrees overcount and the statement fails (counterexample in `PeelCover.lean`).
   - [paper] For d ≥ 5 and δ < 1/5, every node of the augmentation tree has at least 2 successful
     alternatives. What is missing is a conflict-free choice among them: a 2-choice constraint
     problem on a sparse conflict graph, where odd conflict cycles are the danger.
@@ -311,8 +314,9 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
 
 ## 8. Open items, and what would kill the route
 
-- **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6). Conclusion proved on
-  paper in round 8 (peeling and counting); Lean pending.
+- **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6). Conclusion proved in
+  round 8 (peeling and counting), in Lean (`PeelCover.lean`) given expansion; the expansion of random
+  regular curricula is derived on paper.
 - **Lemma 5′ ⇒ Ω(n) decision-tree depth and an exponential Res bound** for the natural encoding
   (§6). Its literal form is false at size d + 1 (kill test below). Round 8 proves a corrected form,
   which gives linear Res width for d ≥ 5 with tiny constants (§6).
@@ -522,6 +526,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-09: the CSP-to-curriculum gadget in Lean (`CspGadget.lean`): cover ⇔ sat for every CSP,
   and linear separating depth for the gadget curricula of Goldreich's `xorAnd` learner on almost
   all wirings.
+- 2026-12-09: Lemma 5 in Lean (`PeelCover.lean`): peel step, Key Lemma, coverability of small sets
+  under 7/4 expansion with degrees ≥ 4, linear depth and κ₁, corrected Lemma 5′. No gap found in
+  the paper proof; `c.Nodup` is necessary.
 - 2026-12-09: the filters in Lean (`CspGadgetFilters.lean`): cover equations ⇔ basic affine
   relaxation, fractional cover ⇔ basic LP, balanced CSPs pass half-weight and GF(q), and the xorAnd
   gadget curricula pass every filter with linear separating depth on almost all wirings.
