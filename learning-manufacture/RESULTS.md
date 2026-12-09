@@ -218,6 +218,21 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Building.** These files compile inside kernel-R's `research/recursive-learning/native` package; see `lean-native/README.md`.
 
+## Without inverter cells, guarded networks need superpolynomially many cells for clique (Lean: `lean/MonoSwitch.lean`, `lean/MonoClique.lean`, `lean/MonoNet.lean`)
+
+**Claim.** A guarded network without inverter cells, with its state frozen, computes a monotone function and is simulated by a monotone circuit of size |Line| + n·(5 + 4Δ + 2Δ(CΔ+1)) (fan-in Δ, cap C). Every monotone circuit for transversal k-clique has superpolynomial size. So every inverter-free network for it has superpolynomially many cells. No computational assumption is used. With inverter cells, kernel-R networks express every Boolean function.
+
+**Proved in Lean** (no `sorry`; the audit checks 5831 declarations, standard axioms only; details in `lean/notes/Monotone_results.md`).
+- **Monotonicity and simulation.** `fires_mono`, `netFn_mono`: more active lines never silence a cell. `thr_seq`: a weighted threshold over d inputs costs 2 + 2d(V+1) AND/OR gates. `net_circuit`: the whole network, with the cost above; |Line| + 29n in the native fragment.
+- **Switching lemma.** `switch_cnf_dnf`, `switch_dnf_cnf`, `or_approx`: Jukna's monotone switching lemma, by depth-d branching, with no sunflower lemma.
+- **Approximation method.** `approx`, `criterion`: CNF approximators of clause size r; only OR gates err.
+- **Lower bound.** `clique_lower_bound`: with positive tests the transversal cliques and negative tests the complete (k−1)-partite graphs, (k−1)^t ≤ s·r^(r+1) or m^t ≤ 2s(2r)^(r+1) whenever 2t² ≤ r+1 and 2r ≤ m². `clique_superpoly`: with m = (2t)^(8t), k = m+1, N ≤ (2t)^(48t) variables, s ≥ (2t)^(4t²−2)/2 and N^(t/13) ≤ 2s, that is N^Ω(log N / log log N).
+- **Networks.** `net_clique_lower_bound` for every fan-in and cap; `native_clique_superpoly`: a native network computing transversal k-clique has (2t)^(4t²−2) ≤ 2(N + 29n).
+
+**Scope.**
+- To our knowledge the first monotone circuit lower bound in Lean. Thiemann's Isabelle entry (AFP `Clique_and_Monotone_Circuits`, 2022) proves Razborov's exponential bound with sunflowers; the bound here is quasi-polynomial.
+- One frozen state, not the training process. Nothing is said about networks with inverter cells.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
