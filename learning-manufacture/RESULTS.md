@@ -1505,6 +1505,26 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 - **Constants.** M ≈ 8.3·10⁷·Δ⁴: the statement applies from n ≈ 1.7·10⁸·Δ⁴, with radius s ≈ n/(8.3·10⁷·Δ⁴). The theorem says nothing at the sizes of the measured radii of the previous section (n ≤ 90).
 - As in the previous section, the radius bounds the size of every collision, not the time to find one.
 
+## Presence of a lesson is exponentially hard to certify in Res(⊕) (Lean, `lean/PresenceHard.lean`; notes: `lean/notes/PresenceHard.md`)
+
+**Claim.** Take a `maj5` instance: m ≤ Δn random injective 5-scopes S (Δ ≥ 1) and a target y. Build the indicator-gadget curriculum E(S, y): for each variable v, lessons A_v = {u_v} ∪ {(j,i,0) : S_{j,i} = v} and B_v = {u_v} ∪ {(j,i,1) : S_{j,i} = v}; for each constraint j and each z with maj5(z) = y_j, the lesson {q_j} ∪ {(j,i,z_i)}. Add the full-port lesson W*. For the guarded learner at t = 1, the state "one dose on every port" is lived with W* as its only writer, W* is undeniable iff the instance has no solution, and, outside a vanishing fraction of wirings, every Res(⊕) proof of that undeniability (a refutation of the exact-cover CNF G of E) has size exp(Ω(n)).
+
+**Proved in Lean** (no `sorry`, no `native_decide`, standard axioms only).
+- `gadget_to_canon`: over any field, a degree-D PC refutation of G gives a degree-5·max(D, 2) PC refutation of the canonical CNF of the instance. The substitution is s_{A_v} ↦ x_v, s_{B_v} ↦ 1 − x_v, s_{(j,z)} ↦ ∏_i [x_{S_{j,i}} = z_i]; each substituted clause vanishes on the cube (`bool_complete`) or depends on one constraint and vanishes where it holds (`local_complete`).
+- `gCNF_maj5_width`, `gN_maj5`: G has width 16 and 2n + 16m variables.
+- `presence_hard_random`: with K = 4e⁵Δ, M = ⌈64K⁴⌉, Λ = ⌈288eM + 20eΔ⌉ + 4 and n ≥ 46080MΛ, all but a (128K⁴ + 144MΛ)/n fraction of the wirings have, for every y, every Res(⊕) refutation of G of size at least exp(⌊⌊n/(72MΛ)⌋/5⌋² / (2048(2n + 16m))). This composes `maj5_pc_hardness_random`, the transfer and `pangDegreeSize_holds`.
+- `undeniable_iff_unsat`, `refutation_certifies_presence`: W* is undeniable iff G is unsatisfiable iff the instance has no solution (`exactCover_iff`, `gCNF_sat_iff`, `exact_iff_sat`, on top of `witness_presence`); a Res(⊕) refutation of G certifies presence.
+- `card_sat_targets_le`: for every wiring, at most 2^n of the 2^m targets are satisfiable.
+- `presence_receipt_random`: the combination, stated for the learner.
+
+**Reading.** On this curriculum the asymmetry between absence and presence is unconditional for one proof system: the trainer holds the lived history with W* as only writer, yet every Res(⊕) proof that W* was necessary has exp(Ω(n)) lines. This supplies, for Res(⊕), the Lean reduction from keyed CSPs to undeniability that the section on verifiable deletion and deniable membership lists as missing.
+
+**Scope.**
+- **Encoding.** The bound is for Res(⊕) refutations of the stated CNF G; encodings with extension variables and stronger proof systems are not covered, and a general efficient verifier remains conditional.
+- **Targets.** The size bound holds for every y and is meaningful when the instance is unsatisfiable, which holds for all but 2^n of the 2^m targets (a vanishing fraction when m ≥ n + ω(1), e.g. Δ ≥ 2).
+- **Absence.** The one-port deletion certificate is the general result `free_deletion_complete` of the section on verifiable deletion; in the state "one dose on every port" no lesson of E has a zero port, so the gadget does not exhibit it.
+- **Constants.** At Δ = 1, MΛ ≈ 4.9·10²⁸: the statement applies from n ≈ 2.3·10³³, and the exponent is about 8.6·10⁻⁶⁸·n. Only the asymptotic form exp(Ω(n)) has content.
+
 ## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
 
 All recovered histories were re-simulated and verified. The curriculum was always published sorted.
