@@ -17,8 +17,9 @@ decides "planted b" against "random b".
   The curriculum is the gadget of `lean/CspGadget.lean`, padded with one hub as in `LawHub` (cap 1, t = 2),
   with both constraint ports C(j, 0) and C(j, 1), so that the state chooses b (`ktarget.py`).
 - **A₅.** The relations are xyz = b over A₅. They live on a random 3-uniform hypergraph with m = 1.5n, or on a
-  random 3-uniform d-regular hypergraph (d = 4, 5). Everything is run at the CSP level, which equals lived-or-not
-  on the cube. The A₅ gadget curriculum itself, with 60³ lessons per constraint, is not built here.
+  random 3-uniform d-regular hypergraph (d = 4, 5). Everything in this folder is run at the CSP level, which
+  equals lived-or-not on the cube. The A₅ gadget curriculum itself is built and kill-tested in `gadget/`, with its
+  own scripts, logs and README.
 
 **Requirements.** Python 3 with `numpy`, `scipy` and `python-sat`, and `gcc` for `forcing.c`. Run every script
 from this folder; outputs go to `logs/`.

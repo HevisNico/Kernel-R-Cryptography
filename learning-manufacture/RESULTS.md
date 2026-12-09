@@ -327,6 +327,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - The CDCL conflicts needed to refute a random b grow from 6.6k at n = 12 to 627k at n = 48 (5-regular).
   - CDCL needs 235k conflicts to solve a planted b at n = 48.
   - Min-conflicts local search finds none of 47 planted solutions.
+  - At the gadget level, the curriculum is built and checked at the letter. The LP, Sherali–Adams at level 3 and the cover equations over every field never refute, local statistics are at exact chance, and the only kill found (pair collisions) needs m ≳ 0.8·n^{3/2}.
 
 **Measured, 3-forcing predicates.** Scripts: `e1`–`e5`, `step0.py`, census. PA = `0x18fb3ab` is one of the 384 3-forcing predicates of least maximal single-input correlation; the others are PB = `0x18bf1bb` and MAJ5.
 - **The model** (`step0.log`).
@@ -371,6 +372,58 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - **Switch size on random hypergraphs.** On random d-regular hypergraphs, the least number of variables a switch must change is between 42 and 51 at n = 90 for d = 4 (3 of 4 runs; the fourth gave only the lower bound 34). For d = 5 at n = 60 it is between 34 and 41.
   - **Guess-and-propagate.** It needs a greedy seed of about 0.10n, 0.045n, 0.026n and 0.018n variables for d = 3, 4, 5 and 6 (n = 150–600). So it costs 60^{Θ(n)} at constant d.
 
+**Measured, A₅ gadget.** The gadget curriculum is now built and checked at the letter (`a5-killtest/gadget/`, exact commands in its README).
+- **The gadget.** It uses the encoding with the constraint port c_j, `LawHub` (cap 1, t = 2) and the input cube D, of weight 1 + 182m.
+  - On D, only the 3,600 lessons Con(j, a) with a₁a₂a₃ = b_j fit in the state. The state therefore holds 60n + 3,600m lessons and 182m + 1 ports.
+  - H is random d-regular, d = 4, 5. It is linear where stated: two constraints share at most one vertex.
+- **Step 0: the model at the letter** (`step0_run1.log`, `step0_run2.log`).
+  - Exact covers (Algorithm X) and solutions (backtracking) are in bijection on all 18 states tested, planted and random. The instances are K4 (14,640 lessons, 729 ports) and n = 6, d = 3 (21,960 lessons, 1,093 ports).
+  - The literal learner that runs a cover first, then every other lesson, ends exactly on s. Its writers are the cover, and every lesson is blocked at the end, including a sample of 2,000 Con lessons outside the compression. There are 0 mismatches on the 8 states of run 2; run 1 was stopped before its totals.
+  - Over 240 random orders, the final state is always the hub plus a disjoint union of the writers (0 violations). An unsolvable b never reaches s.
+  - So lived ⇔ exact cover ⇔ solution, with pasts ↔ solutions, as on paper.
+- **The planted past is unique** (`e1_rigid_d*.jsonl`; Glucose4 with the clause x ≠ x\*).
+  - d = 4: 1/1, 3/3, 3/3, 2/2 and 1/1 at n = 9, 12, 18, 24 and 30. Each proof takes at most 12.4 s.
+  - d = 5: 3/3 at n = 12 and at n = 18.
+  - The 43 random b that CDCL settled (CSP at d = 4 and 5, and gadget) are all unsatisfiable, as E[#solutions] = 60^{n−m} predicts.
+  - At d = 3 (m = n) the past is not unique: planted states at n = 6 have 1 to 4 solutions.
+  - On paper, a switch between two lived cubes changes some x_v, hence Var(v, ·) and the d lessons Con(j, ·) with j ∋ v. So it takes at least 1 + d lessons and d selectors, and this is attained.
+- **Certificate sizes.**
+  - **Definitions.** A presence certificate for Var(v, x\*_v) is a set of constraints whose subsystem forces x_v = x\*_v. An absence certificate forbids another value of x_v, or (without using j) another assignment of constraint j.
+  - **(A) Deletion-minimal certificates** (`e1_rigid.py`, simple H). They give an upper bound on the least certificate. Presence needs most of the constraints at these sizes: 18 of 24 at n = 18, and 22–23 of 32 at n = 24 (d = 4).
+  - **(B) Least peeling cores** (`e4_core.py`, linear H, SAT). They give a rigorous lower bound. By the peeling lemma (paper), a constraint with a free vertex of degree 1 can be dropped. So every certificate contains a core in which each vertex outside the fixed set has degree 0 or ≥ 2. At d = 4, the presence cores average 6.3, 9.6 and ≥ 13.8 at n = 24, 48 and 96. At d = 5 they average 5.4, 7.6 and ≥ 9.4.
+  - **(C) Excess cores** (`e4b_excess.py`, linear H, MILP). These are cores with more constraints than free variables, so this is a counting heuristic, not a proof. They grow linearly: about 0.7n at d = 4 and 0.5n at d = 5 for presence, from n = 24 to 48. At n = 96 (d = 4) and n = 72 (d = 5) the MILP did not close.
+  - **Small Con-absence certificates.** Those of 3 to 5 constraints come from pairs of constraints sharing two vertices, which simple H allows. On linear H the least Con-absence core is at least 4.
+- **Local statistics predict presence at exact chance** (paper; `e2_local.log`).
+  - **Degree 1.** Every cell lies in 119 lessons (59 Var and 60 Con), and c_j and σ_{j,b_j} lie in 3,600 each. So the multiplicities of the ports sum to the same value for the 60 lessons Var(v, ·), and for the 3,600 lessons Con(j, ·).
+  - **Degree 2.** The overlap profile |L ∩ L′| is the same for every candidate. For example, Con(j, a) agrees with the other Con(j, ·) of the state on exactly 3, 2, 1 or 0 positions for 1, 0, 177 or 3,422 of them, whatever a.
+  - **Consequence.** Every statistic of degree 1 or 2 predicts presence at exact chance: 1/60 for Var and 1/3,600 for Con. For the 3-forcing predicates, by contrast, the single-input vote gets 71–83% of the bits.
+  - **Tree-like balls.** On a constraint hyperforest through v, the restriction of b is independent of x_v. So every predictor that sees only a tree-like ball is at chance. Radius-1 balls are mostly tree-like: from 0.68 to 0.97 at d = 4, and from 0.43 to 0.96 at d = 5, for n = 48 to 768.
+- **Natural decoys** (paper).
+  - The state contains 59n absent lessons Var(v, g′) and 3,599m absent lessons Con(j, a). That is about 4,857.7n at d = 4 and 6,057.3n at d = 5, so 59/60 of the state's Var lessons and 3,599/3,600 of its Con lessons.
+  - At the end every port of s is set, so all of them are blocked. Var(v, g′) is blocked by d + 1 writers. Con(j, a) is blocked by Con(j, x\*|_j) and by Var(u, x\*_u) wherever a differs from x\*.
+  - A decoy is ruled out only by an absence certificate, whose cores are measured above.
+- **Engines, planted b against random b.** A random b is unsatisfiable w.h.p. for d ≥ 4. "Measured" refers to `a5-killtest/gadget/logs/`.
+
+| engine | result | status |
+|---|---|---|
+| exact-cover LP (HiGHS) on the compressed gadget, n = 6, 9, 12, 3 instances each | feasible on planted b, and on random b proved unsatisfiable. The point y_Var = 1/60, y_Con = 1/3,600 is always feasible | measured + paper |
+| Sherali–Adams, level 3 | feasible: uniform on R_{b_j} on a constraint's triple, uniform elsewhere. R_b is 2-uniform, so the marginals agree (any simple H) | paper |
+| Sherali–Adams, level Ω(n) | feasible: the support is 2-independent and H expands (Benabbas–Georgiou–Magen–Tulsiani) | recalled |
+| SoS | not tested: no SDP solver was available | — |
+| cover equations over GF(2), GF(3), GF(5) and Q | always solvable, for every b. The marginal map R_b → G³-marginals has rank 178 = 3·60 − 2 over each field: the kernel of its adjoint solves a Pexider equation on G, and A₅ is perfect. On unsatisfiable K4 instances, rank(A) = rank(A∣1) = 716 | measured + paper |
+| unit propagation, peeling of the gadget | 0 lesson literals implied. The least port multiplicity in the state is 119 | measured |
+| GAC / SAC on the CSP | nothing is forced until two variables of a constraint are fixed (latin) | paper |
+| guess-and-propagate (greedy seed, 30 candidates) | seed/n is 0.062 → 0.057 at d = 4 (n = 250 → 2,000) and 0.040 → 0.036 at d = 5. That costs 60^{0.057n} ≈ 2^{0.34n} and 2^{0.21n}; collaborator G measured 2^{0.27n} and 2^{0.15n} | measured |
+| BP, BP-guided decimation | overlap with x\* 0.000–0.031 (chance 0.017), max-marginal 0.0167 (uniform); decimation 0/4 at n = 24, 48, 96 | measured |
+| min-conflicts, 10% random steps, 20,000n steps | d = 4: 5/5, 2/5 and 0/5 at n = 9, 12 and 18, 24, 36. d = 5: 5/5 and 2/5 at n = 9 and 12 | measured |
+| CDCL (CaDiCaL) on the CSP, d = 4, median conflicts of 3 | planted: 520, 6,215, 90,410, 217,053 and 173,901 (1 timeout) at n = 12, 18, 24, 30 and 36. Random: 7,898, 13,662, 137,541 and 129,102 (1 timeout), then 2 timeouts of 3 at n = 36 (240 s). About 2^{0.4n} | measured |
+| CDCL on the CSP, d = 5 | planted 2,720 → 72,193 and random 7,346 → 175,797 from n = 12 to 48. About 2^{0.13–0.19n} | measured |
+| CDCL on the gadget's exact-cover CNF, d = 4, n = 6, 9, 12 | conflicts comparable to the CSP (planted 53–13,599, random 3,931–19,218), but 50–100× slower per conflict | measured |
+| pair collisions (union-find on pair products) | kill only from m ≈ 0.8·n^{3/2}. There every random b is refuted, and 86–90% of the planted x is determined at c = 0.8 (99.9–100% at c ≥ 1.6), with m = c·n^{3/2}. At c = 0.4, 1 random b of 3 is refuted (n ≥ 500). At m = Θ(n) there are 0–6 collisions and no cycle | measured |
+| abelian quotients, characters | none: A₅ is simple and perfect, so no linear equation follows | paper (standard) |
+
+- **Verdict at the gadget level.** At m = Θ(n), d = 4 and 5, no polynomial engine tested inverts or refutes. The only kill found is the expected one: pair collisions at m ≳ 0.8·n^{3/2}, outside the gadget's regime. d = 4 is the best setting measured, and d = 3 loses uniqueness. The collaborator recommends linear H, which removes the collisions behind the small Con-absence certificates.
+
 **Proved on paper.**
 - **The cube.** The encoding has a constraint port c_j: Var(v, g) = {e_{v,j,h} : j ∋ v, h ≠ g}, and Con(j, a) = {c_j, σ_{j,a₁a₂a₃}} ∪ {e_{W(j,r),j,a_r}}. On the cube, lived ⇔ the system x_{W(j,1)}x_{W(j,2)}x_{W(j,3)} = b_j is solvable, and lived pasts ↔ solutions.
 - **No WNU.** The selector language Γ = {R_b} pp-defines the multiplication graph and the constants. So for every finite simple non-abelian group, Pol(Γ) consists of the projections alone. There is no WNU, and the language is NP-complete (also by Goldmann–Russell, cited). Without selectors the CSP is trivial.
@@ -389,9 +442,23 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 **Reading.** 3-forcing predicates are not targets for the top-down plan. Their Res(⊕) hardness is a proof-system statement. On average, the correlation of one input with the output already inverts them, and the flips that keep their value make the gadget non-binding. A₅ is the target that survives. It has no abelian quotient, so the linear handle that kills K₃ does not exist, and nothing tested finds its planted solutions.
 
 **Scope.**
-- **Small sizes.** A₅ was run at n ≤ 64 (random) and n ≤ 48 (regular), with a few instances per size. The 3-forcing predicates were run at n ≤ 2048.
-- **Survival is empirical.** No lower bound of any kind (monotone, Res(⊕), PC) is claimed for A₅ on sparse hypergraphs. A resolution width bound Ω(n) is only sketched on paper.
-- **CSP level.** The A₅ runs are on the CSP, which equals the cube question. The gadget curriculum, with 60³ lessons per constraint, is not built.
+- **Small sizes.**
+  - A₅ was run at n ≤ 64 (random) and n ≤ 48 (regular), with a few instances per size.
+  - At the gadget level, CDCL on the gadget CNF reaches only n = 12. Uniqueness was checked only up to n = 30 (d = 4) and n = 18 (d = 5), and deletion-minimal certificates only up to n = 30.
+  - The 3-forcing predicates were run at n ≤ 2048.
+- **Survival is empirical.**
+  - No lower bound of any kind (monotone, Res(⊕), PC, SoS) is claimed for A₅ on sparse hypergraphs, at the CSP or at the gadget level. A resolution width bound Ω(n) is only sketched on paper.
+  - SoS was not tested.
+  - The Sherali–Adams bound at level Ω(n) is recalled, not re-derived. The 2-independence of R_b does not fall directly under Chan's theorem, since R_b is not a subgroup of G³.
+- **Gadget level.**
+  - The gadget curriculum is built (`a5-killtest/gadget/`), and step 0 checks it at the letter on K4 and n = 6.
+  - The larger runs use the compressed state (60n + 3,600m lessons) or the CSP. Step 0 and the paper bijection make these the same question on the cube.
+  - The worst case at a fixed H was not studied.
+- **Small exponential constants.** Guess-and-propagate costs 2^{0.27n}–2^{0.34n} at d = 4 and 2^{0.15n}–2^{0.21n} at d = 5. CDCL grows like 2^{0.13–0.19n} at d = 5.
+- **Certificates and uniqueness.**
+  - The rigorous cores (B) grow, but are not yet visibly linear at n ≤ 96, although expansion predicts a linear slope (the expansion step is recalled).
+  - The linear excess cores (C) are a heuristic.
+  - Uniqueness has no first-moment argument at the right scale yet.
 - **Rigidity does not explain the survival.**
   - The paper facts above use only "latin, |G| ≥ 3". The abelian twin, x + y + z = b over Z₃ or Z₅, has them too, and it is in P by Gaussian elimination (the K₃ control).
   - It is even more rigid. On random hypergraphs with n = 8–9 (`twin.log`, partial), the least switch over S₃ and A₅ equals the hypergraph bound in every finished case, while over Z₃ it takes all n variables in 6 of 7 cases.
@@ -400,7 +467,54 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - The e3–e5 instances are seeded by Python's per-process string hash, so reruns draw fresh instances.
   - The e5 runs and `twin.py` were stopped by hand.
   - A first A₅ run (n = 8–32) was lost and is not used.
-  - Exact commands are in `last-gate/a5-killtest/README.md`.
+  - The gadget scripts use fixed seeds. The reruns listed in `last-gate/a5-killtest/gadget/README.md` reproduce their records. Several gadget runs were stopped by hand or by their time budget, and that README says which.
+  - Exact commands are in `last-gate/a5-killtest/README.md` and `last-gate/a5-killtest/gadget/README.md`.
+
+## The top-down chain in Lean: Berkowitz on the slice, the band recurrence, Lemma T and latin hosts (Lean, `lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`; notes: `last-gate/TOPDOWN.md`)
+
+**Claim.** Four modules formalise the deterministic skeleton of the top-down route of `last-gate/TOPDOWN.md`.
+- **From the slice to the band, at a factor N^b.** Fix positives of size w on N ports. The band function f_b accepts a state that is heavier than w + b or contains a positive; f₀ is the slice function. A circuit of size s, with NOT gates anywhere, that decides the positives on the slice gives a monotone circuit for f_b of size N^b·(2s + O(N³)). Conversely, a monotone circuit for f_b gives one for f₀ with O(N·w) more gates. So for fixed b the general size of the slice separator and the monotone sizes of f₀ and f_b are polynomially related. A monotone bound 2^β for f_b with β − b·log₂N = ω(log N) is a superpolynomial general bound for the slice separator.
+- **Lemma T.** If an assignment and its flip at one variable both satisfy every constraint through that variable, the two give a switch of the gadget curriculum of `CspGadget.lean`, which is then not binding. Every 3-forcing predicate has such flips. For the 5-ary CSPs of `Statement.lean`, the gadget is therefore not binding as soon as one variable is a sunflower centre (for instance, a variable read by a single constraint), for every right-hand side.
+- **Latin hosts.** In a latin constraint, each position is a bijective function of the others; xyz = b over a group is the type case. Such a constraint has no one-coordinate flip and no proper forcing set, and a latin Boolean predicate is never 3-forcing. A partial assignment missing one position always extends to a solution. When the scopes peel, the number of solutions is the same for every right-hand side, so the planted right-hand side is uniform. All of this also holds for x + y + z = b over ℤ₃ (`latin_Z3`).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,424 declarations, standard axioms only).
+- `lean/SliceBand.lean`. These are statements about sets x ⊆ [N], with band pos w b x :⇔ w + b + 1 ≤ |x| ∨ x contains a positive.
+  - `band_succ` (the band recurrence): if every positive has size w and w + e + 1 ≤ N, then f_{e+1}(x) holds iff at least N − (w + e) ports q satisfy f_e(x ∖ {q}).
+  - `band_zero_iff`: f₀ = f_b ∨ [w + 1 ≤ |x|].
+  - `band_zero_slice`: on |x| = w, f₀(x) holds iff x is a positive.
+  - `band_mono`: every f_b is monotone.
+- `lean/SliceCircuit.lean`. Circuits are the straight-line programs of `MonoSwitch.lean` (monotone) and `NegPoly.lean` (NOT gates anywhere), and every gate is counted, inputs and constants included.
+  - `not_eq_thrOut`: on the slice weight x = w, ¬x_q = T_w(x ∖ q).
+  - `dual_rail`: every program with NOT gates anywhere gets a positive and a negative copy of each entry, exact on the slice, at most 2 gates per gate.
+  - `berkowitz_slice` (Lemma B): a circuit of size s agrees on the slice w with a monotone circuit of size ≤ 2s + N(3 + 2N(w + 1)).
+  - `sep_to_band_zero`: a monotone circuit of size s that agrees with the positives on the slice gives one for f₀ on all inputs, of size s + N + 4 + 2N(w + 2).
+  - `band_succ_circuit` (the recurrence in circuit form, through `bandFn_succ`): size s for f_e gives size N·s + 2 + 2N(N + 1) for f_{e+1}.
+  - `band_circuit`: size s for f₀ gives size N^b·(s + b(2 + 2N(N + 1))) for f_b, whenever w + b ≤ N.
+  - `band_zero_circuit`: size s for f_b gives size s + N + 3 + 2N(w + 2) for f₀.
+  - `slice_to_band`: the composition. A circuit of size s deciding the positives on the slice gives a monotone circuit for f_b of size N^b·(2s + N(3 + 2N(w + 1)) + N + 4 + 2N(w + 2) + b(2 + 2N(N + 1))).
+- `lean/ForcingSwitch.lean` (Lemma T, on `CspGadget.gadgetCurr`, with binding as in `SwitchFree.lean`).
+  - `gadget_switch`: suppose some constraint reads v, and both z and z with v flipped satisfy every constraint through v. Then the two stars (Var(v, ·) followed by Con(j, ·) for the constraints j through v) form a switch.
+  - `gadget_not_binding`: under the same hypotheses, the gadget curriculum is not binding (`binding_iff_switchFree`).
+  - `threeForcing_flip`: a 3-forcing predicate (`Statement.ThreeForcing`) on k ≥ 4 inputs has, for every position i, output b and value c, an input with x_i = c and output b whose output survives flipping position i.
+  - `forcing_not_binding`: take the CSP P(x_{W j 0}, …, x_{W j 4}) = y_j with P 3-forcing. A variable v that some constraint reads, and whose constraints pairwise share only v (`Sunflower W v`), makes the gadget non-binding for every y. A variable read by a single constraint qualifies (`sunflower_of_unique`).
+- `lean/LatinHost.lean` (L1, L3, L4 of `TOPDOWN.md` §5).
+  - `latin_mulList`, `latin_mul3`, `latin_add3`: x₀x₁⋯x_{k−1}, xyz and x + y + z are latin over any group. `latin_A5` (xyz over A₅) and `latin_Z3` (x + y + z over ℤ₃) are instances.
+  - `eq_of_flip`: a latin constraint has no one-coordinate flip. This is the opposite of `threeForcing_flip`.
+  - `exists_extend` (L1): every partial assignment missing a position extends to a solution of P x = b, for every b. `latin_of_extend`: the converse, over a finite alphabet.
+  - `not_forcing`: no proper set of positions forces a value. `not_threeForcing`: a latin Boolean predicate on k ≥ 4 inputs is not 3-forcing.
+  - `card_sol_tree` (L3): a latin hypertree whose c scopes peel has |A|^{1+(k−2)c} solutions for every right-hand side. The variable count 1 + (k − 1)c is the hypothesis `hV`, and k ≥ 2.
+  - `card_sol_uniform` (L4): with the scopes fixed and peeling, every right-hand side has the same number of solutions. Both rest on `card_sol_peel`: |Sol|·|A|^c = |A|^{|V|}.
+
+**Reading.** Three consequences for the top-down route.
+- The band is not an easier target than the slice. Up to N^b, a band bound is a general bound, so the whole difficulty is to beat that factor: β > b·log₂N + ω(log N) (`TOPDOWN.md` §2). Every known monotone bound is far below it (§3).
+- Lemma T says what a host must avoid. Every 3-forcing predicate has one-variable flips, and these predicates are the ones behind the affine and Res(⊕) bounds. The kill test above agrees in the average case.
+- `LatinHost.lean` shows that latin predicates avoid the flips, and also why that is not enough. Every statement in it holds for the abelian twin over ℤ₃, which Gaussian elimination solves. Latinity, flips and peeling counts therefore cannot separate A₅ from ℤ₃ (obstruction M and requirement (E8) in `TOPDOWN.md`).
+
+**Scope.**
+- **No lower bound is proved.** Lean has the transfers and the Boolean identities. A monotone bound for any band width is open.
+- **Sizes.** Lean builds each threshold with `thr_seq`, at O(N²) gates. So the recurrence costs N·s + O(N²) rather than N·s + O(N log N), and the band chain costs N^b rather than the paper's Σ_{i≤b} C(N,i). Two remarks are on paper only: one polynomial-size curriculum suffices because Reach_K ∈ NP, and any slice may serve as the anchor.
+- **Lemma T** is stated for the gadget of `CspGadget.lean`, and, in `forcing_not_binding`, for 5-ary wirings with a sunflower centre. That a random wiring has one is not formalised (measured flips: the kill test above). It gives non-binding only, and says nothing about hardness.
+- **Latin hosts.** L3 and L4 count solutions; they do not bound any algorithm. The relative peeling L2 and Theorem C (the characterisation of hosts without handles) are on paper.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

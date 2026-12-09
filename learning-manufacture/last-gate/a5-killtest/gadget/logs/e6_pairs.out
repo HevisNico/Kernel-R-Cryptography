@@ -1,0 +1,24 @@
+n=250 d=4 regular  m=   333 collisions(planted)      3.0 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=250 c=0.1        m=   395 collisions(planted)      6.0 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=250 c=0.4        m=  1581 collisions(planted)     72.7 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=250 c=0.8        m=  3162 collisions(planted)    286.0 cycles     64.7 | random refuted 3/3 | planted refuted 0/3 determined 0.860
+n=250 c=1.6        m=  6324 collisions(planted)   1183.7 cycles    934.7 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=250 c=3.2        m= 12649 collisions(planted)   4541.0 cycles   4292.0 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=500 d=4 regular  m=   666 collisions(planted)      2.3 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=500 c=0.1        m=  1118 collisions(planted)      9.3 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=500 c=0.4        m=  4472 collisions(planted)    167.0 cycles      0.3 | random refuted 1/3 | planted refuted 0/3 determined 0.000
+n=500 c=0.8        m=  8944 collisions(planted)    616.3 cycles    169.3 | random refuted 3/3 | planted refuted 0/3 determined 0.879
+n=500 c=1.6        m= 17888 collisions(planted)   2448.0 cycles   1949.3 | random refuted 3/3 | planted refuted 0/3 determined 0.999
+n=500 c=3.2        m= 35777 collisions(planted)   9356.7 cycles   8857.7 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=1000 d=4 regular  m=  1333 collisions(planted)      3.0 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=1000 c=0.1        m=  3162 collisions(planted)     24.0 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=1000 c=0.4        m= 12649 collisions(planted)    303.7 cycles      0.3 | random refuted 1/3 | planted refuted 0/3 determined 0.000
+n=1000 c=0.8        m= 25298 collisions(planted)   1294.0 cycles    380.0 | random refuted 3/3 | planted refuted 0/3 determined 0.900
+n=1000 c=1.6        m= 50596 collisions(planted)   5014.0 cycles   4015.3 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=1000 c=3.2        m=101192 collisions(planted)  19129.3 cycles  18130.3 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=2000 d=4 regular  m=  2666 collisions(planted)      3.3 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=2000 c=0.1        m=  8944 collisions(planted)     39.3 cycles      0.0 | random refuted 0/3 | planted refuted 0/3 determined 0.000
+n=2000 c=0.4        m= 35777 collisions(planted)    631.7 cycles      0.3 | random refuted 1/3 | planted refuted 0/3 determined 0.000
+n=2000 c=0.8        m= 71554 collisions(planted)   2553.0 cycles    729.7 | random refuted 3/3 | planted refuted 0/3 determined 0.899
+n=2000 c=1.6        m=143108 collisions(planted)  10020.0 cycles   8021.0 | random refuted 3/3 | planted refuted 0/3 determined 1.000
+n=2000 c=3.2        m=286216 collisions(planted)  39211.0 cycles  37212.0 | random refuted 3/3 | planted refuted 0/3 determined 1.000

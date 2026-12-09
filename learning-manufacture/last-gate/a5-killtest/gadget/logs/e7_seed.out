@@ -1,0 +1,8 @@
+d=4 n=250: greedy seed [16, 15] (/n = 0.062), random-order seed [32, 27] (/n = 0.118)
+d=4 n=500: greedy seed [31, 29] (/n = 0.060), random-order seed [48, 46] (/n = 0.094)
+d=4 n=1000: greedy seed [53, 60] (/n = 0.057), random-order seed [96, 89] (/n = 0.092)
+d=4 n=2000: greedy seed [112, 115] (/n = 0.057), random-order seed [183, 197] (/n = 0.095)
+d=5 n=250: greedy seed [10, 10] (/n = 0.040), random-order seed [20, 23] (/n = 0.086)
+d=5 n=500: greedy seed [20, 19] (/n = 0.039), random-order seed [44, 38] (/n = 0.082)
+d=5 n=1000: greedy seed [36, 37] (/n = 0.036), random-order seed [76, 72] (/n = 0.074)
+d=5 n=2000: greedy seed [70, 73] (/n = 0.036), random-order seed [144, 143] (/n = 0.072)

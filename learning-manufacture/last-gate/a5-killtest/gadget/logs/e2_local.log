@@ -1,0 +1,25 @@
+(a) b_j uniform given x_v (every position, every value): True | pairwise uniform R_b: True
+(b) d=4 n=48: radius-1 tree balls 0.679, pairs of constraints sharing 2 variables (mean of 5) 8.6
+(b) d=4 n=96: radius-1 tree balls 0.821, pairs of constraints sharing 2 variables (mean of 5) 9.4
+(b) d=4 n=192: radius-1 tree balls 0.885, pairs of constraints sharing 2 variables (mean of 5) 11.2
+(b) d=4 n=384: radius-1 tree balls 0.948, pairs of constraints sharing 2 variables (mean of 5) 10.6
+(b) d=4 n=768: radius-1 tree balls 0.973, pairs of constraints sharing 2 variables (mean of 5) 10.2
+(b) d=5 n=48: radius-1 tree balls 0.429, pairs of constraints sharing 2 variables (mean of 5) 17.8
+(b) d=5 n=96: radius-1 tree balls 0.708, pairs of constraints sharing 2 variables (mean of 5) 16.6
+(b) d=5 n=192: radius-1 tree balls 0.854, pairs of constraints sharing 2 variables (mean of 5) 14.4
+(b) d=5 n=384: radius-1 tree balls 0.906, pairs of constraints sharing 2 variables (mean of 5) 18.4
+(b) d=5 n=768: radius-1 tree balls 0.963, pairs of constraints sharing 2 variables (mean of 5) 14.6
+done 1s
+(c) d=4 n=24 BP overlap with planted 0.031 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(c) d=4 n=48 BP overlap with planted 0.005 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(c) d=4 n=96 BP overlap with planted 0.003 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(c) d=5 n=24 BP overlap with planted 0.000 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(c) d=5 n=48 BP overlap with planted 0.021 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(c) d=5 n=96 BP overlap with planted 0.018 (chance 0.017), mean max-marginal 0.0167 (uniform 0.0167); decimation success 0/4
+(d) d=4 n=9 min-conflicts (20000n steps) solved 5/5 planted
+(d) d=4 n=12 min-conflicts (20000n steps) solved 2/5 planted
+(d) d=4 n=18 min-conflicts (20000n steps) solved 0/5 planted
+(d) d=4 n=24 min-conflicts (20000n steps) solved 0/5 planted
+(d) d=4 n=36 min-conflicts (20000n steps) solved 0/5 planted
+(d) d=5 n=9 min-conflicts (20000n steps) solved 5/5 planted
+(d) d=5 n=12 min-conflicts (20000n steps) solved 2/5 planted

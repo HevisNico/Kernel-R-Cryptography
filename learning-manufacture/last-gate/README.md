@@ -16,6 +16,13 @@ Tags:
 **Nothing here proves NP ⊄ P/poly.** A statement marked "(⇒ NP ⊄ P/poly)" would imply it if it
 were proved.
 
+**The top-down route: [`TOPDOWN.md`](TOPDOWN.md).** It works on the same question from the circuit
+side. It covers the chain from a general slice separator to monotone band functions (the band
+recurrence: a band bound is a general bound up to N^b), the (b, β) chart of known monotone bounds,
+the A₅ host, the obstructions met so far, Lemma T and the abelian twin, and the requirements
+(E1)–(E8) that an escaping argument must meet. Its Lean modules (`lean/SliceBand.lean`,
+`lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
+
 ## 0. Where this starts
 
 `lean/FischPoly.lean` proves an exponential lower bound for an explicit NP function at Fisch(n) − 2
@@ -520,7 +527,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `lemma5_probe.py`, `lemma5_derivations.py` | augmentation derivations at minimal uncoverable sets: successful vs blocked, derivation sizes | `python3 lemma5_probe.py 12,16,20 6 1` |
 | `transfer/gadget.py`, `transfer/tiny_check.py`, `transfer/medium_check.py`, `transfer/kappa_check.py`, `transfer/affhull.py`, `transfer/blp_scan.py` | §8ter: CSP → curriculum gadget, cover ⇔ sat, filters ⇔ relaxations, κ₁ vs μ(F); raw outputs in `transfer/logs/` | `python3 transfer/tiny_check.py 1`; `python3 transfer/medium_check.py ext 115 120 3 1` |
 | `killtests/` (`common.py`, `t1.py`, `t2.py`, `t3c.py`, `wsat.c`, summaries) | §8 kill test: CDCL conflicts, minimal resolution width by width-bounded saturation, Lemma 5′ compatibility levels; raw outputs in `killtests/logs/` | `gcc -O2 -o killtests/wsat killtests/wsat.c && python3 killtests/t3c.py 24 4 2 1 rand 7 60` |
-| `a5-killtest/` (scripts, raw outputs in `a5-killtest/logs/`, exact commands in `a5-killtest/README.md`) | kill test of the selector-cube targets: 3-forcing predicates (model check, predicate census, vote + WalkSAT, CDCL, LP, GF(q) cover equations) against A₅ (CDCL, min-conflicts, pp-definitions, linear consequences, switch lemma, abelian twin) | `cd a5-killtest && python3 control_a5_reg.py 5 12,24,36,48 4 600` |
+| `a5-killtest/` (scripts, raw outputs in `a5-killtest/logs/`, exact commands in `a5-killtest/README.md`); `a5-killtest/gadget/` (the A₅ gadget, with its own `logs/` and `README.md`) | kill test of the selector-cube targets: 3-forcing predicates (model check, predicate census, vote + WalkSAT, CDCL, LP, GF(q) cover equations) against A₅ (CDCL, min-conflicts, pp-definitions, linear consequences, switch lemma, abelian twin). At the gadget level: step 0 at the letter, uniqueness of the planted past, certificate cores, local statistics, exact-cover LP, cover equations over every field, BP, min-conflicts, CDCL on the CSP and on the gadget CNF, guess-and-propagate, pair collisions | `cd a5-killtest && python3 control_a5_reg.py 5 12,24,36,48 4 600`; `cd a5-killtest/gadget && python3 step0b.py` |
 | `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 
@@ -562,3 +569,14 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   average case: single-input vote + WalkSAT inverts planted right-hand sides (all of them for PA and PB, all but
   one for maj5). A₅ survives at the sizes tested (n ≤ 64). Its abelian twin over Z₃ is at least as rigid and is
   solved by Gauss, so rigidity does not explain the survival.
+- 2026-12-09: `TOPDOWN.md`, the top-down route. It covers Berkowitz on the slice and the band
+  recurrence (in Lean: `SliceBand.lean`, `SliceCircuit.lean`), the line β > b·log₂(eN/b) + ω(log N),
+  the (b, β) chart, the A₅ host, obstructions A, C, E, F, H, K, D, J, L, M, Q, the handle table,
+  requirements (E1)–(E10), Lemma T (`ForcingSwitch.lean`), latin hosts and the abelian twin
+  (`LatinHost.lean`), and the relation to PR #43. The four Lean modules are audited (9,424 declarations, standard axioms only).
+- 2026-12-09: the A₅ gadget, built and kill-tested (`a5-killtest/gadget/`). Step 0 checks lived ⇔
+  exact cover ⇔ solution at the letter (18 states, 0 mismatches). The planted past is unique up to
+  n = 30 (d = 4). Local statistics of degree 1 and 2 are at exact chance. The LP, Sherali–Adams
+  level 3 and the cover equations over every field never refute. CDCL and guess-and-propagate are
+  exponential, with small constants. Pair collisions kill only at m ≳ 0.8·n^{3/2}. Still open: a
+  proof lower bound, SoS, and CDCL on the gadget beyond n = 12.

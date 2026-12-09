@@ -1,0 +1,6 @@
+{"mode": "gadget", "d": 4, "n": 6, "m": 8, "trial": 0, "planted": true, "conf_planted": 5673, "t_planted": 26.5, "random": false, "conf_random": 10034, "t_random": 39.0}
+{"mode": "gadget", "d": 4, "n": 6, "m": 8, "trial": 1, "planted": true, "conf_planted": 2762, "t_planted": 26.6, "random": false, "conf_random": 9301, "t_random": 51.4}
+{"mode": "gadget", "d": 4, "n": 9, "m": 12, "trial": 0, "planted": true, "conf_planted": 4286, "t_planted": 88.9, "random": false, "conf_random": 13683, "t_random": 63.4}
+{"mode": "gadget", "d": 4, "n": 9, "m": 12, "trial": 1, "planted": true, "conf_planted": 2524, "t_planted": 27.2, "random": false, "conf_random": 3931, "t_random": 112.5}
+{"mode": "gadget", "d": 4, "n": 12, "m": 16, "trial": 0, "planted": true, "conf_planted": 53, "t_planted": 5.9, "random": false, "conf_random": 13999, "t_random": 162.7}
+{"mode": "gadget", "d": 4, "n": 12, "m": 16, "trial": 1, "planted": true, "conf_planted": 13599, "t_planted": 136.0, "random": false, "conf_random": 19218, "t_random": 195.1}

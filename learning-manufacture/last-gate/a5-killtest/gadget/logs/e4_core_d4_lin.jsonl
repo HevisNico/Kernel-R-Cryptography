@@ -1,0 +1,10 @@
+{"d": 4, "n": 24, "m": 32, "trial": 0, "linear": true, "core_var": [[8, 8], [5, 5], [7, 7]], "core_con": [[7, 7], [7, 7], [6, 6]], "secs": 0.2}
+{"d": 4, "n": 24, "m": 32, "trial": 1, "linear": true, "core_var": [[7, 7], [5, 5], [6, 6]], "core_con": [[6, 6], [5, 5], [5, 5]], "secs": 0.3}
+{"d": 4, "n": 24, "m": 32, "trial": 2, "linear": true, "core_var": [[7, 7], [6, 6], [6, 6]], "core_con": [[5, 5], [6, 6], [4, 4]], "secs": 0.3}
+{"d": 4, "n": 48, "m": 64, "trial": 0, "linear": true, "core_var": [[10, 10], [10, 10], [8, 8]], "core_con": [[10, 10], [9, 9], [6, 6]], "secs": 3.8}
+{"d": 4, "n": 48, "m": 64, "trial": 1, "linear": true, "core_var": [[9, 9], [10, 10], [9, 9]], "core_con": [[7, 7], [6, 6], [9, 9]], "secs": 6.5}
+{"d": 4, "n": 48, "m": 64, "trial": 2, "linear": true, "core_var": [[9, 9], [12, 12], [9, 9]], "core_con": [[9, 9], [7, 7], [10, 10]], "secs": 11.9}
+{"d": 4, "n": 96, "m": 128, "trial": 0, "linear": true, "core_var": [[14, null], [14, null], [14, null]], "core_con": [[14, null], [14, null], [13, 13]], "secs": 406.9}
+{"d": 4, "n": 96, "m": 128, "trial": 1, "linear": true, "core_var": [[13, 13], [14, null], [13, 13]], "core_con": [[14, null], [14, null], [14, null]], "secs": 758.7}
+{"d": 4, "n": 96, "m": 128, "trial": 2, "linear": true, "core_var": [[14, null], [14, null], [14, null]], "core_con": [[14, null], [14, 17], [13, 13]], "secs": 1101.4}
+{"d": 4, "n": 144, "m": 192, "trial": 0, "linear": true, "core_var": [[11, null], [11, null], [11, null]], "core_con": [[11, null], [11, null], [11, null]], "secs": 1347.4}
