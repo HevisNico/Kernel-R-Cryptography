@@ -1,0 +1,2 @@
+{"n": 120, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=5427888 REFUTED", "proof_size=14771 (derived 13946, initial 825)"], "wtime": 189.2}
+{"n": 150, "d": 4, "fam": "rand", "girth": 2, "width": null, "log": ["", "TIMEOUT"], "wtime": 400.2}

@@ -277,6 +277,46 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The bound is a monotone bound in disguise: parity on the low layers uses up every state of the NOT vector, so the circuit is monotone on the upper layers, where Andreev's function sits. The seed is our machine-checked Andreev bound, in place of clique with an unformalised monotone clique bound.
 - Fischer's theorem, Kardeş's Thm 6.3 and the NP membership of F are cited, not formalised. Since Andreev's function is not known to be NP-complete, a bound for this F at Fisch(n) − 1 would imply NP ⊄ P/poly, but not conversely.
 
+## The last gate pays for an inductive invariant, and the learner defines the pair it must separate (paper + checked, `last-gate/`; Lean, `lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/PeelCover.lean`, `lean/RegularRandom.lean`, `lean/CspGadget.lean`, `lean/CspGadgetMajXor.lean`, `lean/CspGadgetFilters.lean`)
+
+**Claim.** One NOT gate separates `FischPoly.lean` from NP ⊄ P/poly.
+- **What the gate pays for.** At Fisch(n) − 1 NOTs nothing negation-specific is left: up to polynomial factors, the size is the larger of the unrestricted size and the size of an *inductive invariant*. That is a set containing 0ⁿ, closed under steps inside Z = {f = [|x| even]}, and excluding 1ⁿ.
+- **Every disjoint NP pair is such a question.** A gadget turns a disjoint NP pair into f ∈ P whose last-gate cost is the pair's P/poly separation cost.
+- **The pair is already on the learner.** For the natural learner, the pair is the *arrow-of-time pair*: A_C = states a lived past can produce, B_C = states from which a lived future can still complete. They are disjoint iff the curriculum has no exact cover.
+- **The dictionary.** Cheap reasons for "no exact cover" map to small separators: local reasons to juntas (AC⁰), GF(q) certificates to AC⁰[q], half-weight failures to one threshold gate. A hard curriculum must avoid all three.
+- **Nothing here proves NP ⊄ P/poly.** The full account, with tags for what is proved, checked, measured or open, is `last-gate/README.md`, a living document.
+
+**Proved in Lean** (no `sorry`; the audit checks 9255 declarations, standard axioms only; details in `lean/notes/ArrowPair.md`, `lean/notes/ForestCover.md`, `lean/notes/PeelCover.md`, `lean/notes/RegularRandom.md` and `lean/notes/CspGadget.md`).
+- `arrow_inter_nonempty_iff`, `arrow_disjoint_iff`: the pair meets iff some packing covers every port. No hypothesis on the curriculum.
+- `exists_uncovered_of_separates`, `kappaOne_le_depth`, `depth_gt_of_covered`: every decision tree separating the pair has depth ≥ κ₁(C), the least size of a port set lying in no packing union (all-ones Delayer).
+- `separates_of_free_port`: a free port is a depth-1 separator.
+- `linear_separates`, `no_exactCover_of_linear`, `cover_eq_solvable_iff`: the GF(q) row of the dictionary, in both directions over a field (Fredholm alternative).
+- `threshold_separates`: the threshold row, "⇒" direction.
+- `forest_cover`, `covered_of_girth`, `div_lt_depth_of_girth` (`lean/ForestCover.lean`): the forest criterion (a Berge-acyclic sub-curriculum giving every port of S degree ≥ 2 covers S, by peeling), and the girth corollary: if every family of ≤ g lessons is acyclic and degrees lie in [2, d], every separating decision tree has depth > ⌊g/d⌋.
+- `key_lemma`, `covered_of_expanding`, `depth_gt_of_expanding`, `coveredAvoid_of_expanding` (`lean/PeelCover.lean`, round 8): in a minimal uncovered set no lesson is private, and double counting gives 4|N(F)| + Σa + |F₂| ≤ 7|F| + 4|G|. So under 7/4 lesson expansion up to s, with degrees in [4, Δ], every set of ≤ s/Δ ports is covered and every separating decision tree has depth > ⌊s/Δ⌋. The same holds with lessons forced in or out (corrected Lemma 5′).
+- `card_not_regHyps_le`, `depth_linear_random_regular` (`lean/RegularRandom.lean`): the probabilistic step. For the union of d ≥ 4 independent uniform partitions of n = 3q ports into triples (every degree is d; not the configuration model), all but a 64K⁴/n fraction, K = 2e³d/3, have no repeated lesson and 7/4 expansion up to s = ⌊n/M⌋, M = ⌈32K⁴⌉, so every separating decision tree has depth > ⌊s/d⌋. The constants are tiny (M ≈ 2.6·10⁸ at d = 4).
+- `exactCover_iff_sat`, `arrow_disjoint_iff_unsat`, `depth_gt_of_locallySat`, `gadget_depth_linear` (`lean/CspGadget.lean`): a gadget turns any CSP of `HardHalf.lean` into a curriculum whose exact covers are the CSP's solutions, so its arrow-of-time pair is disjoint iff the CSP is unsatisfiable. If every ≤ s constraints are satisfiable, every separating decision tree has depth > s. For Goldreich's `xorAnd` learner this gives, for all but a 128K⁴/n fraction of wirings and every target, separating depth > ⌊n/M⌋, linear in n.
+- `mxK_locallySat`, `mx_gadget_depth_linear` (`lean/CspGadgetMajXor.lean`): the same for the 15-ary MAJ5∘XOR₃ CSP, the predicate that passes every filter. A forcing peel (free bits in 3 of the 5 blocks force the output) turns expansion into local satisfiability, so for all but a 448K₁₅⁴/n fraction of wirings and every target, every separating tree has depth > ⌊n/M₁₅⌋.
+- `coverSolvable_iff_affRelax`, `fracCover_iff_basicLP`, `halfWeight_of_balanced`, `gadget_filters_depth_linear` (`lean/CspGadgetFilters.lean`): the filters pull back to the CSP's basic affine and LP relaxations. A balanced CSP's gadget curriculum has the half-weight property and solvable cover equations over every field of characteristic ≠ 2. For xorAnd this holds over every field, so for all but a 128K⁴/n fraction of wirings and every target, the gadget curriculum passes every filter of the dictionary *and* every separating decision tree has linear depth.
+
+**Proved on paper, checked by brute force** (`last-gate/`, n ≤ 7 for the gate and small N for the gadget).
+- The Lex Lemma, state compression, and Prop C (the gap can only exist in the hard case n = 2^m − 1, f(0ⁿ) = 1, f(1ⁿ) = 0).
+- The Last-Gate Theorem with explicit factors: max(L(f), Inv_Z(f)/(n log n)) ≤ L_{≤Fisch−1}(f) ≤ n^{6+c₀}(max(L(f), Inv_Z(f)) + 1).
+- The gadget theorem and its corollary: some f ∈ P has a superpolynomial last-gate jump iff some disjoint NP pair is P/poly-inseparable.
+- Depth Ω(log n) on random d-regular curricula: the probabilistic girth step. The forest criterion and the girth corollary are in Lean.
+- Random regular curricula in the configuration model expand up to a linear radius (7/4 lesson expansion), by the same first-moment count. (For the layered model, the union of d uniform triple partitions, this is now in Lean, above.)
+- The transfer to proofs. An invariant with S-provable closure unrolls into an S-refutation, and every circuit with Fisch(n) − 1 NOTs needs long proofs of its own correctness when the path formula is hard. The provable-correctness condition cannot be dropped: the gadget applied to the Goldreich pair gives a counterexample.
+
+**Measured** (`last-gate/reg.py`, `dt2.c`, `kappa_cegar.py`, `prover_sim*.py`). On random 4- and 5-regular curricula that pass every filter (GF(2), GF(3), half-weight):
+- exact decision-tree depth ≈ n/2 (n ≤ 18), within 0–2 of κ₁;
+- κ₁ ≈ 0.43 n (n ≤ 36);
+- no sublinear uncoverable set found up to n = 150.
+
+**Scope.**
+- On random regular curricula of degree d ≥ 4, linear separating depth is in Lean for the union of d uniform triple partitions (`RegularRandom.lean`, tiny constants); for the configuration model and for the filtered family it follows from the same count on paper, without a formalised transfer. For d ≥ 5 the corrected Lemma 5′ gives linear resolution width for their natural encoding, also with constants that only bite around 10¹¹ ports: at the sizes tested (n ≤ 120 at d = 4), the minimal resolution width stays at d (`last-gate/README.md` §6, §8). The gadget curricula, with linear depth and every filter in Lean, carry the route.
+- Lifting to AC⁰ meets a density obstruction: sparse curricula lose degree under restriction, and at codegree ≥ n/3 only divisibility barriers remain (Keevash–Knox–Mycroft), which fall in the GF(q) row.
+- Fischer's inverter and Kardeş's Lemma 5.1 are not formalised, so neither is the Last-Gate Theorem.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

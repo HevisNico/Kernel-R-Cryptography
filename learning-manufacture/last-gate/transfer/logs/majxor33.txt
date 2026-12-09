@@ -1,0 +1,4 @@
+majxor33 nv=12 m=18 ports=354 lessons=4632 maxdeg=256 mindeg=2 | 3-unif ports=111738 lessons=92780 | blp=True hw=True (cert 155 packings, err 6.3e-15) lp=True 20.8s
+majxor33 nv=12 m=18 ports=354 lessons=4632 maxdeg=256 mindeg=2 | 3-unif ports=111753 lessons=92790 | blp=True hw=True (cert 155 packings, err 3.7e-15) lp=True 12.5s
+majxor33 nv=12 m=18 ports=354 lessons=4632 maxdeg=256 mindeg=2 | 3-unif ports=111738 lessons=92780 | blp=True hw=True (cert 153 packings, err 1.9e-15) lp=True 12.4s
+majxor33 12 18 {'unsat': 3, 'ec': 0, 'gf2': 3, 'gf3': 3, 'gf5': 3, 'lp': 3, 'blp': 3, 'hw': np.int64(3), 'hw_unk': 0, 'u3_ec': 0, 'u3_gf2': 0, 'u3_gf3': 0, 'u3_skipped': 3}

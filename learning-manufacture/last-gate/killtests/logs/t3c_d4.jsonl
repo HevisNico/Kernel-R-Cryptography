@@ -1,0 +1,27 @@
+{"n": 30, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=25669 REFUTED"], "wtime": 0.4}
+{"n": 30, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=12153 REFUTED"], "wtime": 0.2}
+{"n": 30, "d": 4, "fam": "girth", "girth": 3, "width": 4, "log": ["w=4 clauses=23575 REFUTED"], "wtime": 0.6}
+{"n": 30, "d": 4, "fam": "girth", "girth": 3, "width": 4, "log": ["w=4 clauses=25753 REFUTED"], "wtime": 0.3}
+{"n": 36, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=43563 REFUTED"], "wtime": 0.7}
+{"n": 36, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=55022 REFUTED"], "wtime": 0.7}
+{"n": 36, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=203753 REFUTED"], "wtime": 2.6}
+{"n": 36, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=200771 REFUTED"], "wtime": 2.7}
+{"n": 45, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=89527 REFUTED"], "wtime": 1.0}
+{"n": 45, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=117907 REFUTED"], "wtime": 1.4}
+{"n": 45, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=384225 REFUTED"], "wtime": 5.3}
+{"n": 45, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=368360 REFUTED"], "wtime": 4.8}
+{"n": 54, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=275972 REFUTED"], "wtime": 6.3}
+{"n": 54, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=232642 REFUTED"], "wtime": 2.9}
+{"n": 54, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=643658 REFUTED"], "wtime": 12.2}
+{"n": 54, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=627801 REFUTED"], "wtime": 13.3}
+{"n": 60, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=357326 REFUTED"], "wtime": 5.0}
+{"n": 60, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=329764 REFUTED"], "wtime": 4.0}
+{"n": 60, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=887103 REFUTED", "proof_size=4666 (derived 4249, initial 417)"], "wtime": 22.8}
+{"n": 60, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=923802 REFUTED", "proof_size=5450 (derived 5031, initial 419)"], "wtime": 44.0}
+{"n": 75, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=556183 REFUTED", "proof_size=3207 (derived 2753, initial 454)"], "wtime": 5.4}
+{"n": 75, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=689410 REFUTED", "proof_size=4193 (derived 3746, initial 447)"], "wtime": 8.7}
+{"n": 75, "d": 4, "fam": "girth", "girth": ">3", "width": null, "log": ["", "TIMEOUT"], "wtime": 300.2}
+{"n": 75, "d": 4, "fam": "girth", "girth": ">3", "width": 4, "log": ["w=4 clauses=1997667 REFUTED", "proof_size=9784 (derived 9261, initial 523)"], "wtime": 273.4}
+{"n": 90, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=1363403 REFUTED", "proof_size=4573 (derived 4019, initial 554)"], "wtime": 12.2}
+{"n": 90, "d": 4, "fam": "rand", "girth": 2, "width": 4, "log": ["w=4 clauses=1416318 REFUTED", "proof_size=5666 (derived 5125, initial 541)"], "wtime": 17.4}
+{"n": 90, "d": 4, "fam": "girth", "girth": ">3", "width": null, "log": ["", "TIMEOUT"], "wtime": 300.1}
