@@ -1,0 +1,3 @@
+('A1 t=1,k<=2 matching', True) 89232
+('A2 per-port guard k=2 f-factor', True) 6411926
+ALL PASS

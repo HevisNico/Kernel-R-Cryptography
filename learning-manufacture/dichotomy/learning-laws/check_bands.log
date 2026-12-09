@@ -1,0 +1,63 @@
+('  replay YES witnesses', True) 1355
+('band 1 (k=3,C=2,t=5): lived<=>truth', True) 80
+('band 1 (k=3,C=3,t=7): lived<=>truth', True) 80
+('band 1 (k=3,C=3,t=8): lived<=>truth', True) 80
+('band 1 (k=4,C=2,t=7): lived<=>truth', True) 80
+('band 2 (k=3,C=2,t=3): lived<=>truth', True) 80
+('band 2 (k=3,C=2,t=4): lived<=>truth', True) 80
+('band 2 (k=3,C=3,t=4): lived<=>truth', True) 80
+('band 2 (k=3,C=3,t=5): lived<=>truth', True) 80
+('band 2 (k=3,C=3,t=6): lived<=>truth', True) 80
+('band 2 (k=3,C=3,t=7): lived<=>truth', True) 80
+('band 2 (k=4,C=2,t=5): lived<=>truth', True) 80
+('band 2 (k=4,C=2,t=6): lived<=>truth', True) 80
+('band j=3 (k=5,C=2,t=5): lived<=>truth', True) 80
+('band j=3 (k=5,C=2,t=6): lived<=>truth', True) 80
+('band j=3 (k=5,C=2,t=7): lived<=>truth', True) 80
+('band j=4 (k=5,C=2,t=3): lived<=>truth', True) 80
+('band j=4 (k=5,C=2,t=4): lived<=>truth', True) 80
+('band j=4 (k=5,C=2,t=5): lived<=>truth', True) 80
+('band j=4 (k=5,C=2,t=6): lived<=>truth', True) 80
+('band k (k=3,C=2,t=1): lived<=>truth', True) 80
+('band k (k=3,C=2,t=2): lived<=>truth', True) 80
+('band k (k=3,C=2,t=3): lived<=>truth', True) 80
+('band k (k=3,C=3,t=1): lived<=>truth', True) 80
+('band k (k=3,C=3,t=2): lived<=>truth', True) 80
+('band k (k=3,C=3,t=3): lived<=>truth', True) 80
+('band k (k=3,C=3,t=4): lived<=>truth', True) 80
+('band k (k=3,C=3,t=5): lived<=>truth', True) 80
+('band k (k=3,C=3,t=6): lived<=>truth', True) 80
+('band k (k=4,C=2,t=1): lived<=>truth', True) 80
+('band k (k=4,C=2,t=2): lived<=>truth', True) 80
+('band k (k=4,C=2,t=3): lived<=>truth', True) 80
+('band k (k=4,C=2,t=4): lived<=>truth', True) 80
+('cover: some band for (k=3,C=2,t=1)', True) 1
+('cover: some band for (k=3,C=2,t=2)', True) 1
+('cover: some band for (k=3,C=2,t=3)', True) 1
+('cover: some band for (k=3,C=2,t=4)', True) 1
+('cover: some band for (k=3,C=2,t=5)', True) 1
+('cover: some band for (k=3,C=3,t=1)', True) 1
+('cover: some band for (k=3,C=3,t=2)', True) 1
+('cover: some band for (k=3,C=3,t=3)', True) 1
+('cover: some band for (k=3,C=3,t=4)', True) 1
+('cover: some band for (k=3,C=3,t=5)', True) 1
+('cover: some band for (k=3,C=3,t=6)', True) 1
+('cover: some band for (k=3,C=3,t=7)', True) 1
+('cover: some band for (k=3,C=3,t=8)', True) 1
+('cover: some band for (k=4,C=2,t=1)', True) 1
+('cover: some band for (k=4,C=2,t=2)', True) 1
+('cover: some band for (k=4,C=2,t=3)', True) 1
+('cover: some band for (k=4,C=2,t=4)', True) 1
+('cover: some band for (k=4,C=2,t=5)', True) 1
+('cover: some band for (k=4,C=2,t=6)', True) 1
+('cover: some band for (k=4,C=2,t=7)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=1)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=2)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=3)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=4)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=5)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=6)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=7)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=8)', True) 1
+('cover: some band j in 1..k for (k=5,C=2,t=9)', True) 1
+ALL PASS
