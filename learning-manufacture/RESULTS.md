@@ -1434,6 +1434,30 @@ The file builds warning-free, has no `sorry`, and every theorem depends only on 
 - **Monotonicity is needed:** `reset_secret_iff`, `reset_trivial_secret`. If per-port erase steps are free, every reachable key is inverted by a fixed linear-time map, and the reachable keys are exactly the subsets of the union. This holds only for free erasures. Erasures that are public curriculum steps are not formalised.
 - **The silence guard is needed:** `unguarded_order_free`, `unguarded_no_secret`. Without the guard the final state is the union of the curriculum whatever the order, so no secret exists.
 
+## M2 in Lean: a lived past is unique iff the curriculum has no switch (Lean, `lean/SwitchFree.lean`)
+
+**Claim.** Take the greedy t = 1 learner of `Plurality.lean` and a curriculum of distinct nonempty lessons. Every public state has at most one lived secret, up to order, iff the curriculum has no *switch*. A switch is two lesson-disjoint packings drawn from the curriculum, the first nonempty, with the same union. Without a switch, presence is binding: a lesson of the lived secret is in every lived secret of the same state, and it cannot be denied. Two local checks need no uniqueness at all. A port of W that lies in only one curriculum lesson inside W certifies that lesson's presence. A lesson with a port outside W is certainly absent. This is the deterministic core of a "verifiable deletion, binding presence" primitive.
+
+**Proved in Lean** (no `sorry`; the audit checks 8006 declarations, standard axioms only; details in `lean/notes/SwitchFree.md`).
+- **A switch is a collision.** `switch_collision`: a switch (M₁, M₂) gives two orders, M₁ then M₂ then the rest, and M₂ then M₁ then the rest. Both end in the same public state. They keep M₁ ++ G and M₂ ++ G, which are different families. The proof reuses `kept_of_packing`, `kept_of_blocked` and `kept_append`.
+- **No switch, no collision.** `exactCover_perm_of_switchFree`, `binding_of_switchFree`: two exact covers P₁ and P₂ of the same state differ by the switch (P₁ ∖ P₂, P₂ ∖ P₁). Without a switch they are the same family. This direction needs only distinct lessons.
+- **Equivalence.** `binding_iff_switchFree`. `switch_example`: the 4-port curriculum of `plurality_example` has a switch and is not binding.
+- **Presence and absence.**
+  - `mem_of_binding`: presence is binding.
+  - `mem_of_degree_one`: if a port p ∈ W lies in exactly one curriculum lesson inside W, that lesson is in every lived secret of W. This holds in every curriculum.
+  - `not_mem_of_port`: a lesson with a port outside W is in no lived secret of W. This is the zero-port check of `ZeroPort.lean`, in this model.
+- **Deniability.** This is the bridge to `Deniability.lean`, at threshold 1, cap 1, with one dose on every port of W.
+  - `exactCover_of_deniable`: a denial of T is an exact cover of W that avoids T.
+  - `not_deniable_of_switchFree`: without a switch, the lessons of a lived secret are not deniable.
+  - `not_deniable_of_degree_one`: a lesson with a degree-one port inside W is not deniable, in any curriculum of distinct lessons.
+- **Inverting is decoding, for 3-port lessons.** `card_le_of_cover`: a family of 3-port lessons that covers W has at least |W|/3 lessons. `card_eq_iff_exactCover`: for curriculum lessons inside W that cover W, equality holds iff the family is an exact cover of W. By `secret_iff_cover`, that is a lived secret when W is a genuine public state.
+
+**Scope.**
+- **Random curricula are not switch-free.** In the hard window, random curricula have switches. B1 (`lived-commitment/binding/`) found and verified switches at every size tried. Their existence at every size rests on a first-moment estimate (`fm.py`), not on a proof. Binding against a committer who picks the order is therefore collision resistance. That is a computational assumption, which B1 measured as exponential with a small constant; it is not proved here.
+- **An honest random order needs less.** It needs uniqueness only at the lived state, not at every state. "M2 on paper" proves that the lived packing is then the only exact cover of W with high probability, for c below c₁ ≈ 3.645 (`natural/moments/`). The proof is rigorous for the planted model, and the map to c uses a measured density. This statement is not formalised.
+- **Receipts are partial.** Degree-one receipts need no uniqueness, but not every lived lesson has one. They cover about 1 − (1 − e^(−3δ))³ of lived lessons, where δ is the number of decoys inside W per port of W. This figure was measured in a session and is not in the repository.
+- Only the greedy t = 1, cap 1 law is covered. No hardness statement is proved.
+
 ## Control M1b: the silence guard is necessary but not sufficient; doses must be whole (checked, `classification/unguarded-control/`)
 
 All recovered histories were re-simulated and verified. The curriculum was always published sorted.
