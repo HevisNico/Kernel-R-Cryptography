@@ -1,0 +1,9 @@
+('C0 dp==perm', True) 24000
+('C1 dose>=C  ==  (ceil(t/C),1,1)', True) 4800
+('C1 d|C  ==  (ceil(t/d),C/d,1)', True) 1600
+('C1 lemmaR (C=1)', True) 1600
+('C1 lived_iff (t<=C)', True) 2400
+('C1 max-guard == veto at cap min(t,C) (d=1)', True) 4800
+('C1 trivial regime t>=kC or (C=1,k<=t): unique final', True) 2450
+('C1 unguarded: unique final', True) 2400
+ALL PASS
