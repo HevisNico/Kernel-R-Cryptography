@@ -99,7 +99,9 @@ theorem resLin_braun_expanding {P : (Fin 5 → Bool) → Bool} (hP : Forcing3 P)
   have hbraun := resLin_good_bound hP2 S y (by omega) (expands_hexp hexp) h k hh hk hD hvars
     Good hGk hGs (by rwa [canonCNFk_eq]) hbot
   -- the density
-  have hbad := card_bad_le P S y hP2 hexp (card_nbrs_le S hdeg) (by omega) hn k hz
+  have hbad := card_bad_le (ar := 5) P S y (by norm_num) hP2 (expands_hexp hexp)
+    (card_nbrs_le S hdeg) (Dg := 5 * d₀) (by omega) hn k (by norm_num; push_cast at hz; exact hz)
+  norm_num at hbad
   have hsplit := card_filter_add_card_filter_not (s := powersetCard k (univ : Finset (Fin n)))
     (fun t => G.Sup s t = ∅)
   rw [card_powersetCard, card_univ, Fintype.card_fin] at hsplit
@@ -109,12 +111,15 @@ theorem resLin_braun_expanding {P : (Fin 5 → Bool) → Bool} (hP : Forcing3 P)
   have hGood : (A : ℝ) ≤ 2 * Good.card := by
     have h1 : ((Good.card : ℕ) : ℝ) + (((powersetCard k (univ : Finset (Fin n))).filter
         fun t => ¬ G.Sup s t = ∅).card : ℝ) = A := by exact_mod_cast hsplit
-    have h2 : (32 * m * ((((1024 * (5 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2)) * A ≤
+    have hz2' := hz2
+    norm_num at hz2'
+    have h2 : (32 * m * (((1024 * (5 * (d₀ : ℝ)) ^ 2) ^ 2 * ((k : ℝ) / n)) ^ 2)) * A ≤
         A / 2 := by
       have hA0 : (0 : ℝ) ≤ A := by positivity
       nlinarith
     have := hbad.trans h2
     linarith
+  clear hbad hz hz2
   -- binomial comparison
   obtain ⟨N', hN'⟩ : ∃ N', N' = n - (h * (k + 1) + 1) + k := ⟨_, rfl⟩
   rw [← hN'] at hbraun

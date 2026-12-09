@@ -2,18 +2,21 @@ import BraunResLin
 
 /-! # Density of good monomials (union-bound version)
 
-For Lemma G's frame on a 5-ary wiring, a variable set `t` is *good* when its MN support is empty
+For Lemma G's frame on an `ar`-ary wiring, a variable set `t` is *good* when its MN support is empty
 (`Sup s t = ∅`); good sets of size `k` span the separated space of Braun's criterion.
 
 * `hits_of_contained`: if `bd T ⊆ nb t`, every `j ∈ T` with `u` unique positions has at least
-  `u − 2` of them in `t`.
-* `hits_card`: then `2|N(T)| ≤ 7|T| + |t ∩ N(T)|`; with `Expands` this gives
-  `|t ∩ N(T)| ≥ need |T| = max 2 ⌈(|T|+1)/2⌉`.
+  `u − (ar − 3)` of them in `t`.
+* `hits_card`: then `2|N(T)| ≤ (2ar − 3)|T| + |t ∩ N(T)|`; with expansion this gives
+  `|t ∩ N(T)| ≥ need |T| = max 2 ⌊(|T|+1)/2⌋`.
 * `Conn` (connected constraint sets, grown one neighbour at a time), `exists_component`
   (a bad `t` has a connected witness), `walk_of_conn` (a connected set of size `r` is the vertex
   set of a walk with `2r − 1` vertices) and `card_walks` (at most `m·Dg^ℓ` walks).
-* **`card_bad_le`**: if every variable occurs at most `d₀` times and `ρ = 800 d₀²`,
-  `z = ρ² k / n ≤ 1/4`, then at most `16 m z² · C(n, k)` sets of size `k` are bad.
+* **`card_bad_le`**: if every constraint has at most `Dg ≥ 1` neighbours, `ρ = 4^ar·Dg²` and
+  `z = ρ² k / n ≤ 1/4`, then at most `32 m z² · C(n, k)` sets of size `k` are bad.
+
+Everything is stated for arity `ar ≥ 3` and Lemma G expansion `|N(T)| ≥ (ar − 1 − 1/4)|T|`
+(`ar = 5`: the canonical CNF; `ar = 15`: MAJ5∘XOR₃).
 -/
 
 set_option linter.unusedSectionVars false
@@ -22,15 +25,15 @@ namespace PCLower
 
 open Finset HardHalf
 
-variable {n m : ℕ}
+variable {n m ar : ℕ}
 
 section Hits
 
-variable (P : (Fin 5 → Bool) → Bool) (S : WiringK 5 n m) (y : Fin m → Bool)
+variable (P : (Fin ar → Bool) → Bool) (S : WiringK ar n m) (y : Fin m → Bool)
 
 /-- A cluster `(j, B)` whose three variables are unique to `j` in `T` is a boundary cluster. -/
-theorem mem_bd_of_uniq (hP : Stifled2 5 P) {T : Finset (Fin m)} {j : Fin m} (hj : j ∈ T)
-    {B : Finset (Fin 5)} (hB : B.card = 2) (hsub : univ \ B ⊆ uniq S T j) :
+theorem mem_bd_of_uniq (hP : Stifled2 ar P) {T : Finset (Fin m)} {j : Fin m} (hj : j ∈ T)
+    {B : Finset (Fin ar)} (hB : B.card = 2) (hsub : univ \ B ⊆ uniq S T j) :
     (j, B) ∈ (gFrame P S y).bd T := by
   have hvs : (gFrame P S y).vset (j, B) = (univ \ B).image (S j) := by
     simp [gFrame, hB]
@@ -51,23 +54,24 @@ theorem mem_bd_of_uniq (hP : Stifled2 5 P) {T : Finset (Fin m)} {j : Fin m} (hj 
     exact (mem_filter.1 (hsub hp)).2 j' hj' hne hv'
 
 /-- The unique positions of `j` whose variable lies in `t`. -/
-def uhit (T : Finset (Fin m)) (t : Finset (Fin n)) (j : Fin m) : Finset (Fin 5) :=
+def uhit (T : Finset (Fin m)) (t : Finset (Fin n)) (j : Fin m) : Finset (Fin ar) :=
   (uniq S T j).filter fun p => S j p ∈ t
 
-/-- **Hits.** If `bd T ⊆ nb t`, each `j ∈ T` has all but at most two unique positions in `t`. -/
-theorem hits_of_contained (hP : Stifled2 5 P) {T : Finset (Fin m)} {t : Finset (Fin n)}
-    (hc : (gFrame P S y).bd T ⊆ (gFrame P S y).nb t) {j : Fin m} (hj : j ∈ T) :
-    (uniq S T j).card ≤ (uhit S T t j).card + 2 := by
+/-- **Hits.** If `bd T ⊆ nb t`, each `j ∈ T` has all but at most `ar − 3` unique positions in
+`t`. -/
+theorem hits_of_contained (har : 3 ≤ ar) (hP : Stifled2 ar P) {T : Finset (Fin m)}
+    {t : Finset (Fin n)} (hc : (gFrame P S y).bd T ⊆ (gFrame P S y).nb t) {j : Fin m}
+    (hj : j ∈ T) : (uniq S T j).card ≤ (uhit S T t j).card + (ar - 3) := by
   classical
   by_contra hlt
   push Not at hlt
-  have hR : 3 ≤ ((uniq S T j).filter fun p => ¬ S j p ∈ t).card := by
+  have hR : ar - 2 ≤ ((uniq S T j).filter fun p => ¬ S j p ∈ t).card := by
     have := card_filter_add_card_filter_not (s := uniq S T j) (fun p => S j p ∈ t)
     simp only [uhit] at hlt
     omega
   obtain ⟨A, hAR, hA⟩ := exists_subset_card_eq hR
   have hB : (univ \ A).card = 2 := by
-    rw [card_sdiff_of_subset (subset_univ _), hA]; rfl
+    rw [card_sdiff_of_subset (subset_univ _), hA]; simp; omega
   have hsub : univ \ (univ \ A) ⊆ uniq S T j := by
     rw [sdiff_sdiff_right_self, inf_eq_inter, univ_inter]
     exact hAR.trans (filter_subset _ _)
@@ -103,46 +107,70 @@ theorem sum_uhit_le (T : Finset (Fin m)) (t : Finset (Fin n)) :
         exact mem_inter.2 ⟨(mem_filter.1 hp).2,
           mem_biUnion.2 ⟨j, hj, mem_image_of_mem _ (mem_univ p)⟩⟩
 
-/-- **Hit count.** If every `j ∈ T` has all but two unique positions in `t`, then
-`2|N(T)| ≤ 7|T| + |t ∩ N(T)|`. -/
-theorem hits_card {T : Finset (Fin m)} {t : Finset (Fin n)}
-    (hT : ∀ j ∈ T, (uniq S T j).card ≤ (uhit S T t j).card + 2) :
-    2 * (nbhdK S T).card ≤ 7 * T.card + (t ∩ nbhdK S T).card := by
+/-- **Hit count.** If every `j ∈ T` has all but `ar − 3` unique positions in `t`, then
+`2|N(T)| ≤ (2ar − 3)|T| + |t ∩ N(T)|`. -/
+theorem hits_card (har : 3 ≤ ar) {T : Finset (Fin m)} {t : Finset (Fin n)}
+    (hT : ∀ j ∈ T, (uniq S T j).card ≤ (uhit S T t j).card + (ar - 3)) :
+    2 * (nbhdK S T).card ≤ (2 * ar - 3) * T.card + (t ∩ nbhdK S T).card := by
   have h1 := uniq_count S T
-  have h2 : ∑ j ∈ T, (uniq S T j).card ≤ ∑ j ∈ T, ((uhit S T t j).card + 2) := sum_le_sum hT
+  have h2 : ∑ j ∈ T, (uniq S T j).card ≤ ∑ j ∈ T, ((uhit S T t j).card + (ar - 3)) :=
+    sum_le_sum hT
   rw [sum_add_distrib, sum_const, smul_eq_mul] at h2
   have h3 := sum_uhit_le S T t
-  omega
+  have e : (2 * ar - 3) * T.card = ar * T.card + T.card * (ar - 3) := by
+    rcases Nat.exists_eq_add_of_le har with ⟨c, rfl⟩
+    simp only [Nat.add_sub_cancel_left]
+    rw [show 2 * (3 + c) - 3 = 3 + 2 * c by omega]; ring
+  rw [e]; omega
 
 /-- The number of hits a connected witness of size `r` needs. -/
 def need (r : ℕ) : ℕ := max 2 ((r + 1) / 2)
 
-theorem nbhdK_singleton (j : Fin m) : (nbhdK S {j}).card = 5 := by
+theorem nbhdK_singleton (j : Fin m) : (nbhdK S {j}).card = ar := by
   classical
   simp [nbhdK, card_image_of_injective _ (S j).injective]
 
-/-- With `Expands`, a set satisfying the hit condition has at least `need |T|` hits. -/
-theorem need_le_hits {s : ℕ} (hexp : Expands S s) {T : Finset (Fin m)} {t : Finset (Fin n)}
-    (hne : T.Nonempty) (hTs : T.card ≤ s)
-    (hT : ∀ j ∈ T, (uniq S T j).card ≤ (uhit S T t j).card + 2) :
+/-- With Lemma G expansion `|N(T)| ≥ (ar − 1 − 1/4)|T|`, a set satisfying the hit condition has
+at least `need |T|` hits. -/
+theorem need_le_hits (har : 3 ≤ ar) {s : ℕ}
+    (hexp : ∀ T : Finset (Fin m), T.card ≤ s → ((ar : ℝ) - 1 - 1 / 4) * T.card ≤ (nbhdK S T).card)
+    {T : Finset (Fin m)} {t : Finset (Fin n)} (hne : T.Nonempty) (hTs : T.card ≤ s)
+    (hT : ∀ j ∈ T, (uniq S T j).card ≤ (uhit S T t j).card + (ar - 3)) :
     need T.card ≤ (t ∩ nbhdK S T).card := by
-  have hc := hits_card S hT
-  have he := hexp T hne.card_pos hTs
-  have e : nbhdK (k := 5) S T = nbhd S T := rfl
-  rw [← e] at he
+  have hc := hits_card S har hT
+  have he : (4 * ar - 5) * T.card ≤ 4 * (nbhdK S T).card := by
+    have h1 := hexp T hTs
+    have h2 : (((4 * ar - 5) * T.card : ℕ) : ℝ) ≤ ((4 * (nbhdK S T).card : ℕ) : ℝ) := by
+      push_cast [show 5 ≤ 4 * ar by omega]
+      linarith
+    exact_mod_cast h2
+  have hpos := hne.card_pos
+  have e1 : (2 * ar - 3) * T.card = 2 * (ar * T.card) - 3 * T.card := by
+    rw [Nat.sub_mul, mul_assoc]
+  have e2 : (4 * ar - 5) * T.card = 4 * (ar * T.card) - 5 * T.card := by
+    rw [Nat.sub_mul, mul_assoc]
+  have e3 : 3 * T.card ≤ ar * T.card := Nat.mul_le_mul_right _ har
+  rw [e1] at hc; rw [e2] at he
+  have k1 : 4 * (ar * T.card) - 5 * T.card ≤ 2 * (2 * (ar * T.card) - 3 * T.card) +
+      2 * (t ∩ nbhdK S T).card := by omega
+  have k2 : T.card ≤ 2 * (t ∩ nbhdK S T).card := by omega
+  have k3 : T.card = 2 → 2 ≤ (t ∩ nbhdK S T).card := by
+    intro h2
+    rw [h2] at hc he
+    omega
   unfold need
   rcases Nat.lt_or_ge 1 T.card with h1 | h1
   · refine max_le ?_ ?_ <;> omega
-  · obtain ⟨j, rfl⟩ : ∃ j, T = {j} := card_eq_one.1 (by have := hne.card_pos; omega)
+  · obtain ⟨j, rfl⟩ : ∃ j, T = {j} := card_eq_one.1 (by omega)
     rw [nbhdK_singleton] at hc
-    simp at hc ⊢
+    simp only [card_singleton, mul_one] at hc ⊢
     omega
 
 end Hits
 
 section Graph
 
-variable (S : WiringK 5 n m)
+variable (S : WiringK ar n m)
 
 /-- Two constraints are adjacent when they are different and share a variable. -/
 def cadj (j j' : Fin m) : Prop := j ≠ j' ∧ ¬ Disjoint (univ.image (S j)) (univ.image (S j'))
@@ -268,8 +296,8 @@ theorem card_walks {Dg : ℕ} (hD : ∀ b, (nbrs S b).card ≤ Dg) :
 
 /-- With variable degree `≤ d₀`, a constraint has at most `5 d₀` neighbours. -/
 theorem card_nbrs_le {d₀ : ℕ}
-    (hdeg : ∀ v, (univ.filter fun q : Fin m × Fin 5 => S q.1 q.2 = v).card ≤ d₀) (b : Fin m) :
-    (nbrs S b).card ≤ 5 * d₀ := by
+    (hdeg : ∀ v, (univ.filter fun q : Fin m × Fin ar => S q.1 q.2 = v).card ≤ d₀) (b : Fin m) :
+    (nbrs S b).card ≤ ar * d₀ := by
   classical
   have hsub : nbrs S b ⊆ (slots S (univ.image (S b))).image Prod.fst := by
     intro j hj
@@ -382,10 +410,12 @@ theorem term_le {ρ q : ℝ} (hρ : 1 ≤ ρ) (hq : 0 ≤ q) (hz : ρ ^ 2 * q �
     _ = 16 * z ^ 2 * (1 / 2) ^ (2 * need r) := by rw [e3]; ring
     _ ≤ 16 * z ^ 2 * (1 / 2) ^ r := by gcongr
 
-variable (P : (Fin 5 → Bool) → Bool) (S : WiringK 5 n m) (y : Fin m → Bool)
+variable (P : (Fin ar → Bool) → Bool) (S : WiringK ar n m) (y : Fin m → Bool)
 
 /-- Bad `k`-sets (nonempty MN support) are covered by walk/hit-set pairs. -/
-theorem bad_subset (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) (k : ℕ) :
+theorem bad_subset (har : 3 ≤ ar) (hP : Stifled2 ar P) {s : ℕ}
+    (hexp : ∀ T : Finset (Fin m), T.card ≤ s → ((ar : ℝ) - 1 - 1 / 4) * T.card ≤ (nbhdK S T).card)
+    (k : ℕ) :
     (powersetCard k univ).filter (fun t => (gFrame P S y).Sup s t ≠ ∅) ⊆
       (Icc 1 s).biUnion fun r => (walks S (2 * r - 2)).biUnion fun L =>
         (powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
@@ -396,14 +426,14 @@ theorem bad_subset (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) (k : ℕ) 
   obtain ⟨j, hj⟩ := nonempty_iff_ne_empty.2 hsup
   obtain ⟨T, ⟨hTs, hc⟩, hjT⟩ := (gFrame P S y).mem_Sup.1 hj
   obtain ⟨T', hsub, hne, hconn, hdisj⟩ := exists_component S ⟨j, hjT⟩
-  have hhit : ∀ j ∈ T', (uniq S T' j).card ≤ (uhit S T' t j).card + 2 := by
+  have hhit : ∀ j ∈ T', (uniq S T' j).card ≤ (uhit S T' t j).card + (ar - 3) := by
     intro i hi
     have e := uniq_component S hsub hdisj hi
-    have := hits_of_contained P S y hP hc (hsub hi)
+    have := hits_of_contained P S y har hP hc (hsub hi)
     simp only [uhit, e] at this ⊢
     exact this
   have hT's : T'.card ≤ s := (card_le_card hsub).trans hTs
-  have hneed := need_le_hits S hexp hne hT's hhit
+  have hneed := need_le_hits S har hexp hne hT's hhit
   obtain ⟨L, hlen, hwalk, hset⟩ := walk_of_conn S hconn
   obtain ⟨H, hHsub, hHcard⟩ := exists_subset_card_eq hneed
   have hr := hne.card_pos
@@ -415,21 +445,23 @@ theorem bad_subset (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) (k : ℕ) 
 
 /-- **Density (union bound).** With at most `Dg ≥ 1` neighbours per constraint, `ρ = 1024 Dg²`
 and `z = ρ² k / n ≤ 1/4`, at most `32 m z² · C(n,k)` sets of size `k` have nonempty MN support. -/
-theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ}
+theorem card_bad_le (har : 3 ≤ ar) (hP : Stifled2 ar P) {s : ℕ}
+    (hexp : ∀ T : Finset (Fin m), T.card ≤ s → ((ar : ℝ) - 1 - 1 / 4) * T.card ≤ (nbhdK S T).card)
+    {Dg : ℕ}
     (hD : ∀ b, (nbrs S b).card ≤ Dg) (hDg : 1 ≤ Dg) (hn : 0 < n) (k : ℕ)
-    (hz : ((1024 * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n) ≤ 1 / 4) :
+    (hz : ((4 ^ ar * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n) ≤ 1 / 4) :
     (((powersetCard k univ).filter (fun t => (gFrame P S y).Sup s t ≠ ∅)).card : ℝ) ≤
-      32 * m * ((((1024 * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2) * n.choose k := by
+      32 * m * ((((4 ^ ar * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2) * n.choose k := by
   classical
-  set ρ : ℝ := ((1024 * Dg ^ 2 : ℕ) : ℝ)
+  set ρ : ℝ := ((4 ^ ar * Dg ^ 2 : ℕ) : ℝ)
   set q : ℝ := (k : ℝ) / n
   set z := ρ ^ 2 * q
   have hρ : 1 ≤ ρ := by
-    have : 1 ≤ 1024 * Dg ^ 2 := by nlinarith
-    show (1 : ℝ) ≤ ((1024 * Dg ^ 2 : ℕ) : ℝ)
+    have : 1 ≤ 4 ^ ar * Dg ^ 2 := Nat.one_le_iff_ne_zero.2 (by positivity)
+    show (1 : ℝ) ≤ ((4 ^ ar * Dg ^ 2 : ℕ) : ℝ)
     exact_mod_cast this
   have hq : 0 ≤ q := by positivity
-  refine (Nat.cast_le.2 (card_le_card (bad_subset P S y hP hexp k))).trans ?_
+  refine (Nat.cast_le.2 (card_le_card (bad_subset P S y har hP hexp k))).trans ?_
   -- the per-`r` bound
   have hr : ∀ r ∈ Icc 1 s, ((((walks S (2 * r - 2)).biUnion fun L =>
       (powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
@@ -440,11 +472,11 @@ theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ
     have hL : ∀ L ∈ walks S (2 * r - 2),
         ((((powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
           (powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℕ) : ℝ) ≤
-          (2 : ℝ) ^ (10 * r) * (n.choose k * q ^ need r) := by
+          (2 : ℝ) ^ (2 * ar * r) * (n.choose k * q ^ need r) := by
       intro L hLw
       refine (Nat.cast_le.2 card_biUnion_le).trans ?_
       push_cast
-      have hNle : (nbhdK S L.toFinset).card ≤ 10 * r := by
+      have hNle : (nbhdK S L.toFinset).card ≤ 2 * ar * r := by
         have hlen : L.length = 2 * r - 1 := by
           -- every walk in `walks ℓ` has `ℓ + 1` vertices
           have : ∀ ℓ, ∀ L ∈ walks S ℓ, L.length = ℓ + 1 := by
@@ -463,12 +495,16 @@ theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ
                 simp only [List.length_cons] at this ⊢
                 omega
           have := this _ L hLw; omega
-        have h1 : (nbhdK S L.toFinset).card ≤ 5 * L.toFinset.card := by
+        have h1 : (nbhdK S L.toFinset).card ≤ ar * L.toFinset.card := by
           refine card_biUnion_le.trans ?_
-          calc ∑ j ∈ L.toFinset, (univ.image (S j)).card ≤ ∑ _j ∈ L.toFinset, 5 :=
+          calc ∑ j ∈ L.toFinset, (univ.image (S j)).card ≤ ∑ _j ∈ L.toFinset, ar :=
                 sum_le_sum fun j _ => card_image_le.trans (by simp)
-            _ = 5 * L.toFinset.card := by rw [sum_const, smul_eq_mul, mul_comm]
+            _ = ar * L.toFinset.card := by rw [sum_const, smul_eq_mul, mul_comm]
         have h2 := List.toFinset_card_le L
+        have h3 : ar * L.toFinset.card ≤ ar * L.length := Nat.mul_le_mul_left _ h2
+        have h4 : ar * L.length ≤ 2 * ar * r :=
+          calc ar * L.length ≤ ar * (2 * r) := Nat.mul_le_mul_left _ (by omega)
+            _ = 2 * ar * r := by ring
         omega
       calc ∑ H ∈ powersetCard (need r) (nbhdK S L.toFinset),
             (((powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℝ)
@@ -478,12 +514,12 @@ theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ
             rwa [(mem_powersetCard.1 hH).2] at this
         _ = ((nbhdK S L.toFinset).card.choose (need r) : ℝ) * (n.choose k * q ^ need r) := by
             rw [sum_const, card_powersetCard, nsmul_eq_mul]
-        _ ≤ (2 : ℝ) ^ (10 * r) * (n.choose k * q ^ need r) := by
+        _ ≤ (2 : ℝ) ^ (2 * ar * r) * (n.choose k * q ^ need r) := by
             gcongr
             calc ((nbhdK S L.toFinset).card.choose (need r) : ℝ)
                 ≤ ((2 ^ (nbhdK S L.toFinset).card : ℕ) : ℝ) := by
                   exact_mod_cast Nat.choose_le_two_pow _ _
-              _ ≤ (2 : ℝ) ^ (10 * r) := by
+              _ ≤ (2 : ℝ) ^ (2 * ar * r) := by
                   push_cast; exact pow_le_pow_right₀ (by norm_num) hNle
     refine (Nat.cast_le.2 card_biUnion_le).trans ?_
     push_cast
@@ -492,19 +528,20 @@ theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ
     have hW : ((walks S (2 * r - 2)).card : ℝ) ≤ m * (Dg : ℝ) ^ (2 * r - 2) := by
       exact_mod_cast card_walks S hD _
     have hT := term_le hρ hq (by simpa using hz) r
-    have hDr : (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r) ≤ ρ ^ r := by
+    have hDr : (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (2 * ar * r) ≤ ρ ^ r := by
       have hDg' : (1 : ℝ) ≤ Dg := by exact_mod_cast hDg
-      calc (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r) ≤ (Dg : ℝ) ^ (2 * r) * 2 ^ (10 * r) := by
+      calc (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (2 * ar * r) ≤ (Dg : ℝ) ^ (2 * r) * 2 ^ (2 * ar * r) := by
             gcongr
             · omega
         _ = ρ ^ r := by
             simp only [ρ]; push_cast
-            rw [mul_pow, pow_mul, pow_mul]; norm_num; ring
+            rw [mul_pow, ← pow_mul, ← pow_mul, show (4 : ℝ) = 2 ^ 2 by norm_num, ← pow_mul]
+            ring_nf
     have hC : (0 : ℝ) ≤ n.choose k := by positivity
-    calc ((walks S (2 * r - 2)).card : ℝ) * (2 ^ (10 * r) * (n.choose k * q ^ need r))
-        ≤ m * (Dg : ℝ) ^ (2 * r - 2) * (2 ^ (10 * r) * (n.choose k * q ^ need r)) := by
+    calc ((walks S (2 * r - 2)).card : ℝ) * (2 ^ (2 * ar * r) * (n.choose k * q ^ need r))
+        ≤ m * (Dg : ℝ) ^ (2 * r - 2) * (2 ^ (2 * ar * r) * (n.choose k * q ^ need r)) := by
           gcongr
-      _ = m * ((Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r)) * q ^ need r * n.choose k := by ring
+      _ = m * ((Dg : ℝ) ^ (2 * r - 2) * 2 ^ (2 * ar * r)) * q ^ need r * n.choose k := by ring
       _ ≤ m * ρ ^ r * q ^ need r * n.choose k := by gcongr
       _ = m * (ρ ^ r * q ^ need r) * n.choose k := by ring
       _ ≤ m * (16 * z ^ 2 * (1 / 2) ^ r) * n.choose k := by gcongr
