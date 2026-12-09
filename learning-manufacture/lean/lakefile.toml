@@ -1,6 +1,6 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "LawReduce", "LawCapped", "LawBands", "LawPreload", "LawGadget", "LawHub", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -166,6 +166,27 @@ name = "LawGadget"
 
 [[lean_lib]]
 name = "LawHub"
+
+[[lean_lib]]
+name = "BraunPort"
+
+[[lean_lib]]
+name = "BraunSep"
+
+[[lean_lib]]
+name = "BraunGlue"
+
+[[lean_lib]]
+name = "BraunResLin"
+
+[[lean_lib]]
+name = "BraunDensity"
+
+[[lean_lib]]
+name = "BraunMain"
+
+[[lean_lib]]
+name = "BraunMajXor"
 
 [[lean_lib]]
 name = "StrongClique"
