@@ -117,6 +117,7 @@ The median solver time reaches the 60 s limit in the middle band of every datase
 | Average-case hardness = existence of one-way functions | both directions, explicit maps | | |
 | Recovering a history = inverting Goldreich's function | idealised network and native-cell gadget (`GoldKey.lean`, `NativeGadget.lean`) | | |
 | The native cell realises the discrete system (bridges M1–M5) | ±0.3 % box; M5 for lives of the honest shape, from a decidable timing certificate | bridges hold to ±7.76 % in simulation | Lean certificates for wide boxes; lives outside the honest shape |
+| An interface admits only honest-shape histories: every presentation of lines ends at `post(f(x))` or fails the public check | discrete model, atomic cells (`iface_post_or_fail`, `iface_keys_iff_preimage`, `NativeInterface.lean`) | | an interface built from native cells; its timed version |
 | Lower bounds for certificates of non-forgeability | resolution exp(Ω(n)); tree-like Res(⊕) 2^Ω(n); polynomial calculus degree Ω(n); general Res(⊕) assuming Pang's relation | parity-aware solvers exponential on MAJ5∘XOR₃ | Pang's relation in Lean |
 
 The adversary model for the physical cell (full read, limited read, curriculum lessons only, arbitrary lessons, physical control), the native bridges and the tolerance boxes are detailed in [`RESULTS.md`](learning-manufacture/RESULTS.md), [`lean-native/`](learning-manufacture/lean-native/README.md) and [`PAPER.md`](PAPER.md). `PAPER.md` covers this section; the results of sections 2–5 are written up in `RESULTS.md`.

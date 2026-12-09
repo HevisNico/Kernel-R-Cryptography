@@ -612,7 +612,7 @@ Both Lean trees are mapped in `lean_map.md`. The cryptographic Lean (`OrderGoldr
 
 **Missing bridges.**
 - **M1–M5** are listed in `physical_dichotomy_lean_vision.md`. M1, the native batch lesson, comes first.
-- **M6, interface confinement.** The key theorems cover curriculum histories in the right phase order. On the raw Goldreich gadget, simple single-line lessons reach `post y` for many y, including y outside the image of f: 230 of 256 cases at n = 6–9 (`forge_raw_gadget.py`). The Lean theorems remain correct. "Unforgeable" holds only behind the companion interface, which is checked by exhaustive search for n ≤ 5 and has no Lean proof.
+- **M6, interface confinement.** The key theorems cover curriculum histories in the right phase order. On the raw Goldreich gadget, simple single-line lessons reach `post y` for many y, including y outside the image of f: 230 of 256 cases at n = 6–9 (`forge_raw_gadget.py`). The Lean theorems remain correct. "Unforgeable" holds only behind an interface. For the native gadget an interface is now proved in the discrete model, for every n and m (`NativeInterface.lean`, see "Interface built from the learning law"); its native and timed versions are open.
 - **M7, leakage:** firing latency, and the energy reserve's slow relaxation.
 
 **Anchor-trapdoor public-key encryption: killed.** Anchors were only 4.5–10 % of the kept packing, and peeling from them recovered nothing more (`anchor_test.py`).
@@ -1380,7 +1380,15 @@ The trusted arbiter is removed in the atomic model.
 
 These must exclude partial doses. This has not been simulated.
 
+**In Lean, for the native gadget (discrete model, every n and m).** `NativeHonest.lean` and `NativeInterface.lean` carry the design over to the native gadget of M3 (lessons `pair i v`, E, R, F) and prove it.
+- **The honest shape.** `AdmissibleH` = `Admissible` with each pair at most twice and E, R, F at most once. The key equivalence holds on it in both directions (`keysH_iff_preimage`, `keyH_iff_sat`), and on every admissible history a final of the form `post y` has y = f(xOf h), with or without R and F (`admissible_post`).
+- **The front end** (`ifront`, 7n + 13 cells, cap 1). One external line per lesson; capped OR drivers for the gadget lines; a θ = 2 detector over all lines with ports preset at 1; two-stage presentation counters per pair and one counter per E, R, F, whose firing (third presentation of a pair, second of E, R or F) feeds a garble OR; an E gate (θ = n + 1) armed by the second presentation of each pair; R and F gates armed by an E that passed. Every gadget cell gets one garble port preset at 1 (`Net.front`, `NetFront.lean`).
+- **What is proved.** One lesson of the composite, with any set of lines, is a step of an explicit abstract machine (`iface_step`); a lesson with two or more lines writes nothing anywhere (`iface_step_multi`). The curriculum lessons that reach the gadget always form an admissible history of the honest shape (`effective_admissibleH`), and every such history, presented line by line, passes unchanged (`effective_iff`). Hence every history of line presentations ends with the gadget at `post(f(x))`, the final state of the honest key of x, or not of the form `post y` for any y (`iface_post_or_fail`), where x is the letter of the first single-line presentation of each pair (`xI_eq_first`). The key equivalence and the CSP form of forging hold through the interface (`iface_keys_iff_preimage`, `iface_forge_iff_sat`); after an honest key the whole state, front end included, depends on x only through f(x) (`iface_honest`).
+- **Differences from `iface.py`.** E before the pairs are complete is not merely detectable: it consumes the single E and the device never passes the public check. R and F before an effective E are consumed the same way. No tamper latch is needed.
+- **Not native.** With thresholds at most 1, firing is an OR of the presented lines (`Net.fires_union`), so no native network detects two lines at once (`Net.no_pair_detector`). The detector (θ = 2), the E gate (θ = n + 1) and the fan-in 4 of garbled gadget cells are outside the native fragment. The native and timed interfaces are open.
+
 ## Open
+- **A native, timed interface:** the discrete interface is proved; its detector and E gate are not native cells, and no timed version is built.
 - **The timed native cell:** partial doses must be excluded. Otherwise the inverse problem becomes a linear programme.
 - **Scale:** n ≥ 1,500; algebraic attacks.
 - **The seal:** write-integrity is a hardware assumption. A substrate where the state is reachable only through history would remove this assumption.

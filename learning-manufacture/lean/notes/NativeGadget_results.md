@@ -2,7 +2,7 @@
 
 **Status: proved.** Nothing is left as a `sorry`. Every module builds with `warningAsError = true`, and `lake build` runs `Audit.lean`'s `#audit_project`. The audit now covers the three new modules. Every declaration of every audited module depends only on `propext`, `Classical.choice` and `Quot.sound`. What is still open is recorded as two named `Prop`s in `NativeGadgetScaffold.lean`: `M2CellMatch` and `M4Coincidence`. The theorems there take them as explicit hypotheses. **Note:** `M2CellMatch` as stated quantifies over every reachable state, including non-admissible orders, and is false for native cells (e^dose < 2), so `native_keys_iff_preimage` here is vacuous for them. The follow-up proves the restricted form `M2CellMatchOn … AdmPair` along admissible histories.
 
-**Build.** `lake build` in `learning-manufacture/lean` compiles every module with warnings as errors and runs the audit: 2811 declarations, only `propext`, `Classical.choice` and `Quot.sound`. The audit step takes about 11 minutes and about 7 GB of memory.
+**Build.** `lake build` in `learning-manufacture/lean` compiles every module with warnings as errors and runs the audit: 4978 declarations, only `propext`, `Classical.choice` and `Quot.sound`. The audit step takes about 11 minutes and about 7 GB of memory.
 
 | File | Content |
 |---|---|
@@ -147,3 +147,13 @@ The widest tolerance box found in simulation was checked at depth 4, so the tree
 - **M2 refinement**: restate `NetMatch` on an invariant set of (state, lesson) pairs, then check the `D` and `O` score windows above for the device box. This is a small change to M2: its agreement lemmas already take an invariant.
 - **Formal table of occurring pulsed sets**: section 4's table is derived by hand from the run analysis; it is not a Lean theorem.
 - **Not proved here**: polynomial-time statements about the maps. They are evidently linear: `honest` has length `2n+3` and `xOf` is one pass.
+
+## The honest shape and the interface (discrete model)
+
+| File | Content |
+|---|---|
+| `NativeHonest.lean` | `HonestShape`, `AdmissibleH` (prefix-closed, contains every honest key); `keysH_iff_preimage`, `keyH_iff_sat`, `keyH_iff_key`; `native_keysH_iff_preimage` (under the scaffold's M2/M4 hypotheses, with the same caveat on `M2CellMatch` as above); `admissible_post`: on every admissible history, complete or not, a final `post y` has `y = f (xOf h)`. |
+| `NetFront.lean` | `Net.front`: a network behind a front end, each back-end line driven by a front-end cell and each back-end cell given a garble port. The front end runs alone (`front_step_fr`); with the garble silent the back end runs on the driven lines (`front_step_gd`); with it firing nothing of the back end is written (`front_step_gd_garble`). `step_empty`. `fires_union` and `no_pair_detector`: with thresholds at most 1, firing is an OR of the presented lines. |
+| `NativeInterface.lean` | The front end `ifront` (7n + 13 cells, cap 1) and the composite `iface P S`. `iface_step` (one lesson = an abstract machine step), `iface_step_multi` (two or more lines write nothing), `iface_run`, `effective_admissibleH`, `effective_iff` (the interface accepts exactly `AdmissibleH`), `xI_eq_first`, **`iface_post_or_fail`**, `iface_check`, `iface_honest`, `iface_keys_iff_preimage`, `iface_forge_iff_sat`. |
+
+**Scope.** These are statements about the discrete model `Net`. The detector (θ = 2) and the E gate (θ = n + 1) are not native cells, and the garble port raises the fan-in of gadget cells to four, so the composite is outside `NativeCells`. A native interface cannot detect two lines at once by firing (`no_pair_detector`). The native and timed interfaces are not built.
