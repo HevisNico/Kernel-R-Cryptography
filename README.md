@@ -24,7 +24,7 @@ Each half has known relatives: order independence in abelian networks, Goldreich
 | On average, forging is exactly as hard as inverting a one-way function | both directions | | the existence of one-way functions |
 | Certificates that no history exists are large | resolution, tree-like Res(⊕), polynomial calculus | parity-aware solvers | general Res(⊕) without Pang's relation |
 | Perceptron and hinge SGD are guarded learners; exact audits without an example are NP-complete | minibatches, bias, Pegasos | three text datasets: three regimes, edge near one feature per update | smooth losses, deep networks |
-| A zero port proves a lesson was never written | every threshold | 20,000 random lives | learners whose weights can decrease |
+| A zero port proves a lesson was never written, and is the only proof from those reads | every threshold; signed SGD and perceptron on split counters | 20,000 random lives | a test on the weights themselves (unsound) |
 | kernel-R's native cell realises the discrete system | ±0.3 % box; honest-shape lives | ±7.76 % in simulation | wide boxes in Lean; a native interface |
 
 Every claim, with its Lean names: [detailed overview](learning-manufacture/OVERVIEW.md).
