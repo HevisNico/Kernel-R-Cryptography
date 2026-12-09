@@ -173,4 +173,94 @@ theorem resLin_affineDAG {Ax : Set (Clause (Fin n))} {l : List (LinClause n)} (h
     refine ⟨⟨i, by rw [← hlen]; exact hi⟩, ?_⟩
     simp only [he, linCl_empty]
 
+/-! ## L1: the clause axioms of the canonical CNF are frame-local -/
+
+theorem ofZ_bval (b : Bool) : ofZ (bval (ZMod 2) b) = b := by
+  cases b <;> decide
+
+theorem mem_vars_smul_X {c : ZMod 2} {i u : Fin n}
+    (h : u ∈ (c • X i : MvPolynomial (Fin n) (ZMod 2)).vars) : u = i ∧ c ≠ 0 := by
+  rcases zmod2_cases c with rfl | rfl
+  · rw [zero_smul, vars_0] at h; exact absurd h (Finset.notMem_empty _)
+  · rw [one_smul, vars_X] at h; exact ⟨mem_singleton.1 h, one_ne_zero⟩
+
+/-- The variables of the polynomial of an affine map lie in its linear support. -/
+theorem vars_finiteAffinePolynomial (g : (Fin n → ZMod 2) →ᵃ[ZMod 2] ZMod 2) (v : Fin n)
+    (hg : ∀ i, i ≠ v → g.linear (Pi.single i 1) = 0) :
+    (MathResearch.finiteAffinePolynomial g).vars ⊆ {v} := by
+  classical
+  intro u hu
+  simp only [MathResearch.finiteAffinePolynomial, LinearMap.coe_mk, AddHom.coe_mk] at hu
+  have h1 := vars_add_subset _ _ hu
+  rw [vars_C, Finset.empty_union] at h1
+  obtain ⟨i, -, hi⟩ := Finset.mem_biUnion.1 (vars_sum_subset _ _ h1)
+  obtain ⟨rfl, hc⟩ := mem_vars_smul_X hi
+  by_cases hiv : u = v
+  · exact mem_singleton.2 hiv
+  · exfalso; apply hc
+    convert hg u hiv using 2
+    funext j
+    by_cases h : u = j
+    · subst h; simp
+    · simp [h, Ne.symm h]
+
+/-- The literal `x v = b` has polynomial in the variable `v` only. -/
+theorem vars_litMap_single (v : Fin n) (c : ZMod 2) :
+    (MathResearch.finiteAffinePolynomial (litMap (Pi.single v 1, c))).vars ⊆ {v} := by
+  refine vars_finiteAffinePolynomial _ v fun i hi => ?_
+  rw [litMap_linear]
+  simp [Pi.single_apply, hi]
+
+variable {m : ℕ}
+
+/-- The clause of `canonCNFk` for constraint `j` and forbidden pattern `z`. -/
+def canonClause {k : ℕ} (S : WiringK k n m) (j : Fin m) (z : Fin k → Bool) : Clause (Fin n) :=
+  univ.image fun p => (S j p, !z p)
+
+/-- The index type of the canonical CNF: pairs `(j, z)` with `P z ≠ y j`. -/
+abbrev CanonIdx {k : ℕ} (P : (Fin k → Bool) → Bool) (y : Fin m → Bool) :=
+  {q : Fin m × (Fin k → Bool) // P q.2 ≠ y q.1}
+
+/-- The canonical clauses as Braun's parity clauses. -/
+noncomputable def canonA {k : ℕ} (P : (Fin k → Bool) → Bool) (S : WiringK k n m)
+    (y : Fin m → Bool) (q : CanonIdx P y) : FiniteParityClause (Fin n) :=
+  linCl (toLin (canonClause S q.1.1 q.1.2))
+
+theorem canonA_card {k : ℕ} (P : (Fin k → Bool) → Bool) (S : WiringK k n m) (y : Fin m → Bool)
+    (q : CanonIdx P y) : (canonA P S y q).card ≤ k := by
+  classical
+  simp only [canonA, linCl, toLin, canonClause]
+  refine card_image_le.trans (card_image_le.trans (card_image_le.trans ?_))
+  simp
+
+/-- **L1.** The clause polynomials of the canonical clauses are frame-local axioms of
+Lemma G's frame. -/
+theorem canon_hAx {k : ℕ} (P : (Fin k → Bool) → Bool) (S : WiringK k n m) (y : Fin m → Bool) :
+    ∀ f ∈ Set.range (fun q => clauseFalsityPolynomial (canonA P S y q)), ∃ j,
+      f.vars ⊆ (gFrame P S y).vars j ∧
+      ∀ α, (gFrame P S y).con j α → MvPolynomial.eval (fun v => bval (ZMod 2) (α v)) f = 0 := by
+  classical
+  rintro _ ⟨⟨⟨j, z⟩, hz⟩, rfl⟩
+  refine ⟨j, ?_, fun α hα => ?_⟩
+  · simp only [clauseFalsityPolynomial]
+    refine (vars_prod _).trans fun u hu => ?_
+    obtain ⟨g, hg, hu⟩ := mem_biUnion.1 hu
+    have hu' : u ∈ (MathResearch.finiteAffinePolynomial g).vars := by
+      have := vars_sub_subset (p := (1 : MvPolynomial (Fin n) (ZMod 2)))
+        (q := MathResearch.finiteAffinePolynomial g) hu
+      rwa [vars_one, Finset.empty_union] at this
+    simp only [canonA, linCl, toLin, canonClause, mem_image] at hg
+    obtain ⟨_, ⟨⟨_, ⟨p, -, rfl⟩, rfl⟩, rfl⟩⟩ := hg
+    have := vars_litMap_single (S j p) _ hu'
+    rw [mem_singleton.1 this]
+    exact mem_image_of_mem _ (mem_univ p)
+  · rw [clauseFalsityPolynomial_eval_eq_zero_iff, canonA, linCl_holds]
+    simp only [ofZ_bval]
+    rw [toLin_sat]
+    have hne : (fun p => α (S j p)) ≠ z := fun e => hz (e ▸ hα)
+    obtain ⟨p, hp⟩ := Function.ne_iff.1 hne
+    refine ⟨(S j p, !z p), mem_image.2 ⟨p, mem_univ _, rfl⟩, ?_⟩
+    simp only
+    cases h : α (S j p) <;> cases h' : z p <;> simp_all
+
 end PCLower
