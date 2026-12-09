@@ -263,4 +263,35 @@ theorem canon_hAx {k : ℕ} (P : (Fin k → Bool) → Bool) (S : WiringK k n m) 
     simp only
     cases h : α (S j p) <;> cases h' : z p <;> simp_all
 
+/-! ## The composed bound for the canonical CNF -/
+
+/-- **Braun's criterion for the canonical CNF.** On a wiring with Lemma G expansion
+(`|N(T)| ≥ (4 − 1/4)|T|` for `|T| ≤ s`) and the MN occurrence conditions at degree
+`B = k(max(2h+5, 4h+1)+1)`, every family `Good` of variable sets of size `≤ k` with empty MN
+support bounds every Res(⊕) refutation of the canonical CNF:
+`#Good ≤ (3·size + #clauses)·C(n − (h(k+1)+1) + k, k)`. -/
+theorem resLin_good_bound {P : (Fin 5 → Bool) → Bool} (hP : Stifled2 5 P) (S : WiringK 5 n m)
+    (y : Fin m → Bool) [Nonempty (CanonIdx P y)] [Nonempty (Fin n)] {s : ℕ} (hs : 2 ≤ s)
+    (hexp : ∀ T : Finset (Fin m), T.card ≤ s →
+      ((5 : ℕ) - 1 - 1 / 4 : ℝ) * T.card ≤ (nbhdK S T).card)
+    (h k : ℕ) (hh : 1 ≤ h) (hk : 1 ≤ k)
+    (hD : ∀ X : Finset (Fin n), X.card ≤ k * (max (2 * h + 5) (4 * h + 1) + 1) →
+      2 * (((gFrame P S y).nb X).card : ℝ) ≤ (1 - 2 * (1 / 4)) / 3 * s)
+    (hvars : ∀ j, 2 * (((gFrame P S y).nb ((gFrame P S y).vars j)).card : ℝ) ≤
+      (1 - 2 * (1 / 4)) / 3 * s)
+    (Good : Finset (Finset (Fin n))) (hGk : ∀ t ∈ Good, t.card ≤ k)
+    (hGs : ∀ t ∈ Good, (gFrame P S y).Sup s t = ∅)
+    {l : List (LinClause n)} (hl : ResLin (canonCNFk P S y) l) (hbot : (∅ : LinClause n) ∈ l) :
+    Good.card ≤ (3 * l.length + Fintype.card (CanonIdx P y)) *
+      (n - (h * (k + 1) + 1) + k).choose k := by
+  obtain ⟨C, ⟨dag⟩, finish, hfin⟩ := resLin_affineDAG hl hbot
+  have key := braun_mn_bound (gFrame P S y) (δ := (1 - 2 * (1 / 4)) / 3) (by norm_num) hs
+    (fun T hT => bd_card_ge P S y (by norm_num) hP T (hexp T hT)) h k 5 hh hk hD hvars
+    _ (canon_hAx P S y) (dagInit (canonCNFk P S y)) C dag finish hfin (canonA P S y)
+    (canonA_card P S y) ?_ (fun q => ⟨q, rfl⟩) Good hGk hGs
+  · simpa using key
+  · rintro D (⟨Cl, ⟨j, z, hz, rfl⟩, rfl⟩ | htaut)
+    · exact ⟨⟨(j, z), hz⟩, fun x hx => hx⟩
+    · exact ⟨Classical.arbitrary _, fun x _ => htaut x⟩
+
 end PCLower
