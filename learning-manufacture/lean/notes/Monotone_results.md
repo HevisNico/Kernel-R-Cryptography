@@ -1,6 +1,6 @@
 # B2: an unconditional monotone circuit lower bound for inverter-free guarded networks
 
-**Status: proved.** Nothing is left as a `sorry` and no hypothesis is left open. The four modules `MonoSwitch.lean`, `MonoClique.lean`, `MonoNet.lean` and `MonoPoly.lean` build with `warningAsError = true` and are covered by `Audit.lean`'s `#audit_project` (6943 declarations in all; `MonoPoly.lean` adds 76; only `propext`, `Classical.choice`, `Quot.sound`).
+**Status: proved.** Nothing is left as a `sorry` and no hypothesis is left open. The four modules `MonoSwitch.lean`, `MonoClique.lean`, `MonoNet.lean` and `MonoPoly.lean` build with `warningAsError = true` and are covered by `Audit.lean`'s `#audit_project` (7577 declarations in all; `MonoPoly.lean` adds 76; only `propext`, `Classical.choice`, `Quot.sound`).
 
 **Exponential bound (`MonoPoly.lean`).** The same switching-lemma method, unchanged, gives an exponential bound once the clique is replaced by Andreev's polynomial function: inverter-free guarded networks computing it need `2^Ω(N^(1/4) / √(log N))` cells (§5). The bound itself is classical (Andreev 1985, Alon–Boppana 1987); what is new is the machine-checked proof without the sunflower lemma and its transfer to kernel-R networks.
 
