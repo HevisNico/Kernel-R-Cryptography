@@ -957,7 +957,7 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 
 ## Real data: exact deniability for hinge-loss SGD on three text datasets (checked, `sgd-forgery/sms/`)
 
-**Question.** The SGD theorems are worst case. On a real dataset, can a training example be denied exactly: could the final weights of hinge-loss SGD have been obtained without it?
+**Question.** The SGD theorems are worst case. On a real dataset, can a training example be denied exactly after training: could the final weights of hinge-loss SGD have been obtained without it? (A forger who plans the run before training is measured in the section "Audit threat model" below.)
 
 **Setting.**
 - 5,171 distinct SMS messages (653 spam), binary bag of words restricted to the k most frequent words.
@@ -967,7 +967,7 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 
 **Results.**
 
-| words | deniable | undeniable | undecided | median solver time |
+| words | deniable | undeniable (0/1 test) | undecided | median solver time |
 |---|---|---|---|---|
 | 30, 50 | 20, 20 | 0, 0 | 0, 0 | 0.1–0.2 s |
 | 100, 200 | 15, 11 | 0, 0 | 5, 9 | 0.2 s |
@@ -976,14 +976,14 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 | 1,000 | 1 | 7 | 12 | ≥ 60 s |
 | 2,000, 3,000, all 8,745 | 0, 2, 0 | 20, 18, 20 | 0 | 0.06–0.08 s |
 
-- **Three regimes.** With few words, every sampled example is deniable, with a certified forgery. With many words, every non-trivial example is undeniable: rare words make each contribution unique, and a counting bound or an infeasible count condition proves it. In between, most cases are undecided.
+- **Three regimes.** With few words, every sampled example is deniable, with a certified forgery. With many words, every non-trivial example is undeniable by the 0/1 test: rare words make each contribution unique, and a counting bound or an infeasible count condition proves that no one-epoch forgery exists. In between, most cases are undecided.
 - **The cost peaks between the regimes,** as for the natural keys.
 - **At a fixed ratio of words to messages (10 %),** the median time on the count condition grows from 0.03 s (1,000 messages) to 5 s (2,000) to the 60 s limit (3,000 and 4,000). With 1,200 s, two of four 3,000-message cases were solved, in 525 s and 592 s, and two were not.
 - **Cross-checks with CaDiCaL.** 5 of 5 undeniable verdicts at 2,000 words were confirmed; at 1,000 words, 2 of 5 (3 unknown after 300 s). All undecided cases tried stayed unknown after 300 s.
 
 **Robustness** (three datasets, three seeds; `sgd-forgery/sms/results.md`). The YouTube Spam Collection (1,760 comments) and the Sentiment Labelled Sentences (2,983 sentences) give the same three regimes, with 15 examples per run:
 
-| dataset | small vocabulary: deniable | middle band: undecided | full vocabulary: undeniable |
+| dataset | small vocabulary: deniable | middle band: undecided | full vocabulary: undeniable (0/1 test) |
 |---|---|---|---|
 | SMS (5,171) | 50 of 50 (50 words) | 41 of 50 (500 words) | 50 of 50 |
 | YouTube (1,760) | 44 of 45 (20 words) | 31 of 45 (300 words) | 41 of 45 |
@@ -991,9 +991,14 @@ The factor 1 − 1/t is the weight decay of the regulariser.
 
 In every dataset the median solver time reaches the 60 s limit in the undecided band, against 0.02–0.2 s at both ends.
 
-**Reading.** On real text data, exact forgery of an SGD training history is either certifiably impossible (rich features), certifiably possible (poor features), or, in a band in between, beyond exact solvers, for both the forger and the auditor, within the limits tested. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness.
+**Soundness of "undeniable"** (`sgd-forgery/sms/results.md`, section "Soundness of the undeniable verdicts"; scripts in `sgd-forgery/protocol/`). The 0/1 count condition is a valid certificate of undeniability only when each example updates at most once: one epoch over a fixed order (Lean `single_pass_nodup`, `committed_forgery_subset`). Under the any-sequence notion with labels ±1 it is not: a negative-label update lowers margins and the same example can update again.
+- Counterexample (n = 14, s = 3, k = 10, seed 2, writer 3): no subset of the other 13 examples sums to V, and the sequence (6, 7, 11, 7) without e updates at every presentation and ends at V.
+- At n = 18 (exhaustive, counts ≤ 2), 27 of 228 writers with an infeasible 0/1 condition are any-sequence deniable. At n = 300, k = 200, 6 of 12 such writers are no longer refuted with counts up to 3 (undecided at 10 s).
+- The undeniable verdicts above (U0, U1) therefore certify that no one-epoch forgery exists; for the any-sequence notion they are the outcome of the 0/1 test, pending a recheck of the integer system {c ∈ ℕⁿ : c_e = 0, Σ cᵢuᵢ = V} with Farkas certificates. No number is changed.
 
-**Limits.** 15–20 examples per point. The deniable cases are certified in the any-sequence sense only. Ordering is heuristic. No bias, no regularisation, one epoch.
+**Reading.** On real text data, exact forgery of an SGD training history after the fact is either certifiably impossible in one epoch (rich features), certifiably possible (poor features), or, in a band in between, beyond exact solvers, for both the forger and the audit, within the limits tested. This holds across three datasets and three seeds. Undecided verdicts are solver failures within the limits given, not proofs of hardness. None of this covers a forger who chooses the run before training.
+
+**Limits.** 15–20 examples per point. The deniable cases are certified in the any-sequence sense only, the undeniable ones in the one-epoch sense only. Ordering is heuristic. No bias, no regularisation, one epoch.
 
 ## A critical density for exact audits: features per update (checked, `sgd-forgery/sms/`, section "A critical density")
 
@@ -1007,7 +1012,7 @@ In every dataset the median solver time reaches the 60 s limit in the undecided 
 - **Hardness concentrates at the edge and grows with n.** For s = 3, the median solver time at the edge goes from 0.28 s (n = 150) to 20 s (300) and to the 60 s limit (600). For s = 5 the undecided band widens until, at n = 600, it covers k/n from 0.15 to 0.5 (96 of 96 writers). Certified infeasibility always starts at k/n = 0.7.
 - **The real datasets fit the frame.** The count condition is always feasible up to k/u ≈ 1.15, undecided cases concentrate at k/u ≈ 0.6–1.2, and infeasibility dominates from k/u ≈ 2. The edge sits at k/u ≈ 1.6–1.9, against ≈ 1–1.3 on synthetic data.
 
-**Reading.** Exact audits of hinge-SGD training have a critical density near one feature per update. Below it, forgeries exist; above it (from k/u ≈ 2), their absence is certified quickly; around it, exact solvers fail for both sides, increasingly so as data grow. The location is predicted by a first-moment count.
+**Reading.** Exact audits of hinge-SGD training have a critical density near one feature per update. Below it, forgeries exist; above it (from k/u ≈ 2), the absence of one-epoch forgeries is certified quickly; around it, exact solvers fail for both sides, increasingly so as data grow. The location is predicted by a first-moment count.
 
 **Limits.** The first moment predicts existence, not hardness, and ignores the order constraint. Sizes are small. Lattice reduction is tested in the next section.
 
@@ -1023,7 +1028,7 @@ In every dataset the median solver time reaches the 60 s limit in the undecided 
 - the lattice found 5 forgeries, all on instances the integer program had also solved;
 - on the 58 instances the integer program left undecided, LLL, BKZ-10 and BKZ-20 found nothing (0 of 58).
 
-**Reading.** The hard band resists the three attack families tried: integer programming, SAT and lattice reduction. Each of them works outside the band. Not tried yet: larger BKZ blocks, representation techniques (Howgrave-Graham–Joux, Becker–Coron–Joux), generalised birthday attacks.
+**Reading.** For a forger who acts after training, the hard band resists the three attack families tried: integer programming, SAT and lattice reduction. Each of them works outside the band. Not tried yet: larger BKZ blocks, representation techniques (Howgrave-Graham–Joux, Becker–Coron–Joux), generalised birthday attacks.
 
 ## Forging a training run yields a short vector of the update lattice: SIS (Lean, `lean/ForgerySIS.lean`; checked, `dichotomy/order-collapse/check_sis.py`)
 
@@ -1064,7 +1069,7 @@ In every dataset the median solver time reaches the 60 s limit in the undecided 
 **Reading.**
 - The reduction stands: every forgery is a short vector of L(A).
 - The argument "forging real training is as hard as lattice problems" is dropped.
-- This does not show that forging is easy: a short vector of L(A) is a forgery only if it splits into two admissible update-count vectors, and that direction is not proved. The measured hard band of `sgd-forgery/sms/` is a direct test of forgery and is unaffected.
+- This does not show that forging is easy: a short vector of L(A) is a forgery only if it splits into two admissible update-count vectors, and that direction is not proved. The measured hard band of `sgd-forgery/sms/` is a direct test of after-the-fact forgery and is unaffected. For a forger who plans the run, short {−1, 0, 1} vectors found by LLL and BKZ-20 do split into forgeries on synthetic data (section "Audit threat model").
 
 **Limits.** Two small datasets, one network and one checkpoint, random subsets of k parameters, one global fixed-point scale per source, BKZ up to block size 20.
 
@@ -1086,8 +1091,8 @@ Every cheat found is verified by exact simulation.
 | | count |
 |---|---|
 | writers | 1,728 |
-| signed weights: undeniable (U0, U1) | 666 |
-| counters: exact forgery certified impossible (integer program infeasible) | **1,119** |
+| signed weights: undeniable by the 0/1 test (U0, U1) | 666 |
+| counters: exact forgery certified impossible (0/1 integer program infeasible) | **1,119** |
 | of the 644 writers undecided for the signed weights, now certified | 417 |
 | certified writers, second door: cheat found (either search) | **62 (5.5 %)** |
 | certified writers, second door: impossible by counting | 573 |
@@ -1148,6 +1153,25 @@ Every cheat found is verified by exact simulation.
 - The check concerns the body in hand.
 - Scope: the check rests on records that never decrease. It holds for guarded learners and for the perceptron on positive examples. For hinge SGD and the perceptron with negative examples it holds on the split counters (P, N), not on the weights w = η(P − N), which can fall back to 0 after updates (`hinge_weight_zero_unsound`). Irreversibility is a property of the stored representation, not of the learning rule.
 - Novelty: "an intact fuse proves no write" is known in hardware, and backdoor- or canary-based verification of unlearning (Sommer et al., PETS 2022) is known in machine learning, with probabilistic guarantees. The exact, proved check for guarded learners was not found in the sources searched.
+
+## Audit threat model: planned forgeries, committed and public random orders, and a protocol (checked, `sgd-forgery/protocol/`)
+
+**Question.** The hardness results above concern a forger who acts after training (a second preimage). A forger who plans the run before training looks for a collision. What does an exact audit of hinge SGD guarantee against such a forger, depending on who fixes the order of presentation?
+
+**Setting.** Synthetic model of `sgd-forgery/sms/` (n examples, s = 5 binary features out of k, random linear teacher), hinge SGD, learning rate 1, batch size 1. n = 300, k = 45, 60, 75, 105 (k/u ≈ 0.55–0.91), seeds 1–3; the random-order runs add n = 50 to 1,200. Threat models: after the fact or planned; in model B the data are given, in model A the forger may add teacher-consistent rows; the order is free, committed by the trainer, or drawn from public randomness after the data are committed; histories are any-sequence or single-epoch. Every forgery is checked by exact replay; 385 committed-order certificates and every Monte Carlo dump were re-verified independently.
+
+**Results.**
+- **Free order.** A {−1, 0, 1} kernel vector z through e (LLL or BKZ-20 on the update matrix) whose halves can each be ordered so that every member updates gives two runs, a full epoch with e and a sequence without e, ending at the same weights for every continuation. Planted forgeries: 131 of 300 examples (k = 45, LLL), 198 of 300 (k = 60, BKZ-20), 105, 0 and 2 of 300 (k = 75, three seeds); with sums of two reduced vectors, up to 273 of 300 at k = 60. On the k = 75, seed 1 instance the after-the-fact count condition is undecided for 4 of 4 writers. These forgeries use repetitions (104 of the 105 at k = 75 make an example update twice). Steering a common prefix, which lowers an order-free energy bound linear in the starting weights, raises the deniable examples at k = 75 to 154, 137 and 133 of 300.
+- **Trainer-committed order.** Model A: three crafted rows give a committed forgery for 300 of 300 targets on all 12 instances. Model B: genuine forgeries remain, as lower bounds: 0–16 of the covered examples per instance at default effort, 0–50 of 60 sampled at high effort, 27–67 of 300 with steering.
+- **Public random order, one draw.** Model B: 2 forgeries in 1.08 × 10⁸ draws in which e updates at n = 300; at k = n/5 the rate per updating draw is 3.2 × 10⁻³ (n = 50), 3.1 × 10⁻⁵ (100), 6.7 × 10⁻⁶ (150), then 0 at n = 300, 600 and 1,200 (95 % bounds 1.2–3.2 × 10⁻⁷). Model A without exact duplicates: at most 1.6 × 10⁻⁴ per draw (instance means); a copy of e gives 1.0–2.6 × 10⁻², but leaves e's content in the data. Grinding over R draws gives about R·p, so only one draw is allowed.
+- **Several epochs, repeated audits.** The rate stays flat or rises slightly with 2 and 5 epochs and with 3 independent audits. In 2,081 of 2,412 verified multi-epoch forgeries on data without duplicates, the two runs are already equal after epoch 1 and stay equal; e, fitted, is silent afterwards.
+- **Detection.** The 4-row relation test (u_a + u_b = u_c + u_d among committed rows) flags 1,440 of 1,440 datasets built with 3-row gadgets and no duplicates, and 0 of 20 honest datasets per setting at n = 300 (k = 60, 75, 105), n = 600 (k = 120) and n = 1,200 (k = 240); it gives many false positives on small or dense data (for example 20 of 20 at n = 50, k = 10; 15 of 20 at n = 1,200, k = 60). 6-row gadgets evade it but forged 0 times in 7.2 × 10⁶ one-epoch draws, and a 6-row test counts 3–6 relations in each of 4 such datasets (0–8 on 6 honest ones). Not tested on real data.
+
+**Protocol.** Commit the data; ban exact duplicates; run the relation test; draw one order from public randomness revealed after the commitment; train one epoch; audit the removal of e by replaying the committed data without e in that order. In one epoch a forgery is a 0/1 subset relation (`committed_forgery_subset`), and the audit is a replay.
+
+**Reading.** Against a forger who plans the run, a free order gives no protection in the band where the after-the-fact game is undecided, and a trainer-committed order gives none against a forger who also chooses the data. A single public random order drawn after the data are committed, with duplicates banned and the relation test, reduced the measured forgery rates to 2 in 10⁸ (data given) and to 0 in 7.2 × 10⁶ draws for the gadgets that pass the test. These are measurements on synthetic data, not guarantees.
+
+**Limits.** Synthetic data, n ≤ 1,200; search counts are lower bounds; zero rates are 95 % bounds; the relation test is untested on real data and against an adaptive forger; hinge SGD with binary features only.
 
 ## Lived commitment, B1: binding fails the kill test (checked, `lived-commitment/binding/`)
 
@@ -1505,7 +1529,7 @@ These must exclude partial doses. This has not been simulated.
 | `hardness/` | planted generator and attacks (CDCL, Algorithm X, local search, BP, MILP, X3C), algebraic degree, parity solvers, Res(⊕), MAJ5∘XOR₃ |
 | `natural/` | natural learners: plurality, stress tests, moments, the unique-and-hard window, deniable lessons |
 | `classification/` | guarded laws against depression, and the unguarded control |
-| `sgd-forgery/` | exact deniability of training examples for hinge-loss SGD on real data (SMS, YouTube and sentiment datasets); `gradients/`: are real update vectors uniform SIS columns? |
+| `sgd-forgery/` | exact deniability of training examples for hinge-loss SGD on real data (SMS, YouTube and sentiment datasets); `gradients/`: are real update vectors uniform SIS columns?; `protocol/`: the audit threat model, planned forgeries and a measured protocol |
 | `lived-commitment/` | binding and hiding tests |
 | `interface/` | interface built from the learning law |
 | `goldreich/` | Python and C exhaustive checks of the gadget and its relaxations |

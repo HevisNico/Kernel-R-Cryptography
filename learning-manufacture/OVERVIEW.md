@@ -1,6 +1,6 @@
 # Kernel-R-Unforgeable-Learning: detailed overview
 
-This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the zero-port check, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
+This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the zero-port check, the threat model of the audit, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
 
 ### What is proved, what is checked, what is not done
 
@@ -15,7 +15,8 @@ This page holds the detail behind the [README](../README.md): every claim with i
 | Deniability is NP-complete, even given an honest history | `deniable_witness_iff_exactCover` | brute force | |
 | Perceptron and hinge SGD are guarded learners; exact feasibility without an example is NP-complete | batch size 1, minibatches, bias, Pegasos (`HingeSGD.lean`, `MinibatchSGD.lean`, `BiasSGD.lean`, `Pegasos.lean`) | brute force | smooth losses, deep networks, Adam |
 | A forgery gives a short nonzero vector of the update lattice (SIS) | any ring, fixed point included (`forgery_gives_short_kernel_vector`) | real update lattices are far from uniform (kill test fired) | a hardness guarantee for real training |
-| Exact audits on real data have three regimes, with the edge near one feature per update | | three text datasets, three seeds; first-moment prediction | proofs for the undecided band |
+| Exact audits after training on real data have three regimes, with the edge near one feature per update | | three text datasets, three seeds; first-moment prediction | proofs for the undecided band; an integer-system recheck of the any-sequence "undeniable" verdicts |
+| Against a forger who plans the run, a free or trainer-committed order does not protect; one public random order drawn after the data are committed, with a relation test, cut the measured forgeries to 2 in 10⁸ draws | single epoch: a forgery is a 0/1 subset relation (`committed_forgery_subset`) | synthetic data, n ≤ 1,200 | real data; an adaptive forger against the relation test |
 | A zero port proves a lesson was never written, and is the only proof from those reads | every threshold, with direct upward writes; complete for the position that reads only the ports; signed SGD and perceptron on split counters (`OwnerCheck.lean`, `ZeroPort.lean`) | 20,000 random lives | weights w = P − N, where the test is unsound |
 | The native cell realises the discrete system (bridges M1–M5) | ±0.3 % box; M5 for lives of the honest shape, timing certificate proved for the race, `U'`, `U` and detector cells (`netCertB_of_upper`) | bridges hold to ±7.76 % in simulation; the rest of the certificate passes on 352 lives | tree nodes and readouts in Lean; wide boxes in Lean |
 | An interface admits only honest-shape histories | discrete model, atomic cells (`iface_post_or_fail`, `iface_keys_iff_preimage`) | | an interface built from native cells; its timed version |
@@ -57,19 +58,21 @@ In machine-learning terms, a forgery without an example *x* is a proof-of-unlear
 
 `forgery_gives_short_kernel_vector`: take any run whose steps add fixed update vectors, with weights in any commutative ring (ZMod 2^B is fixed point). If an honest run in which *e* updates and a forged run that never presents *e* end at the same weights, the difference of their update counts is a nonzero integer vector *z* with Σ zᵢ·uᵢ = 0 and small entries. A forger therefore solves SIS for the matrix of update vectors, which is as hard as worst-case lattice problems when that matrix is uniform.
 
-The uniformity hypothesis was tested and fails ([`sgd-forgery/gradients/`](sgd-forgery/gradients/results.md)): fixed-point updates are small next to the weight range, and on two real datasets LLL and BKZ find vectors about 8 times shorter (median) than in uniform lattices. The SIS link says what a forger must solve; it gives no hardness guarantee for real training.
+The uniformity hypothesis was tested and fails ([`sgd-forgery/gradients/`](sgd-forgery/gradients/results.md)): fixed-point updates are small next to the weight range, and on two real datasets LLL and BKZ find vectors about 8 times shorter (median) than in uniform lattices. The SIS link says what a forger must solve; it gives no hardness guarantee for real training. For a forger who plans the run the converse matters too: on synthetic data in the undecided band, short {−1, 0, 1} vectors found by LLL and BKZ-20 do become forgeries once their halves can be ordered (section 7).
 
 ### 5. Real data: a critical density
 
-Hinge SGD, learning rate 1, binary bag of words restricted to the k most frequent words ([`sgd-forgery/sms/`](sgd-forgery/sms/results.md)). For each sampled example that updated, the protocol decides whether a subset of the other examples has the same Σ y·x (integer programming, cross-checked with SAT) and builds a certified forgery by exact simulation.
+Hinge SGD, learning rate 1, binary bag of words restricted to the k most frequent words ([`sgd-forgery/sms/`](sgd-forgery/sms/results.md)). The forger acts after training. For each sampled example that updated, the protocol decides whether a subset of the other examples has the same Σ y·x (integer programming, cross-checked with SAT) and builds a certified forgery by exact simulation.
 
-| Dataset | Small vocabulary: deniable | Middle band: undecided | Full vocabulary: undeniable |
+| Dataset | Small vocabulary: deniable | Middle band: undecided | Full vocabulary: undeniable (0/1 test) |
 |---|---|---|---|
 | SMS Spam Collection (5,171 messages) | 50 of 50 | 41 of 50 (500 words) | 50 of 50 |
 | YouTube Spam Collection (1,760 comments) | 44 of 45 | 31 of 45 (300 words) | 41 of 45 |
 | Sentiment Labelled Sentences (2,983 sentences) | 45 of 45 | 45 of 45 (600 words) | 44 of 45 |
 
 The weights are a subset sum of the data, so an audit is a multidimensional subset-sum problem. A first-moment count of forgeries predicts the edge on synthetic data, near one feature per update; the hard band widens with n (for 5 active features and n = 600 it covers k/n from 0.15 to 0.5, 96 of 96 undecided). Integer programming, SAT and lattice reduction (LLL, BKZ-10/20, written here) all fail inside the band; lattice reduction found 5 forgeries in 192 attacked writers, none among the 58 instances integer programming left undecided. "Undecided" is a solver failure within stated limits, not a proof of hardness.
+
+**What "undeniable" certifies.** The 0/1 count condition is a valid certificate only when each example updates at most once: one epoch over a fixed order (`single_pass_nodup`, `committed_forgery_subset`). Under the any-sequence notion with labels ±1 a negative-label update lowers margins and an example can update twice, and the 0/1 test is not a certificate: an exact counterexample exists at n = 14; at n = 18, 27 of 228 writers with an infeasible 0/1 condition are any-sequence deniable; at n = 300, k = 200, 6 of 12 lose their proof with counts up to 3. The "undeniable" verdicts certify that no one-epoch forgery exists; for the any-sequence notion they are the outcome of the 0/1 test, pending an integer-system recheck with Farkas certificates. All these verdicts concern a forger who acts after training; a forger who plans the run is the subject of section 7.
 
 ### 6. The zero-port check
 
@@ -83,7 +86,22 @@ Reading the ports of a lesson suffices. If one reads 0, the lesson was never wri
 
 The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
 
-### 7. Down to kernel-R's native cell
+### 7. Threat model of the audit
+
+The hardness above is about a forger who acts **after** training (a second preimage). A forger who **plans** the run looks for a collision ([`sgd-forgery/protocol/`](sgd-forgery/protocol/README.md); synthetic data, n = 300, s = 5, the band where the after-the-fact game is undecided; every forgery checked by exact replay).
+
+| Order of presentation | Planned, data given (model B) | Planned, forger adds rows (model A) |
+|---|---|---|
+| **free** | a {−1, 0, 1} kernel vector through e, found by LLL or BKZ-20, whose halves can be ordered: 131 (k = 45), 198 (k = 60) and 105 (k = 75) of 300 examples deniable on demand on seed 1, 0 and 2 on the other two seeds at k = 75; 133–154 of 300 at k = 75 on each of 3 seeds with a steered prefix; these use repetitions (any-sequence) | – |
+| **committed by the trainer** | genuine forgeries remain: up to 50 of 60 sampled examples (lower bounds) | 300 of 300 with 3 crafted rows |
+| **public random, one draw after the data are committed** | 2 forgeries in 1.08 × 10⁸ updating draws at n = 300, falling steeply with n (bounds only beyond 300) | without exact duplicates, at most 1.6 × 10⁻⁴ per draw; every 3-row gadget dataset flagged by a 4-row relation test (1,440 of 1,440); 6-row gadgets pass it and forged 0 times in 7.2 × 10⁶ draws |
+
+- **One draw only.** If the trainer can re-draw R times, success grows about as R·p.
+- **Several epochs or repeated audits do not compound.** The rate stays flat or rises slightly: in 2,081 of 2,412 verified multi-epoch forgeries the two runs are already equal after epoch 1, and e, fitted, stays silent afterwards.
+- **The relation test** (u_a + u_b = u_c + u_d among committed rows) gave 0 of 20 false positives per setting on honest synthetic data at n ≥ 300 with k ≥ n/5, many on small or dense data, and is untested on real data.
+- **Protocol:** commit the data; ban exact duplicates; run the relation test; draw one order from public randomness revealed after the commitment; train one epoch; audit by replaying exactly the committed data without e. In one epoch a forgery is a 0/1 subset relation (`committed_forgery_subset`) and the audit is a replay, with no hardness assumption.
+
+### 8. Down to kernel-R's native cell
 
 | Bridge | Statement | Status |
 |---|---|---|
@@ -103,6 +121,7 @@ The check needs neither the data nor the order, no key and no proof system; afte
 | Adversary | Capabilities | What holds against it |
 |---|---|---|
 | **full read, offline** | reads the public state and the curriculum; unlimited offline computation | NP-hardness; unforgeable ⇔ one-way; certificate lower bounds |
+| **planning trainer** (SGD audits) | chooses the run before training, possibly adds rows to the data | free or trainer-committed order: none; one public random order after data commitment, duplicates banned, relation test: measured rates in section 7, no proof |
 | **limited read** | reads at most δ·n outputs, adaptively | zero advantage on every input bit for expanding wirings with a resilient predicate (paper) |
 | **curriculum lessons** | drives a genuine device only through lessons of the curriculum, in honest-shape order | histories ↔ preimages on the real cell, with b carried (Lean, under the timing certificate) |
 | **arbitrary lessons** | any set of lines, in any order, any number of times | discrete model only: behind the interface, every history ends at `post(f(x))` or fails the check |
@@ -121,7 +140,7 @@ The check needs neither the data nor the order, no key and no proof system; afte
 - **Models.** The SGD theorems cover linear models with hinge or perceptron losses and binary features. Smooth losses, deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
 - **Worst case.** The NP-completeness instances are reached by honest runs. On average, forging is equivalent to inverting a one-way function.
 - **SIS.** The reduction is proved; the uniformity it would need was tested and fails.
-- **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
+- **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point; the audit threat model on synthetic data up to n = 1,200. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
 - **Zero-port check.** It holds for records that never decrease (gains, or the split counters of signed SGD, not its weights), and certifies the lesson as presented.
 - **Physical cell.** kernel-R's native cell model; M5 covers lives of the honest shape; the interface is proved in the discrete model.
 

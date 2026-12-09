@@ -1,0 +1,8 @@
+# Independent re-verification of every certificate (pure Python, no code shared with the searches)
+verify_committed.py certificates/committed/  default effort      29 of 29
+verify_committed.py certificates/committed/  high effort        160 of 160
+verify_committed.py certificates/committed/  steering           196 of 196
+verify_random.py   model B dumps (all n)                        3,327 of 3,327  (the two at n = 300: certificates/bdump_300_45_2.txt)
+verify_random.py   model A dumps, one epoch                    10,671 of 10,671
+verify_random_epochs.py  model A dumps, E >= 1 epochs or audits 12,436 of 12,436 (4,246 on datasets without duplicates)
+Bulk dumps are not stored here (each line carries its dataset); random_model_a.py regenerates them.

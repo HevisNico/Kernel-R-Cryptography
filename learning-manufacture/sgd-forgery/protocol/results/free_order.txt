@@ -1,0 +1,72 @@
+# Free order: planted forgeries (n = 300, s = 5, hinge SGD, learning rate 1). Raw outputs, one JSON line per run.
+# Tables and reading: ../README.md, section 1.
+
+## kergen.py n k s seed beta (beta 0 = LLL, 20 = BKZ-20)
+{"n": 300, "k": 60, "s": 5, "seed": 1, "beta": 0, "kernel_dim": 240, "found": 240, "gh_norm2": 29.9, "min_norm2": 36.0, "median_norm2": 56.0, "pm1_vectors": 15, "pm1_min_support": 36, "examples_coverable": 112}
+{"n": 300, "k": 60, "s": 5, "seed": 1, "beta": 20, "kernel_dim": 240, "found": 240, "gh_norm2": 29.9, "min_norm2": 14.0, "median_norm2": 34.0, "pm1_vectors": 163, "pm1_min_support": 14, "examples_coverable": 235}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "beta": 20, "kernel_dim": 225, "found": 225, "gh_norm2": 33.3, "min_norm2": 22.0, "median_norm2": 60.0, "pm1_vectors": 35, "pm1_min_support": 22, "examples_coverable": 161}
+{"n": 300, "k": 75, "s": 5, "seed": 2, "beta": 20, "kernel_dim": 225, "found": 225, "gh_norm2": 33.3, "min_norm2": 38.0, "median_norm2": 64.0, "pm1_vectors": 34, "pm1_min_support": 40, "examples_coverable": 158}
+{"n": 300, "k": 75, "s": 5, "seed": 3, "beta": 20, "kernel_dim": 225, "found": 225, "gh_norm2": 33.2, "min_norm2": 24.0, "median_norm2": 56.0, "pm1_vectors": 47, "pm1_min_support": 24, "examples_coverable": 165}
+{"n": 300, "k": 105, "s": 5, "seed": 1, "beta": 20, "kernel_dim": 195, "found": 195, "gh_norm2": 41.5, "min_norm2": 60.0, "median_norm2": 116.0, "pm1_vectors": 1, "pm1_min_support": 70, "examples_coverable": 70}
+{"n": 300, "k": 45, "s": 5, "seed": 1, "beta": 0, "kernel_dim": 255, "found": 255, "gh_norm2": 26.7, "min_norm2": 16.0, "median_norm2": 32.0, "pm1_vectors": 116, "pm1_min_support": 16, "examples_coverable": 184}
+# remaining stored kernels (short output format: ker = found, pm1 = pm1_vectors, cov = examples_coverable)
+{"n": 300, "k": 45, "seed": 3, "beta": 0, "ker": 255, "pm1": 84, "cov": 156}
+{"n": 300, "k": 45, "seed": 2, "beta": 0, "ker": 255, "pm1": 112, "cov": 176}
+{"n": 300, "k": 60, "seed": 3, "beta": 20, "ker": 240, "pm1": 145, "cov": 220}
+{"n": 300, "k": 60, "seed": 2, "beta": 20, "ker": 240, "pm1": 118, "cov": 193}
+{"n": 300, "k": 105, "seed": 2, "beta": 20, "ker": 195, "pm1": 0, "cov": 0}
+{"n": 300, "k": 105, "seed": 3, "beta": 20, "ker": 195, "pm1": 0, "cov": 0}
+
+## kerlat.py n k s seed beta: planting from reduced {-1,0,1} vectors only (5 relations per example)
+{"n": 300, "k": 45, "s": 5, "seed": 1, "beta": 0, "targets": 184, "planted_thudi_certified": 131, "planted_one_epoch_certified": 6, "no_all_update_order": 53}
+{"n": 300, "k": 60, "s": 5, "seed": 1, "beta": 0, "targets": 112, "planted_thudi_certified": 98, "planted_one_epoch_certified": 0, "no_all_update_order": 14}
+{"n": 300, "k": 60, "s": 5, "seed": 1, "beta": 20, "targets": 235, "planted_thudi_certified": 198, "planted_one_epoch_certified": 2, "no_all_update_order": 37}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "beta": 20, "targets": 161, "planted_thudi_certified": 78, "planted_one_epoch_certified": 0, "no_all_update_order": 83}
+{"n": 300, "k": 75, "s": 5, "seed": 2, "beta": 20, "targets": 158, "planted_thudi_certified": 0, "planted_one_epoch_certified": 0, "no_all_update_order": 158}
+{"n": 300, "k": 75, "s": 5, "seed": 3, "beta": 20, "targets": 165, "planted_thudi_certified": 2, "planted_one_epoch_certified": 0, "no_all_update_order": 163}
+{"n": 300, "k": 105, "s": 5, "seed": 1, "beta": 20, "targets": 70, "planted_thudi_certified": 0, "planted_one_epoch_certified": 0, "no_all_update_order": 70}
+
+## realise.py n k s seed beta: reduced vectors and sums or differences of two, all covered examples
+{"n": 300, "k": 75, "s": 5, "seed": 1, "beta": 20, "candidates": 72, "coverable": 182, "planted": 105, "by_prefix": {"empty": 105}, "r2_with_repeated_update": 104, "r2_second_updates": 444}
+{"n": 300, "k": 75, "s": 5, "seed": 2, "beta": 20, "candidates": 49, "coverable": 170, "planted": 0, "by_prefix": {}}
+{"n": 300, "k": 75, "s": 5, "seed": 3, "beta": 20, "candidates": 95, "coverable": 197, "planted": 2, "by_prefix": {"empty": 2}}
+{"n": 300, "k": 45, "s": 5, "seed": 1, "beta": 0, "candidates": 940, "coverable": 294, "planted": 238, "by_prefix": {"empty": 238}}
+{"n": 300, "k": 45, "s": 5, "seed": 2, "beta": 0, "candidates": 901, "coverable": 286, "planted": 151, "by_prefix": {"empty": 151}}
+{"n": 300, "k": 45, "s": 5, "seed": 3, "beta": 0, "candidates": 615, "coverable": 280, "planted": 179, "by_prefix": {"empty": 179}}
+{"n": 300, "k": 60, "s": 5, "seed": 1, "beta": 20, "candidates": 1276, "coverable": 297, "planted": 273, "by_prefix": {"empty": 273}}
+{"n": 300, "k": 60, "s": 5, "seed": 2, "beta": 20, "candidates": 810, "coverable": 276, "planted": 96, "by_prefix": {"empty": 96}}
+{"n": 300, "k": 60, "s": 5, "seed": 3, "beta": 20, "candidates": 966, "coverable": 285, "planted": 131, "by_prefix": {"empty": 131}}
+{"n": 300, "k": 105, "s": 5, "seed": 1, "beta": 20, "candidates": 1, "coverable": 70, "planted": 0, "by_prefix": {}}
+
+## after.py 300 75 5 1 4 60: after-the-fact 0/1 count condition on the same instance
+{"n": 300, "k": 75, "s": 5, "seed": 1, "writer": 204, "count_condition": "undecided", "s_": 60.0}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "writer": 57, "count_condition": "undecided", "s_": 60.0}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "writer": 194, "count_condition": "undecided", "s_": 60.0}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "writer": 235, "count_condition": "undecided", "s_": 60.0}
+
+## plant.py 300 k 5 1 4 60: direct planting by integer programming
+{"n": 300, "k": 45, "s": 5, "seed": 1, "honest_updates": 82, "k_over_u": 0.55}
+{"summary": true, "targets": 4, "planted": 0, "median_support": null}
+{"n": 300, "k": 75, "s": 5, "seed": 1, "honest_updates": 98, "k_over_u": 0.77}
+{"summary": true, "targets": 4, "planted": 0, "median_support": null}
+{"n": 300, "k": 105, "s": 5, "seed": 1, "honest_updates": 115, "k_over_u": 0.91}
+{"summary": true, "targets": 4, "planted": 0, "median_support": null}
+{"n": 300, "k": 150, "s": 5, "seed": 1, "honest_updates": 116, "k_over_u": 1.29}
+{"summary": true, "targets": 4, "planted": 0, "median_support": null}
+
+## energy.py seed (k = 75, BKZ-20): halves by energy sign; 'budget' = depth-first search budget reached
+{"seed": 1, "relations": 72, "halves": 144, "table": {"E<=0|budget": 102, "E<=0|orderable": 16, "E>0|budget": 26}, "relations_both_halves_Ele0": 54}
+E quantiles -34 -17 -12 -4 41
+{"seed": 2, "relations": 49, "halves": 98, "table": {"E<=0|budget": 20, "E>0|budget": 78}, "relations_both_halves_Ele0": 4}
+E quantiles -20 4 15 29 54
+{"seed": 3, "relations": 95, "halves": 190, "table": {"E<=0|budget": 76, "E<=0|orderable": 4, "E>0|budget": 110}, "relations_both_halves_Ele0": 31}
+E quantiles -23 -4 3 14 38
+
+## steer.py seed 3000 40 (k = 75, BKZ-20, first 40 relations): plain (w0 = 0) and steered planting
+{"seed": 1, "cap": 3000, "relations": 72, "plain_ok": 21, "plain_refuted_exact": 4, "steered_ok": 30, "steered_refuted_exact": 0, "examples_plain": 144, "examples_plain_or_steered": 154}
+{"seed": 2, "cap": 3000, "relations": 49, "plain_ok": 0, "plain_refuted_exact": 31, "steered_ok": 10, "steered_refuted_exact": 4, "examples_plain": 0, "examples_plain_or_steered": 137}
+{"seed": 3, "cap": 3000, "relations": 95, "plain_ok": 2, "plain_refuted_exact": 25, "steered_ok": 17, "steered_refuted_exact": 1, "examples_plain": 69, "examples_plain_or_steered": 133}
+
+## peel.py seed: random greedy peelings against exact orderability on random sets
+{"seed": 1, "signed": {"sets": 400, "all_peel": 3, "none_peel": 342, "mixed": 55, "exact_true": 83, "exact_false": 317, "greedy_wrong": 25, "Epos_orderable": 0}, "unsigned_th3": {"sets": 400, "all_peel": 336, "none_peel": 64, "mixed": 0, "exact_true": 336, "exact_false": 64, "greedy_wrong": 0, "Epos_orderable": 0}, "unsigned_th2": {"sets": 400, "all_peel": 133, "none_peel": 267, "mixed": 0, "exact_true": 133, "exact_false": 267, "greedy_wrong": 0, "Epos_orderable": 0}}
+{"seed": 2, "signed": {"sets": 400, "all_peel": 0, "none_peel": 364, "mixed": 36, "exact_true": 42, "exact_false": 358, "greedy_wrong": 6, "Epos_orderable": 0}, "unsigned_th3": {"sets": 400, "all_peel": 335, "none_peel": 65, "mixed": 0, "exact_true": 335, "exact_false": 65, "greedy_wrong": 0, "Epos_orderable": 0}, "unsigned_th2": {"sets": 400, "all_peel": 144, "none_peel": 256, "mixed": 0, "exact_true": 144, "exact_false": 256, "greedy_wrong": 0, "Epos_orderable": 0}}

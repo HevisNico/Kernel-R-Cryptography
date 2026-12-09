@@ -7,18 +7,29 @@
 - **Data.** SMS Spam Collection v.1 (Almeida, Gómez Hidalgo and Yamakami, 2011): 5,574 messages, 747 spam. File `SMSSpamCollection` (tab-separated `label<TAB>text`), md5 `1949b64a224790d01335c2bf8a0e48b2`, available from the UCI repository and many mirrors. The data are not copied here. Exact duplicates are removed: 5,171 messages, 653 spam.
 - **Features.** Binary bag of words, tokens `[a-z0-9]+` after lower-casing, vocabulary restricted to the k most frequent words (k = 30 to all 8,745).
 - **Model.** Linear, no bias, no regularisation, hinge loss, batch size 1, learning rate 1, one epoch in a seeded random order; spam = +1, ham = −1. Weights are integers, and the final weights V are the sum of y·x over the examples that updated (the *writers*).
-- **Question for a writer e.** Necessary condition: some subset S of the data without e has Σ_S y·x = V (the *count condition*, 0/1 per example). Certificates:
+- **Question for a writer e.** Necessary condition for a forgery in which each example updates at most once: some subset S of the data without e has Σ_S y·x = V (the *count condition*, 0/1 per example; see "Soundness of the undeniable verdicts" below). Certificates:
   - **deniable, any sequence** (Thudi et al.'s feasibility): an order of S in which every example updates when presented, reproducing V exactly;
   - **deniable, one epoch**: the whole dataset without e presented once, reproducing V.
 - **Verdicts.**
   - **T0, T1** (trivially deniable): e has no feature, or an unused example with the same features and label takes its place. One-epoch certificate, checked by exact simulation.
-  - **U0** (undeniable): a counting bound on one feature, exact.
-  - **U1** (undeniable): the count condition is infeasible according to HiGHS (scipy `milp`).
+  - **U0** (undeniable by the 0/1 test): a counting bound on one feature, exact for counts in {0, 1}.
+  - **U1** (undeniable by the 0/1 test): the count condition is infeasible according to HiGHS (scipy `milp`).
   - **D1** (deniable, any sequence): certificate checked by exact simulation.
   - **D2** (deniable, one epoch): certificate checked by exact simulation.
   - **QO** (undecided): the count condition has a solution, but no order was found by the heuristics.
   - **QT** (undecided): HiGHS reached its time limit (60 s) on the count condition.
 - 20 writers per setting, seed 0. `forgery_sms.py` runs one setting (formats sms, youtube, sentiment, synthetic), `summarize.py` builds the tables, `crosscheck_sat.py` re-checks verdicts with CaDiCaL (exact CNF, one totalizer per feature), `longrun.py` re-runs undecided cases with a longer limit, and `first_moment.py` and `law.py` give and test the critical density.
+
+### Soundness of the undeniable verdicts
+
+The 0/1 count condition is a valid certificate of undeniability only when each example updates at most once: one epoch over a fixed order, where the final weights are a subset sum of the update vectors and a forgery is a 0/1 subset relation (Lean `single_pass_nodup`, `single_pass_weights`, `committed_forgery_subset` in `lean/ZeroPort.lean`). It then proves that no one-epoch forgery exists.
+
+Under the any-sequence notion used for the deniable verdicts (D1, Thudi et al.), with labels ±1, it is not a valid certificate. A negative-label update lowers margins, so the same example can update again; the Lean equivalence `hinge_anySequence_iff_exactCover` is proved for positive examples only, which never update twice.
+- **Counterexample** (`../protocol/counterexample.py`; n = 14, s = 3, k = 10, seed 2, writer 3): no subset of the other 13 examples sums to V (all 8,192 subsets checked), yet the sequence (6, 7, 11, 7), without e, updates at every presentation and ends exactly at V; example 7 updates twice.
+- **Rate, n = 18** (`../protocol/repeat_census.py`, exhaustive for counts ≤ 2, seeds 1–5): of 228 writers with an infeasible 0/1 condition, 27 are any-sequence deniable (s = 3: 0 of 2 at k = 6, 2 of 3 at k = 8, 10 of 14 at k = 10, 6 of 32 at k = 12, 0 of 40 at k = 14; s = 5: 9 of 22 at k = 10, none of 115 at k = 14 to 22).
+- **n = 300** (`../protocol/repeat_scale.py`, s = 5, 6 writers × 2 seeds, HiGHS 10 s): at k = 200 all 12 writers have an infeasible 0/1 condition, and with counts up to 3, 6 of the 12 are no longer refuted (undecided; none shown feasible). At k = 250 and 300 all 18 stay refuted with counts up to 3.
+
+Hence the U0 and U1 verdicts below certify that no one-epoch forgery exists. For the any-sequence notion they are the outcome of the **0/1 test**, pending a recheck of the integer system {c ∈ ℕⁿ : c_e = 0, Σ cᵢ·yᵢxᵢ = V} with Farkas certificates (a vector y with y·uᵢ ≤ 0 for every i ≠ e and y·V > 0 refutes it). U0 cases in which no other example of the needed sign carries the feature are unaffected by repetitions. The columns "undeniable" below count U0 and U1 and are read in this sense; no number is changed.
 
 ## Results
 
@@ -99,7 +110,7 @@ The md5 of every input file is in the header of each run (`runs_robust/`). `pyth
 **Reading.**
 - **The three regimes appear in all three datasets and all three seeds.**
   - Small vocabulary: almost everything is deniable (SMS 50 of 50, YouTube 44 of 45, sentiment 45 of 45).
-  - Full vocabulary: almost everything is undeniable (50 of 50, 41 of 45, 44 of 45).
+  - Full vocabulary: almost everything is undeniable by the 0/1 test (50 of 50, 41 of 45, 44 of 45).
   - In between, most cases are undecided: SMS at 500 words 41 of 50, YouTube at 150–300 words 30–31 of 45, sentiment at 600 words 45 of 45.
 - **The solver cost peaks in the undecided band in every dataset:** median 60 s (the limit) there, against 0.02–0.2 s at both ends.
 - **Where the band sits depends on the dataset:** about 150–300 words for 1,760 comments, 600 for 2,983 sentences, and 500–1,000 for 5,171 messages.
@@ -274,8 +285,8 @@ Every cheat found is verified by exact simulation.
 | | count |
 |---|---|
 | writers | 1,728 |
-| signed weights: undeniable (U0, U1) | 666 |
-| counters: exact forgery certified impossible (integer program infeasible) | **1,119** |
+| signed weights: undeniable by the 0/1 test (U0, U1) | 666 |
+| counters: exact forgery certified impossible (0/1 integer program infeasible) | **1,119** |
 | of the 644 writers undecided for the signed weights, now certified | 417 |
 | certified writers, second door: cheat found (either search) | **62 (5.5 %)** |
 | certified writers, second door: impossible by counting | 573 |
@@ -296,14 +307,14 @@ Every cheat found is verified by exact simulation.
 
 - **Three regimes.**
   - With a small vocabulary, every sampled writer is deniable: a certified forgery was found, often trivially (an example with no feature, or a twin).
-  - With a rich vocabulary (2,000 words or more), every non-trivial writer is undeniable: a counting bound or an infeasible count condition certifies that no forgery exists. Rare words make each example's contribution unique.
+  - With a rich vocabulary (2,000 words or more), every non-trivial writer is undeniable by the 0/1 test: a counting bound or an infeasible count condition certifies that no one-epoch forgery exists (for any-sequence forgeries, see "Soundness of the undeniable verdicts"). Rare words make each example's contribution unique.
   - In between (300 to 1,000 words), most cases are undecided: neither an integer-programming solver nor a SAT solver settles the count condition in the time given.
 - **Solver cost peaks between the regimes.** The median time on the count condition is 0.1–0.2 s up to 200 words, 27.6 s at 300, ≥ 60 s at 500 and 1,000, and 0.06–0.08 s from 2,000 words on. This is the profile of a phase transition, as for the natural keys of `natural/`.
 - **Cost grows with size at a fixed ratio.** With 10 % as many words as messages, the median time goes from 0.03 s (1,000 messages) to 5 s (2,000) to the 60 s limit (3,000 and 4,000), where the longer runs took 525 s, 592 s, or more than 1,200 s.
 - **What this does and does not show.**
-  - Certified verdicts (T0, T1, D1, U0, U1) are exact.
+  - Certified verdicts (T0, T1, D1, U0, U1) are exact, each for its own notion: D1 for any-sequence forgeries, U0 and U1 for one-epoch forgeries.
   - Undecided verdicts are solver failures within the limits given, not proofs of hardness.
-  - The count condition is only necessary. An undecided count condition blocks both sides: the forger needs a solution, and the auditor needs a proof that none exists.
+  - The count condition is only necessary, and only for one-epoch forgeries. An undecided count condition blocks both sides: the forger needs a solution, and the audit needs a proof that none exists.
   - No one-epoch certificate (D2) beyond the trivial ones was found; the deniable cases are certified in Thudi et al.'s any-sequence sense.
 
 ## Limits
@@ -311,3 +322,5 @@ Every cheat found is verified by exact simulation.
 - Three datasets, three seeds, 15 to 20 writers per point, one epoch, learning rate 1, no bias, no regularisation.
 - Ordering is heuristic (QO cases may be deniable).
 - Time limits are 60 s (HiGHS, longer for four cases) and 300 s (CaDiCaL).
+- The undeniable verdicts (U0, U1) rest on counts in {0, 1}: they hold for one-epoch forgeries; for any-sequence forgeries with labels ±1 they await a recheck of the integer system with Farkas certificates (section "Soundness of the undeniable verdicts").
+- These verdicts concern a forger who acts after training. A forger who plans the run is measured in [`../protocol/`](../protocol/README.md).

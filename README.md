@@ -11,7 +11,7 @@ Here, **forging** means producing *some* admissible history that reaches the pub
 Each half has known relatives: order independence in abelian networks, Goldreich's local one-way functions, forged training histories in machine unlearning. What is specific here is the combination:
 - the dichotomy is proved for **every deterministic learning system**, and carried down to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R);
 - the hard side is proved three ways: **NP-complete** in the worst case, **equivalent to one-way functions** on average, and **unconditionally hard** for resolution, Res(⊕) and polynomial calculus;
-- the same law is, by exact theorems, **the update rule of the perceptron and of hinge-loss SGD**, so the hardness transfers to exact audits of trained models;
+- the same law is, by exact theorems, **the update rule of the perceptron and of hinge-loss SGD**, so the hardness transfers to exact audits of trained models against a forger who acts after training (a forger who plans the run is [measured separately](learning-manufacture/sgd-forgery/protocol/README.md));
 - all of it is checked in Lean 4.
 
 ## What is proved, what is checked, what is not done
