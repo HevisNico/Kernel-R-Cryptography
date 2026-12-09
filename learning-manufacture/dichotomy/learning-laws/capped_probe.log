@@ -1,0 +1,6 @@
+cell k=2 t=3 C=2: {'count-feasible': 1323, 'order bites': 4} example: (7, [(1, 6), (2, 5), (0, 3), (0, 1), (1, 5), (4, 5), (3, 6), (2, 6), (0, 2), (0, 5)], (2, 2, 2, 2, 1, 1, 2))
+cell k=2 t=4 C=3: {'count-feasible': 1850, 'order bites': 100} example: (6, [(1, 5), (2, 3), (0, 1), (3, 4), (0, 3), (0, 4), (0, 5), (3, 5), (2, 4), (1, 2)], (3, 3, 3, 3, 3, 3))
+cell k=2 t=5 C=3: {'count-feasible': 489} example: None
+cell k=3 t=4 C=2: {'count-feasible': 2843, 'order bites': 537} example: (5, [(0, 1, 3), (0, 2, 4), (0, 2, 3), (1, 2, 4), (0, 3, 4), (2, 3, 4), (0, 1, 2), (1, 3, 4)], (2, 2, 2, 2, 0))
+cell k=3 t=5 C=2: {'count-feasible': 869} example: None
+cell k=3 t=7 C=3: {'count-feasible': 1879, 'order bites': 8} example: (5, [(1, 2, 3), (0, 1, 3), (0, 1, 2), (0, 2, 4), (1, 2, 4), (2, 3, 4)], (3, 3, 3, 3, 3))

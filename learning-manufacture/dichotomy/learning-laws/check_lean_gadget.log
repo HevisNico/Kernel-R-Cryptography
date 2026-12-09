@@ -1,0 +1,19 @@
+('  replay YES witnesses', True) 200
+('G1 stuck/release t=10', True) 1
+('G1 stuck/release t=11', True) 1
+('G1 stuck/release t=12', True) 1
+('G1 stuck/release t=13', True) 1
+('G1 stuck/release t=14', True) 1
+('G1 stuck/release t=15', True) 1
+('G1 stuck/release t=3', True) 1
+('G1 stuck/release t=4', True) 1
+('G1 stuck/release t=5', True) 1
+('G1 stuck/release t=6', True) 1
+('G1 stuck/release t=7', True) 1
+('G1 stuck/release t=8', True) 1
+('G1 stuck/release t=9', True) 1
+('G2 t=3 C=t: lived<=>Ham path', True) 297
+('G2 t=4 C=t: lived<=>Ham path', True) 297
+('G2 t=5 C=t: lived<=>Ham path', True) 297
+('G2 t=6 C=t: lived<=>Ham path', True) 297
+ALL PASS

@@ -1,0 +1,16 @@
+('  replay of YES witnesses through simulator', True) 360
+('Ham instances: no', True) 253
+('Ham instances: yes', True) 45
+('R1 (same embedding at C=1, t>=2 is faithful?)', False) 163
+('R1 (same embedding at C=1, t>=2 is faithful?)', True) 593
+('R1 XkC embedding C>=2, k>=t: lived<=>exact cover', True) 2112
+('R2 t=2 C=t+1: lived<=>Ham path', True) 298
+('R2 t=2 C=t: lived<=>Ham path', True) 298
+('R2 t=2 general graphs (brute force over all writer sets)', True) 287
+('R3 t=3 C=t+1: lived<=>Ham path', True) 298
+('R3 t=3 C=t: lived<=>Ham path', True) 298
+('R3 t=4 C=t+1: lived<=>Ham path', True) 298
+('R3 t=4 C=t: lived<=>Ham path', True) 298
+('R3 t=5 C=t+1: lived<=>Ham path', True) 298
+('R3 t=5 C=t: lived<=>Ham path', True) 298
+ALL REQUIRED PASS
