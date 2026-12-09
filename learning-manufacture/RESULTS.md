@@ -233,6 +233,50 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - To our knowledge the first monotone circuit lower bound in Lean. Thiemann's Isabelle entry (AFP `Clique_and_Monotone_Circuits`, 2022) proves Razborov's exponential bound with sunflowers; the bound here is quasi-polynomial.
 - One frozen state, not the training process. Nothing is said about networks with inverter cells.
 
+## Without inverter cells, guarded networks need exponentially many cells for an explicit NP function (Lean: `lean/MonoPoly.lean`)
+
+**Claim.** Every monotone circuit for Andreev's polynomial function (does a `p × p` Boolean matrix contain the graph of a polynomial of degree < t over ZMod p?) has at least 8^t / 2 gates, for a prime p ≤ 128t²(log₂ t + 1). With N = p² variables this is 2^Ω(N^(1/4) / √(log N)). So every inverter-free network computing it has exponentially many cells. No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; the audit checks 7577 declarations, standard axioms only; details in `lean/notes/Monotone_results.md`, §5).
+- **Same method.** `criterion` from `MonoSwitch.lean`, unchanged: only the tests change. For clique, r edges force only about √(2r) vertices; for polynomials, r entries force r independent conditions.
+- **Counting.** `graph_unique`, `pos_monomial_poly` (Vandermonde: s entries lie on at most one graph), `pos_clause_poly`, `neg_clause_poly`, `bad_card`.
+- **Lower bound.** `poly_lower_bound`: M^s ≤ 2sc(s−1)^s or p^s ≤ 2sc(2(s−1))^s whenever 2(s−1) ≤ p and 2p^s(M−1)^p ≤ M^p. `poly_exp`: t^t ≤ 2sc for a prime 9t⁴ < p ≤ 18t⁴. `poly_exp_sharp`, `poly_exponential_sharp`: 8^t ≤ 2sc for a prime 64t²L < p ≤ 128t²L, t ≤ 2^L.
+- **Networks.** `net_poly_lower_bound` for every fan-in and cap; `native_poly_exp`: a native network computing the function has 8^t ≤ 2(p² + 29n).
+
+**Scope.**
+- The bound is classical: Andreev (1985) 2^Ω(N^(1/8−o(1))), Alon–Boppana (1987) 2^Ω(N^(1/4)√(log N)). New here: the machine-checked proof by the switching lemma, without sunflowers, and its transfer to kernel-R networks.
+- For clique the bound stays quasi-polynomial. One frozen state, not the training process. Nothing is said about networks with inverter cells.
+
+## With at most log n − 4 log log n inverter cells anywhere, networks still need superpolynomially many cells (Lean: `lean/NegPoly.lean`)
+
+**Claim.** Kardeş's recursive majority (arXiv 2612.00464, 2026, Lemma 2.1) seeded with Andreev's polynomial function gives a monotone NP function on n inputs such that every circuit with at most j NOT gates has at least 8^t / 2 gates, with n = (2^(j+1) − 1)p² and p ≤ 128t²(log₂ t + 1). Up to log₂ n − 4 log₂ log₂ n − O(log log log n) NOT gates, the size is superpolynomial. The bound transfers to guarded networks with that many inverter cells placed anywhere. No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; standard axioms only; details in `lean/notes/NegLimited_plan.md`).
+- **Model.** `NSeq l k`: straight-line programs over variables, constants, AND, OR and NOT, with exactly k NOT entries; `HasNegCircuit f s t`; `nseq_zero_iff`: no NOT is exactly `MonoSeq`.
+- **Recursive majority.** `recMaj h (j+1) (X, Y, Z) = maj3 (recMaj h j X) (recMaj h j Y) (h Z)` on disjoint blocks (`Blk`, `card_blk`). `recMaj_lower`: if h 0 = 0, h 1 = 1 and every monotone circuit for h has at least S gates, every circuit for `recMaj h j` with at most j NOT gates has at least S gates. Key steps: `NSeq.subst`, `NSeq.first_neg` (the oldest NOT gate reads a strictly shorter monotone program; fixing a block makes it constant).
+- **Instance.** `recMaj_poly_sharp`, `recMaj_poly_exponential`: seeded by `poly_exp_sharp`, 8^t ≤ 2s with at most j NOT gates; the function is monotone (`recMaj_mono`).
+- **Networks.** `NetInv`: `OrderNecessity.Net` with a set of inverter cells anywhere in the DAG (`fires_of_inv_empty`: none gives back `Net`). `netInv_circuit`: |Line| + n(Δ + 1 + cellCost) gates with at most |inv| NOTs. `nativeInv_recMaj_lower`: a native network with at most j inverter cells computing the function has 8^t ≤ 2((2^(j+1) − 1)p² + 33n).
+- Also kept from a first approach: `boundary_cover` (Amano–Maruoka's decomposition, generalised to comparable pairs), `approx_dichotomy`, `MonoSeq.orRestrict`.
+
+**Scope.**
+- Amano–Maruoka (2005) reached (1/6) log log n NOT gates for clique; Andrades (arXiv 2611.41792, 2026) ½ log n − log log n for clique; Kardeş (2026) log n − (4+ε) log log n with perfect matching as seed, whose monotone bound (Rao 2026) is not formalised. Here the seed is Andreev's function, whose monotone bound is machine-checked. Both 2026 papers are preprints.
+- Not P vs NP: a superpolynomial bound at ⌈log₂ n⌉ − c NOT gates for an NP function would give NP ⊄ P/poly (contrapositive of Kardeş, Thm 5.2: monotone families in P/poly have polynomial circuits with ⌈log₂ n⌉ − c NOTs); this stays about 4 log log n below. The function is in NP, not shown NP-complete.
+- `NetInv` is a frozen-state Boolean model of inverter cells anywhere in the network; kernel-R's present inverters are timed front-end cells (`research/learned-coincidence/Inverters.lean`), and the link is not formalised.
+
+## One gate from NP ⊄ P/poly: exponential size at Fisch(n) − 2 NOT gates for an explicit NP function (Lean: `lean/FischPoly.lean`)
+
+**Claim.** With Fisch(n) = ⌈log₂(n+1)⌉ NOT gates every function has circuits of polynomial overhead (Fischer). For an explicit NP function F on n = 2^m − 1 inputs, every circuit with at most Fisch(n) − 2 NOT gates has at least 8^t / 2 = 2^Ω(n^(1/4)/√log n) gates, while F does have circuits with exactly Fisch(n) − 2 NOTs. F is parity on Hamming weights ≤ 2^(m−1) − 3 and Andreev's polynomial function above (Kardeş, arXiv 2612.00464, Lemma 6.2 and Theorem 6.1, there with clique). One more NOT gate would be enough: a superpolynomial bound at Fisch(n) − 1 NOTs for an NP family is equivalent to NP ⊄ P/poly (Kardeş, Thm 6.3 / Cor 6.4).
+
+**Proved in Lean** (no `sorry`; standard axioms only; details in `lean/notes/FischGap.md`).
+- **Lexicographic NOT vector.** `NSeqZ`, `notVal` (NOT outputs read as a binary number, oldest gate most significant); `NSeqZ.lex`, `NSeqZ.lex_lt`: along x ≤ y the NOT vector does not increase, and strictly decreases where an entry drops from 1 to 0; `NSeqZ.zeroWorld`.
+- **Markov's theorem, potential form.** `markov_potential_iff`: φ has a circuit with r NOTs iff some monotone potential D < 2^r makes φ monotone on each level set.
+- **Lemma 6.2.** `NSeqZ.kardes_not_zero`: with parity up to weight 2^(r+1) − 3, every NOT output is 0 from there on; `kardes_restrict`: any subcube above that weight gives a monotone circuit of no larger size; `kardesFn_inversion`: exactly r NOTs are needed and suffice.
+- **Instance.** `fischFn p t m`; `fisch_poly_sharp`; `fisch_poly_exponential`: for every t ≥ 2 there are p, m with n = 2^m − 1 ≤ 65536 t⁴ (log₂ t + 1)², `Nat.clog 2 (n+1) = m`, F computable with m − 2 NOTs and not fewer, and 8^t ≤ 2s for every circuit with at most `Nat.clog 2 (n+1) − 2` NOTs.
+
+**Scope.**
+- The bound is a monotone bound in disguise: parity on the low layers uses up every state of the NOT vector, so the circuit is monotone on the upper layers, where Andreev's function sits. The seed is our machine-checked Andreev bound, in place of clique with an unformalised monotone clique bound.
+- Fischer's theorem, Kardeş's Thm 6.3 and the NP membership of F are cited, not formalised. Since Andreev's function is not known to be NP-complete, a bound for this F at Fisch(n) − 1 would imply NP ⊄ P/poly, but not conversely.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
