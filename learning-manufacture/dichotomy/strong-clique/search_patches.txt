@@ -1,0 +1,2 @@
+patch families tried: 1988; families passing all 10 NO and 6 YES instances (|U| = 6): 0
+random patch families: 60000; passing all instances: 0; best number of instances passed in order: 0
