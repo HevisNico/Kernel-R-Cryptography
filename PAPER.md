@@ -420,16 +420,17 @@ For the natural key of §9 (k = c·n random 3-sets, a random order, a greedy lea
 
 | Density c | Uniqueness of the lived secret | Attacks | Status |
 |---|---|---|---|
-| 3.0 | unique | BP lands on the secret on a fraction that shrinks with n (12/36 at n = 120, 0/108 at n = 1500) | exposed up to n ≈ 1000 |
-| 3.2 | unique from n ≈ 240 (11/12 certified at n = 240) | BP 0 from n = 480; decimation 0; SAT median ≥ 0.98·10⁶ conflicts at n = 300 | unique and hard |
-| 3.35 | unique from n ≈ 480 (inferred) | BP 0/36 at every n from 240 to 3000; decimation 0 | unique and hard |
+| 3.0 | unique | BP lands on the secret on a fraction that shrinks with n (12/36 at n = 120, 0/108 at n = 1500); LP 0/10 from n = 300; LP probing 6/10 at n = 150, 2/10 at n = 300, 0/10 at n = 600 | exposed up to n ≈ 1000 |
+| 3.2 | unique from n ≈ 240 (11/12 certified at n = 240) | BP 0 from n = 480; decimation 0; SAT median ≥ 0.98·10⁶ conflicts at n = 300; LP 0/10 at every n from 60 to 4800; LP probing 4/10 at n ≤ 150, 0/10 at n = 300 and 600; SA-1 5/10 at n = 60 | unique and hard from n ≈ 300; exposed to LP probing and SA-1 at n ≤ 150 |
+| 3.35 | unique from n ≈ 480 (inferred) | BP 0/36 at every n from 240 to 3000; decimation 0; LP 0/10 up to n = 4800; LP probing 1/10 at n = 150, 0/10 at n = 300; SA-1 7/10 at n = 60 | unique and hard |
 | 3.5–3.65 | plural at the sizes measured | — | fails uniqueness |
-| 4–5 | plural, isolated (§9) | CDCL ×6–10 per +30 ports; SP/BP decimation 0 of 72 at n ≥ 120 | hard, many secrets |
+| 4–5 | plural, isolated (§9) | CDCL ×6–10 per +30 ports; SP/BP decimation 0 of 72 at n ≥ 120; LP and LP probing 0/10 at c = 4 for n ≥ 90 | hard, many secrets |
 
 - At c = 4 the CaDiCaL median grows by about ×10 per +30 ports (130 conflicts at n = 60, over 2·10⁶ with 4/4 unsolved at n = 240).
 - Low-degree statistics (24 local features of radius ≤ 2, logistic regression and boosting) give AUC 0.67–0.73 at c = 4–5, flat within ±0.01 from n = 60 to 960: no low-degree amplification.
 - The survey-propagation [MPZ02] complexity is positive at c = 4–5 (+0.03 to +0.13 per port) and every SP cluster is a single isolated cover.
 - The early reading that c = 3 is exposed is a finite-size effect: belief propagation's success decays with n at every density.
+- Linear programming (`learning-manufacture/natural/lp-attack/`). The exact-cover LP (A x = 1, 0 ≤ x ≤ 1, random objective) has a sharp threshold at c_LP ≈ 2.5–2.6: it returns the lived cover in 10/10 keys at c = 2.25 up to n = 2·10⁴, 8/10 at c = 2.5 for n = 2·10⁴, 0/10 at c = 2.6 for n = 2·10⁴ and 0/10 at every c ≥ 2.75, with a fraction 0.34–0.51 of the coordinates fractional; the threshold does not drift up with n. LP with iterated fixing adds little. LP probing (remove each triple whose fixing to 1 makes the residual LP infeasible, to a fixed point) moves the threshold to about 2.75 at n = 600. Probing and full Sherali–Adams level 1 do reach into c ≥ 3.2 at small n (probing 4/10 at c = 3.2 for n = 60–150; SA-1 5/10 at c = 3.2 and 7/10 at c = 3.35 for n = 60), but their success decays with n, as BP's does: at n = 300 probing and radius-2 SA-1 give 0/10 at c = 3.2, 3.35 and 4, and probing gives 0/10 at c = 3.2 for n = 600. Full SA-1 could not be solved at n = 300 for c ≥ 3, so its behaviour in the window at n ≥ 300 is open.
 - The hardness constant is small: about 0.06–0.11 bits per port in the unique window, so 80 bits would need n ≈ 1000–1700.
 
 The planted regular variant (every port in exactly 4 lessons) is harder still: CaDiCaL and HiGHS both time out at 2400 s for n = 600, and message-passing fixed points are exactly uniform.

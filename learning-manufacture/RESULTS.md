@@ -607,10 +607,40 @@ The abstract core is known: the permutation lemma, Mazurkiewicz traces and abeli
 **Further findings.**
 - **"c = 3 is exposed" is a finite-size effect.** BP's success decays with n at every density.
 - **Each key's planted first moment E[Z_i] predicts plurality,** with AUC 0.946 on 84 keys.
+- **LP probing and Sherali–Adams level 1 reach the window at small n** (4/10 at c = 3.2 for n ≤ 150; 7/10 at c = 3.35 for n = 60), and give 0/10 from n = 300; see the next section.
 
 **Limits.**
 - Hardness is exponential-looking but with a small constant: about 0.06–0.11 bits per port, so 80 bits would need n ≈ 1,000–1,700.
 - Uniqueness beyond n = 240 is inferred, not certified.
+
+## Linear programming against the natural key: threshold c_LP ≈ 2.5–2.6; the window holds from n ≈ 300 (checked, `natural/lp-attack/`)
+
+**Question.** Does the exact-cover LP, or a strengthening of it, return the lived cover, and does it reach the window c ≈ 3.2–3.35?
+
+**Protocol.**
+- **Keys:** the keys of `natural/unique-hard-window/` (same generator, same seeds), 10 per cell; triples inside W published sorted. Every cover returned is checked.
+- **Attacks:** plain LP (random objective, a vertex) up to n = 2·10⁴; LP with iterated fixing and analytic-centre decimation up to n = 1,200; LP probing (remove each triple whose fixing to 1 makes the residual LP infeasible, to a fixed point, then the LP) up to n = 600; Sherali–Adams level 1, full at n ≤ 150 and radius 2 at n = 300.
+
+**Results.** Lived cover returned / keys.
+
+| c | Plain LP | LP probing | SA-1 | Status |
+|---|---|---|---|---|
+| 2.25 | 10/10 at every n from 1,200 to 2·10⁴ | — | — | broken |
+| 2.5 | 4/10 (n = 300), 9/10 (n = 4,800), 8/10 (n = 2·10⁴) | 9/10 (n = 300), 10/10 (n = 600) | full: 10/10 (n = 150) | broken |
+| 2.6 | 1/10 (n = 10⁴), 0/10 (n = 2·10⁴) | — | — | LP fails |
+| 2.75 | 0/10 at every n to 2·10⁴ | 2/10 (n = 600) | — | — |
+| 3.0 | 0/10 from n = 300 | 6/10 (n = 150), 2/10 (n = 300), 0/10 (n = 600) | full: 9/10 (n = 90); radius 2: 0/10 (n = 300) | exposed at small n |
+| **3.2** | 0/10 at every n from 60 to 4,800 | 4/10 (n = 60–150), 0/10 (n = 300 and 600) | full: 5/10 (n = 60); radius 2: 0/10 (n = 300) | **window from n ≈ 300** |
+| **3.35** | 0/10 to n = 4,800 | 1/10 (n = 150), 0/10 (n = 300) | full: 7/10 (n = 60); radius 2: 0/10 (n = 300) | **window** |
+| 4.0 | 0/10 | 0/10 from n = 90 | full: 1/10 (n = 60); radius 2: 0/10 (n = 300) | hard |
+
+**Findings.**
+- **The plain LP threshold is sharp and does not drift up with n.** Above it, a fraction 0.34–0.51 of the coordinates stays fractional at every n.
+- **Iterated fixing adds little:** at n = 1,200 it gives 8/10 at c = 2.5 and 0/10 at every c ≥ 2.75.
+- **The strengthened relaxations do reach into c ≥ 3.2, at small n only.** Their success decays with n, like BP's: a finite-size exposure, not a break of the window at the sizes where it is unique.
+
+**Limits.**
+- Full SA-1 could not be solved at n = 300 for c ≥ 3 with HiGHS (about 10⁵ pair variables). Its behaviour, and that of higher levels, in the window at n ≥ 300 is open.
 
 ## The cell's own present is a native, temporal competition (checked in the native simulator, `dichotomy/native-competition/`)
 
