@@ -13,7 +13,8 @@ Build: `lake build` in `learning-manufacture/lean`. The build runs with warnings
 | `PCExpander.lean` | **The Mikša–Nordström criterion** (MN Thm 3.8 with E = ∅, ξ = 0), proved in full |
 | `LemmaG.lean` | **Lemma G**, for general arity k (deterministic form), plus the k = 5 / `Forcing3` / `Expands` form |
 | `LemmaGRandom.lean` | **Lemma G for random wirings**: all but an O(1/n) fraction of wirings, for any 3-forcing P (`maj5` in particular) |
-| `LemmaGScaffold.lean` | DAG-like Res(⊕), the named Prop `PangDegreeSize`, and the composed corollary for the learner |
+| `LemmaGScaffold.lean` | DAG-like Res(⊕), the Prop `PangDegreeSize`, and the composed corollary for the learner |
+| `PangBridge.lean` | `pangDegreeSize_holds`, from Ahmed's Lean proof of Pang's theorem; the unconditional corollaries |
 
 ## Statements
 
@@ -87,13 +88,13 @@ Assume Δ ≥ 1, m ≤ Δn and n ≥ 360MΛ. Then all but a **(128K⁴ + 144MΛ)
 
 **Pang and the learner (`LemmaGScaffold`).**
 - `ResLin Ax l` is DAG-like Res(⊕). It uses Pang's syntactic rules: axioms `toLin C`, `(xᵢ=0)∨(xᵢ=1)`, `(0=0)`, linear combination, weakening, and deletion of `0=1`. Its size is the number of lines. `resLin_sound` is proved.
-- **`PangDegreeSize`** is a named Prop, **not proved**. It states arXiv 2610.00837 Thm 1.1 with p = 2, r = 1. If the CNF has width ≤ w, `max 32 (8w) ≤ D`, and there is no F₂ PC refutation of degree D, then every Res(⊕) refutation has `exp(D²/(2048n)) ≤ size`.
-- `resLin_hardness_random` (proved **from** `PangDegreeSize`): assume m ≤ Δn and n ≥ 2880MΛ. Then all but a (128K⁴ + 144MΛ)/n fraction of wirings satisfy the following. For every 3-forcing P (e.g. `maj5`) and every y, every Res(⊕) refutation of the canonical CNF has size ≥ **exp(⌊n/(72MΛ)⌋²/(2048n)) = exp(Ω(n))**.
+- **`PangDegreeSize`** is now **proved** (`pangDegreeSize_holds`, `PangBridge.lean`, see `PangBridge.md`). It states arXiv 2610.00837 Thm 1.1 with p = 2, r = 1. If the CNF has width ≤ w, `max 32 (8w) ≤ D`, and there is no F₂ PC refutation of degree D, then every Res(⊕) refutation has `exp(D²/(2048n)) ≤ size`.
+- `resLin_hardness_random` (from `PangDegreeSize`; unconditional as `resLin_hardness_random_unconditional`): assume m ≤ Δn and n ≥ 2880MΛ. Then all but a (128K⁴ + 144MΛ)/n fraction of wirings satisfy the following. For every 3-forcing P (e.g. `maj5`) and every y, every Res(⊕) refutation of the canonical CNF has size ≥ **exp(⌊n/(72MΛ)⌋²/(2048n)) = exp(Ω(n))**.
 - `resLin_certifies_no_key`: such a refutation certifies that `post y` has no lived key, via `key_iff_sat`. So these are lower bounds on non-forgeability certificates for the learner with output predicate P.
 
 ## What remains
 
-1. **Pang's degree–size theorem.** It is cited as `PangDegreeSize` (a preprint, not refereed). It is the only unproved step in the size corollary. The PC-degree results do not depend on it.
+1. **Pang's degree–size theorem.** Done: `PangDegreeSize` follows from Ahmed's machine-checked proof (`PangBridge.lean`). The paper itself is a preprint, not refereed. The PC-degree results do not depend on it.
 2. **The constants are astronomically small.** M ≈ 64(4e⁵Δ)⁴ ≈ 5·10¹⁰Δ⁴ and Λ ≈ 288eM. So the degree bound n/(72MΛ) is meaningful only at astronomically large n. This matches the paper's c ≈ 10⁻¹¹ scale (§6 item 3).
 3. **Scope of the random version.** It is formalised only for k = 5 (3-forcing P: `maj5`, and also P5* once its `Forcing3` is checked; that check is not done here). Lemma G itself is proved for general k.
 4. **Encoding.** Lemma G concerns `canonCNF(goldCSP)`. Transfer to a history encoding (§6 item 2 of the paper) is not addressed.
