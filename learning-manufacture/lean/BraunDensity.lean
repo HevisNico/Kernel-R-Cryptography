@@ -282,4 +282,247 @@ theorem card_nbrs_le {d₀ : ℕ}
 
 end Graph
 
+section Count
+
+/-- `C(n − h, k − h) · n^h ≤ C(n, k) · k^h` for `h ≤ k ≤ n`. -/
+theorem choose_sub_mul_pow_le {N K : ℕ} (hKN : K ≤ N) :
+    ∀ h, h ≤ K → (N - h).choose (K - h) * N ^ h ≤ N.choose K * K ^ h
+  | 0, _ => by simp
+  | h + 1, hh => by
+    have ih := choose_sub_mul_pow_le hKN h (by omega)
+    set a := N - (h + 1)
+    set b := K - (h + 1)
+    have ha : N - h = a + 1 := by omega
+    have hb : K - h = b + 1 := by omega
+    rw [ha, hb] at ih
+    have e := Nat.add_one_mul_choose_eq a b
+    -- `C(a,b)·N ≤ C(a+1,b+1)·K`
+    have h1 : (b + 1) * N ≤ (a + 1) * K := by
+      have : (K - h) * N ≤ (N - h) * K := by
+        rw [Nat.sub_mul, Nat.sub_mul]
+        have : h * K ≤ h * N := Nat.mul_le_mul_left _ hKN
+        rw [mul_comm K N]; omega
+      rwa [ha, hb] at this
+    have h2 : a.choose b * N ≤ (a + 1).choose (b + 1) * K := by
+      have h3 : (a + 1) * (a.choose b * N) ≤ (a + 1) * ((a + 1).choose (b + 1) * K) := by
+        calc (a + 1) * (a.choose b * N) = (a + 1).choose (b + 1) * ((b + 1) * N) := by
+              rw [← mul_assoc, e]; ring
+          _ ≤ (a + 1).choose (b + 1) * ((a + 1) * K) := Nat.mul_le_mul_left _ h1
+          _ = (a + 1) * ((a + 1).choose (b + 1) * K) := by ring
+      exact Nat.le_of_mul_le_mul_left h3 (by omega)
+    calc a.choose b * N ^ (h + 1) = a.choose b * N * N ^ h := by ring
+      _ ≤ (a + 1).choose (b + 1) * K * N ^ h := Nat.mul_le_mul_right _ h2
+      _ = (a + 1).choose (b + 1) * N ^ h * K := by ring
+      _ ≤ N.choose K * K ^ h * K := Nat.mul_le_mul_right _ ih
+      _ = N.choose K * K ^ (h + 1) := by ring
+
+/-- The `k`-sets containing `H` are at most `C(n,k)·(k/n)^{|H|}`. -/
+theorem card_supersets_le (hn : 0 < n) (k : ℕ) (H : Finset (Fin n)) :
+    (((powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℝ) ≤
+      n.choose k * ((k : ℝ) / n) ^ H.card := by
+  classical
+  by_cases hHk : H.card ≤ k ∧ k ≤ n
+  · obtain ⟨hHk, hkn⟩ := hHk
+    have hinj : ((powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card ≤
+        (n - H.card).choose (k - H.card) := by
+      have := card_le_card_of_injOn (fun t => t \ H)
+        (s := (powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)) (t := powersetCard (k - H.card) (univ \ H)) (fun t ht => by
+          obtain ⟨ht1, ht2⟩ := mem_filter.1 ht
+          rw [mem_powersetCard] at ht1
+          rw [mem_coe, mem_powersetCard]
+          exact ⟨sdiff_subset_sdiff (subset_univ _) subset_rfl,
+            by rw [card_sdiff_of_subset ht2, ht1.2]⟩)
+        (fun a ha b hb hab => by
+          have h1 := (mem_filter.1 ha).2
+          have h2 := (mem_filter.1 hb).2
+          simp only at hab
+          rw [← sdiff_union_of_subset h1, ← sdiff_union_of_subset h2, hab])
+      refine this.trans (le_of_eq ?_)
+      rw [card_powersetCard, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+    have key := choose_sub_mul_pow_le hkn H.card hHk
+    have hnr : (0 : ℝ) < (n : ℝ) ^ H.card := by positivity
+    rw [div_pow, mul_div_assoc', le_div_iff₀ hnr]
+    calc (_ : ℝ) * n ^ H.card ≤ ((n - H.card).choose (k - H.card) : ℕ) * (n : ℝ) ^ H.card := by
+          gcongr
+      _ ≤ n.choose k * (k : ℝ) ^ H.card := by exact_mod_cast key
+  · have : (powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·) = ∅ := by
+      ext t
+      simp only [mem_filter, mem_powersetCard, notMem_empty, iff_false, not_and]
+      intro ht hHt
+      have h1 := card_le_card hHt
+      have h2 := card_le_univ t
+      simp only [Fintype.card_fin] at h2
+      exact hHk ⟨ht.2 ▸ h1, ht.2 ▸ h2⟩
+    rw [this, card_empty, Nat.cast_zero]
+    positivity
+
+/-- The geometric step: for `ρ ≥ 1`, `z = ρ² q ≤ 1/4` and `1 ≤ r`,
+`ρ^r q^{need r} ≤ 16 z² 2^{−r}`. -/
+theorem term_le {ρ q : ℝ} (hρ : 1 ≤ ρ) (hq : 0 ≤ q) (hz : ρ ^ 2 * q ≤ 1 / 4) (r : ℕ) :
+    ρ ^ r * q ^ need r ≤ 16 * (ρ ^ 2 * q) ^ 2 * (1 / 2) ^ r := by
+  set z := ρ ^ 2 * q
+  have hz0 : 0 ≤ z := by positivity
+  have hr : r ≤ 2 * need r := by unfold need; omega
+  have h2 : 2 ≤ need r := le_max_left _ _
+  have e1 : ρ ^ r * q ^ need r ≤ z ^ need r := by
+    calc ρ ^ r * q ^ need r ≤ ρ ^ (2 * need r) * q ^ need r := by
+          gcongr
+      _ = z ^ need r := by rw [pow_mul, ← mul_pow]
+  have e2 : z ^ need r ≤ z ^ 2 * (1 / 4) ^ (need r - 2) := by
+    rw [show need r = 2 + (need r - 2) by omega, pow_add, Nat.add_sub_cancel_left]
+    gcongr
+  have e3 : (1 / 4 : ℝ) ^ (need r - 2) = 16 * (1 / 2) ^ (2 * need r) := by
+    obtain ⟨N, hN⟩ : ∃ N, need r = N + 2 := ⟨need r - 2, by omega⟩
+    rw [hN, Nat.add_sub_cancel, pow_mul, pow_add]
+    norm_num
+    ring
+  have e4 : (1 / 2 : ℝ) ^ (2 * need r) ≤ (1 / 2) ^ r :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) hr
+  calc ρ ^ r * q ^ need r ≤ z ^ 2 * (1 / 4) ^ (need r - 2) := e1.trans e2
+    _ = 16 * z ^ 2 * (1 / 2) ^ (2 * need r) := by rw [e3]; ring
+    _ ≤ 16 * z ^ 2 * (1 / 2) ^ r := by gcongr
+
+variable (P : (Fin 5 → Bool) → Bool) (S : WiringK 5 n m) (y : Fin m → Bool)
+
+/-- Bad `k`-sets (nonempty MN support) are covered by walk/hit-set pairs. -/
+theorem bad_subset (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) (k : ℕ) :
+    (powersetCard k univ).filter (fun t => (gFrame P S y).Sup s t ≠ ∅) ⊆
+      (Icc 1 s).biUnion fun r => (walks S (2 * r - 2)).biUnion fun L =>
+        (powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
+          (powersetCard k univ).filter (H ⊆ ·) := by
+  classical
+  intro t ht
+  obtain ⟨htk, hsup⟩ := mem_filter.1 ht
+  obtain ⟨j, hj⟩ := nonempty_iff_ne_empty.2 hsup
+  obtain ⟨T, ⟨hTs, hc⟩, hjT⟩ := (gFrame P S y).mem_Sup.1 hj
+  obtain ⟨T', hsub, hne, hconn, hdisj⟩ := exists_component S ⟨j, hjT⟩
+  have hhit : ∀ j ∈ T', (uniq S T' j).card ≤ (uhit S T' t j).card + 2 := by
+    intro i hi
+    have e := uniq_component S hsub hdisj hi
+    have := hits_of_contained P S y hP hc (hsub hi)
+    simp only [uhit, e] at this ⊢
+    exact this
+  have hT's : T'.card ≤ s := (card_le_card hsub).trans hTs
+  have hneed := need_le_hits S hexp hne hT's hhit
+  obtain ⟨L, hlen, hwalk, hset⟩ := walk_of_conn S hconn
+  obtain ⟨H, hHsub, hHcard⟩ := exists_subset_card_eq hneed
+  have hr := hne.card_pos
+  simp only [mem_biUnion, mem_Icc]
+  refine ⟨T'.card, ⟨hr, hT's⟩, L, mem_walks S _ L (by omega) hwalk, H, ?_, ?_⟩
+  · rw [mem_powersetCard, hset]
+    exact ⟨hHsub.trans inter_subset_right, hHcard⟩
+  · exact mem_filter.2 ⟨htk, hHsub.trans inter_subset_left⟩
+
+/-- **Density (union bound).** With at most `Dg ≥ 1` neighbours per constraint, `ρ = 1024 Dg²`
+and `z = ρ² k / n ≤ 1/4`, at most `32 m z² · C(n,k)` sets of size `k` have nonempty MN support. -/
+theorem card_bad_le (hP : Stifled2 5 P) {s : ℕ} (hexp : Expands S s) {Dg : ℕ}
+    (hD : ∀ b, (nbrs S b).card ≤ Dg) (hDg : 1 ≤ Dg) (hn : 0 < n) (k : ℕ)
+    (hz : ((1024 * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n) ≤ 1 / 4) :
+    (((powersetCard k univ).filter (fun t => (gFrame P S y).Sup s t ≠ ∅)).card : ℝ) ≤
+      32 * m * ((((1024 * Dg ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2) * n.choose k := by
+  classical
+  set ρ : ℝ := ((1024 * Dg ^ 2 : ℕ) : ℝ)
+  set q : ℝ := (k : ℝ) / n
+  set z := ρ ^ 2 * q
+  have hρ : 1 ≤ ρ := by
+    have : 1 ≤ 1024 * Dg ^ 2 := by nlinarith
+    show (1 : ℝ) ≤ ((1024 * Dg ^ 2 : ℕ) : ℝ)
+    exact_mod_cast this
+  have hq : 0 ≤ q := by positivity
+  refine (Nat.cast_le.2 (card_le_card (bad_subset P S y hP hexp k))).trans ?_
+  -- the per-`r` bound
+  have hr : ∀ r ∈ Icc 1 s, ((((walks S (2 * r - 2)).biUnion fun L =>
+      (powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
+        (powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℕ) : ℝ) ≤
+      m * (16 * z ^ 2 * (1 / 2) ^ r) * n.choose k := by
+    intro r hr
+    have hr1 : 1 ≤ r := (mem_Icc.1 hr).1
+    have hL : ∀ L ∈ walks S (2 * r - 2),
+        ((((powersetCard (need r) (nbhdK S L.toFinset)).biUnion fun H =>
+          (powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℕ) : ℝ) ≤
+          (2 : ℝ) ^ (10 * r) * (n.choose k * q ^ need r) := by
+      intro L hLw
+      refine (Nat.cast_le.2 card_biUnion_le).trans ?_
+      push_cast
+      have hNle : (nbhdK S L.toFinset).card ≤ 10 * r := by
+        have hlen : L.length = 2 * r - 1 := by
+          -- every walk in `walks ℓ` has `ℓ + 1` vertices
+          have : ∀ ℓ, ∀ L ∈ walks S ℓ, L.length = ℓ + 1 := by
+            intro ℓ
+            induction ℓ with
+            | zero => intro L hL; simp [walks] at hL; obtain ⟨j, rfl⟩ := hL; rfl
+            | succ ℓ ih =>
+              intro L hL
+              simp only [walks, mem_biUnion] at hL
+              obtain ⟨L', hL', hmem⟩ := hL
+              match L', hL', hmem with
+              | [], _, hmem => simp at hmem
+              | b :: L'', hL', hmem =>
+                obtain ⟨a, -, rfl⟩ := mem_image.1 hmem
+                have := ih _ hL'
+                simp only [List.length_cons] at this ⊢
+                omega
+          have := this _ L hLw; omega
+        have h1 : (nbhdK S L.toFinset).card ≤ 5 * L.toFinset.card := by
+          refine card_biUnion_le.trans ?_
+          calc ∑ j ∈ L.toFinset, (univ.image (S j)).card ≤ ∑ _j ∈ L.toFinset, 5 :=
+                sum_le_sum fun j _ => card_image_le.trans (by simp)
+            _ = 5 * L.toFinset.card := by rw [sum_const, smul_eq_mul, mul_comm]
+        have h2 := List.toFinset_card_le L
+        omega
+      calc ∑ H ∈ powersetCard (need r) (nbhdK S L.toFinset),
+            (((powersetCard k (univ : Finset (Fin n))).filter (H ⊆ ·)).card : ℝ)
+          ≤ ∑ _H ∈ powersetCard (need r) (nbhdK S L.toFinset), (n.choose k * q ^ need r : ℝ) := by
+            refine sum_le_sum fun H hH => ?_
+            have := card_supersets_le hn k H
+            rwa [(mem_powersetCard.1 hH).2] at this
+        _ = ((nbhdK S L.toFinset).card.choose (need r) : ℝ) * (n.choose k * q ^ need r) := by
+            rw [sum_const, card_powersetCard, nsmul_eq_mul]
+        _ ≤ (2 : ℝ) ^ (10 * r) * (n.choose k * q ^ need r) := by
+            gcongr
+            calc ((nbhdK S L.toFinset).card.choose (need r) : ℝ)
+                ≤ ((2 ^ (nbhdK S L.toFinset).card : ℕ) : ℝ) := by
+                  exact_mod_cast Nat.choose_le_two_pow _ _
+              _ ≤ (2 : ℝ) ^ (10 * r) := by
+                  push_cast; exact pow_le_pow_right₀ (by norm_num) hNle
+    refine (Nat.cast_le.2 card_biUnion_le).trans ?_
+    push_cast
+    refine (sum_le_sum hL).trans ?_
+    rw [sum_const, nsmul_eq_mul]
+    have hW : ((walks S (2 * r - 2)).card : ℝ) ≤ m * (Dg : ℝ) ^ (2 * r - 2) := by
+      exact_mod_cast card_walks S hD _
+    have hT := term_le hρ hq (by simpa using hz) r
+    have hDr : (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r) ≤ ρ ^ r := by
+      have hDg' : (1 : ℝ) ≤ Dg := by exact_mod_cast hDg
+      calc (Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r) ≤ (Dg : ℝ) ^ (2 * r) * 2 ^ (10 * r) := by
+            gcongr
+            · omega
+        _ = ρ ^ r := by
+            simp only [ρ]; push_cast
+            rw [mul_pow, pow_mul, pow_mul]; norm_num; ring
+    have hC : (0 : ℝ) ≤ n.choose k := by positivity
+    calc ((walks S (2 * r - 2)).card : ℝ) * (2 ^ (10 * r) * (n.choose k * q ^ need r))
+        ≤ m * (Dg : ℝ) ^ (2 * r - 2) * (2 ^ (10 * r) * (n.choose k * q ^ need r)) := by
+          gcongr
+      _ = m * ((Dg : ℝ) ^ (2 * r - 2) * 2 ^ (10 * r)) * q ^ need r * n.choose k := by ring
+      _ ≤ m * ρ ^ r * q ^ need r * n.choose k := by gcongr
+      _ = m * (ρ ^ r * q ^ need r) * n.choose k := by ring
+      _ ≤ m * (16 * z ^ 2 * (1 / 2) ^ r) * n.choose k := by gcongr
+  refine (Nat.cast_le.2 card_biUnion_le).trans ?_
+  push_cast
+  refine (sum_le_sum hr).trans ?_
+  rw [← sum_mul, ← mul_sum, ← mul_sum]
+  have hgeo : ∑ r ∈ Icc 1 s, (1 / 2 : ℝ) ^ r ≤ 2 := by
+    refine le_trans (sum_le_sum_of_subset_of_nonneg (t := range (s + 1)) ?_ ?_)
+      (sum_geometric_two_le _)
+    · intro r hr; simp at hr ⊢; omega
+    · intros; positivity
+  have hm : (0 : ℝ) ≤ m := by positivity
+  have hC : (0 : ℝ) ≤ n.choose k := by positivity
+  calc (m : ℝ) * (16 * z ^ 2 * ∑ r ∈ Icc 1 s, (1 / 2 : ℝ) ^ r) * n.choose k
+      ≤ m * (16 * z ^ 2 * 2) * n.choose k := by gcongr
+    _ = 32 * m * z ^ 2 * n.choose k := by ring
+
+end Count
+
 end PCLower
