@@ -233,6 +233,20 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - To our knowledge the first monotone circuit lower bound in Lean. Thiemann's Isabelle entry (AFP `Clique_and_Monotone_Circuits`, 2022) proves Razborov's exponential bound with sunflowers; the bound here is quasi-polynomial.
 - One frozen state, not the training process. Nothing is said about networks with inverter cells.
 
+## Without inverter cells, guarded networks need exponentially many cells for an explicit NP function (Lean: `lean/MonoPoly.lean`)
+
+**Claim.** Every monotone circuit for Andreev's polynomial function (does a `p × p` Boolean matrix contain the graph of a polynomial of degree < t over ZMod p?) has at least 8^t / 2 gates, for a prime p ≤ 128t²(log₂ t + 1). With N = p² variables this is 2^Ω(N^(1/4) / √(log N)). So every inverter-free network computing it has exponentially many cells. No computational assumption is used.
+
+**Proved in Lean** (no `sorry`; the audit checks 6943 declarations, standard axioms only; details in `lean/notes/Monotone_results.md`, §5).
+- **Same method.** `criterion` from `MonoSwitch.lean`, unchanged: only the tests change. For clique, r edges force only about √(2r) vertices; for polynomials, r entries force r independent conditions.
+- **Counting.** `graph_unique`, `pos_monomial_poly` (Vandermonde: s entries lie on at most one graph), `pos_clause_poly`, `neg_clause_poly`, `bad_card`.
+- **Lower bound.** `poly_lower_bound`: M^s ≤ 2sc(s−1)^s or p^s ≤ 2sc(2(s−1))^s whenever 2(s−1) ≤ p and 2p^s(M−1)^p ≤ M^p. `poly_exp`: t^t ≤ 2sc for a prime 9t⁴ < p ≤ 18t⁴. `poly_exp_sharp`, `poly_exponential_sharp`: 8^t ≤ 2sc for a prime 64t²L < p ≤ 128t²L, t ≤ 2^L.
+- **Networks.** `net_poly_lower_bound` for every fan-in and cap; `native_poly_exp`: a native network computing the function has 8^t ≤ 2(p² + 29n).
+
+**Scope.**
+- The bound is classical: Andreev (1985) 2^Ω(N^(1/8−o(1))), Alon–Boppana (1987) 2^Ω(N^(1/4)√(log N)). New here: the machine-checked proof by the switching lemma, without sunflowers, and its transfer to kernel-R networks.
+- For clique the bound stays quasi-polynomial. One frozen state, not the training process. Nothing is said about networks with inverter cells.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
