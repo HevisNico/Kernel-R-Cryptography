@@ -147,6 +147,6 @@ c₁d₀(4h+2)·n ≤ 64Δa²M·s (c₁ = 72 at arity 5, 1092 at arity 15), c₂
 - **exp(Ω(n)) on uniform random wirings** (see "Task 3" above for the precise obstruction and plan) without the polylog loss: the loss comes from the maximum
   variable degree d₀ = Θ(log n), which enters Braun's occurrence condition (|nb X| ≤ 6d₀|X|) and the
   neighbour count ρ. A version tolerating a few high-degree variables (or a bounded-degree random
-  model) would give exp(Ω(n)) there; until then `resLin_hardness_random` (assuming `PangDegreeSize`)
-  is the only exp(Ω(n)) statement for uniform wirings.
+  model) would give exp(Ω(n)) there; until then exp(Ω(n)) for uniform wirings comes only through Pang's relation, now
+  machine-checked (`resLin_hardness_random_unconditional`, `PangBridge.lean`).
 - Constants are astronomical (a² ≈ 4.3·10¹⁷·d₀⁸ at arity 5).

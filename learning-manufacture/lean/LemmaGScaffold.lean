@@ -5,7 +5,8 @@ import LemmaGRandom
 * `ResLin Ax l`: DAG-like Res(⊕) = Res(PC₁/𝔽₂) derivations (Pang's syntactic rules: axioms,
   the Boolean axioms `(xᵢ = 0) ∨ (xᵢ = 1)` and `(0 = 0)`, linear combination, weakening,
   deletion of `0 = 1`), as the list of lines; its size is the length. `resLin_sound`.
-* **`PangDegreeSize`** (named `Prop`, *not proved here*): Pang, arXiv 2610.00837, Thm 1.1 with
+* **`PangDegreeSize`** (a `Prop`, proved in `PangBridge.lean` as `pangDegreeSize_holds` from Attia
+  Ahmed's Lean formalisation of Pang's theorem): Pang, arXiv 2610.00837, Thm 1.1 with
   `p = 2`, `r = 1` (Thm 1.1): if the PC encoding of a width-`w` CNF on `n` variables has no
   degree-`D` refutation over `𝔽₂` and `D ≥ max(32, 8w)`, every Res(⊕) refutation has size
   `≥ exp(D²/(2048n))`.
@@ -85,7 +86,7 @@ theorem resLin_sound {Ax : Set (Clause (Fin n))} {x : Fin n → Bool} (hx : ∀ 
     · exact ih D hD
 
 /-- **Pang's degree–size relation for Res(⊕)** (arXiv 2610.00837, Thm 1.1 with `p = 2`,
-`r = 1`; cited, not proved here). -/
+`r = 1`; proved in `PangBridge.lean` as `pangDegreeSize_holds`, from Ahmed's formalisation). -/
 def PangDegreeSize : Prop :=
   ∀ (n : ℕ) (Ax : Set (Clause (Fin n))) (w D : ℕ), (∀ C ∈ Ax, C.card ≤ w) → max 32 (8 * w) ≤ D →
     ¬ PCRefutes (clausePoly (ZMod 2) '' Ax) D →

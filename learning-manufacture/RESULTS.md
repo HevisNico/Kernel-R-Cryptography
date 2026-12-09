@@ -426,12 +426,12 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **The predicate.** 15 inputs in 5 blocks of 3. Each block gives its parity, and the output is the majority of the 5 parities. It is 2-stifled, balanced, of algebraic immunity 3 and 2-resilient. r = 3 is the smallest block size with resiliency ≥ 2.
 
-**Proved in Lean** (no `sorry`; the audit checks 3758 declarations, standard axioms only; the only named hypothesis is `PangDegreeSize`).
+**Proved in Lean** (no `sorry`; standard axioms only; `PangDegreeSize` is now proved, see the Pang section below).
 - `ext_csp_iff`, `mx_keys_iff_preimage`, `mx_nativeCells`, `mx_size`. The native gadget (`NativeGold.net`, unchanged) runs on an extended CSP in which the 5m block parities are extra race bits, forced by XOR checks. Lived histories correspond exactly to preimages of MAJ5∘XOR₃. Size: 2n + 964m cells, logic depth unchanged.
 - `stifled2_majXor` for every r ≥ 1.
 - `majXor3_pc_degree`: PC degree > s/(1092·d₀) on expanding wirings. With `PCSubst` (Boolean and local completeness, substitution), the bound carries over to the extended CNF (`ext_pc_degree_char2`).
 - `pc_hardness_random15`, `ext_pc_hardness_random`: the random-wiring version for 15-ary scopes.
-- Assuming `PangDegreeSize`: `resLin_ext_random` gives Res(⊕) size exp(Ω(n)) on the extended CNF, and `resLin_certifies_no_mxkey`.
+- `resLin_ext_random_unconditional` (`PangBridge.lean`, from Ahmed's formalisation of Pang's relation): Res(⊕) size exp(Ω(n)) on the extended CNF for almost all 15-wirings, and `resLin_certifies_no_mxkey`.
 
 **Measured** (fits at small n).
 - CDCL: log₂ time ≈ 0.32–0.40·n.
@@ -448,7 +448,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 The known sub-n² tools act only from m ≳ n^1.5.
 
 **Scope.**
-- Pang's relation is assumed.
+- Pang's relation is used through Ahmed's Lean proof (a pinned dependency), not re-proved here.
 - The random version covers r = 3 only.
 - The general-field transfer loses a factor r.
 - The constants are astronomical (M ≈ 10³³Δ⁴).
@@ -472,23 +472,23 @@ The known sub-n² tools act only from m ≳ n^1.5.
 
 **The chain.** Braun's criterion bounds the size by the dimension of a degree-k space separated from the low-degree consequences of the CNF. The Mikša–Nordström operator fixes the multilinear monomials with empty MN support and kills every derivable line (`Frame.mn_separated`), so these monomials span such a space. **Density at k = Θ(n) (L4)** is proved by alteration rather than by Harris/FKG and local LYM: the k-sets contain on average at most 32m(ρ²k/n)² witnesses (connected constraint sets with enough hits, counted by covering walks; `sum_wcount_le`); deleting one variable per witness leaves a good (k−w)-set, whence C(n, k−w) ≤ 2C(k,w)·#good (`card_good_ge`), and C(k,w) ≤ e^{w(1+ln(k/w))} (`choose_le_exp`) is e^{O(k²/n)} for w = Θ(k²/n), k = Θ(n).
 
-**Scope.** exp(Ω(n)) on *uniform* random wirings, without the polylog loss (which comes from the maximum variable degree d₀ = Θ(log n) in Braun's occurrence condition), still assumes `PangDegreeSize` (`resLin_hardness_random`, `resLin_ext_random`). Constants are astronomical (a² ≈ 4·10¹⁷d₀⁸).
+**Scope.** exp(Ω(n)) on *uniform* random wirings, without the polylog loss (which comes from the maximum variable degree d₀ = Θ(log n) in Braun's occurrence condition), follows from Pang's relation, machine-checked by Attia Ahmed (`resLin_hardness_random_unconditional`, `resLin_ext_random_unconditional`; see below). On bounded-degree expanders the two methods give independent proofs of exp(Ω(n)). Constants are astronomical (a² ≈ 4·10¹⁷d₀⁸).
 
-## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `hardness/reslin-general/`)
+## General Res(⊕): a linear PC degree bound in Lean, and an exponential Res(⊕) bound through Pang's relation (`lean/LemmaG*.lean`, `lean/PangBridge.lean`, `hardness/reslin-general/`)
 
-**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`; the audit checks 3479 declarations, standard axioms only. The only unproved link is Pang's degree–size relation (arXiv:2610.00837, Thm 1.1 with p = 2, r = 1; a 2026 preprint, not peer-reviewed). It is stated as the named Prop `PangDegreeSize` in `LemmaGScaffold.lean`.
+**Status.** Lemma G and its random-wiring version are proved in Lean, with no `sorry`, standard axioms only. Pang's degree–size relation (arXiv:2610.00837, Thm 1.1 with p = 2, r = 1; a 2026 preprint, not peer-reviewed) is stated as `PangDegreeSize` in `LemmaGScaffold.lean` and is now **proved** (`pangDegreeSize_holds`, `PangBridge.lean`) from Attia Ahmed's machine-checked Lean proof of Pang's Theorem 1.1 at p = 2, r = 1 (github.com/Attia-Ahmed/resxor-degree-size, Apache-2.0, a Lake dependency pinned to commit 108c04e). The bridge runs Ahmed's simulation (Pang's Prop. 5.1) on our `ResLin` derivations directly, so no proof is translated and the size factor is 1. It also shows that Ahmed's standard PC from Q(F) is contained in our PC from the clause polynomials (`std_to_pc`), so our `¬ PCRefutes` gives his hypothesis. The audit, which now also covers the imported `ResXor` modules, checks 7329 declarations.
 
 **In Lean.**
 - `PCBasic`, `PCReduce`: Polynomial Calculus over any field with Boolean axioms, its soundness, clause polynomials, Razborov's criterion, and normal forms.
 - `PCExpander`: the Mikša–Nordström theorem (Thm 3.8) in the case used here (`Frame.mn_no_refutation`).
 - `lemmaG_degree`: for every target and every field, PC degree > (1−2ε)s/(6·d₀·C(k−1,2)). `lemmaG_forcing3` gives degree > s/(72·d₀) for 3-forcing predicates such as maj5 on `Expands` wirings.
 - `pc_hardness_random`, `maj5_pc_hardness_random`: for all but a (128K⁴ + 144MΛ)/n fraction of wirings, PC degree > ⌊n/(72MΛ)⌋. A union bound on variable occurrences replaces the bounded-degree hypothesis.
-- `ResLin` (DAG-like Res(⊕)) with its soundness. Assuming `PangDegreeSize`, `resLin_hardness_random` gives Res(⊕) size ≥ exp(⌊n/(72MΛ)⌋²/(2048n)), and `resLin_certifies_no_key` links refutations to "post y has no lived history".
+- `ResLin` (DAG-like Res(⊕)) with its soundness. `resLin_hardness_random_unconditional` gives Res(⊕) size ≥ exp(⌊n/(72MΛ)⌋²/(2048n)) for all but a (128K⁴ + 144MΛ)/n fraction of uniform random wirings, for every 3-forcing predicate, and `resLin_certifies_no_key` links refutations to "post y has no lived history".
 
 **The chain.**
 1. **The object.** A 2-stifled predicate: for every pair of positions and either output bit, the other positions can be fixed to force that bit. For k = 5 this is `Forcing3` of `lean/TreeResLin*.lean`; maj5 is an example. The wiring has bounded variable degree and |N(T)| ≥ (k−1−ε)|T| for |T| ≤ s, with ε < 1/2. `Expands` gives this with ε = 1/4.
 2. **Lemma G.** For every target y, Polynomial Calculus over every field (GF(2) included) needs degree > (1−2ε)s/(6·d₀·C(k−1,2)) = Ω(n) to refute the canonical CNF. The proof applies Mikša–Nordström, Thm 3.8 (no excluded clauses; (k−2)-subsets of the scopes as variable groups). The core step was checked exactly: 0 violations on the 59 small clusters where a constant fix exists.
-3. **Pang.** PC degree > D ≥ max(32, 8w) gives Res(⊕) size ≥ exp(D²/(2048n)). Hence size exp(Ω(n)) for DAG-like Res(⊕).
+3. **Pang** (machine-checked by Ahmed, bridged in `PangBridge.lean`). PC degree > D ≥ max(32, 8w) gives Res(⊕) size ≥ exp(D²/(2048n)). Hence size exp(Ω(n)) for DAG-like Res(⊕).
 4. **The learner.** `key_iff_sat` and the native gadget of `lean/NativeGadget.lean` cover any 5-input predicate. Certifying that a public state cannot be forged is therefore exactly refuting this CNF.
 
 **Scope.**
