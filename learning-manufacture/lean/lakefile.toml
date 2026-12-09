@@ -1,12 +1,18 @@
 name = "kernel_r_cryptography"
 version = "0.1.0"
-defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "Audit"]
+defaultTargets = ["OrderNecessity", "OrderGoldreich", "GoldKey", "Plurality", "OrderDegeneracy", "OrderHamilton", "Deniability", "Perceptron", "HingeSGD", "MinibatchSGD", "Pegasos", "BiasSGD", "ForgerySIS", "OwnerCheck", "ZeroPort", "Headline", "General", "OrderGoldreichL", "HardHalf", "HardHalfSize", "HardHalfExpansion", "HardHalfScaffold", "Universal", "TreeResLin", "TreeResLinBound", "TreeResLinBarrier", "TreeResLinMain", "TreeResLinScaffold", "NativeCells", "NativeGadget", "NativeGadgetScaffold", "PCBasic", "PCReduce", "PCExpander", "LemmaG", "LemmaGRandom", "LemmaGScaffold", "MajXor", "PCSubst", "MajXorPC", "MajXorRandom", "MajXorScaffold", "Oracle", "NativeHonest", "NetFront", "NativeInterface", "BraunPort", "BraunSep", "BraunGlue", "BraunResLin", "BraunDensity", "BraunMain", "BraunMajXor", "BraunLinear", "BraunLinearMain", "BraunLinearRandom", "StrongClique", "MonoSwitch", "MonoClique", "MonoNet", "PangBridge", "Audit"]
 leanOptions = { warningAsError = true }
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.35.0"
+
+# Attia Ahmed's machine-checked Pang Theorem 1.1 (p = 2, r = 1), Apache-2.0, pinned.
+[[require]]
+name = "ResXor"
+git = "https://github.com/Attia-Ahmed/resxor-degree-size"
+rev = "108c04ea7b08d37238e356bbbbeb05ec39836fed"
 
 [[lean_lib]]
 name = "OrderNecessity"
@@ -190,3 +196,6 @@ name = "MonoClique"
 
 [[lean_lib]]
 name = "MonoNet"
+
+[[lean_lib]]
+name = "PangBridge"
