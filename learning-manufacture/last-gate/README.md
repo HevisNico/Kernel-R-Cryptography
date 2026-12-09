@@ -5,6 +5,7 @@ far and will be extended as the route advances.
 
 Tags:
 - **[Lean]**: proved in Lean (`lean/ArrowPair.lean`, `lean/ForestCover.lean`, `lean/PeelCover.lean`,
+  `lean/RegularRandom.lean`,
   `lean/CspGadget.lean`, `lean/CspGadgetMajXor.lean`, `lean/CspGadgetFilters.lean`), with no `sorry`
   and covered by `#audit_project`.
 - **[paper]**: proved on paper. Where marked, it was also checked by brute force at small n with the
@@ -223,8 +224,9 @@ The ladder of relaxations maps onto the ladder of circuit classes.
   can be augmented to cover a. The thresholds are δ < 1/5 at d = 4 and δ < 1/3 at d = 5. The
   expansion holds with high probability by a union bound shaped like `card_not_expands_le`.
 
-**Round 8: Lemma 5's conclusion, by peeling and counting** [Lean, `PeelCover.lean`, except the
-probabilistic expansion step and the Res bound, which are derived on paper]
+**Round 8: Lemma 5's conclusion, by peeling and counting** [Lean, `PeelCover.lean`; the
+probabilistic expansion step in `RegularRandom.lean`, for the layered model below; the Res bound
+is derived on paper]
 - **Setting.** Fix IN (a set of lessons, with Z = ∪IN) and OUT (a set of lessons). A lesson is
   *available* if it is not in OUT and misses Z. a(u) is the number of available lessons through u.
   An *obstruction* is a set G ⊆ V∖Z that no packing of available lessons covers. It is *minimal*
@@ -251,11 +253,17 @@ probabilistic expansion step and the Res bound, which are derived on paper]
 - **Lemma 5′, corrected.** The literal form is false (§8). The true form: if Δ|S| ≤ s and
   Σ_{u∈I}(a(u) − 4) ≥ 0 for every I ⊆ S∖Z (pointwise: each port of S∖Z has ≤ d − 4 lessons that are
   in OUT or meet Z), then S is covered.
-- **Expansion of random regular curricula.** [derived] In the configuration model, t lesson slots
-  fall inside r ports with probability ≤ (r/n)^{3t}, the bound of `card_boxed3_le`. So `term3_le`
-  applies: `Expands3` holds up to s = ⌊n/M⌋, M = ⌈32K⁴⌉, K = 2e³d/3. That is M ≈ 2.6·10⁸ at d = 4
-  and 6.4·10⁸ at d = 5. The resulting depth bound is about n/(1.1·10⁹) at d = 4: linear, with a
-  tiny constant.
+- **Expansion of random regular curricula.** [Lean, `RegularRandom.lean`, layered model] Take
+  n = 3q ports and d independent uniform permutations; layer k cuts the ports into the triples
+  {σ_k(3i), σ_k(3i+1), σ_k(3i+2)}, and the curriculum is the union of the d layers (every degree
+  is exactly d). In this model t lessons fall inside r ports with probability ≤ (r/n)^{3t}
+  (`card_layerWiring_boxed3_le`), the bound of `card_boxed3_le`, so `term3_le` applies:
+  `Expands3` holds up to s = ⌊n/M⌋, M = ⌈32K⁴⌉, K = 2e³d/3, outside a 64K⁴/n fraction. With
+  `PeelCover.lean` this gives `depth_linear_random_regular`: for d ≥ 4 and n ≥ 2M, all but a
+  64K⁴/n fraction of these curricula have every separating decision tree of depth > ⌊s/d⌋.
+  M ≈ 2.6·10⁸ at d = 4 and 6.4·10⁸ at d = 5; the depth bound is about n/(1.1·10⁹) at d = 4:
+  linear, with a tiny constant. [derived] The same count applies in the configuration model; the
+  transfer between models, and to the filtered family, is not formalised.
 - **Res for d ≥ 5.** [derived, round 8] Take the CSP whose constraint at port v is "at least one
   lesson through v" together with "at most one" at every port of N(H_v). A medium clause D of a
   refutation gives a minimal obstruction G (s′/2 < |G| ≤ s′, s′ = ⌊s/d⌋) with IN and OUT read off
@@ -315,8 +323,10 @@ the dictionary. [measured] Decision-tree depth = n for n = 8, 10, 11, 13.
 ## 8. Open items, and what would kill the route
 
 - **Lemma 5 ⇒ Ω(n) decision-tree depth** for the filtered regular family (§6). Conclusion proved in
-  round 8 (peeling and counting), in Lean (`PeelCover.lean`) given expansion; the expansion of random
-  regular curricula is derived on paper.
+  round 8 (peeling and counting), in Lean (`PeelCover.lean`) given expansion. For the union of d
+  independent uniform triple partitions, the expansion and the linear depth are in Lean
+  (`RegularRandom.lean`, all but a 64K⁴/n fraction); the configuration model and the filtered
+  family (conditioning on passing the filters) are not formalised.
 - **Lemma 5′ ⇒ Ω(n) decision-tree depth and an exponential Res bound** for the natural encoding
   (§6). Its literal form is false at size d + 1 (kill test below). Round 8 proves a corrected form,
   which gives linear Res width for d ≥ 5 with tiny constants (§6).
@@ -451,7 +461,8 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
 - **What it does not give.** Interpolation still runs one way only, so this gives no
   inseparability. The arrow pair of C_F could still have a cheap reason outside the dictionary.
   Through §8bis it rules out invariants *with provable closure* only. And C_F is a gadget family,
-  not the random regular family of §6 (where round 8 now gives linear depth on paper).
+  not the random regular family of §6 (where round 8 gives linear depth, in Lean for the layered
+  random model of `RegularRandom.lean`).
 - **Lean.** `lean/CspGadget.lean` (454 lines) formalises the gadget for every CSP of
   `HardHalf.lean`:
   - exact cover ⇔ satisfiable, and arrow pair disjoint ⇔ unsatisfiable;
@@ -529,6 +540,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-09: Lemma 5 in Lean (`PeelCover.lean`): peel step, Key Lemma, coverability of small sets
   under 7/4 expansion with degrees ≥ 4, linear depth and κ₁, corrected Lemma 5′. No gap found in
   the paper proof; `c.Nodup` is necessary.
+- 2026-12-09: the probabilistic step of Lemma 5 in Lean (`RegularRandom.lean`): for the union of d ≥ 4
+  independent uniform triple partitions of n = 3q ports, all but a 64K⁴/n fraction (K = 2e³d/3)
+  have no repeated lesson, degrees d, 7/4 expansion up to ⌊n/M⌋ and separating depth > ⌊⌊n/M⌋/d⌋.
 - 2026-12-09: the filters in Lean (`CspGadgetFilters.lean`): cover equations ⇔ basic affine
   relaxation, fractional cover ⇔ basic LP, balanced CSPs pass half-weight and GF(q), and the xorAnd
   gadget curricula pass every filter with linear separating depth on almost all wirings.

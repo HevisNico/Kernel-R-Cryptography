@@ -48,9 +48,13 @@ Remarks:
 
 ## What is not covered
 
-- **The probabilistic step.** Random 4- and 5-regular curricula (configuration model) satisfy
-  `Expands74` up to s = ⌊n/M⌋. This follows from the count of `SwitchRandom` (`card_boxed3_le`,
-  `term3_le`) and is derived on paper, not formalised. The constants are tiny (M ≈ 2.6·10⁸ at
-  d = 4).
+- **The probabilistic step** is now in Lean, in `RegularRandom.lean` (notes in
+  `RegularRandom.md`), for one model: the union of d independent uniform partitions of n = 3q
+  ports into triples. For d ≥ 4, `depth_linear_random_regular` shows that all but a 64K⁴/n
+  fraction of these curricula (K = 2e³d/3) have no repeated lesson, all degrees d, `Expands74` up
+  to s = ⌊n/M⌋ (M = ⌈32K⁴⌉), and separating depth > ⌊s/d⌋; `card_not_regHyps_le` states the
+  hypotheses of Lemma 5 alone. The constants are tiny (M ≈ 2.6·10⁸ at d = 4). The configuration
+  model and the filtered family of README §6 are not covered: no transfer between models is
+  formalised.
 - **The Res width bound for d ≥ 5** that the corrected Lemma 5′ gives (README §6) is not
   formalised.

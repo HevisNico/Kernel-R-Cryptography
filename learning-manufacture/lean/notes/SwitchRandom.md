@@ -32,6 +32,7 @@ New definitions (namespace `M2`):
 | a box `T → R` has probability at most `(|R|/n)^{3|T|}` | `card_boxed3_le` | `n ≥ 1` |
 | one union-bound term is at most `32K⁴/n · t/2^t` | `term3_le` | `m ≤ Δn`, `Δ ≥ 1`, `32K⁴t ≤ n` |
 | at most `64K⁴/n · #wirings` wirings fail `Expands3 S s` | `card_not_expands3_le` | `m ≤ Δn`, `Δ ≥ 1`, `n ≥ 1`, `32K⁴s ≤ n` |
+| the same for any random wiring `W ω` whose boxes have probability `≤ (|R|/n)^{3|T|}` (used by `RegularRandom.lean`) | `card_not_expands3_le_of_box` | as above, plus the box bound |
 | an expanding wiring has distinct lessons | `curr_nodup` | `Expands3 S s`, `s ≥ 2` |
 | an expanding wiring gives an expanding curriculum | `lessonExpanding_curr` | `Expands3 S s` |
 | an expanding wiring has a rigid past | `pastRigid_of_expands` | `Expands3 S s`, `s ≥ 2` |
