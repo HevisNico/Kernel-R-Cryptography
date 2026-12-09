@@ -265,4 +265,151 @@ theorem extInit_cover (S : WiringK (5 * 3) n m) (y : Fin m → Bool) [Nonempty (
   · exact ⟨Classical.arbitrary _, fun x _ => by
       rw [pull, MathResearch.restrict_clause_holds]; exact htaut _⟩
 
+/-- The numerical end of the argument: if `C(n,k) ≤ 2|Good|` and
+`|Good| ≤ Lc·C(n − (h(k+1)+1) + k, k)`, then `exp((h−1)k²/n) ≤ 2 Lc`. -/
+theorem exp_bound_of_good {n k h G Lc : ℕ} (hh : 1 ≤ h) (hk : 1 ≤ k) (hhk : h * (k + 1) + 1 ≤ n)
+    (hGood : (n.choose k : ℝ) ≤ 2 * G)
+    (hbraun : G ≤ Lc * (n - (h * (k + 1) + 1) + k).choose k) :
+    Real.exp (((h - 1 : ℕ) : ℝ) * k ^ 2 / n) ≤ 2 * Lc := by
+  have hn : 0 < n := by omega
+  set A := n.choose k
+  have hkn : k ≤ n := by nlinarith
+  have hA : 0 < A := Nat.choose_pos hkn
+  obtain ⟨N', hN'⟩ : ∃ N', N' = n - (h * (k + 1) + 1) + k := ⟨_, rfl⟩
+  rw [← hN'] at hbraun
+  have hhk1 : k + 1 ≤ h * (k + 1) := Nat.le_mul_of_pos_left _ hh
+  have hN'n : N' ≤ n := by omega
+  have hN'k : k ≤ N' := by omega
+  have hcomp := choose_mul_pow_le_of_le hN'n k
+  have hpow : (n : ℝ) ^ k ≤ 2 * Lc * (N' : ℝ) ^ k := by
+    have hb : (G : ℝ) ≤ Lc * N'.choose k := by exact_mod_cast hbraun
+    have hnk : (0 : ℝ) ≤ (n : ℝ) ^ k := by positivity
+    have hL0 : (0 : ℝ) ≤ Lc := by positivity
+    have h0 : (A : ℝ) ≤ 2 * Lc * N'.choose k := by linarith
+    have h2 : ((N'.choose k * n ^ k : ℕ) : ℝ) ≤ ((A * N' ^ k : ℕ) : ℝ) := by exact_mod_cast hcomp
+    push_cast at h2
+    have hA' : (0 : ℝ) < A := by exact_mod_cast hA
+    have : (A : ℝ) * n ^ k ≤ A * (2 * Lc * (N' : ℝ) ^ k) :=
+      calc (A : ℝ) * n ^ k ≤ 2 * Lc * N'.choose k * n ^ k := mul_le_mul_of_nonneg_right h0 hnk
+        _ = 2 * Lc * (N'.choose k * n ^ k) := by ring
+        _ ≤ 2 * Lc * (A * N' ^ k) := mul_le_mul_of_nonneg_left h2 (by positivity)
+        _ = A * (2 * Lc * (N' : ℝ) ^ k) := by ring
+    exact le_of_mul_le_mul_left this hA'
+  -- `exp(k (n − N')/n) ≤ (n/N')^k`
+  have hN'pos : (0 : ℝ) < N' := by exact_mod_cast (show 0 < N' by omega)
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
+  have hgap : ((h - 1 : ℕ) : ℝ) * k ≤ (n : ℝ) - N' := by
+    have : (h - 1) * k + N' ≤ n := by
+      have : (h - 1) * k + k ≤ h * (k + 1) + 1 := by
+        rcases Nat.exists_eq_add_of_le hh with ⟨h', rfl⟩
+        simp only [Nat.add_sub_cancel_left]; nlinarith
+      omega
+    have : (((h - 1) * k + N' : ℕ) : ℝ) ≤ n := by exact_mod_cast this
+    push_cast at this; linarith
+  have hratio : Real.exp (((h - 1 : ℕ) : ℝ) * k / n) ≤ n / N' := by
+    rw [le_div_iff₀ hN'pos]
+    have h1 := Real.add_one_le_exp (-(((h - 1 : ℕ) : ℝ) * k / n))
+    have h2 : Real.exp (((h - 1 : ℕ) : ℝ) * k / n) * Real.exp (-(((h - 1 : ℕ) : ℝ) * k / n)) = 1 := by
+      rw [← Real.exp_add]; simp
+    have h3 : (N' : ℝ) ≤ n * (-(((h - 1 : ℕ) : ℝ) * k / n) + 1) := by
+      rw [mul_add, mul_one, mul_neg, mul_div_cancel₀ _ hnpos.ne']; linarith
+    have hE : 0 < Real.exp (((h - 1 : ℕ) : ℝ) * k / n) := Real.exp_pos _
+    calc Real.exp (((h - 1 : ℕ) : ℝ) * k / n) * N'
+        ≤ Real.exp (((h - 1 : ℕ) : ℝ) * k / n) * (n * Real.exp (-(((h - 1 : ℕ) : ℝ) * k / n))) := by
+          gcongr; exact h3.trans (by gcongr)
+      _ = n := by rw [mul_left_comm, h2, mul_one]
+  have hfin : Real.exp (((h - 1 : ℕ) : ℝ) * k ^ 2 / n) ≤ 2 * Lc := by
+    have e : Real.exp (((h - 1 : ℕ) : ℝ) * k ^ 2 / n) = Real.exp (((h - 1 : ℕ) : ℝ) * k / n) ^ k := by
+      rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [e]
+    calc Real.exp (((h - 1 : ℕ) : ℝ) * k / n) ^ k ≤ ((n : ℝ) / N') ^ k := by
+          gcongr
+      _ = (n : ℝ) ^ k / (N' : ℝ) ^ k := div_pow _ _ _
+      _ ≤ 2 * Lc := by rw [div_le_iff₀ (by positivity)]; exact hpow
+  exact hfin
+
+/-- **Unconditional Res(⊕) lower bound for the MAJ5∘XOR₃ learner on an expanding
+bounded-degree 15-wiring.** With `|N(T)| ≥ 55|T|/4` for `|T| ≤ s`, variable degree `≤ d₀`,
+`m ≥ 1`, `h, k ≥ 1`, `1092 d₀ k (max(2h+5, 4h+1)+1) ≤ s`, `16380 d₀ ≤ s`, `h(k+1)+1 ≤ n`, and,
+with `ρ = 4^15 (15 d₀)²`, `z = ρ² k / n ≤ 1/4`, `64 m z² ≤ 1`: every Res(⊕) refutation of the
+learner's extended CNF (for every `y`) has `exp((h−1)k²/n) ≤ 2(3·size + 32m)`. -/
+theorem resLin_ext_braun_expanding (S : WiringK (5 * 3) n m) (hm : 0 < m) {s d₀ : ℕ}
+    (hexp : ∀ T : Finset (Fin m), T.card ≤ s → (55 / 4 : ℝ) * T.card ≤ (nbhdK S T).card)
+    (hd₀ : 1 ≤ d₀)
+    (hdeg : ∀ v, (univ.filter fun q : Fin m × Fin (5 * 3) => S q.1 q.2 = v).card ≤ d₀)
+    (h k : ℕ) (hh : 1 ≤ h) (hk : 1 ≤ k)
+    (hB : 1092 * d₀ * (k * (max (2 * h + 5) (4 * h + 1) + 1)) ≤ s) (hs : 16380 * d₀ ≤ s)
+    (hhk : h * (k + 1) + 1 ≤ n)
+    (hz : ((4 ^ 15 * (15 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n) ≤ 1 / 4)
+    (hz2 : 64 * m * ((((4 ^ 15 * (15 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2) ≤ 1)
+    (y : Fin m → Bool) {l : List (LinClause (n + m * 5))} (hl : ResLin (extCNF 3 S y) l)
+    (hbot : (∅ : LinClause (n + m * 5)) ∈ l) :
+    Real.exp (((h - 1 : ℕ) : ℝ) * k ^ 2 / n) ≤ 2 * (3 * l.length + 32 * m) := by
+  classical
+  have hP2 : Stifled2 (5 * 3) (majXor 3) := stifled2_majXor (by norm_num)
+  have hn : 0 < n := by omega
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have : Nonempty (CanonIdx maj5 y) := by
+    obtain ⟨z, hz⟩ := forcing3_maj5 {0, 1, 2} (by decide) (!y ⟨0, hm⟩)
+    exact ⟨⟨(⟨0, hm⟩, z), by rw [hz z fun _ _ => rfl]; cases y ⟨0, hm⟩ <;> decide⟩⟩
+  have hexp' : ∀ T : Finset (Fin m), T.card ≤ s →
+      (((5 * 3 : ℕ) : ℝ) - 1 - 1 / 4) * T.card ≤ (nbhdK S T).card := by
+    intro T hT; have := hexp T hT; norm_num at this ⊢; linarith
+  set G := gFrame (majXor 3) S y
+  have hnb : ∀ X : Finset (Fin n), d₀ * X.card * 1092 ≤ s →
+      2 * ((G.nb X).card : ℝ) ≤ (1 - 2 * (1 / 4)) / 3 * s := by
+    intro X hX
+    have h1 := nb_card_le (majXor 3) S y X
+    have h2 := slots_card_le S hdeg X
+    have hC : (5 * 3 - 1).choose 2 = 91 := by decide
+    rw [hC] at h1
+    have : 2 * (G.nb X).card * 6 ≤ s := by nlinarith
+    have : (2 * (G.nb X).card * 6 : ℝ) ≤ s := by exact_mod_cast this
+    linarith
+  have hD : ∀ X : Finset (Fin n), X.card ≤ k * (max (2 * h + 5) (4 * h + 1) + 1) →
+      2 * ((G.nb X).card : ℝ) ≤ (1 - 2 * (1 / 4)) / 3 * s := fun X hX =>
+    hnb X (le_trans (le_of_le_of_eq (Nat.mul_le_mul_right 1092 (Nat.mul_le_mul_left d₀ hX))
+      (by ring)) hB)
+  have hvars : ∀ j, 2 * ((G.nb (G.vars j)).card : ℝ) ≤ (1 - 2 * (1 / 4)) / 3 * s := by
+    intro j
+    refine hnb _ ?_
+    have : (G.vars j).card ≤ 15 :=
+      card_image_le.trans (le_of_eq (by rw [card_univ, Fintype.card_fin]))
+    calc d₀ * (G.vars j).card * 1092 ≤ d₀ * 15 * 1092 := by gcongr
+      _ ≤ s := by omega
+  set Good := (powersetCard k (univ : Finset (Fin n))).filter fun t => G.Sup s t = ∅
+  have hGk : ∀ t ∈ Good, t.card ≤ k := fun t ht => (mem_powersetCard.1 (mem_filter.1 ht).1).2.le
+  have hGs : ∀ t ∈ Good, G.Sup s t = ∅ := fun t ht => (mem_filter.1 ht).2
+  obtain ⟨C, ⟨dag⟩, finish, hfin⟩ := resLin_ext_pullback S y hl hbot
+  have hbraun := braun_mn_bound G (δ := (1 - 2 * (1 / 4)) / 3) (by norm_num) (by omega)
+    (fun T hT => bd_card_ge (majXor 3) S y (by norm_num) hP2 T (hexp' T hT)) h k 5 hh hk hD
+    hvars _ (extA_hAx S y) (extInit S y) C dag finish hfin (extA S y) (extA_card S y)
+    (extInit_cover S y) (fun q => ⟨q, rfl⟩) Good hGk hGs
+  simp only [Fintype.card_fin] at hbraun
+  have hbad := card_bad_le (ar := 5 * 3) (majXor 3) S y (by norm_num) hP2 hexp'
+    (card_nbrs_le S hdeg) (Dg := 5 * 3 * d₀) (by omega) hn k (by
+      have e : (5 * 3 * d₀) = 15 * d₀ := by ring
+      rw [e]; exact hz)
+  have hsplit := card_filter_add_card_filter_not (s := powersetCard k (univ : Finset (Fin n)))
+    (fun t => G.Sup s t = ∅)
+  rw [card_powersetCard, card_univ, Fintype.card_fin] at hsplit
+  have hGood : (n.choose k : ℝ) ≤ 2 * Good.card := by
+    have h1 : ((Good.card : ℕ) : ℝ) + (((powersetCard k (univ : Finset (Fin n))).filter
+        fun t => ¬ G.Sup s t = ∅).card : ℝ) = n.choose k := by exact_mod_cast hsplit
+    have e : (5 * 3 * d₀) = 15 * d₀ := by ring
+    rw [e] at hbad
+    have h2 : (32 * m * ((((4 ^ 15 * (15 * d₀) ^ 2 : ℕ) : ℝ) ^ 2 * ((k : ℝ) / n)) ^ 2)) *
+        n.choose k ≤ n.choose k / 2 := by
+      have hA0 : (0 : ℝ) ≤ n.choose k := by positivity
+      nlinarith
+    have := hbad.trans h2
+    linarith
+  clear hbad hz hz2
+  have hfin := exp_bound_of_good hh hk hhk hGood hbraun
+  have hJ : Fintype.card (CanonIdx maj5 y) ≤ 32 * m := card_canonIdx_le maj5 y
+  have : ((3 * l.length + Fintype.card (CanonIdx maj5 y) : ℕ) : ℝ) ≤ 3 * l.length + 32 * m := by
+    have : 3 * l.length + Fintype.card (CanonIdx maj5 y) ≤ 3 * l.length + 32 * m := by omega
+    exact_mod_cast this
+  linarith
+
 end MajXor
