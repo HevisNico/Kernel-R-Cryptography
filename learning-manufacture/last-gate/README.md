@@ -538,6 +538,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `a5-killtest/attacks/` (scripts, raw outputs in `a5-killtest/attacks/logs/`, exact commands and reruns in its README) | literature attacks on the A₅ target: CHVW's rank attack as reconstructed (rectangles, rank of the block matrix), an AOW-style spectral norm test and its check with an orthogonal representation, the Z₃ control by GF(3) Gauss | `cd a5-killtest/attacks && python3 z3control.py 30,60,120,240,480 5` |
 | `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
+| [`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rung S2: rank-r linear invariants of the instance curriculum C_b. Its §9 summarises the checks on tiny hosts: marginal ranks, exact walk searches, the proof run as an algorithm, controls, adversarial searches | none (no script in the repository) |
 
 ## Changelog
 
@@ -594,3 +595,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   m = Θ(n) (`a5-killtest/attacks/`). §9: the magnification line is the Razborov–Rudich line relative
   to slice functions, so monotonicity is not a refuge on the slice [sketch, conditional on PRFs];
   details in `TOPDOWN.md`, §5ter.
+- 2026-12-09: rung S2 of the invariant ladder, written up as a refereed paper section
+  (`LINEAR-INVARIANTS.md`; author V, referee R; not in Lean). If Hom(G, F₂) = 0 and b is
+  unsatisfiable, the least number of F₂-linear forms of an invariant of the instance curriculum C_b
+  lies between ⌊s/Δ⌋ + 1 and (2 + 3|G|)(s + 1), with s the satisfiability width. An F_p version holds
+  modulo Alon–Linial–Meshulam, with a weaker self-contained Fourier version. One form suffices for
+  Z₃ over F₃. Added to the table of §10.

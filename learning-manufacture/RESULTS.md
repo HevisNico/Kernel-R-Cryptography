@@ -573,10 +573,43 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Reading.**
 - For A₅ the cover equations are solvable over every field (kill test above), so no subspace invariant exists. For Z₃ one exists over GF(3).
-- The rank-r rung asks for more: for every u of rank r ≤ εn, some lived state a with u(1_{[N]∖a}) = 0. That is open, and it is the next target.
+- The rank-r rung asks for more: for every u of rank r ≤ εn, some lived state a with u(1_{[N]∖a}) = 0. That is open, and it is the next target. (Update: the next entry settles the walk form of this rung on paper. The single-lived-state form stated here fails for large p and is open for small p.)
 - Without the disjointness guard (L ∩ w = ∅), the closure of the states under adding lessons is their linear span. So everything a richer class can add beyond this rung comes from the guard.
 
 **Scope.** Only the subspace case and the reduction are proved. No lower bound for rank r ≥ 2 with arbitrary S is claimed.
+
+## Rank-r linear invariants: Θ(n) linear forms are needed for A₅ over F₂, one suffices for Z₃ (paper, refereed; `last-gate/LINEAR-INVARIANTS.md`)
+
+**Claim.** This is rung S2 of the ladder of the previous entry.
+- **The objects.** C_b is the instance curriculum: the group gadget of `last-gate/TOPDOWN.md` §4, restricted to one right-hand side b. Its invariants considered here depend on the state w only through r linear forms of its indicator: I = {w : u(1_w) ∈ S}, with u : F_p^N → F_p^r linear and S arbitrary.
+- **The parameters.** The host H is 3-uniform of maximum degree Δ, and b is unsatisfiable. s is the largest t such that every set of t constraints is satisfiable. r_min(p) is the least r for which such an invariant exists.
+- **Walk characterisation.** For a given u, some S works iff u(1_[N]) cannot be reached from 0 by steps ζ → ζ + u(1_L). A step is allowed when some state w with u(1_w) = ζ avoids L. The witness need not be lived, because closure is required at every state of an invariant.
+- **Over F₂.** If Hom(G, F₂) = 0, then ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1). Equivalently, every invariant has Fourier dimension > s/Δ. For A₅ at bounded Δ, on hosts where every set of εn constraints is satisfiable, r_min(2) = Θ(n).
+- **Over F_p.** Let Hom(G, F_p) = 0 (for A₅, every p) and D = Δ(|G| − 1). Then no such invariant exists when r·(max(D, 5) + k_ALM(p, r)) ≤ s (modulo Alon–Linial–Meshulam; k_ALM(p, r) ≥ p − 1), or when r·(max(D, 5) + ⌈p² r ln p⌉) ≤ s (self-contained).
+- **Calibration.** For Z₃ over F₃, one linear form (Gauss) is an invariant for every unsatisfiable b, so r_min(3) = 1. The same holds for S₃ over F₂ and A₄ over F₃ whenever the abelianised system mod p is unsolvable.
+- **Limits.**
+  - At r = 1, once p > (2 + 3|G|)(s + 1), some linear form λ has λ(1_a) ≠ λ(1_[N]) for every lived state a, so the fibre lemma's route is closed. The walk still reaches λ(1_[N]).
+  - Every lower bound fails once r·log₂ p > 2N, because a random u is injective on states.
+
+**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; not in Lean).
+- **Walk.** The walk characterisation, and exact traces: blocks(T) is a disjoint union of lesson traces iff T is satisfiable.
+- **Closure.** Over F₂, a greedy closure adds a lesson whenever removing it drops the rank outside the closure. Over F_p there are two closures: one by Edmonds/Nash-Williams base packing, with k disjoint bases, followed by ALM; and one by sparse dual forms, followed by a Fourier count of subset sums. The constraints met by the closure number at most s, so they are satisfiable.
+- **Local integrality.** For any set T of constraints and any x satisfying T, the F_p cover equations have a solution that equals the packing of x on every lesson meeting the blocks of T. It rests on the rank 3|G| − 2 − dim Hom(G, F_p) of the marginal map F_p^{R_b} → (F_p^G)³ (Pexider argument). This is the only use of Hom(G, F_p) = 0.
+- **Phase condition and walk.** First a lived path to that packing. Then lessons avoiding the closure, each step from a teleported state of the current fibre, which in general is not lived.
+- **Upper bound.** A junta on the blocks of an unsatisfiable core of s + 1 constraints.
+- **Limits.** The limits above.
+
+**Reading.**
+- **S2 is local s-consistency plus S1.** Against C_b, functions of r ≤ s/Δ linear forms are no stronger than s-local consistency combined with F_p Gaussian elimination. The class separates the pairs (G, p) by Hom(G, F_p), so Z₃ over F₂ is as hard as A₅.
+- **Where the proof breaks.** For Z₃/F₃, S₃/F₂ and A₄/F₃ it breaks exactly at the integrality step, where a rank-1 abelian functional exists.
+- **The guard.** The disjointness guard is paid for twice. The closure makes every step outside it realisable. On the closure, the walk follows an honest packing, which needs local satisfiability, the only place where s enters. Without the guard, S2 collapses to S1.
+- **What this is.** A calibrated lower bound for a class of instance invariants that is not a proof system.
+
+**Scope.**
+- **Not in Lean.**
+- **ALM.** The F_p version (i) rests on Alon–Linial–Meshulam, recalled from the abstract only, with the constant not re-read. Version (ii) is self-contained but weaker: rank Ω(√s) instead of Ω(s/log s).
+- **Tiny-host checks only.** All hosts have ≤ 52 constraints, and A₅ was run only on the Fano host (s = 3). The checks cover the marginal ranks (36 cases), exact walk searches, the proof run as an algorithm (217 runs at p = 2, 196 + 21 at odd p) with the controls, and adversarial searches over several million labellings. They detect reasoning errors; they do not replace the proof.
+- **The class is weak.** It is local consistency plus S1. The bound counts linear measurements, not circuit size. Closure is used only through the walk, and the class is learnable, so no barrier applies (`last-gate/TOPDOWN.md` §5ter). Only the satisfiability width s enters, not expansion. A literature check found no prior statement of this result.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

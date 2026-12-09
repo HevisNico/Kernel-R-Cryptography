@@ -21,8 +21,9 @@ Tags, as in `README.md`, with three more:
   recalled or read in an abstract only, not checked.
 - **[open]**: not proved.
 
-The letters A, C, D, E, F, G, H, I, J, K, L, M, Q, W, Z name the working notes each result came from. They are
-kept so that later rounds can refer to them (for example "obstruction M" or "requirement (E8)").
+The letters A, C, D, E, F, G, H, I, J, K, L, M, Q, V, W, Z name the working notes each result came from. They are
+kept so that later rounds can refer to them (for example "obstruction M" or "requirement (E8)"). R is
+the referee of V's result on rung S2 (`LINEAR-INVARIANTS.md`).
 
 **Nothing here proves NP ⊄ P/poly.** A statement marked "(⇒ NP ⊄ P/poly)" would imply it if it
 were proved.
@@ -715,8 +716,9 @@ a hardness that is "only monotone" does not exist there.
 
 ## 5ter. Barriers (W)
 
-Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes. None of it is in Lean or has been reviewed by a
-second collaborator. The literature items are [recalled]: W read their abstracts, and the CHOPRS
+Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2
+lower bound cited in the per-rung table (V's, refereed by R, `LINEAR-INVARIANTS.md`). None of W's items is in Lean or
+has been reviewed by a second collaborator. The literature items are [recalled]: W read their abstracts, and the CHOPRS
 text. (E7) of §6 already asked for a non-natural argument; this section says where the known
 barriers sit on the route.
 
@@ -774,7 +776,7 @@ barriers sit on the route.
   | rung | barrier | status |
   |---|---|---|
   | S1 | none: linear algebra, provable in PV | [paper] |
-  | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural | [paper, sketch] |
+  | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed] |
   | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1 | [paper, sketch] |
   | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
@@ -973,3 +975,9 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   a refuge on the slice [sketch, conditional on PRFs]; invariants are constructive but not large;
   locality, bounded arithmetic and a per-rung table. Row W of §5, a summary bullet, (E7) and open
   items updated.
+- 2026-12-09: rung S2 written up as a refereed paper section (V, refereed by R; not in Lean):
+  `LINEAR-INVARIANTS.md`. Over F₂, if Hom(G, F₂) = 0 and b is unsatisfiable, the least number of
+  linear forms of an invariant of C_b lies between ⌊s/Δ⌋ + 1 and (2 + 3|G|)(s + 1), with s the
+  satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam, with a weaker
+  self-contained Fourier version; one form suffices for Z₃ over F₃. The S2 row of §5ter now points
+  to it.
