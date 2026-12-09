@@ -21,7 +21,8 @@ Main results
 2. `finals_sum_dose_ge`  : for `d ≥ C ≥ 1`, the law `(t, C, d)` is the law `(⌈t/C⌉, 1, 1)` scaled
                            by `C`.
 3. `finals_max_eq_veto`  : the max guard with `t ≤ C` (dose 1) is the veto guard at cap `t`.
-4. `finals_max_eq_none`  : the max guard with `t > C` is no guard.
+4. `finals_max_eq_none`  : the max guard with `t > C` is no guard; `finals_veto_one` : the veto
+                           guard at cap 1 is the sum guard at `t = C = 1` (exact cover).
 5. `finals_none`, `finals_sum_large`, `finals_singletons` : the order-free cells. Without a
    guard, or with the sum guard and `t ≥ kC` (lessons of at most `k` ports), or with lessons of
    at most one port (any law), the final state is unique and is a closed formula of the counts.
@@ -239,6 +240,27 @@ theorem finals_max_eq_none {t C d : ℕ} (hCt : C < t) (t' : ℕ) (c : Multiset 
   unfold step
   rw [if_congr hP rfl rfl]
   rfl
+
+/-- **The veto guard at cap 1 is threshold 1 at cap 1.** A lesson writes iff all its ports are
+unset, in both laws; so at cap 1 the veto guard is exact cover (`thresholdOne_lived_iff`). -/
+theorem finals_veto_one (t' : ℕ) (c : Multiset (Finset α)) :
+    Finals ⟨t', 1, 1, .veto⟩ c = Finals ⟨1, 1, 1, .sum⟩ c := by
+  refine finals_congr (fun _ => True) (fun _ => True) (fun _ _ _ _ => trivial) ?_ trivial c
+    (fun _ _ => trivial)
+  intro g T _ _
+  have hP : Passes ⟨t', 1, 1, .veto⟩ g T ↔ Passes ⟨1, 1, 1, .sum⟩ g T := by
+    simp only [Passes, GuardHolds]
+    constructor
+    · rintro ⟨⟨p, hp⟩, h⟩
+      refine ⟨?_, p, hp, by have := h p hp; omega⟩
+      have : ∑ q ∈ T, g q = 0 := Finset.sum_eq_zero fun q hq => by have := h q hq; omega
+      omega
+    · rintro ⟨h, p, hp, _⟩
+      refine ⟨⟨p, hp⟩, fun q hq => ?_⟩
+      have := Finset.single_le_sum (f := g) (fun _ _ => Nat.zero_le _) hq
+      omega
+  unfold step write
+  rw [if_congr hP rfl rfl]
 
 /-! ## Order-free cells -/
 
