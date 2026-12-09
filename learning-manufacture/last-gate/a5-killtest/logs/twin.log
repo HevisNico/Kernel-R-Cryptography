@@ -1,0 +1,14 @@
+Z3: |G|=3 latin=True 2-uniform=True
+Z5: |G|=5 latin=True 2-uniform=True
+S3: |G|=6 latin=True 2-uniform=True
+A5: |G|=60 latin=None 2-uniform=None
+n m | hmin | sw(Z3) sw(Z5) sw(S3) sw(A5)
+8 8 | 5 | 8 8 5 5
+8 8 | 4 | 8 T/O 4 4
+8 8 | 4 | 8 T/O T/O T/O
+9 9 | 2 | 2 2 2 2
+9 9 | 5 | 9 T/O 5 5
+9 9 | 5 | 9 T/O 5 5
+9 12 | 6 | 9 T/O T/O T/O
+
+[exited with code 144]

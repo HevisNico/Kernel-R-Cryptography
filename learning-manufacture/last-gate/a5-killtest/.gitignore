@@ -1,0 +1,4 @@
+forcing
+logs/forcing5.bin
+logs/best_pred.npy
+logs/*.json

@@ -1,0 +1,12 @@
+{"d": 4, "n": 12, "m": 16, "trial": 0, "random": false, "conf_random": 2294, "t_random": 0.6, "planted": true, "conf_planted": 4532, "t_planted": 0.7, "minconf_ok": false}
+{"d": 4, "n": 12, "m": 16, "trial": 1, "random": false, "conf_random": 15002, "t_random": 1.2, "planted": true, "conf_planted": 1705, "t_planted": 0.5, "minconf_ok": false}
+{"d": 4, "n": 12, "m": 16, "trial": 2, "random": false, "conf_random": 10273, "t_random": 1.0, "planted": true, "conf_planted": 17865, "t_planted": 1.4, "minconf_ok": false}
+{"d": 4, "n": 12, "m": 16, "trial": 3, "random": false, "conf_random": 9020, "t_random": 0.8, "planted": true, "conf_planted": 4166, "t_planted": 0.7, "minconf_ok": false}
+{"d": 4, "n": 24, "m": 32, "trial": 0, "random": false, "conf_random": 44400, "t_random": 5.5, "planted": true, "conf_planted": 33308, "t_planted": 3.5, "minconf_ok": false}
+{"d": 4, "n": 24, "m": 32, "trial": 1, "random": false, "conf_random": 355113, "t_random": 17.4, "planted": true, "conf_planted": 286774, "t_planted": 15.5, "minconf_ok": false}
+{"d": 4, "n": 24, "m": 32, "trial": 2, "random": false, "conf_random": 418019, "t_random": 35.2, "planted": true, "conf_planted": 166443, "t_planted": 11.0, "minconf_ok": false}
+{"d": 4, "n": 24, "m": 32, "trial": 3, "random": false, "conf_random": 273636, "t_random": 24.2, "planted": true, "conf_planted": 96182, "t_planted": 6.3, "minconf_ok": false}
+{"d": 4, "n": 36, "m": 48, "trial": 0, "random": false, "conf_random": 704923, "t_random": 67.3, "planted": true, "conf_planted": 256979, "t_planted": 28.0, "minconf_ok": false}
+{"d": 4, "n": 36, "m": 48, "trial": 1, "random": false, "conf_random": 248093, "t_random": 15.0, "planted": true, "conf_planted": 181555, "t_planted": 11.4, "minconf_ok": false}
+{"d": 4, "n": 36, "m": 48, "trial": 2, "random": false, "conf_random": 855141, "t_random": 158.0, "planted": true, "conf_planted": 181643, "t_planted": 37.2, "minconf_ok": false}
+{"d": 4, "n": 36, "m": 48, "trial": 3, "random": false, "conf_random": 423531, "t_random": 158.3, "planted": true, "conf_planted": 212627, "t_planted": 42.3, "minconf_ok": false}

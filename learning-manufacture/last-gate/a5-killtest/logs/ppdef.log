@@ -1,0 +1,6 @@
+left/right multiplication by constants pp-definable: True
+pp-defined centre {u : u commutes with the 2 generators} = {0}  identity index = 0
+inversion correct: True
+multiplication graph correct: True
+R_b pairwise uniform: True
+abelian quotient check: commutator subgroup size = 60 (60 => perfect: every element is a product of commutators; here: set of single commutators)

@@ -1,0 +1,7 @@
+d=4 n=12 m=16 inst=4 | random UNSAT 4 timeout 0 med conf 9646.5 med t 0.9 | planted SAT 4 timeout 0 med conf 4349.0 | minconf 0/4
+d=4 n=24 m=32 inst=4 | random UNSAT 4 timeout 0 med conf 314374.5 med t 20.8 | planted SAT 4 timeout 0 med conf 131312.5 | minconf 0/4
+d=4 n=36 m=48 inst=4 | random UNSAT 4 timeout 0 med conf 564227.0 med t 112.7 | planted SAT 4 timeout 0 med conf 197135.0 | minconf 0/4
+d=5 n=12 m=20 inst=4 | random UNSAT 4 timeout 0 med conf 6609.5 med t 0.8 | planted SAT 4 timeout 0 med conf 872.0 | minconf 0/4
+d=5 n=24 m=40 inst=4 | random UNSAT 4 timeout 0 med conf 27180.0 med t 2.5 | planted SAT 4 timeout 0 med conf 497.5 | minconf 0/4
+d=5 n=36 m=60 inst=4 | random UNSAT 4 timeout 0 med conf 153251.0 med t 16.4 | planted SAT 4 timeout 0 med conf 29840.5 | minconf 0/4
+d=5 n=48 m=80 inst=3 | random UNSAT 3 timeout 0 med conf 626829 med t 170.7 | planted SAT 3 timeout 0 med conf 235366 | minconf 0/3

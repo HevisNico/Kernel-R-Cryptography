@@ -317,6 +317,91 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - Lifting to AC⁰ meets a density obstruction: sparse curricula lose degree under restriction, and at codegree ≥ n/3 only divisibility barriers remain (Keevash–Knox–Mycroft), which fall in the GF(q) row.
 - Fischer's inverter and Kardeş's Lemma 5.1 are not formalised, so neither is the Last-Gate Theorem.
 
+## Kill test of the selector-cube targets: 3-forcing predicates fall in the average case, A₅ survives at the sizes tested (checked, `last-gate/a5-killtest/`)
+
+**Claim.** The top-down plan of `last-gate/` needs a curriculum whose lived states are hard to separate from the unlived ones on one slice. The test bed is the *selector cube*. Every port is present except the right-hand-side selectors, with exactly one selector per constraint, so all states have one weight. On the cube a state is lived iff its CSP has a solution, and its lived pasts are the solutions. A slice separator therefore decides planted against random right-hand sides. Two targets were run against generic engines.
+- **3-forcing predicates fall in the average case.** These are the predicates of the affine and Res(⊕) bounds (`Statement.lean`, `PresenceHard.lean`), maj5 included.
+  - A single-input vote followed by WalkSAT inverts planted b: every one tested for PA and PB, and all but one (at n = 1024) for MAJ5. A random b has no preimage. "Accept iff vote + walk finds a preimage" therefore separates planted from random, with one-sided error, at the sizes tested (n ≤ 2048).
+  - The vote is not luck: every 3-forcing 5-ary predicate has an input whose correlation with the output is at least 1/4.
+- **A₅ survives at the sizes tested.** The relations are xyz = b over A₅.
+  - The CDCL conflicts needed to refute a random b grow from 6.6k at n = 12 to 627k at n = 48 (5-regular).
+  - CDCL needs 235k conflicts to solve a planted b at n = 48.
+  - Min-conflicts local search finds none of 47 planted solutions.
+
+**Measured, 3-forcing predicates.** Scripts: `e1`–`e5`, `step0.py`, census. PA = `0x18fb3ab` is one of the 384 3-forcing predicates of least maximal single-input correlation; the others are PB = `0x18bf1bb` and MAJ5.
+- **The model** (`step0.log`).
+  - Exact cover ⇔ b in the range of f, on all 1,386 states of a k = 5 instance (0 mismatches).
+  - Constructed orders reach every lived state, and 0 of 31,710 random orders reach an unlived one.
+- **Census** (`predstats.log`, `predcorr.log`).
+  - There are 97,536 3-forcing 5-ary predicates: 384 of degree 3 and 97,152 of degree 4.
+  - All are balanced, and none is 1-resilient.
+  - In every one of them, some single-input Walsh coefficient is at least 8/32. PA attains exactly 8/32 on every input.
+  - The degree-1 weight Σ_i Ŵ(i)² is at least 288/1024.
+- **Inversion of planted b** (`summary_e4.txt`, `e5_*.jsonl`).
+  - PA at Δ = 1.1, 1.25, 1.5, 2 and PB at Δ = 2: vote + walk inverted 6 of 6 planted b at each size tested (n = 64–1024), with median walk length 0.25n to 5.3n flips.
+  - The near-threshold runs (PA, n = 1024–2048, Δ = 1.1 and 1.25): 12 of 12 planted b inverted.
+  - MAJ5 at Δ = 1.25: 6 of 6 up to n = 512, and 5 of 6 at n = 1024.
+  - The vote alone gets 71–83% of the bits right.
+- **Refutation of random b.**
+  - CDCL refutes random b quickly away from the threshold: PA at Δ = 2 needs a median of 13.7k conflicts at n = 1024.
+  - Near the threshold it does not. At Δ = 1.25: median 56k conflicts at n = 1024, 805k (50 s) at n = 1536, and a 300 s timeout at n = 2048 (one run). At Δ = 1.1, 2 of 2 runs time out at n = 1536.
+  - The exact-cover LP (the basic LP, `fracCover_iff_basicLP`) refutes every random b for MAJ5: 60 of 60 at n = 16–96, Δ = 2. For PA it refutes none.
+  - The following never refute: the GF(2) cover equations and unit propagation (n ≤ 128), and the GF(3) and GF(5) cover equations (24 of 24 solvable, PA and MAJ5, n = 12–24).
+  - The minimal unsatisfiable core grows like n/3, and the treewidth upper bound like 0.73n.
+- **Binding** (`summary_e1e2e3.txt`).
+  - PA keeps its value under a one-bit flip at 100 of the 160 (input, position) pairs, so the target is never binding curriculum-wide.
+  - At the planted state, the past is unique in 5–35% of instances at Δ = 1.5, in 20–80% at Δ = 2, and in 80–100% at Δ ≥ 3 (n = 16–64, 20 instances per cell).
+- **Local tests do not see the difference** (`e2`).
+  - Every planted and every random state is locally covered.
+  - So are all 3,600 swap neighbours of planted states. 20 of them are lived, all flips of b_j at one constraint.
+
+**Measured, A₅.** These runs are at the CSP level (`control_a5b.py`, `control_a5_reg.py`, `summary_a5_reg.txt`).
+- **Random 3-uniform, m = 1.5n.**
+  - CDCL refutes every random b (20 of 20, n = 40–64). The median conflicts are 23k, 21k, 137k and 26k at n = 40, 48, 56 and 64, with a large spread (737 to 898k at n = 64).
+  - Min-conflicts with 2000n steps solves 0 of 20 planted b.
+- **Random d-regular.**
+  - Median conflicts to refute a random b, d = 4: 9.6k, 314k and 564k (113 s) at n = 12, 24 and 36.
+  - Same measure, d = 5: 6.6k, 27k, 153k and 627k (171 s) at n = 12, 24, 36 and 48.
+  - Solving a planted b grows too: 197k conflicts at d = 4, n = 36, and 235k at d = 5, n = 48.
+  - Min-conflicts solves 0 of 27 planted b.
+- **Structure** (`ppdef.log`, `lincons.log`, `switch.log`, `expansion2.log`, `percolate.log`).
+  - **pp-definitions.** Those behind the NP-completeness of the selector language check by brute force: multiplication by constants, the centre {1}, constants, inverse and the multiplication graph. R_b is pairwise uniform, and A₅ is perfect.
+  - **No linear consequence.** In the one-hot encoding, the only affine relations vanishing on R_b are the three trivial ones, over GF(2), GF(3) and GF(5). In the 6-bit encoding, the affine hull of R_b is all of GF(2)¹⁸.
+  - **The switch lemma, checked.** The whole-curriculum switch lemma below holds exhaustively with S₃ on 6 small hypergraphs: 0 violations among 5,238 to 3,119,040 switches per hypergraph. Without the constraint port c_j, 2-lesson switches appear.
+  - **Switch size on random hypergraphs.** On random d-regular hypergraphs, the least number of variables a switch must change is between 42 and 51 at n = 90 for d = 4 (3 of 4 runs; the fourth gave only the lower bound 34). For d = 5 at n = 60 it is between 34 and 41.
+  - **Guess-and-propagate.** It needs a greedy seed of about 0.10n, 0.045n, 0.026n and 0.018n variables for d = 3, 4, 5 and 6 (n = 150–600). So it costs 60^{Θ(n)} at constant d.
+
+**Proved on paper.**
+- **The cube.** The encoding has a constraint port c_j: Var(v, g) = {e_{v,j,h} : j ∋ v, h ≠ g}, and Con(j, a) = {c_j, σ_{j,a₁a₂a₃}} ∪ {e_{W(j,r),j,a_r}}. On the cube, lived ⇔ the system x_{W(j,1)}x_{W(j,2)}x_{W(j,3)} = b_j is solvable, and lived pasts ↔ solutions.
+- **No WNU.** The selector language Γ = {R_b} pp-defines the multiplication graph and the constants. So for every finite simple non-abelian group, Pol(Γ) consists of the projections alone. There is no WNU, and the language is NP-complete (also by Goldmann–Russell, cited). Without selectors the CSP is trivial.
+- **Latin.** R_b is latin: any two coordinates fix the third. So it has no proper forcing set and no one-variable switch.
+- **Whole-curriculum switch lemma.**
+  - Two exact covers of one state differ on a nonempty set S of variables. Every constraint that touches S is used by both covers and contains at least two variables of S.
+  - So every switch changes at least s(H) variables. This is linear in n on sparse random hypergraphs, by the standard density argument (recalled, not re-derived).
+- **No linear consequence (one-hot).** A vanishing affine form gives a homomorphism from A₅ to an abelian group. It is trivial because A₅ is perfect.
+- **The basic LP is feasible for every b.** The uniform distribution on each R_b has uniform marginals (latin), so it is a consistent fractional solution.
+
+**Control** (`control_k3.py`). K₃ is x + y + z = c over GF(3), with the same selector design.
+- The GF(3) cover equations separate 30 of 30: they are solvable on every planted b and on no random b.
+- GF(2) and the LP separate none.
+- Gauss is the handle.
+
+**Reading.** 3-forcing predicates are not targets for the top-down plan. Their Res(⊕) hardness is a proof-system statement. On average, the correlation of one input with the output already inverts them, and the flips that keep their value make the gadget non-binding. A₅ is the target that survives. It has no abelian quotient, so the linear handle that kills K₃ does not exist, and nothing tested finds its planted solutions.
+
+**Scope.**
+- **Small sizes.** A₅ was run at n ≤ 64 (random) and n ≤ 48 (regular), with a few instances per size. The 3-forcing predicates were run at n ≤ 2048.
+- **Survival is empirical.** No lower bound of any kind (monotone, Res(⊕), PC) is claimed for A₅ on sparse hypergraphs. A resolution width bound Ω(n) is only sketched on paper.
+- **CSP level.** The A₅ runs are on the CSP, which equals the cube question. The gadget curriculum, with 60³ lessons per constraint, is not built.
+- **Rigidity does not explain the survival.**
+  - The paper facts above use only "latin, |G| ≥ 3". The abelian twin, x + y + z = b over Z₃ or Z₅, has them too, and it is in P by Gaussian elimination (the K₃ control).
+  - It is even more rigid. On random hypergraphs with n = 8–9 (`twin.log`, partial), the least switch over S₃ and A₅ equals the hypergraph bound in every finished case, while over Z₃ it takes all n variables in 6 of 7 cases.
+  - What separates A₅ from Z₃ is non-commutativity, not rigidity.
+- **Logs.**
+  - The e3–e5 instances are seeded by Python's per-process string hash, so reruns draw fresh instances.
+  - The e5 runs and `twin.py` were stopped by hand.
+  - A first A₅ run (n = 8–32) was lost and is not used.
+  - Exact commands are in `last-gate/a5-killtest/README.md`.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
