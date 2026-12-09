@@ -1,0 +1,120 @@
+# Kernel-R-Unforgeable-Learning: detailed overview
+
+This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the owner's check, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
+
+### What is proved, what is checked, what is not done
+
+| Claim | Proved in Lean | Checked | Not done |
+|---|---|---|---|
+| Without competition the final state is a formula; with it a secret past is possible | every deterministic system (`General.lean`, `Headline.lean`) | | |
+| A system can carry every one-way function iff a lesson moves a reachable state | every deterministic system (`owfComplete_iff_moves`); linear-size compiler (`compiler_size`) | | polynomial running time of encoder and extractor as a theorem |
+| The dichotomy relativizes | every oracle (`dichotomy_relativizes`) | | |
+| Recovering a lived past is NP-complete | one guarded cell (`oneCell_lived_iff_exactCover`); native networks through the gadget | | |
+| Average-case hardness = existence of one-way functions | both directions, explicit maps (`GoldKey.lean`, `Universal.lean`) | | the existence of one-way functions |
+| A lived order is a degeneracy order; with 2-port lessons the order alone is Hamiltonian path | `lived_iff`, `twoPort_lived_iff_hamPath` | brute force (`check_*.py`) | |
+| Deniability is NP-complete, even given an honest history | `deniable_witness_iff_exactCover` | brute force | |
+| Perceptron and hinge SGD are guarded learners; exact feasibility without an example is NP-complete | batch size 1, minibatches, bias, Pegasos (`HingeSGD.lean`, `MinibatchSGD.lean`, `BiasSGD.lean`, `Pegasos.lean`) | brute force | smooth losses, deep networks, Adam |
+| A forgery gives a short nonzero vector of the update lattice (SIS) | any ring, fixed point included (`forgery_gives_short_kernel_vector`) | real update lattices are far from uniform (kill test fired) | a hardness guarantee for real training |
+| Exact audits on real data have three regimes, with the edge near one feature per update | | three text datasets, three seeds; first-moment prediction | proofs for the undecided band |
+| A zero port proves a lesson was never written | every threshold, with direct upward writes (`OwnerCheck.lean`) | 20,000 random lives | learners whose weights can decrease |
+| The native cell realises the discrete system (bridges M1–M5) | ±0.3 % box; M5 for lives of the honest shape, timing certificate proved for the race, `U'`, `U` and detector cells (`netCertB_of_upper`) | bridges hold to ±7.76 % in simulation; the rest of the certificate passes on 352 lives | tree nodes and readouts in Lean; wide boxes in Lean |
+| An interface admits only honest-shape histories | discrete model, atomic cells (`iface_post_or_fail`, `iface_keys_iff_preimage`) | | an interface built from native cells; its timed version |
+| Certificates of non-forgeability are large | resolution exp(Ω(n)); tree-like Res(⊕) 2^Ω(n); polynomial calculus degree Ω(n); DAG-like Res(⊕) assuming Pang's relation | parity-aware solvers exponential on MAJ5∘XOR₃ | Pang's relation in Lean |
+
+### 1. The dichotomy, for every system
+
+**Structural half.** For any deterministic system and curriculum, if the lessons commute on reachable states, every admissible order ends at a closed formula of the curriculum, and the published listing is itself a valid history. Per curriculum, the exact line is one final versus several: two different finals require two competing lessons, but competing lessons can still share one final ({12, 34, 13, 24} on one cell). kernel-R's *room* condition — every read keeps its side of the threshold after any other eligible write — is a sufficient local test, and from threshold 2 on it holds even with competition.
+
+**Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. A race suffices but is not necessary; a frozen system carries nothing hard.
+
+[`General.lean`](lean/General.lean) · [`Universal.lean`](lean/Universal.lean) · [`Headline.lean`](lean/Headline.lean) · [`PAPER.md`](../PAPER.md)
+
+### 2. How hard is tracing the past?
+
+**Worst case.** On one guarded cell (threshold 1, cap 1), a public state is reachable iff the curriculum contains an exact cover (`oneCell_lived_iff_exactCover`). In general a writer set is lived iff its counts match, the non-writers are blocked, and its co-port multigraph is (t − 1)-degenerate (`lived_iff`; greedy peeling decides the last condition, `peel_exact`). **The order alone creates hardness:** with 2-port lessons at threshold 2, a state has a lived past iff a graph has a Hamiltonian s–t path (`twoPort_lived_iff_hamPath`), while the per-port constraint is a degree factor, in P, and threshold 1 is a perfect matching, also in P.
+
+**Average case.** An adversary that recovers lived histories inverts the embedded circuit, and an inverter recovers histories, with explicit maps and both counting inequalities, for every system with a moving lesson. Hardness against all algorithms is therefore exactly the existence of one-way functions, which is not proved here.
+
+**Against proof systems, unconditionally.** For random expanding wirings, every resolution proof that a forged state has no history has size exp(Ω(n)); tree-like Res(⊕) needs 2^Ω(n) for 3-forcing predicates; polynomial calculus needs degree Ω(n); DAG-like Res(⊕) is exponential assuming Pang's degree–size relation, which is not refereed. The constants are astronomically small.
+
+### 3. From kernel-R's cell to SGD
+
+kernel-R's rule has three ingredients — a silence guard, forward-only writes, whole doses — and standard learners have them too:
+
+| kernel-R | Perceptron | SGD on the hinge loss |
+|---|---|---|
+| silence guard | no update on a correct prediction | zero gradient when the margin is met |
+| whole doses | +1 per active input | constant learning rate, binary features |
+| threshold t | θ | ⌈1/η⌉ (with minibatches, ⌈b/(η·a²)⌉) |
+
+The bridges are exact theorems (`prun_positive`, `hrun_positive`, `hbrun_positive`): on positive examples the weights are a fixed multiple of the guarded learner's state, for every order. For Pegasos, `pegasos_invariant` shows that weight decay with η_t = 1/(λt) makes T·w the sum of all updates, whatever their order. Consequences:
+- **Deniability** (`deniable_witness_iff_exactCover`): even given an honest history, deciding whether an example could have been left out is X3C.
+- **Exact feasibility of hinge-SGD weights without an example is NP-complete** for every learning rate, batch size and feature value, with a bias, with L2 regularisation (Pegasos), and in the any-sequence sense of Thudi et al.
+
+In machine-learning terms, a forgery without an example *x* is a proof-of-unlearning that never touched *x*, or a spoofed proof-of-learning.
+
+### 4. Forgery and lattices
+
+`forgery_gives_short_kernel_vector`: take any run whose steps add fixed update vectors, with weights in any commutative ring (ZMod 2^B is fixed point). If an honest run in which *e* updates and a forged run that never presents *e* end at the same weights, the difference of their update counts is a nonzero integer vector *z* with Σ zᵢ·uᵢ = 0 and small entries. A forger therefore solves SIS for the matrix of update vectors, which is as hard as worst-case lattice problems when that matrix is uniform.
+
+The uniformity hypothesis was tested and fails ([`sgd-forgery/gradients/`](sgd-forgery/gradients/results.md)): fixed-point updates are small next to the weight range, and on two real datasets LLL and BKZ find vectors about 8 times shorter (median) than in uniform lattices. The SIS link says what a forger must solve; it gives no hardness guarantee for real training.
+
+### 5. Real data: a critical density
+
+Hinge SGD, learning rate 1, binary bag of words restricted to the k most frequent words ([`sgd-forgery/sms/`](sgd-forgery/sms/results.md)). For each sampled example that updated, the protocol decides whether a subset of the other examples has the same Σ y·x (integer programming, cross-checked with SAT) and builds a certified forgery by exact simulation.
+
+| Dataset | Small vocabulary: deniable | Middle band: undecided | Full vocabulary: undeniable |
+|---|---|---|---|
+| SMS Spam Collection (5,171 messages) | 50 of 50 | 41 of 50 (500 words) | 50 of 50 |
+| YouTube Spam Collection (1,760 comments) | 44 of 45 | 31 of 45 (300 words) | 41 of 45 |
+| Sentiment Labelled Sentences (2,983 sentences) | 45 of 45 | 45 of 45 (600 words) | 44 of 45 |
+
+The weights are a subset sum of the data, so an audit is a multidimensional subset-sum problem. A first-moment count of forgeries predicts the edge on synthetic data, near one feature per update; the hard band widens with n (for 5 active features and n = 600 it covers k/n from 0.15 to 0.5, 96 of 96 undecided). Integer programming, SAT and lattice reduction (LLL, BKZ-10/20, written here) all fail inside the band; lattice reduction found 5 forgeries in 192 attacked writers, none among the 58 instances integer programming left undecided. "Undecided" is a solver failure within stated limits, not a proof of hardness.
+
+### 6. The owner's check
+
+The owner of a lesson reads only its ports. If one reads 0, the lesson was never written, whatever the order, the other lessons or the continuation, and even if direct writes that only raise gains were mixed in (`not_written_of_zero`, `mrun_not_written_of_zero`). With a tag port carried only by that lesson, the tag is nonzero iff the lesson was written (`tag_iff`). The check needs neither the data nor the order, no key and no proof system; after an honest unlearning in a committed order it concludes for 168 of 212 to 659 of 1,002 lessons (`natural/private_check.py`), and for every lesson with a tag port. It rests on irreversibility: it holds for learners whose gains never decrease, not for SGD with negative examples. It certifies that the lesson, as presented, was never written — not that the body is a retraining without it.
+
+### 7. Down to kernel-R's native cell
+
+| Bridge | Statement | Status |
+|---|---|---|
+| M1, batch lesson | from rest, a batch either fires (nothing written) or writes exactly one whole dose per port | Lean |
+| M2, lesson system | spaced native lessons execute a discrete whole-dose system; dichotomy per device | Lean, ±0.3 % box and per device |
+| M3, native gadget | cells with ≤ 3 ports and threshold ≤ 1 keep histories ↔ preimages for every circuit | Lean |
+| M4, timing | the native network realises every lesson cell by cell (depth 5, worst slack 0.131) | Lean, b reset per lesson |
+| M5, b across lessons | with the guard `oE` at 49/20, b changes nothing observable; key equivalence on the real device for lives of the honest shape | Lean, timing certificate proved for the lower cells, checked numerically for tree nodes and readouts |
+| Interface | every presentation of lines ends at `post(f(x))` or fails the public check | Lean, discrete model |
+
+**Fabrication model.** Each device has fixed parameters, drawn once inside the box and never changed by use. The law's centres (whole doses Δz = 0.6, Δb = 0.1, the silence guard, stop on success) do not depend on them, so fabrication mismatch carries no entropy. With design choices the bridges hold to ±7.76 % in simulation, competition survives to 5–10.8 % depending on the mechanism, and the Lean certificates cover ±0.3 %. Analog noise during a lesson is not modelled.
+
+[`lean-native/`](lean-native/README.md) · [bridge map](lean-bridges/lean_map.md) · [`dichotomy/native-robustness/`](dichotomy/native-robustness/)
+
+### The adversary
+
+| Adversary | Capabilities | What holds against it |
+|---|---|---|
+| **full read, offline** | reads the public state and the curriculum; unlimited offline computation | NP-hardness; unforgeable ⇔ one-way; certificate lower bounds |
+| **limited read** | reads at most δ·n outputs, adaptively | zero advantage on every input bit for expanding wirings with a resilient predicate (paper) |
+| **curriculum lessons** | drives a genuine device only through lessons of the curriculum, in honest-shape order | histories ↔ preimages on the real cell, with b carried (Lean, under the timing certificate) |
+| **arbitrary lessons** | any set of lines, in any order, any number of times | discrete model only: behind the interface, every history ends at `post(f(x))` or fails the check |
+| **physical control** | chooses timing, writes cells directly, probes analog residues or latency | no claim: write integrity is assumed, and firing latency leaks gains |
+
+### Related work
+
+- **Thudi, Jia, Shumailov and Papernot** (USENIX Security 2022) define forging maps and feasibility, and show that *approximate* forgeries exist for minibatch SGD with large batches. Here forgeries are exact, and exact feasibility is NP-complete for every batch size.
+- **Baluta, Nikolić, Jain, Aggarwal and Saxena** (CCS 2023) prove single SGD steps of deep networks exactly unforgeable in fixed point when there are more parameters than examples, and leave open whole traces, the regime with more examples than parameters, and the complexity of finding a forgery.
+- **Kong, Roy Chowdhury and Chaudhuri** (AISec 2022) relate forgeability to membership inference; **Jia et al.** (IEEE S&P 2021) introduce proof-of-learning, and **Fang et al.** (2023) spoof it. Backdoor- or canary-based verification of unlearning (e.g. **Sommer et al.**, PETS 2022) is probabilistic; the owner's check is exact for guarded learners.
+- **Goldreich** (2000) proposes local one-way functions; **Impagliazzo and Naor** (1996) build one-way functions from subset sum; **Ajtai** (1996) and successors base SIS on worst-case lattice problems.
+- Order independence for commuting actions: Mazurkiewicz traces and abelian networks such as chip-firing (Dhar 1990; Björner, Lovász and Shor 1991).
+
+### Limits
+
+- **Models.** The SGD theorems cover linear models with hinge or perceptron losses and binary features. Smooth losses, deep networks, Adam, constant-rate weight decay and Pegasos's projection step are not covered.
+- **Worst case.** The NP-completeness instances are reached honestly, but they are built to be hard. Hardness against all algorithms is the one-way-function assumption.
+- **SIS.** The reduction is proved; the uniformity it would need was tested and fails.
+- **Experiments.** n ≤ 600 synthetic (1,500 exploratory), up to 5,171 real messages, 15–24 examples per point. Stronger attacks were not tried: BKZ with large blocks and pruning, representation techniques for subset sum.
+- **Owner's check.** It needs gains that never decrease, and a modified copy of the lesson escapes it.
+- **Physical cell.** No transistor-level runs of the gadget, and no chip. M5 covers lives of the honest shape; the interface is proved in the discrete model only.
+- **Not new cryptography.** Any one-way function already gives identification and signatures. The contribution is the machine-checked bridge from a physical learning law and from standard learners to combinatorial, lattice and one-way hardness, and the measured location of the hard regime.
+
