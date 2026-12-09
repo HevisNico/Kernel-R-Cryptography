@@ -17,7 +17,7 @@ This is exploration, not a preregistered study. Everything lives in `learning-ma
 - **BSF is not a candidate at all.** It has depression, so it is not a writer-CSP. Its depression-off variant has a dual-Horn count language, so a polymorphism exists and P is predicted. That matches the measured P^2.85 (§6).
 
 **Kill criterion 2 ("a rule with all three kernel-R ingredients that has a polymorphism").** Not triggered by any rule with k ≥ 3: every guard + forward-only + whole-dose rule has Γ_R containing exactly-g-of-d, with no Siggers operation. **But the dichotomy as stated in the ROADMAP is false at lesson size k = 2.**
-- Three-ingredient rules with 2-port lessons have no polymorphism, yet they are polynomial in the worst case: exact general factor or perfect matching (Cornuéjols 1988).
+- Three-ingredient rules with 2-port lessons have no polymorphism, yet their count constraints are polynomial in the worst case: exact general factor or perfect matching (Cornuéjols 1988). The full inverse problem is polynomial only at threshold 1; from threshold 2 on, the order condition makes it NP-complete even with 2-port lessons (`twoPort_lived_iff_hamPath`, `bipartite_lived_iff_hamPath`; see `lean/notes/LearningLawDichotomy.md`).
 - The reason is that each lesson variable occurs in exactly k port constraints. The right statement is a dichotomy indexed by (Γ_R, k):
   - k ≥ 3: Schaefer / Bulatov–Zhuk;
   - k = 2: edge-CSP / Δ-matroid theory.
@@ -344,7 +344,7 @@ This is the known resolution lower bound for XOR (Tseitin-type). **The agreement
 3. **Kill 1 is triggered literally but not substantively.** The literal triggers are clipped guarded rules (t > C) and planted-gate clip rules. They are worst-case NP-hard via X3C-type targets, but random curricula rarely produce the hard relation.
    - Recommended restatement: *"a rule whose effective (propagation-core) language is polymorphism-free, measured where that core is giant, yet polynomial"*.
    - **BSF is not a candidate:** its depression-off count language is dual-Horn (P, agreeing with P^2.85), and with depression it is outside the writer-CSP class.
-4. **Kill 2 is not triggered for k ≥ 3.** But the theorem as phrased ("polynomial iff WNU") is **false for 2-port lessons**: three ingredients, no polymorphism, P by matching.
+4. **Kill 2 is not triggered for k ≥ 3.** But the theorem as phrased ("polynomial iff WNU") is **false for 2-port lessons**: three ingredients, no polymorphism, P by matching for the count constraints (the inverse problem itself is NP-complete from threshold 2, through the order alone).
    - Lesson size is the occurrence bound and must be part of the statement: Schaefer/Bulatov–Zhuk for k ≥ 3, general factor/Δ-matroids for k = 2.
 5. **Order collapse is the real weak point.**
    - It is exact for t = 1, saturation-veto and exogenous rules.
