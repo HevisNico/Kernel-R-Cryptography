@@ -516,6 +516,23 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Lemma T** is stated for the gadget of `CspGadget.lean`, and, in `forcing_not_binding`, for 5-ary wirings with a sunflower centre. That a random wiring has one is not formalised (measured flips: the kill test above). It gives non-binding only, and says nothing about hardness.
 - **Latin hosts.** L3 and L4 count solutions; they do not bound any algorithm. The relative peeling L2 and Theorem C (the characterisation of hosts without handles) are on paper.
 
+## Invariants of the learner: least and greatest invariants, closed tests, additive relaxations (Lean, `lean/ArrowInvariant.lean`)
+
+**Claim.** For the natural learner of `ArrowPair.lean`, an *invariant* is a set of states that contains ∅, excludes the full state and is closed under lived steps w ↦ w ⊔ L (L a lesson disjoint from w). It is the object the last gate pays for (`last-gate/README.md`, Last-Gate Theorem).
+- **Least and greatest.** Every invariant contains the packing unions A_C and avoids B_C, their complements. A_C is itself an invariant, and so is the complement of B_C, exactly when the curriculum has no exact cover. So an invariant exists iff there is no exact cover, and every invariant separates the arrow pair.
+- **Closed tests.** I ↦ Iᶜ exchanges invariants and refuting closed tests (sets F ∋ full state with F(w ⊔ L) ⇒ F(w)). Every closed test contains B_C.
+- **Relaxations give invariants.** An additive cover relaxation R (R(∅), and R(U ∖ L) ⇒ R(U) for every lesson L ⊆ U) gives the closed test w ↦ R([N] ∖ w), hence an invariant when ¬R([N]). Exact cover is one, with test B_C. The cover equations over any field are another, so unsolvable cover equations, or a linear certificate, give an invariant.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,463 declarations, standard axioms only).
+- `arrowA_subset`, `invariant_disjoint_arrowB`, `subset_compl_arrowB`, `invariant_separates`: least invariant, disjointness from B_C, greatest invariant, separation.
+- `invariant_arrowA_iff`, `invariant_compl_arrowB_iff`, `exists_invariant_iff`: each holds iff there is no exact cover.
+- `invariant_iff_closedTest_compl`, `closedTest_iff_invariant_compl`, `closedTest_sound`: the bijection with refuting closed tests, and soundness.
+- `closedTest_testOf`, `invariant_of_additive`, `additive_arrowA`, `testOf_arrowA`, `additive_coverEq`, `coverEq_univ_iff`, `invariant_of_no_coverEq`, `invariant_of_linear`: additive relaxations, exact cover and the field cover equations.
+
+**Reading.** For circuit sizes, Sep(A_C, B_C) ≤ Inv(C) ≤ size(A_C) (paper, immediate from the above). A lower bound on every invariant is therefore at least as strong as one on A_C, which is in NP once C is given: the reformulation does not lower the bar. What invariants add is closure under lived steps on every layer of states, a property that a proof system can use only when it is provable (`last-gate/README.md` §8bis).
+
+**Scope.** The circuit-size ladder is not formalised (no circuit model in `ArrowPair`). The exact-cover LP is not instantiated; it fits `invariant_of_additive` directly. Twins calibrate the relaxations: the GF(3) cover equations refute the Z₃ twin, while for A₅ they are solvable over every field (kill test above), so they give no invariant there.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
