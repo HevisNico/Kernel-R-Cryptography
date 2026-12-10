@@ -6,13 +6,14 @@
 
 > In a learning system, a final state that can be computed before the run and a past that cannot be traced back exclude each other. Competition between lessons decides: a system can hide its past if and only if one of its lessons moves a reachable state. Learners that write only while they are wrong and never undo a write — kernel-R's analog cell, Rosenblatt's perceptron, SGD on the hinge loss — sit on the hard side: forging their past is NP-hard, and for keys built on expanding wirings, every proof that a forged state has no past is exponentially long in resolution and in DAG-like resolution over parities, and needs linear degree in polynomial calculus.
 
-Here, **forging** means producing *some* admissible history that reaches the public state exactly, not merely recovering the one that was lived.
+Here, **forging** means producing *some* admissible history that reaches the public state exactly. The latest results ask how hard it is even to **recognise** a state with an admissible history. One family of kernel-R curricula turns this into a question about products of permutations. [The host map and the erased bit](#5-the-host-map-and-the-erased-bit)
 
 Each half has known relatives: order independence in abelian networks, Goldreich's local one-way functions, forged training histories in machine unlearning. What is specific here is the combination:
+
 - the dichotomy is proved for **every deterministic learning system**, and carried down to **a physical analog cell**, the native cell of [kernel-R](https://github.com/HevisNico/kernel-R);
 - the hard side carries **unconditional proof-complexity lower bounds**, among them an **exp(Ω(n)) bound for DAG-like Res(⊕)** on expander CSPs with 3-forcing predicates, machine-checked and independent of any unproved degree–size relation;
 - the same law is, by exact theorems, **the update rule of the perceptron and of hinge-loss SGD**, so the hardness transfers to exact audits of trained models;
-- everything combinatorial is **checked in Lean 4** with only the standard axioms; polynomial running times and NP membership are argued on paper.
+- the Lean 4 audit checks the formal results against the standard axioms. The table below gives the scope of each formalisation. The running-time arguments, NP membership and random-host estimates are on paper.
 
 ## What is proved, what is checked, what is not done
 
@@ -28,9 +29,11 @@ Each half has known relatives: order independence in abelian networks, Goldreich
 | With few inverter cells, kernel-R networks still need superpolynomial size | up to log n − 4 log log n inverters anywhere for a monotone NP function (Kardeş's recursive majority over Andreev's function), abstract inverter model; exponential size at Fisch(n) − 2 NOT gates for an NP function, one gate from NP ⊄ P/poly | | link to kernel-R's timed inverters; the last gate |
 | Perceptron and hinge SGD are guarded learners; exact audits without an example are NP-complete | minibatches, bias, Pegasos | three text datasets: three regimes, edge near one feature per update | smooth losses, deep networks |
 | A zero port proves a lesson was never written | every threshold; signed SGD and perceptron on split counters | 20,000 random lives | a test on the weights themselves (unsound) |
+| Host-image membership reduces to deciding whether the full state has an admissible history | `ImageBridge.lean`, including circuit-size transfer | | superpolynomial size for unrestricted circuits |
+| On typical A₅ hosts, image membership is outside AC⁰[p] for each fixed prime p and is NC¹-hard under projections | deterministic MOD projection in `ImageRung.lean`, conditional on host properties and the circuit bound | paper proofs and checks in [#48](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/48) | unconditional separation from ACC⁰ or P/poly |
 | kernel-R's native cell realises the discrete system | ±0.3 % box; honest-shape lives | ±7.76 % in simulation | wide boxes in Lean; a native interface |
 
-Every claim, with its Lean names: [detailed overview](learning-manufacture/OVERVIEW.md).
+The [detailed overview](learning-manufacture/OVERVIEW.md) gives the Lean names for the learning results.
 
 ## 1. The dichotomy
 
@@ -47,6 +50,17 @@ kernel-R's cell writes only while silent, never lowers a gain, and writes whole 
 ## 4. Down to the physical cell
 
 Five bridges (M1–M5) prove that kernel-R's native analog cell executes the discrete model, so the dichotomy and the hardness hold for networks of real cells within stated tolerance boxes. [`lean-native/`](learning-manufacture/lean-native/README.md)
+
+## 5. The host map and the erased bit
+
+Give each of $n$ vertices a hidden label in $A_5$, the group of even permutations of five objects. Each output of $F_H$ is the ordered product of the labels on one triple of vertices. Given only the output list, **could any labelling have produced it?** For the curriculum built from that list, the answer is yes exactly when an admissible history reaches the full state. The reduction preserves circuit size. [Lean proof](learning-manufacture/lean/ImageBridge.lean)
+
+The affine bound in [#47](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/47) bounds the distinguishing advantage of linear tests on the encoded A₅ outputs by an exponentially small quantity. [#48](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/48) extends the analysis on random 3-uniform, 4-regular hosts in two directions.
+
+- **Recognising a possible output.** With high probability over the host, polynomial-size constant-depth circuits with mod-$p$ gates cannot decide membership exactly, for each fixed prime $p$. A second construction places an $A_5$ word program in a tree of constraints. It gives NC¹-hardness under non-uniform projections. [Proofs, §§3.3″–3.3‴](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/53725799529b6ab896ab98af912eaa007aca719d/learning-manufacture/last-gate/HOST-MAP.md#L1529)
+- **Distinguishing a typical output from a uniform list.** Draw the hidden labels independently and uniformly. Every degree-two test over $\mathbb F_p$ on the one-hot encoding has exponentially small distinguishing advantage, even when every output can interact with every other. The group condition is that every homomorphism to the additive group of $\mathbb F_p$ is trivial. $A_5$ satisfies it for every prime. [Degree-two result, §3.2‴D](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/53725799529b6ab896ab98af912eaa007aca719d/learning-manufacture/last-gate/HOST-MAP.md#L1241)
+
+**The open one-bit question.** Erase one output and ask for a fixed balanced bit of the missing permutation. On a good host an exact membership circuit can try the 30 completions labelled 1. It predicts the bit except on an exponentially small fraction of planted inputs, because a second, incompatible completion is rare. Proving that every polynomial-size predictor has error at least $e^{-\sqrt n}$ on a family of good hosts for infinitely many sizes would imply $\mathrm{NP}\not\subseteq\mathrm{P/poly}$. The proof of rarity was completed during review and awaits a second reading. The circuit lower bound remains open. A related question is whether word programs can be planted directly in the erased bit while preserving the distribution of independent, uniform hidden labels. [Reduction and bit table, §1.13](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/53725799529b6ab896ab98af912eaa007aca719d/learning-manufacture/last-gate/HOST-MAP.md#L629)
 
 ## Scope
 
@@ -76,6 +90,7 @@ lake build           # every proof, warnings as errors, then the axiom audit
 | [`PAPER.md`](PAPER.md) | the write-up of the dichotomy and its hard side |
 | [`learning-manufacture/OVERVIEW.md`](learning-manufacture/OVERVIEW.md) | every claim with its Lean names; adversaries; native bridges |
 | [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
+| [`learning-manufacture/last-gate/`](learning-manufacture/last-gate/README.md) | host maps, circuit lower bounds and the open P/poly question |
 | [`learning-manufacture/lean/`](learning-manufacture/lean/) | the Lean package (Braun's code in `BraunPort/`) |
 | [`learning-manufacture/lean-native/`](learning-manufacture/lean-native/README.md) | bridges in kernel-R's native cell semantics |
 | [`learning-manufacture/hardness/`](learning-manufacture/hardness/) | proof-complexity bounds and attacks |
