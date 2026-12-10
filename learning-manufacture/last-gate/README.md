@@ -816,3 +816,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the inversion rung of `HOST-MAP.md` §3.3″ in Lean (`lean/InversionRung.lean`): an
   AC⁰[p] inverter of F_H computes MOD_q through the gauge on a ternary tree, given Proposition P at
   the constraint and a robust approximation bound.
+- 2026-12-10: the word rung of `HOST-MAP.md` §3.3‴ in Lean (`lean/WordRung.lean`): word programs
+  project into Im F_H given a ternary tree, rigidity off its region and killers, with the MOD_q
+  projection and the AC⁰[p] and AC⁰ rungs.

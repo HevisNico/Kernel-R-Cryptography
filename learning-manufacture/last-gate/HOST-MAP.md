@@ -30,8 +30,9 @@ the consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.
 `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
 `lean/BergeLocal.lean`), and so is the layer linearisation of §1.11 for dihedral groups
 (`lean/DihedralTwin.lean`), and so are the algebraic core of §3.3′ (`lean/SliceDegree.lean`) and the
-linear core and the inversion rung of §3.3″ (`lean/ImageRung.lean`, `lean/InversionRung.lean`); list
-in §5; the rest is on paper. Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
+linear core and the inversion rung of §3.3″ (`lean/ImageRung.lean`, `lean/InversionRung.lean`), and
+so is the deterministic core of §3.3‴ (`lean/WordRung.lean`); list in §5; the rest is on paper.
+Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
 Every claim was checked step by step, with independent code for every computation reported here,
@@ -1645,7 +1646,7 @@ K = ⟨g⟩. W.h.p. on random hosts:
   Lemma 3.3″a by exact rank over F₃, F₇, F₁₁, F₁₃ and GF(4). The constrained maximum of Ψ and the
   family N(K) in 12 cases.
 
-### 3.3‴ Word programs in Im F_H: rigidity off a closed region [paper, refereed; checked]
+### 3.3‴ Word programs in Im F_H: rigidity off a closed region [paper, refereed; checked; Lean in part]
 
 A second route to the membership bound of §3.3″, with no condition (N), and for A₅ a stronger
 conclusion: the word problem of A₅ projects into Im F_H, so Im F_H is NC¹-hard under projections. It
@@ -1750,6 +1751,21 @@ except one host at n = 9 in the regime Δ = 3, and only the 21 constants at n �
 (equality only for constant z); good candidates 0.86–0.88 (8/9 expected); Barrington programs of
 depth 2 and length 16 in a planted ball at n = 16,002. End to end for A₅ on a whole host is not
 checked numerically (exhaustive search at n = 72 did not finish).
+
+**[Lean in part]** (`lean/WordRung.lean`). The deterministic core, on the constraint-rooted ternary
+tree of `lean/ImageRung.lean` instead of the vertex-rooted ball: the root constraint j plays the
+constraint c₀ of v₀, with y_j = e; the program is split between the roots 0 and 1 and the subtree of
+the root 2 carries the killers, so words of length ≤ 2^{d+1} fit. In Lean: the solved equation and
+the killer criterion (the proposals at two distinct positions agree iff h commutes with g), the
+central twist, the uniqueness half of Lemma P (the existence half is replaced by the explicit
+solution), word gadgets and Lemma W, the explicit table of y^P(x) with each output constant or
+decided by one bit, both directions of y^P(x) ∈ Im F_H iff P(x) = e, the literal projection, MOD_q,
+and the rungs under `SmolenskyBound` and `HastadBound`. Theorem R enters as the hypothesis
+`RigidOff` for the region of the tree (Theorem R for U the region when the tree is a closed
+hypertree, Lemma T(a)), the good candidates and killers as hypotheses. Not in Lean: Theorem R and
+its entropy, expansion and stopping-set arguments, Lemma T and the configuration model, the finite
+check that one h of order 2 or 5 kills every non-trivial g ∈ Ω₃ for A₅, the NC¹ corollary through
+the word problem of A₅, and Proposition C.
 
 ### 3.4 The open statements [open]
 
@@ -2130,8 +2146,8 @@ the repository.
 **Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
 `lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`,
 `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`, `lean/DihedralTwin.lean`,
-`lean/SliceDegree.lean`, `lean/ImageRung.lean` and `lean/InversionRung.lean`; the theorem names and
-the audit are in their entries in `RESULTS.md`).
+`lean/SliceDegree.lean`, `lean/ImageRung.lean`, `lean/InversionRung.lean` and `lean/WordRung.lean`;
+the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -2161,6 +2177,13 @@ the audit are in their entries in `RESULTS.md`).
   `rung_inversion_of_gauge`), the gauge on a ternary tree (`blockParam_gauge`, `gauge_mul`,
   `hostMap_gaugeZ_root`, `hostMap_gaugeZ_internal`, `dependsOnOne_gaugeZ`, `gaugeZ_injective`,
   `card_gaugeZ`, `treeGauge`), and `rung_inversion`.
+- In Lean (§3.3‴, `lean/WordRung.lean`), with `SmolenskyBound` and `HastadBound` as hypotheses and
+  the ternary tree, rigidity off its region (`RigidOff`) and killers (`Kills`, `HasKillers`) as
+  assumptions: `solved_eq`, `proposal_killer`, `proposal_killer_eq_iff`, `hostMap_mulSingle`,
+  `hostMap_mul_central`, `eq_of_hostMap_eq`, `hostMap_zP_word`, `proposal_word`, `dependsOnOne_yP`,
+  `yP_mem_range`, `eval_eq_one_of_mem_range`, `yP_mem_range_iff`, `hostMap_mulSingle_var`,
+  `hasKillers_of_good`, `projectsInto_yP`, `wordProjects`, `modProjects_yP`,
+  `exists_modProjects_word`, and the rungs `rung_AC0p_word` and `rung_AC0_word`.
 - In Lean (§3.2′): the local lemma (L), `local_nonconst`, with the bounds `zeta_bound` and
   `rho_bound` and their A₅ instances (`lean/AffineLocal.lean`); the closeness
   count `card_closeNbhd_le`, the selection `exists_select_ceil` and `conditioning`
@@ -2179,8 +2202,8 @@ the audit are in their entries in `RESULTS.md`).
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
   Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13, Proposition
-  3.2‴D, the random-host parts of §3.3″ and Proposition P, §3.3‴, and the step from Hom(G, F_p) ≠ 0
-  to p | |G^{ab}|.
+  3.2‴D, the random-host parts of §3.3″ and Proposition P, Theorem R, Lemma T and the A₅ corollaries
+  of §3.3‴, and the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -2432,3 +2455,7 @@ or abstracts), except where marked.
   form any projection must take). Status, §0, §1.10, §§5–8 updated.
 - 2026-12-10: R2 of §3.3″ in Lean (`lean/InversionRung.lean`), given a ternary tree, Proposition P
   at the constraint and a robust approximation bound. Status, §3.3″ and §5 updated.
+- 2026-12-10: the deterministic core of §3.3‴ in Lean (`lean/WordRung.lean`): the killer, word
+  gadgets, Lemma W and both directions of y^P(x) ∈ Im F_H iff P(x) = e, given a ternary tree,
+  rigidity off its region and killers; the MOD_q projection and the AC⁰[p] and AC⁰ rungs. Status,
+  §3.3‴ and §5 updated.
