@@ -95,8 +95,8 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
 - **Degree 2, exactly (Theorem 3.2″)** [paper, refereed by KD]. If Hom(G, F_p) = 0, on a simple host
   with k_H ≥ 4 whose exceptional pairs (glued to 2-cycles, or closing an 8-cycle) involve at most
   k_H outputs, no non-zero function of degree ≤ 2 vanishes on Im F_H. This holds w.h.p. on random
-  hosts, for A₅ at every p. k_H ≥ 4 is needed for every G. Zero-error only: no FOOL, no R-AI, and
-  it holds for Z₃ at p = 2 as well.
+  hosts, for A₅ at every p. A stuck set of 4 constraints must be excluded, for every G.
+  Zero-error only: no FOOL, no R-AI, and it holds for Z₃ at p = 2 as well.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -635,11 +635,15 @@ non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
   and u_j = 0. Now Q depends on y_E only. F_H(U) is uniform on G^E (Lemma 2.1, |E| ≤ k_H), so Q
   vanishes on G^E, and Q = 0. ∎
 
-- **k_H ≥ 4 is needed, for every G and every p** (KD). For j = (x₁, x₂, x₃), ℓ = (x₄, x₅, x₆),
-  i = (x₁, x₂, x₄) and κ = (x₃, x₅, x₆), y_i⁻¹y_j = x₄⁻¹x₃ is conjugate to y_κ y_ℓ⁻¹ = x₃x₄⁻¹, so
-  κ̂(y_i⁻¹y_j) − κ̂(y_κ y_ℓ⁻¹) is a non-zero degree-2 annihilator for every non-constant class
-  function κ̂. Planting this configuration produces annihilators for Z₃/F₂, S₃/F₃ and A₄/F₂
-  [checked by KD]. On random hosts its expected number is O(n⁻²).
+- **The competing stuck 4-set must be excluded, for every G and every p** (KD). For
+  j = (x₁, x₂, x₃), ℓ = (x₄, x₅, x₆), i = (x₁, x₂, x₄) and κ = (x₃, x₅, x₆), y_i⁻¹y_j = x₄⁻¹x₃ is
+  conjugate to y_κ y_ℓ⁻¹ = x₃x₄⁻¹, so κ̂(y_i⁻¹y_j) − κ̂(y_κ y_ℓ⁻¹) is a non-zero degree-2
+  annihilator for every non-constant class function κ̂. Planting this configuration produces
+  annihilators for Z₃/F₂, S₃/F₃ and A₄/F₂ [checked by KD]. On random hosts its expected number is
+  O(n⁻²). Under |E| ≤ k_H it is excluded automatically (LD; checked): in any competitor of step
+  (1), i and κ each share two variables with j or ℓ, so the four outputs form 2-cycles and lie in
+  E, while the set is stuck, so k_H ≤ 3 < |E|. The hypothesis k_H ≥ 4 is used only in step (1),
+  so it is implied by |E| ≤ k_H; it is kept in the statement for readability.
 - **Random hosts** (configuration model, Δ = 4). E[#2-cycles] → 9, each 2-cycle gives at most 6
   pairs of type A/B, and the expected number of type C configurations is O(1/n), so
   E|E| ≤ 126(1 + o(1)). Conditioning on simplicity costs a bounded factor (P[simple] → e⁻³
@@ -1194,8 +1198,9 @@ or abstracts), except where marked.
   calibration, the dichotomy and the unified form A(f), and required the corrections listed in
   §3.2′.
 - **§3.2″:** the proof of AI_p(2) is the project owner's. KD refereed it, listed the competing
-  configurations (type C needs an 8-cycle), gave the constants, the residual set E and the example
-  showing that k_H ≥ 4 is needed, and ran the checks.
+  configurations (type C needs an 8-cycle), gave the constants, the residual set E and the
+  stuck-4-set annihilator, and ran the checks. LD noticed that |E| ≤ k_H already excludes that
+  configuration.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
   the Lean is collaborator LI's.
@@ -1225,5 +1230,5 @@ or abstracts), except where marked.
   affine complexity. Proposed by the project owner, refereed by R12; §0, status, §3.4, §5, §6, §8
   and credits updated.
 - 2026-12-10: §3.2″, AI_p(2) exactly (Theorem 3.2″): if Hom(G, F_p) = 0, no non-zero function of
-  degree ≤ 2 vanishes on Im F_H, w.h.p. on random hosts; k_H ≥ 4 is needed. The project owner's
-  proof, refereed by KD; §0, status, §3.4, §5, §8 and credits updated.
+  degree ≤ 2 vanishes on Im F_H, w.h.p. on random hosts; a stuck 4-set must be excluded. The
+  project owner's proof, refereed by KD; §0, status, §3.4, §5, §8 and credits updated.
