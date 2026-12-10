@@ -745,7 +745,9 @@ Lemmas 1–3: paper, refereed, and Lean; Theorem A: false (erratum by LK, checke
 bounds: LK's in Lean, R7's on paper; Corollary A: open].
 - **Closing costs.** Fix a side S. For an incidence (v, j) with j ∈ S, put c(v, j) := 1 if
   v ∈ ∂J. If v is S-free, put c(v, j) := min_{j′ ∋ v, j′ ≠ j} Σ_{u ∈ j′, u ≠ v} c(u, j′), as the
-  least fixed point (∞ if no finite closing exists). Then cost(j) := Σ_{v∈j} c(v, j) is the least
+  greatest fixed point in ℕ ∪ {∞}, the limit of the iteration from ∞ (∞ if no finite closing
+  exists; the least fixed point would be wrong, e.g. 0 on a cycle of free variables; corrected by
+  R11). Then cost(j) := Σ_{v∈j} c(v, j) is the least
   cost |∂₁I| of a finite stuck tree containing j in the universal cover of the incidence graph.
   Put L_S := min_{j∈S} cost(j). [Lean: `closeCost`, `cost`, `Lside`.]
 - **Lemma 1.** d_S ≤ L_S. The image in the host of a stuck tree of the cover is a stuck set of no
@@ -895,8 +897,11 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     θ: the identities of Lemma 2 hold, and the largest slack is −2, or −1 under a local search
     that maximises it. 12 perturbation runs of 1,200 steps from all-f2 sides (slack 0, L = ∞) never
     exceed 0. A local search maximising min(L_J, L_Jc) on random hosts (n = 60, 90, 150, 240, up to
-    20,000 steps) never exceeded 4. R5 concluded that a direct test of Theorem A was vacuous; LK's
-    explicit construction meets its hypothesis and violates its conclusion.
+    20,000 steps) never exceeded 4. This is not the maximum: on the hosts of KS's exact search
+    (below), min(L_J, L_Jc) = 5 is attained on 20 of 26 hosts with n = 60 to 300, and 6 on none
+    [checked; KS, re-checked by R11]. R5 concluded that a direct test of Theorem A was vacuous (it
+    still is: min(L_J, L_Jc) ≤ 5 < 13 there); LK's explicit construction meets its hypothesis and
+    violates its conclusion.
 
 **Beyond peeling: Lemma 4 and Theorem B (KP)** [paper, refereed; the girth 20 and the random-host
 verdict are R5's; (1), (2) and the 2-core-free case corrected by R7 after the erratum].
@@ -1062,6 +1067,46 @@ constant corrected by R7 after the erratum].
   where d^{Z₃}_S is the least boundary weight of a nonzero implied form (5.4); 3 is attained. So the
   exact two-sided k_max for Z₃ is 2 on these hosts. R5 notes that this agrees with KP's and R5's
   results.
+
+**Exact search for tree and unicyclic obstructions (KS; re-checked by R11)** [checked].
+- *The quantity.* For a cut J put M(J) := min(L_J, L_Jc, U_J, U_Jc), where U_S is the least |I|
+  over the tight unicyclic stuck sets I ⊆ S (connected, cycle rank 1, every I-degree ≤ 2,
+  ∂₁I ⊆ ∂J; then |∂₁I| = |I|), ∞ if there is none. For |G| even, A₅ included, a cut with
+  M(J) ≤ c ≤ 4 has a side whose boundary projection is not c-wise uniform, for every b: a cover
+  stuck tree of cost ≤ 4 has at most two constraints, so its image (Lemma 1) is a stuck tree
+  (Lemma 4) or a tight 2-cycle (an even cycle: KN, every G ≠ 1); U_S ≤ c is Lemma 4′. For Z₃ the
+  same holds with U_S restricted to even cycles (tight odd cycles are uniform when |G| is odd).
+- *Method* (KS). "M(J) ≥ T" is a CNF in the cut bits, with one clause per side for each
+  cut-independent pattern of cost ≤ T − 1 (cover closing trees, tight unicyclic sets). UNSAT means
+  that no cut with J, J^c ≠ ∅ reaches T.
+- *Re-check* (R11, independent code). Closing costs through integer certificates of the greatest
+  fixed point, unicyclic sets by brute force, other solvers (glucose4, cadical195, kissat404).
+  0 mismatches against exhaustive search over all cuts on 12 small hosts (216 decisions) and on
+  3,639 fixed cuts. KS's pattern sets of cost ≤ 4 coincide with R11's on all 30 hosts. Every UNSAT
+  below was re-proved (n = 300, seed 1: with R11's pattern encoding only, the same clauses as KS
+  from another generator and solver), and every witness re-evaluated. No DRAT/LRAT proof was
+  checked.
+- *Results.* A₅: no cut with M(J) ≥ 5 on 26 hosts (n ∈ {60, 90, 120, 180, 240} × 5 seeds, and
+  n = 300 seed 1), so on these hosts no non-trivial cut has both boundary projections 4-wise
+  uniform, for any b. M(J) = 4 is attained on all 30 hosts, on 27 of them by a star (J the four
+  constraints of one variable; J^c has n/3 − 3 more constraints than variables). One witness
+  (n = 240, seed 3) has |∂J| − n/3 = 47, |vars(S)| − |S| = 15 and 32, and no 2-core with more
+  constraints than variables: neither these obstructions nor the counting bound exclude 3-wise
+  uniformity there. Trees only: max min(L_J, L_Jc) = 5 on 20 hosts and 4 on 6, never 6; every
+  witness with min(L_J, L_Jc) = 5 has a tight unicyclic stuck set of cost 2 or 3. Z₃: no cut with
+  M(J) ≥ 5 on the 25 hosts with n ≤ 240. n = 300, seeds 2–5: undecided after 600 s.
+- *Forest lemma* (KS, proof checked by R11). If the incidence graph of a non-empty side S is a
+  forest and every S-free variable has S-degree ≥ 3 (true on 4-regular hosts), then L_S ≤ 4: take
+  a free variable of maximal depth, with two child constraints whose other variables are boundary
+  (cost ≤ 4), or an f0 constraint (cost 3) if there is no free variable. The argument works per
+  component: L_S ≥ 5 needs a cycle in every component of each side.
+- *Scope.* These are facts about hosts with n ≤ 300. Tight unicyclic sets of cost ≤ 4 live on
+  cycles of at most 4 constraints, whose number is asymptotically Poisson with mean 207 (192 to 248
+  on the 30 hosts). On hosts without cycles of at most 3 constraints (n ≤ 120), trees alone exclude
+  min(L_J, L_Jc) ≥ 5 on 5 of 6 hosts, so removing short cycles also removes the witnesses with
+  L = 5; on hosts without cycles of at most 4 constraints (n = 180 to 300), "M(J) ≥ 5" is
+  undecided after 600 s. These girth hosts come from switchings and are not uniform. The asymptotic
+  direction is open both ways, and nothing here bears on k = n^{Ω(1)}.
 
 **Fourier analysis, cycles, free factors and holonomy (KN)** [paper, refereed; checked].
 - **Fourier peeling.** The Fourier coefficients of proj_K Unif Sat_b(J) are sums over labellings ρ
@@ -1337,7 +1382,9 @@ checked].
   b.
 - **Neither direction is settled.** Nothing here refutes (K) with k = n^{Ω(1)}, and no candidate
   witness is known. After the erratum even peeling is excluded by proof only above n/39. The
-  exact searches concern peeling only, not b-dependent uniformity, and stop at n = 90. A witness
+  exact searches for peeling stop at n = 90. Those for stuck trees and tight unicyclic sets (KS)
+  hold for every b and reach n = 300: for A₅ they exclude 4-wise uniformity on every host tested,
+  which says nothing about k = n^{Ω(1)}. A witness
   would still give AC⁰ bounds through Theorem 5.2. Nothing here bears on P versus NP directly.
 
 ## 6. AC⁰[p] on expanding hosts: the Razborov–Smolensky route
@@ -1540,7 +1587,8 @@ shadow, two boundary variables joined inside J kill the 2-wise uniformity of the
 | R4 | half-cuts of 4-regular hosts, n = 300 | 0.677 of the J-constraints all on ∂J; \|F\| < \|J\| in 20 of 20 |
 | R4 | b-dependence of k-uniform cuts, S₃ | the example of 5.2 |
 | R5 | 5.5, Lemma 3: 973 random one-sided structures, every admissible θ; 12 perturbation runs from all-f2 sides | largest slack −2 (−1 under local search); never above 0 |
-| R5 | 5.5, local search maximising min(L_J, L_Jc), n = 60 to 240 | never above 4 |
+| R5 | 5.5, local search maximising min(L_J, L_Jc), n = 60 to 240 | never above 4 (not the maximum: 5 by exact search, KS) |
+| KS, re-checked by R11 | 5.5, exact SAT search over all cuts for stuck trees (closing costs) and tight unicyclic stuck sets of cost ≤ 4, 30 random 4-regular hosts (`reg.py`, n = 60 to 300, seeds 1–5) | A₅: no cut with M(J) ≥ 5 on 26 hosts (n ≤ 240, and n = 300 seed 1); M(J) = 4 on all 30 (27 by a star); trees only: max min(L_J, L_Jc) = 5 on 20 hosts, 4 on 6, never 6; Z₃ (even cycles only): no cut with M(J) ≥ 5 for n ≤ 240; hosts without cycles of ≤ 4 constraints: undecided |
 | LK, re-checked by R7 | 5.5, the counterexample to Theorem A, N = 4 and 8 (`kp_theoremA_cex.py`): closing costs by Knuth's algorithm and by plain iteration, Lemma 3 for θ = 3, 4, 5, the boundary identity, the Lean bounds, d_J and d_Jc | L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4: Theorem A fails; Lemma 3 holds, with equality at θ = 3; 12\|∂J\| ≤ 4n + τ₅ holds; d_J = 4, d_Jc = 0 |
 | R7 | 5.5, simulated annealing over 4-regular hosts and cuts maximising min(d_J, d_Jc), exact d_S by MILP, n = 30, 45 (two seeds), 60, about 26 minutes per run | min(d_J, d_Jc) = 3 in every run (reached within 901 steps), never 4 |
 | R5 | 5.5, validation of the exact search: MaxSAT d_S against exhaustive search (600 triples), lazy search against exhaustive search (120 decisions) | 0 mismatches |
@@ -1821,6 +1869,10 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 
   R5 also recomputed δ*, the A₅ fusion data and the cycle total variations, and tested Lemma 3
   adversarially. R5 missed the gap in Theorem A.
+- **Exact search for tree and unicyclic obstructions (§5.5):** KS (encoding, searches, forest
+  lemma). Refereed by R11 with independent code, who corrected two counts (27 stars, 20 hosts with
+  max min(L) = 5), added the hosts without short cycles, and corrected "least fixed point" to
+  "greatest fixed point" in the definition of closing costs.
 - **Refereeing of the erratum to §5.5:** R7. R7 re-checked LK's counterexample with independent
   code (`kp_theoremA_cex.py`), located the failing step, and corrected the dependent statements:
   - the corrected Theorem A (|∂J| ≤ n/3 + τ₅/12, hence 5n/13) from LK's Lean bounds, and the
@@ -1878,3 +1930,6 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 - 2026-12-10: §5.5, binary cores and local deficiency in Lean (`lean/CoreDeficiency.lean`, LB).
 - 2026-12-10: §2, moving one constraint across the cut (KC), in Lean (`lean/CutTransition.lean`,
   LT): normal form, transition, lived block, fusion, lesson commutation and freedom.
+- 2026-12-10: §5.5 and §8, KS's exact search for tree and tight-unicyclic obstructions (A₅ and Z₃,
+  n ≤ 300), re-checked by R11 with independent code; R5's local-search value 4 for min(L_J, L_Jc)
+  is not the maximum (5 on 20 of 26 hosts); closing costs are a greatest fixed point (R11).
