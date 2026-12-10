@@ -744,3 +744,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: moving one constraint across the cut in Lean (`CutTransition.lean`; statements KC,
   author LT): the transition of cut states, lesson commutation for every separator, and freedom on
   neutral cut states, so that lesson commutation is the only relation all separators share.
+- 2026-12-10: the image bridge in Lean (`ImageBridge.lean`; the project owner's construction,
+  author LI; `HOST-MAP.md` §1.10): membership in Im F_H is a projection of the native function,
+  by constants and input bits, so a lower bound for it refutes NativeInPpoly and gives
+  NP ⊄ P/poly with ECinNP. It does not give MemLowerBound for a fixed C_b.

@@ -1123,6 +1123,24 @@ Collaborator KC's transition lemmas for the cut map of `lean/PinnedSplit.lean`, 
 
 **Scope.** Separators are arbitrary Boolean functions here; nothing is said about circuit size. KC's further paper statements (a refutation system "one circuit for all cuts", which bounds only the invariant version (Inv), and a density-transport lemma) are in the working notes and not refereed. KC's numerics: on small Z₂, Z₃ and S₃ instances, 63–92% of the pinned cut points are neutral.
 
+## The image bridge: membership in Im F_H is a projection of the native function (Lean, `lean/ImageBridge.lean`)
+
+The project owner's construction, formalised by collaborator LI on top of `lean/SpineProof.lean`, `lean/GadgetCurriculum.lean` and `lean/HostMap.lean` (`last-gate/HOST-MAP.md` §1.10). The input is the one-hot encoding X_{j,h} = [b_j = h] of a right-hand side b ∈ G^m.
+
+**Claim.**
+- **Projection.** For every host W and finite group G there is a substitution, which does not depend on b, that sends every incidence bit of the native slice (M, K) = ((2 + 3|G|)m, |G|n + |G|²m) to a constant or to an input bit X_{j,h} (never negated), and every state bit to 1, so that the slice decides b ∈ Im F_H on every one-hot input. The constraint lessons are indexed by (j, u, w′): the third value is forced to (u w′)⁻¹ b_j, and the cell (j, 2, h) reads X_{j, u w′ h}. For A₅ the slice has 182m ports and 60n + 3600m rows.
+- **Exact covers depend only on the set of lessons**, not on their order or multiplicities.
+- **Spine, image form.** A super-polynomial lower bound for circuits that decide membership in Im F_H on one-hot inputs, for some family of A₅ hosts, refutes NativeInPpoly, so (with ECinNP) it gives NP ⊄ P/poly. Here b varies in the incidence bits and the state is full: this does not give MemLowerBound for a fixed C_b. It is a second entry into ¬NativeInPpoly, parallel to MissingLowerBound.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,576 declarations, standard axioms only).
+- `hasExactCover_mono`, `hasExactCover_congr`.
+- `rowLabel_valid`, `exists_rowLabel`, `rowBit_oneHot`, `mem_curOf_imgSubst_iff`.
+- `nativeFn_imgSubst`, `circuit_transfer`, `exists_image_circuit` (non-vacuity).
+- `portCount_eq`, `rowCount_eq`, `slice_le_host` (M + K + 2 ≤ (|G| + 1)(|G| + 2)(n + m + 2)).
+- `ImageLowerBound`, `ImageLowerBoundHost`, `spine_image`, `spine_image_host`, `ImageMissingLowerBound`, `spine_image_a5`, `spine_image_ec`, `np_not_in_ppoly_image`.
+
+**Scope.** The circuits are constrained on one-hot inputs only (a promise problem); a one-hot check costs O(|G|²m) gates, not formalised. The lower bounds are hypotheses (definitions of propositions, never postulated) and are open; `ImageMissingLowerBound` implies ¬ InPpoly ExactCoverLang, so the known barriers apply. The bridge transports lower bounds against any circuit class closed under substitution of constants and variables to the native function at the same size; no such lower bound for membership in Im F_H against a strong class is known.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
