@@ -9,9 +9,10 @@ reduction of the AC⁰[p] rung to a robust low-degree statement and its exact pa
 a second collaborator]. Position freedom, the failure of (INJ_gen), full F₂-rank, the Z₅ instance
 of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Exact
 injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} and (R-AI_p)
-are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`; list in
-§5); the rest is on paper. Nothing here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has
-been found false (erratum there).** Written up on 2026-12-10. The theory is collaborator KH's.
+are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so
+is the image bridge of §1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
+here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
+there).** Written up on 2026-12-10. The theory is collaborator KH's.
 Referee R6 checked every claim step by step, ran independent code for every computation reported
 here, and required the corrections that are included below; where KH and R6 differ, R6's version
 is given, and the repair is said. This file sits next to the rung AC⁰ / AC⁰[p] of
@@ -36,7 +37,8 @@ Tags, as in `CIRCUIT-RUNGS.md`:
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
   **[read]**: R6 read the relevant text.
 - **[open]**: not proved.
-- **[Lean]**, **[Lean in part]**: machine-checked in `lean/HostMap.lean` (entry in `RESULTS.md`).
+- **[Lean]**, **[Lean in part]**: machine-checked in `lean/HostMap.lean` or `lean/ImageBridge.lean`
+  (entries in `RESULTS.md`).
   Only the items listed under "Lean" in §5 are; everything else here is on paper.
 
 **Nothing here proves NP ⊄ P/poly, and nothing here bears on P versus NP directly.** The lower bound
@@ -324,6 +326,33 @@ with 2π₂ + 3π₃ = 3δ.
   injectivity is [open].** Exact injectivity is a coNP-type hypothesis about a fixed explicit map,
   and it is not proved for any variant. Appending a few outputs does not help (about 60^{2n/3}
   generic pairs remain at Δ = 4 in the ansatz), and a larger Δ alone does not remove the Z₃-twist.
+
+### 1.10 Membership in Im F_H is a projection of the native function [Lean]
+
+- **The bridge** (the project owner's construction; Lean, `lean/ImageBridge.lean`, collaborator
+  LI). Write the input as X_{j,h} = [b_j = h]. Index the constraint lessons of C_b by
+  (j, u, w′) ∈ [m] × G × G. The third value is then forced, a₂ = (u w′)⁻¹ b_j, so the row holds c_j,
+  σ_j and the cells (j, 0, u) and (j, 1, w′), which are constants, and the cell (j, 2, h) iff
+  X_{j, u w′ h} = 1, an input bit with no negation. The rows Var(v, g) are constant. With every
+  state bit set to 1, the native slice (M, K) = ((2 + 3|G|)m, |G|n + |G|²m) decides whether the
+  written curriculum has an exact cover, that is whether b ∈ Im F_H (§1.1). For A₅ the slice has
+  182m ports and 60n + 3600m rows.
+- **Repetitions.** The rows may repeat (the rows Var(v, g) of a variable in no scope are empty)
+  and their order differs from that of C_b. Whether a curriculum has an exact cover depends only on
+  its set of lessons (`hasExactCover_congr`): in a packing a nonempty lesson occurs at most once,
+  and empty lessons can be dropped.
+- **Consequence.** A circuit for the slice gives a circuit of the same size that decides
+  membership in Im F_H on one-hot inputs (`circuit_transfer`). So a super-polynomial lower bound
+  for membership in Im F_H, on some family of A₅ hosts, refutes NativeInPpoly (`spine_image_a5`),
+  and with ECinNP it gives NP ⊄ P/poly (`np_not_in_ppoly_image`). The substitution sends variables
+  to variables or constants, so the same transfer holds for every circuit class closed under such
+  substitutions.
+- **What it is not.** b varies in the incidence bits and the state is always full. So this does
+  not give MemLowerBound (nor InvLowerBound, SepLowerBound) for a fixed curriculum C_b: it is a
+  second entry into ¬NativeInPpoly, parallel to MissingLowerBound. Membership in Im F_H is in NP
+  (the witness is z), so a lower bound for it would prove NP ⊄ P/poly directly; the bridge places
+  that target inside the spine, and carries lower bounds against restricted classes to the native
+  function. No lower bound for membership in Im F_H against a strong class is known.
 
 ## 2. The AC⁰ rung for inverting F_H [paper, refereed; folklore in substance]
 
@@ -835,13 +864,16 @@ The scripts and logs are in the working notes, not in the repository.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
-**Lean** (`lean/HostMap.lean`; the theorem names and the audit are in its entry in `RESULTS.md`).
+**Lean** (`lean/HostMap.lean` and `lean/ImageBridge.lean`; the theorem names and the audit are in
+their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
   the additive group of a field (§1.3); position freedom, R6's collision update at P1 and P3 and
   the existence of collisions with any prescribed value there, A₅ included (§1.4); Lemma 3.2 (a)
   and (b) with the equivalence for m > n and the A₅ case (§3.2).
+- In Lean (`lean/ImageBridge.lean`): the image bridge of §1.10, with `hasExactCover_congr`,
+  `nativeFn_imgSubst`, `circuit_transfer`, the slice sizes and `spine_image_a5`.
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
   P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
   (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
@@ -959,7 +991,8 @@ or abstracts), except where marked.
   F₂-rank w.h.p.; the completion of Theorem 2.1 for mixed arities; the Z₅ instance; the H_L analogy
   and the assessment of §4.6; the outline (T1)–(T4) of the two-host variant.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
-  with R6 as referee.
+  with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
+  the Lean is collaborator LI's.
 
 ## Changelog
 
@@ -977,3 +1010,7 @@ or abstracts), except where marked.
 - 2026-12-10: §4.6, a pointer to the formula bound on the doubled host (`FORMULA-RUNGS.md` §5.2).
 - 2026-12-10: §4.7, the two-host theorem (K2, refereed by R9; `TWO-HOST.md`) and its
   deterministic core in Lean (`lean/TwoHost.lean`, L2H); §8 updated.
+- 2026-12-10: §1.10, the image bridge: membership in Im F_H is a projection of the native
+  function, by constants and input bits, so a lower bound for it refutes NativeInPpoly. The
+  project owner's construction, in Lean (`lean/ImageBridge.lean`, LI); status, §5 and credits
+  updated.
