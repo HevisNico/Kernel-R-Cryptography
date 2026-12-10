@@ -1,0 +1,903 @@
+# AC⁰ and AC⁰[p] separators and invariants of an instance curriculum (rungs AC⁰, AC⁰[p])
+
+**Status: the formulation, the absence of an easy separator, the reduction to pinned splits and to
+uniform interpolants (Theorem 2.1, Corollary 2.2), the MOD_q embedding on the ladder host H_L
+(Lemmas 3.1, 3.2, Theorem 3.3), the transfer of Braverman–Tal to the alphabet G with the
+implication "k-uniform cut ⇒ AC⁰ bound" (Theorem 5.2), the exact-degree depth-2 slice of AC⁰[q]
+and the calibration facts are [paper, refereed by a second collaborator]. Theorem 3.3(b),
+Theorem 5.2 and §7.3 hold only in the referee's repaired form, which is the form stated. On
+expanding hosts both rungs are open beyond that depth-2 slice; three precise open statements, (K),
+(P_p) and (SD_q), are isolated. Nothing here is in Lean.** Written up on 2026-12-10. The theory is
+collaborator AC's (a label, not the class AC⁰). Referee R4 checked every claim independently,
+re-ran AC's two checks, ran independent ones, and required the corrections that are included
+below. This file is the rung AC⁰ / AC⁰[p] of the ladder of restricted invariant classes in
+`TOPDOWN.md` §5ter, after S1 (subspace invariants, `lean/LinearInvariant.lean`), S2
+(`LINEAR-INVARIANTS.md`) and S3 (`DEGREE-INVARIANTS.md`). Theorem, lemma and subsection numbers in
+§2–§7 follow AC's working notes; §1 merges their §0 and §1.
+
+Tags, as in `DEGREE-INVARIANTS.md`:
+- **[paper, refereed]**: proved on paper by AC and checked step by step by R4. R4's own short
+  arguments are marked R4.
+- **[paper, refereed, repaired]**: AC's statement or proof was wrong or incomplete, and R4 gave the
+  repair. The repaired form is the one stated; AC's original is recorded only to show what changed.
+- **[paper, sketch]**: the argument is written down but not in full.
+- **[heuristic]**: a guiding principle or a reading, stated without proof.
+- **[checked]**: an exact or numerical computation run with the scripts of the working notes (AC's,
+  and R4's independent ones). Those scripts are not in the repository. Summary in §8.
+- **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
+  **[read]**: R4 read the relevant text.
+- **[open]**, **[conjecture]**: not proved.
+- **[Lean]**: nothing in this file is in Lean.
+
+**Nothing here proves NP ⊄ P/poly, and nothing here is a lower bound against a strong class.** The
+lower bounds that are proved concern AC⁰ and AC⁰[p] on a special host, where they follow from
+Håstad and Razborov–Smolensky with nothing specific to A₅. On expanding hosts only an exact-degree
+depth-2 slice is proved (§10).
+
+## 0. Results in brief
+
+Fix a finite group G with |G| ≥ 3, a 3-uniform host H and an unsatisfiable right-hand side b. A_C
+is the set of lived states of the instance curriculum C_b and B_C the set of their complements. The
+circuits read the N port bits of a state.
+
+- **Target.** A *separator* is 0 on A_C and 1 on B_C. Every invariant gives one, so a lower bound
+  for separators (Sep) implies one for invariants (Inv). (Sep) is the recommended target at this
+  level, with (Inv) as a fallback. This departs from (E4) and (P1) of `TOPDOWN.md`. [paper,
+  refereed]
+- **No easy separator.** The distance D₀ from [N] to A_C satisfies MinDel ≤ D₀ ≤ 5·MinDel, so
+  D₀ = Θ(N) w.h.p. for uniform b when m ≥ (1 + ε)n (R4). The weights of A_C are D′-dense in
+  [0, N − D₀], so weight does not separate. Decision trees need depth > s_sat. Local per-variable
+  tests are depth-2 AC⁰ and decide every state except the "doubly consistent" ones. [paper,
+  refereed; the density statement repaired]
+- **Pinned splits (Theorem 2.1, Corollary 2.2).** The doubly consistent states are exactly the
+  states w(J, P, x, τ) of a constraint cut J with pinned boundary values x. Such a state is lived
+  iff J with the pins is satisfiable, and a complement iff J^c with the pins is. Up to NC⁰ and
+  depth-3 AC⁰ reductions of polynomial size, separating A_C from B_C is computing, uniformly in
+  J ⊆ [m], a Craig interpolant of b cut into J and J^c. For Z₃ the Gauss form gives one, a single
+  MOD₃ gate. The closest antecedent is FPPR's interpolation for any CNF and any variable partition.
+  [paper, refereed]
+- **A ladder host (Theorem 3.3).** On a host H_L of length L (so N = Θ(L) at fixed G) with
+  s_sat = m − 1 and s_exp = O(1), MOD_q projects
+  into (A_C, B_C) through pins. Every separator, hence every invariant, needs depth-h AC⁰ size
+  exp(Ω(L^{1/(h−1)})) if G has an involution, and AC⁰[p] size exp(Ω_{p,q}(L^{1/(2h)})) if q ≠ p is
+  a prime dividing |G| (G not a p-group). This covers A₅ for every p and Z₃ for every p ≠ 3, and uses nothing
+  specific to A₅. [paper, refereed, repaired]
+- **Expanding hosts, AC⁰.** Braverman–Tal transfers to the alphabet G. If the pair (H, b) has a
+  k-uniform cut, every depth-h AC⁰ separator has size exp(k^{Ω(1/h)}) − poly(N) (Theorem 5.2).
+  Whether random hosts have such cuts is open (K), and k-wise indistinguishability alone would not
+  suffice. [paper, refereed, repaired; (K) conjecture]
+- **Expanding hosts, AC⁰[p].** Razborov–Smolensky arguments are lower bounds on the probabilistic
+  F_p-degree pdeg. The exact designs of rung S3 do not reach it on random b (their supports are too
+  large for the union bound). They do give the exact-degree depth-2 slice: if q ∤ |G|, no Boolean
+  combination of t MOD_q gates over ANDs of fan-in d separates, of any size, when t·d·(q − 1) is
+  below about εn/8 on random hosts. For A₅ and q ∈ {2, 3, 5} this would follow from Conjecture B.
+  (P_p) and (SD_q) are open, and no implication between (P_p) and Conjecture B is known. [paper,
+  refereed; (P_p) and (SD_q) open]
+- **Calibration.** Z₃ has a depth-2 AC⁰[3] separator and invariant (Gauss). If Hom(G, Z_p) ≠ 0, a
+  random b has w.h.p. an AC⁰[p] invariant, one MOD_p gate. At fixed p the necessary condition on
+  random b is Hom(G, F_p) = 0, which already implies an element of prime order ≠ p. [paper,
+  refereed, repaired]
+- **Reading.** The rung must be posed on expanding hosts without a channel, and there nothing beyond
+  the exact-degree depth-2 slice is proved. No barrier applies. These are weak classes.
+
+## 1. Formulation, and no easy separator
+
+### 1.1 Setting
+
+- **The curriculum.** C_b is the instance curriculum of `LINEAR-INVARIANTS.md` §1.1: ports c_j, σ_j
+  and e_{v,j,h}, grouped in blocks block(j); lessons Var(v, g) and Con(j, a) with a ∈ R_{b_j};
+  N = (2 + 3|G|)m. A_C (the packing unions, or lived states) and B_C (their complements) are as in
+  `DEGREE-INVARIANTS.md` §1.1. Every invariant contains A_C and avoids B_C (`ArrowInvariant`).
+- **Notation.** vars(K), blocks(T), a_T and π_x are as in `LINEAR-INVARIANTS.md` §1.4 and
+  `DEGREE-INVARIANTS.md` §1.1. Sat(K) ⊆ G^{vars(K)} is the set of assignments that satisfy every
+  constraint of K, and Unif Sat(K) the uniform probability measure on it (real-valued here, unlike
+  the F_q-valued measures of Theorem A). s_sat and s_exp(c) are the two widths of
+  `DEGREE-INVARIANTS.md` §1.4. D′ = max(Δ(|G| − 1), 5) bounds the size of a lesson.
+- **Cuts.** For a set J of constraints, J^c := [m] ∖ J, and ∂J is the set of variables that lie in a
+  constraint of J and in a constraint of J^c. This ∂J is the boundary of the cut, not the
+  unique-neighbour set of `DEGREE-INVARIANTS.md` §1.4, which is written ∂₁I below.
+- **|G| ≥ 3** throughout. The pattern analysis of §1.5 needs it: two Var lessons of one variable
+  overlap (R4). Z₃, Z₅, S₃, A₄ and A₅ satisfy it.
+- **Circuits.** AC⁰_h: depth h, gates AND and OR of unbounded fan-in, inputs and negated inputs.
+  AC⁰[p]_h: MOD_p gates as well. The inputs are the N bits of 1_w, and size counts gates. A circuit
+  F *separates* (A_C, B_C) if F = 0 on A_C and F = 1 on B_C, with any values elsewhere.
+- **Random hosts** are as in `DEGREE-INVARIANTS.md` §1.4: w.h.p. |vars(I)| ≥ (2 − δ)|I| for every
+  set I of at most εn constraints.
+
+### 1.2 Two targets: (Sep) and (Inv) [paper, refereed]
+
+For a class 𝒞:
+- **(Inv)**: no small 𝒞-circuit computes an invariant of C_b;
+- **(Sep)**: no small 𝒞-circuit separates A_C from B_C.
+
+- **(Sep) ⇒ (Inv).** An invariant I contains every lived state, and it avoids every complement
+  [N] ∖ a: adding the lessons of a packing of a to [N] ∖ a reaches [N] ∉ I. So ¬I separates, and
+  (Sep) is the stronger statement. (Sep) is a promise problem on two explicit sets; (Inv) adds
+  closure at every state.
+- **The symmetry κ.** κ(w) := [N] ∖ w maps A_C onto B_C and B_C onto A_C (by definition of B_C), and
+  is an involution. If f separates, so does f′(w) := 1 − f(κw). κ negates every input: a projection,
+  free in AC⁰ and AC⁰[p].
+- **Recommendation** (AC; endorsed by R4). State the rung as (Sep), and keep (Inv) as a fallback. At
+  AC⁰ and AC⁰[p] every known technique (switching lemmas, Braverman, Razborov–Smolensky) is a
+  statement about a function on a distribution of inputs, and closure on unlived states is never
+  used.
+- **A deviation from (E4) and (P1)** (R4). (E4) and (P1) of `TOPDOWN.md` ask an argument on the
+  P/poly route to use the global closure of the invariant. (Sep) drops closure. This is legitimate
+  at a barrier-free level, but (Sep) may be false at a level where (Inv) is true, so the fallback
+  stays.
+
+### 1.3 Weight does not separate [paper, refereed, repaired; the bound on D₀ is R4's]
+
+Let D₀ := min_{a∈A_C} |[N] ∖ a|, the distance from [N] to A_C.
+- A_C contains ∅ and a state of weight N − D₀; B_C contains [N] and a state of weight D₀.
+  Removing the lessons of a packing of weight N − D₀ one at a time lowers the weight by at most D′
+  per step. So the weights of A_C are **D′-dense** in [0, N − D₀]: every interval of length D′ there
+  contains one. By κ, the weights of B_C are D′-dense in [D₀, N].
+- AC's draft said that every weight in [0, N − D₀] occurs. That is false as written (R4): weights
+  below the size of the smallest lesson never occur, and gaps up to D′ are possible. Density is what
+  is needed.
+- Weight alone gives only |w| < D₀ ⇒ w ∉ B_C and |w| > N − D₀ ⇒ w ∉ A_C. Since D₀ < N − D₀
+  (D₀ ≤ 5m < N/2 by the bound below), no threshold of the weight separates. Approximate counting
+  does not trivialise the rung, and a hard distribution must be weight-matched (a slice or a band),
+  consistently with (E1) of `TOPDOWN.md`.
+
+**D₀ = Θ(N) on random b** [paper, refereed; R4]. Let MinDel be the least number of constraints whose
+deletion makes b satisfiable. Then
+
+  MinDel ≤ D₀ ≤ 5·MinDel.
+
+- *Upper bound.* Take x satisfying every constraint outside a set T with |T| = MinDel, and the
+  packing {Var(v, x_v)} ∪ {Con(j, x|_j) : j ∉ T}. Each block of T leaves exactly c_j, σ_j and the
+  three cells e_{v,j,x_v} uncovered.
+- *Lower bound.* Take a packing of weight N − D₀, and let T be the constraints whose block it does
+  not cover fully; |T| ≤ D₀. A fully covered block contains c_j, hence one Con(j, a). With |G| ≥ 3
+  the cells e_{v,j,h} with h ≠ a_r force exactly one Var(v, g), and disjointness forces g = a_r. So
+  every variable of a constraint outside T carries one value, and these values satisfy [m] ∖ T:
+  |T| ≥ MinDel.
+- *Union bound.* For b uniform on G^m and any host with m ≥ (1 + ε)n,
+
+    Pr[MinDel ≤ δm] ≤ |G|^n · 2^{mH(δ)} · |G|^{−(1−δ)m} → 0
+
+  for some δ = δ(ε, |G|) > 0. With m = 4n/3 and |G| ∈ {3, 60}, δ = 0.02 works. So w.h.p. D₀ ≥ δm and
+  D₀/N ≥ δ/(2 + 3|G|) = Θ(1).
+
+This replaces AC's sketch, whose bookkeeping of per-variable costs is not needed.
+
+### 1.4 Decision trees and juntas [paper, refereed]
+
+Every decision tree that separates A_C from B_C has depth > s_sat. A tree of depth t ≤ s_sat sends
+[N] along a path that queries at most t ports, all answered 1. These ports meet a set T of at most t
+blocks. T is satisfiable, so a_T ⊇ blocks(T) is a lived state (Lemma 1(b) of
+`LINEAR-INVARIANTS.md`), and it follows the same path. This is κ₁ > s_sat, combined with the generic
+`kappaOne_le_depth` of `lean/ArrowPair.lean`. A junta on at most s_sat ports fails in the same way.
+
+### 1.5 Per-variable patterns: the local tests [paper, refereed; needs |G| ≥ 3]
+
+For a state w, a variable v and a constraint j ∋ v, put P_{v,j}(w) := {h : e_{v,j,h} ∈ w}.
+- **Lived states.** Either some Var(v, g) is used, and then P_{v,j} ∈ {G ∖ {g}, G} for every j ∋ v,
+  with one g (family A1). Or none is, and then each P_{v,j} is ∅ or a singleton, and the singletons
+  may differ from block to block (family A2).
+- **Complements.** Either P_{v,j} ∈ {{g}, ∅} with one g (family B1), or P_{v,j} ∈ {G} ∪ {G ∖ {h}},
+  with h depending on j (family B2).
+- **Local tests.** Membership in A1 ∪ A2, together with per-block conditions (c_j ∈ w iff σ_j ∈ w;
+  pinned triples lie in R_{b_j}), is decided by conditions on single blocks and on pairs of blocks.
+  For example, two different singletons at v exclude B_C, and two different missing values at v
+  exclude A_C. The B-tests are the A-tests applied to κ(w).
+- So fail_A(w), "w fails an A-test", is an OR of poly(N) conjunctions of O(|G|) literals,
+  independent of Δ: depth-2 AC⁰. So is fail_B. A state that fails an A-test is not lived, and a
+  state that fails a B-test is not a complement.
+- A state that passes both is **doubly consistent**. Depth-2 AC⁰ handles every other state, and §2
+  describes the doubly consistent ones.
+- [checked; R4] On 5 tiny instances with full enumeration of A_C (2,905 to 14,522 lived states
+  each), every lived state passes the A-tests and every complement passes the B-tests.
+
+## 2. Pinned splits: the reduction to uniform interpolants
+
+**Definition** (AC). A *pinned split* is a tuple (J, P, x, τ):
+- J ⊆ [m] is any set of constraints, not only a balanced cut;
+- P is a set of variables with ∂J ⊆ P (the pins), and x ∈ G^P;
+- τ_v ∈ {I, II} for v ∈ P: type II if all constraints of v lie in J, type I if they all lie in J^c,
+  either type if v ∈ ∂J.
+
+Its state w = w(J, P, x, τ) is defined as follows.
+- c_j, σ_j ∈ w iff j ∈ J.
+- The cells of v in block(j), as a subset of G:
+  - v free (v ∉ P; then all its constraints lie on one side): G if j ∈ J, ∅ if j ∉ J;
+  - v of type II: {x_v} if j ∈ J, ∅ if j ∉ J;
+  - v of type I: G if j ∈ J, G ∖ {x_v} if j ∉ J.
+
+"J ∧ x is satisfiable" means that some assignment satisfies every constraint of J and agrees with x
+on P ∩ vars(J). For P = ∂J put
+
+  U_J := proj_{∂J} Sat(J),  V_J := proj_{∂J} Sat(J^c),  both subsets of G^{∂J}.
+
+U_J ∩ V_J = ∅, since b is unsatisfiable: two solutions of J and J^c that agree on ∂J glue into a
+solution of b.
+
+**Theorem 2.1 (pinned splits)** [paper, refereed; |G| ≥ 3].
+- (a) w(J, P, x, τ) ∈ A_C iff J ∧ x is satisfiable.
+- (b) w(J, P, x, τ) ∈ B_C iff J^c ∧ x is satisfiable.
+- (c) Conversely, every doubly consistent state (§1.5) is of the form w(J, P, x, τ), with
+  J = {j : c_j ∈ w}.
+
+*Proof.*
+- **(a), ⇐.** Take a solution z of J that extends x. Use Con(j, z|_j) for j ∈ J, Var(v, x_v) for
+  every v of type I, Var(v, z_v) for every free v of J, and nothing else. These lessons are
+  disjoint and cover w, block by block, as in Lemma 1(b) of `LINEAR-INVARIANTS.md`: type II cells
+  {x_v} lie in Con(j, z|_j); type I cells G ∖ {x_v} lie in Var(v, x_v), and in a J-block the cell
+  e_{v,j,x_v} lies in Con; a free variable of J shows G, made of Var(v, z_v) and the Con cells.
+- **(a), ⇒** (AC's argument, checked by R4). Read a packing whose union is w. c_j ∈ w iff some
+  Con(j, a^j) is used.
+  - A type II variable shows ∅ or a singleton in each block. A Var(v, ·) lesson would show
+    |G| − 1 ≥ 2 cells, so none is used, and its J-cells come from Con: a^j_r = x_v.
+  - A type I variable with a J^c-block shows G ∖ {x_v} there, where no Con lesson holds a cell, so
+    exactly Var(v, x_v) is used (|G| ≥ 3). In its J-blocks the cell e_{v,j,x_v} must then come from
+    Con: a^j_r = x_v.
+  - A free variable of J shows G in all its blocks. This needs one Var(v, g), and it forces
+    a^j_r = g in each of them.
+  - So the a^j (j ∈ J) glue into a solution of J that extends x.
+- **(b).** κ(w(J, P, x, τ)) = w(J^c, P, x, τ̄), where τ̄ swaps I and II: κ swaps G with ∅ and {x}
+  with G ∖ {x}, and J with J^c. Apply (a).
+- **(c).** At each variable a doubly consistent state has patterns in (A1 ∪ A2) ∩ (B1 ∪ B2). A1 ∩ B1
+  and A2 ∩ B2 are empty (A1 and B2 patterns have at least |G| − 1 ≥ 2 elements, A2 and B1 patterns
+  at most 1). A boundary variable is in A1 ∩ B2 (J-blocks G, J^c-blocks G ∖ {g}: type I) or in
+  A2 ∩ B1 (J-blocks {g}, J^c-blocks ∅: type II). An interior J-variable shows G (free) or one common
+  singleton (type II). An interior J^c-variable shows ∅ (free) or G ∖ {g} (type I). ∎
+
+**Checks** [checked].
+- AC: 360 random pinned splits over Z₃ and S₃ on random hosts with n = m = 5, exact membership by
+  exact-cover search against brute-force satisfiability: 0 mismatches. R4 re-ran it and found it
+  correct but weak: only 85 of the 360 states lie in A_C or B_C, and (c) is not tested.
+- R4, with independent code, a SAT-based exact cover, and pins biased towards solutions, for (a) and
+  (b): Z₃ 300 trials (138 in A_C, 126 in B_C), S₃ 300 (95/107), A₄ 120 (56/50), Z₅ 150 (69/53).
+  0 mismatches in 870 trials.
+- R4, full enumeration of A_C on 5 tiny instances (Z₃ and S₃, satisfiable and unsatisfiable b):
+  every doubly consistent state of A_C ∪ B_C (11,744 / 2,816 / 11,744 / 11,714 / 1,838 states)
+  decodes to a pinned split equal to it, with the predicted memberships; (a) and (b) hold on all
+  20,480 / 5,120 / 20,480 pinned splits of three instances and on 899 / 222 sampled ones of the two
+  S₃ instances. 0 failures.
+
+**Corollary 2.2 (what "up to AC⁰" means)** [paper, refereed; the precise form is R4's]. Let
+
+  PS_A := {(J, P, x) : ∂J ⊆ P, J ∧ x satisfiable},
+  PS_B := {(J, P, x) : ∂J ⊆ P, J^c ∧ x satisfiable},
+
+with J given by m bits, P by n bits and x in one-hot form.
+1. **Fixed cut.** For J ⊆ [m], P = ∂J and τ ≡ II, the map Φ_J : x ↦ w(J, ∂J, x, II) sends each port
+   to 0, 1 or a one-hot bit [x_v = h] (τ ≡ I gives negated bits). It is a projection, with
+   Φ_J(U_J) ⊆ A_C and Φ_J(V_J) ⊆ B_C. So every separator of (A_C, B_C) of size S and depth h is,
+   after relabelling its inputs, a function of the one-hot encoding of x ∈ G^{∂J}, of size S and
+   depth h, that is 0 on U_J and 1 on V_J (arbitrary off the one-hot image). Its negation is a
+   Craig interpolant of the cut.
+2. **All cuts at once, forward.** The map (J, P, x) ↦ w(J, P, x, τ(J, P)), with type II for the pins
+   that have a J-block and type I for the pins interior to J^c, has each output bit a function of
+   O(Δ) input bits ([j′ ∈ J] for the blocks of v, [v ∈ P], [x_v = h]). It is an NC⁰ map at bounded
+   Δ. So size Sep(PS_A, PS_B) ≤ size Sep(A_C, B_C) + poly(N), with depth + 2.
+3. **Backward.** fail_A and fail_B (§1.5, with c_j ⊕ σ_j) and the decoded (J, P, x) (each bit an OR
+   over at most Δ blocks of terms of width O(|G|)) have depth ≤ 3 and size poly(N). For a separator
+   F of (PS_A, PS_B),
+
+     Sep(A_C, B_C)(w) = fail_A(w) ∨ (¬fail_B(w) ∧ F(J, P, x)),
+
+   so size Sep(A_C, B_C) ≤ size Sep(PS_A, PS_B) + poly(N), with depth + 3.
+4. **Interpolants.** ∂J is computable from J in depth 2. A separator of the cut J (a function of
+   x_{∂J}, 0 on U_J and 1 on V_J) also separates PS_A from PS_B for every P ⊇ ∂J. So, up to the same
+   overheads, Sep(A_C, B_C) is the problem of computing F(J, x_{∂J}) such that ¬F(J, ·) is a Craig
+   interpolant of the split (J(x_∂, y), J^c(x_∂, z)) for every J ⊆ [m] at once, J being part of the
+   input. Every subset J counts, not only balanced cuts.
+
+**Reading** [paper, refereed]. Separating the lived states from their complements is computing,
+uniformly in J, an interpolant of the unsatisfiable system b cut into J and J^c along the shared
+variables ∂J.
+
+**Z₃: the Gauss form is an interpolant** [paper, refereed]. Let λ be a Gauss certificate over F₃:
+Σ_j λ_j row_j = 0 and Σ_j λ_j b_j = β ≠ 0, where row_j·x = x_{W(j,1)} + x_{W(j,2)} + x_{W(j,3)}. Put
+ℓ_J(x) := Σ_{j∈J} λ_j (row_j·x − b_j).
+- Its coefficient on an interior J-variable v is Σ_{j∋v} λ_j = 0, so ℓ_J depends on x_{∂J} only.
+- It vanishes on U_J, and it equals −β on V_J, since ℓ_J + ℓ_{J^c} ≡ −β.
+- So [ℓ_J ≠ 0] separates the cut: it is *an* interpolant (up to negation), not "the" interpolant.
+  Uniformly in J it is one MOD₃ gate over ANDs of two literals [j ∈ J] ∧ [x_v = h].
+- [checked; R4] 40 cuts of random unsatisfiable Z₃ systems, all boundary assignments: 0 violations.
+
+**The closest antecedent: FPPR** [read by R4: introduction and §2]. Fleming–Pankratov–Pitassi–Robere
+(arXiv 1703.02469) note that interpolation, as usually stated, is limited to split formulas, and
+extend it to any unsatisfiable CNF and any partition of its variables, through the monotone
+function CSP-SAT: its accepting inputs U(x) are the truth tables that are point indicators of an
+assignment x, and its rejecting inputs V(y) are the truth tables of the non-violated tuples. They
+prove monotone (real) circuit lower bounds for random d-CNFs in this way. §2 is the same kind of
+reduction with the constraints split instead of the variables (shared variables ∂J), and with AC⁰
+and AC⁰[p] in place of monotone circuits, uniformly in the cut. Hrubeš–Pudlák (FOCS 2017) is the
+split random-CNF version [recalled]. (R4 identified FPPR as the closest prior art.)
+
+## 3. The ladder host H_L: MOD_q through pins
+
+**The host** (AC). Fix an even L ≥ 2. The variables are o, v_1, …, v_{L−1}, v′_1, …, v′_{L−1} and
+u_1, …, u_L. With v_0 = v_L = v′_0 = v′_L := o, the constraints are
+
+  j_i = (v_{i−1}, u_i, v_i),  j′_i = (v′_{i−1}, u_i, v′_i),  i = 1, …, L.
+
+(AC's notes call the hub w; it is renamed o here, to avoid a clash with states.) For a ∈ G of order
+q, the right-hand side b = b^{(a)} is e everywhere except b_{j′_L} = a. Let J := {j_1, …, j_L}. Then
+J^c = {j′_1, …, j′_L} and ∂J = {o, u_1, …, u_L}.
+
+- **Legality** [paper, refereed]. H_L is 3-uniform, with injective scopes (L ≥ 2), and every
+  variable lies in a constraint. Δ = 4 at o and 2 elsewhere; n = 3L − 1, m = 2L,
+  N = (2 + 3|G|)·2L. The pattern analysis needs |G| ≥ 3, which Z₃, S₃, A₄ and A₅ satisfy.
+- **Widths** [paper, refereed; R4]. s_sat = m − 1: removing any constraint creates a private
+  variable, and the rest peels, so every proper subset of the constraints is satisfiable [checked,
+  by SAT, for Z₃, S₃, A₅ at L = 6 and A₅ at L = 10]. And s_exp(c) = O(1/c): a segment of t
+  consecutive rungs (j_i, j′_i) has 2t constraints and only 4 variables that lie in exactly one of
+  them. So H_L is far from expanding, and Theorem A of `DEGREE-INVARIANTS.md` gives nothing on it.
+  **H_L satisfies every host hypothesis of the S2 theorems, which see the host only through s_sat,
+  and none of the hypotheses of Theorem A.**
+
+**Lemma 3.1** [paper, refereed]. For every G and every a ≠ e, b is unsatisfiable.
+
+*Proof.* j_i and j′_i have the same middle variable u_i and the same right-hand side e for i < L, so
+latin propagation from x_o and the x_{u_i} gives x_{v_i} = x_{v′_i} for i < L. Then j_L and j′_L
+read x_{v_{L−1}} x_{u_L} x_o = e and = a. ∎ [checked: AC, brute force for Z₃ at L = 4; R4, by SAT,
+above]
+
+**Lemma 3.2** [paper, refereed, repaired: R4 corrected the displayed propagation]. Pin x_o = e,
+x_{u_i} = e for odd i, and x_{u_{2k}} = a^{y_k} for k = 1, …, L/2, with y ∈ {0, 1}^{L/2}. The v_i
+are free in J and the v′_i free in J^c; P = ∂J, and every pin has type II. Write w(y) for the
+state. Then
+
+  w(y) ∈ A_C iff Σ_k y_k ≡ 0 (mod q),  and  w(y) ∈ B_C iff Σ_k y_k ≡ 1 (mod q).
+
+*Proof.* j_i gives x_{v_i} = (x_{v_{i−1}} x_{u_i})^{−1}. Everything lies in the abelian group ⟨a⟩,
+so x_{v_{2k}} = a^{−S_k} and x_{v_{2k+1}} = a^{S_k}, with S_k := y_1 + ⋯ + y_k. So j_L reads
+a^{S_{L/2}} = e, and, by the same propagation in J^c, j′_L reads a^{S_{L/2}} = a. Theorem 2.1 turns
+this into membership. The bits y enter w(y) only through e_{u_{2k}, j_{2k}, a} = y_k and
+e_{u_{2k}, j_{2k}, e} = ¬y_k: a projection. ∎
+
+[checked] AC: exact membership in A_C and B_C by exact-cover search on the full A₅ curriculum, for
+q = 2, 3, 5 and the Z₃ control, 32 states, 0 mismatches (re-run by R4). R4, with independent code, a
+SAT-based exact cover and every y: Z₃ (L = 6, 8), Z₅ (L = 10), S₃ (q = 2 at L = 6; q = 3 at L = 6,
+8), A₄ (q = 2, 3 at L = 6) and A₅ (q = 2 and q = 3 at L = 6, 8; q = 5 at L = 10), up to N = 3,640
+ports and 73,740 lessons: 184 states, 0 mismatches. Residues outside {0, 1} lie in neither A_C nor
+B_C, as they should.
+
+**Theorem 3.3** [paper, refereed; (b) repaired; Håstad and Razborov–Smolensky recalled]. On
+(H_L, b^{(a)}), with |G| ≥ 3:
+- **(a) AC⁰.** If a has order 2 (G has an involution), every depth-h AC⁰ separator of (A_C, B_C) has
+  size exp(Ω(L^{1/(h−1)})). For q = 2 the promise is vacuous (Σ_k y_k mod 2 ∈ {0, 1}), so the
+  separator, composed with the projection of Lemma 3.2, computes PARITY of L/2 bits up to negation.
+  Apply Håstad.
+- **(b) AC⁰[p].** Let p be a prime and q a prime with q ≠ p and q | |G|; such a q exists iff G is
+  not a p-group. Take a of order q (Cauchy). Every depth-h AC⁰[p] separator of (A_C, B_C) has size
+  exp(Ω_{p,q}(L^{1/(2h)})) through probabilistic polynomials, or exp(Ω(L^{1/(2h+2)})) through
+  Smolensky's circuit bound at depth h + 1.
+
+Since N = (2 + 3|G|)·2L, L can be replaced by N for fixed G.
+
+*The promise reduction for (b)* [paper, refereed; R4]. Let P be any solver of the promise problem
+"Σy ≡ 0 versus Σy ≡ 1 (mod q)" (it outputs 0 on the first and 1 on the second). For q prime,
+
+  MOD_q(y) = ∧_{c=1}^{q−1} ¬P(y^{×c}),
+
+where MOD_q(y) = 1 iff Σy ≡ 0 (mod q), and y^{×c} is c copies of y, padded with zeros.
+- If Σy ≡ 0, every query has sum ≡ 0 and is answered 0.
+- If Σy ≡ r ≢ 0, the query with c ≡ r^{−1} (mod q) has sum ≡ 1 and is answered 1.
+- This needs L/2 ≥ (q − 1)n′ for a MOD_q instance of n′ bits. It multiplies the size by q − 1 and
+  adds one level. At the level of probabilistic polynomials it multiplies the degree by
+  (q − 1)(p − 1) and the error by q − 1, so Smolensky's exp(Ω(n′^{1/(2h)})) survives, with constants
+  that depend on p and q.
+- For q = 3 one can also run Smolensky's dimension argument directly on the promise set, whose
+  density 2/3 exceeds 1/2.
+- [checked; R4] 0 errors for q = 3, 5, 7.
+
+**What was repaired** (R4).
+- AC stated (b) for every q ≠ p dividing the exponent of G. That is false for prime powers q = p^k,
+  since MOD_{p^k} ∈ AC⁰[p]. Counterexample: G = Z₄, p = 2, a of order 4. Then "Σy ≡ 0 versus 1
+  (mod 4)" is in depth-2 AC⁰[2], and Z₄ systems are solved by Gauss over Z₄ (Smith normal form),
+  which gives an AC⁰[2] interpolant. The repair asks q to be prime. Exponent and order have the same
+  prime divisors, so nothing else changes.
+- AC's reduction MOD_q(y) = [P(y) = 0 ∧ P(y, 1) = 1] is correct only for q = 3. For q ≥ 5 and
+  Σy ≡ r ∉ {0, 1, q − 1} both queries leave the promise: for q = 5, a solver that answers 0 on
+  residue 2 and 1 on residue 3 makes the formula output 1 on Σy ≡ 2. [checked; R4: over all
+  residue-level adversaries, the formula errs in 4 cases for q = 5, 32 for q = 7, and 0 for q = 3.]
+  The (q − 1)-copy reduction above replaces it.
+- R4 relied on no published statement for two residues: the known bounds cover the promise through
+  the reduction, and for q = 2 there is no promise.
+
+**Which groups** [paper, refereed]. A₅: every p (q = 3 for p = 2, q = 2 for p ≠ 2; q = 5 is not
+needed). Z₃: every p ≠ 3. S₃, A₄ and Z₆: AC⁰[3] through q = 2, AC⁰[2] through q = 3. For a group of
+odd order, (b) with any prime p ∤ |G| still gives an AC⁰ bound, with exponent 1/(2h), since
+AC⁰ ⊆ AC⁰[p].
+
+**Reading** [paper, refereed, repaired].
+- **On some hosts the rungs are provable now.** AC's notes said "on arbitrary hosts". R4: there
+  exist hosts, namely H_L (s_sat = m − 1, Δ = 4, s_exp = O(1)), on which the AC⁰ and AC⁰[p] rungs
+  are provable now. Nothing is proved for all hosts, nor for random or expanding ones.
+- The bound uses only an element of prime order q ≠ p, that is, "G is not a p-group". It does not
+  use perfection, and it says nothing about A₅ beyond Smolensky.
+- H_L is a handle host: the pinned problem is a holonomy along the ladder, the mechanism of the
+  Barrington twin (channel W) of `TOPDOWN.md` §5 Q (AC's reading). On H_L the whole separation
+  problem is in NC¹ [paper, sketch]: the pinned host has bounded treewidth, and the problem reduces
+  to products of Boolean transfer matrices whose states are the |G|² pairs (x_{v_i}, x_{v′_i}) (R4;
+  AC's draft counted |G| states).
+- Whether "G is not a p-group" is also necessary on H_L is not shown, and is not claimed.
+
+## 4. Expanding hosts: what pins can build
+
+### 4.1 Overdetermination [paper, refereed; the reading is heuristic]
+
+- The free variables of a pinned split have all their constraints in J, or all in J^c, since
+  ∂J ⊆ P.
+- On a Δ-regular host, let F be the set of free variables of J, and f_j the number of free variables
+  of j ∈ J. Then Σ_{j∈J} f_j = Δ|F|, so
+
+    |F| − |J| = Σ_{j∈J} (f_j/Δ − 1) < 0  for Δ ≥ 4 and J ≠ ∅.
+
+  For Δ = 3 it is ≤ 0, with equality iff every constraint of J has three free variables.
+  [checked; R4: |F| < |J| on 20 of 20 random half-cuts of 4-regular hosts with n = 300]
+- So the pinned free system is overdetermined. A free region can never be peeled from inside: no
+  free variable is private before one of its Δ constraints is removed. The degree-2 path of H_L does
+  not exist on a regular host.
+- [heuristic] AC reads this as "U_J and V_J are sparse non-abelian codes in G^{∂J}". Counting gives
+  no upper bound on |Sat(J)| without independence of the constraints, so this is a heuristic, not a
+  statement (R4).
+
+### 4.2 Undetermined cores are global [paper, refereed]
+
+Let Δ = 4. Let F₀ be the set of free variables of J that unit propagation from the pins does not fix
+(latin: two known values in a constraint fix the third), and J₀ the set of constraints of J that
+meet F₀.
+- Every constraint of J₀ has at least 2 variables in F₀, or propagation would fix the third. Every
+  variable of F₀ has J-degree 4. So 4|F₀| ≤ 3|J₀|, and |vars(J₀)| ≤ |F₀| + |J₀| ≤ 1.75|J₀|.
+- If every set I of at most s constraints has |vars(I)| ≥ (2 − δ)|I| with δ < 1/4, then F₀ ≠ ∅
+  forces |J₀| > s. On random hosts s = Θ(n).
+- For Δ > 4 the constant 1.75 improves to 1 + 3/Δ.
+
+### 4.3 Long propagation chains [open]
+
+4.2 does not exclude long propagation chains: iterated products of pins along a determination DAG.
+AC sees them as the only remaining way to embed a word problem or MOD_q locally into U_J versus V_J
+[heuristic]. On a random host each chain variable has Δ − 2 further constraints, which act as
+consistency checks on the pins. AC could not make these checks vanish on a subcube.
+
+## 5. AC⁰ on expanding hosts: the Braverman route
+
+### 5.1 Braverman–Tal over the alphabet G [paper, refereed; Braverman and Tal recalled]
+
+Let μ be k-wise uniform on G^n (any k coordinates are jointly uniform), and F an AC⁰ circuit of size
+S and depth h on the one-hot encoding of G^n. Then
+
+  |E_μ F − E_{U(G^n)} F| ≤ 2ε  whenever k ≥ (log(S′/ε))^{O(h)}, with S′ = S + poly(n).
+
+*Proof.*
+- Encode each coordinate by r = ⌈log₂ n⌉ + 7 bits. Let φ : {0,1}^r → G map the first
+  |G|·⌊2^r/|G|⌋ values evenly onto G, and let good(z) say that every block lies in that range. Then
+  Pr[good] ≥ 1 − n|G|/2^r ≥ 1 − |G|/128 ≥ 1/2 for |G| ≤ 60; for larger G take
+  r = ⌈log₂ n⌉ + ⌈log₂|G|⌉ + 1. good and the one-hot decoding have depth 2 and size poly(n).
+- F″(z) := good(z) ∧ F(onehot(φ(z))) has size S + poly(n) and depth h + 2.
+- Lift μ to μ̃: draw x from μ, and each block z_i uniformly in φ^{−1}(x_i) within the range. Put
+  λ := Pr[good]·μ̃ + (1 − Pr[good])·(U | ¬good), with U uniform on {0,1}^{rn}. Any k blocks of μ̃
+  are distributed as under U | good, and U = Pr[good]·(U | good) + Pr[¬good]·(U | ¬good). So any k
+  blocks of λ are distributed as under U, and λ is k-wise independent on bits.
+- E_λ F″ = Pr[good]·E_μ F and E_U F″ = Pr[good]·E_{U(G^n)} F. Braverman, with Tal's bound
+  k = (log(S′/ε))^{O(h)}, gives |E_λ F″ − E_U F″| ≤ ε. Divide by Pr[good] ≥ 1/2. ∎
+
+[checked; R4] An exact rational computation for G = Z₃, n = 3 and μ uniform on {x₁ + x₂ + x₃ = 0},
+which is 2-wise uniform: λ has mass 1 and is exactly 2-wise independent on the 6 bits, and not
+4-wise, as expected.
+
+**Almost k-wise** (R4). AC noted that "almost k-wise" independence would not do. That refers to
+Aaronson's multiplicative notion: ECCC TR25-058 (Alekseev, Göös et al.) shows that the generalised
+Linial–Nisan conjecture is false for DNFs [recalled, abstract]. Additive δ-almost k-wise
+independence with δ ≤ n^{−k} is still fine (Alon–Goldreich–Mansour) [recalled].
+
+### 5.2 k-uniform cuts give AC⁰ bounds [paper, refereed, repaired]
+
+**Definition.** A pair (H, b), with b unsatisfiable, has a *k-uniform cut* if some J ⊆ [m] has both
+proj_{∂J} Unif Sat(J) and proj_{∂J} Unif Sat(J^c) k-wise uniform on G^{∂J}.
+
+**Theorem 5.2.** If (H, b) has a k-uniform cut, every depth-h AC⁰ separator of (A_C, B_C) has size
+at least exp(k^{Ω(1/h)}) − poly(N).
+
+*Proof.* Compose the separator with the projection Φ_J of Corollary 2.2(1). The result F′ has
+E F′ = 0 under μ_A := proj_{∂J} Unif Sat(J), which lives on U_J, and E F′ = 1 under
+μ_B := proj_{∂J} Unif Sat(J^c), which lives on V_J. By 5.1 both expectations are within 2ε of
+E_{U(G^{∂J})} F′, so 1 ≤ 4ε unless k < (log(S′/ε))^{O(h)}. Take ε = 1/8. ∎
+
+**The repair** (R4).
+- AC stated the hypothesis as a property of the host: "if the host has a cut J such that …, then
+  for every unsatisfiable b". But Sat(J) and Sat(J^c) depend on b, and for non-abelian G so does the
+  k-wise uniformity of their boundary projections.
+- Example [checked; R4]. G = S₃, the constraints (4, 3, 0), (4, 5, 2), (3, 1, 2), (3, 2, 4) on the
+  variables 0, …, 5, projected onto K = {0, 1, 5}. With b ≡ e the projection of the uniform measure
+  on the 36 solutions is 2-wise uniform on K. Changing the fourth right-hand side to a transposition
+  keeps 36 solutions, but the pair (0, 1) then takes only 24 of its 36 values.
+- So the hypothesis is on the pair (H, b). For abelian G it does not depend on b once Sat(J) and
+  Sat(J^c) are nonempty: the projections are then cosets of fixed subgroups, and a coset is k-wise
+  uniform iff its subgroup is [paper, refereed; R4].
+- The hypothesis has two sides, J and J^c.
+
+Theorem 5.2 holds for Z₃ as well: no calibration is needed at AC⁰, where no abelian twin lies in the
+class (§7.4).
+
+### 5.3 Why k-wise indistinguishability does not suffice [paper, refereed for the duality; literature read or recalled]
+
+- **Indistinguishability does not fool AC⁰.** By BIVW, Corollary 1.3 [read], a Boolean function f
+  admits k-wise indistinguishable distributions on f^{−1}(0) and f^{−1}(1) iff its threshold degree
+  exceeds k. With Aaronson–Shi this gives Ω̃(n^{2/3})-wise indistinguishable pairs over bits that
+  AC⁰ tells apart, and (n − n/polylog n)-wise ones over the alphabet {0,1}^{poly(n)}. BDFIKS
+  [recalled]: Ω(√n)-wise indistinguishable pairs samplable by maps of degree O(log n) are told apart
+  by OR.
+- **Update** (R4). With Sherstov–Wu (threshold degree Ω(n^{1−ε}) in AC⁰) and BIVW Corollary 1.3,
+  n^{1−ε}-wise indistinguishable pairs are perfectly told apart by AC⁰. AC's notes still had n^{2/3}
+  here.
+- **Duality** [paper, refereed]. By Gordan's alternative, k-wise indistinguishable μ_A on A_C and
+  μ_B on B_C exist iff the threshold degree of the promise pair (A_C, B_C) exceeds k. This rules out
+  only separators of threshold degree ≤ k, such as circuits of approximate degree ≤ k. For AC⁰ that
+  means near-linear size: linear-size depth-h AC⁰ has approximate degree Õ(N^{1−2^{−h}}) (BKT
+  [recalled]).
+- So the uniformity of the pins (Braverman), not equality of moments, carries the AC⁰ rung (AC; the
+  logic is confirmed by R4).
+
+### 5.4 Do k-uniform cuts exist? [conjecture; the partial result is paper, refereed, with R4's scope]
+
+**(K)** [conjecture] On random 4-regular hosts with random unsatisfiable b (G = A₅), some cut J has
+proj_{∂J} Unif Sat(J) and proj_{∂J} Unif Sat(J^c) both k-wise uniform, with k = n^{Ω(1)}. AC expects
+k = Θ(n). By Theorem 5.2, (K) gives the AC⁰ rung on such hosts, with size exp(n^{Ω(1/h)}).
+
+- **Abelian groups: a code statement.** For Z₃ and one side J, k + 1 is the least ∂J-weight (the
+  number of boundary variables with a nonzero coefficient) of a nonzero implied boundary form
+  Σ_{j∈J} λ_j eq_j, where λ satisfies Σ_{j∋v} λ_j = 0 at every free variable v: an LDPC-type dual
+  distance.
+- **Peeling cannot prove it.** By 4.1 free variables are never private. A random half-cut has about
+  67% of its J-constraints with all three variables on ∂J, and each such constraint already kills
+  3-wise uniformity [checked; R4: 0.677 on 20 random half-cuts with n = 300, against
+  (7/8)³ = 0.670]. So a random half-cut is not 3-uniform.
+- **A partial result** [paper, refereed as a counting lemma]. Suppose that every J-constraint has at
+  most one variable in ∂J, that the J-constraints meeting ∂J are pairwise disjoint, and that every
+  set I of at most s constraints has |vars(I)| ≥ (2 − δ)|I| with δ < 1/5. Then every I ⊆ J with
+  |I| ≤ s has a free private variable. So every set of at most s constraints of J peels through free
+  variables.
+  - *Proof.* Let ∂₁I be the set of variables in exactly one constraint of I; |∂₁I| ≥ (1 − 2δ)|I|.
+    Suppose all of them lie in ∂J. Then at least (1 − 2δ)|I| constraints of I carry one; call them
+    I₁, and put I₀ := I ∖ I₁. The two other variables of a constraint of I₁ are not private, and the
+    constraints of I₁ are pairwise disjoint, so these variables need incidences in I₀:
+    2|I₁| ≤ 3|I₀| ≤ 6δ|I|. With |I₁| ≥ (1 − 2δ)|I| this is impossible for δ < 1/5. ∎
+  - *Scope* (R4). For abelian G the lemma means that a failure of k-wise uniformity must involve
+    more than s constraints: for Z₃, every implied boundary form has λ-support > s, since a free
+    private variable kills its λ_j. For non-abelian G there is no such reading, and none is proved.
+    The lemma treats one side of the cut (J, not J^c), and it does not bound the boundary weight of
+    forms with large support. The notes do not show that cuts with its hypotheses exist on random
+    hosts.
+- **Missing.** Large supports (|I| > s), where expansion says nothing: a global statement of the
+  code-distance type, which AC compares to the closure step of Theorem A [heuristic].
+
+## 6. AC⁰[p] on expanding hosts: the Razborov–Smolensky route
+
+### 6.1 The target of the method [paper, refereed; Razborov–Smolensky recalled]
+
+- A depth-h AC⁰[p] circuit of size S has a probabilistic F_p-polynomial of degree
+  ((p − 1)⌈log(S/ε)⌉)^h with pointwise error ε [recalled].
+- A polynomial P *errs* at w ∈ A_C ∪ B_C if P(1_w) ≠ 0 for w ∈ A_C, or P(1_w) ≠ 1 for w ∈ B_C.
+- **Minimax** [paper, refereed]. The pair (A_C, B_C) has a probabilistic F_p-polynomial separator of
+  degree D with pointwise error ε iff, for every distribution μ on A_C ∪ B_C, some polynomial of
+  degree ≤ D errs on at most ε of μ. Let pdeg_ε^{(p)}(A_C, B_C) be the least such D.
+- Every Razborov–Smolensky-type argument is a lower bound on pdeg, and conversely
+  pdeg_{1/3}^{(p)} ≥ n^δ gives depth-h AC⁰[p] size exp(Ω(n^{δ/h})). (This is R4's wording; AC wrote
+  that pdeg is "exactly" the target.)
+
+### 6.2 Exact designs do not reach it [paper, refereed; asymptotically, for h ≥ 2]
+
+A design of degree d over F_p (`DEGREE-INVARIANTS.md` §1.2) is a function c : A_C → F_p with
+Σ_{w∈A_C} c_w P(w) = P([N]) for every P of degree ≤ d.
+- **Use through the union bound.** Sample the probabilistic polynomial of a separator. The design
+  identity contradicts the sample only if the sample is correct on all of supp(c) ∪ {[N]} at once.
+  By the union bound this needs ε·(|supp c| + 1) < 1. This is the only use considered here; it is
+  not a theorem about every possible use of designs (R4).
+- **Supports are large** [paper, refereed; R4's constant]. |supp c| ≥ e^{dD₀/N}. Draw d ports Q
+  independently and uniformly. For each w ∈ supp(c), |[N] ∖ w| ≥ D₀, so
+  Pr[Q ⊆ w] ≤ (1 − D₀/N)^d ≤ e^{−dD₀/N}. If |supp c| < e^{dD₀/N}, some Q has Q ⊄ w for every
+  w ∈ supp(c). Then the monomial x^Q, of degree ≤ d, vanishes on supp(c) and equals 1 at [N],
+  against the design. (AC had the weaker bound exp((d − 1)D₀/N), also true.)
+- **Consequence.** With D₀/N = Θ(1) (§1.3) the union bound needs ε < e^{−Ω(d)}, so the
+  Razborov–Smolensky degree is at least (c_p·d)^h > d for h ≥ 2 and d large: no contradiction. At
+  depth 1, or with the small constant D₀/N ≈ δ/182 for A₅, the comparison depends on constants;
+  hence "asymptotically, for h ≥ 2" (R4).
+- [heuristic] The gap is structural. Designs are a Nullstellensatz object: they kill degree-d
+  Nullstellensatz refutations and exact degree-d zero sets. Turning them into AC⁰[p] lower bounds
+  looks like the circuit analogue of the open AC⁰[p]-Frege problem [recalled].
+
+### 6.3 What exact designs give: the exact-degree depth-2 slice [paper, refereed]
+
+- Theorem A of `DEGREE-INVARIANTS.md` gives, for a prime q ∤ |G| and every b, a design over F_q of
+  every degree d ≤ c·s_exp/(2(c + 3)): no polynomial of degree ≤ d vanishes on A_C and not at [N].
+- A MOD_q gate with any accepting set R ⊆ Z_q, over ANDs of at most d literals, is the 0/1
+  polynomial Σ_{r∈R} (1 − (s − r)^{q−1}), where s is the sum of the ANDs. Its degree is ≤ (q − 1)d.
+  An AND, or any Boolean combination, of t such gates has degree ≤ t(q − 1)d.
+- Such a circuit that separates (0 on A_C, 1 at [N] ∈ B_C) contradicts the design when
+  t·d·(q − 1) ≤ c·s_exp/(2(c + 3)). Only the point [N] is used. The reverse orientation is covered
+  by κ, or by complementing R.
+- **Conclusion.** On expanding hosts, for a prime q ∤ |G|, no such separator with
+  t·d·(q − 1) ≤ c·s_exp/(2(c + 3)) exists, of any size. On random hosts the threshold is about
+  εn/8. For A₅ this covers q ≥ 7; for q ∈ {2, 3, 5} it would follow from Conjecture B. This is the
+  exact-F_q-degree slice of AC⁰[q] (R4), the part of AC⁰[q] that exact designs control.
+
+### 6.4 k-wise uniformity is not the right condition for AC⁰[p] [paper, refereed; recalled]
+
+- k-wise uniform pins do not fool AC⁰[p]: for Z₃, a k-uniform cut, if it exists, is still separated
+  by one MOD₃ gate, the interpolant of §2.
+- The replacement is a robust low-degree condition, not a moment condition: a pair (μ_A, μ_B) on
+  (A_C, B_C) such that every test [P = 0] with P of degree ≤ D over F_p has advantage < 1 − 4ε. If a
+  separator agreed with P on a 1 − ε fraction of (μ_A + μ_B)/2, then Pr_{μ_A}[P = 0] ≥ 1 − 2ε and
+  Pr_{μ_B}[P = 0] ≤ 2ε.
+- The known pairs of this kind are of MOD_q type (Smolensky: dimension counting on the agreement
+  set). Fooling AC⁰[p] with short seeds is itself open [recalled].
+
+### 6.5 The open statement (P_p) [open; the statement is refereed]
+
+**(P_p)** For a host family and right-hand sides b: pdeg_{1/3}^{(p)}(A_C, B_C) ≥ n^δ for some δ > 0.
+- **Through pinned splits.** Up to constant factors in the degree and an additive O(log 1/ε) term,
+  (P_p) is equivalent to the existence of a distribution on pinned splits (J, x) ∈ PS_A ∪ PS_B that
+  makes every polynomial of degree n^δ err with probability ≥ 1/3. The losses (R4): the forward map
+  of Corollary 2.2 is NC⁰, of degree ≤ 4; fail_A and fail_B are large ORs, of probabilistic degree
+  O(log 1/ε). With δ free this is harmless.
+- Such a distribution must be weight-matched (§1.3) and supported on doubly consistent states
+  (§1.5).
+- (P_p) gives depth-h AC⁰[p] size exp(n^{Ω(δ/h)}) for (Sep), hence for (Inv).
+- **Status.** True on H_L for every p when G = A₅, and for every p ≠ 3 when G = Z₃ (Theorem 3.3,
+  through Smolensky). False for Z₃ at p = 3 on every host: the Gauss separator is exact, of degree
+  p − 1. Open for A₅ on random expanding hosts; R4 singles out p ∈ {2, 3, 5}.
+
+### 6.6 (P_p) and Conjecture B: no implication is known [paper, refereed, repaired]
+
+- Conjecture B (`DEGREE-INVARIANTS.md` §6.1) is an exact statement: for A₅ and q ∈ {2, 3, 5}, on
+  random hosts, no polynomial of degree o(n) over F_q vanishes on A_C and not at [N]. (P_q) is an
+  approximate one.
+- Both imply that no exact F_q-separator of A_C from B_C has degree o(n^δ). [paper, refereed]
+- **No implication is known in either direction** (R4). AC's notes said "neither implies the
+  other", which is not proved. Heuristically, B is worst-case at the single point [N] with zero
+  error, while (P_q) is average-case over B_C with constant error and blind to the single point [N]
+  [heuristic].
+- **In the abstract setting the two kinds of property are independent** [paper, refereed; R4]:
+  - A = {0,1}^N ∖ {1^N} and B = {1^N}: every polynomial that vanishes on A and not at 1^N is
+    c·Π_i x_i, of degree N, yet AND has probabilistic degree O(log 1/ε);
+  - A = {w : w₁ = 0, ⊕_{i≥2} w_i = 0} and B = {1^N} ∪ {w : w₁ = 0, ⊕_{i≥2} w_i = 1}: x₁ is a
+    degree-1 separator at 1^N, while the probabilistic degree over F₃ is Ω(√N) (Smolensky on the
+    subcube w₁ = 0).
+
+  Neither example has the κ-symmetry of curricula, so nothing follows for C_b.
+- **A common strengthening** [heuristic] ("spread robust designs", AC). A distribution over pairs
+  (β ∈ B_C, a design c_β fooling β against A_C) such that the identity Σ_w c_w P(w) = P(β) still
+  forces a contradiction after an adversary corrupts an ε-fraction, in the induced measure, of the
+  supports. Smolensky's MOD_q argument is of this robust type. The closure designs of Theorem A are
+  not: their supports are exponentially large, and every point counts (6.2).
+- At Z₃ over F₃ both fail through the Gauss functional: at the design level the normalisation
+  |G|^e ≡ 0 fails, and at the circuit level one MOD₃ gate is an interpolant. That this is one
+  mechanism is AC's reading [heuristic].
+
+### 6.7 Sparse designs [paper, refereed; (SD_q) open]
+
+- If C_b has a design of degree d over F_q with support of size M, every depth-h AC⁰[q] separator
+  has size S ≥ 2^{d^{1/h}/(Cq)}/(2M + 2). Take the Razborov–Smolensky polynomial with
+  ε = 1/(2M + 2), and the union bound over the M + 1 points of supp(c) ∪ {[N]}.
+- This is useful iff log M ≪ d^{1/h}. By 6.2 that is impossible when D₀/N = Θ(1) (random b, far
+  from satisfiable). It is not excluded when D₀ = O(1), that is, when b is a bounded number of
+  violations away from satisfiable: Theorem A still gives designs of degree Ω(n) for q ∤ |G|, since
+  it holds for every b, while 6.2 only gives log M ≥ dD₀/N = O(d/n).
+- **(SD_q)** [open]: for b with D₀ = O(1) on expanding hosts, are there designs of degree n^{Ω(1)}
+  with support exp(n^{o(1)})? A positive answer gives AC⁰[q] lower bounds: for q ∤ |G| through
+  designs of the type of Theorem A, for q | |G| through a sparse form of Conjecture B.
+- The closure designs of Theorem A have support ≥ |G|^{Ω(d)} (uniform measures on Sat(K)), so they
+  are not sparse. Sparsity would need a new construction, for example a Carathéodory-type selection
+  inside the span [heuristic].
+
+## 7. Calibration
+
+### 7.1 Z₃ [paper, refereed]
+
+For every unsatisfiable b and every host, the F₃ Gauss certificate gives a separator and an
+invariant computed by a depth-2 AC⁰[3] circuit: one MOD₃ gate on a linear form of the ports (the
+Gauss functional, Proposition 3 of `LINEAR-INVARIANTS.md`). Cut by cut it restricts to the
+interpolant of §2. So every AC⁰[3] lower-bound argument must fail for Z₃.
+
+### 7.2 Random b with Hom(G, Z_p) ≠ 0 [paper, refereed; R4]
+
+- Let φ : G → Z_p be onto. For b uniform and m ≥ n + ω(1), the abelianised system
+  X_{W(j,1)} + X_{W(j,2)} + X_{W(j,3)} = φ(b_j) over F_p is unsolvable with probability
+  ≥ 1 − p^{−(m − rank)} → 1.
+- Then Proposition 3 of `LINEAR-INVARIANTS.md` applies with χ = φ. A dependency λ of the
+  abelianised rows with Σ_j λ_j φ(b_j) ≠ 0 gives the linear form ℓ(c_j) = −λ_j φ(b_j), ℓ(σ_j) = 0,
+  ℓ(e_{v,j,h}) = λ_j φ(h). It vanishes on every lesson and not at [N]; the term 3Φ·Σ_j λ_j, with
+  Φ = Σ_h φ(h), vanishes for every p, since 3Σ_j λ_j = Σ_v Σ_{j∋v} λ_j = 0. So {w : ℓ(1_w) = 0} is
+  an invariant computed by one MOD_p gate.
+- [checked; R4] S₃ with the sign map, on five random 4-regular hosts with n = 24 and m = 32: on
+  each, all 1,296 lessons have ℓ = 0, and ℓ([N]) = 1.
+- So, on random b, the calibration condition at AC⁰[p] is Hom(G, F_p) = 0, as for S2 and
+  Conjecture B. On worst-case pairs such as H_L, the sufficient condition of Theorem 3.3 is "G is
+  not a p-group".
+
+### 7.3 What each argument uses [paper, refereed, repaired; the methodological point is heuristic]
+
+- **Theorem 3.3** (H_L) uses an element of prime order q ≠ p. For Z₃ at p = 3 there is nothing to
+  embed, consistently with 7.1. It does not use perfection. It also gives AC⁰[3] bounds for S₃, A₄
+  and Z₆ on H_L, consistently: their systems are NP-complete or need MOD₂.
+- **The depth-2 slice** (6.3) uses q ∤ |G| (Theorem A), which implies Hom(G, F_q) = 0.
+- **The necessary condition at fixed p is Hom(G, F_p) = 0** (R4). For G ≠ 1 it implies that G is
+  not a p-group (a nontrivial p-group P has P/Φ(P) ≅ F_p^r with r ≥ 1), hence, by Cauchy, that G
+  has an element of prime order q ≠ p. AC's draft asked for "perfection and an element of order
+  prime to p" as two ingredients. That is one hypothesis, not two, and at a fixed p even perfection
+  is more than needed: Z_q with q ≠ p satisfies Hom(Z_q, F_p) = 0, and an AC⁰[p] bound is expected
+  for it.
+- **The methodological thesis** [heuristic]. Conjecture B and Theorem A control exact degree (one
+  point [N], zero error). An AC⁰[p] bound needs approximate degree (6.2), and the only known robust
+  mechanism is Smolensky's. The AC⁰[p] rung does not follow from Conjecture B by any known
+  implication: B gives the depth-2 slice of 6.3 for q ∈ {2, 3, 5}, and nothing more.
+- On worst-case hosts "G is not a p-group" suffices (H_L). Its necessity there is not shown.
+
+### 7.4 The twin test at AC⁰ [paper, sketch; R4]
+
+No abelian twin lies in AC⁰. The twin test is still not vacuous there on random hosts. `TOPDOWN.md`
+§5 Q lists the binary shadow as NC¹ on a fixed host. For its membership function g (not for C_b) on
+random hosts, the BFS trees of the shadow graph have depth O(log n), so every fundamental cycle has
+length O(log n), and g is an AND of DNFs of size poly(n): AC⁰. Theorem 5.2 passes this test: for the
+shadow, two boundary variables joined inside J kill the 2-wise uniformity of the cut.
+
+## 8. Numerical checks [checked]
+
+**What these are.**
+- Exact computations that detect reasoning errors; they do not replace the proofs.
+- The instances for Theorem 2.1 are tiny (n = m = 5 for AC's check). H_L was run up to
+  N = 3,640 ports.
+- The scripts and raw outputs are in the working notes, not in the repository.
+
+| by | what | result |
+|---|---|---|
+| AC, re-run by R4 | Theorem 2.1: 360 random pinned splits, Z₃ and S₃, n = m = 5, exact-cover search | 0 mismatches; only 85 positive memberships; (c) not tested |
+| R4 | Theorem 2.1 (a), (b): Z₃, S₃, A₄, Z₅, 870 trials, SAT-based exact cover | 0 mismatches (594 positive memberships) |
+| R4 | full enumeration of A_C on 5 tiny instances: soundness of the local tests, Theorem 2.1(c), exhaustive (a), (b) | 0 failures |
+| AC | Lemma 3.1, brute force, Z₃, L = 4 | b unsatisfiable |
+| AC, re-run by R4 | Lemma 3.2 on the full A₅ curriculum (q = 2, 3, 5) and the Z₃ control | 32 states, 0 mismatches |
+| R4 | Lemma 3.2, every y: Z₃, Z₅, S₃, A₄, A₅ (q = 2, 3, 5), up to 3,640 ports and 73,740 lessons | 184 states, 0 mismatches; residues ∉ {0, 1} in neither set |
+| R4 | H_L unsatisfiable, every m − 1 constraints satisfiable (Z₃, S₃, A₅ at L = 6; A₅ at L = 10) | confirmed |
+| R4 | the Z₃ Gauss interpolant on 40 cuts | 0 violations |
+| R4 | the S₃/F₂ linear invariant of 7.2, five random 4-regular hosts | ℓ = 0 on all 1,296 lessons of each, ℓ([N]) = 1 |
+| R4 | promise-MOD_q reductions, all residue-level adversaries | AC's two-query formula: 0 / 4 / 32 errors for q = 3 / 5 / 7; (q − 1)-copy formula: 0 |
+| R4 | the lift of 5.1, exact | λ exactly 2-wise independent on bits, not 4-wise |
+| R4 | half-cuts of 4-regular hosts, n = 300 | 0.677 of the J-constraints all on ∂J; \|F\| < \|J\| in 20 of 20 |
+| R4 | b-dependence of k-uniform cuts, S₃ | the example of 5.2 |
+
+## 9. Literature
+
+R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other items are
+[recalled] (memory or abstracts).
+- **Bounded depth.** Håstad's switching lemma: depth-h circuits for PARITY need size
+  exp(Ω(n^{1/(h−1)})). Razborov (1987) and Smolensky (1987): MOD_q ∉ AC⁰[p] for distinct primes,
+  with size exp(Ω(n^{1/(2h)})) at depth h, through probabilistic F_p-polynomials. [recalled]
+- **Fooling AC⁰.** Braverman (ECCC TR09-011; JACM 2010): polylog-wise independence fools AC⁰. Tal,
+  "Tight bounds on the Fourier spectrum of AC⁰" (ECCC TR14-174; CCC 2017): k = (log(S/ε))^{O(h)}
+  suffices. AC's notes gave another ECCC number for Tal; R4 corrected it. Lifted to the alphabet G
+  in 5.1. Alon–Goldreich–Mansour: additive almost k-wise independence. ECCC TR25-058 (Alekseev,
+  Göös et al., "Generalised Linial–Nisan conjecture is false for DNFs"): a counterexample to
+  Aaronson's conjecture, for the multiplicative notion of almost k-wise independence; it is not a
+  statement about AC⁰ in general. [recalled]
+- **Indistinguishability.** Bogdanov–Ishai–Viola–Williamson (BIVW; CRYPTO 2016, ECCC TR15-182)
+  [read: introduction]. Bogdanov–Dinesh–Filmus–Ishai–Kaplan–Srinivasan (BDFIKS; ITCS 2022, ECCC
+  TR21-093). Sherstov–Wu (arXiv 1901.00988): threshold degree Ω(n^{1−ε}) in AC⁰. Bun–Kothari–Thaler
+  (BKT; SODA 2019 and Quantum 2021, arXiv 1809.02254): approximate degree Õ(n^{1−2^{−d}}) for
+  linear-size depth-d AC⁰. The statements used are in 5.3. [recalled, except BIVW]
+- **Random local functions** (R4's pointers) [recalled]. Applebaum's survey on random local
+  functions: local functions whose outputs are k-wise independent fool AC⁰ by Braverman, the
+  analogue for CSP images of §5. Applebaum–Lovett, algebraic attacks against random local functions
+  (STOC 2016): exact-degree distinguishers, the analogue of 6.2–6.3.
+- **Interpolation.** Krajíček and Pudlák: feasible interpolation and disjoint NP pairs [recalled].
+  FPPR (arXiv 1703.02469) [read by R4: introduction and §2], the closest antecedent of §2, is
+  described and compared there; Hrubeš–Pudlák (FOCS 2017) is the split random-CNF version
+  [recalled]. Bonet–Domingo–Gavaldà–Maciel–Pitassi: no feasible interpolation for bounded-depth
+  Frege under a Diffie–Hellman assumption, that is, hardness of separating NP pairs for P/poly, not
+  for AC⁰[p] [recalled]. Lower bounds for AC⁰[p]-Frege are open [recalled].
+- **Group programs.** Barrington: the A₅ word problem and NC¹ (`TOPDOWN.md` §5 Q). Polynomial-length
+  programs over p-groups (more generally over nilpotent groups) compute only functions of bounded
+  F_p-degree and cannot compute AND (Barrington–Straubing–Thérien 1990); over solvable groups one
+  gets ACC⁰, over non-solvable groups NC¹. [recalled] AC's notes attributed to Barrington–Thérien
+  the statement that programs over p-groups compute exactly the AC⁰[p]-type functions; R4 notes that
+  this is inexact. The mechanism of Theorem 3.3, an element of order q giving MOD_q, is right.
+- **Inductive invariants.** Feldman–Immerman–Sagiv–Shoham (POPL 2020; arXiv 1910.12256): information
+  lower bounds for inferring CNF and DNF invariants in the Hoare-query model [recalled]. They
+  concern learning, not the circuit size of the invariants of a fixed system. No circuit-class lower
+  bound for inductive invariants was found.
+- **Prior work.** Neither AC nor R4 found work on the AC⁰[p] separation of NP pairs from random
+  CSPs, or of cut group systems; R4 did not search systematically. "No prior work" is plausible for
+  AC⁰[p] and for group systems, and false for monotone circuits (FPPR, Hrubeš–Pudlák). Since §3
+  makes the AC⁰[p] question easy on handle hosts, any novelty claim must be restricted to expanding
+  hosts, where everything beyond 6.3 is open.
+
+## 10. Reading
+
+- **The rung must be posed on expanding hosts without a channel.** On H_L, a host with maximal
+  satisfiability width (s_sat = m − 1) and no expansion (s_exp = O(1)), MOD_q projects into the pair
+  through pins. There the AC⁰ and AC⁰[p] rungs are provable now, by Håstad and Smolensky, for every
+  G that is not a p-group, with nothing specific to A₅. H_L satisfies every host hypothesis of S2
+  and none of Theorem A. So the rung means something only on expanding, channel-free hosts ((E2) of
+  `TOPDOWN.md`, and the hosts without a channel of its §5 Q), not under a satisfiability-width
+  hypothesis. On such hosts only the exact-degree depth-2 slice of 6.3 is proved.
+- **What the rung is.** By Theorem 2.1 and Corollary 2.2, separating the lived states from their
+  complements is computing, uniformly in J, a Craig interpolant of b cut along ∂J. This places the
+  rung next to interpolation in proof complexity (FPPR), with the constraints split instead of the
+  variables.
+- **Three precise open statements** (R4's assessment).
+  - **(K)**: k-uniform cuts of (H, b) with k = n^{Ω(1)}, for A₅ on random 4-regular hosts with
+    random unsatisfiable b. It gives the AC⁰ rung (Theorem 5.2).
+  - **(P_p)**: pdeg_{1/3}^{(p)}(A_C, B_C) ≥ n^δ for A₅ on such hosts, p ∈ {2, 3, 5}. It gives the
+    AC⁰[p] rung. It is false for Z₃ at p = 3, and no implication with Conjecture B is known.
+  - **(SD_q)**: designs of degree n^{Ω(1)} with support exp(n^{o(1)}) when D₀ = O(1). It gives
+    AC⁰[q] bounds through the union bound.
+- **Calibration and the twin test.** (E8) applies at AC⁰[p] for every p, not only p = 3: AC⁰[p]
+  contains the Z_p twin and, for random b, every G with Hom(G, Z_p) ≠ 0 (7.2). The phrasing of (E8),
+  "a lower bound for a problem in P is wrong", does not transfer to AC⁰[p], where lower bounds for
+  problems in P are legitimate. The test becomes: the argument must fail for the twins contained in
+  AC⁰[p]. The Barrington and binary-shadow twins (word problems, NC¹-complete for A₅) are not in
+  AC⁰[p]; on handle hosts they make the rung easy to prove, not wrong (R4). On random b the
+  condition at fixed p is Hom(G, F_p) = 0.
+- **No barrier.** Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK)
+  [recalled; `TOPDOWN.md` §5ter]. That the rung is provable on H_L is consistent with this.
+- **Separation, not closure.** The target (Sep) drops the closure that (E4) and (P1) ask for on the
+  P/poly route. This is fine at a barrier-free level, but nothing here says how closure could be
+  used.
+- **What this is not.** AC⁰ and AC⁰[p] are weak classes, for which exponential lower bounds for
+  explicit functions are classical. Nothing here is a lower bound against a strong class, and none
+  of this bears on P versus NP directly. Nothing here proves NP ⊄ P/poly.
+
+## 11. Open
+
+- **(K)**, **(P_p)** and **(SD_q)** (§10).
+- **Long propagation chains** on random hosts (4.3).
+- **k-uniform cuts beyond the partial result** (5.4): both sides of the cut, non-abelian G, and
+  supports larger than s.
+- **H_L**: the necessity of "G is not a p-group" (7.3), and a full proof of the NC¹ upper bound (§3,
+  a sketch).
+- **(Sep) versus (Inv)**: a class in which C_b has a small separator but no small invariant, which
+  would make the fallback of §1.2 necessary.
+- **Lean**: nothing is formalised. Theorem 2.1, Lemmas 3.1 and 3.2, and MinDel ≤ D₀ ≤ 5·MinDel are
+  candidates.
+
+## Credits
+
+- **Theory:** AC. The formulation and the choice of (Sep), the density, decision-tree and pattern
+  analysis, the pinned-split reduction (Theorem 2.1, Corollary 2.2) and the Gauss interpolant, the
+  host H_L and the MOD_q embedding, the overdetermination count and the core lemma, the lift of
+  Braverman–Tal to the alphabet G and Theorem 5.2, the partial result on k-uniform cuts, the
+  Razborov–Smolensky analysis (pdeg, exact designs, the depth-2 slice, (P_p), (SD_q)), the
+  calibration, the literature, and the checks of Theorem 2.1 and Lemmas 3.1 and 3.2.
+- **Refereeing:** R4. R4 validated each claim, re-ran AC's two checks, ran independent ones, and
+  required the corrections included here:
+  - Theorem 3.3(b): q a prime ≠ p (the Z₄ counterexample), and the (q − 1)-copy reduction in place
+    of AC's two-query formula, which is correct only for q = 3;
+  - "on some hosts" in place of "on arbitrary hosts", with s_sat = m − 1 and s_exp = O(1) for H_L;
+  - Theorem 5.2: the hypothesis on the pair (H, b), not on H (the S₃ counterexample), and its
+    b-independence for abelian G;
+  - §7.3: Hom(G, F_p) = 0 as the necessary condition at fixed p, which already implies an element of
+    order prime to p, and the methodological thesis as a heuristic;
+  - "no implication is known" between (P_p) and Conjecture B, in place of "incomparable", with the
+    abstract examples;
+  - D′-dense weights in place of "every weight", and the proof of D₀ = Θ(N);
+  - "sparse codes" in 4.1 as a heuristic;
+  - the scope of the partial result of 5.4 (abelian G, one side of the cut);
+  - "asymptotically, for h ≥ 2" in 6.2, and "up to constant factors in the degree" in 6.5;
+  - the propagation of Lemma 3.2, and the |G|²-state transfer matrices of the NC¹ remark;
+  - the literature: Tal's ECCC number, the content of TR25-058, FPPR as the closest antecedent,
+    Barrington–Straubing–Thérien in place of the Barrington–Thérien remark, Sherstov–Wu in 5.3, the
+    Applebaum and Applebaum–Lovett pointers, and the restriction of the novelty claim;
+  - the amended AC⁰, AC⁰[p] row of the per-rung table of `TOPDOWN.md` §5ter.
+
+  R4 also made "up to AC⁰" precise (Corollary 2.2), gave the explicit AC⁰[p] invariant of 7.2 and
+  the twin-test remark of 7.4, and stated the open problems (K), (P_p) and (SD_q) in their final
+  form.
+
+## Changelog
+
+- 2026-12-10: first version. The formulation ((Sep) as target, (Inv) as fallback), the absence of
+  an easy separator (D′-dense weights, D₀ = Θ(N), decision trees, local tests), Theorem 2.1 and
+  Corollary 2.2 (pinned splits and uniform interpolants, compared with FPPR), the ladder host H_L
+  with Lemmas 3.1, 3.2 and the repaired Theorem 3.3, expanding hosts (overdetermination, the core
+  lemma, Braverman–Tal over G, the repaired Theorem 5.2, indistinguishability, the partial result
+  with its scope), the Razborov–Smolensky route (pdeg, the support-size obstruction, the
+  exact-degree depth-2 slice, (P_p), (SD_q), no known implication with Conjecture B), the
+  calibration with the repaired §7.3, the literature, and a summary of AC's and R4's checks. All of
+  R4's corrections are included.

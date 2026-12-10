@@ -544,6 +544,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 | [`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rung S2: rank-r linear invariants of the instance curriculum C_b. Its §9 summarises the checks on tiny hosts: marginal ranks, exact walk searches, the proof run as an algorithm, controls, adversarial searches | none (no script in the repository) |
 | [`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md) (a paper section, refereed except the first attack on Conjecture B (V3); its scripts are in the working notes, not in this folder) | rung S3: degree-d zero-set invariants of the instance curriculum C_b. Its §8 summarises the exact computations on tiny hosts: span tests at d ≤ 3, a degree-2 dual test, forced closure, unguarded controls; §6.3 and §6.5 the holed-marginal and nilpotence checks | none (no script in the repository) |
+| [`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rungs AC⁰ and AC⁰[p]: circuit separators and invariants of the instance curriculum C_b. Its §8 summarises the checks: the pinned-split theorem (random trials and full enumeration on tiny instances), the MOD_q embedding on the ladder host H_L, the Z₃ interpolant, the S₃ linear invariant, the promise reductions, the Braverman lift | none (no script in the repository) |
 
 ## Changelog
 
@@ -614,3 +615,11 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   Added to the table of §10. Later the same day: the integer affine route and Proposition B, a
   refereed no-go for constructions whose constraint laws are all pairwise independent (§6.7 there).
 - 2026-12-10: §9, a pointer to D's block "Algorithmic doors (D)" in `TOPDOWN.md`, §5ter.
+- 2026-12-10: rungs AC⁰ and AC⁰[p] of the invariant ladder, written up as a refereed paper section
+  (`CIRCUIT-RUNGS.md`; author AC, referee R4; not in Lean). Separating the lived states of C_b from
+  their complements is, up to small AC⁰ reductions, computing a Craig interpolant for every
+  constraint cut. On a ladder host with s_sat = m − 1 the AC⁰ and AC⁰[p] bounds follow from Håstad
+  and Smolensky for every G that is not a p-group, with nothing specific to A₅; on expanding hosts
+  only the exact-degree depth-2 slice is proved (from Theorem A of `DEGREE-INVARIANTS.md`), and
+  (K), (P_p), (SD_q) are open. Added to the table of §10; the AC⁰, AC⁰[p] row of `TOPDOWN.md` §5ter
+  is amended.

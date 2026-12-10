@@ -716,10 +716,11 @@ a hardness that is "only monotone" does not exist there.
 
 ## 5ter. Barriers (W)
 
-Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2
-and S3 results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from D's notes.
-The S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3 statements come from `DEGREE-INVARIANTS.md`
-(its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over F₂, F₃ and F₅, is open). None of W's or D's
+Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2,
+S3, AC⁰ and AC⁰[p] results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from
+D's notes. The S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3 statements come from
+`DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over F₂, F₃ and F₅, is open);
+the AC⁰ and AC⁰[p] statements are collaborator AC's, refereed by R4 (`CIRCUIT-RUNGS.md`). None of W's or D's
 items is in Lean or has been reviewed by a second collaborator. W's literature items are [recalled]: W read their
 abstracts, and the CHOPRS text; D's are tagged in D's block. (E7) of §6 already asked for a non-natural argument;
 this section says where the known barriers sit on the route.
@@ -780,7 +781,7 @@ this section says where the known barriers sit on the route.
   | S1 | none: linear algebra, provable in PV | [paper] |
   | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed]; both bounds over F₂ and the self-contained F_p version, with the A₅ corollaries: [Lean] (`WalkInvariant.lean`, `GadgetCurriculum.lean`, `RankClosure.lean`, `RankBounds.lean`); ALM version: not in Lean |
   | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1. A degree argument does work when q ∤ \|G\|: then a design of degree Ω(n) exists on random hosts, so there is no zero-set invariant of degree o(n) (Theorem A of `DEGREE-INVARIANTS.md`, classical in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (its Conjecture B; its Proposition B, a narrow no-go for pairwise-independent constructions there, is not a barrier in this sense); for Z₃ over F₃ a degree-1 invariant exists (Gauss) | barrier: [paper, sketch]; q ∤ \|G\| (Theorem A there): [paper, refereed; classical in substance]; A₅ over F₂, F₃, F₅ (Conjecture B there): [conjecture]; Proposition B there: [paper, refereed] ([`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md)) |
-  | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
+  | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). Provable on some hosts: on the ladder host H_L (s_sat = m − 1, s_exp = O(1)) MOD_q projects into the pair through pins, so every separator of A_C from B_C, hence every invariant, needs depth-h AC⁰ size exp(Ω(N^{1/(h−1)})) if G has an involution and AC⁰[p] size exp(Ω_{p,q}(N^{1/(2h)})) if G is not a p-group (q ≠ p prime), with nothing specific to A₅. So the rung must be stated on expanding hosts without a channel; there it is open: the exact-degree depth-2 slice (MOD_q over ANDs of small fan-in) follows from Theorem A of `DEGREE-INVARIANTS.md` (q ∤ \|G\|) and would follow from its Conjecture B (q \| 60), and AC⁰ would follow from a k-uniform cut of (H, b). (E8) applies at every p: AC⁰[p] contains the Z_p twin and, for random b, every G with Hom(G, Z_p) ≠ 0; since lower bounds for problems in P are legitimate here, the test is that the argument must fail for the twins contained in AC⁰[p] ([`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md)) | barrier: [recalled]; H_L, depth-2 slice, calibration: [paper, refereed] (AC, refereed by R4); k-uniform cuts: [conjecture]; expanding hosts: [open] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
   | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
   | band above the line | RR relative to slice functions | [paper, sketch, conditional on PRFs] |
@@ -1133,3 +1134,12 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   witness-length obstruction [paper, sketch]. §8bis of `README.md` read as "the A₅ map is a proof
   complexity generator" [paper, sketch]. D's final report recommends recording these lemmas and
   investing no further in these doors. The opening sentence of §5ter now names D's block.
+- 2026-12-10: rungs AC⁰ and AC⁰[p] written up as a refereed paper section (`CIRCUIT-RUNGS.md`;
+  author AC, referee R4; not in Lean). Separating the lived states of C_b from their complements is,
+  up to small AC⁰ reductions, computing a Craig interpolant for every constraint cut. On a ladder
+  host H_L with s_sat = m − 1 and s_exp = O(1), Håstad and Smolensky give AC⁰ and AC⁰[p] bounds for
+  every G that is not a p-group, with nothing specific to A₅; on expanding hosts only the
+  exact-degree depth-2 slice is proved, and (K), (P_p), (SD_q) are open. The AC⁰, AC⁰[p] row of
+  §5ter is replaced following R4: (E8) applies at every p, the twin test becomes "fail for the twins
+  contained in AC⁰[p]", and the rung is stated on expanding hosts without a channel. The opening
+  sentence of §5ter now points to the file.
