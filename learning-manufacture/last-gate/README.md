@@ -677,3 +677,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   instances). Exact Cover ∈ NP and P ⊆ P/poly are explicit classical hypotheses, with P and NP on
   Mathlib's Turing machines. This is a reduction pipeline: all the difficulty is in the open
   hypothesis.
+- 2026-12-10: the host map F_H in Lean (`HostMap.lean`; author KH, referee R6). F_H is never
+  injective when 3 divides |G| (the Z₃ twist), so never for A₅. Host-independent twists are
+  x ↦ x·s with s central and s³ = 1. Variables only in the first or only in the last position are
+  free in collisions (R6). A non-trivial degree-1 annihilator of the image exists iff
+  Hom(G, (K, +)) ≠ 0, so none for A₅.

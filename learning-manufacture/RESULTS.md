@@ -920,6 +920,29 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The Cook–Levin step.
 - Wiring the rungs and the universal branch (with a size bound) into the spine, a later phase.
 
+## The host map F_H in Lean: the Z₃ twist, host-independent twists, position freedom and degree-1 annihilators (Lean, `lean/HostMap.lean`)
+
+**Claim.** The elementary part of collaborator KH's results on the host map F_H : G^n → G^m, z ↦ (z_a z_b z_c)_j, is machine-checked, in the form refereed by R6. C_b is satisfiable iff b lies in the image of F_H.
+- **F_H is never injective when 3 divides |G|.** If t³ = 1 and every z_v commutes with t, then F_H(z·t) = F_H(z) on every host. R6's position form needs the commutation only at the second and third positions of each constraint. So for A₅, F_H is never injective. This corrects an earlier guess that F_H might be injective when m ≥ n.
+- **Host-independent twists.** A coordinatewise map φ preserves F_H on every host with injective scopes iff φ(x) = x·s with s central and s³ = 1. The formal statement needs n ≥ 3: for n < 3 there is no such host with a constraint, and every φ qualifies. One constraint with injective scope already forces the identity φ(a)φ(b)φ(c) = abc.
+- **Position freedom (R6).** A variable v that occurs only in the first position of its constraints, or only in the last, is free in collisions. For every g, of order 5 for instance, some collision has z_v = g and z′_v ≠ g. This refutes KH's hypothesis (NC_5) at such variables; on random hosts they are a linear number, about 2n·3^{−Δ} (not formalised).
+- **Degree-1 annihilators (KH's Lemma 3.2).** On a simple host, every degree-1 polynomial c + Σ_j φ_j(y_j) over a field K that vanishes on the image of F_H is trivial when G has no nonzero morphism to (K, +). Conversely, such a morphism and a left kernel vector of the incidence matrix give one. With n < m, a non-trivial one exists iff Hom(G, (K, +)) ≠ 0. A₅ is perfect, so it has none over any field: the calibration against the Z₃ twin, which has one over F₃.
+- **Abelian twists.** For G = (K, +), F_H is injective iff the incidence matrix over K has trivial kernel.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,480 declarations, standard axioms only).
+- `forall_sat_iff`, `satisfiable_iff`: satisfiability as membership in the image.
+- `hostMap_mul_const`, `hostMap_mul_const_of_pos`, `hostMap_const_mul_of_pos`, `not_injective_of_pow_three`, `not_injective_of_three_dvd_card`, `not_injective_alternatingGroup_five`: the Z₃ twist.
+- `twist_iff`, `twist_of_hostMap`, `forall_host_twist_iff`: host-independent twists.
+- `collision_update_of_onlyFirst`, `collision_update_of_onlyLast`, `exists_collision_of_onlyFirst`, `exists_collision_of_onlyLast`, `exists_collision_alternatingGroup_five`: position freedom.
+- `degOne_const`, `annihilator_of_hom`, `degOne_iff`, `noHom_alternatingGroup_five`, `degOne_const_alternatingGroup_five`: degree-1 annihilators.
+- `hostMap_eq_iff_mulVec`, `injective_iff_ker`: abelian twists.
+
+**Scope.** Not in Lean:
+- the counts (the A₄ family, kernel families), the frequency of positions that are only first or only last on random hosts, and the converse that only those variables can leave the centraliser of t;
+- the failure of (INJ_gen), full rank over F₂, stopping sets and the first moments;
+- the AC⁰ rung for inverting F_H (folklore in substance), Lemma 3.1, the gluing lemma and Theorem 3.3, and the doubled host H_ext;
+- the equivalence between Hom(G, F_p) ≠ 0 and p dividing |G^ab|.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
