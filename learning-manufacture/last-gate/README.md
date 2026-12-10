@@ -753,3 +753,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   F_p-characters, so it fools every system of equations, and a union of q systems equal to Im F_H
   needs q ≥ 1/(|G|^{n−m} + η). Classical in substance; it holds for Z₃ at p = 2, so it is a modular
   statement, not a non-abelian one. General degree 2 is open.
+- 2026-12-10: AI_p(2) for F_H exactly (`HOST-MAP.md` §3.2″; the project owner's proof, refereed by
+  KD): if Hom(G, F_p) = 0, no non-zero function of degree ≤ 2 vanishes on Im F_H, w.h.p. on random
+  hosts (A₅ at every p); k_H ≥ 4 is needed. Zero-error only, and it holds for Z₃ at p = 2 too.

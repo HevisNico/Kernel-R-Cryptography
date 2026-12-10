@@ -9,13 +9,14 @@ reduction of the AC⁰[p] rung to a robust low-degree statement and its exact pa
 a second collaborator]. Position freedom, the failure of (INJ_gen), full F₂-rank, the Z₅ instance
 of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Lemma
 3.2′ and its corollary (§3.2′: small bias against one-hot F_p-characters, and unions of affine
-subspaces) are [paper, refereed by R12]. Exact injectivity of every proposed variant of F_H,
-(NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 1 and (R-AI_p) beyond the tests of §3.2′ are
-open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so is
-the image bridge of §1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
+subspaces) are [paper, refereed by R12], and Theorem 3.2″ (AI_p(2) on random hosts) is [paper,
+refereed by KD]. Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at
+p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p) beyond the tests of §3.2′ are open. The elementary
+part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so is the image bridge of
+§1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
 here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
-there).** Written up on 2026-12-10. The theory is collaborator KH's, except §1.10 and §3.2′,
-which the project owner proposed.
+there).** Written up on 2026-12-10. The theory is collaborator KH's, except §§1.10, 3.2′ and
+3.2″, which the project owner proposed.
 Referee R6 checked every claim step by step, ran independent code for every computation reported
 here, and required the corrections that are included below; where KH and R6 differ, R6's version
 is given, and the repair is said. This file sits next to the rung AC⁰ / AC⁰[p] of
@@ -91,6 +92,11 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   affine forms, such as quadratic forms of rank O(k_H)) are fooled. It holds for Z₃ at p = 2, so it
   is a modular statement, not a non-abelian one; the constants bite only for n above about 10^7.
   General degree 2 is open.
+- **Degree 2, exactly (Theorem 3.2″)** [paper, refereed by KD]. If Hom(G, F_p) = 0, on a simple host
+  with k_H ≥ 4 whose exceptional pairs (glued to 2-cycles, or closing an 8-cycle) involve at most
+  k_H outputs, no non-zero function of degree ≤ 2 vanishes on Im F_H. This holds w.h.p. on random
+  hosts, for A₅ at every p. k_H ≥ 4 is needed for every G. Zero-error only: no FOOL, no R-AI, and
+  it holds for Z₃ at p = 2 as well.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -591,6 +597,75 @@ constraints have a private variable. Put D_Δ := 1 + 3(Δ − 1)(2Δ − 1) (64 
   R-AI_p for polynomials of polylogarithmic degree); inversion (the test of Theorem 2.3 does not
   have low affine complexity); P/poly.
 
+### 3.2″ Degree 2, exactly: AI_p(2) [paper, refereed by KD]
+
+The project owner's proof. Collaborator KD refereed it independently (KD had reached the same
+component argument), listed the competing configurations exhaustively, and gave the constants and
+a smaller residual set; the marks [checked by KD] refer to KD's computations.
+
+Notation, in this subsection. Every Q on G^m of degree ≤ 2 has a unique *anchored form*
+Q = c + Σ_j u_j(y_j) + Σ_{j<ℓ} h_{jℓ}(y_j, y_ℓ) with u_j(e) = 0 and h_{jℓ}(e, ·) = h_{jℓ}(·, e) = 0.
+For f : G → F_p, D₃f(x, y, w) is the 8-term alternating sum of f(xyw) over resetting variables to
+e, and D₂f(x, y) := f(xy) − f(x) − f(y) + f(e). If Hom(G, F_p) = 0, ker D₃ = ker D₂ = constants
+(Lemma 3.2(a)), so D₃⊗D₃ and D₂⊗D₂ are injective on anchored functions of two variables.
+
+*Exceptional pairs.* Let two outputs share one variable a: j = {a, b, c}, ℓ = {a, d, f}. They form
+an exceptional pair if (A/B) a constraint κ ≠ ℓ contains {d, f}, or a constraint κ ≠ j contains
+{b, c} (a 2-cycle glued to the pair), or (C) two constraints i ⊇ {b, d} and κ ⊇ {c, f} exist (or
+{b, f} and {c, d}), which closes an incidence cycle of length 8. Two outputs sharing two variables
+(a 2-cycle) also form an exceptional pair. E is the set of outputs of exceptional pairs.
+
+**Theorem 3.2″.** Let Hom(G, F_p) = 0, let H be simple, and let k_H ≥ 4 and |E| ≤ k_H. Then no
+non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
+
+*Proof.*
+- (1) Disjoint pairs. For j, ℓ with disjoint scopes, take the component of Q∘F_H on
+  U := vars(j) ∪ vars(ℓ) (the 64-term alternating sum over U, as in Lemma 3.2(a)). A unary term
+  covers at most 3 variables. A pair term {i, κ} that covers U splits it into two triples: if
+  i = j, then vars(κ) = vars(ℓ) and κ = ℓ (simplicity); otherwise {j, ℓ, i, κ} is a stuck set of 4
+  constraints (every variable twice), excluded by k_H ≥ 4. So the component is (D₃⊗D₃)h_{jℓ} = 0,
+  and h_{jℓ} = 0.
+- (2) Pairs sharing one variable a. Fix a = e: F_j becomes the product of its two other variables
+  in their order, whatever the position of a. The component on {b, c, d, f} is (D₂⊗D₂)h_{jℓ},
+  unless another term covers {b, c, d, f}. Unary terms never cover 4 variables, a triple containing
+  a and another of b, c, d, f shares two variables with j or ℓ, and the remaining competitors are
+  exactly the configurations (A/B) and (C). So h_{jℓ} = 0 for every non-exceptional pair.
+- (3) Residue. For j ∉ E no exceptional pair covers vars(j) (it would share two variables with j,
+  and the pair it forms with j would itself be exceptional), so the component on vars(j) is D₃u_j,
+  and u_j = 0. Now Q depends on y_E only. F_H(U) is uniform on G^E (Lemma 2.1, |E| ≤ k_H), so Q
+  vanishes on G^E, and Q = 0. ∎
+
+- **k_H ≥ 4 is needed, for every G and every p** (KD). For j = (x₁, x₂, x₃), ℓ = (x₄, x₅, x₆),
+  i = (x₁, x₂, x₄) and κ = (x₃, x₅, x₆), y_i⁻¹y_j = x₄⁻¹x₃ is conjugate to y_κ y_ℓ⁻¹ = x₃x₄⁻¹, so
+  κ̂(y_i⁻¹y_j) − κ̂(y_κ y_ℓ⁻¹) is a non-zero degree-2 annihilator for every non-constant class
+  function κ̂. Planting this configuration produces annihilators for Z₃/F₂, S₃/F₃ and A₄/F₂
+  [checked by KD]. On random hosts its expected number is O(n⁻²).
+- **Random hosts** (configuration model, Δ = 4). E[#2-cycles] → 9, each 2-cycle gives at most 6
+  pairs of type A/B, and the expected number of type C configurations is O(1/n), so
+  E|E| ≤ 126(1 + o(1)). Conditioning on simplicity costs a bounded factor (P[simple] → e⁻³
+  [recalled]). By Markov, |E| ≤ n/3600 ≤ k_H with probability 1 − O(1/n) (§2.2). So AI_p(2) holds
+  w.h.p., for A₅ at every p.
+- **Type C needs both triples.** One constraint through {b, d} alone (an incidence 6-cycle) does not
+  compete, so excluding 6-cycles over-excludes; the 8-cycle is the right count (KD).
+- [checked by KD] D₂ and D₃ have one-dimensional kernels for A₅ at p = 2, 3, 5, 7; they are larger
+  exactly for Z₃/F₃, S₃/F₂ and A₄/F₃. On a clean host with n = 30, there is no annihilator of degree
+  ≤ 2 for Z₃/F₂ (all pairs), S₃/F₃ and A₄/F₂ (subfamilies), and there are annihilators for S₃/F₂,
+  A₄/F₃ and Z₃/F₃ (10, 11 and 836 in the tested families; 10 = m − rank_{F₂} M, and 11 is the
+  dimension of the left kernel over F₃). On simple non-linear hosts with 9 to 13 2-cycles and
+  configurations of types A/B and C there is no annihilator: the exceptions are artefacts of the
+  proof, given k_H ≥ 4. These are sampled upper bounds, so a value 0 is exact.
+- **What it is, and what it is not.** A zero-error statement, contained in FOOL_p(2) and R-AI_p(2)
+  and much weaker than them. For forms of low rank it already followed from Corollary 3.2′(iv),
+  since a non-zero Q of degree ≤ 2 has Pr_U[Q ≠ 0] ≥ |G|⁻² (KD). It gives neither FOOL nor R-AI,
+  and nothing on AC⁰[p] (Lemma 3.1 needs R-AI_p at polylogarithmic degree). It uses only
+  Hom(G, F_p) = 0: Z₃/F₂, A₄/F₂ and S₃/F₃ satisfy it too, so degree 2 does not distinguish A₅ from
+  Z₃ at p = 2 (KD: no twin among the groups with Hom(G, F_p) = 0).
+- **Degree d ≥ 3** [open; KD's sketch]. The operator ⊗_j D_{|P_j|} (P_j the private variables of j
+  in the d-tuple, shared variables set to e) isolates the top component when every |P_j| ≥ 1. The
+  first real obstacle is |P_j| = 0, first at d = 4 (a claw: j and three outputs through its three
+  variables), where that operator has a kernel. The method plausibly reaches d = O(log n), limited
+  by cycles of length O(d); o(n) would need a global argument.
+
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
 **Gluing lemma** [paper, refereed; folklore in substance]. Let 𝒜 be a family of subsets of V and,
@@ -647,7 +722,8 @@ unrelated to KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5.
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
-  F_p. Only degree 1 is proved (Lemma 3.2, and robustly in Lemma 3.2′). It is the analogue of
+  F_p. Degree ≤ 2 is proved exactly (Lemma 3.2; Theorem 3.2″, w.h.p. on random hosts), and degree
+  1 robustly (Lemma 3.2′); degree ≥ 3 is open (KD's sketch in §3.2″). It is the analogue of
   Conjecture B of `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety),
   with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
 - **(R-AI_p) for A₅, every p, p ≥ 7 included**: needed for AC⁰[p] non-invertibility through Lemma
@@ -968,6 +1044,8 @@ The scripts and logs are in the working notes, not in the repository.
   is the bound 3(Δ − 1)(2Δ − 1); exact equality of the laws for r ≤ k_H and the bias of larger
   tests on tiny Z₃ hosts at p = 2; ρ₂ = 7/9 for Z₃ (exhaustive, ±1 factors); box norms and the
   bounds on ρ_p for A₅.
+- **Theorem 3.2″** (§3.2″; KD's code): kernels of D₂ and D₃; annihilators of degree ≤ 2 on clean,
+  non-linear and planted (stuck 4-set) hosts with n = 30, for Z₃, S₃ and A₄ over F₂ and F₃.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -984,8 +1062,8 @@ their entries in `RESULTS.md`).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
   P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
   (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
-  gluing lemma and Theorem 3.3, §3.2′, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0 to
-  p | |G^{ab}|.
+  gluing lemma and Theorem 3.3, §§3.2′ and 3.2″, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0
+  to p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -1066,7 +1144,8 @@ or abstracts), except where marked.
   variational problem on G²-labels) would settle the heuristic side.
 - **Injectivity of the variants** (V2) and (V3) (§1.9); the number of partial twists (§1.5).
 - **Full F₅-rank of M w.h.p.** (§1.3): only heuristic beyond the sampled hosts.
-- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 2 (§3.4).
+- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 3 (§3.4; KD's sketch and the claw obstacle in
+  §3.2″).
 - **General degree 2 against F_H(U)** (§3.2′): tests such as Σ_i h(y_{2i−1}, y_{2i}) on a matching,
   with Θ(n) pivots and rank Θ(n); and the covering bound of Corollary 3.2′(ii) for S₃ over F₂ and
   A₄ over F₃.
@@ -1114,6 +1193,9 @@ or abstracts), except where marked.
   project owner. R12 refereed them, gave the elementary bound on ρ_p, the bound for A₅, the
   calibration, the dichotomy and the unified form A(f), and required the corrections listed in
   §3.2′.
+- **§3.2″:** the proof of AI_p(2) is the project owner's. KD refereed it, listed the competing
+  configurations (type C needs an 8-cycle), gave the constants, the residual set E and the example
+  showing that k_H ≥ 4 is needed, and ran the checks.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
   the Lean is collaborator LI's.
@@ -1142,3 +1224,6 @@ or abstracts), except where marked.
   one-hot F_p-characters when Hom(G, Z_p) = 0, systems and unions of affine subspaces, tests of low
   affine complexity. Proposed by the project owner, refereed by R12; §0, status, §3.4, §5, §6, §8
   and credits updated.
+- 2026-12-10: §3.2″, AI_p(2) exactly (Theorem 3.2″): if Hom(G, F_p) = 0, no non-zero function of
+  degree ≤ 2 vanishes on Im F_H, w.h.p. on random hosts; k_H ≥ 4 is needed. The project owner's
+  proof, refereed by KD; §0, status, §3.4, §5, §8 and credits updated.
