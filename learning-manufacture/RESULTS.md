@@ -1269,6 +1269,20 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Scope.** Not in Lean, except the direction ⇒ (`np_not_in_ppoly_image`). Nothing here proves a lower bound: M1 relocates the difficulty into a weak bound for hosts of growing arity, and the known techniques localise below its threshold.
 
+## The slice degree bound in Lean: dual distance from private variables, vanishing on a cyclic slice, and the q^{−3d} density bound (Lean, `lean/SliceDegree.lean`)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,284 declarations, standard axioms only). `lean/SliceDegree.lean`, for every group G, every host with injective scopes and every k such that each nonempty set of at most k constraints has a private variable; M is the incidence matrix, C = Im M ≤ (ZMod q)^m, and ι : ZMod q → G is a homomorphism:
+- Dual distance (any semiring): `eq_zero_of_vecMul_eq_zero`, `eq_zero_of_vecMul_incidence`, and `lt_card_supp_of_orthogonal` (every nonzero a orthogonal to C has |supp a| > k). At a private variable v of supp λ, (λM)_v = λ_j exactly, so no hypothesis on zero divisors is needed.
+- Restriction injectivity: `chr_injective`, `linearIndependent_chr`, `span_chr_eq_top`, `juntaDeg_le_fourierDeg` (one-hot degree ≤ d implies Fourier degree ≤ d), `eq_zero_of_mem_fourierDeg` and `eq_zero_of_mem_juntaDeg` (on a subgroup of dual distance > 2d, a function of degree ≤ d vanishing on it is zero), over every field with a primitive q-th root of unity.
+- Transfer to the slice: `hostMap_comp_hom` (F_H(ι ∘ z) = ι ∘ Mz), `image_range_incR_subset` (ι(C) ⊆ Im F_H).
+- The slice degree bound: `eq_zero_on_slice` (if 2d ≤ k, every Q : G^m → F of one-hot degree ≤ d vanishing on Im F_H vanishes on the slice ι(ZMod q)^m) and `ne_indicator_range` (so the indicator of Im F_H has one-hot degree > d as soon as one slice point lies outside Im F_H).
+- The count: `ncard_slice_range_le` (if every variable is reached by propagation from R, at most |G|^{|R|} q^{n−|R|} slice points lie in Im F_H) and `ne_indicator_range_of_card` (for injective ι, |G|^{|R|} q^{n−|R|} < q^m gives one-hot degree > d).
+- Density: `card_pow_le_ncard_mul` (over every field and finite alphabet X, a nonzero f of one-hot degree ≤ D has |X|^n ≤ |{f ≠ 0}| · |X|^D), `comp_mulVec_mem_juntaDeg` (P ∘ M has degree ≤ 3d) and `card_pow_le_ncard_comp_mulVec` (under the hypotheses of the slice bound, a nonzero P of degree ≤ d has P ∘ M ≠ 0 on a fraction ≥ q^{−3d} of (ZMod q)^n).
+
+**Use.** Random hosts have k_H ≥ n/3600 w.h.p. (HOST-MAP §2.2). For A₅ with q = 3 (p ≠ 3) or q = 5 (p = 3), a propagation set R of size about 0.11n makes |G|^{|R|} q^{n−|R|} < q^m, and the theorems above then give deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 over F_p for every p. The existence of such an R on random hosts is a paper statement that is not yet in the docs.
+
+**Scope.** The private-variable and propagation hypotheses are assumptions; their verification on random hosts is not formalised.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
