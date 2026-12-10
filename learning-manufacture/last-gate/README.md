@@ -170,7 +170,7 @@ states record their past until the end. Interpolating from the repo's proof boun
 nothing there. Hardness needs *opaque* states, and the natural A_C is opaque: membership in it is
 Exact Cover by 3-Sets.
 
-**The native pair is universal.** [Lean, `lean/UniversalPair.lean`; the project owner's lemma]
+**The native pair is universal.** [Lean, `lean/UniversalPair.lean`]
 - **Statement.** Take two CNFs φU(x, w), φV(x, w′) on shared inputs x. One curriculum C(φU, φV),
   which does not depend on x, and a literal projection x ↦ s(x) give:
   - s(x) ∈ A_C iff ∃w φU(x, w), and s(x) ∈ B_C iff ∃w′ φV(x, w′);
@@ -533,10 +533,10 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
   slice functions are already monotone (1 above the slice, g on it). Monotonicity is not a refuge on
   the slice; the parameter of the barrier is the distance b to the slice, not the number of NOT
   gates. Details, locality, bounded arithmetic and a per-rung table: `TOPDOWN.md`, §5ter.
-- **Algorithmic doors** (D; not reviewed by a second collaborator). Checking that a given circuit
+- **Algorithmic doors** (not independently reviewed). Checking that a given circuit
   is an invariant is equivalent to SAT for AND₂ of circuits of its class, and one lesson already
   makes it hard; CTI inference is at least exact learning; the range-avoidance door relativizes.
-  D recommends going no further there: `TOPDOWN.md`, §5ter, "Algorithmic doors (D)".
+  The recommendation is to go no further there: `TOPDOWN.md`, §5ter, "Algorithmic doors".
 - **Algebrization.** Not examined yet.
 
 ## 10. Scripts
@@ -564,11 +564,11 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 | [`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rung S2: rank-r linear invariants of the instance curriculum C_b. Its §9 summarises the checks on tiny hosts: marginal ranks, exact walk searches, the proof run as an algorithm, controls, adversarial searches | none (no script in the repository) |
-| [`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md) (a paper section, refereed except the first attack on Conjecture B (V3); its scripts are in the working notes, not in this folder) | rung S3: degree-d zero-set invariants of the instance curriculum C_b. Its §8 summarises the exact computations on tiny hosts: span tests at d ≤ 3, a degree-2 dual test, forced closure, unguarded controls; §6.3 and §6.5 the holed-marginal and nilpotence checks | none (no script in the repository) |
+| [`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md) (a paper section, refereed except the first attack on Conjecture B; its scripts are in the working notes, not in this folder) | rung S3: degree-d zero-set invariants of the instance curriculum C_b. Its §8 summarises the exact computations on tiny hosts: span tests at d ≤ 3, a degree-2 dual test, forced closure, unguarded controls; §6.3 and §6.5 the holed-marginal and nilpotence checks | none (no script in the repository) |
 | [`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md) (a paper section, refereed, with an erratum to §5.5; its scripts are in the working notes, not in this folder, except `kp_theoremA_cex.py`) | rungs AC⁰ and AC⁰[p]: circuit separators and invariants of the instance curriculum C_b. Its §8 summarises the checks: the pinned-split theorem (random trials and full enumeration on tiny instances), the MOD_q embedding on the ladder host H_L, the Z₃ interpolant, the S₃ linear invariant, the promise reductions, the Braverman lift | none, except the next row |
-| `kp_theoremA_cex.py` | `CIRCUIT-RUNGS.md` §5.5, erratum: LK's counterexample to KP's Theorem A (4-regular host, injective scopes, L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4), closing costs by Knuth's algorithm and by plain iteration, Lemma 3 at θ = 3, 4, 5, the boundary identity, LK's Lean bounds, R7's corrected bound 12\|∂J\| ≤ 4n + τ₅, d_J and d_Jc; written by R7, independent of LK's and R5's code | `python3 kp_theoremA_cex.py` (N = 4 and 8; `python3 kp_theoremA_cex.py 12` for N = 12) |
+| `kp_theoremA_cex.py` | `CIRCUIT-RUNGS.md` §5.5, erratum: the counterexample to Theorem A of §5.5 (4-regular host, injective scopes, L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4), closing costs by Knuth's algorithm and by plain iteration, Lemma 3 at θ = 3, 4, 5, the boundary identity, the Lean bounds of `lean/KUniform.lean`, the corrected bound 12\|∂J\| ≤ 4n + τ₅, d_J and d_Jc; an independent re-check, separate from the code that found the counterexample and from the refereeing code of §5.5 | `python3 kp_theoremA_cex.py` (N = 4 and 8; `python3 kp_theoremA_cex.py 12` for N = 12) |
 | [`HOST-MAP.md`](HOST-MAP.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | the host map F_H: collisions, stopping sets, inverting F_H at AC⁰ and AC⁰[p], the doubled host H_ext. Its §5 summarises the checks: Z₃-twist and P1/P3 collisions up to n = 60,000, kernel ranks over F₂, F₃, F₅, exact minimum stopping sets by CP-SAT, exact distributions for Lemma 2.1, degree-1 annihilators, Theorem 2.1 on mixed-arity curricula | none (no script in the repository) |
-| [`FORMULA-RUNGS.md`](FORMULA-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | De Morgan formula size of separators of (A_C, B_C): the linear bound, the caps from Lemma H′, the polynomial route, the transported bounds, the odd cycle. Its §9 summarises R8's checks: the odd cycle for N = 3, …, 21 on all inputs and leaf counts up to N = 4,097, Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2, coded parity and the adversary bound on toy codes | none (no script in the repository) |
+| [`FORMULA-RUNGS.md`](FORMULA-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | De Morgan formula size of separators of (A_C, B_C): the linear bound, the caps from Lemma H′, the polynomial route, the transported bounds, the odd cycle. Its §9 summarises the checks: the odd cycle for N = 3, …, 21 on all inputs and leaf counts up to N = 4,097, Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2, coded parity and the adversary bound on toy codes | none (no script in the repository) |
 | [`TWO-HOST.md`](TWO-HOST.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | two independent Layers hosts: for every finite group and Δ ≥ 7, w.h.p. only constant collisions of the host maps, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the AC⁰ bound on the two-host doubled host, for A₅, Z₅ and Z₃ with two pins (not specific to A₅). Its §9 summarises the checks: exact P₁ against Lemma 2, Lemma 1 against Monte Carlo, Lemma 6 on every small collision, joint expansion, the variational survey, the n₀ values | none (no script in the repository) |
 
 ## Changelog
@@ -627,40 +627,40 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   to slice functions, so monotonicity is not a refuge on the slice [sketch, conditional on PRFs];
   details in `TOPDOWN.md`, §5ter.
 - 2026-12-09: rung S2 of the invariant ladder, written up as a refereed paper section
-  (`LINEAR-INVARIANTS.md`; author V, referee R; not in Lean). If Hom(G, F₂) = 0 and b is
+  (`LINEAR-INVARIANTS.md`; not in Lean). If Hom(G, F₂) = 0 and b is
   unsatisfiable, the least number of F₂-linear forms of an invariant of the instance curriculum C_b
   lies between ⌊s/Δ⌋ + 1 and (2 + 3|G|)(s + 1), with s the satisfiability width. An F_p version holds
   modulo Alon–Linial–Meshulam, with a weaker self-contained Fourier version. One form suffices for
   Z₃ over F₃. Added to the table of §10.
 - 2026-12-10: rung S3 of the invariant ladder, written up as a paper section
-  (`DEGREE-INVARIANTS.md`; author V2, referee R2; attack on Conjecture B by V3, not refereed;
-  experiments by Y; not in Lean). For q ∤ |G|, the instance curriculum C_b has designs of degree
+  (`DEGREE-INVARIANTS.md`; refereed, except the attack on Conjecture B, which is not refereed;
+  with experiments; not in Lean). For q ∤ |G|, the instance curriculum C_b has designs of degree
   Ω(n) on random hosts, so no zero-set invariant of degree o(n) exists over F_q (Theorem A, classical
   in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B).
   Added to the table of §10. Later the same day: the integer affine route and Proposition B, a
   refereed no-go for constructions whose constraint laws are all pairwise independent (§6.7 there).
-- 2026-12-10: §9, a pointer to D's block "Algorithmic doors (D)" in `TOPDOWN.md`, §5ter.
+- 2026-12-10: §9, a pointer to the block "Algorithmic doors" in `TOPDOWN.md`, §5ter.
 - 2026-12-10: rungs AC⁰ and AC⁰[p] of the invariant ladder, written up as a refereed paper section
-  (`CIRCUIT-RUNGS.md`; author AC, referee R4; not in Lean). Separating the lived states of C_b from
+  (`CIRCUIT-RUNGS.md`; not in Lean). Separating the lived states of C_b from
   their complements is, up to small AC⁰ reductions, computing a Craig interpolant for every
   constraint cut. On a ladder host with s_sat = m − 1 the AC⁰ and AC⁰[p] bounds follow from Håstad
   and Smolensky for every G that is not a p-group, with nothing specific to A₅; on expanding hosts
   only the exact-degree depth-2 slice is proved (from Theorem A of `DEGREE-INVARIANTS.md`), and
   (K), (P_p), (SD_q) are open. Added to the table of §10; the AC⁰, AC⁰[p] row of `TOPDOWN.md` §5ter
   is amended.
-- 2026-12-10: §4, the universal projection lemma (the project owner's lemma), in Lean
+- 2026-12-10: §4, the universal projection lemma, in Lean
   (`UniversalPair.lean`). For two CNFs on shared inputs, one curriculum independent of the input
   and a literal projection put the two projections into (A_C, B_C). Exact covers are exactly the
   inputs with both witnesses. For injective f, every separator extracts the input bit by bit. It is
   a reformulation, not progress. The audit checks 10,294 declarations, standard axioms only.
-- 2026-12-10: obstructions to (K), §5.5 of `CIRCUIT-RUNGS.md` (authors KP, KN, KL, KA, KB; referee
-  R5; not in Lean). Two-sided peeling gives at most 11-wise uniform cuts on every 4-regular host
+- 2026-12-10: obstructions to (K), §5.5 of `CIRCUIT-RUNGS.md` (refereed; not in Lean). Two-sided
+  peeling gives at most 11-wise uniform cuts on every 4-regular host
   (at most 2-wise on every host tested), and every certificate valid for all b, with both sides
   satisfiable for all b, stops at k ≤ 11 under incidence girth > 20, or w.h.p. on random hosts when
   |G| is even. For a fixed random b, (K) is not refuted: a witness needs sides with 2-cores,
   |∂J| ≤ n/3, an excess of 2k and k ≤ 0.113n for A₅. On random b, Barrington-type embeddings by
-  projections carry O(1) bits. R5's repairs (Theorem B with girth > 20 and Lemma 4′, the repaired
-  Theorem C) are included. (Partly superseded by the erratum below: KP's Theorem A is false, so
+  projections carry O(1) bits. The repairs (Theorem B with girth > 20 and Lemma 4′, the repaired
+  Theorem C) are included. (Partly superseded by the erratum below: Theorem A there is false, so
   k ≤ 11 becomes k ≤ max(11, n/39), |∂J| ≤ n/3 becomes 5n/13 and 0.113n becomes 0.1385n;
   Corollary A, "at most 11-wise" for peeling, is open.)
 - 2026-12-10: rung S3, the deterministic core in Lean (`DegreeDesign.lean`): the design duality,
@@ -687,64 +687,109 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   instances). Exact Cover ∈ NP and P ⊆ P/poly are explicit classical hypotheses, with P and NP on
   Mathlib's Turing machines. This is a reduction pipeline: all the difficulty is in the open
   hypothesis.
-- 2026-12-10: the host map F_H in Lean (`HostMap.lean`; author KH, referee R6). F_H is never
+- 2026-12-10: the host map F_H in Lean (`HostMap.lean`; refereed). F_H is never
   injective when 3 divides |G| (the Z₃ twist), so never for A₅. Host-independent twists are
   x ↦ x·s with s central and s³ = 1. Variables only in the first or only in the last position are
-  free in collisions (R6). A non-trivial degree-1 annihilator of the image exists iff
+  free in collisions. A non-trivial degree-1 annihilator of the image exists iff
   Hom(G, (K, +)) ≠ 0, so none for A₅.
-- 2026-12-10: erratum to §5.5 of `CIRCUIT-RUNGS.md`. KP's Theorem A (|∂J| ≤ n/3 when both closing
-  costs are ≥ 13) is false: LK found the gap (one terminal count used for two thresholds) and a
-  4-regular counterexample with 3|∂J| = n + 3N/4 while formalising §5.5 in Lean
-  (`lean/KUniform.lean`); referee R7 re-checked it with independent code (`kp_theoremA_cex.py`,
-  added). Lemmas 1–3, (PEEL) and the counting bound stand. R7's corrected bound |∂J| ≤ 5n/13
+- 2026-12-10: erratum to §5.5 of `CIRCUIT-RUNGS.md`. Theorem A there (|∂J| ≤ n/3 when both closing
+  costs are ≥ 13) is false: the gap (one terminal count used for two thresholds) and a
+  4-regular counterexample with 3|∂J| = n + 3N/4 were found while formalising §5.5 in Lean
+  (`lean/KUniform.lean`), and re-checked with independent code (`kp_theoremA_cex.py`,
+  added). Lemmas 1–3, (PEEL) and the counting bound stand. The corrected bound |∂J| ≤ 5n/13
   gives k ≤ max(11, n/39) for two-sided peeling, Theorem B and the repaired Theorem C, and 0.1385·n
   in Corollary B′. Corollary A (k ≤ 11) is open; (K) stays open.
-- 2026-12-10: the host map F_H, written up as a refereed paper section (`HOST-MAP.md`; author KH,
-  referee R6; the elementary part in Lean, `HostMap.lean`). F_H is never injective when 3 | |G|,
-  and by position freedom (R6) not even on inputs two of whose coordinates generate A₅. Collisions
-  live on stopping sets of linear size. Inverting F_H is AC⁰-hard for every G, folklore in
-  substance; at AC⁰[p] the rung reduces to a robust low-degree statement, open for A₅. A doubled
-  host H_ext has Θ(n)-uniform cuts, but its rung holds for Z₅ too, and it is not the rung of
-  `CIRCUIT-RUNGS.md` §10. Added to the table of §10.
-- 2026-12-10: R7's corrected Theorem A and the peeling cap in Lean (`PeelCap.lean`; author LK2,
-  from LK's `KUniform.lean`). On 4-regular hosts with injective scopes, min(L_J, L_Jc) ≥ 13 gives
-  12|∂J| ≤ 4n + τ₅, hence |∂J| ≤ 5n/13; two-sided peeling with k ≥ 12 forces τ₅ ≥ 24k and
-  39k ≤ n. Corollary A (k ≤ 11) stays open.
-- 2026-12-10: the odd cycle in Lean (`OddRun.lean`; author LO, from FR's separator refereed by
-  R8). For k ≥ 1 the packing unions of the odd cycle are exactly the states with no odd cyclic run
-  of ports on, so a DNF of (2k+1)k + 1 terms, or its dual CNF, separates the pair in AC⁰ of depth
-  2 with at most (2k+1)³ + 2 entries. The parity separator of `LessonSwitch.lean` overstates the
-  cost of this pair, and the lesson-switching identities alone give no lower bound beyond it.
+- 2026-12-10: the host map F_H, written up as a refereed paper section (`HOST-MAP.md`; the
+  elementary part in Lean, `HostMap.lean`). F_H is never injective when 3 | |G|, and by position
+  freedom (§1.4 there, not re-refereed) not even on inputs two of whose coordinates generate A₅.
+  Collisions live on stopping sets of linear size. Inverting F_H is AC⁰-hard for every G,
+  folklore in substance; at AC⁰[p] the rung reduces to a robust low-degree statement, open for
+  A₅. A doubled host H_ext has Θ(n)-uniform cuts, but its rung holds for Z₅ too, and it is not
+  the rung of `CIRCUIT-RUNGS.md` §10. Added to the table of §10.
+- 2026-12-10: the corrected Theorem A of `CIRCUIT-RUNGS.md` §5.5 and the peeling cap in Lean
+  (`PeelCap.lean`, from `KUniform.lean`). On 4-regular hosts with injective scopes,
+  min(L_J, L_Jc) ≥ 13 gives 12|∂J| ≤ 4n + τ₅, hence |∂J| ≤ 5n/13; two-sided peeling with
+  k ≥ 12 forces τ₅ ≥ 24k and 39k ≤ n. Corollary A (k ≤ 11) stays open.
+- 2026-12-10: the odd cycle in Lean (`OddRun.lean`, from the refereed separator of
+  `FORMULA-RUNGS.md` §6). For k ≥ 1 the packing unions of the odd cycle are exactly the states
+  with no odd cyclic run of ports on, so a DNF of (2k+1)k + 1 terms, or its dual CNF, separates
+  the pair in AC⁰ of depth 2 with at most (2k+1)³ + 2 entries. The parity separator of
+  `LessonSwitch.lean` overstates the cost of this pair, and the lesson-switching identities
+  alone give no lower bound beyond it.
 - 2026-12-10: De Morgan formulas for the pair (A_C, B_C), written up as a refereed paper section
-  (`FORMULA-RUNGS.md`; author FR, referee R8; the odd-cycle separator in Lean, `OddRun.lean`). For
+  (`FORMULA-RUNGS.md`; the odd-cycle separator in Lean, `OddRun.lean`). For
   A₅ on random hosts only L_sep ≥ s_sat + 1 = Ω(N) is proved, and it is tight as a block count.
   Lemma H′ caps the positive-weight adversaries (the barrier of Høyer–Lee–Špalek),
-  Karchmer–Wigderson covers and, by R8, Nechiporuk's method, so FR's (NR_ε) is false. The
+  Karchmer–Wigderson covers and Nechiporuk's method, so (NR_ε) (§3.4 there) is false. The
   quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported,
-  with nothing specific to A₅. The odd cycle has a separator with O(N log N) leaves (R8). (TD) and
+  with nothing specific to A₅. The odd cycle has a separator with O(N log N) leaves. (TD) and
   the KKN LP are open. Added to the table of §10.
-- 2026-12-10: De Morgan formulas in Lean (`DeMorgan.lean`, `OddRunFormula.lean`; author LF, from
+- 2026-12-10: De Morgan formulas in Lean (`DeMorgan.lean`, `OddRunFormula.lean`, from
   `FORMULA-RUNGS.md`). A separator of an instance curriculum reads ports of an unsatisfiable set
   of blocks, so L_sep ≥ s_sat + 1, and this is tight as a block count; Proposition 4.2 holds for
   every finite group. The odd cycle has a formula separator with at most 2N⌈log₂ N⌉ + 5N leaves,
   and every separator of it has at least N leaves.
-- 2026-12-10: KX's Theorem A′ in Lean (`PeelScale.lean`; author LK3). On 4-regular hosts with
-  injective scopes, min(L_J, L_Jc) ≥ 13 gives 51|∂J| ≤ 19n (better than 5n/13); two-sided
-  peeling past k ≥ 12 forces 51k ≤ n, so Corollary A holds on hosts with n < 612; a multiscale
-  form shows that two-sided peeling certifies only k = O(n^{0.387}), which still allows
-  k = n^{Ω(1)}.
-- 2026-12-10: the two-host theorem (`TWO-HOST.md`; author K2, referee R9) and its deterministic
-  core in Lean (`TwoHost.lean`; author L2H). For every finite group and Δ ≥ 7, two independent
+- 2026-12-10: Theorem A′ of `CIRCUIT-RUNGS.md` §5.5 in Lean (`PeelScale.lean`). On 4-regular
+  hosts with injective scopes, min(L_J, L_Jc) ≥ 13 gives 51|∂J| ≤ 19n (better than 5n/13);
+  two-sided peeling past k ≥ 12 forces 51k ≤ n, so Corollary A holds on hosts with n < 612; a
+  multiscale form shows that two-sided peeling certifies only k = O(n^{0.387}), which still
+  allows k = n^{Ω(1)}.
+- 2026-12-10: the two-host theorem (`TWO-HOST.md`; refereed) and its deterministic
+  core in Lean (`TwoHost.lean`). For every finite group and Δ ≥ 7, two independent
   Layers hosts identified block by block have w.h.p. only constant collisions (h·1, h′·1) with
   h³ = h′³, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the resulting AC⁰ bound
   holds for Z₅ too and is not the A₅ rung of `CIRCUIT-RUNGS.md` §10.
 - 2026-12-10: binary cores, local deficiency and the sign obstruction in Lean
-  (`CoreDeficiency.lean`; author LB): support obstructions to k-wise uniformity of a cut side, for
+  (`CoreDeficiency.lean`): support obstructions to k-wise uniformity of a cut side, for
   every G and every b.
-- 2026-12-10: moving one constraint across the cut in Lean (`CutTransition.lean`; statements KC,
-  author LT): the transition of cut states, lesson commutation for every separator, and freedom on
+- 2026-12-10: moving one constraint across the cut in Lean (`CutTransition.lean`): the
+  transition of cut states, lesson commutation for every separator, and freedom on
   neutral cut states, so that lesson commutation is the only relation all separators share.
-- 2026-12-10: the image bridge in Lean (`ImageBridge.lean`; the project owner's construction,
-  author LI; `HOST-MAP.md` §1.10): membership in Im F_H is a projection of the native function,
-  by constants and input bits, so a lower bound for it refutes NativeInPpoly and gives
-  NP ⊄ P/poly with ECinNP. It does not give MemLowerBound for a fixed C_b.
+- 2026-12-10: the image bridge in Lean (`ImageBridge.lean`; `HOST-MAP.md` §1.10): membership
+  in Im F_H is a projection of the native function, by constants and input bits, so a lower
+  bound for it refutes NativeInPpoly and gives NP ⊄ P/poly with ECinNP. It does not give
+  MemLowerBound for a fixed C_b.
+- 2026-12-10: degree 1 robustly for F_H (`HOST-MAP.md` §3.2′; refereed): if Hom(G, Z_p) = 0,
+  F_H(U) is exp(−Ω(k_H))-biased against one-hot F_p-characters, so it fools every system of
+  equations, and a union of q systems equal to Im F_H needs q ≥ 1/(|G|^{n−m} + η). Classical in
+  substance; it holds for Z₃ at p = 2, so it is a modular statement, not a non-abelian one.
+  General degree 2 is open.
+- 2026-12-10: AI_p(2) for F_H exactly (`HOST-MAP.md` §3.2″; refereed): if Hom(G, F_p) = 0, no
+  non-zero function of degree ≤ 2 vanishes on Im F_H, w.h.p. on random hosts (A₅ at every p); a
+  stuck set of 4 constraints must be excluded. Zero-error only, and it holds for Z₃ at p = 2 too.
+- 2026-12-10: the Lean of `HOST-MAP.md` §§3.2′ and 3.2″: the local lemma (L) and the bounds
+  ζ_p, ρ_p (`AffineLocal.lean`), selection and conditioning (`AffineSelect.lean`),
+  the consequences of the bias bound, taken as a hypothesis: systems fooled, covering, compression
+  (`AffineCover.lean`), and the local lemmas of AI_p(2) with the stuck 4-set
+  (`DegreeTwoLocal.lean`). The bias bound and the host-level argument stay on paper.
+- 2026-12-10: degree 2 robustly for F_H (`HOST-MAP.md` §3.2‴; refereed):
+  if Hom(G, Z_p) = 0, F_H(U) fools degree-2 systems on a matching and degree-2 characters of
+  bounded interaction degree, w.h.p. on random hosts. It holds for Z₃ at p = 2 too; a check of
+  the claw shows that perfectness first matters at degree 4. Unbounded interaction degree is open.
+- 2026-12-10: Lemma 3.2‴ in Lean: the pair-unit lemma (P) and the class lemma (K), with density
+  ≤ 1/2 for every G and ≤ 1/5 for A₅ (`MatchingLocal.lean`), and the locality lemma (G)
+  with a selection count and sharpness examples (`BergeLocal.lean`).
+- 2026-12-10: (K) is false w.h.p. (`CIRCUIT-RUNGS.md` §5.5; refereed): on random
+  4-regular hosts every cut has min(L_J, L_Jc) ≤ 5 with probability 1 − O(1/n), by a first moment
+  over a coarse labelling certified twice with interval arithmetic. For |G| even, A₅ included, no
+  cut has both boundary projections 5-wise uniform, for any b, and two-sided peeling certifies at
+  most 4-wise uniformity for every G. |G| odd and other host families are open.
+- 2026-12-10: the local form of the closing costs in Lean (`CostLocal.lean`, on top of
+  `KUniform.lean`): the values 2 and 3 of c(v, j), cost 3, 4 and ≤ 5, and L_S ≥ 4, 5, 6 as in
+  `CIRCUIT-RUNGS.md` §5.5, with hosts where L_S = 5 and 6 exactly.
+- 2026-12-10: credits and attributions removed from every document, script comment and Lean
+  docstring; statuses (refereed, independently re-checked, not re-refereed, Lean) are kept.
+- 2026-12-10: degree 2 for A₅, numerically (`HOST-MAP.md` §3.2‴; two separate implementations):
+  every distinguisher found lives on a small stuck set (advantage up to 0.22 at n = 30 on natural
+  hosts, 0.996 on a planted stuck 4-set), the bounds fall from 0.055 at n = 30 to 1.25·10⁻⁴ at
+  n = 120 (medians), and nothing global is seen for A₅; Z₃ at p = 2 behaves alike. Not a proof.
+- 2026-12-10: solvable twins and designed hosts (`HOST-MAP.md` §§1.11–1.12; refereed). On random
+  hosts membership in Im F_H is in P for S₃ and D₅ (two linear systems, modulo full F₂-rank), so a
+  hardness proof there must use non-solvability. On designed hosts it is NP-complete for every
+  non-abelian centreless G, so `ImageMissingLowerBound` ⟺ NP ⊄ P/poly. Theorem M1 magnifies Gap
+  bounds m^{1+γ} for hosts of growing arity to NP ⊄ P/poly; the techniques of the host map
+  localise below its threshold; (DISC₂) is false, (DISC₂′) is a conjecture. The claw dimensions
+  and the calibration of `HOST-MAP.md` §3.4 corrected.
+- 2026-12-10: the layer linearisation of `HOST-MAP.md` §1.11 in Lean (`lean/DihedralTwin.lean`):
+  over DihedralGroup k and every host, membership in Im F_H is a sign system over F₂ followed by
+  a twisted system over ZMod k, with no branching when ker_{F₂} M = 0.

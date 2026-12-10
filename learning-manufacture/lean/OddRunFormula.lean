@@ -1,11 +1,11 @@
 import DeMorgan
 import OddRun
 
-/-! # The odd cycle: R8's De Morgan formula for the odd-run test, with `O(N log N)` leaves
+/-! # The odd cycle: the De Morgan formula of §6.2 for the odd-run test, with `O(N log N)` leaves
 
-Formalises §6.2 (R8's chain formula, at most `2 N log₂ N + O(N)` leaves) and §6.3 (every
+Formalises §6.2 (the chain formula, at most `2 N log₂ N + O(N)` leaves) and §6.3 (every
 separator has at least `N` leaves) of `last-gate/FORMULA-RUNGS.md`, in the formula model of
-`DeMorgan.lean`, on the odd cycle of `LessonSwitch.lean` and `OddRun.lean` (LO). It changes no
+`DeMorgan.lean`, on the odd cycle of `LessonSwitch.lean` and `OddRun.lean`. It changes no
 existing file.
 
 Setting. `cycleCurriculum k` has the ports `Fin (2k+1)` and the lessons the edges `{i, i + 1}`;
@@ -16,7 +16,7 @@ ports on of odd length); for `k ≥ 1` the states without odd run are exactly `A
 port `cyc k j = j mod N`. On a segment `[a, a + n)` of positions, with bits `y : ℕ → Bool`:
 `FullOn y a n` (all ones), `IsSuf y a n s` (the suffix run has length `s` and is bounded by a zero
 of the segment, so the segment is not all ones), `IsPre y a n p` (the same for the prefix run),
-`OddIn y a n` (a run of odd length bounded by two zeros of the segment). R8's formulas, for a port
+`OddIn y a n` (a run of odd length bounded by two zeros of the segment). The formulas, for a port
 map `e : ℕ → α`: `fullF e a n` (`Full`); `sufF e a n`, the pair `(So, Se)` of chains
 `So(X′x) = x ∧ Se(X′)`, `Se(X′x) = ¬x ∨ So(X′)`, both `0` on the empty segment; `preF e a n`, the
 pair `(Po, Pe)` built from the left; `oddF e a n`, the recursion
@@ -25,7 +25,7 @@ positions; and `oddRunF k = Full ∨ Odd ∨ (So ∧ Pe) ∨ (Se ∧ Po)` on the
 
 Main results
 1. The chains. `eval_fullF`, `eval_so`, `eval_se`, `eval_po`, `eval_pe` (from `isSuf_succ`,
-   `isPre_succ`); `oddIn_add` : R8's splitting rule for `Odd`; `eval_oddF` : `oddF` computes
+   `isPre_succ`); `oddIn_add` : the splitting rule for `Odd`; `eval_oddF` : `oddF` computes
    `OddIn` on every segment.
 2. Correctness. `hasOddRun_iff_of_line` : the odd-run test is `Full ∨ Odd ∨ (So ∧ Pe) ∨ (Se ∧ Po)`
    on the cycle cut at `0` (the last two terms are the run that wraps around); `eval_oddRunF` : on
@@ -41,20 +41,17 @@ Main results
    separator, in either orientation, depends on every port; `le_leaves_of_separates` : every
    formula separator has at least `N` leaves; `formula_cost_bounds` : both bounds.
 
-Comparison with the paper. R8's bound `2 N log₂ N + O(N)` holds with explicit constants,
+Comparison with the paper. The bound `2 N log₂ N + O(N)` of §6.2 holds with explicit constants,
 `2 N ⌈log₂ N⌉ + 5 N` and `2 N ⌊log₂ N⌋ + 7 N`. The formula is §6.2's, with one change: the chains
-start from the empty segment, so `So(x) = x ∧ 0` and `Se(x) = ¬x ∨ 0` cost one leaf each (R8:
+start from the empty segment, so `So(x) = x ∧ 0` and `Se(x) = ¬x ∨ 0` cost one leaf each (§6.2:
 `So(x) = 0`, `Se(x) = ¬x`), and constants are not propagated. Its exact counts are therefore above
-R8's: 293 leaves at `N = 21` and 118,817 at `N = 4,097` (by evaluation, outside this file),
-against R8's 230 and 106,526, which are those of §6.2's formula with its constants propagated
+the paper's: 293 leaves at `N = 21` and 118,817 at `N = 4,097` (by evaluation, outside this file),
+against 230 and 106,526, which are those of §6.2's formula with its constants propagated
 (`So(x) = 0` removes the term `So(X₁) ∧ Pe(X₂)` when `|X₁| = 1`). The lower bound is §6.3's:
 `∅ ∈ A` and `{v} ∈ B` (`[N] ∖ {v}` is a path with an even number of ports) differ only at `v`.
 
-Not formalised: FR's `O(N log² N)` formula; the exact leaf counts of §6.2 and §9; the Khrapchenko
+Not formalised: the `O(N log² N)` formula; the exact leaf counts of §6.2 and §9; the Khrapchenko
 numbers of §6.3; whether the pair costs `Θ(N)` (open); the threshold-degree remark of §4.3.
-
-Credits: the odd-run separator is FR's, its Lean form LO's; the chain formula and its bound are
-R8's; formalised by LF.
 -/
 
 namespace OddRunFormula
@@ -140,7 +137,7 @@ theorem oddIn_of_cross {a h r s p : ℕ} (hsp : Odd (s + p)) (hsuf : IsSuf y a h
     · exact hones t h1 hst
   · rwa [show i + (s + p) + 1 = a + h + p by omega]
 
-/-- **R8's splitting rule.** `X₁ X₂` has an odd run bounded by its zeros iff `X₁` has one, or
+/-- **The splitting rule.** `X₁ X₂` has an odd run bounded by its zeros iff `X₁` has one, or
 `X₂` has one, or the suffix run of `X₁` and the prefix run of `X₂` (both bounded by zeros) have
 lengths of different parities. -/
 theorem oddIn_add {a h r : ℕ} : OddIn y a (h + r) ↔ OddIn y a h ∨ OddIn y (a + h) r ∨
@@ -173,7 +170,7 @@ theorem oddIn_add {a h r : ℕ} : OddIn y a (h + r) ↔ OddIn y a h ∨ OddIn y 
 
 end Line
 
-/-! ## R8's formulas on a segment -/
+/-! ## The formulas of §6.2 on a segment -/
 
 section Formulas
 
@@ -185,7 +182,7 @@ def fullF (a : ℕ) : ℕ → Formula α
   | 0 => .const true
   | n + 1 => .and (fullF a n) (.lit (e (a + n)) true)
 
-/-- R8's chain for the suffix run of `[a, a + n)`: the pair `(So, Se)`, "not all ones and the
+/-- The chain for the suffix run of `[a, a + n)`: the pair `(So, Se)`, "not all ones and the
 suffix run is odd", resp. "even". `So(X′x) = x ∧ Se(X′)`, `Se(X′x) = ¬x ∨ So(X′)`, and both are
 `0` on the empty segment. -/
 def sufF (a : ℕ) : ℕ → Formula α × Formula α
@@ -199,7 +196,7 @@ def preF : ℕ → ℕ → Formula α × Formula α
   | a, n + 1 => (.and (.lit (e a) true) (preF (a + 1) n).2,
       .or (.lit (e a) false) (preF (a + 1) n).1)
 
-/-- R8's divide-and-conquer formula for `Odd` on `[a, a + n)`: split at `h = ⌊n/2⌋` and use
+/-- The divide-and-conquer formula for `Odd` on `[a, a + n)`: split at `h = ⌊n/2⌋` and use
 `Odd(X₁X₂) = Odd(X₁) ∨ Odd(X₂) ∨ (So(X₁) ∧ Pe(X₂)) ∨ (Se(X₁) ∧ Po(X₂))`; `0` if `n ≤ 1`. -/
 def oddF (a n : ℕ) : Formula α :=
   if h : n ≤ 1 then .const false else
@@ -385,7 +382,7 @@ theorem cyc_add_val (i : Fin (2 * k + 1)) (j : ℕ) :
 theorem cyc_add_period (t : ℕ) : cyc k (t + (2 * k + 1)) = cyc k t := by
   rw [cyc, cyc, ofNat_add', Fin.ofNat_self, add_zero]
 
-/-- **R8's formula for the odd-run test** on the cycle cut at the port `0` (`N = 2k+1`):
+/-- **The formula of §6.2 for the odd-run test** on the cycle cut at the port `0` (`N = 2k+1`):
 `OddRun = Full ∨ Odd ∨ (So ∧ Pe) ∨ (Se ∧ Po)` on the segment of all `N` ports; the last two terms
 are the run that wraps around. -/
 def oddRunF (k : ℕ) : Formula (Fin (2 * k + 1)) :=
@@ -473,7 +470,7 @@ theorem hasOddRun_iff_of_line {w : Finset (Fin (2 * k + 1))} {y : ℕ → Bool}
     · exact wrap s p (hs.add_even hp) hsuf hpre
     · exact wrap s p (hs.add_odd hp) hsuf hpre
 
-/-- **R8's formula computes the odd-run test**: on the port bits of every state `w` of the cycle
+/-- **The formula computes the odd-run test**: on the port bits of every state `w` of the cycle
 `Fin (2k+1)`, `oddRunF k` is true iff `w` has an odd run (`OddRun.HasOddRun`). -/
 theorem eval_oddRunF (w : Finset (Fin (2 * k + 1))) :
     (oddRunF k).eval (bitsOf w) = true ↔ HasOddRun w := by
@@ -483,7 +480,7 @@ theorem eval_oddRunF (w : Finset (Fin (2 * k + 1))) :
   · simp only [bitsOf, cyc_add_val, decide_eq_true_eq]
   · simp only [cyc_add_period]
 
-/-- **The size of R8's formula**: if `N = 2k+1 ≤ 2^d`, it has at most `2 N d + 5 N` leaves
+/-- **The size of the formula**: if `N = 2k+1 ≤ 2^d`, it has at most `2 N d + 5 N` leaves
 (`N` for `Full`, `2 N d` for `Odd`, `4 N` for the four chains of the wrap-around run). -/
 theorem leaves_oddRunF_le {d : ℕ} (hd : 2 * k + 1 ≤ 2 ^ d) :
     (oddRunF k).leaves ≤ 2 * (2 * k + 1) * d + 5 * (2 * k + 1) := by
@@ -498,7 +495,7 @@ theorem leaves_oddRunF_le_clog :
     (oddRunF k).leaves ≤ 2 * (2 * k + 1) * Nat.clog 2 (2 * k + 1) + 5 * (2 * k + 1) :=
   leaves_oddRunF_le (Nat.le_pow_clog (by norm_num) _)
 
-/-- **`L(OddRun) ≤ 2 N ⌊log₂ N⌋ + 7 N`**, `N = 2k+1`: R8's `2 N log₂ N + O(N)`. -/
+/-- **`L(OddRun) ≤ 2 N ⌊log₂ N⌋ + 7 N`**, `N = 2k+1`: the `2 N log₂ N + O(N)` of §6.2. -/
 theorem leaves_oddRunF_le_log :
     (oddRunF k).leaves ≤ 2 * (2 * k + 1) * Nat.log 2 (2 * k + 1) + 7 * (2 * k + 1) := by
   have h := leaves_oddRunF_le (k := k) (d := Nat.log 2 (2 * k + 1) + 1)
@@ -507,7 +504,7 @@ theorem leaves_oddRunF_le_log :
 
 /-! ## Separation and the two bounds -/
 
-/-- **R8's formula separates the pair of the odd cycle**, for every `k ≥ 1`, in the orientation
+/-- **The formula separates the pair of the odd cycle**, for every `k ≥ 1`, in the orientation
 of FORMULA-RUNGS (`false` on the port bits of `A`, `true` on those of `B`), i.e.
 `SeparatesStates B A`. -/
 theorem oddRunF_separates (hk : 0 < k) :

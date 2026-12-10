@@ -115,7 +115,7 @@ Scope: this is the frozen-state Boolean semantics of `OrderNecessity.Net`. kerne
 inverter cells (`research/learned-coincidence/Inverters.lean`) are timing-based front-end
 cells; `NetInv` is an abstraction of "an inverter cell anywhere", not a formal link to that
 timing model. For a front end that only inverts input lines, restricting the inverted inputs to
-constants already gives a monotone circuit (sketch in the coordinator's `RecMajSketch.lean`,
+constants already gives a monotone circuit (sketch in `RecMajSketch.lean`,
 not formalized here).
 
 ## 5. By-products of the first approach (Amano–Maruoka style; superseded)

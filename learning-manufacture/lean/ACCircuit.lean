@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Prime.Basic
 
 /-! # Unbounded fan-in circuits with depth and MOD gates: AC⁰ and AC⁰[p]
 
-This file is item M5 of collaborator SP's spine design (part E of the design skeleton). It
+This file is item M5 of the spine design (part E of the design skeleton). It
 imports Mathlib only and changes no existing inductive: `MonoCircuit.NSeq` (`NegPoly.lean`) and
 `MonoSeq` (`MonoSwitch.lean`) are pattern-matched by many proofs, so depth, unbounded fan-in and
 MOD gates live in a new inductive.
@@ -32,7 +32,7 @@ Main results
    keeps the size and the depth exactly (a literal goes to a literal or a constant, a gate to a
    gate of the same kind on the substituted inputs). `HasAC.andCopies`: the AND of `r`
    substituted copies has size `≤ r s + 1` and depth `≤ h + 1`.
-3. The promise reduction (CIRCUIT-RUNGS §3, the `(q − 1)`-copy form of referee R4).
+3. The promise reduction (CIRCUIT-RUNGS §3, the `(q − 1)`-copy form).
    `ones_copies`: `c` copies of `z`, padded with zeros, have `c` times as many ones.
    `mod_iff_forall_copies`: for `q` prime, if `P` is `true` on every input with `≡ 0 (mod q)` ones
    and `false` on every input with `≡ 1 (mod q)` ones, then `z` has `≡ 0 (mod q)` ones iff
@@ -395,7 +395,7 @@ theorem ones_copies {t c n : ℕ} (hc : c * n ≤ t) (z : Fin n → Bool) :
       rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (Finset.mem_range.1 hi)]
   rw [hcp, hsplit, hblocks, hz]
 
-/-- **The promise reduction** (CIRCUIT-RUNGS §3, referee R4's `(q − 1)`-copy form). For `q`
+/-- **The promise reduction** (CIRCUIT-RUNGS §3, the `(q − 1)`-copy form). For `q`
 prime, let `P` be `true` on every input whose number of ones is `≡ 0 (mod q)` and `false` on every
 input whose number of ones is `≡ 1 (mod q)`. If `(q − 1) n ≤ t`, then `z : Fin n → Bool` has
 `≡ 0 (mod q)` ones iff `P` accepts the `c` copies of `z` for every `c = 1, …, q − 1`. -/

@@ -1,4 +1,4 @@
-"""E1 [V]: rigidity and presence on the input cube D, CSP level (passes <-> solutions, step 0 + G's lemma).
+"""E1 [V]: rigidity and presence on the input cube D, CSP level (passes <-> solutions, step 0 + the lemma in README.md).
 For H random 3-uniform d-regular (simple), planted x, b = phi(x):
   * uniqueness of the planted past (SAT with x != x*; Glucose4 conflict budget);
   * if not unique: Hamming distance of the second solution;

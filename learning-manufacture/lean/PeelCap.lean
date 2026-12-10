@@ -2,9 +2,9 @@ import KUniform
 
 /-! # The corrected Theorem A and the peeling cap
 
-This file machine-checks referee R7's correction of KP's Theorem A and the peeling cap that
-follows from it (`last-gate/CIRCUIT-RUNGS.md`, §5.5, after the erratum). R7 derived both on paper
-from LK's lemmas of `KUniform.lean`, which are used here as they stand: the closing costs
+This file machine-checks the correction of Theorem A and the peeling cap that
+follows from it (`last-gate/CIRCUIT-RUNGS.md`, §5.5, after the erratum). Both are derived on paper
+from the lemmas of `KUniform.lean`, which are used here as they stand: the closing costs
 (`closeCost`, `Lside`), the terminals (`terminals`, `scaleTerminals`), Lemma 1
 (`lt_Lside_of_kPeel`), Lemma 3 on both sides (`boundary_bound`, `boundary_bound_three`) and the
 counting bound (`counting_bound_kPeel`).
@@ -19,36 +19,37 @@ scale `5` at `5` (`scaleTerminals W S 5`, the terminals with `c(v, j) ∈ {3, 4}
 both summed over the two sides.
 
 Main results
-1. R7's `τ₅`. `exists_bad_of_terminal_three` : Lemma 2 at `θ = 3`. If `L_S ≥ c + 2`, a terminal
+1. The `τ₅`. `exists_bad_of_terminal_three` : Lemma 2 at `θ = 3`. If `L_S ≥ c + 2`, a terminal
    at `3` (`s₁ ≤ 2`) has a constraint `j_b ∋ v` with `s(v, j_b) ≤ 2` and `c(v, j_b) ≥ c`, and
-   `c(v, j) ≤ 2` at the others; for `c ≥ 3`, `s(v, j_b) = s₁` and `c(v, j_b) = s₂`, so R7's
-   `s₂ ≥ 11` is the case `c = 11`. `scaleTerminals_five_eq` : if `L_S ≥ 7`, the terminals of
+   `c(v, j) ≤ 2` at the others; for `c ≥ 3`, `s(v, j_b) = s₁` and `c(v, j_b) = s₂`, so the
+   `s₂ ≥ 11` of §5.5 is the case `c = 11`. `scaleTerminals_five_eq` : if `L_S ≥ 7`, the terminals of
    scale `5` are the terminals at `5` that are not terminals at `3`.
    `mem_scaleTerminals_five_iff` : they are exactly the free variables with `s₁ ∈ {3, 4}`, so
-   LK's `τ₅` is R7's. `card_terminals_five` : `τ(5) = τ(3) + τ₅` on each side.
-2. The corrected Theorem A (R7). `theoremA_corrected` : `L_J, L_{Jᶜ} ≥ 13` give
+   the `τ₅` of `KUniform.lean` is that of §5.5.
+   `card_terminals_five` : `τ(5) = τ(3) + τ₅` on each side.
+2. The corrected Theorem A. `theoremA_corrected` : `L_J, L_{Jᶜ} ≥ 13` give
    `12|∂J| ≤ 4n + τ₅`, i.e. `|∂J| ≤ n/3 + τ₅/12`: twice `boundary_bound_three` plus
    `boundary_bound` at `θ = 5`. `card_scaleTerminals_le` : `τ₅ ≤ n − |∂J|`, so
    `thirteen_mul_boundary_le` : `13|∂J| ≤ 5n`.
-3. The peeling cap (R7). `peeling_cap` : on a nonempty such host, `d_J, d_{Jᶜ} > k` with `k ≥ 12`
+3. The peeling cap. `peeling_cap` : on a nonempty such host, `d_J, d_{Jᶜ} > k` with `k ≥ 12`
    give `τ₅ ≥ 24k` and `39k ≤ n`. `le_max_of_kPeel` : two-sided `k`-peeling forces
    `k ≤ max(11, ⌊n/39⌋)`.
 
-Comparison with the paper. R7 obtains the disjoint decomposition `τ(5) = τ(3) + τ₅` from
+Comparison with the paper. The paper obtains the disjoint decomposition `τ(5) = τ(3) + τ₅` from
 `L ≥ 13` through `s₂ ≥ 11`; it only needs injective scopes and `L_S ≥ 7` (`s₂ ≥ 5`) for
-disjointness, and degrees `≥ 2` for the cover (`scaleTerminals_five_eq`). R7's remark that at
+disjointness, and degrees `≥ 2` for the cover (`scaleTerminals_five_eq`). The paper's remark that at
 `θ = 3` every terminal has scale `3` is not needed: `boundary_bound_three` only uses
 `τ_3 ≤ τ(3)`. The bounds are stated in `ℕ`:
 `|∂J| ≤ n/3 + τ₅/12` as `12|∂J| ≤ 4n + τ₅`, `|∂J| ≤ 5n/13` as `13|∂J| ≤ 5n`, `k ≤ n/39` as
-`39k ≤ n`. Sanity check (not formalised): LK's counterexample to KP's Theorem A (§5.5,
+`39k ≤ n`. Sanity check (not formalised): the counterexample to Theorem A (§5.5,
 `last-gate/kp_theoremA_cex.py`) has `n = 2919N/4`, `3|∂J| = n + 3N/4` and `τ₅ = 12N` (the `3N`
 variables `T₃` and the `9N` variables `T₄` of side `J`; side `Jᶜ` has no terminal), so it meets
 the corrected bound: `12|∂J| = 2922N ≤ 4n + τ₅ = 2931N`.
 
-Not formalised. Corollary A (KP: `min(d_J, d_{Jᶜ}) ≤ 12` on every 4-regular host) is open, and
-so is the range `k ≤ 11` of the peeling cap. Theorem B, Theorem C (repaired by R5) and
-Corollary B′, with the constants corrected by R7 (`5n/13`, `max(11, n/39)`, `0.1385`), are not
-formalised, nor are the general-degree form of Theorem A (false) and R7's "one side is not
+Not formalised. Corollary A (`min(d_J, d_{Jᶜ}) ≤ 12` on every 4-regular host) is open, and
+so is the range `k ≤ 11` of the peeling cap. Theorem B, Theorem C (repaired) and
+Corollary B′, with the corrected constants (`5n/13`, `max(11, n/39)`, `0.1385`), are not
+formalised, nor are the general-degree form of Theorem A (false) and the remark "one side is not
 enough".
 -/
 
@@ -108,7 +109,7 @@ theorem terminals_mono {θ θ' : ℕ} (h : θ ≤ θ') : terminals W S θ ⊆ te
 
 /-- **Lemma 2 at `θ = 3`.** If `L_S ≥ c + 2`, a terminal `v` at the threshold `3` (`s₁ ≤ 2`) has
 a constraint `j_b ∋ v` with `s(v, j_b) < 3` and `c(v, j_b) ≥ c`, and `c(v, j) < 3` at its other
-constraints. For `c ≥ 3`, `s(v, j_b) = s₁` and `c(v, j_b) = s₂`; R7's `s₂ ≥ 11` under
+constraints. For `c ≥ 3`, `s(v, j_b) = s₁` and `c(v, j_b) = s₂`; the `s₂ ≥ 11` of §5.5 under
 `L_S ≥ 13` is the case `c = 11`. -/
 theorem exists_bad_of_terminal_three (hW : ∀ j, Function.Injective (W j)) {c : ℕ}
     (hL : ∀ j ∈ S, ((c + 2 : ℕ) : ℕ∞) ≤ cost W S j) {v : Fin n} (hv : v ∈ terminals W S 3) :
@@ -167,9 +168,9 @@ theorem scaleTerminals_five_eq (hW : ∀ j, Function.Injective (W j))
     notMem_scaleTerminals_five hW hL h3 hv⟩, fun hv => ?_⟩
   exact mem_scaleTerminals_five hdeg (mem_sdiff.1 hv).1 (mem_sdiff.1 hv).2
 
-/-- **LK's `τ₅` is R7's.** Under the hypotheses of `scaleTerminals_five_eq`, `v` is a terminal of
-scale `5` iff `v` is free with `s₁(v) ∈ {3, 4}`: `s(v, j) ≥ 3` at every constraint `j ∋ v` and
-`s(v, j) < 5` at one of them. -/
+/-- **The `τ₅` of `KUniform.lean` is that of §5.5.** Under the hypotheses of
+`scaleTerminals_five_eq`, `v` is a terminal of scale `5` iff `v` is free with `s₁(v) ∈ {3, 4}`:
+`s(v, j) ≥ 3` at every constraint `j ∋ v` and `s(v, j) < 5` at one of them. -/
 theorem mem_scaleTerminals_five_iff (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, 2 ≤ varDegree W v) (hL : ∀ j ∈ S, (7 : ℕ∞) ≤ cost W S j) {v : Fin n} :
     v ∈ scaleTerminals W S 5 ↔ v ∈ freeVars W S ∧
@@ -188,7 +189,7 @@ theorem mem_scaleTerminals_five_iff (hW : ∀ j, Function.Injective (W j))
   · rintro ⟨hvF, h3, j, hj, hs⟩
     refine ⟨⟨hvF, fun hc => absurd (hc j hj) (not_le.2 hs)⟩, fun h => h.2 h3⟩
 
-/-- **`τ(5) = τ(3) + τ₅` on each side** (R7). With injective scopes, all degrees `≥ 2` and
+/-- **`τ(5) = τ(3) + τ₅` on each side.** With injective scopes, all degrees `≥ 2` and
 `L_S ≥ 7`, the terminals at the threshold `5` are, disjointly, the terminals at `3` and the
 terminals of scale `5`. -/
 theorem card_terminals_five (hW : ∀ j, Function.Injective (W j))
@@ -212,7 +213,7 @@ section Cap
 
 variable {n m : ℕ} {W : Fin m → Fin 3 → Fin n}
 
-/-- **The corrected Theorem A** (R7). On a host with injective scopes and all degrees `4`, if
+/-- **The corrected Theorem A.** On a host with injective scopes and all degrees `4`, if
 `L_J, L_{Jᶜ} ≥ 13`, then `12|∂J| ≤ 4n + τ₅`, i.e. `|∂J| ≤ n/3 + τ₅/12`, where
 `τ₅ = τ_{J,5} + τ_{Jᶜ,5}` counts the free variables of both sides with `s₁ ∈ {3, 4}`
 (`mem_scaleTerminals_five_iff`). -/
@@ -243,7 +244,7 @@ theorem card_scaleTerminals_le (hdeg : ∀ v, varDegree W v = 4) (J : Finset (Fi
   have h3 := card_scaleTerminals_le_freeVars (W := W) (S := Jᶜ) θ
   omega
 
-/-- **`|∂J| ≤ 5n/13`** (R7). On a host with injective scopes and all degrees `4`,
+/-- **`|∂J| ≤ 5n/13`.** On a host with injective scopes and all degrees `4`,
 `L_J, L_{Jᶜ} ≥ 13` give `13|∂J| ≤ 5n`. -/
 theorem thirteen_mul_boundary_le (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, varDegree W v = 4) {J : Finset (Fin m)} (hLJ : (13 : ℕ∞) ≤ Lside W J)
@@ -253,7 +254,7 @@ theorem thirteen_mul_boundary_le (hW : ∀ j, Function.Injective (W j))
   have h2 := card_scaleTerminals_le hdeg J 5
   omega
 
-/-- **The peeling cap** (R7). On a nonempty host with injective scopes and all degrees `4`, if
+/-- **The peeling cap.** On a nonempty host with injective scopes and all degrees `4`, if
 `d_J, d_{Jᶜ} > k` (two-sided (K_peel)) with `k ≥ 12`, then `τ₅ ≥ 24k` and `39k ≤ n`: Lemma 1
 gives `L_J, L_{Jᶜ} ≥ 13`, and the corrected Theorem A meets the counting bound
 `|∂J| ≥ n/3 + 2k`. -/
@@ -268,7 +269,7 @@ theorem peeling_cap (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDeg
   have h3 := card_scaleTerminals_le hdeg J 5
   omega
 
-/-- **Two-sided peeling caps `k`** (R7). On a nonempty host with injective scopes and all degrees
+/-- **Two-sided peeling caps `k`.** On a nonempty host with injective scopes and all degrees
 `4`, `d_J, d_{Jᶜ} > k` forces `k ≤ max(11, ⌊n/39⌋)`. -/
 theorem le_max_of_kPeel (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDegree W v = 4)
     (hn : 0 < n) {J : Finset (Fin m)} {k : ℕ} (hJ : KPeel W J k) (hJc : KPeel W Jᶜ k) :

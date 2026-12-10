@@ -42,7 +42,7 @@ Results and reading: `../../../RESULTS.md`, section "Kill test of the selector-c
 **Seeds and commands.**
 - Every script seeds a fixed `random.Random` (`e2_local.py` also seeds NumPy). The seeds are in the table.
 - One generator serves a whole invocation, so the instances depend on the list of sizes as well as on the seed.
-- The commands below are reconstructed from the records (sizes, instances per size, arguments). The collaborator's
+- The commands below are reconstructed from the records (sizes, instances per size, arguments). The original
   notes do not list the command lines.
 - Rerun here, with identical records except for the times:
   - `step0b.py`, `e3_gadget.py` and `e1_rigid.py 4 12,18 3`, in full;

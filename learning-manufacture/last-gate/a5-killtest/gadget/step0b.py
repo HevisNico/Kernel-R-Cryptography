@@ -1,4 +1,4 @@
-"""Step 0 [V]: literal learner on the A5 gadget (G's encoding with c_j), tiny sizes.
+"""Step 0 [V]: literal learner on the A5 gadget (the encoding with c_j), tiny sizes.
 Checks, on the input cube D:
   (1) exact covers of s_b \\ H  <->  solutions of {x_u x_v x_w = b_j} (bijection, via cover_of);
   (2) literal learner: cover lessons first, then every other lesson -> final state = s_b, writers = cover,

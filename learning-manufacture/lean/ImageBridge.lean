@@ -8,7 +8,7 @@ Context. `SpineProof.lean` reduces the spine to circuit lower bounds for the nat
 curriculum written in the incidence bits?). Its open hypothesis `MissingLowerBound` asks for
 separator lower bounds on the instance curricula `C_b` of `A₅` systems. `HostMap.lean` studies the
 host map `F_H = hostMap W : G^n → G^m` and proves `Satisfiable W b ↔ b ∈ Im F_H`
-(`HostMap.satisfiable_iff`). This file, by collaborator LI, connects the two through the whole
+(`HostMap.satisfiable_iff`). This file connects the two through the whole
 image: deciding `b ∈ Im F_H`, with `b` as the input, is a projection of one slice of `nativeFn`,
 by constants and input bits (no negation). So a circuit lower bound for membership in `Im F_H`
 refutes `NativeInPpoly`.

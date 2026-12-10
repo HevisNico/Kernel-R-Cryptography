@@ -1,28 +1,27 @@
 # Degree-d zero-set invariants of an instance curriculum (rung S3)
 
 **Status: the reformulations, the Nullstellensatz inclusion, Theorem A, the upper bound and the
-closure facts are [paper, refereed by a second collaborator]. Theorem A is classical in substance.
-The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B). V3's reduction of
-Conjecture B to a nilpotence condition is [paper, not refereed]. B2's second attack (§6.7: the
-integer affine route, and Proposition B, a no-go for constructions with pairwise-independent
-constraint laws) is [paper, refereed by R3], except the points marked as a sketch or a heuristic;
+closure facts are [paper, refereed]. Theorem A is classical in substance.
+The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B). The reduction of
+Conjecture B to a nilpotence condition (§6.4) is [paper, not refereed]. The second attack (§6.7:
+the integer affine route, and Proposition B, a no-go for constructions with pairwise-independent
+constraint laws) is [paper, refereed], except the points marked as a sketch or a heuristic;
 it neither proves nor refutes Conjecture B. The deterministic core is in Lean (`lean/DegreeDesign.lean`):
 the design duality, Lemma 1(b), Theorem A for every field in which |G| is invertible, Proposition 3,
 and steps (i), (ii), (iv) of Proposition B.** Written up on 2026-12-10.
-The theory is collaborator V2's. Referee R2 checked every claim independently, re-ran the check of
-the holed marginals with independent code, and required the corrections that are included below.
-V3 attacked Conjecture B. B2 attacked it a second time, and referee R3 checked B2's notes line by
-line, with independent code. Y ran the exact computations on tiny hosts. This file is rung S3 of
+Every claim of the theory was refereed independently, the check of the holed marginals was re-run
+with independent code, and the corrections required are included below. Conjecture B was attacked
+twice (§§6.4–6.5 and §6.7); the notes of the second attack were refereed line by line, with
+independent code. The exact computations on tiny hosts are in §8. This file is rung S3 of
 the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
 (`lean/LinearInvariant.lean`), S2 is functions of r linear forms (`LINEAR-INVARIANTS.md`), and S3
 is zero sets of polynomials of degree ≤ d.
 
 Tags, as in `LINEAR-INVARIANTS.md`, with [heuristic] added:
-- **[paper, refereed]**: proved on paper by V2 and checked step by step by R2, with R2's
-  corrections included. In §6.7 and the items of §7 that cite it: proved on paper by B2 and checked
-  step by step by R3, with R3's corrections and R3's own short arguments (marked R3) included.
-- **[paper, not refereed]**: proved on paper by V3, or noted at write-up, and not checked by a
-  second collaborator.
+- **[paper, refereed]**: proved on paper and checked step by step in refereeing, with the
+  corrections included. §6.7 and the items of §7 that cite it were refereed separately, with the
+  corrections and some short arguments of that refereeing included.
+- **[paper, not refereed]**: proved on paper, or noted at write-up, and not refereed.
 - **[paper, sketch]**: the argument is written down but not in full.
 - **[heuristic]**: a guiding principle, stated without proof.
 - **[checked]**: an exact or numerical computation run with the scripts of the working notes. Those
@@ -65,16 +64,16 @@ the full state [N], and then there is no degree-d zero-set invariant.
 - **The modular case.** The same normalisation fails for A₅ over F₂, F₃ and F₅. **Conjecture B**:
   there too, designs of degree Ω(n) exist on random hosts. [conjecture] One strategy splits it into
   holed marginals (M1), which hold [checked], and a nilpotent decorrelation (M3), which is open.
-  V3 shows that (M1) and (M3) would suffice [paper, not refereed], that (M3) is impossible for S₃
-  over F₃ within this strategy, and that it fails for the natural symmetric tables of A₄ over F₂
-  and A₅ over F₅ [checked].
-- **The integer affine route (B2).** For k up to the level of Theorem A,
+  §§6.4–6.5 show that (M1) and (M3) would suffice [paper, not refereed], that (M3) is impossible
+  for S₃ over F₃ within this strategy, and that it fails for the natural symmetric tables of A₄
+  over F₂ and A₅ over F₅ [checked].
+- **The integer affine route (§6.7).** For k up to the level of Theorem A,
   Z-sol(k) ⇔ ∧_{q∈{2,3,5}} Z_(q)-sol(k) ⇒ ∧_q F_q-sol(k) ⇒ designs of degree ⌊k/3⌋ over F₂, F₃,
   F₅, where X-sol(k) means a solution over X of the level-k affine relaxation. Theorem A is itself
   a Sherali–Adams solution with values in Z[1/|G|]. The last two arrows are not reversible a
   priori, so the integer lift is stronger than Conjecture B; whether the integer affine relaxation
   refutes random latin CSPs at level o(n) appears open. [paper, refereed]
-- **Proposition B (B2): a no-go for pairwise-independent constructions.** Over any integral domain
+- **Proposition B (§6.7): a no-go for pairwise-independent constructions.** Over any integral domain
   in which 60 is not invertible (F₂, F₃, F₅, Z_(q) with q | 60, Z), a solution of the base affine
   system of an A₅ instance whose constraint laws are all pairwise independent has point-mass single
   marginals and constraint laws, at one assignment that satisfies every constraint. This holds on
@@ -83,7 +82,7 @@ the full state [N], and then there is no degree-d zero-set invariant.
   uniform-measure constructions (Theorem A, Grigoriev, Tulsiani, Chan) and of the q′-local escape
   of Berkholz–Grohe and Lichter–Pago, not correlated constraint laws ((M1)/(M3)), combinations of
   solutions over different rings, or designs not built from local measures. A real but narrow
-  no-go: it neither proves nor refutes Conjecture B. [paper, refereed, in R3's corrected form]
+  no-go: it neither proves nor refutes Conjecture B. [paper, refereed, in its corrected form]
 - **Literature.** The known "PC over every field" lower bounds for random CSPs assume lax
   templates, and a latin relation is never lax. Chan–Ng–Peng's AIP lower bound for random CSPs
   needs a neutrality that a latin relation cannot have (by step (i) of Proposition B). No linear NS
@@ -113,7 +112,7 @@ Further notation.
 
   Its lessons are pairwise disjoint. If x satisfies a set K of constraints, then
   ∪π_x ⊇ blocks(K) (Lemma 1(b) of `LINEAR-INVARIANTS.md`).
-- Throughout, |G| ≥ 3. The description of packings in §1.3 needs it (R2). Every group considered
+- Throughout, |G| ≥ 3. The description of packings in §1.3 needs it. Every group considered
   here (Z₃, Z₅, S₃, A₄, A₅) satisfies it.
 
 ### 1.2 Zero-set invariants, separators and designs
@@ -125,7 +124,7 @@ Further notation.
 
     Z(P₁, …, P_k) := {w : P₁(w) = ⋯ = P_k(w) = 0},  deg P_i ≤ d.
 
-  The definition uses a family of polynomials, not a single one. Proposition 4(a) needs this (R2).
+  The definition uses a family of polynomials, not a single one. Proposition 4(a) needs this.
 - **Separators.** A separator of degree d is one polynomial P of degree ≤ d with P(a) = 0 for every
   a ∈ A_C and P([N]) ≠ 0. A degree-d zero-set invariant contains A_C and excludes [N], so one of
   its P_i is a separator. [paper, refereed]
@@ -150,7 +149,7 @@ Further notation.
 A packing is a set of pairwise disjoint lessons. A_C is the set of their unions.
 
 **Packings are split partial assignments** [paper, refereed; needs |G| ≥ 3].
-- Var(v, g) and Var(v, g′) with g ≠ g′ meet, since |G| ≥ 3. (For |G| = 2 they are disjoint, R2.)
+- Var(v, g) and Var(v, g′) with g ≠ g′ meet, since |G| ≥ 3. (For |G| = 2 they are disjoint.)
 - Con(j, a) and Con(j, a′) meet in c_j. Con lessons of distinct constraints are disjoint, and so
   are Var lessons of distinct variables.
 - Var(v, g) and Con(j, a) are disjoint iff v ∉ j, or v = W(j, r) and a_r = g.
@@ -189,7 +188,7 @@ R ∈ Cov(T).
 - **From f to ν.** Put ν_π := Σ_{R⊇π, |R|≤d} (−1)^{|R|−|π|} f(R) on packings, then
   ν(a) := Σ_{∪π=a} ν_π. The inversion is valid over Z. ∎
 
-Y used (a) to make the span test exact (§8).
+(a) makes the span test of §8 exact.
 
 ### 1.4 Two widths
 
@@ -200,10 +199,10 @@ Y used (a) to make the span test exact (§8).
   of at most s constraints has |∂I| ≥ c|I| (unique-neighbour expansion).
 - **Comparison.** s_sat ≥ s_exp: under expansion every set of at most s_exp constraints peels from
   ∅, hence is satisfiable on a latin host (§3, step (i)). Theorem A uses s_exp and the upper bound
-  uses s_sat. V2's draft wrote both as s; R2 separated them.
+  uses s_sat. An earlier draft wrote both as s.
 - **From vertex expansion.** If |vars(I)| ≥ α|I| with α > 3/2, then c = 2α − 3 works, since
   3|I| = Σ_v deg_I(v) ≥ |∂I| + 2(|vars(I)| − |∂I|).
-- **Random hosts** [recalled, standard; R2's first-moment sketch]. A random 3-uniform host of
+- **Random hosts** [recalled, standard; a first-moment sketch]. A random 3-uniform host of
   constant density (m = Δn/3, for example Δ = 4) has, w.h.p., |vars(I)| ≥ (2 − δ)|I| for every I
   with |I| ≤ εn, where ε = ε(δ, Δ) > 0. So c = 1 − 2δ and s_exp ≥ εn. The statement transfers to
   the 4-regular configuration model conditioned on being linear (two constraints share at most one
@@ -228,8 +227,8 @@ degree D.
   degree ≤ d, by y_L² = y_L and y_L y_{L′} = 0: the result is Σ_R α_R y_R over packings R with
   |R| ≤ d. On a packing π this function equals P(∪π) = 0, since x_p(1_π) = [p ∈ ∪π]. The y_R are
   unitriangular on packings, so every α_R = 0. Divide by P(1). ∎
-- Only the inclusion S3 ⊆ NS (lesson encoding) is established. V2's phrase "S3 is NS restricted to
-  multipliers that are polynomials in the ports" is a description, not a proved equivalence (R2).
+- Only the inclusion S3 ⊆ NS (lesson encoding) is established. The phrase "S3 is NS restricted to
+  multipliers that are polynomials in the ports" is a description, not a proved equivalence.
 
 **(b) Global measures give designs.** Say that M(d) holds if there is a signed measure M on G^V with
 values in F_q, of mass 1, whose marginal on vars(S) vanishes outside Sat(S) for every set S of at
@@ -245,7 +244,7 @@ k there. Then
 
   Ẽ(3d + 3) ⇒ M(d) ⇒ Ẽ(k) only for k ≈ d + 2.
 
-This is not an equivalence. V2's draft said "M(d) ⇔ Ẽ of degree ≈ 3d"; R2 corrected it.
+This is not an equivalence. An earlier draft said "M(d) ⇔ Ẽ of degree ≈ 3d"; it was corrected.
 - First implication: extend Ẽ to all functions on G^V. For y ∉ Sat(S), with j ∈ S violated by y,
   1[x_{vars S} = y] = 1[x_{vars S} = y]·viol_j, of degree ≤ 3d + 3, so its pseudo-expectation is 0.
 - Second: to get Ẽ[m·viol_j] = 0 from M, with m supported on a set U of variables, one needs a
@@ -340,7 +339,7 @@ at the normalisation in (i), and it has to be somewhere: the Gauss functional
 (`LINEAR-INVARIANTS.md`, Proposition 3) is a degree-1 invariant. The same normalisation fails for
 A₅ over F₂, F₃ and F₅, since 60^e ≡ 0.
 
-**Prior work** [recalled]. R2 identified the argument as classical in substance: a uniform measure
+**Prior work** [recalled]. The argument is classical in substance: a uniform measure
 on the solutions of a closure, with peeling on a boundary expander. This is the argument of
 Grigoriev (2001; Tseitin and knapsack, Positivstellensatz), Buss–Grigoriev–Impagliazzo–Pitassi
 (2001; Tseitin mod p over F_q, q ≠ p), Ben-Sasson–Impagliazzo (random mod-p equations), Schoenebeck
@@ -354,7 +353,7 @@ pairwise independent even for non-abelian G.
 
 ## 4. Upper bounds
 
-**Proposition 3 (monomial separator)** [paper, refereed; constant 4 by R2]. Let T₀ be an
+**Proposition 3 (monomial separator)** [paper, refereed]. Let T₀ be an
 unsatisfiable set of constraints, and V_{≥2}(T₀) the set of variables of degree ≥ 2 in T₀. Let Q
 consist of
 - the ports c_j for j ∈ T₀, and
@@ -375,10 +374,10 @@ deg_min(separator) ≤ 4(s_sat + 1).
   Variables of degree 1 in T₀ are free. So T₀ would be satisfiable.
 - Each variable of V_{≥2}(T₀) uses at least 2 of the 3|T₀| incidences, so |V_{≥2}(T₀)| ≤ 3|T₀|/2. ∎
 
-V2's draft had 7|T₀|. R2 also confirmed by exhaustive search that no packing covers Q on Z₃ and S₃
-over K₄, and that Q becomes coverable when one c_j is removed [checked, tiny host].
+An earlier draft had 7|T₀|. An independent exhaustive search confirmed that no packing covers Q on
+Z₃ and S₃ over K₄, and that Q becomes coverable when one c_j is removed [checked, tiny host].
 
-**Not an invariant.** Z(x^Q) is not closed under lived steps in general (V2). The separators Y
+**Not an invariant.** Z(x^Q) is not closed under lived steps in general. The separators
 found on tiny hosts are not closed either (§8).
 
 **An invariant of degree O(s_sat)** [paper, not refereed; immediate from `LINEAR-INVARIANTS.md`
@@ -397,11 +396,11 @@ above.
 
 **Small hosts.** On K₄ (s_sat = 3), Z₃ over F₅ has a design of degree 2 and none of degree 3 (§8),
 so its least separator degree is 3 = s_sat. The reading "least degree ≈ size of the unsatisfiable
-core" is heuristic: no theorem bounds deg_min(separator) from below by s_sat without expansion (R2).
+core" is heuristic: no theorem bounds deg_min(separator) from below by s_sat without expansion.
 
 ## 5. Closure: invariants versus designs
 
-**Proposition 4** [paper, refereed, with R2's two repairs].
+**Proposition 4** [paper, refereed, with two repairs].
 
 **(a) The least closed variety.** Call a set of states a degree-d variety if it is the zero set of
 a family of polynomials of degree ≤ d. The intersection of all degree-d varieties that contain ∅
@@ -410,7 +409,7 @@ Call it Ind_d. It exists, since 2^{[N]} = Z(∅) is such a variety. **A degree-d
 exists iff [N] ∉ Ind_d.**
 - This holds for the definition by families (§1.2). For a single polynomial, (⇒) still holds but
   (⇐) is not established: Ind_d = Z(P₁, …, P_k) being closed does not make any single Z(P_i)
-  closed, and 1 − Π_i(1 − P_i^{q−1}) has a larger degree (R2). Designs rule out families anyway,
+  closed, and 1 − Π_i(1 − P_i^{q−1}) has a larger degree. Designs rule out families anyway,
   since they rule out every separator.
 
 **(b) Designs suffice, a priori they are not necessary.** Ind_d is a degree-d variety that
@@ -421,7 +420,7 @@ cl_d(A_C) ∩ B_C = ∅: every such invariant contains Ind_d ⊇ cl_d(A_C) and a
 **(c) Iteration.** Put steps(X) := {w ⊔ L : w ∈ X, L ∈ C_b, L ∩ w = ∅}, X₀ := cl_d(A_C) and
 X_{i+1} := cl_d(X_i ∪ steps(X_i)). The sequence increases, so it becomes stationary. Its limit is a
 degree-d variety that contains ∅ and is closed under lived steps, so it contains Ind_d. By
-induction every X_i ⊆ Ind_d. So Ind_d is the limit. Y's forced-closure computations (§8) follow
+induction every X_i ⊆ Ind_d. So Ind_d is the limit. The forced-closure computations of §8 follow
 this iteration on sampled states; reaching [N] proves that no degree-d zero-set invariant exists.
 
 **(d) d = 1.** cl_1(A_C) is closed under lived steps: ev_1(w) = (1, 1_w), so
@@ -429,8 +428,8 @@ this iteration on sampled states; reaching [N] proves that no degree-d zero-set 
   ev_1(w ⊔ L) = ev_1(w) + ev_1(L) − ev_1(∅),
 
 with L, ∅ ∈ A_C. So Ind_1 = cl_1(A_C): a degree-1 zero-set invariant exists iff there is no degree-1
-design, and then a single affine form suffices. This is S1 (`lean/LinearInvariant.lean`). V2's
-draft justified the closure by an argument that does not prove it; R2 supplied this one.
+design, and then a single affine form suffices. This is S1 (`lean/LinearInvariant.lean`). An
+earlier draft justified the closure by an argument that does not prove it; this one replaces it.
 
 **(e) Degree shift.** Let Q have degree ≤ d and vanish on A_C, and let L be a lesson. Let Q′ be Q
 with x_p := 1 for p ∈ L, multiplied by Π_{p∈L}(1 − x_p). Then deg Q′ ≤ d + |L|, and Q′ vanishes on
@@ -438,17 +437,17 @@ A_C: if a meets L the product is 0, and otherwise a ⊔ L ∈ A_C. Also Q′(w) 
 w ∩ L = ∅. So w ∈ cl_{d+|L|}(A_C) and w ∩ L = ∅ give w ⊔ L ∈ cl_d(A_C). For d ≥ 2, cl_d(A_C) is not
 closed in general.
 
-**Strictness** [checked, tiny host]. On the TRI host of §8 at d = 2, Y finds [N] ∉ cl_2(A_C) but
+**Strictness** [checked, tiny host]. On the TRI host of §8 at d = 2, [N] ∉ cl_2(A_C) but
 [N] ∈ Ind_2: for S₃ over F₃ (by brute force, and again through dual2) and for A₅ over F₂ and F₅
 (through dual2). So degree-2 separators exist there, yet no degree-2 zero-set invariant: the closure
 of an invariant kills separators that designs do not. The TRI host is degenerate: its three
 constraints share the same three variables (it is not linear), and it has an unsatisfiable pair of
-constraints, so s_sat = 1. Strictness is established only there (R2).
+constraints, so s_sat = 1. Strictness is established only there.
 
-**The naive gap bound is not proved** [open]. V2 suggested that closing a separator of degree D,
-with factors Π_{p∈L}(1 − x_p), costs at most the size of a Var lesson, giving an invariant of
-degree D + Δ(|G| − 1) (V2 wrote D + Δ|G|). This is not proved: the degree shift (e) lowers the
-degree at each step and produces no closed set (R2). Whether some family has
+**The naive gap bound is not proved** [open]. It was suggested that closing a separator of degree
+D, with factors Π_{p∈L}(1 − x_p), costs at most the size of a Var lesson, giving an invariant of
+degree D + Δ(|G| − 1) (first written D + Δ|G|). This is not proved: the degree shift (e) lowers
+the degree at each step and produces no closed set. Whether some family has
 deg_min(invariant) ≫ deg_min(separator) is open. For lower bounds a design suffices, and Theorem A
 proves one.
 
@@ -456,14 +455,14 @@ proves one.
 
 ### 6.1 Statement and evidence
 
-**Conjecture B** [conjecture; V2]. Let G = A₅ and q ∈ {2, 3, 5}. On random hosts, C_b has designs of
-degree Ω(n) over F_q. V2 states the stronger form Ω(s_exp), as in Theorem A.
+**Conjecture B** [conjecture]. Let G = A₅ and q ∈ {2, 3, 5}. On random hosts, C_b has designs of
+degree Ω(n) over F_q. The stronger form Ω(s_exp), as in Theorem A, is conjectured as well.
 
 With Theorem A for q ≥ 7, Conjecture B would give: A₅ has no zero-set invariant (and no separator)
 of degree o(n) over any prime field on random hosts, while Z₃ has one of degree 1 over F₃.
 
-R2's assessment: plausible, weakly supported, open, and not covered by the literature known to us
-(§7). V2's three reasons, with R2's comments:
+Assessment: plausible, weakly supported, open, and not covered by the literature known to us
+(§7). Three reasons for it, with comments:
 - (a) The statement holds for q ≥ 7. This is weak evidence: Z₃ shows that the characteristic
   changes everything (degree Ω(n) over F₂, degree 1 over F₃).
 - (b) A separator of degree d is found in time n^{O(d)} by linear algebra, so separators of low
@@ -471,7 +470,7 @@ R2's assessment: plausible, weakly supported, open, and not covered by the liter
   A₅ is perfect, rules out every Gauss-type functional, and systems of equations over a
   non-solvable group are NP-complete (Goldmann–Russell [recalled]). A reasonable belief, not an
   argument.
-- (c) Y's tiny hosts: A₅ on K₄ has no zero-set invariant of degree ≤ 2 over F₂, F₃, F₅ (§8). No
+- (c) Tiny hosts: A₅ on K₄ has no zero-set invariant of degree ≤ 2 over F₂, F₃, F₅ (§8). No
   asymptotic information, since s_sat ≤ 3 there.
 
 ### 6.2 What local measures allow [paper, refereed]
@@ -483,13 +482,12 @@ R2's assessment: plausible, weakly supported, open, and not covered by the liter
   E_μ[a₁ + a₂ + a₃] = b, and also E_μ[a₁ + a₂ + a₃] = 3⟨id, β⟩ = 0. So b = 0. This is the Gauss
   functional, and it blocks every construction with identical marginals.
 - **Pairwise-independent measures (correction).** A formulation in the working notes said that a
-  pairwise-independent F_q-valued measure on R_b exists only if q ∤ |G|. This is false as written
-  (R2):
+  pairwise-independent F_q-valued measure on R_b exists only if q ∤ |G|. This is false as written:
   - a point mass at one a ∈ R_b is pairwise independent;
   - for A₅ over F₂ and b in a subgroup H ≅ Z₃, the indicator of R_b ∩ H³ (9 triples, mass 9 ≡ 1)
     has single marginals 1_H and pair marginals 1_{H×H}.
 
-  The correct statement (R2): the pairwise-independent measures on R_b are the uniform measures on
+  The correct statement: the pairwise-independent measures on R_b are the uniform measures on
   latin sub-squares R_b ∩ (S₁ × S₂ × S₃), whose sides are cosets of a subgroup H, with q ∤ |H|. A
   pairwise-independent measure with full support, or with uniform pair marginals, exists iff
   q ∤ |G|.
@@ -511,30 +509,30 @@ with φ_j supported on R_{b_j}, one function ψ for all variables, and A := supp
   3 private variables then give factors |A| and |A|², so q ∤ |H| is needed.
 - A = G requires q ∤ |G|. A ≠ G requires b to fit one fixed coset structure, which is not generic.
 
-R2's restriction: what is proved is the no-go for product measures with a single ψ, defined on
-every hyperforest K. V2 stated it as a no-go for the standard construction on random hosts; two
-points are missing for that:
+The restriction: what is proved is the no-go for product measures with a single ψ, defined on
+every hyperforest K. It was first stated as a no-go for the standard construction on random hosts;
+two points are missing for that:
 - the "iff" needs the marginal of μ_K on (x_{r′}, x_{r″}) to have full support A × A at the
   one-private step, and every position of every constraint to occur as a private one. This is
   plausible on random hosts but not proved for every notion of closure;
 - with one ψ_v per variable one gets a coset structure per variable, that is, a solution of a
   quotient CSP (the coset CSP of §6.7). That this fails w.h.p. for random b is now proved in §6.7,
-  up to the sketched giant component of the (H2) argument (R3): for 1 < h < 60 by the holonomy
+  up to the sketched giant component of the (H2) argument: for 1 < h < 60 by the holonomy
   argument of Proposition B, step (iii); h = 1 is a satisfying assignment; h = 60 needs q ∤ |G|.
   The first point remains.
 
-**Holed marginals (M1)** [paper, refereed, with R2's correction of one factor]. Take ψ = 1_A with
+**Holed marginals (M1)** [paper, refereed, with the correction of one factor]. Take ψ = 1_A with
 |A| ≢ 0 mod q, and tables φ_b on R_b ∩ A³ such that
 
   (M1)  Σ_{a ∈ R_b ∩ A³, a_r = u} φ_b(a) = 1  for every u ∈ A and every position r.
 
 Then every peeling step with 2 private variables has factor exactly 1, and every step with 3
-private variables has factor |A| (V2's draft said 1 for both). So Z_K = |A|^{#components} ≠ 0 on
-hyperforests K. (M1) is a marginal problem with holes; its dual is a Pexider equation restricted
+private variables has factor |A| (an earlier draft said 1 for both). So Z_K = |A|^{#components} ≠ 0
+on hyperforests K. (M1) is a marginal problem with holes; its dual is a Pexider equation restricted
 to A.
 
-**(M1) holds** [checked; R2's independent table, which agrees with V2's runs]. Ranks of the holed
-marginal system over F_q:
+**(M1) holds** [checked; an independent table, which agrees with the original runs]. Ranks of the
+holed marginal system over F_q:
 
 | G, q | A | right-hand sides b | solvable | rank |
 |---|---|---|---|---|
@@ -544,9 +542,10 @@ marginal system over F_q:
 | A₄, F₂ | G ∖ {e} | all 12 | yes | 31 |
 | Z₃, F₃ (control) | {1, 2} | 0, 1, 2 | for b = 0 only | |
 
-- R2's script uses its own tables and solver, and checks an explicit solution.
+- The independent script uses its own tables and solver, and checks an explicit solution.
 - The Z₃ control fails for b ≠ 0, also by hand, as §6.2 predicts.
-- V2 removed two elements over F₃; this is unnecessary, since |G ∖ {e}| = 59 ≢ 0 mod 3.
+- The original runs removed two elements over F₃; this is unnecessary, since
+  |G ∖ {e}| = 59 ≢ 0 mod 3.
 
 **Bridges remain.** Products satisfying (M1) are consistent on hyperforests. A bridge is a chain of
 constraints, each with one private variable, joining two variables of K. It induces between its ends
@@ -555,8 +554,8 @@ bridges everywhere.
 
 ### 6.4 Decorrelation of bridges: (M3)
 
-**V2's sketch** [paper, sketch]. Write B^{(r,r′)}D = cE + N, with E = 1ψᵀ/Σψ, N1 = 0 and ψᵀN = 0;
-under (M1), c = 1. Along a bridge of length ℓ,
+**The decorrelation sketch** [paper, sketch]. Write B^{(r,r′)}D = cE + N, with E = 1ψᵀ/Σψ, N1 = 0
+and ψᵀN = 0; under (M1), c = 1. Along a bridge of length ℓ,
 
   B₁D ⋯ B_ℓ = (c^{ℓ−1}E + N₁ ⋯ N_{ℓ−1})B_ℓ,
 
@@ -566,19 +565,20 @@ and EB_ℓ is constant on A × A by (M1). So if
         vanishes,
 
 bridges longer than ℓ₀ correlate nothing, and a closure under bridges and cycles of length ≤ ℓ₀
-has size O(|A₀|) on random hosts (V2 counts at most (1 + δ)|A₀|/(1 − δℓ₀) bridges). A natural
+has size O(|A₀|) on random hosts (a count gives at most (1 + δ)|A₀|/(1 − δℓ₀) bridges). A natural
 source of nilpotence in characteristic q is the augmentation ideal of a q-group (Jennings)
-[recalled]. (M3) is proved for no modular pair (G, q). R2's remarks:
+[recalled]. (M3) is proved for no modular pair (G, q). Remarks:
 - (M3) for (r, r′) and for (r′, r) puts N and its transpose in one nilpotent algebra, since
   B^{(r′,r)} = (B^{(r,r′)})ᵀ. There is no immediate obstruction in characteristic q (isotropic
   vectors), and no construction either.
 - (M3) is the lock of this strategy only (products plus decorrelation of bridges). Nothing shows
-  that the strategy is the right one. V2's "the only remaining lock" was an overstatement.
+  that the strategy is the right one. "The only remaining lock", as first written, was an
+  overstatement.
 
-**V3's formalisation** [paper, not refereed].
+**The formalisation of (M3)** [paper, not refereed].
 - **Data.** A ⊆ G; β : A → F_q^× with Σ_A β = 1; for each b ∈ G a measure μ_b on R_b ∩ A³ of mass
-  1 whose three single marginals all equal β. This is the normalised form of (M1); V2's choice is
-  β = 1_A/|A|.
+  1 whose three single marginals all equal β. This is the normalised form of (M1); the choice of
+  §6.3 is β = 1_A/|A|.
 - **Spaces.** f_b := μ_b/β^{⊗3}. On F_q^A put ⟨f, g⟩_β := Σ_A βfg, which is non-degenerate. Then
   F_q^A = F_q·1 ⊕ W₀ with W₀ := {f : Σ_A βf = 0}.
 - **Operators.** For an ordered pair of positions (r, s), N̂_{b,(rs)} is the operator with matrix
@@ -604,12 +604,12 @@ product N̂₁ ⋯ N̂_ℓ. So:
 - a component of Γ that is a pure cycle contributes a trace of a product of N̂'s, which is 0 in a
   nilpotent algebra.
 
-**Proposition 5 (branchings reduce to paths; V3)** [paper, not refereed]. Let (A, β, (μ_b)_b)
+**Proposition 5 (branchings reduce to paths)** [paper, not refereed]. Let (A, β, (μ_b)_b)
 satisfy (M1) and (M3, ℓ₀). Let H be a 3-uniform host with |vars(S)| ≥ (2 − δ)|S| for every set S
 of at most εn constraints, and (3ℓ₀ + 2)δ < 1. Then C_b has a design of degree ≥ c′·εn/ℓ₀ over
 F_q, for an absolute constant c′.
 
-*V3's argument, in outline.*
+*The argument, in outline.*
 - Attaching a W₀-labelled Γ whose segments all have fewer than ℓ₀ constraints raises the potential
   2|S| − |vars(S)| by some inc ≥ 1/2, with |Γ| ≤ (3ℓ₀ + 2)·inc.
 - (a) With K = ∅, a branched structure with short segments would violate expansion. With the trace
@@ -625,7 +625,7 @@ holds for A₅, a family of tables satisfying (M3) would prove Conjecture B.
 
 ### 6.5 Tests of (M3): negative results [checked, unless marked]
 
-V3 searched for common flags. For a fixed flag, strict triangularity is linear in the tables, so a
+Common flags were searched for. For a fixed flag, strict triangularity is linear in the tables, so a
 depth-first search over flags with linear pruning decides (M3) for small A. Positive control: S₃
 over F₅ (not modular), A = G, uniform β: a flag exists (N̂ = 0).
 
@@ -664,36 +664,36 @@ over F₅ (not modular), A = G, uniform β: a flag exists (N̂ = 0).
 - **Traces.** There is no forced nonzero trace for words of length ≤ 3 (A₄ over F₂; S₃ over F₃ with
   b ≠ e), and no forced linear trace for A₅ over F₂, F₃, F₅ (every b). The obstructions observed are
   joint conditions.
-- **Holes and group algebras** [paper, sketch; V3]. With A = G ∖ {e} and β = −1_A (normalised, since
+- **Holes and group algebras** [paper, sketch]. With A = G ∖ {e} and β = −1_A (normalised, since
   59 ≡ −1 mod q for q | 60), ∫f dβ = f(e) − Σ_G f. A convolution kernel n(x, y) = h(x^{−1}y), the
   natural source of nilpotence (the augmentation ideal of F_q[P] for a q-subgroup P, inside the
   Jacobson radical of F_q[G]), would have to vanish on the column e. So the hole at e, which the
   product ansatz needs to make |A| ≢ 0 mod q, is incompatible with nilpotence of group-algebra type;
   and the latin twists between positions destroy invariance under the cosets of a single P.
 
-**Conclusion** (V3). The ansatz "fixed local tables that depend only on b" is probably the wrong
+**Conclusion.** The ansatz "fixed local tables that depend only on b" is probably the wrong
 lock. The obstructions found are specific to it, and for S₃ over F₃ they rest on an abelian quotient
 that A₅ lacks. Conjecture B is neither proved nor refuted.
 
 ### 6.6 Routes
 
-- **(a) Constraint-dependent tables, or a gauge per variable** [open; V3]. Self-dual flags F^v, one
+- **(a) Constraint-dependent tables, or a gauge per variable** [open]. Self-dual flags F^v, one
   per variable, with N̂_j^{(rs)} F^{v_s}_i ⊆ F^{v_r}_{i+1} for each constraint j.
-  - B2's remark [paper, sketch; not refereed]: a gauge x_v = α_v x′_v β_v turns x_u x_v x_w = b
+  - A remark [paper, sketch; not refereed]: a gauge x_v = α_v x′_v β_v turns x_u x_v x_w = b
     into x′_u c₁ x′_v c₂ x′_w = b′ with constants inserted, and the relations between neighbouring
     constraints are the edges of the port graph of §6.7. A frame per variable linked by elements of
     G must then be coherent around the cycles of that graph, whose holonomy is A₅ on random
-    instances, which brings it back to V3's ansatz (tables that depend only on b) unless the flags
-    are generic.
-- **(b) The integer affine relaxation** [paper, refereed; §6.7]. R2's suggestion, carried out by B2
-  and refereed by R3. An integer solution of the level-k affine system (Sherali–Adams of level k
+    instances, which brings it back to the ansatz of §6.5 (tables that depend only on b) unless
+    the flags are generic.
+- **(b) The integer affine relaxation** [paper, refereed; §6.7].
+  An integer solution of the level-k affine system (Sherali–Adams of level k
   without positivity, over Z; affine k-consistency, BA^k in the sense of Berkholz–Grohe and
   Lichter–Pago [recalled]) reduces mod q to an F_q-solution, and an F_q-solution of level k gives a
   design of degree ⌊k/3⌋ directly (Lemma 8), without the −O(1) of the route through Proposition
   2(c). For k up to the level of Theorem A, integer solutions exist iff Z_(2)-, Z_(3)- and
   Z_(5)-solutions do (Lemma 6, Proposition 7). So Conjecture B would follow from a lower bound of
   level Ω(n) for the integer affine relaxation on random A₅ systems, a statement that is a priori
-  stronger. It appears to be open, to the knowledge of R2, B2 and R3, for latin templates (§7).
+  stronger. It appears to be open for latin templates (§7).
 - **(c) Non-product constructions** [open]: global measures as in Proposition 2(b), or designs not
   built from a measure at all. By Proposition B (§6.7), w.h.p., a construction that yields a
   solution of the base affine system over F₂, F₃ or F₅ on an unsatisfiable random A₅ instance must
@@ -703,9 +703,9 @@ that A₅ lacks. Conjecture B is neither proved nor refuted.
 
 ### 6.7 The integer affine route and a barrier for pairwise-independent constructions
 
-This is B2's second attack on Conjecture B, refereed by R3. Here [paper, refereed] means proved on
-paper by B2 and checked step by step by R3, with R3's corrections included; arguments marked R3 are
-R3's own. Where B2 and R3 differ, R3's version is given. Route (b) of §6.6 becomes a chain of
+This is the second attack on Conjecture B, refereed separately. Here [paper, refereed] means
+proved on paper and checked step by step in refereeing, with the corrections included; where a
+statement was repaired, the repaired version is given. Route (b) of §6.6 becomes a chain of
 validated implications, and a new no-go, Proposition B, excludes one natural class of
 constructions. **Proposition B is a real but narrow no-go: it neither proves nor refutes
 Conjecture B.** It gives no construction and no obstruction.
@@ -745,8 +745,8 @@ solvability over Z_(p).
   (0 = 0), not over Z_(p) (z = 1/p). Reduction mod p gives Z_(p)-sol ⇒ F_p-sol.
 - Berkholz–Grohe's Lemma 2.1 (Lichter–Pago's Lemma 2.2) is a constructive form: a p-solution and a
   q-solution (rational solutions with values in {0} ∪ {p^z}, resp. {0} ∪ {q^z}), p ≠ q, combine
-  into the integer solution αp^z·x + βq^z·y, where αp^z + βq^z = 1 [recalled; checked in the text
-  by R3].
+  into the integer solution αp^z·x + βq^z·y, where αp^z + βq^z = 1 [recalled; checked in the
+  text].
 
 **Proposition 7 (Theorem A is a Sherali–Adams solution)** [paper, refereed]. Take the hypotheses
 of Theorem A without any condition on q, and put k_A := ⌊c·s/(2(c + 3))⌋ with s = s_exp(c). For
@@ -765,7 +765,7 @@ level k whose support is a k-consistent family. For A₅ it is a Z_(p)-solution 
   |Sat(K_X)|, lies in Z[1/|G|] ∩ [0, 1]. The support is closed under restriction (marginals) and
   has the forth property (positivity), so it lies in the largest k-consistent family, and
   Lichter–Pago's variant is solved as well.
-- *Exactly uniform constraint laws when c > 3/5* (R3). Let K := K_{vars(j)}, which contains j. If a
+- *Exactly uniform constraint laws when c > 3/5.* Let K := K_{vars(j)}, which contains j. If a
   nonempty I ⊆ K ∖ {j} had ∂I ⊆ vars(j), then ∂(I ∪ {j}) ⊆ vars(j) ∖ vars(I) would have at most
   3 − |∂I| elements, and expansion would give c(|I| + 1) ≤ 3 − c|I|, that is c(2|I| + 1) ≤ 3.
   Linearity excludes |I| = 1, and |I| ≥ 2 needs c ≤ 3/5. So K ∖ {j} is {j}-peelable, and
@@ -787,7 +787,7 @@ design of degree d over F_q.
   one R ∈ Cov(T) lies in π_y. The sum is z(∅, ∅) = 1, and Lemma 1(b) gives the design. ∎
 - This is Proposition 2(b) with a consistent local family in place of a global measure. Only the
   marginals on the sets vars(J) with |J| ≤ d, and on their subsets, are used.
-- It is an implication without loss: d = ⌊k/3⌋, without the −O(1) of R2's route through one-hot
+- It is an implication without loss: d = ⌊k/3⌋, without the −O(1) of the route through one-hot
   Nullstellensatz (Proposition 2(c)). "Without loss" is not optimality: the implication is not an
   equivalence, and no bound in the other direction is known (compare §2(d)).
 
@@ -802,7 +802,7 @@ design of degree d over F_q.
   Ω(n) for the integer affine relaxation on random A₅ systems, equivalently Z_(2)-, Z_(3)- and
   Z_(5)-solutions of level Ω(n), would prove Conjecture B, and is a priori a stronger statement.
 - Whether the integer affine relaxation (affine k-consistency over Z, or AIP) refutes random latin
-  CSPs at level o(n) is open, to the knowledge of B2 and R3. Lichter–Pago's Theorem 1.2 does not
+  CSPs at level o(n) appears to be open. Lichter–Pago's Theorem 1.2 does not
   cover it (R_b is not a coset, §7). Neither do the "PC over every field" theorems (a latin relation
   is not lax) nor Chan–Ng–Peng's AIP theorem (a latin relation is not τ-neutral, §7).
 
@@ -817,7 +817,7 @@ and Rt(A) := {g : Ag = A}.
   sub-square iff b ∈ A₁A₂A₃. The third relation of (b) follows from the first two and
   b ∈ A₁A₂A₃.
 
-*Proof (R3).*
+*Proof.*
 - (a) For a ∈ A, aB ⊆ AB and |aB| = |AB|, so aB = AB, and A^{−1}A ⊆ K := Lt(B). K acts freely on
   B, so |K| ≤ |B|, and A ⊆ aK gives |A| ≤ |K|. So A = aK, B = Kc and K = Rt(A) = Lt(B).
 - (b) If the sub-square is latin, its pair projections are bijections, so |A_r| = h for every r,
@@ -826,15 +826,15 @@ and Rt(A) := {g : Ag = A}.
 - (c) With A₁ = aK, A₂ = Kc = cK′, A₃ = K′d and b ∈ aKcd, the three completions are checked
   directly. ∎
 
-[checked] R3 tested "latin iff Rt(A₁) = Lt(A₂), Rt(A₂) = Lt(A₃) and b ∈ A₁A₂A₃" with independent
+[checked] "Latin iff Rt(A₁) = Lt(A₂), Rt(A₂) = Lt(A₃) and b ∈ A₁A₂A₃" was tested with independent
 code on 6,372,212 quadruples (A₁, A₂, A₃, b) of cosets of the same size, with A₃ arbitrary (290,600
-latin, 6,081,612 not): no exception, and the third relation was never independent. B2's own test
+latin, 6,081,612 not): no exception, and the third relation was never independent. The original test
 was correct but not discriminating (it took A₃ forced by A₁, A₂ and b, so both sides of the
-equivalence always held), and the size-3 part of B2's second test was circular. The proof makes
-both unnecessary.
+equivalence always held), and the size-3 part of the second original test was circular. The proof
+makes both unnecessary.
 
 **The port graph and the coset CSP** [paper, refereed, as statements about the coset CSP].
-- *Port graph* (B2's term; its vertices are not ports of C_b). Two vertices L_v and R_v for each
+- *Port graph* (a name only; its vertices are not ports of C_b). Two vertices L_v and R_v for each
   variable v. A constraint j with scope (u, v, w) and right-hand side b gives three edges: R_u — L_v
   and R_v — L_w without voltage, and R_w → L_u with voltage b. A *value* is an assignment p ↦ γ_p
   of subgroups of G with γ_p equal at the two ends of an edge without voltage, and
@@ -850,14 +850,14 @@ both unnecessary.
   orientation. On a linear host the shortest have length 4. Each constraint has a single voltage
   edge, so when the b_j are random and independent of the host, the holonomy of a cycle with at
   least one voltage edge is uniform on G.
-- *The coset CSP* (R3's definition). Fix a subgroup H. The variables are those of the instance; the
+- *The coset CSP.* Fix a subgroup H. The variables are those of the instance; the
   domain D_H is the set of left cosets of the conjugates of H; constraint j allows
   (A_u, A_v, A_w) ∈ D_H³ iff R_{b_j} ∩ (A_u × A_v × A_w) is a latin sub-square. For H = 1 it is the
   instance itself.
 
-The subgroups of A₅ [checked: B2's table, reproduced by R3 with independent code and the opposite
-composition convention]. A₅ has one conjugacy class of subgroups of each order 1, 2, 3, 4, 5, 6,
-10, 12, 60. For the proper nontrivial ones:
+The subgroups of A₅ [checked: the original table, reproduced with independent code and the
+opposite composition convention]. A₅ has one conjugacy class of subgroups of each order 1, 2, 3, 4,
+5, 6, 10, 12, 60. For the proper nontrivial ones:
 
 | H | [G : N(H)] (conjugates) | \|N(H)\| | [N(H) : H] | elements that normalise no conjugate of H | primes q \| 60 with q ∤ \|H\| |
 |---|---|---|---|---|---|
@@ -884,13 +884,13 @@ suffices that every Hol_p-orbit on the conjugates of H has a size divisible by q
 - Pointwise: a cycle whose holonomy normalises no conjugate of H carries no value. The constraints
   of a 4-cycle of the port graph involve at most 8 variables, so near a 4-cycle of bad holonomy the
   coset CSP is unsatisfiable on at most 8 variables.
-- *Three layers* [heuristic; B2]. |G| = [G : N(H)]·[N(H) : H]·|H| splits a coset structure into a
+- *Three layers* [heuristic]. |G| = [G : N(H)]·[N(H) : H]·|H| splits a coset structure into a
   port layer (a value in the conjugates of H, the voltage CSP above), an internal layer (the choice
   of a coset in its N(H)-class, an N(H)/H-torsor, with the condition b ∈ A₁A₂A₃), and the uniform
   measure inside the coset. A measure uniform in every layer has denominator |G|, so when q | |G|
   one layer would have to be a genuine global choice. This guides the reading; it is not proved.
 
-**Proposition B (pairwise-independent constraint laws are frozen; B2)** [paper, refereed, in R3's
+**Proposition B (pairwise-independent constraint laws are frozen)** [paper, refereed, in its
 corrected form]. Let G = A₅ and let R be an integral domain in which 60 is not invertible (for
 instance F₂, F₃, F₅, Z_(2), Z_(3), Z_(5) or Z). Assume:
 - (H1) the host is connected;
@@ -901,8 +901,8 @@ Then every single marginal is a point mass δ_{g_v}, every constraint law is μ_
 and the assignment g satisfies every constraint. In particular an unsatisfiable instance has no
 such solution.
 - Positivity is never used, so signed measures are covered. A solution of L_k with k ≥ 3, or of its
-  k-consistent variant, restricts to a solution of the base system, so "level ≥ 3" in B2's draft is
-  more than is needed.
+  k-consistent variant, restricts to a solution of the base system, so "level ≥ 3" in the first
+  draft is more than is needed.
 - (H2) is used only through this: for every order h of a proper nontrivial subgroup with h
   invertible in R, some cycle has a holonomy that normalises no subgroup of order h. Over F₅ and
   Z_(5) (h ∈ {2, 3, 4, 6, 12}) one cycle of order 5 suffices. Over F₂ and Z_(2) (h ∈ {3, 5}), and
@@ -930,14 +930,14 @@ such solution.
 - (iv) *h = 1.* Then β_v = δ_{g_v}, and μ_j = δ_{g|vars(j)} is supported on R_{b_j}. So g
   satisfies every constraint. ∎
 
-[checked] R3, exhaustively: the PI measures on R_b with values in F_m are exactly the uniform
-measures on latin sub-squares of side invertible mod m, Σ_K [G : K]² of them over the subgroups K
-of order invertible mod m. For Z₃ (m = 2, 3, 5), S₃ (m = 2, 3, 5), Z₆ (m = 3) and A₄ (m = 2) this
-gives 10, 9, 10, 40, 63, 68, 45 and 208 measures.
+[checked] Exhaustively, with independent code: the PI measures on R_b with values in F_m are exactly
+the uniform measures on latin sub-squares of side invertible mod m, Σ_K [G : K]² of them over the
+subgroups K of order invertible mod m. For Z₃ (m = 2, 3, 5), S₃ (m = 2, 3, 5), Z₆ (m = 3) and A₄
+(m = 2) this gives 10, 9, 10, 40, 63, 68, 45 and 208 measures.
 
-**Two corrections** (R3).
-- *Only the single marginals and the constraint laws are frozen.* B2's draft concluded that z itself
-  is the indicator of g. This is false. R3's counterexample [paper, refereed; checked]: A₅,
+**Two corrections.**
+- *Only the single marginals and the constraint laws are frozen.* A first draft concluded that z
+  itself is the indicator of g. This is false. A counterexample [paper, refereed; checked]: A₅,
   variables 0, …, 4, constraints (0, 1, 2) and (2, 3, 4), g a satisfying assignment, and
 
     z(X, ·) := δ_{g|X} + [{0, 3} ⊆ X]·ν ⊗ δ_{g|X∖{0,3}},  ν := (δ_x − δ_{x′}) ⊗ (δ_y − δ_{y′}),
@@ -948,7 +948,7 @@ gives 10, 9, 10, 40, 63, 68, 45 and 208 measures.
   has 5 support points. A global signed measure on Sat with 5 support points does the same at every
   level. The correct conclusion is the one stated above, and it suffices for "an unsatisfiable
   instance has no PI solution".
-- *Mixtures of latin sub-square laws are not covered.* B2's draft said that the barrier also covers
+- *Mixtures of latin sub-square laws are not covered.* A draft said that the barrier also covers
   mixtures of uniform laws on latin sub-squares. This is false as stated. Every R-valued law on R_b
   is a combination of point masses, which are uniform laws on latin sub-squares of side 1, so these
   mixtures are all laws, including those of a hypothetical solution proving Conjecture B; and a
@@ -964,7 +964,7 @@ gives 10, 9, 10, 40, 63, 68, 45 and 208 measures.
 **(H1) and (H2) on random instances.** Random host; b_j independent, uniform on A₅, and
 independent of the host.
 - (H1) holds w.h.p. [recalled]. The port graph was connected in every sample [checked].
-- (H2) [paper, refereed, except the giant component, which is a sketch; R3]. Let P₀ be the subgraph
+- (H2) [paper, refereed, except the giant component, which is a sketch]. Let P₀ be the subgraph
   of the port graph formed by the edges without voltage. Call the voltage edge of j *internal* if
   R_{W(j,3)} and L_{W(j,1)} lie in the same component of P₀. A path of P₀ closed by an internal
   voltage edge is a cycle with holonomy exactly b_j^{±1}. Given the host, with N internal voltage
@@ -972,26 +972,26 @@ independent of the host.
   all that is needed over F₅ and Z_(5), is missing with probability at most 0.6^N. Hol_p = A₅ as
   soon as the internal b_j generate A₅. It remains that N → ∞ w.h.p.: P₀ has mean degree 8/3
   and branching factor E[D(D − 1)]/E[D] = 2 > 1 (D ≈ Bin(4, 2/3)), so it has a giant component by
-  a standard argument of Molloy–Reed type [paper, sketch; not written]. This replaces B2's sketch
+  a standard argument of Molloy–Reed type [paper, sketch; not written]. This replaces a first sketch
   with cycles of length O(log n) and independent holonomies, which needed a family of cycles with
   disjoint voltage edges that was not constructed.
-- *Numerics* [checked: B2's scripts rerun by R3, and R3's independent code, with another generator
+- *Numerics* [checked: the original scripts rerun, and independent code, with another generator
   of linear hosts, exact enumeration of the 4-cycles and the opposite composition convention]. On 9
   instances (n = 300 three times, 3,000 three times, 30,000 once, and two planted instances): the
   port graph is connected and Hol = A₅; there are 17 to 26 four-cycles (expected 20.25 in the
   configuration model: 6⁴/8 Berge 4-cycles, a fraction 2/16 of them with alternating orientation);
   holonomies of orders 1, 2, 3 and 5 occur on 4-cycles in all 9. The expected proportions on
   4-cycles are about 21 %, 20 %, 27 % and 32 % for orders 1, 2, 3 and 5, and about 20 % of the
-  4-cycles carry no voltage edge. (B2's draft gave about 40 % of order 5 and 1/3 of order 3 on
-  4-cycles, slightly high; about 40 % and 33 % is what R3 measured among internal voltage edges, as
-  the uniform law on A₅ predicts: 24/60 and 20/60.) The giant component of P₀ holds about 98 % of
+  4-cycles carry no voltage edge. (A first draft gave about 40 % of order 5 and 1/3 of order 3 on
+  4-cycles, slightly high; about 40 % and 33 % is what was measured among internal voltage edges,
+  as the uniform law on A₅ predicts: 24/60 and 20/60.) The giant component of P₀ holds about 98 % of
   the vertices, and about 90 % of the voltage edges are internal. 4-cycles alone give (H2) only with
   probability 1 − e^{−Θ(1)}: there is no 4-cycle of order 5 with probability about e^{−6.4}.
 - *Planted instances* (b_j = x_u x_v x_w for a random x). The holonomy has the same law [checked],
   and the only PI solution is the point mass at a solution. So Proposition B is about a class of
   constructions, not about satisfiability.
 
-**Scope** [paper, refereed; R3].
+**Scope** [paper, refereed].
 - *What Proposition B excludes.* Every construction that yields an R-solution of the base system (a
   fortiori of L_k with k ≥ 3, or of its k-consistent variant), R a domain in which 60 is not
   invertible, in which every constraint law is PI, equivalently (step (i)) uniform on one latin
@@ -1004,7 +1004,7 @@ independent of the host.
     R_b ∩ ΠS_v.
 
   So these constructions do not transport to F₂, F₃, F₅, or to the Z_(q) lift, on random A₅
-  instances. For constructions of this kind, Proposition B carries out the repair R2 asked for in
+  instances. For constructions of this kind, Proposition B carries out the repair asked for in
   §6.3: w.h.p. there is no coset structure per variable with 1 < h < 60.
 - *What it does not exclude.*
   1. Constructions with correlated (non-PI) constraint laws, in particular the (M1)/(M3) ansatz of
@@ -1025,9 +1025,9 @@ independent of the host.
   class fails in the port layer, which has the same law on planted instances, so the failure is not
   a refutation and signals no invariant of low degree.
 
-**The Lichter–Pago and Berkholz–Grohe mechanism** [recalled, read in full text by B2 and R3; the
+**The Lichter–Pago and Berkholz–Grohe mechanism** [recalled, read in full text; the
 analysis for A₅ is paper, refereed].
-- *What it does* (B2's reading). (a) Local–global, as in Lemma 6. (b) For Tseitin systems over an
+- *What it does.* (a) Local–global, as in Lemma 6. (b) For Tseitin systems over an
   abelian group Γ on an expander, the uniform measure on the robustly consistent partial
   assignments, Ψ([ψ]) = |Γ|^{−rk(dom ψ)} (Berkholz–Grohe, Lemma 4.8): Theorem A in substance. (c) If
   all constants lie in a p-subgroup Δ ≤ Γ, restricting every variable to Δ gives a Tseitin system
@@ -1047,7 +1047,7 @@ analysis for A₅ is paper, refereed].
 - *When it does apply.* If all b_j lie in one subgroup of order prime to q, which is not generic.
   For instance, if all b_j lie in A₄, Proposition 7 for the group A₄ (on an expanding host),
   extended by 0, gives a Z[1/12]-solution, hence a Z_(5)-solution. This is Theorem A for A₄, not
-  Berkholz–Grohe's Corollary 4.9, which is stated for abelian Γ (R3's correction of B2).
+  Berkholz–Grohe's Corollary 4.9, which is stated for abelian Γ (a correction of the first draft).
 
 **Calibration: Z₃ over F₃** [paper, refereed]. The only subgroup of order prime to 3 is 1, so steps
 (i), (ii) and (iv) of Proposition B, under (H1) only, freeze every PI solution: h ∈ {1, 3}, and 3 is
@@ -1061,7 +1061,7 @@ not invertible. No holonomy is involved, since Z₃ is abelian.
   failure of the PI class is not a refutation. Over F₂, h = 3 is allowed for Z₃, and Theorem A
   applies.
 
-**Lemma 11 (convolution; B2)** [paper, refereed; narrow scope]. In V3's formalisation (§6.4) take
+**Lemma 11 (convolution)** [paper, refereed; narrow scope]. In the formalisation of §6.4 take
 A = G, so that β : G → F_q^×. Suppose N̂_{(12)} and N̂_{(21)} are both convolution operators:
 N̂_{(12)}[x, y] = κ(x^{−1}y) and N̂_{(21)}[y, x] = κ′(y^{−1}x). Then supp κ ⊆ K := {g : β(xg) = β(x)
 for all x}, a subgroup of order prime to q, so κ ∈ F_q[K]. If moreover κ lies in the Jacobson
@@ -1095,10 +1095,9 @@ radical J(F_q[G]), then κ = 0.
 
 ## 7. Literature [recalled]
 
-R2 read abstracts and HTML versions only; V2's items are recalled. B2 and R3 read Lichter–Pago
-and Berkholz–Grohe in full text, and R3 read §1 and §4 of Chan–Ng–Peng; what they report keeps the
-tag [recalled], except the short arguments marked otherwise. To the best of the collaborators'
-knowledge:
+The items below were read in abstracts or HTML versions only, or are recalled. Lichter–Pago and
+Berkholz–Grohe were read in full text, and §1 and §4 of Chan–Ng–Peng; what is reported keeps the
+tag [recalled], except the short arguments marked otherwise. To the best of our knowledge:
 - **Real SoS and Sherali–Adams.** R_b carries a pairwise-uniform law (it is latin), so SoS needs
   degree Ω(n) on random instances (Benabbas–Georgiou–Magen–Tulsiani; Kothari–Mori–O'Donnell–Witmer
   2017). This is characteristic 0 only; Z₃ shows that it says nothing in a characteristic q with
@@ -1116,19 +1115,19 @@ knowledge:
   field for worst-case instances of NP-hard templates, through pp-interpretations and gadgets. They
   do not concern random instances on a 4-regular linear host.
 - **Alekhnovich–Razborov immunity.** R_b has degree-2 consequences in the one-hot encoding, so the
-  immunity argument does not apply as such (V2).
+  immunity argument does not apply as such.
 - **Chan–Ng–Peng** ("How random CSPs fool hierarchies", ECCC TR24-066). Their Theorem 1.1 gives
   AIP lower bounds of linear level on random instances, under "τ-neutrality for AIP" with τ ≥ 2
   (Definitions 4.1–4.3: for every a ∈ D^k, each relation carries a Z-valued measure whose marginals
   on every set T of at most τ coordinates are the point masses at a_T). A latin relation R_b is
-  never τ-neutral for τ ≥ 2 [paper, refereed; R3]: for a ∉ R_b such a measure would be PI over Z,
+  never τ-neutral for τ ≥ 2 [paper, refereed]: for a ∉ R_b such a measure would be PI over Z,
   hence, by step (i) of Proposition B (Z^× = {±1}), a point mass at a point of R_b, whence a ∈ R_b.
   So the theorem does not cover latin CSPs, and step (i) is exactly what forbids it.
 - **Lichter–Pago** (ICALP 2025; arXiv 2407.09097): limits of affine relaxations over Z (BA^k,
   affine k-consistency). Theorem 1.1 uses a 7-element Maltsev template and constructed instances;
   Theorem 1.2 concerns coset-CSPs, with an S₁₈ version in 1.2(2); there are no random instances.
   Their Lemma 2.4: a relation is a coset of a subgroup of Γ^r iff xy^{−1}z is a polymorphism. For A₅
-  the relation R_e is not closed under it [paper, refereed; R3]: (a, a^{−1}, e), (e, e, e) and
+  the relation R_e is not closed under it [paper, refereed]: (a, a^{−1}, e), (e, e, e) and
   (c, c^{−1}, e) give (ac, a^{−1}c^{−1}, e), which lies in R_e only if a and c commute. So equations
   over A₅ are not a coset-CSP, and Theorem 1.2 does not apply. Lichter–Pago also recall that systems
   of equations over Γ are NP-complete iff Γ is non-abelian. Their Lemma 4.10, derived from
@@ -1139,8 +1138,8 @@ knowledge:
 - **No linear NS or PC degree bound is known to us for random equations over A₅, or over any
   non-abelian group, in a characteristic dividing |G|** (a quick, non-exhaustive search). Conjecture
   B is weaker than such a bound (Proposition 2), and appears to be new and open. Nor is a lower
-  bound of level Ω(n) for the integer affine relaxation, or AIP, on random latin CSPs known to B2
-  and R3; it would give Conjecture B (§6.7).
+  bound of level Ω(n) for the integer affine relaxation, or AIP, on random latin CSPs known to us;
+  it would give Conjecture B (§6.7).
 
 ## 8. Experiments on tiny hosts [checked, tiny host]
 
@@ -1163,13 +1162,13 @@ knowledge:
   n = m = 8.
 
 **Methods.**
-- **Span test** (Y). By Lemma 1(a), whether ev_d([N]) lies in span ev_d(A_C) is decided exactly from
+- **Span test.** By Lemma 1(a), whether ev_d([N]) lies in span ev_d(A_C) is decided exactly from
   the unions of at most d disjoint lessons. At d = 1 this is the F_q cover equations.
-- **dual2** (Y): an exact test at d = 2 through a reduced dual system. It agrees with exact
+- **dual2**: an exact test at d = 2 through a reduced dual system. It agrees with exact
   brute-force computations on 10 instances (the target, and 6,000 random states), on 7 more
   instances over TRI hosts (2,800 states) and on A₄ over F₂ (300 states). It is validated in these
   18 cases, but its reduction has not been proved line by line. The A₅ results at d = 2 rest on it.
-- **Forced closure** (Y): the iteration of Proposition 4(c) on sampled candidate states. A state
+- **Forced closure**: the iteration of Proposition 4(c) on sampled candidate states. A state
   forced into every degree-d zero-set invariant is a rigorous certificate, and if [N] is forced, no
   such invariant exists. Finding nothing to force on samples proves nothing.
 
@@ -1212,29 +1211,31 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
   zero set is not closed (126 violations in 218 tests). The forced closure found nothing to force
   (3 rounds of 1,000 candidates; then 20,000 diverse candidates, of which 2,125 lie in cl_3(A_C),
   none of them unlived). So cl_3(A_C) is a candidate degree-3 invariant; this is not established.
-  - Reading (V2, validated by R2 as a statement that this does not scale): Z₃ over F₅ is not
+  - Reading (refereed as a statement that this does not scale): Z₃ over F₅ is not
     modular, but K₄ lies outside the regime of Theorem A (profile above). Every triple of the
     instance is satisfiable and the whole system is not, so s_sat = 3: the degree 3 is the size of
     the core, not a structure of Z₃.
   - On random hosts Theorem A excludes every separator of degree ≤ c·s_exp/(2(c + 3)) = Ω(n) for Z₃
     over F₅, so the phenomenon on K₄ cannot scale.
   - Whether cl_3(A_C) is an invariant on K₄ is open, and of no asymptotic interest.
-- **The Möbius–Kantor host** (V2, with Y's dual2). S₃ with a right-hand side for which only the full
-  system is unsatisfiable, so s_sat = 7 (R2, by brute force over 6⁸ assignments). ev_2([N]) is in
-  the span over F₃ (modular, with Hom(S₃, F₃) = 0), F₅ and F₇: no difference between modular and
-  non-modular fields at d = 2. But the host is outside the regime of Theorem A:
+- **The Möbius–Kantor host** (with dual2). S₃ with a right-hand side for which only the full
+  system is unsatisfiable, so s_sat = 7 (independently re-checked by brute force over 6⁸
+  assignments). ev_2([N]) is in the span over F₃ (modular, with Hom(S₃, F₃) = 0), F₅ and F₇: no
+  difference between modular and non-modular fields at d = 2. But the host is outside the regime
+  of Theorem A:
   min|∂I| = 3, 4, 3, 2, 0 for |I| = 1, …, 5, so s_exp = 4 with c = 1/2, and the guarantee
-  c·s_exp/(2(c + 3)) = 2/7 is below 1 (R2). R2 did not rerun dual2 here.
+  c·s_exp/(2(c + 3)) = 2/7 is below 1. dual2 was not rerun independently here.
 
 **Other checks.**
-- R2: the (M1) table of §6.3, with independent code; the exhaustive search for packings covering
-  the set Q of Proposition 3; the expansion profiles of K₄ and of the Möbius–Kantor host.
-- V3: the flag searches and the exact computation for A₅ over F₅ (§6.5).
-- B2 and R3 (§6.7; these are not tiny-host computations): the subgroup table of A₅; the test of
-  Lemma 9 (B2's not discriminating, R3's independent one on 6,372,212 quadruples); the holonomy of
-  the port graph on random and planted instances up to n = 30,000 (B2's scripts rerun by R3, and
-  R3's independent code); R3's exhaustive classification of PI measures for Z₃, S₃, Z₆ and A₄; and
-  R3's check of the level-3 counterexample of §6.7 (1,002 equations of L₃).
+- Independent re-checks: the (M1) table of §6.3, with independent code; the exhaustive search for
+  packings covering the set Q of Proposition 3; the expansion profiles of K₄ and of the
+  Möbius–Kantor host.
+- The flag searches and the exact computation for A₅ over F₅ (§6.5).
+- §6.7 (these are not tiny-host computations): the subgroup table of A₅; the test of Lemma 9 (the
+  original one not discriminating, the independent one on 6,372,212 quadruples); the holonomy of
+  the port graph on random and planted instances up to n = 30,000 (the original scripts rerun, and
+  independent code); the exhaustive classification of PI measures for Z₃, S₃, Z₆ and A₄; and the
+  check of the level-3 counterexample of §6.7 (1,002 equations of L₃).
 
 ## 9. Reading
 
@@ -1278,10 +1279,10 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
 - **The Z_(q) lift (the Z-affine question)**: whether random A₅ systems have Z_(2)-, Z_(3)- and
   Z_(5)-solutions of the level-k affine relaxation for k = Ω(n), equivalently integer solutions.
   This would give Conjecture B and is a priori stronger (§6.7). It is the question "does the
-  integer affine relaxation, or AIP, refute random latin CSPs at level o(n)?", open to the
-  knowledge of R2, B2 and R3.
+  integer affine relaxation, or AIP, refute random latin CSPs at level o(n)?", which appears
+  to be open.
 - **Constructions with correlated constraint laws**: the route that Proposition B leaves open among
-  constructions by local measures (§6.7). B2's suggested next steps:
+  constructions by local measures (§6.7). Suggested next steps:
   - (M3) for A₅ with A = G ∖ {e} and non-symmetric tables that depend on b, through an ansatz
     equivariant under the centraliser C_G(b), or through rank computations on the algebra
     generated by the words, in place of the flag search;
@@ -1289,7 +1290,7 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
     that stabilises β: D₅ for q = 3, S₃ or A₄ for q = 5. This is what Lemma 11 leaves; untested.
 - **(H2) w.h.p.**: a written proof that the voltage-free subgraph P₀ of the port graph has a giant
   component, with N → ∞ internal voltage edges (§6.7; sketched, and checked numerically).
-- **A review of V3's material**: the expansion in W₀-labellings and Proposition 5.
+- **A review of the unrefereed material of §6.4**: the expansion in W₀-labellings and Proposition 5.
 - **Product measures with one ψ_v per variable**: the coset-structure part of the no-go is now
   given by Proposition B, up to the sketched giant component; the full-support condition of §6.3
   remains.
@@ -1321,66 +1322,16 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
   of Lemma 1(c), the junta invariant, Proposition 4(a), (c)–(e), §6.1–§6.6, the rest of §6.7 (step
   (iii) of Proposition B, Lemmas 6, 8, 9(b)(c), 11, Propositions 7, 10), and the experiments.
 
-## Credits
-
-- **Theory:** V2. The Cov reformulation, the Nullstellensatz inclusion, Theorem A, the monomial
-  separator, the closure facts, the analysis of the modular case ((M1), (M3)) and Conjecture B.
-- **Refereeing:** R2. R2 validated each claim and required the corrections included here:
-  - the definition of zero-set invariants by families of polynomials, and a correct proof at d = 1;
-  - the one-directional relation with one-hot Nullstellensatz, and the K₄ counterexample to the
-    converse of "global measure ⇒ design";
-  - the constant 4 in the monomial separator, and the distinction between s_exp and s_sat;
-  - the restriction of the product no-go to one ψ on hyperforests, and the correct statement about
-    pairwise-independent measures;
-  - the factor |A| at peeling steps with 3 private variables;
-  - "(M3) is the lock of one strategy", not the only lock;
-  - the status of the strictness (a degenerate host) and of the naive gap bound (not proved).
-
-  R2 also identified the prior work behind Theorem A, sketched the expansion statement for random
-  hosts, re-ran and extended the (M1) check to every right-hand side with independent code, checked
-  the monomial separator and the host profiles, read the literature on lax templates, and suggested
-  the integer affine route.
-- **Attack on Conjecture B:** V3. The formalisation of (M3), the expansion in W₀-labellings,
-  Proposition 5, and the negative computations.
-- **Second attack on Conjecture B:** B2. The integer affine chain (local–global, Theorem A as a
-  Sherali–Adams solution, level 3d ⇒ degree d), latin sub-squares as cosets, the port graph and
-  its holonomy, Proposition B, the analysis of the Lichter–Pago and Berkholz–Grohe mechanism, the
-  calibration, the convolution lemma, the holonomy computations, and the full-text reading of
-  Lichter–Pago and Berkholz–Grohe (with the attribution of Lemma 4.10 to Lichter–Pago, confirmed by
-  R3).
-- **Refereeing of the second attack:** R3. R3 validated B2's notes line by line and required the
-  corrections included in §6.7:
-  - the conclusion of Proposition B (point-mass single marginals and constraint laws, not an
-    indicator), with a counterexample;
-  - its hypotheses: integral domains in which 60 is not invertible, the base system in place of
-    level 3, and (H2) stated per q;
-  - the argument for (H2) w.h.p. through the voltage-free subgraph P₀, in place of B2's sketch;
-  - the removal of the claim about mixtures, and the distinction between PI laws and lifted
-    solutions of the coset CSP;
-  - the scope as a class of constructions, with the list of what is not excluded;
-  - "level 3d ⇒ degree d" as an implication without loss, not an equivalence;
-  - the definition of the coset CSP, and the tag [heuristic] for the three layers;
-  - the remark that B2's test of Lemma 9 is not discriminating, and the corrected holonomy
-    proportions;
-  - the attribution of the case b_j ∈ A₄ to Theorem A for A₄, not to Berkholz–Grohe's Corollary
-    4.9.
-
-  R3 also gave the short proof of Lemma 9, proved the exact uniformity of the constraint laws of
-  Theorem A for c > 3/5 and the link with Chan–Ng–Peng's τ-neutrality, ran the independent test of
-  Lemma 9, the exhaustive classification of PI measures on small groups and independent holonomy
-  code, and read Chan–Ng–Peng (§1, §4).
-- **Experiments:** Y. The exact span tests, dual2, the forced closure, the unguarded controls and
-  the tiny-host instances.
-
 ## Changelog
 
 - 2026-12-10: first version. The Cov reformulation, the Nullstellensatz inclusion, Theorem A
-  (classical in substance), the upper bounds, the closure facts, Conjecture B with V2's strategy and
-  V3's attack, the literature, and a summary of Y's, R2's and V3's computations.
-- 2026-12-10: §6.7 added: B2's second attack on Conjecture B, refereed by R3. The integer affine
+  (classical in substance), the upper bounds, the closure facts, Conjecture B with the product
+  strategy and a first attack on it, the literature, and a summary of the computations and of the
+  independent re-checks.
+- 2026-12-10: §6.7 added: a second attack on Conjecture B, refereed. The integer affine
   chain (route (b) of §6.6, now validated, with degree ⌊k/3⌋), Theorem A as a Sherali–Adams
   solution, latin sub-squares as cosets, the port graph and the coset CSP, Proposition B (a no-go
-  for pairwise-independent constructions, in R3's corrected form, with its scope), the
+  for pairwise-independent constructions, in its corrected form, with its scope), the
   Lichter–Pago and Berkholz–Grohe mechanism, the calibration and the convolution lemma. Header,
   tags, §0, §6.2, §6.3, §6.6, §7 (Chan–Ng–Peng, Lichter–Pago, Berkholz–Grohe), §8, §9, §10 and the
   credits updated.

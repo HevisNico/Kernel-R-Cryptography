@@ -3,14 +3,14 @@ import GadgetCurriculum
 
 /-! # Rungs DT, AC⁰ and AC⁰[p] of the spine, through a projection
 
-This file holds items M7 and M9 of collaborator SP's spine design (the rungs of §3.3 of the design
+This file holds items M7 and M9 of the spine design (the rungs of §3.3 of the design
 notes that do not need `PinnedSplit.lean`). A rung is the missing lower bound of the spine
 restricted to a weak class of separators. Model of `ArrowPair.lean` (namespace `M2`): `arrowA c`
 is the set of packing unions of the curriculum `c` (the lived pasts) and `arrowB c` the set of
 their complements (the lived futures). A separator, read on port bits, is `true` on the first set
 and `false` on the second (`CircuitTransfer.SeparatesStates`, the orientation of `M2.Separates`
-and of SP's `SeparatesNative`; CIRCUIT-RUNGS uses the opposite orientation, which costs one NOT
-gate, `ACCircuit.HasAC.not`).
+and of the design's `SeparatesNative`; CIRCUIT-RUNGS uses the opposite orientation, which costs one
+NOT gate, `ACCircuit.HasAC.not`).
 
 Main results
 1. **Rung DT** (CIRCUIT-RUNGS §1.4). `covered_of_width`: if every set of at most `s` constraints
@@ -21,7 +21,7 @@ Main results
    `C_b` has depth greater than `s` (`M2.depth_gt_of_covered`).
 2. **AC⁰ through a parity projection.** `ModProjects 𝒜 ℬ q t π`: `π` is a literal projection of
    `t`-bit strings into states sending the strings with `≡ 0 (mod q)` ones into `𝒜` and those with
-   `≡ 1 (mod q)` ones into `ℬ` (SP's `ModProjects`, for any pair of sets of states).
+   `≡ 1 (mod q)` ones into `ℬ` (the design's `ModProjects`, for any pair of sets of states).
    `rung_AC0_of_proj`: under `ACCircuit.HastadBound`, for every depth `h` there are `ε > 0` and
    `t₀` such that, whenever `MOD₂` on `t ≥ t₀` bits projects into `(𝒜, ℬ)`, every depth-`h` AC⁰
    separator of `(𝒜, ℬ)` has at least `exp(t^ε)` entries. For `q = 2` there is no promise: the
@@ -34,8 +34,8 @@ Main results
    "`≡ 0` versus `≡ 1 (mod q)`" on `t` bits; `ACCircuit.promise_to_mod` turns it into `MOD_q` on
    `⌊t/(q − 1)⌋` bits at depth `h + 1`; `rpow_half_le_div` absorbs the division into the exponent.
 4. **Families of curricula.** `rung_AC0_family`, `rung_AC0p_family`: the same bounds, uniformly
-   over a family of curricula `C i` on ports `Fin (N i)` (the shape of SP's `Family`) into whose
-   arrow-of-time pairs `MOD₂`, resp. `MOD_q`, on `t i` bits projects by literals.
+   over a family of curricula `C i` on ports `Fin (N i)` (the shape of the design's `Family`)
+   into whose arrow-of-time pairs `MOD₂`, resp. `MOD_q`, on `t i` bits projects by literals.
 
 The classical theorems enter only as hypotheses (`HastadBound`, `SmolenskyBound` are definitions
 of `ACCircuit.lean`, whose docstrings explain why they hold in the `ACSeq` model). The projection is

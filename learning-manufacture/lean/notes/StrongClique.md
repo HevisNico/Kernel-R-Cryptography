@@ -46,7 +46,7 @@ every non-empty `C_v` is strong.
   - It is in coNP: a certificate for the complement is the packing of `not_strong_iff`.
   - It is coNP-hard: X3C (Karp) maps to the complement by `gadget_fixed_iff`, and the map is
     computable in polynomial time.
-  - This is the philosopher's r24 gadget (M1(c)). The hacker's 3-SAT gadget (H2) needs 4-port
+  - This is the r24 gadget (M1(c)). The 3-SAT gadget (H2) needs 4-port
     clause lessons.
 - **FIXED-PORT and PRED are polynomial with lessons of ≤ 2 ports.**
   - By `twoPort_not_strong_iff`, port `v` is missable iff `{v}` is not a lesson and the graph of
@@ -70,7 +70,7 @@ every non-empty `C_v` is strong.
     `predictable_iff`, the curriculum is predictable iff every port clique is strong.
     - Unsatisfiable: `G` is CIS, so every maximal clique is strong.
     - Satisfiable: the clause port is missable.
-  - Hence PRED is coNP-complete. The clique-port curriculum of the hacker's r24 note (one port
+  - Hence PRED is coNP-complete. The clique-port curriculum of the r24 note (one port
     per maximal clique) does not give this directly, because the join of the `H_j` has
     exponentially many maximal cliques.
   - Check (D) found single final ⇔ CIS ⇔ UNSAT on 120 instances (n = 4, 5). The largest lesson

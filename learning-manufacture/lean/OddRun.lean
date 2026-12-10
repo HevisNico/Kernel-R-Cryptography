@@ -65,13 +65,13 @@ above the formula size of the odd-run test (see below). The parity witness of
 `ACCircuit.HastadBound`, a definition never used here), while the pair is separated in depth 2.
 
 Not formalised: the De Morgan formula for the odd-run test with `O(N log N)` leaves (`N = 2k+1`;
-a chain recursion on the parities of the prefix and suffix runs, R8; FR first gave
+a chain recursion on the parities of the prefix and suffix runs; a first version gave
 `O(N log² N)`), for want of a formula model in the repository; the lower bound `N` for the
 formula size of the pair (every port is essential: `∅ ∈ arrowA` and `{v} ∈ arrowB` differ at `v`
 only); the classical fact that parity is not in AC⁰; any lower bound for the pair.
 
-Credit: the odd-run separator and its depth-2 form are FR's; R8 refereed them (with an own proof,
-checked exhaustively for `N ≤ 21`) and gave the `O(N log N)` formula.
+Status (paper): the odd-run separator and its depth-2 form are refereed (with an independent
+proof, checked exhaustively for `N ≤ 21`).
 -/
 
 namespace OddRun

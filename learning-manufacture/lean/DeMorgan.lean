@@ -7,7 +7,7 @@ import Mathlib.Logic.Function.DependsOn
 
 Formalises the formula model of §1.1 of `last-gate/FORMULA-RUNGS.md` and its linear bound (§2):
 Proposition 4.1 (every separator reads an unsatisfiable set of blocks), its tightness as a block
-count (§2.2, R8) and Proposition 4.2 (no essential port), with KB's Lemma H′ (§1.2) in block form.
+count (§2.2) and Proposition 4.2 (no essential port), with Lemma H′ (§1.2) in block form.
 It changes no existing file.
 
 Setting. A De Morgan formula over the ports `α` (`Formula α`) has at its leaves the literals `x_p`
@@ -40,7 +40,7 @@ Main results
    port read by `F` is unsatisfiable. `succ_le_card_touched` : if every set of at most `s`
    constraints is satisfiable, `F` reads ports of at least `s + 1` distinct blocks;
    `succ_le_leaves` : `s + 1 ≤ leaves F`, i.e. `L_sep ≥ s_sat + 1`.
-4. Tightness as a block count (§2.2, R8). `exists_separator_subset_blocks` : for unsatisfiable `T`,
+4. Tightness as a block count (§2.2). `exists_separator_subset_blocks` : for unsatisfiable `T`,
    the junta `I_T` (Step 7 of LINEAR-INVARIANTS, `invariant_junta_blocks` of `RankBounds.lean`) is
    a formula separator reading only ports of `blocks(T)`. `exists_separator_card_touched` : if `b`
    is unsatisfiable, with satisfiability width `s`, some formula separator reads ports of exactly
@@ -73,8 +73,6 @@ Not formalised: the circuit form of Proposition 4.1 (a fan-in-2 circuit separato
 `s_sat` gates, by pruning; there is no fan-in-2 gate count here); the constants of §2.1
 (`s_sat ≥ n/3600` w.h.p., `L_sep ≥ N/873,600` for `A₅`); the formula size of `I_T`; the
 sensitivity remarks after Proposition 4.2; §§3–5 and 7–8 of FORMULA-RUNGS.
-
-Credits: the theory is FR's, the tightness as a block count R8's; formalised by LF.
 -/
 
 namespace DeMorgan
@@ -406,7 +404,7 @@ theorem exists_separator_subset_blocks {T : Finset (Fin m)} (hT : ¬ Satisfiable
   · rw [hFf]; exact decide_eq_true (hA hx)
   · rw [hFf]; exact decide_eq_false fun h => Set.disjoint_left.1 hB h hx
 
-/-- **Proposition 4.1 is tight as a block count** (R8, from Step 7 of LINEAR-INVARIANTS). If `b`
+/-- **Proposition 4.1 is tight as a block count** (from Step 7 of LINEAR-INVARIANTS). If `b`
 is unsatisfiable, with satisfiability width `s` (every `s` constraints are satisfiable), some
 formula separator of `(A_C, B_C)` reads ports of exactly `s + 1` blocks. -/
 theorem exists_separator_card_touched (h : ¬ Satisfiable W b) :

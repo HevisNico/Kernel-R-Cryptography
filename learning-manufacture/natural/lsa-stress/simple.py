@@ -1,4 +1,4 @@
-"""Check requested by coordinator: AUC of simple counts (port degrees, lessons partly inside W, lessons-per-port inside W)
+"""Check: AUC of simple counts (port degrees, lessons partly inside W, lessons-per-port inside W)
 for decoy-vs-P among triples inside W; includes c ~ 6.3 where (k-|P|)/n ~ 6. Also protocol stats (decoy densities)."""
 import sys, os, json
 import numpy as np
