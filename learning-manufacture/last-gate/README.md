@@ -783,3 +783,10 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   every distinguisher found lives on a small stuck set (advantage up to 0.22 at n = 30 on natural
   hosts, 0.996 on a planted stuck 4-set), the bounds fall from 0.055 at n = 30 to 1.25·10⁻⁴ at
   n = 120 (medians), and nothing global is seen for A₅; Z₃ at p = 2 behaves alike. Not a proof.
+- 2026-12-10: solvable twins and designed hosts (`HOST-MAP.md` §§1.11–1.12; refereed). On random
+  hosts membership in Im F_H is in P for S₃ and D₅ (two linear systems, modulo full F₂-rank), so a
+  hardness proof there must use non-solvability. On designed hosts it is NP-complete for every
+  non-abelian centreless G, so `ImageMissingLowerBound` ⟺ NP ⊄ P/poly. Theorem M1 magnifies Gap
+  bounds m^{1+γ} for hosts of growing arity to NP ⊄ P/poly; the techniques of the host map
+  localise below its threshold; (DISC₂) is false, (DISC₂′) is a conjecture. The claw dimensions
+  and the calibration of `HOST-MAP.md` §3.4 corrected.

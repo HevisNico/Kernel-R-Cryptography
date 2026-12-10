@@ -673,7 +673,7 @@ binary shadow keeps its cycles.
 | prefix–suffix rank (Nisan), OBDD width, congruence index | abelian (width 82–243 at m = 12); binary shadow (\|G\|^{cut cycles}, 216–1296 on AG(9)) | killed (already by M) |
 | Fourier weight on irreps of dimension ≥ 2 | Barrington (100% of the variance, A₅); binary shadow (91–97%, S₃) | killed: it sees non-commutativity, not dimension 2 |
 | approximate degree over GF(p) | Barrington, binary shadow | AC⁰[p] only |
-| Barrington–Thérien / Krohn–Rhodes (non-solvable divisors) | Barrington, binary shadow | killed; it measures the NC¹/ACC⁰ axis (S₃ is solvable yet NP-complete) |
+| Barrington–Thérien / Krohn–Rhodes (non-solvable divisors) | Barrington, binary shadow | killed; it measures the NC¹/ACC⁰ axis (S₃ is solvable yet NP-complete, on designed hosts; on random hosts its image is in P, `HOST-MAP.md` §1.11) |
 | holonomy along cycles | abelian; degenerate on channel-free hosts | killed: a handle detector, not a measure |
 | host invariants (dim H², rank of π₂) | blind: all twins share the host | killed |
 | Nisan rank at model level (non-commutative ABPs) | does not transfer: ∧ and ∨ commute | killed |
@@ -730,9 +730,10 @@ Here W labels this section (obstruction W of §5), not the channel W of §5, Q. 
 cites results of paper sections: the S2 lower bound is refereed (`LINEAR-INVARIANTS.md`); the S3
 statements come from `DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its
 Conjecture B, for A₅ over F₂, F₃ and F₅, is open); the AC⁰ and AC⁰[p] statements are refereed
-(`CIRCUIT-RUNGS.md`); the De Morgan formula statements are refereed (`FORMULA-RUNGS.md`). None of
-the other items of this section, the closing block "Algorithmic doors" included, is in Lean or has
-been independently reviewed. The literature items of this section are [recalled]: their abstracts
+(`CIRCUIT-RUNGS.md`); the De Morgan formula statements are refereed (`FORMULA-RUNGS.md`); so is the
+magnification bullet, except where it says sketch (`HOST-MAP.md` §1.12). None of the other items of
+this section, the closing block "Algorithmic doors" included, is in Lean or has been independently
+reviewed. The literature items of this section are [recalled]: their abstracts
 were read, and so was the CHOPRS text; those of the closing block are tagged there. (E7) of §6
 already asked for a non-natural argument; this section says where the known barriers sit on the
 route.
@@ -769,6 +770,15 @@ route.
   O(2^k/√k), so robustness to fan-in O(log N) oracles is vacuous. The barrier would bite only if an
   unconditional monotone circuit for f_b of size 2^{o(β)}, with oracles of fan-in ω(log N), existed;
   none is known. The operative obstructions are the slope of §5, K (T2, T3) and the RR line above.
+- **Magnification for the image of the host map.** [paper, refereed; written in `HOST-MAP.md`
+  §1.12] Membership in Im F_H is NP-complete on designed hosts for every non-abelian centreless G
+  (with a Krull–Remak–Schmidt repair for decomposable G), so `ImageMissingLowerBound` is
+  equivalent to NP ⊄ P/poly and the difficulty lies in the choice of hosts. Theorem M1 (sampling
+  and Adleman) turns Gap lower bounds m^{1+γ}, for κ-ary hosts with n = m^δ and every δ, into
+  NP ⊄ P/poly; it is vacuous in arity 3 (δ ≥ 1/3), and the k-uniformity, small-bias and degree
+  arguments of the host map localise below its threshold [paper, sketch]. On random hosts the
+  images of S₃ and D₅ are in P (`HOST-MAP.md` §1.11, modulo full F₂-rank), so a hardness proof
+  there must use non-solvability.
 - **Bounded arithmetic.** [paper, sketch; witnessing theorems and Razborov 1995 recalled]
   - "No invariant of size s" is ∀σ ∃(w, L) Viol(σ, w, L) with Viol polynomial-time: σ(∅) = 0, or
     σ([N]) = 1, or a lesson L ∈ C disjoint from w has σ(w) = 1 and σ(w ⊔ L) = 0. A proof in PV or S¹₂
@@ -1160,3 +1170,7 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   (refereed). For A₅ on random hosts only a linear bound is proved; Lemma H′ caps the classical
   methods; the quadratic and cubic bounds are transported. The opening sentence of §5ter now points
   to the file.
+- 2026-12-10: §5ter, a bullet on magnification for the image of the host map (NP-completeness on
+  designed hosts, so `ImageMissingLowerBound` ⟺ NP ⊄ P/poly; Theorem M1; locality; the solvable
+  twins S₃ and D₅ in P on random hosts), from `HOST-MAP.md` §§1.11–1.12 (refereed); the
+  Krohn–Rhodes row of §5, Q says where S₃ is NP-complete. The opening sentence of §5ter updated.

@@ -11,9 +11,11 @@ the analogy with the ladder host H_L arose in the refereeing and are not re-refe
 3.2′ and its corollary (§3.2′: small bias against one-hot F_p-characters, and unions of affine
 subspaces) are [paper, refereed], and Theorem 3.2″ (AI_p(2) on random hosts) is [paper,
 refereed]. The robust degree-2 statements of §3.2‴ (matchings, bounded interaction degree,
-cut rank) are [paper, refereed]. Exact injectivity of every
-proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p)
-beyond the tests of §§3.2′ and 3.2‴ are open. The elementary
+cut rank) are [paper, refereed]. So are the solvable twins of §1.11 (membership in P for S₃ and D₅
+on random hosts, modulo full F₂-rank) and, in §1.12, NP-completeness on designed hosts and the
+magnification Theorem M1; the other items of §§1.11–1.12 are tagged in place. Exact injectivity
+of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2 and
+(R-AI_p) beyond the tests of §§3.2′ and 3.2‴ are open. The elementary
 part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of
 §1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′–3.2‴ with the
 consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
@@ -112,6 +114,18 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   lemma on the uniform side and a qualitative transfer complete it. Again only Hom(G, Z_p) = 0 is
   used, so it holds for Z₃ at p = 2; a check of the claw shows that perfectness first matters
   at degree 4. Unbounded interaction degree (Applebaum's Question 4.11 for F_H) is open.
+- **Solvable twins (§1.11)** [paper, refereed; modulo full F₂-rank; checked]. For S₃ and D₅,
+  membership in Im F_H is a linear system over F₂ (the signs) followed by a twisted linear system
+  over F₃ or F₅; on random hosts the first has at most one solution, so Im F_H ∈ P w.h.p. S₄ is in
+  P if its twisted kernels stay bounded (checked up to n = 21). A hardness proof on random hosts
+  must fail for these twins, so it must use non-solvability, not only Hom(G, F_p) = 0, Z(G) = 1 or
+  non-commutativity.
+- **Designed hosts, magnification (§1.12)** [paper, refereed in part]. For every non-abelian
+  centreless G, membership is NP-complete on designed hosts, so `ImageMissingLowerBound` ⟺
+  NP ⊄ P/poly. Theorem M1 turns Gap bounds m^{1+γ} for κ-ary hosts with n = m^δ, for every δ, into
+  NP ⊄ P/poly; it is vacuous in arity 3, and the techniques of this file localise below its
+  threshold. (DISC₂) for every balanced partition is false for every G; (DISC₂′), for a random
+  partition, is a conjecture.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -386,7 +400,178 @@ with 2π₂ + 3π₃ = 3δ.
   second entry into ¬NativeInPpoly, parallel to MissingLowerBound. Membership in Im F_H is in NP
   (the witness is z), so a lower bound for it would prove NP ⊄ P/poly directly; the bridge places
   that target inside the spine, and carries lower bounds against restricted classes to the native
-  function. No lower bound for membership in Im F_H against a strong class is known.
+  function. No lower bound for membership in Im F_H against a strong class is known. On designed
+  hosts membership is NP-complete, so `ImageMissingLowerBound` is equivalent to NP ⊄ P/poly; on
+  random hosts the solvable twins S₃ and D₅ are in P (§§1.11–1.12).
+
+### 1.11 Solvable twins: membership is in P on random hosts [paper, refereed; modulo §1.3; checked]
+
+Membership in Im F_H is a system of group equations. For a solvable G it can be solved one
+abelian layer at a time; on random hosts the kernels met are small (proved for the sign layer
+over F₂, modulo §1.3, and checked beyond).
+- **Layers** [paper, refereed]. Take a chief series G = N₀ ⊳ N₁ ⊳ … ⊳ N_r = 1 with factors
+  N_i/N_{i+1} ≅ F_{p_i}^{k_i}. Given z modulo N_i (a branch), write z_v = r_v u_v with u_v ∈ N_i.
+  Modulo N_{i+1} the equations become a linear system over F_{p_i}, of size k_i m × k_i n, twisted
+  by the known action of the r_v (N_i acts trivially on the abelian factor). Its solutions form an
+  affine space of dimension dim ker of that matrix, and each solution is a branch for the next
+  layer; at the last layer a consistency test suffices. The time is poly(n) times the number of
+  branches. The dimension is k_i times the kernel dimension of an m × n matrix only when the action
+  is scalar (for instance not on the layer V₄ of S₄).
+- **S₃ and D₅** [paper, refereed; modulo the full F₂-rank of §1.3, itself modulo the recalled
+  random-host expansion; checked]. Write S₃ = ⟨c, τ⟩ with τcτ⁻¹ = c⁻¹, and z_v = c^{t_v} τ^{s_v}
+  with t_v ∈ F₃, s_v ∈ F₂. Then
+
+    z_a z_b z_c = c^{t_a + (−1)^{s_a} t_b + (−1)^{s_a+s_b} t_c} · τ^{s_a + s_b + s_c}.
+
+  So y with y_j = c^{θ_j} τ^{σ_j} lies in Im F_H iff some s ∈ F₂^n has Ms = σ over F₂ (M the
+  incidence matrix) and the system M_s t = θ is solvable over F₃, where the row of M_s for the
+  constraint (a, b, c) is 1, (−1)^{s_a}, (−1)^{s_a+s_b} at a, b, c. If ker_{F₂} M = 0, which holds
+  w.h.p. for Δ ≥ 4 (§1.3), there is at most one s, and two Gaussian eliminations decide
+  membership. D₅ = Z₅ ⋊ Z₂ is the same over F₅. So **Im F_H ∈ P w.h.p. for S₃ and D₅**, Δ ≥ 4.
+  Other conventions for the semidirect product give the same rows up to scaling of rows and
+  columns, with the same kernel dimensions [checked, every s at n = 12].
+  - [checked] Exhaustive comparison with brute force over every y ∈ S₃^m, with the fibre sizes
+    3^{dim ker M_s} checked too: n = 6, Δ = 4 (|Im| = 44 712); n = 9, Δ = 4, two hosts with
+    6^{12} inputs each, one of F₂-rank 8 and one of full rank (|Im| = 9 687 600 and 10 025 208).
+    Four hosts for D₅ at n = 6, Δ = 4. No disagreement. At small n, M often has a non-trivial F₂
+    kernel (Δ = 4: 43 of 200 hosts at n = 9, 11 of 200 at n = 15, 0 of 60 at n = 150); the
+    algorithm then branches over it.
+- **A₄ = V₄ ⋊ Z₃.** The Z₃ layer has dim ker_{F₃} M = 1 (the constants, §1.2), so 3 branches, then a
+  twisted test over F₂. dim ker_{F₃} M = 1 on every sampled host (§1.3); w.h.p. it is [open].
+- **S₄** (S₄ ⊳ A₄ ⊳ V₄ ⊳ 1) [checked; the general statement is a conjecture]. The sign layer has a
+  unique solution, the F₃ layer is M_s t = θ with the same matrices as for S₃ (S₄/V₄ ≅ S₃), giving
+  3^{dim ker M_s} branches, and the layer V₄ is a test. Exhaustively over s ∈ F₂^n,
+  max_s dim ker_{F₃} M_s = 1 at Δ = 4 and 5, n = 12, 15, 21, so at most 3 branches. The set of s
+  with dim ker M_s = 1 is nevertheless exponential: if s is supported on P1 ∪ P3 (the
+  position-free variables of §1.4), M_s equals M up to the sign of the rows that start with a
+  variable of P1 and of the columns of those variables, so dim ker M_s = 1; and |P1|, |P3| are
+  about n·3^{−Δ} w.h.p. (536 and 282 such s on two hosts at Δ = 4, n = 21). So Im F_H ∈ P for S₄ if
+  max_s dim ker M_s = O(1) w.h.p. [conjecture]; for every fixed solvable G and Δ ≥ 5, bounded
+  twisted kernels would put Im F_H in P [conjecture].
+- **Consequence: the solvable twin test** [paper, refereed, given the above]. On random hosts a
+  proof that membership in Im F_H is hard must fail for S₃ and D₅ (modulo §1.3), and for A₄ and S₄
+  if their kernels stay bounded. It cannot rest only on Hom(G, F_p) = 0 at a fixed p (S₃ has it
+  for every p ≠ 2), on non-commutativity, or on Z(G) = 1 (S₃ and A₄ have trivial centre). It must
+  use non-solvability, or at least the failure of every layer-by-layer elimination. On designed
+  hosts S₃ is NP-complete (§1.12): what makes the twins easy is a property of random hosts (full
+  rank, small twisted kernels).
+- **Two halves of a dichotomy.** Pseudorandomness statements (FOOL, R-AI_p for every p,
+  discrepancy) require G perfect: if Hom(G, F_p) ≠ 0, Lemma 3.2(b) gives a linear annihilator, and
+  (§3.4) R-AI_p then fails at degree 1 or 2 [paper, refereed]. Hardness of exact membership on
+  random hosts requires non-solvability only against Z_p and D_p (p an odd prime), modulo §1.3; for
+  deeper solvable groups it is conditional on the kernels above.
+
+### 1.12 Designed hosts, magnification, locality [paper, refereed in part]
+
+This subsection concerns membership in Im F_H as a lower-bound target (§1.10), for hosts that are
+designed rather than random, and for weak bounds.
+- **On designed hosts the target is NP-complete** [paper, refereed; sketch for Cook–Levin; not in
+  Lean]. Let G be non-abelian with Z(G) = 1 (A₅, S₃, A₄, S₄, …). Then 3-SAT on n variables reduces
+  by a projection to membership in Im F_{H_n}, for a 3-uniform host H_n with O(n³) constraints that
+  depends only on n (simple, not regular, not linear: no constraint repeats a variable).
+  - *pp-definitions.* The relations R_g = {(x, y, w) : xyw = g} pp-define left and right
+    multiplication by constants (∃y, w R_1(x, y, w) ∧ R_g(x′, y, w) gives x′ = gx), conjugation,
+    the centre (∩ C(g) over generators, = {e}), the constants, the inverse and the multiplication
+    graph (`TOPDOWN.md` §4; measured for A₅ in `a5-killtest/`). This uses only Z(G) = 1.
+  - *Repair.* Constants and multiplication graph give only Pol = {idempotent homomorphisms
+    G^k → G}, which are projections iff G is directly indecomposable: for S₃ × S₃,
+    ((a, b), (c, d)) ↦ (a, d) is a binary polymorphism that is not a projection [checked]. Write
+    G = K₁ × … × K_r (Krull–Remak–Schmidt); the factors are centreless, so non-abelian, and
+    K₁ = C_G(K₂ × … × K_r) is pp-definable. On K₁^k every polymorphism is an idempotent
+    homomorphism K₁^k → K₁, hence a projection, so every relation on K₁ is pp-definable. The
+    gadget is built in K₁.
+  - *Gadget.* Code a formula by the presence bits c_i of the O(n³) possible clauses. Each
+    implication "c_i = 1 ⇒ clause i is satisfied by x" is pp-defined by a gadget of size O_G(1),
+    with Boolean domain {e, a} imposed by a unary relation, and with c_i carried by a right-hand
+    side y_j ∈ {g₀, g₁}: its one-hot bits are c_i, ¬c_i or 0; the other right-hand sides are
+    constants.
+  - **Consequence: ImageMissingLowerBound ⟺ NP ⊄ P/poly.** ⇒ is `np_not_in_ppoly_image` with
+    ECinNP [Lean]. ⇐: non-uniform Cook–Levin (a projection) composed with the reduction gives
+    `ImageLowerBoundHost` for (H_n), and the Lean `hostMap` asks for neither regularity nor
+    injective scopes. So the Lean target loses nothing; the difficulty lies entirely in which hosts.
+    A disjoint union with a large random host stays complete, so "almost random" does not define
+    the target: the statement wanted is w.h.p. over the host, and no reduction of that version to
+    NP ⊄ P/poly is known. Goldmann–Russell hardness for one equation (non-solvable G) uses long
+    equations with repeated variables, simulated only with equality gadgets, so on designed hosts
+    [recalled].
+- **Magnification: Theorem M1** [paper, refereed; the technique is standard: sampling and Adleman].
+  Let H : [m] → [n]^κ be a host with ordered scopes of arity κ ≥ 3,
+  F_H(z)_j = z_{H(j,1)} ⋯ z_{H(j,κ)}. Gap_ε(H) takes y ∈ G^m (one-hot); YES if y ∈ Im F_H, NO if
+  y is at Hamming distance ≥ εm from Im F_H. IMG = {(H′, y′) : y′ ∈ Im F_{H′}}, the arity being part
+  of the input, is in NP.
+  - **Statement.** If IMG ∈ SIZE(ℓ^c), then for every host with n ≤ m, Gap_ε(H) has circuits of
+    size O((m/n + 1)·ℓ^c) with ℓ = O(t(κ log(κt) + |G|)), t = ⌈2n ln|G|/ε⌉. For n = m^δ this is
+    m^{1+δ(c−1)}·polylog m.
+  - **Corollary.** If for some γ, ε > 0 and every δ > 0 there are an arity κ(δ) and a host family
+    (non-uniform allowed) with n = m^δ and Gap_ε ∉ SIZE(m^{1+γ}), then IMG ∉ P/poly, so
+    NP ⊄ P/poly (take δ < γ/(c − 1)). IMG is a single language, so c is fixed before δ; this is why
+    the conclusion is NP ⊄ P/poly and not "NP ⊄ SIZE(n^k) for every k" as in Chen–Jin–Williams.
+  - *Proof.* Draw a multiset T of t outputs; H|_T has t outputs on ≤ κt variables. Completeness:
+    y ∈ Im gives y|_T ∈ Im F_{H|_T}. Soundness: if d(y, Im) ≥ εm, for each z,
+    Pr_T[y|_T = F(z)|_T] ≤ (1 − ε)^t ≤ |G|^{−2n}, and a union over the |G|^n values of z gives
+    ≤ |G|^{−n}. AND over R = ⌊m/n⌋ + 1 independent draws: < |G|^{−m}. A union over the ≤ |G|^m NO
+    inputs fixes (T_1, …, T_R) good for all (Adleman). The circuit is R copies of the IMG circuit,
+    H|_{T_r} wired as constants and y|_{T_r} projected from the input, and an AND of fan-in R. ∎
+  - *Variants.* Formulas (an AND of formulas, size R·L(ℓ)): Formula[m^{1+γ}] bounds give
+    NP ⊄ NC¹. TC⁰ and ACC⁰: depth + 1, no hashing. AC⁰[p] and AC⁰: vacuous, since IMG is
+    NP-complete under projections (above) and MAJ ∉ AC⁰[p].
+  - **What it is worth.** In arity 3 it is vacuous: distinct scopes give m ≤ n³, so δ ≥ 1/3, and
+    M1 only gives IMG ∉ SIZE(ℓ^{1+γ/δ}), still polynomial. It needs κ(δ) → ∞: arity κ > 2/δ, below
+    the refutation threshold n^{κ/2} [recalled]; or L three-local layers with m′ = m^{1.4} each
+    (polynomial stretch, not a constant factor 1.4), L = log_{1.4}(1/δ), κ = 3^L ≈ δ^{−3.27}. A
+    composition of product maps is a product map, with repeated variables, which M1 allows. The
+    hypothesis of M1 follows from a PRG: a Gap circuit accepts F_H(U) with probability 1 and
+    uniform y with probability ≤ |G|^{n−(1−ε)m}·2^{mH(ε)} = 2^{−Ω(m)}. For fixed δ the content is
+    Gap(m) ∉ SIZE(m^{1+γ}) ⇒ IMG(ℓ ≈ m^δ) ∉ SIZE(ℓ^{1+γ/δ}): Gap is essentially an AND of m/n
+    copies of IMG, and exponent is traded for problem size. No equivalence of the kind CHOPRS
+    prove for MCSP (magnification ⟺ no natural proofs ⟺ PRFs ⟺ learning) is known here.
+- **Locality** [paper, refereed; the conclusion is a sketch; CHOPRS read in part]. The kernel class
+  of M1 is an AND of about m^{1−δ} oracle gates of fan-in f* = Õ(m^δ): with an IMG oracle, Gap is in
+  SIZE(m^{1+o(1)}) unconditionally. A technique that stays valid with oracle gates of fan-in f*
+  cannot prove the weak bound of M1. On the techniques here:
+  - k-wise uniformity (Lemma 2.1) holds below fan-in k_H ≤ n < f*, and is blind to the twin: the
+    Z₃ image is also k_H-wise uniform and is recognised in linear size (MOD₃).
+  - Small bias (Lemma 3.2′) works up to fan-in about c·k_H/log|G| < f*; it holds for Z₃ at p = 2,
+    blind to Z_q for q ≠ p.
+  - Degree statements (AI_p, R-AI_p, Lemma 3.1) go through Razborov–Smolensky, which localises
+    (CHOPRS, Prop. 39). At large stretch, annihilators of degree about n log|G|/log(m/n) exist by
+    counting (C(m, d) > |G|^n).
+  - Discrepancy and sign-rank: CHOPRS localise Tal's arguments for formulas with XOR leaves only;
+    a general localisation (a gate of fan-in f costs ≤ f bits) is plausible but not in the source.
+  - Random restrictions trivialise Gap.
+  So none of these can give the weak bound; one would need a technique that fails against oracle
+  gates of fan-in m^δ, the open problem left by CHOPRS.
+- **A proof specific to A₅ need not be non-large** [paper, refereed; elementary]. A property useful
+  against P/poly already excludes the indicator of the Z₃ image, which is in AC⁰[3], and removing
+  all 2^{poly(N)} twin indicators changes the density by ≤ 2^{poly(N)}/2^{2^N}. Example: P_d = "no
+  non-zero function of block degree ≤ d over F₃ vanishes on g^{−1}(1)" is constructive (linear
+  algebra in poly(|G|^m)) and large (a non-zero function of block degree ≤ d is non-zero on a
+  fraction ≥ |G|^{−d}, then a union bound), false for Z₃ at p = 3 and true for A₅ at d = 2 w.h.p.
+  (Theorem 3.2″). But it also holds for the images of S₃, Z₂ and Z₅ (Hom(·, F₃) = 0, §3.2″), and the
+  S₃ image is in P w.h.p. (§1.11, modulo §1.3), so P_d is not useful. Non-largeness is cheap
+  (properties of the small class of host-image indicators); usefulness is the hard part.
+- **If F_H is a PRG** [paper, sketch, refereed; GGM and RR recalled]. Three independent hosts at
+  lengths n, 4n/3, 16n/9 compose to F∘F∘F with stretch (4/3)³ > 2 (truncate to 2n; hybrid loss a
+  factor 3). GGM over A₅^n with a balanced output predicate then gives PRFs, and with security
+  2^{n^c} (c < 1; subexponential security is needed) RR rules out P/poly-natural properties useful
+  against P/poly (`TOPDOWN.md` §5ter, "The host powers the barrier"). A GGM PRF built from F_H has
+  size N·Θ(k) with key length k ≥ N^{1/c}, so ≥ N^{1+1/c} ≥ N²: this instantiation of RR does not
+  reach bounds N^{1+γ} with γ < 1. For an arbitrary PRF with key k, counting only gives size
+  ≥ k/log k ≥ N^{1/c}/log N.
+- **Communication, discrepancy** [paper, refereed; checked]. If Hom(G, F_p) ≠ 0 and m > n, for
+  every partition [m] = A ⊔ B a protocol with log p bits accepts all of Im F_H and rejects a
+  fraction 1 − 1/p of uniform inputs (Alice sends Σ_{j∈A} λ_j φ(y_j), Lemma 3.2(b)), so some
+  rectangle has discrepancy ≥ (p − 1)/p².
+  - **(DISC₂) for every balanced partition is false for every G, A₅ included.** Take X ⊆ V, let B
+    be the outputs that meet X (completed to m/3 outputs) and A the rest. Then V(A) ⊆ V ∖ X, and
+    the rectangle π_A(Im F_H) × G^B has measure 1 under F_H(U) and ≤ |G|^{−(|A| − |V(A)|)} under
+    U. For X random of density about 0.12, |A| − |V(A)| ≥ 0.009n on every 4-regular host;
+    measured |A| − |V(A)|: 52 at Δ = 4, n = 3000; 546 at Δ = 4, n = 30 000; 714 at Δ = 5,
+    n = 3000 [checked].
+  - **(DISC₂′)** [conjecture]. W.h.p. over the host and over a uniformly random partition (A, B),
+    for all S, T: |Pr[F_H(U) ∈ S × T] − Pr[U ∈ S × T]| ≤ 2^{−cn}. It needs π_A(Im) = G^A and
+    π_B(Im) = G^B. It is false for every non-perfect twin, would give MAJ∘MAJ bounds through one
+    partition (HMPST [recalled]), and localises (CHOPRS), so it cannot feed M1.
 
 ## 2. The AC⁰ rung for inverting F_H [paper, refereed; folklore in substance]
 
@@ -855,10 +1040,11 @@ Remarks on §3.2‴ [paper, refereed].
   everything holds verbatim for Z₃/F₂, A₄/F₂ and S₃/F₃, with 1/i(G) = 1/3, 1/3, 1/2 in place of
   1/5. So degree 2, as reached here, does not separate A₅ from Z₃ at p = 2.
 - **Higher degree** (on the sketch in §3.2″) [open]. Checked here: ⊗D_{|P_j|} isolates h_T up to
-  competitors when every |P_j| ≥ 1, and the claw (d = 4) has a kernel. For A₅ the pair functions
-  independent of the shared variable form a space of dimension 59 when the shared variable is
-  first, or last, in both outputs, and 0 otherwise; for S₃, A₄ and Z₃ there are |G^{ab}| − 1 more
-  dimensions at every position [checked]. So **perfectness enters at d ≥ 4**: there, unlike
+  competitors when every |P_j| ≥ 1, and the claw (d = 4) has a kernel. The pair functions
+  independent of the shared variable form a space of dimension |G| − 1 when the shared variable is
+  first in both outputs, or last in both, and |G^{ab}| − 1 at the seven other pairs of positions:
+  59 and 0 for A₅, 5 and 1 for S₃, 9 and 1 for D₅, 11 and 2 for A₄, 23 and 1 for S₄, 2 and 2 for
+  Z₃ [checked]. So **perfectness enters at d ≥ 4**: there, unlike
   at degree ≤ 2, the answer depends on G^{ab} and not only on Hom(G, Z_p). The elementary bound
   decays like N^{−O(d)}, and "d = O(log n)" has no argument.
 - **What this is not.** Matchings and bounded interaction degree are not the dense
@@ -978,10 +1164,13 @@ unrelated to the Theorem A of `CIRCUIT-RUNGS.md` §5.5.
   AC⁰[p] with short seeds is open (`CIRCUIT-RUNGS.md` §6.4). Proved: degree 1 and the tests of
   low affine complexity (Corollary 3.2′), and degree 2 robustly on matchings and bounded
   interaction degree (§3.2‴); unbounded interaction degree is open.
-- **Calibration.** (R-AI_p) fails for Z₃ over F₃, S₃ over F₂ and A₄ over F₃, already at degree 1
-  (Lemma 3.2(b)). For Z₃ at p = 2 (non-modular, abelian) even AC⁰[2] non-invertibility is not
-  proved here: it asks for MOD₃-type hardness of a dense F₃-linear form on a k-wise uniform subspace
-  [open]. Lemma 3.2′ and its corollary do hold for Z₃ at p = 2.
+- **Calibration.** (R-AI_p) fails for Z₃ over F₃ and A₄ over F₃ already at degree 1 (Lemma 3.2(b):
+  the linear annihilator vanishes with probability 1/3 under U), and for S₃ over F₂ at degree 2. At
+  degree 1 the linear annihilator of S₃ over F₂ vanishes with probability exactly 1/2 under U, which
+  meets the threshold; the OR of two linearly independent ones has degree 2 and vanishes with
+  probability 1/4 [checked]. For Z₃ at p = 2 (non-modular, abelian) even AC⁰[2] non-invertibility is
+  not proved here: it asks for MOD₃-type hardness of a dense F₃-linear form on a k-wise uniform
+  subspace [open]. Lemma 3.2′ and its corollary do hold for Z₃ at p = 2.
 - **Calibration of Lemma 3.2′** [checked]. Its hypothesis and its degree-1 conclusions fail
   for Z₃ over F₃, S₃ over F₂ and A₄ over F₃ (Lemma 3.2(b) with m > n; in (L), φ(xyw) factorises for
   φ ∈ Hom, and for every h for Z₃ over F₃). The covering bound (ii) is false for Z₃ over F₃ (Im F_H
@@ -1303,6 +1492,14 @@ the repository.
   exact χ² by tensor contraction, explicit tests checked against exhaustive values and by
   sampling (N up to 10⁷), generic and optimised families with fresh-sample re-checks, exact
   kernels of degree-2 feature spaces, and the Z₃, S₃ and A₄ controls; n = 12 to 480.
+- **Solvable twins** (§1.11): the layer algorithm against brute force over every y ∈ G^m, with
+  the fibre sizes, for S₃ (n = 6 and 9, Δ = 4) and D₅ (n = 6, four hosts), no disagreement; the
+  S₄ layer read off the multiplication table, max_s dim ker_{F₃} M_s = 1 exhaustively over s up to
+  n = 21 (Δ = 4, 5), and s supported on P1 ∪ P3 at n = 300 and 900; the frequency of a non-trivial
+  F₂ kernel from n = 9 to 150; two conventions for S₃, same kernel dimensions.
+- **Designed hosts, claw, discrepancy** (§§1.12, 3.2‴): idempotent binary polymorphisms of S₃,
+  A₄, S₄, A₅ (projections only) and S₃ × S₃ (two others); the claw dimensions for Z₃, S₃, D₅, A₄,
+  S₄ and A₅; the counterexample to (DISC₂) at n = 3000 and 30 000.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -1386,6 +1583,18 @@ or abstracts), except where marked.
   (Barak–Brakerski–Komargodski–Kothari), with hypergraph indices (`TOPDOWN.md` §4).
 - **Barriers** (§7). HILL and GGM (one-way functions give PRFs), and Razborov–Rudich natural
   proofs.
+- **Magnification and locality** (§1.12). Chen–Jin–Williams, "Hardness magnification for all
+  sparse NP languages" (FOCS 2019): abstract, introduction, Theorem 1.1 and §1.2 [read].
+  Chen–Hirahara–Oliveira–Pich–Rajgopal–Santhanam (CHOPRS), "Beyond natural proofs: hardness
+  magnification and locality" (arXiv 1911.08297): Definition 11, Proposition 39, §5.1.2 and
+  Theorem 1 [read in part]. McKay–Murray–Williams and Oliveira–Pich–Santhanam (2019), through
+  Chen–Jin–Williams [recalled]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
+- **Equations over groups** (§§1.11–1.12). Goldmann–Russell: systems of equations are
+  NP-complete over every non-abelian group, a single equation is NP-complete over non-solvable
+  groups and in P over nilpotent ones [recalled, through the abstract of Weiß, arXiv 2002.10145].
+  Gaussian elimination over F_p is in NC² [recalled].
+- **Threshold circuits** (§1.12). Hajnal–Maass–Pudlák–Szegedy–Turán (HMPST): discrepancy gives
+  MAJ∘MAJ lower bounds [recalled].
 
 ## 7. Reading
 
@@ -1435,6 +1644,10 @@ or abstracts), except where marked.
 - **Two hosts** (§4.7, `TWO-HOST.md` §10): Δ = 6 for A₅, the configuration model, and the
   one-host statement (NC_5′).
 - **Channels** for hosts that are not ternary, such as H_ext (§4.6).
+- **Solvable twins beyond D_p** (§1.11): dim ker_{F₃} M = 1 w.h.p. (A₄); max_s dim ker_{F₃} M_s
+  = O(1) w.h.p. (S₄); bounded twisted kernels for every fixed solvable G at Δ ≥ 5.
+- **Random versus designed hosts** (§1.12): a projection reduction from 3-SAT, or NC¹-hardness, to
+  membership in Im F_H on random hosts; (DISC₂′); the weak bound of Theorem M1 for some κ(δ).
 
 ## Changelog
 
@@ -1479,3 +1692,10 @@ or abstracts), except where marked.
 - 2026-12-10: §3.2‴, numerical search for degree-2 distinguishers (two separate implementations):
   finite-size distinguishers on stuck sets, the χ² of a stuck set, decay of the bounds with n,
   nothing global for A₅; Z₃ at p = 2 behaves alike.
+- 2026-12-10: the claw dimensions of §3.2‴ corrected (|G| − 1 at aligned positions, |G^{ab}| − 1
+  at the other seven pairs); the calibration of §3.4 corrected (S₃ over F₂ fails R-AI_p at degree
+  2, not 1). New §1.11, solvable twins (membership in P for S₃ and D₅ on random hosts, layers,
+  A₄ and S₄), and §1.12, designed hosts (NP-completeness with the Krull–Remak–Schmidt repair, so
+  `ImageMissingLowerBound` ⟺ NP ⊄ P/poly), Theorem M1, locality, the twin test and largeness, the
+  composed PRG, and discrepancy ((DISC₂) false, (DISC₂′) conjectured). Status, §0, §1.10, §6, §8
+  updated.
