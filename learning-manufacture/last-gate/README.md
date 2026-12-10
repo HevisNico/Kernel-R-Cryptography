@@ -819,3 +819,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the word rung of `HOST-MAP.md` §3.3‴ in Lean (`lean/WordRung.lean`): word programs
   project into Im F_H given a ternary tree, rigidity off its region and killers, with the MOD_q
   projection and the AC⁰[p] and AC⁰ rungs.
+- 2026-12-10: `HOST-MAP.md` §3.6, the erased bit b(Y_j) (refereed): error 1/2 − o(1) at AC⁰ and
+  AC⁰[p] for every p, product tests, MAJ∘THR and THR∘MAJ, the NC¹-bit lemma and the NC¹ ceiling,
+  rank across a cut, monomials, and the hosts H′ and H″ as design constraints. In Lean: the word
+  gauge and the planted bits (`lean/WordGauge.lean`, `lean/PlantedRectangle.lean`), Lindsey's lemma
+  (`lean/Lindsey.lean`), a wire triangle (`lean/WireTriangle.lean`) and a resolution bound for the
+  erased-bit formula under expansion (`lean/BitResolution.lean`).
