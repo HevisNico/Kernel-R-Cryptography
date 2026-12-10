@@ -727,3 +727,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   of blocks, so L_sep ≥ s_sat + 1, and this is tight as a block count; Proposition 4.2 holds for
   every finite group. The odd cycle has a formula separator with at most 2N⌈log₂ N⌉ + 5N leaves,
   and every separator of it has at least N leaves.
+- 2026-12-10: KX's Theorem A′ in Lean (`PeelScale.lean`; author LK3). On 4-regular hosts with
+  injective scopes, min(L_J, L_Jc) ≥ 13 gives 51|∂J| ≤ 19n (better than 5n/13); two-sided
+  peeling past k ≥ 12 forces 51k ≤ n, so Corollary A holds on hosts with n < 612; a multiscale
+  form shows that two-sided peeling certifies only k = O(n^{0.387}), which still allows
+  k = n^{Ω(1)}.

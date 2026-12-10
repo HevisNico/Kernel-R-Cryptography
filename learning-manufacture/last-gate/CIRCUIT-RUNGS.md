@@ -11,8 +11,10 @@ expanding hosts both rungs are open beyond that depth-2 slice; three precise ope
 R5], in R5's repaired form, except KP's Theorem A, which is false (erratum, found by collaborator
 LK during the Lean formalisation and checked by referee R7). With R7's corrected bound
 |∂J| ≤ 5n/13 in its place, certificates of k-wise uniformity valid for every b stop at
-k ≤ max(11, n/39); whether they stop at k ≤ 11 (Corollary A for peeling) is open, and (K) for a
-fixed random b stays open. The deterministic core of §§1–3 is in Lean
+k ≤ max(11, n/39). Collaborator KX's sharper Theorem A′ (|∂J| ≤ 19n/51, in Lean) caps two-sided
+peeling at k ≤ max(11, n/51), proves Corollary A on hosts with n < 612, and in its multiscale form
+shows that two-sided peeling certifies only k = O(n^{0.387}); Corollary A is open beyond n < 612,
+and (K) for a fixed random b stays open. The deterministic core of §§1–3 is in Lean
 (`lean/PinnedSplit.lean`): Theorem 2.1, Corollary 2.2, Lemmas 3.1 and 3.2 with the reductions of
 Theorem 3.3, and the bounds of §1.3; circuit size and depth, and the classical bounds, are not.**
 Written up on 2026-12-10. The
@@ -96,8 +98,10 @@ circuits read the N port bits of a state.
   projections k-wise uniform for every G and b. KP's Theorem A (|∂J| ≤ n/3 when both closing
   costs are ≥ 13) is false: LK found a counterexample in the Lean formalisation, and R7 checked
   it. R7's corrected bound |∂J| ≤ 5n/13 (more precisely n/3 plus a twelfth of a count of free
-  variables) caps two-sided peeling at k ≤ max(11, n/39) on every 4-regular host; KP's
-  Corollary A (k ≤ 11) is open, and exact search finds min(d_J, d_Jc) ≤ 3 on every host tested
+  variables) caps two-sided peeling at k ≤ max(11, n/39) on every 4-regular host. KX's Theorem
+  A′ (|∂J| ≤ 19n/51, in Lean) lowers this to k ≤ max(11, n/51), proves KP's Corollary A (k ≤ 11)
+  on hosts with n < 612, and shows that two-sided peeling certifies only k = O(n^{0.387});
+  Corollary A is open beyond, and exact search finds min(d_J, d_Jc) ≤ 3 on every host tested
   (n ≤ 90).
   Every certificate valid for all b, with both sides satisfiable for all b, stops at
   k ≤ max(11, n/39) under incidence girth > 20, and w.h.p. on random hosts when |G| is even (the
@@ -809,8 +813,27 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     k ≥ 12 gives L_J, L_Jc ≥ 13, so the corrected Theorem A and the counting bound give
     2k ≤ |∂J| − n/3 ≤ τ₅/12, with τ₅ ≤ n − |∂J| ≤ 2n/3 − 2k.
     So 24k ≤ τ₅ and 26k ≤ 2n/3: two-sided peeling certifies at most k ≤ max(11, n/39) on every
-    4-regular host with injective scopes, and k ≥ 12 needs τ₅ ≥ 24k. This linear cap is all that
-    is proved; k ≤ 11 is open.
+    4-regular host with injective scopes, and k ≥ 12 needs τ₅ ≥ 24k. Theorem A′ below sharpens
+    it; k ≤ 11 is open on hosts with n ≥ 612.
+  - **Theorem A′ and the multiscale peeling bound** [paper, KX; Lean: `theoremA_prime`,
+    `multiscale_boundary_le`, `fiftyone_mul_le_of_kPeel`, `not_kPeel_twelve`,
+    `multiscale_peeling`, `kPeel_log_bound`; LK3]. Put X := |∂J| − n/3 and let τ(θ) count the
+    terminals at θ on both sides.
+    - τ(3) ≥ 4X by the bound at θ = 3. If L_S ≥ θ + ⌈θ/2⌉ − 1 on both sides, the terminals of
+      scale θ are the terminals at θ that are not terminals at ⌈θ/2⌉ (`scaleTerminals_eq_sdiff`,
+      which generalises τ(5) = τ(3) + τ₅). With Lemma 3 at θ this gives
+      τ(θ) ≥ 4X + 3τ(⌈θ/2⌉) when L_J, L_Jc ≥ 3θ − 2 (`scale_step`).
+    - Along θ_i = 2^{i+1} + 1, so that ⌈θ_i/2⌉ = θ_{i−1}: τ(θ_i) ≥ 2(3^{i+1} − 1)X, while
+      τ(θ_i) ≤ 2n/3 − X. With M_i := 2·3^{i+1} − 1, L_J, L_Jc ≥ 3·2^{i+1} + 1 give
+      3M_i|∂J| ≤ (M_i + 2)n: 15|∂J| ≤ 7n at L ≥ 7, **51|∂J| ≤ 19n at L ≥ 13** (better than
+      5n/13), 159|∂J| ≤ 55n at L ≥ 25.
+    - Peeling. Two-sided (K_peel) with k ≥ 12 forces 51k ≤ n, so k ≤ max(11, n/51), and
+      Corollary A holds on every such host with n < 612. With k ≥ 3·2^{i+1} it forces
+      3kM_i ≤ n (k = 24: n ≥ 3816), and `kPeel_log_bound` gives k·3^{⌊log₂(k/3)⌋+1} ≤ n: two-sided
+      peeling certifies only k = O(n^{log 2/log 6}) = O(n^{0.387}).
+    - This still allows k = n^{Ω(1)}, which is what Theorem 5.2 needs. The constants of Theorems
+      B and C and Corollary B′ below keep R7's values; KX's sharper constants (n/51 and 0.1325·n)
+      are not refereed.
   - *One side is not enough* [paper; R7; large-girth covers recalled]. Every finite graph has
     finite covers of arbitrarily large girth [recalled]. Lift the incidence graph of LK's host to
     one of incidence girth ≥ 26, with J lifted to its preimage. Degrees, injective scopes, closing
@@ -1575,13 +1598,14 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   cuts thanks to a degree-2 seam and arity 4. Whether such cuts can be kept on 3-uniform 4-regular
   hosts is where they meet the obstructions of 5.5.
 - **The peeling constant** (5.5): max min(d_J, d_Jc) is at most 3 on every 4-regular host tested.
-  KP's Corollary A (≤ 12 on every 4-regular host) is open after the erratum; only the peeling cap
-  k ≤ max(11, n/39) is proved. Whether min(d_J, d_Jc) is bounded at all, and whether ≤ 3 holds,
-  are open. A counterexample to Corollary A must use the stopping distance on both sides (the
+  KP's Corollary A (≤ 12 on every 4-regular host) is open after the erratum beyond n < 612; what
+  is proved is k ≤ max(11, n/51) and k = O(n^{0.387}) for two-sided peeling (Theorem A′).
+  Whether min(d_J, d_Jc) is bounded at all, and whether ≤ 3 holds, are open. A counterexample to Corollary A must use the stopping distance on both sides (the
   lifted counterexample to Theorem A has d_J ≥ 13).
 - **KP's Theorem A, corrected** (5.5): the largest |∂J| over cuts of 4-regular hosts with
-  min(L_J, L_Jc) ≥ 13 lies between n/3 + n/2919 and 5n/13; on which cuts |∂J| ≤ n/3 holds beyond
-  the scale condition of Lemma 3, and whether a finer charging improves 5n/13, are open.
+  min(L_J, L_Jc) ≥ 13 lies between n/3 + n/2919 and 19n/51 (Theorem A′); on which cuts
+  |∂J| ≤ n/3 holds beyond the scale condition of Lemma 3, and whether a finer charging improves
+  19n/51, are open.
 - **Theorem B without girth for |G| odd** (5.5): R5's bookkeeping, which gave k ≤ 11 + O_P(1) on
   random hosts, used Theorem A and is withdrawn; nothing beyond the counting bound is shown there,
   and whether Theorem B itself can fail there is open.
@@ -1632,6 +1656,13 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   R7's (`card_terminals_five`, `mem_scaleTerminals_five_iff`). Not formalised: the range k ≤ 11,
   the constants of Theorems B and C and Corollary B′, and R7's remark that one side is not enough.
   The file is in the audited build (standard axioms only).
+- **Lean, Theorem A′** (`lean/PeelScale.lean`, LK3, on top of `PeelCap.lean`). Formalised: the
+  scale decomposition `scaleTerminals_eq_sdiff` (injective scopes, L_S ≥ θ + ⌈θ/2⌉ − 1, degrees
+  ≥ 2), the step `scale_step`, Theorem A′ (`theoremA_prime`: 51|∂J| ≤ 19n), its multiscale form
+  (`multiscale_boundary_le`), and the peeling bounds `fiftyone_mul_le_of_kPeel` (51k ≤ n),
+  `not_kPeel_twelve` (Corollary A for n < 612), `multiscale_peeling` and `kPeel_log_bound`. Not
+  formalised: Corollary A for n ≥ 612, the range k ≤ 11, Theorems B and C and Corollary B′. The
+  file is in the audited build (standard axioms only).
 
 ## Credits
 
@@ -1683,6 +1714,8 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
     and the counterexample host.
   - **LK2:** the Lean formalisation of R7's corrected Theorem A and the peeling cap
     (`lean/PeelCap.lean`).
+  - **KX:** Theorem A′ and its multiscale form, from LK's Lean bounds.
+  - **LK3:** the Lean formalisation of Theorem A′ (`lean/PeelScale.lean`).
 - **Refereeing of §5.5:** R5. R5 checked every claim, re-ran most computations with independent
   code (reproducing KP's hosts by seed), and required the corrections included in §5.5:
   - Theorem B with incidence girth > 20 in place of 62 or 30; on random hosts, Lemma 4′ for |G|
@@ -1748,3 +1781,7 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   tags, §5.5, §11 and the credits updated.
 - 2026-12-10: cross-references to `FORMULA-RUNGS.md` (De Morgan formulas; FR, refereed by R8) in
   §§1.4, 3, 5.3, 5.5, 10 and 11.
+- 2026-12-10: KX's Theorem A′ in §5.5, in Lean (`lean/PeelScale.lean`, LK3): 51|∂J| ≤ 19n when
+  both closing costs are ≥ 13, two-sided peeling capped at k ≤ max(11, n/51), Corollary A on hosts
+  with n < 612, and k = O(n^{0.387}) for two-sided peeling. Header, §0, §5.5, §11 and the credits
+  updated.
