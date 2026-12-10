@@ -776,7 +776,7 @@ barriers sit on the route.
   | rung | barrier | status |
   |---|---|---|
   | S1 | none: linear algebra, provable in PV | [paper] |
-  | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed] |
+  | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed]; walk characterisation and rich fibres: [Lean] (`WalkInvariant.lean`) |
   | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1 | [paper, sketch] |
   | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |

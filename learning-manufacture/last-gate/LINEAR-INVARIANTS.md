@@ -1,6 +1,8 @@
 # Rank-r linear invariants of an instance curriculum (rung S2)
 
-**Status: [paper, refereed by a second collaborator; not in Lean].** Started on 2026-12-09. The proof
+**Status: [paper, refereed by a second collaborator]. Lemma 2, the rich-fibres remark and the
+abstract form of Step 6 are in Lean (`lean/WalkInvariant.lean`); the steps specific to C_b are
+not.** Started on 2026-12-09. The proof
 is collaborator V's. Referee R checked every step independently, required the corrections that are
 included below, and reconstructed the Fourier version of Steps 1c and 2c. This file is the rung S2
 of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
@@ -11,6 +13,7 @@ Tags, as in `TOPDOWN.md`:
 - **[paper]**: proved on paper.
 - **[checked]**: a numerical check run with the scripts of the working notes. Those scripts are not
   in the repository.
+- **[Lean]**: proved in Lean, in the module named, under the audit of `lean/Audit.lean`.
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
 - **[open]**, **[conjecture]**: not proved.
 
@@ -149,8 +152,14 @@ Fix u. Let Reach(u) ⊆ F_p^r be the least set with the following two properties
 - Let ζ ∈ Reach(u) and L ∈ C_b. If some state w with u(1_w) = ζ satisfies w ∩ L = ∅, then
   ζ + u(1_L) ∈ Reach(u).
 
-**Lemma 2 (walk characterisation)** [paper, refereed]. Some S makes I(u, S) an invariant iff
+**Lemma 2 (walk characterisation)** [paper, refereed; Lean]. Some S makes I(u, S) an invariant iff
 u(1_[N]) ∉ Reach(u). Then I(u, Reach(u)) is the least such invariant.
+
+Lean: `WalkInvariant.exists_invariant_preimage_iff`, `invariant_preimage_reach_iff` and
+`reach_subset_of_invariant`, for any feature map f : Finset α → β in place of w ↦ u(1_w). The walk
+closure `Reach c f` steps from f(w) to f(w ∪ L) for any state w of the current fibre with L disjoint
+from w; for linear f this is the step ζ → ζ + u(1_L) above. `exists_invariant_saturated_iff` states
+the same for invariants that are unions of fibres of f.
 
 *Proof.*
 - (⇒) Let I(u, S) be an invariant. Then 0 = u(1_∅) ∈ S. Suppose ζ ∈ S and w with u(1_w) = ζ avoids
@@ -173,6 +182,11 @@ fibre.
 - So an invariant exists iff u(1_[N]) ∉ span{u(1_L)}. That is rung S1.
 - W's "rich fibres" remark is the same statement: if every step is realisable in its fibre, the
   least u-measurable invariant is u⁻¹(span{u(1_L)}).
+- Lean: `WalkInvariant.reach_eq_span_zmod` (over ZMod n with every step realisable, Reach(u) is
+  the span of the u(1_L)), `exists_invariant_preimage_iff_zmod`, and `not_invariant_preimage_zmod`
+  (over ZMod p with solvable cover equations, no I(u, S) is an invariant, whatever S). Over GF(p^k)
+  with k > 1 the additive monoid is only the F_p-span, so the general-field form
+  `not_invariant_preimage_of_coverEq` keeps that inclusion as a hypothesis.
 
 So everything S2 adds to S1 comes from the guard (§6).
 
@@ -439,6 +453,12 @@ lived steps, each allowed with the current state as witness. So u(1_a) ∈ Reach
   - So ζ_t ∈ Reach(u).
 - **The witnesses are not lived.** In general w is not lived. Lemma 2 allows this (teleportation).
 
+Lean, abstract form of Step 6: `WalkInvariant.univ_mem_reach_frozen_zmod` and
+`not_invariant_preimage_frozen_zmod`. Hypotheses: a packing union a ⊇ Z (Phase 1), every step from a
+reached feature realisable by a state containing Z (`RealisableFrozen`, the form of (R) used here),
+and cover equations of [N] ∖ a over ZMod p by lessons inside [N] ∖ a (the form of (Φ) used here).
+That Steps 1–5 supply these hypotheses for C_b is not formalised.
+
 So u(1_[N]) ∈ Reach(u), and by Lemma 2 no S makes I(u, S) an invariant. With Step 1a this proves
 the lower bound of Theorem 1, and with Steps 1b and 1c the two versions of Theorem 2. ∎
 
@@ -694,8 +714,11 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   [conjecture, V]: r·log p ≤ c·s suffices.
 - **Hom(G, F_p) ≠ 0 with a solvable abelianisation** (for example S₃ over F₂). It is not covered.
 - **Beyond S2.** S3, and nonlinear sketches for S₃.
-- **Lean.** None of this is in Lean. A formalisation needs C_b, Lemma 2, the closure and Lemma 5.
-  Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`.
+- **Lean.** In `lean/WalkInvariant.lean`: Lemma 2, the rich-fibres remark of §2 and the abstract
+  form of Step 6. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
+  (`WalkInvariant.image_arrowA_subset_reach`). Still missing: C_b itself, Lemma 1, the closure
+  (Step 1), realisability (Step 2), Lemmas 4 and 5, and the derivation from them, for every u of
+  rank r ≤ s/Δ, of the hypotheses of `not_invariant_preimage_frozen_zmod`.
 
 ## Credits
 
@@ -707,8 +730,11 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   - the written Fourier version;
   - the removal of an obsolete draft of the integrality step.
 - **W:** the rich-fibres remark of §2 and the barrier remark of §8.
+- **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`.
 
 ## Changelog
 
+- 2026-12-10: Lemma 2, the rich-fibres remark and the abstract form of Step 6 proved in Lean
+  (`lean/WalkInvariant.lean`, audited); status lines updated.
 - 2026-12-09: first version. Theorems 1 and 2, Propositions 3 and 6, the full proof, and a summary
   of V's and R's checks.
