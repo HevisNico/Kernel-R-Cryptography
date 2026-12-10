@@ -808,3 +808,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   a witness in a proper subgroup in P, the unique planted witness, rare quasi-collisions, and a
   membership oracle that inverts F_H with O(n) queries, so inversion with success 1 − 2n·e^{−c₂n/2},
   or one-bit prediction with error e^{−√n}, is a sufficient target for NP ⊄ P/poly.
+- 2026-12-10: word programs in the image of the host map (`HOST-MAP.md` §3.3‴; refereed): rigidity
+  off closed sublinear regions, word gadgets on tree balls and a killer gadget; MOD_q projects into
+  Im F_H for every G that is not a p-group, and the word problem of A₅ projects, so Im F_H is
+  NC¹-hard under projections and Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰. Second refereeing of Proposition
+  3.2‴C_q: proved.

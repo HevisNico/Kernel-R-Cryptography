@@ -17,20 +17,22 @@ items of §§1.11–1.12 are tagged in place. The slice degree bound of §3.3′
 degree ≥ ⌊k_H/2⌋ + 1 for the indicator of Im F_H at every p, the density bound, and the reduction of
 AC⁰[p] to the threshold statement (THR)) is [paper, refereed]. So are the circuit bounds of §3.3″
 (Im F_H ∉ AC⁰[p] and AC⁰[p] non-invertibility for A₅ at every p, by coset projection, and the Z_q
-twins at p ≠ q), degree 2 with unbounded interaction degree (Proposition 3.2‴D: FOOL_p(2) whenever
-Hom(G, Z_p) = 0), and §1.13 (kernels over every F_q, membership in proper subgroups in P, the unique
-planted witness, rare quasi-collisions, and the search-to-decision and one-bit reductions); the
-parts completed in the refereeing are marked there as not re-refereed. Exact injectivity of every
-proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2, (R-AI_p) beyond
-degree 2, (THR), and every bound beyond AC⁰[p] are open. The elementary part of §§1.1–1.4 and Lemma
-3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of §1.10 (`lean/ImageBridge.lean`)
-and the local and combinatorial steps of §§3.2′–3.2‴ with the consequences of the bias bound
-(`lean/AffineLocal.lean`, `lean/AffineSelect.lean`, `lean/AffineCover.lean`,
-`lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`), and so is the layer
-linearisation of §1.11 for dihedral groups (`lean/DihedralTwin.lean`), and so are the algebraic core
-of §3.3′ (`lean/SliceDegree.lean`) and the linear core of §3.3″ (`lean/ImageRung.lean`); list in §5;
-the rest is on paper. Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found
-false (erratum there).** Written up on 2026-12-10.
+twins at p ≠ q) and of §3.3‴ (MOD_q and the word problem of A₅ project into Im F_H, so Im F_H is
+NC¹-hard under projections), degree 2 with unbounded interaction degree (Proposition 3.2‴D:
+FOOL_p(2) whenever Hom(G, Z_p) = 0), and §1.13 (kernels over every F_q, membership in proper
+subgroups in P, the unique planted witness, rare quasi-collisions, and the search-to-decision and
+one-bit reductions); the parts completed in the refereeing are marked there as not re-refereed.
+Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond
+degree 2, (R-AI_p) beyond degree 2, (THR), and every unconditional bound beyond AC⁰[p] are open. The
+elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image
+bridge of §1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′–3.2‴ with
+the consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
+`lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
+`lean/BergeLocal.lean`), and so is the layer linearisation of §1.11 for dihedral groups
+(`lean/DihedralTwin.lean`), and so are the algebraic core of §3.3′ (`lean/SliceDegree.lean`) and the
+linear core of §3.3″ (`lean/ImageRung.lean`); list in §5; the rest is on paper. Nothing here uses
+Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).** Written up on
+2026-12-10.
 Every claim was checked step by step, with independent code for every computation reported here,
 and the corrections that the refereeing required are included below; where the original and the
 refereed versions differ, the refereed version is given, and the repair is said. This file sits
@@ -142,7 +144,11 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   with probability ≤ max(e^{−c₂n/3}, S·exp(−n^{0.0967/(ℓ+4) − o(1)})), through a gauge in which z
   stays uniform and only the root output sees Σx. The Z_q twins are hard at every p ≠ q (Z₃ at p = 2
   included), and so are S₃, D₅ and A₄ at every p, although their membership is in P: nothing here is
-  specific to A₅. Neither (R-AI_p) nor (THR) is used.
+  specific to A₅. Neither (R-AI_p) nor (THR) is used. A second route (§3.3‴) proves rigidity off a
+  closed sublinear region (where y = e, every solution is constant in Ω₃) and places word programs
+  on a tree ball with a killer gadget: the word problem of A₅ projects into Im F_H, so Im F_H is
+  NC¹-hard under projections, and polynomial-size ACC⁰ circuits for it w.h.p. would give NC¹ ⊆ ACC⁰
+  non-uniformly.
 - **Solvable twins (§1.11)** [paper, refereed; checked]. For S₃ and D₅, membership in Im F_H is a
   linear system over F₂ (the signs) followed by a twisted linear system over F₃ or F₅; on random
   hosts the first has at most one solution, so Im F_H ∈ P w.h.p.; so is A₄ (§1.13). S₄ is in P if
@@ -439,7 +445,8 @@ with 2π₂ + 3π₃ = 3δ.
   second entry into ¬NativeInPpoly, parallel to MissingLowerBound. Membership in Im F_H is in NP
   (the witness is z), so a lower bound for it would prove NP ⊄ P/poly directly; the bridge places
   that target inside the spine, and carries lower bounds against restricted classes to the native
-  function. No lower bound for membership in Im F_H against a strong class is known. On designed
+  function. On random hosts membership is AC⁰[p]-hard for A₅ at every p and NC¹-hard under
+  projections (§§3.3″–3.3‴); no unconditional bound against a stronger class is known. On designed
   hosts membership is NP-complete, so `ImageMissingLowerBound` is equivalent to NP ⊄ P/poly; on
   random hosts the solvable twins S₃ and D₅ are in P (§§1.11–1.12).
 
@@ -1632,6 +1639,112 @@ K = ⟨g⟩. W.h.p. on random hosts:
   Lemma 3.3″a by exact rank over F₃, F₇, F₁₁, F₁₃ and GF(4). The constrained maximum of Ψ and the
   family N(K) in 12 cases.
 
+### 3.3‴ Word programs in Im F_H: rigidity off a closed region [paper, refereed; checked]
+
+A second route to the membership bound of §3.3″, with no condition (N), and for A₅ a stronger
+conclusion: the word problem of A₅ projects into Im F_H, so Im F_H is NC¹-hard under projections. It
+works with the solution set F_H⁻¹(e) and a sublinear region where y is planted, instead of cosets of
+the twin code.
+
+**Theorem 3.3‴ (projection of word programs)** [paper, refereed; modulo the convergence of the
+configuration model to simple hosts and the type bounds of Csiszár–Körner]. Let G be finite,
+0 < ε < 1/2 and R = ⌊(1/2 − ε)·log₆ n⌋. With probability 1 − o(1) over random 3-uniform 4-regular
+hosts, simultaneously for every word program P over G of length L ≤ 2^{R−1} = n^{0.193 − O(ε)},
+there is an assignment y^P : {0,1}^L → G^m, each output depending on at most one bit, with
+y^P(x) ∈ Im F_H iff P(x) = e. Its one-hot encoding is a projection, computed in time poly(n) from H.
+- **Closed regions.** A set U of constraints is closed if every vertex of vars(U) has 1 or 4 of its
+  constraints in U. Put H′ = H ∖ U and V′ the vertices not interior to U.
+- **Theorem R (uniform rigidity).** W.h.p., for every closed U with |U| ≤ n^{1−ε}, every z ∈ G^{V′}
+  with F_{H′}(z) = e is constant, with value in Ω₃ = {g : g³ = e}. With U = ∅: F_H⁻¹(e) is the
+  constants of Ω₃, 21 points for A₅. Proof: an entropy lemma (log |Ω_N| ≤ 2m′H(ν), with equality
+  only for constant z) gives a first moment over the closed U and the fillings of their slots, with
+  η_s = 3[s ln m + |G| ln((n+1)²(3m+1)) + 2 ln n]/(n − 3s) for s ≤ n^{1−ε} and failure ≤ 2n^{−1−ε};
+  so a solution deviates from its mode g* on O(n^{1−ε} log n) vertices, some constraint has its
+  three vertices at g* (so g*³ = e), and the deviations form a stopping set, empty by expansion
+  (X(1/4, ε₀)). The transfer to simple hosts costs a factor e³.
+- **Planted rigidity (Corollary R′).** For z* uniform and independent of H,
+  F_H⁻¹(F_H(z*)) = {z*·s : s ∈ Z(G) ∩ Ω₃} w.h.p., so {z*} for A₅: the same conclusion as §1.13, by a
+  different proof.
+- **Tree balls.** The constraints of depth ≤ R − 1 around a vertex v₀ form a closed hypertree B with
+  |B| = 4(6^R − 1)/5 ≤ n^{1/2}, with failure ≤ 12·6^{2R}/n (Lemma T). With the leaves fixed, each
+  daughter constraint of an internal vertex proposes its value by the solved equation; a solution
+  exists iff the proposals agree at every internal vertex, and it is unique (Lemma P).
+- **Word gadgets.** A word U is placed at u by putting y_c = e on its three daughters and splitting
+  U⁻¹ = P·Q between their two lower vertices, recursively; a letter is placed directly. Every
+  daughter of u proposes U(x), and the three proposals agree identically, since they are disjoint
+  copies of the same computation (Lemma W). Each letter is copied 3^{⌈log₂ L⌉} ≈ L^{1.585} times.
+- **The killer.** At a vertex u of depth R − 1 that occurs in two distinct positions among its
+  daughters, put y = h on its four constraints: this is F_H(h·δ_u), so it is transparent when the
+  leaves are e, and when the leaves are g ∈ Ω₃ the proposals at u are hg, g⁻¹hg⁻¹ and gh, which
+  differ iff h ∉ C(g). One killer per non-central g ∈ Ω₃ suffices; for A₅, one h of order 2 or 5
+  kills all 20 non-trivial g.
+- **Assembly.** y = e outside B; P at the root, split between two children; killers in another
+  subtree. If F_H(z) = y^P(x), Theorem R makes z constant g ∈ Ω₃ off B, the killers force g central,
+  a central twist reduces to g = e, and the root agreement reads P(x) = e. The ball and the killers
+  depend only on H, so one event covers every P.
+
+**Corollaries** [paper, refereed].
+- **MOD_q.** For a of order q, P = a^{x₁}⋯a^{x_L} projects MOD_q. So Im F_H ∉ AC⁰[p] whenever G is
+  not a p-group, with size exp(Ω(L^{1/(2h)})) = exp(n^{Ω(1/h)}) at depth h: for A₅ at every p, and
+  for S₃ and D₅ (Razborov–Smolensky). If |G| is even, parity projects and gives the AC⁰ bound.
+- **NC¹.** The one-hot inputs of the word problem of A₅ of length 2^{R−1} project monotonely
+  ([y_c = g] is [g_i = g] or [g_i = g⁻¹]). With Barrington's theorem, Im F_H is NC¹-hard under
+  non-uniform projections, and if Im F_{H_n} had polynomial-size ACC⁰ circuits w.h.p., then
+  NC¹ ⊆ ACC⁰ non-uniformly. Only this corollary uses non-solvability.
+- **The native slice.** Through the bridge of §1.10, the native slice of A₅ inherits both.
+- **The Z_q twins.** For G = Z_q, Theorem R gives full rank of M over F₂ and F₅ and a kernel of
+  dimension 1 over F₃ (a second proof of §1.13). Linear self-reducibility then turns an average-case
+  AC⁰[2] inverter for the Z₃ twin into a membership circuit, with an OR of ⌈n ln 3/δ⌉ shifted
+  copies, so Z₃ is AC⁰[2]-hard to invert on average (as in Theorem 3.3″A(c)).
+- **Calibration.** Z₃: only MOD₃ projects (q | |G| is needed), and Im F_H ∈ AC⁰[3]; Z₆: MOD₂ and
+  MOD₃ project, so Im F_H ∉ AC⁰[p] for every prime p, yet Im F_H ∈ AC⁰[6]. So the bound cannot reach
+  ACC⁰ from the group structure alone; for A₅ the ACC⁰ question is NC¹ ⊄ ACC⁰.
+
+**The cut design and its limits** [paper, refereed].
+- **Proposition C.** For K = ⟨a⟩ of order q, put y_c = a^{(−1)^i x_s} on the 3^i constraints reached
+  from c₀ by the branch s ∈ {1, 2}^i: with L = 2^R − 1 bits, y ∈ Im F_H iff q divides Σx_s. This is
+  Construction 3.3″b and `TernaryTree` of `lean/ImageRung.lean`. In this slice version a killer is
+  F_H(a^j·δ_u), an explicit shift w = j·δ_u, so the projection has the form ι(v(x) + Mw) of the Lean
+  statement without the hypothesis (Rig), given Theorem R.
+- **Proposition O.** In the F_q-linear model on a tree ball with zero leaves, L representatives of
+  e_{c₀} with disjoint supports satisfy L ≤ 2(2^R − 1): the cut design is optimal up to a factor 2
+  in that class. Larger families (regions with cycles up to n^{1−ε}, other classes) are open. The
+  only linear obstruction is the weight of dual words, at least k_H + 1 ≥ n/3600: expansion works
+  for these constructions, not against them.
+- **Proposition N (what a projection must look like).** On a host with the expansion X(1/8, ε₀), if
+  a projection π has MOD_q(x) = [π(x) ∈ Im F_H] and solutions for inputs at distance 2 can be chosen
+  to differ on at most ε₀n/4 vertices, then the constraint sets S_i read by distinct bits are at
+  distance ≤ 4w − 1, w = max |S_i|, and L ≤ max(q, |G|·w·9^{4w}) (the distance statement needs
+  L ≥ q + 1). So bounded fan-out (chains) is impossible and w = Ω(log L); the construction has
+  fan-out L^{1.585}. This is the precise form of the obstruction of `CIRCUIT-RUNGS.md` §§4.1–4.3 for
+  Im F_H: the consistency checks are not made to vanish, they hold identically on disjoint copies.
+
+**Repairs in refereeing.** In Theorem R the union bound ran over s ≤ n, where n − 3s ≤ 0 for
+s ≥ n/3, with an η_s that is correct only for n ≳ 4^{|G|}, and the transfer to simple hosts was not
+written: the sum is over s ≤ n^{1−ε}, η_s is the explicit value above, closedness is defined on
+slots in the configuration model, and the transfer divides by Pr[simple] → e^{−3}. Proposition N
+needs L ≥ q + 1 for its distance statement. Two numerical descriptions of small hosts were wrong
+(kernels of dimensions (1, 1, 1) over F₂, F₃, F₅ at n = 9 and 15, and non-constant abelian twists at
+small n); neither touches the asymptotic statement.
+
+**What this is not.** Worst-case membership only: the accepted y^P(x) are images of z equal to e off
+a ball, a negligible part of F_H(U), so nothing transfers to average-case inversion (that is R2 of
+§3.3″). The projection depends on H (non-uniform, computable in polynomial time). The
+fixed-curriculum rung (Sep)/(Inv) at a random b is untouched. Nothing about P/poly or TC⁰; ACC⁰ only
+conditionally. Whether a solvable G can give NC¹-hardness is open.
+
+[checked] The killer criterion and its transparency for A₅, S₃, D₅, Z₃, Z₆ and A₄ (all g ∈ Ω₃, all
+h, 27 position patterns, 6 orders: for A₅ the 39 elements of order 2 or 5 kill every non-constant
+pattern); Lemma P against an exact CSP solver (S₃ and A₅, R = 2, 3); word gadgets with killers
+(R = 3, 4, up to 19,200 killer tests); the MOD₂, MOD₃, MOD₅ cuts (R = 3, all inputs; R = 4, 300
+inputs); end to end on the whole host for S₃ and D₅ at n = 3000, 6000 and 12,000 (R up to 4, words
+up to L = 8, cuts up to L = 15), with ker_{F₂}(M_O|V′) = 0; Theorem R for A₅ by exact enumeration
+(U = ∅ and balls of radius 1, n = 9–51, and n = 60 for U = ∅), always the predicted abelian twists,
+except one host at n = 9 in the regime Δ = 3, and only the 21 constants at n ≥ 33; the entropy lemma
+(equality only for constant z); good candidates 0.86–0.88 (8/9 expected); Barrington programs of
+depth 2 and length 16 in a planted ball at n = 16,002. End to end for A₅ on a whole host is not
+checked numerically (exhaustive search at n = 72 did not finish).
+
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
@@ -2001,6 +2114,10 @@ the repository.
 - **Coset projections** (§3.3″): Construction 3.3″b and the projection of MOD_q for Z_q (n ≤ 1200),
   the gauge for A₅ and S₃ (n up to 15,000), S₃ end to end, Lemma 3.3″a by exact rank, the
   constrained maximum of Ψ, the constants.
+- **Word programs** (§3.3‴): the killer criterion for six groups, Lemma P against an exact CSP
+  solver, word gadgets, the MOD₂, MOD₃, MOD₅ cuts, end to end on whole hosts for S₃ and D₅ up to
+  n = 12,000, Theorem R for A₅ by exact enumeration up to n = 60, Barrington programs in a planted
+  ball; A₅ end to end on a whole host not done.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -2050,7 +2167,8 @@ entries in `RESULTS.md`).
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
   Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13, Proposition
-  3.2‴D, the random-host parts of §3.3″ and R2, and the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
+  3.2‴D, the random-host parts of §3.3″ and R2, §3.3‴, and the step from Hom(G, F_p) ≠ 0 to p |
+  |G^{ab}|.
 
 ## 6. Literature
 
@@ -2134,6 +2252,14 @@ or abstracts), except where marked.
   algebraic attacks [recalled, abstract]. Neighbouring work on non-abelian and planted CSPs:
   Gao–Morrison (arXiv 2512.13819) and Abbe–Edwards (arXiv 1504.08316) [recalled]; LDPC weight
   enumerators and stopping sets (Gallager; Rathi) [recalled].
+- **Word programs** (§3.3‴). Barrington's theorem and the NC¹-completeness of the A₅ word problem
+  under projections (Barrington 1989; Barrington–Immerman–Straubing for uniformity); the method of
+  types (Csiszár–Körner); stopping sets and unique-neighbour expansion; Pr[simple] → e^{−3} for the
+  configuration model (Cooper–Frieze–Molloy–Reed) [recalled]. No source was found that projects
+  MOD_q or a word problem into the image of a random local function on an expander, or that states
+  uniform rigidity of F_H⁻¹(e) for non-abelian G; Goldmann–Russell (equations over non-abelian
+  groups are NP-complete) and the hardness of MCSP for AC⁰[p] (Golovnev et al., ICALP 2019) are
+  neighbours [recalled].
 - **Degree 2** (§3.2‴D). The structure-versus-randomness dichotomy for quadratic forms, as in
   Bogdanov–Viola, "Pseudorandom bits for polynomials" [recalled], with the cut rank spread over
   independent constraints in place of the rank; the light/heavy split of Mossel–Shpilka–Trevisan and
@@ -2153,7 +2279,10 @@ or abstracts), except where marked.
   MOD_q is planted on a tree and projected coset by coset, and (R-AI_p) is not needed. Nothing in
   this is specific to A₅: S₃, D₅ and A₄ are covered, and their membership is in P. The
   pseudorandomness side is proved up to degree 2 (§§3.2′–3.2‴); (R-AI_p) beyond degree 2 and (AI_p)
-  at degree ≥ 3 are open.
+  at degree ≥ 3 are open. For membership, §3.3‴ goes one step further: the word problem of A₅
+  projects, so Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰; this uses non-solvability, and calibration (Z₆:
+  Im F_H ∈ AC⁰[6] although no AC⁰[p] contains it) shows that the group structure alone cannot reach
+  ACC⁰.
 - **Toward P/poly** (§1.13). Membership with a witness in a proper subgroup is in P, so a P/poly
   bound must be about outputs whose witnesses generate A₅. A membership oracle inverts F_H with O(n)
   queries, and so does a one-bit predictor with small constant error; so inversion with success
@@ -2170,10 +2299,10 @@ or abstracts), except where marked.
   which is fine at AC⁰, where there are no PRFs.
 - **What this is not.** AC⁰ and AC⁰[p] are weak classes, for which exponential lower bounds for
   explicit functions are classical, and the AC⁰ rung for inverting F_H is folklore in substance.
-  Nothing here is a lower bound against a strong class, nothing here proves NP ⊄ P/poly, and none
-  of this bears on P versus NP directly. Nothing here establishes that F_H, or any variant, is
-  injective or one-way. The doubled-host rung does not address (K) of `CIRCUIT-RUNGS.md` §5.4, and
-  it holds for abelian groups too.
+  Nothing here is an unconditional lower bound against a strong class (NC¹-hardness is a reduction),
+  nothing here proves NP ⊄ P/poly, and none of this bears on P versus NP directly. Nothing here
+  establishes that F_H, or any variant, is injective or one-way. The doubled-host rung does not
+  address (K) of `CIRCUIT-RUNGS.md` §5.4, and it holds for abelian groups too.
 
 ## 8. Open
 
@@ -2195,6 +2324,9 @@ or abstracts), except where marked.
 - **Beyond §3.3″**: average-case membership against ½F_H(U) + ½U; the identification of the
   constrained supremum with the family N(K), which would give c ≈ 0.045; the hypothesis on Z(G) in
   R2; Δ = 3; effective constants.
+- **Beyond §3.3‴**: word programs longer than n^{0.193} (regions with cycles, other classes of
+  representatives); Δ = 3, where the entropy lemma gives exponent 0; Δ ≥ 5 (sketched); whether a
+  solvable G can give NC¹-hardness; A₅ end to end on a whole host numerically.
 - **At P/poly** (§1.13): the complexity of Im F_H ∖ E_H; inversion with success 1 − 2n·e^{−c₂n/2},
   or one-bit prediction with error e^{−√n}, against polynomial-size circuits; a depth-preserving
   search-to-decision reduction; a predictor with error 1/2 − γ that still inverts; the converse
@@ -2207,8 +2339,9 @@ or abstracts), except where marked.
 - **Channels** for hosts that are not ternary, such as H_ext (§4.6).
 - **Solvable twins beyond D_p** (§1.11): max_s dim ker_{F₃} M_s = O(1) w.h.p. (S₄); bounded twisted
   kernels for every fixed solvable G at Δ ≥ 5.
-- **Random versus designed hosts** (§1.12): a projection reduction from 3-SAT, or NC¹-hardness, to
-  membership in Im F_H on random hosts; (DISC₂′); the weak bound of Theorem M1 for some κ(δ).
+- **Random versus designed hosts** (§1.12): a projection reduction from 3-SAT to membership in
+  Im F_H on random hosts (NC¹-hardness is proved, §3.3‴); (DISC₂′); the weak bound of Theorem M1 for
+  some κ(δ).
 
 ## Changelog
 
@@ -2280,3 +2413,8 @@ or abstracts), except where marked.
 - 2026-12-10: second refereeing of Proposition 3.2‴C_q (§3.2‴D): proved, with five imprecisions
   repaired that change neither the statement nor the constants; the remark on degeneracy with one
   competitor corrected (probability 1/3, the bound). Status, tags, §3.2‴ and §8 updated.
+- 2026-12-10: §3.3‴, word programs in Im F_H (refereed): uniform rigidity off closed sublinear
+  regions (Theorem R), planted rigidity, tree balls, word gadgets and the killer; MOD_q projects for
+  every G that is not a p-group, and the word problem of A₅ projects, so Im F_H is NC¹-hard under
+  projections; Propositions C, O and N (the cut design, its optimality in a narrow class, and the
+  form any projection must take). Status, §0, §1.10, §§5–8 updated.

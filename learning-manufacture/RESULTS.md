@@ -957,7 +957,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - The Cook–Levin step.
 - Wiring the rungs and the universal branch (with a size bound) into the spine, a later phase.
 
-## The host map F_H: never injective when 3 | |G|; inverting it is AC⁰-hard (folklore in substance) and AC⁰[p]-hard for A₅ at every p (own entry below); a doubled host with Θ(n)-uniform cuts that is not the rung of CIRCUIT-RUNGS §10 (paper, refereed; `last-gate/HOST-MAP.md`)
+## The host map F_H: never injective when 3 | |G|; inverting it is AC⁰-hard (folklore in substance) and AC⁰[p]-hard for A₅ at every p, membership is NC¹-hard under projections (own entries below); a doubled host with Θ(n)-uniform cuts that is not the rung of CIRCUIT-RUNGS §10 (paper, refereed; `last-gate/HOST-MAP.md`)
 
 **Claim.** Results on the host map F_H : G^n → G^m, z ↦ (z_a z_b z_c)_j, whose image is the set of satisfiable right-hand sides b of the instance curriculum C_b, in their refereed form. The elementary part is in Lean (next entry).
 - **F_H is never injective when 3 | |G|.** For t of order 3 and z ∈ C_G(t)^n, F_H(z·t) = F_H(z) on every host (the Z₃-twist). The earlier working hypothesis "F_H is probably injective when m ≥ n" is false, for every Δ. The host-independent twists are exactly x ↦ x·s with s central and s³ = e. Abelian twists inside a subgroup F_p^r exist iff ker_{F_p} M ≠ 0 (M the incidence matrix); over F₂ there is none w.h.p. (added at refereeing).
@@ -1323,6 +1323,24 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 **Proved in Lean** (previous entry, `lean/ImageRung.lean`): the linear core, the first-moment choice of the shift, the literal projection and the rungs under `SmolenskyBound` and `HastadBound`, with the tree construction; the host properties and R2 are on paper.
 
 **Scope.** Neither (R-AI_p) nor the threshold statement (THR) is used. Nothing here is specific to A₅: the twins S₃, D₅ and A₄ are covered at every p, and the argument fails only for Z_p at p, where membership is in AC⁰[p]. No AC⁰[p] bound for inverting Goldreich-type local functions was found in the literature; the gauge is Kilian's randomisation in substance. The constants are asymptotic (empty below n ≈ 10⁸–10¹⁰), and AC⁰[p] is a weak class.
+
+## Word programs in Im F_H: MOD_q and the word problem of A₅ project, so membership is NC¹-hard under projections (paper, refereed: `last-gate/HOST-MAP.md` §3.3‴; checked)
+
+**Claim (Theorem 3.3‴).** Let G be finite, 0 < ε < 1/2 and R = ⌊(1/2 − ε)·log₆ n⌋. W.h.p. over random 3-uniform 4-regular hosts, simultaneously for every word program P over G of length L ≤ 2^{R−1} = n^{0.193 − O(ε)}, there is an assignment y^P : {0,1}^L → G^m, each output depending on at most one bit, with y^P(x) ∈ Im F_H iff P(x) = e; its one-hot encoding is a projection, computed in polynomial time from H.
+- **MOD_q.** Im F_H ∉ AC⁰[p] whenever G is not a p-group (size exp(n^{Ω(1/h)}) at depth h): for A₅ at every p, by a second route that needs no condition on normalisers.
+- **NC¹.** The word problem of A₅ projects monotonely, so Im F_H is NC¹-hard under non-uniform projections (Barrington), and polynomial-size ACC⁰ circuits for Im F_{H_n} w.h.p. would give NC¹ ⊆ ACC⁰ non-uniformly.
+
+**How.**
+- **Theorem R (uniform rigidity).** W.h.p., for every closed set U of at most n^{1−ε} constraints (each of its vertices has 1 or 4 constraints in U), every solution of F_{H∖U}(z) = e is constant, with value in Ω₃ = {g : g³ = e}; with U = ∅, F_H⁻¹(e) is the 21 constants of Ω₃ for A₅. By an entropy first moment over closed regions (log |Ω_N| ≤ 2m′H(ν)), a mode argument and expansion. The planted solution is rigid too: F_H⁻¹(F_H(z*)) = {z*} for A₅.
+- **Tree balls and gadgets.** On a tree ball of depth R − 1 (closed, |B| ≤ n^{1/2}), the solution is propagated from the leaves; words are split recursively between the two lower vertices of each daughter, so the three daughters propose the same value from disjoint copies and the consistency checks hold identically.
+- **The killer.** y = h on the four constraints of a vertex seen at two positions is F_H(h·δ_u): transparent when the leaves are e, inconsistent when they are g with h ∉ C(g). For A₅ one h of order 2 or 5 kills every non-trivial g ∈ Ω₃.
+- **Limits.** The cut design (Proposition C, the `TernaryTree` of `lean/ImageRung.lean`) is optimal up to a factor 2 among disjoint representatives on a tree ball (Proposition O). Any projection of MOD_q with local solutions must read each bit in Ω(log L) constraints at mutual distance ≤ 4w − 1 (Proposition N): bounded fan-out is impossible, which is the exact form, for Im F_H, of the obstruction of `last-gate/CIRCUIT-RUNGS.md` §§4.1–4.3.
+
+**Proved on paper** (refereed), modulo the convergence of the configuration model to simple hosts, the type bounds, Razborov–Smolensky and Barrington. Repairs: the union bound of Theorem R runs over closed regions of size ≤ n^{1−ε}, with an explicit η_s and the transfer to simple hosts written (factor e³); Proposition N needs L ≥ q + 1 for its distance statement.
+
+**Checks.** The killer criterion for six groups; propagation against an exact CSP solver; word gadgets and the MOD₂, MOD₃, MOD₅ cuts; end to end on whole hosts for S₃ and D₅ up to n = 12,000; Theorem R for A₅ by exact enumeration up to n = 60; Barrington programs of depth 2 in a planted ball. A₅ end to end on a whole host is not checked numerically.
+
+**Scope.** Worst-case membership only: nothing transfers to average-case inversion (§3.3″ does that at AC⁰[p]). Non-uniform (the projection depends on H). Nothing about TC⁰ or P/poly; ACC⁰ only conditionally, and calibration (Z₆: Im F_H ∈ AC⁰[6], although no AC⁰[p] contains it) shows that the group structure alone cannot reach ACC⁰. Only the NC¹ corollary uses non-solvability; whether a solvable G can give NC¹-hardness is open. Not in Lean.
 
 ## Degree 2 with unbounded interaction degree: F_H(U) fools every degree-2 test when Hom(G, Z_p) = 0 (paper, refereed: `last-gate/HOST-MAP.md` §3.2‴D; checked)
 

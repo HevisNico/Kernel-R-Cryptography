@@ -321,7 +321,7 @@ constraints, injective scopes W(j, r).
     3 | |G| (the Z₃-twist), so never for A₅. Inverting it is hard for AC⁰ for every G, which is
     folklore in substance (Applebaum's Proposition 4.10 for latin predicates); at AC⁰[p] it is hard
     for A₅ at every p by coset projection (`HOST-MAP.md` §3.3″), with nothing specific to A₅ (S₃, D₅
-    and A₄ alike).
+    and A₄ alike); membership is NC¹-hard under projections (`HOST-MAP.md` §3.3‴).
 
 What the host lacks: any unconditional lower bound, and NP-hardness for a *fixed* H. The latter is
 a Goldreich-type average-case assumption; a bound for one K still suffices by §1.3.
@@ -691,8 +691,9 @@ A₅ on these hosts. The classical attacks on Goldreich's function match the twi
 
 The map φ_{A₅} itself is studied in `HOST-MAP.md`: it is never injective (the Z₃-twist), its image
 is k-wise uniform with k = Θ(n) on random hosts, so it fools AC⁰ (folklore in substance); membership
-in its image and inverting it are hard for AC⁰[p], for A₅ at every p (§3.3″ there), degree-2 tests
-are fooled (§3.2‴D there), and fooling AC⁰[p] is open.
+in its image and inverting it are hard for AC⁰[p], for A₅ at every p (§3.3″ there), membership is
+NC¹-hard under projections (§3.3‴ there), degree-2 tests are fooled (§3.2‴D there), and fooling
+AC⁰[p] is open.
 
 The literature on Goldreich's function, or planted CSPs, over non-abelian groups is **partly
 checked** (Z, §4): the A₅ host is the BBKK candidate, and CHVW's rank attack on it is built on pair
@@ -1179,3 +1180,5 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
 - 2026-12-10: §4 and §5, Q updated from `HOST-MAP.md` §§1.13, 3.2‴D and 3.3″ (refereed): inverting
   the host map is AC⁰[p]-hard for A₅ at every p, by coset projection, with nothing specific to A₅;
   degree-2 tests are fooled when Hom(G, Z_p) = 0.
+- 2026-12-10: §4, membership in the image of the host map is NC¹-hard under projections
+  (`HOST-MAP.md` §3.3‴, refereed).
