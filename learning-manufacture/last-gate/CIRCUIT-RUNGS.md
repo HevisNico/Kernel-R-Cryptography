@@ -547,7 +547,10 @@ meet F₀.
 4.2 does not exclude long propagation chains: iterated products of pins along a determination DAG.
 They look like the only remaining way to embed a word problem or MOD_q locally into U_J versus V_J
 [heuristic]. On a random host each chain variable has Δ − 2 further constraints, which act as
-consistency checks on the pins. No way to make these checks vanish on a subcube is known.
+consistency checks on the pins. No way to make these checks vanish on a subcube is known. For
+membership in the image of the host map, alternating signs on a tree absorb them and MOD_q projects
+coset by coset (`HOST-MAP.md` §3.3″), and word programs project with checks that hold identically on
+disjoint copies (§3.3‴ there); Proposition N there shows that bounded fan-out is impossible.
 
 ## 5. AC⁰ on expanding hosts: the Braverman route
 
@@ -1979,3 +1982,6 @@ The introduction of BIVW and the introduction and §2 of FPPR were read; the oth
   even, A₅ included, no cut has both boundary projections 5-wise uniform, for any b; two-sided
   peeling certifies at most 4-wise uniformity for every G. Header, §0, §5.4, the block on tree and
   unicyclic obstructions, "What is left of (K)", §§10–11, credits updated.
+- 2026-12-10: §4.3, pointers to `HOST-MAP.md` §§3.3″–3.3‴, where the consistency checks for
+  membership in the image of the host map are absorbed by alternating signs on a tree, or hold
+  identically on disjoint copies; bounded fan-out is impossible there (Proposition N).

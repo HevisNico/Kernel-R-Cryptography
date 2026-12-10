@@ -793,3 +793,26 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the layer linearisation of `HOST-MAP.md` §1.11 in Lean (`lean/DihedralTwin.lean`):
   over DihedralGroup k and every host, membership in Im F_H is a sign system over F₂ followed by
   a twisted system over ZMod k, with no branching when ker_{F₂} M = 0.
+- 2026-12-10: the slice degree bound (`HOST-MAP.md` §3.3′; refereed; Lean,
+  `lean/SliceDegree.lean`): on a cyclic slice K^m of order prime to p, an annihilator of Im F_H of
+  degree ≤ k_H/2 vanishes on all of K^m, so deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 for A₅ at every p; the
+  density bound α ≥ q^{−3d}, and AC⁰[p] reduced to the threshold statement (THR), open beyond
+  degree O(log n).
+- 2026-12-10: circuit bounds at AC⁰[p] for the host map (`HOST-MAP.md` §3.3″; refereed; linear core
+  in Lean, `lean/ImageRung.lean`): on random hosts, Im F_H ∉ AC⁰[p] and inverting F_H is
+  AC⁰[p]-hard, for A₅ at every p, by planting MOD_q on a tree and projecting it coset by coset, with
+  coset rigidity and a gauge that keeps the witness uniform; the Z_q twins are hard at p ≠ q, and
+  nothing is specific to A₅. Degree 2 with unbounded interaction degree (`HOST-MAP.md` §3.2‴D;
+  refereed): F_H(U) fools every degree-2 test when Hom(G, Z_p) = 0. Kernels and reductions
+  (`HOST-MAP.md` §1.13; refereed): ker_{F_q} M = {a·1 : 3a = 0} w.h.p. for every q, membership with
+  a witness in a proper subgroup in P, the unique planted witness, rare quasi-collisions, and a
+  membership oracle that inverts F_H with O(n) queries, so inversion with success 1 − 2n·e^{−c₂n/2},
+  or one-bit prediction with error e^{−√n}, is a sufficient target for NP ⊄ P/poly.
+- 2026-12-10: word programs in the image of the host map (`HOST-MAP.md` §3.3‴; refereed): rigidity
+  off closed sublinear regions, word gadgets on tree balls and a killer gadget; MOD_q projects into
+  Im F_H for every G that is not a p-group, and the word problem of A₅ projects, so Im F_H is
+  NC¹-hard under projections and Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰. Second refereeing of Proposition
+  3.2‴C_q: proved.
+- 2026-12-10: the inversion rung of `HOST-MAP.md` §3.3″ in Lean (`lean/InversionRung.lean`): an
+  AC⁰[p] inverter of F_H computes MOD_q through the gauge on a ternary tree, given Proposition P at
+  the constraint and a robust approximation bound.
