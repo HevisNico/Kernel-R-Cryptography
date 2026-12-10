@@ -591,7 +591,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - At r = 1, once p > (2 + 3|G|)(s + 1), some linear form λ has λ(1_a) ≠ λ(1_[N]) for every lived state a, so the fibre lemma's route is closed. The walk still reaches λ(1_[N]).
   - Every lower bound fails once r·log₂ p > 2N, because a random u is injective on states.
 
-**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; the lower bound over F₂ is in Lean, with its A₅ corollary, next three entries; the F_p version, the rank formula of the marginals and the upper bound are not).
+**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; Theorem 1 over F₂, both bounds, and the self-contained F_p version are in Lean, with their A₅ corollaries, next four entries; the ALM version, the rank formula of the marginals and Propositions 3 and 6(a), 6(b) are not).
 - **Walk.** The walk characterisation, and exact traces: blocks(T) is a disjoint union of lesson traces iff T is satisfiable.
 - **Closure.** Over F₂, a greedy closure adds a lesson whenever removing it drops the rank outside the closure. Over F_p there are two closures: one by Edmonds/Nash-Williams base packing, with k disjoint bases, followed by ALM; and one by sparse dual forms, followed by a Fourier count of subset sums. The constraints met by the closure number at most s, so they are satisfiable.
 - **Local integrality.** For any set T of constraints and any x satisfying T, the F_p cover equations have a solution that equals the packing of x on every lesson meeting the blocks of T. It rests on the rank 3|G| − 2 − dim Hom(G, F_p) of the marginal map F_p^{R_b} → (F_p^G)³ (Pexider argument). This is the only use of Hom(G, F_p) = 0.
@@ -606,7 +606,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **What this is.** A calibrated lower bound for a class of instance invariants that is not a proof system.
 
 **Scope.**
-- **Lean.** The lower bound over F₂, ⌊s/Δ⌋ + 1 ≤ r_min(2), is fully in Lean, with the A₅ corollary (next three entries). Not in Lean: the F_p version (its closures and ALM or the Fourier count), the rank formula of the marginals and the upper bound.
+- **Lean.** Both bounds over F₂, ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1), and the self-contained F_p version r·(max(D, 5) + ⌈p² r ln p⌉) ≤ s ⇒ no invariant, are fully in Lean, with the A₅ corollaries (next four entries). Not in Lean: the ALM version, the rank formula of the marginals, the calibration of Proposition 3 and the limits of Proposition 6(a), 6(b).
 - **ALM.** The F_p version (i) rests on Alon–Linial–Meshulam, recalled from the abstract only, with the constant not re-read. Version (ii) is self-contained but weaker: rank Ω(√s) instead of Ω(s/log s).
 - **Tiny-host checks only.** All hosts have ≤ 52 constraints, and A₅ was run only on the Fano host (s = 3). The checks cover the marginal ranks (36 cases), exact walk searches, the proof run as an algorithm (217 runs at p = 2, 196 + 21 at odd p) with the controls, and adversarial searches over several million labellings. They detect reasoning errors; they do not replace the proof.
 - **The class is weak.** It is local consistency plus S1. The bound counts linear measurements, not circuit size. Closure is used only through the walk, and the class is learnable, so no barrier applies (`last-gate/TOPDOWN.md` §5ter). Only the satisfiability width s enters, not expansion. A literature check found no prior statement of this result.
@@ -670,7 +670,26 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Reading.** This is the first rung beyond S1 whose lower bound is fully machine-checked. It is a calibrated statement: for Z₃ over F₃ one form suffices (Gauss), and the proof uses Hom(G, F₂) = 0 exactly once, in local integrality. It remains a weak class (local consistency plus S1, rank-r entry); the bound counts linear measurements, not circuit size.
 
-**Scope.** Over F₂ only. Over F_p with p odd, subset sums are not the span, so a stopped greedy closure does not give (R); Theorem 2 needs the Edmonds–Nash-Williams closure and Alon–Linial–Meshulam, or the Fourier closure and its character-sum count, none of which is in Lean. The upper bound and the rank formula of the marginals are not in Lean. The satisfiability width s is a hypothesis: that s = Θ(n) on random hosts is the recalled expansion fact, not formalised.
+**Scope.** Over F₂ only (the next entry adds the upper bound and the F_p version). Over F_p with p odd, subset sums are not the span, so a stopped greedy closure does not give (R). The rank formula of the marginals is not in Lean. The satisfiability width s is a hypothesis: that s = Θ(n) on random hosts is the recalled expansion fact, not formalised.
+
+## Rank-r linear invariants in Lean: the upper bound, and the F_p version (Lean, `lean/RankBounds.lean`)
+
+**Claim.** The rest of rung S2 that does not need Alon–Linial–Meshulam is proved in Lean.
+- **Upper bound (junta).** For any unsatisfiable set T of constraints, the states whose trace on blocks(T) is a disjoint union of lesson traces form an invariant of C_b that depends only on the (2 + 3|G|)|T| ports of blocks(T), over every semiring with 0 ≠ 1. With an unsatisfiable core of s + 1 constraints: r_min ≤ (2 + 3|G|)(s + 1).
+- **Theorem 1, both bounds.** If Hom(G, F₂) = 0: ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1). For A₅: ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ 182(s + 1), with no hypothesis on the group.
+- **Theorem 2, version (ii), for every prime p.** If Hom(G, F_p) = 0, scopes are injective and r·(max(Δ(|G| − 1), 5) + ⌈p² r ln p⌉) ≤ s, no invariant has the form {w : u(1_w) ∈ S} with u : F_p^N → F_p^r linear. Hence min(⌊s/(2D′ + 2)⌋, ⌊√(s/(2p² ln p))⌋) + 1 ≤ r_min(p) ≤ (2 + 3|G|)(s + 1), with D′ = max(Δ(|G| − 1), 5); for A₅, D′ = max(59Δ, 5).
+- **The counting lemma.** If every nonzero linear form on an F_p-space of dimension d is nonzero on at least m ≥ p²d ln p / 2 of the vectors v_i, every vector is a subset sum of the v_i (character sums over the finite group, |1 + ω^a| ≤ 2cos(π/p) ≤ 2(1 − 2/p²)).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,004 declarations, standard axioms only).
+- `junta`, `invariant_junta`, `card_blocks`, `exists_invariant_preimage_of_not_satisfiableOn`, `exists_core`: the upper bound.
+- `HasRankInvariant`, `rMin`, `rMin_two_bounds`, `rMin_two_bounds_alternatingGroup_five`: Theorem 1.
+- `formSupport`, `FourierStep`, `FourierRun`, `FourierStopped`, `rho_lt_of_fourierStep`, `FourierRun.add_rho_le`, `FourierRun.card_le`, `exists_fourierRun_stopped`: the Fourier closure.
+- `counting_lemma`, `exists_subset_sum_eq_of_dual`, `sumsCover_of_fourierStopped`, `card_ports_le`: realisability over F_p.
+- `not_invariant_preimage_of_fourier`, `not_invariant_preimage_fourier`, `rMin_fourier_bounds`, `min_add_one_le_of_invariant_fourier`, `not_invariant_preimage_fourier_alternatingGroup_five`, `rMin_fourier_bounds_alternatingGroup_five`: Theorem 2 (ii).
+
+**Reading.** Rung S2 is now machine-checked except for the ALM version, which gives the stronger rank Ω(s/log s) instead of Ω(√s) over F_p. No step of the paper proof turned out false; the counting constant changed (p²d ln p / 2 instead of (2/π²)p²d ln p) without weakening the theorem, and the asymptotic corollary added at write-up is verified as stated.
+
+**Scope.** The satisfiability width s and the degree bound Δ are hypotheses; s = Θ(n) on random hosts is recalled, not formalised. r_min is an infimum in Lean, so it reads 0 when no invariant exists; every bound on it is stated with an unsatisfiable set, which gives an invariant. Not in Lean: version (i) (Edmonds–Nash-Williams, ALM), the rank formula of the marginals, Propositions 3 and 6(a), 6(b).
 
 ## Degree-d zero-set invariants: no invariant of degree o(n) when q ∤ |G| (classical), A₅ over F₂, F₃, F₅ open (paper, refereed; `last-gate/DEGREE-INVARIANTS.md`)
 

@@ -1,10 +1,11 @@
 # Rank-r linear invariants of an instance curriculum (rung S2)
 
-**Status: [paper, refereed by a second collaborator]. The lower bound of Theorem 1 (F₂) is in Lean,
-with its A₅ corollary (`lean/WalkInvariant.lean`, `lean/GadgetCurriculum.lean`,
-`lean/RankClosure.lean`): C_b, Lemmas 1, 2 and 5, Corollary 1, the surjectivity criterion of
-Lemma 4, Steps 1a, 2a, 5 and 6. Not in Lean: Theorem 2 (F_p, Steps 1b, 1c, 2b, 2c), the rank
-formula of Lemma 4 and the upper bound (Step 7).** Started on 2026-12-09. The proof
+**Status: [paper, refereed by a second collaborator]. Theorem 1 (both bounds) and version (ii) of
+Theorem 2 are in Lean, with their A₅ corollaries (`lean/WalkInvariant.lean`,
+`lean/GadgetCurriculum.lean`, `lean/RankClosure.lean`, `lean/RankBounds.lean`): C_b, Lemmas 1, 2
+and 5, Corollary 1, the surjectivity criterion of Lemma 4, the counting lemma, Steps 1a, 1c, 2a,
+2c, 5, 6 and 7. Not in Lean: version (i) of Theorem 2 (Steps 1b and 2b), the rank formula of
+Lemma 4, Propositions 3 and 6(a), 6(b).** Started on 2026-12-09. The proof
 is collaborator V's. Referee R checked every step independently, required the corrections that are
 included below, and reconstructed the Fourier version of Steps 1c and 2c. This file is the rung S2
 of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
@@ -197,8 +198,11 @@ So everything S2 adds to S1 comes from the guard (§6).
 
 ## 3. Theorems
 
-**Theorem 1 (F₂)** [paper, refereed; lower bound: Lean, `GadgetCurriculum.div_add_one_le_of_invariant`
-and `not_invariant_preimage_of_rank`; for A₅, `div_add_one_le_of_invariant_alternatingGroup_five`].
+**Theorem 1 (F₂)** [paper, refereed; Lean: both bounds, `GadgetCurriculum.rMin_two_bounds`, and for A₅
+`rMin_two_bounds_alternatingGroup_five` (⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ 182(s + 1)); lower bound alone:
+`div_add_one_le_of_invariant`, `not_invariant_preimage_of_rank`]. In Lean r_min is `rMin`, an
+infimum, so it reads 0 when no invariant exists; the bounds are stated with an unsatisfiable core,
+which gives an invariant.
 In Lean, Δ is any bound on the number of constraints through a variable, scopes need not be
 injective, b need not be unsatisfiable (if it is satisfiable there is no invariant at all), and the
 bound reads Δ·rank(u) ≤ s ⇒ no invariant I(u, S); `div_add_one_le_of_invariant` is the form
@@ -245,7 +249,13 @@ bound reads Δ·rank(u) ≤ s ⇒ no invariant I(u, S); `div_add_one_le_of_invar
 - Var(v, g) has weight (Σ_{h≠g} χ(h))·Σ_{j∋v} α_j = 0.
 - λ(1_[N]) = −Σ_j α_j χ(b_j) + (Σ_h χ(h))·3Σ_j α_j, and 3Σ_j α_j = Σ_v Σ_{j∋v} α_j = 0. ∎
 
-**Theorem 2 (F_p)** [paper, refereed; version (i) modulo ALM].
+**Theorem 2 (F_p)** [paper, refereed; version (i) modulo ALM; Lean: version (ii) only, for every prime p,
+`GadgetCurriculum.not_invariant_preimage_fourier` and `rMin_fourier_bounds`, with the A₅ forms
+`not_invariant_preimage_fourier_alternatingGroup_five` and `rMin_fourier_bounds_alternatingGroup_five`].
+In Lean the counting lemma asks m ≥ p²d ln p / 2 in place of (2/π²)p²d ln p (via
+cos(π/p) ≤ 1 − 2/p²); M = ⌈p²r ln p⌉ satisfies both, so the theorem is not weakened. The bound
+D′ = max(Δ(|G| − 1), 5) uses injective scopes, as in the paper; the rank form
+`not_invariant_preimage_of_fourier` takes any bound D on lesson sizes and needs no injectivity.
 - **Hypotheses.** p is a prime with Hom(G, F_p) = 0 (for A₅, every p; for Z₃, every p ≠ 3). H, b,
   s and Δ are as in Theorem 1. D = Δ(|G| − 1) and D′ = max(D, 5).
 - **Conclusions.**
@@ -270,7 +280,8 @@ Why D′ and not D: a lesson Con(j, a) has 5 ports, which exceeds D when D < 5 (
 p odd, Δ ≤ 4).
 
 *Consequences.* Fix p, G and Δ.
-- [paper, added at write-up, not refereed] Version (ii) gives r_min(p) ≥ min(⌊s/(2D′ + 2)⌋, ⌊√(s/(2p² ln p))⌋) + 1. Indeed
+- [paper, added at write-up, not refereed; Lean, as stated: `GadgetCurriculum.rMin_fourier_bounds`,
+  `min_add_one_le_of_invariant_fourier`] Version (ii) gives r_min(p) ≥ min(⌊s/(2D′ + 2)⌋, ⌊√(s/(2p² ln p))⌋) + 1. Indeed
   r(D′ + ⌈p² r ln p⌉) ≤ r(D′ + 1) + p² r² ln p.
 - Version (i) gives r_min(p) = Ω(s/log s).
 - Under the JLPT conjecture, r_min(p) = Ω(s), as over F₂.
@@ -327,6 +338,9 @@ construction depends on the version.
 - After the round, ξ vanishes on the new U_out; before the round, it did not. So dim U_out drops by
   at least 1 in each round, and there are at most r rounds.
 - So |T₀| ≤ |Z| ≤ r(D′ + M − 1).
+- Lean: `GadgetCurriculum.FourierRun`, `FourierRun.add_rho_le`, `FourierRun.card_le`,
+  `exists_fourierRun_stopped`. Only ρ(univ)·(D′ + M − 1) ≤ s is used; Step 3's strict "< s" can be
+  "≤ s".
 
 ### Step 2: realisability
 
@@ -350,7 +364,8 @@ The closure gives the following property:
 - Every linear form on U_out extends to F_p^r. So (R) follows from the counting lemma, applied to
   U = U_out, the vectors u_q (q ∈ out ∖ L) and m = M ≥ (2/π²)p² d ln p.
 
-**Counting lemma** [paper; R's reconstruction, refereed]. Let U be an F_p-space of dimension d and
+**Counting lemma** [paper; R's reconstruction, refereed; Lean: `GadgetCurriculum.counting_lemma`, with
+m ≥ p²d ln p / 2, and `sumsCover_of_fourierStopped` for (R)]. Let U be an F_p-space of dimension d and
 v₁, …, v_n ∈ U. Suppose every nonzero linear form on U is nonzero on at least m of the v_i, where
 m ≥ (2/π²)p² d ln p (for p = 2, m ≥ 1 suffices). Then every t ∈ U is a subset sum of the v_i.
 
@@ -490,7 +505,8 @@ the lower bound of Theorem 1, and with Steps 1b and 1c the two versions of Theor
 
 ### Step 7: the upper bound (junta)
 
-[paper, refereed]
+[paper, refereed; Lean: `GadgetCurriculum.invariant_junta`, `exists_invariant_preimage_of_not_satisfiableOn`
+(for every unsatisfiable T, not only a core, over every semiring with 0 ≠ 1), `exists_core`, `card_blocks`]
 - **The set.** Let T be an unsatisfiable core of s + 1 constraints and B := blocks(T), so that
   |B| = (2 + 3|G|)(s + 1). Put
 
@@ -747,12 +763,13 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   Corollary 1, Lemma 2 and the rich-fibres remark of §2, the surjectivity criterion of Lemma 4,
   Lemma 5, and Steps 5 and 6; in `lean/RankClosure.lean`: Steps 1a and 2a, hence the lower bound of
   Theorem 1, and the perfection of A₅ (`noHom_alternatingGroup_five`, from Mathlib's
-  `commutator_alternatingGroup_eq_top`). Lemma 2 refines the fibre lemma
-  `LinearInvariant.not_invariant_preimage` (`WalkInvariant.image_arrowA_subset_reach`). Not in Lean:
-  Theorem 2, which needs a closure giving (R) over F_p, where Sums ≠ U (Steps 1b and 2b need the
-  Edmonds–Nash-Williams base packing and Alon–Linial–Meshulam, neither in Mathlib; Steps 1c and 2c
-  need the character-sum count); the rank formula of Lemma 4 and the description of its image; the
-  upper bound (Step 7).
+  `commutator_alternatingGroup_eq_top`); in `lean/RankBounds.lean`: Step 7 (so both bounds of
+  Theorem 1), Steps 1c and 2c with the counting lemma (so version (ii) of Theorem 2, for every prime
+  p), and the A₅ forms. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
+  (`WalkInvariant.image_arrowA_subset_reach`). Not in Lean: version (i) of Theorem 2 (Steps 1b and
+  2b need the Edmonds–Nash-Williams base packing and Alon–Linial–Meshulam, neither in Mathlib); the
+  rank formula of Lemma 4 and the description of its image; Proposition 3 (the Gauss functional for
+  Z₃) and Proposition 6(a), 6(b); the recalled fact s ≥ εn on random hosts.
 
 ## Credits
 
@@ -765,12 +782,15 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   - the removal of an obsolete draft of the integrality step.
 - **W:** the rich-fibres remark of §2 and the barrier remark of §8.
 - **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`, a fourth
-  `lean/GadgetCurriculum.lean`, and a fifth `lean/RankClosure.lean`. The fourth found that the
-  stronger form of (Φ) first used in Lean is false in general (Step 5). The fifth found Steps 1a
-  and 2a correct as written.
+  `lean/GadgetCurriculum.lean`, a fifth `lean/RankClosure.lean`, and a sixth `lean/RankBounds.lean`.
+  The fourth found that the stronger form of (Φ) first used in Lean is false in general (Step 5).
+  The fifth and sixth found Steps 1a, 1c, 2a, 2c and 7 correct as written.
 
 ## Changelog
 
+- 2026-12-10: Step 7, Steps 1c and 2c and the counting lemma proved in Lean (`lean/RankBounds.lean`,
+  audited): Theorem 1 (both bounds) and version (ii) of Theorem 2 are now in Lean, with their A₅
+  forms; the asymptotic corollary of version (ii), added at write-up, is verified in Lean as stated.
 - 2026-12-10: Steps 1a and 2a and the perfection of A₅ proved in Lean (`lean/RankClosure.lean`,
   audited): the lower bound of Theorem 1 (F₂) is now fully in Lean, with its A₅ corollary.
 - 2026-12-10: C_b, Lemma 1, Corollary 1, the surjectivity criterion of Lemma 4, Lemma 5 and
