@@ -862,6 +862,64 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Reading.** This is the elementary case of the pinned splits of `last-gate/CIRCUIT-RUNGS.md` §2: part of the state is fixed, and the rest is read as a smaller separation problem. Here the fixed part is a block of whole lessons, and the smaller problem is the arrow-of-time pair of the residual curriculum. A lower-bound argument can restrict a separator lesson by lesson and stay inside the native family. The odd cycle shows that it must also use something these identities do not see, such as the computations the restrictions share.
 
+## AC⁰ and AC⁰[p] programs in Lean: transfer along literal projections, and the decision-tree, AC⁰ and AC⁰[p] rungs through a MOD_q projection (Lean, `lean/ACCircuit.lean`, `lean/CircuitTransfer.lean`, `lean/CircuitRungs.lean`)
+
+**Claim.** The circuit side of the rungs of `last-gate/CIRCUIT-RUNGS.md` is machine-checked. Håstad and Razborov–Smolensky enter as explicit hypotheses.
+- **The model.** A program is a list of entries. An entry is a literal or a constant (depth 0), the NOT of an earlier entry, or the AND, OR or MOD_q of any list of earlier entries, for q in a gate set Q. A MOD_q entry is true iff the number of its true inputs is ≡ 0 mod q. Size counts every entry and depth counts every gate. AC⁰ is Q = ∅ and AC⁰[p] is Q = {p}.
+- **Transfer along literal projections.** Substituting literals for the input bits keeps size and depth exactly. Take a literal projection π, in which each port bit of π(y) is a constant, y_v or ¬y_v. A separator of a pair, composed with π, separates the projected pair with the same AC size and depth. For general circuits (the straight-line programs of the spine) the cost is s + t entries, with t the number of inputs. For circuits with few negations it is s + 2t entries and t more NOT gates.
+- **Promise to MOD_q.** A program that answers the promise "≡ 0 versus ≡ 1 mod q" on (q − 1)n bits decides MOD_q on n bits by querying q − 1 copies. This costs size (q − 1)s + 1 and depth h + 1. It is the repaired reduction of CIRCUIT-RUNGS §3.
+- **The rungs.**
+  - Decision trees: if every s constraints of C_b are satisfiable, every separating decision tree has depth > s.
+  - AC⁰: suppose a literal projection on t bits sends even weights into A_C and odd weights into B_C. Then every depth-h AC⁰ separator has size ≥ exp(t^ε) for t ≥ t₀, assuming Håstad.
+  - AC⁰[p]: the same with MOD_q for a prime q ≠ p, with exp(t^ε) ≤ (q − 1)s + 1, assuming Razborov–Smolensky.
+  - The family versions have ε and t₀ uniform over the family.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,256 declarations, standard axioms only).
+- `ACSeq`, `HasAC`, `HasAC.mono_gates`, `HasAC.not`, `HasAC.all`, `HasAC.litSubst`, `HasAC.andCopies`: the model and its closure properties.
+- `mod_iff_forall_copies`, `promise_to_mod`: the promise reduction.
+- `NSeq.replay`, `NSeq.litSubst`, `SizeLE.litSubst`, `HasNegCircuit.litSubst`, `IsLitProj.exists_litSubst`, `transfer_size`, `transfer_negCircuit`, `transfer_AC`, `SeparatesStates.comp`, `transfer_size_sep`, `transfer_AC_sep`: the transfer.
+- `rung_DT`, `rung_AC0_of_proj`, `rung_AC0p_of_proj`, `rung_AC0_family`, `rung_AC0p_family`: the rungs.
+
+**Hypotheses.** `HastadBound` and `SmolenskyBound` are propositions, never postulated. Their docstrings explain why the classical theorems give them in this model:
+- pushing NOT gates to the inputs at most doubles the size and keeps the depth;
+- the repeated inputs of a MOD_p gate cost at most p − 1 copies;
+- "≡ 0" versus "≢ 0" costs one NOT gate;
+- the existential exponent absorbs these polynomial losses.
+
+**Not yet wired.** The ladder projection of `lean/PinnedSplit.lean` is not yet connected to these files, so the projection is still a hypothesis of the rungs. Nor are the rungs wired into the spine (next entry). Both are the next phase. `NSeq.toAC` is not done.
+
+## The spine in Lean: from the learner to NP ⊄ P/poly and P ≠ NP, with one open hypothesis (Lean, `lean/SpineProof.lean`, `lean/Spine.lean`)
+
+**Claim.** One machine-checked chain goes from kernel-R's learner to the class separations. Everything in it is proved except one open hypothesis, `MissingLowerBound`, and two classical facts stated as explicit hypotheses.
+- **The learner.** The natural learner writes a lesson iff it is disjoint from its state, so it is one guarded cell of kernel-R's network (threshold 1, cap 1). Its lived pasts are the packing unions A_C and its lived futures their complements B_C. The two are disjoint iff the curriculum has no exact cover. Every invariant separates them, and the lived pasts form an invariant iff there is no exact cover.
+- **Three strengths of lower bound** on a family of curricula. Sep (no small separator) implies Inv (no small invariant), which implies Mem (no small circuit for the lived pasts). Hard-wiring one curriculum into a circuit for the native slice keeps its size, so each strength refutes the claim that the native pair is in P/poly.
+- **The hypothesis.** `MissingLowerBound` asks for a sequence of A₅ instance curricula C_b with no exact cover such that, for every degree e, some member has no separator with a circuit of size (N + |C| + 2)^e, where N is the number of ports. Circuits are straight-line programs over AND, OR, NOT, variables and constants.
+- **The conclusions.**
+  - `spine`: MissingLowerBound implies that the native-pair function has no polynomial-size circuits.
+  - `spine_ec`: MissingLowerBound implies that Exact Cover, the native-pair language written as bit strings with a unary header, is not in P/poly.
+  - `np_not_in_ppoly`: with ECinNP (Exact Cover ∈ NP), MissingLowerBound implies NP ⊄ P/poly.
+  - `p_ne_np`: with ECinNP and PsubPpoly (P ⊆ P/poly), MissingLowerBound implies P ≠ NP.
+- **Definitions.**
+  - P and NP use Mathlib's polynomial-time multi-stack Turing machines (`Turing.TM2ComputableInPolyTime`). NP has a polynomial-time verifier and witnesses of polynomial length.
+  - P/poly uses circuits of size (N + 2)^e at every length N.
+  - Mathlib has no P, NP or P/poly, so these definitions are ours, written against Mathlib's API.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,256 declarations, standard axioms only).
+- `cell_eq_learn`, `livedPast_eq`, `livedFuture_eq`, `native_disjoint_iff`, `invariant_separates`, `livedPast_invariant_iff`: the learner and its pair.
+- `sep_to_inv`, `inv_to_mem`, `hardwire`, `spine_mem`, `spine_inv`, `spine_sep`: the three strengths and hard-wiring.
+- `instanceCurriculum_hasExactCover_iff`, `exists_instance_noCover`, `exists_separator_circuit`, `exists_circuitSizeLE`: the hypothesis is not vacuous. Instances with no exact cover exist, separators exist, and every function has some circuit.
+- `encodeEC_mem_iff`, `nativeInPpoly_of_inPpoly`, `spine`, `spine_ec`, `np_not_in_ppoly`, `p_ne_np`: the conclusions.
+
+**Status.** This is a reduction pipeline, not a lower bound. All the difficulty is in MissingLowerBound.
+- It implies NP ⊄ P/poly (with ECinNP), so the known barriers (relativisation, natural proofs, algebrisation) apply to it in full.
+- Through the universal projection lemma and Cook–Levin (recalled), the Mem form for some family of curricula is equivalent to NP ⊄ P/poly. The Sep form on A₅ instances is a priori stronger.
+- What the chain gives is a precise target. Every rung (S1, S2, S3, decision trees, AC⁰, AC⁰[p]) is MissingLowerBound with a weaker class of circuits.
+
+**Not in Lean.**
+- ECinNP and PsubPpoly on Mathlib's Turing machines: the first needs a hand-written verified verifier, the second a tableau simulation by circuits.
+- The Cook–Levin step.
+- Wiring the rungs and the universal branch (with a size bound) into the spine, a later phase.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

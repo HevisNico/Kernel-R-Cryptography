@@ -665,3 +665,15 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   split between past and future. This is the elementary case of the pinned splits of
   `CIRCUIT-RUNGS.md` §2. On the odd cycle, parity satisfies every such identity, so the identities
   alone give no lower bound.
+- 2026-12-10: the circuit side of the rungs in Lean (`ACCircuit.lean`, `CircuitTransfer.lean`,
+  `CircuitRungs.lean`). The files define AC⁰ and AC⁰[p] programs, with transfer along literal
+  projections at exact size and depth. They prove the promise-to-MOD_q reduction of
+  `CIRCUIT-RUNGS.md` §3 and the decision-tree rung. They also prove the AC⁰ and AC⁰[p] rungs
+  through a MOD_q projection, with Håstad and Razborov–Smolensky as explicit hypotheses. The ladder
+  projection is not wired in yet.
+- 2026-12-10: the spine in Lean (`SpineProof.lean`, `Spine.lean`). It is one chain from the
+  learner's cell to `spine_ec` (Exact Cover ∉ P/poly), `np_not_in_ppoly` and `p_ne_np`, with one
+  open hypothesis, `MissingLowerBound` (no polynomial-size separator on a sequence of A₅
+  instances). Exact Cover ∈ NP and P ⊆ P/poly are explicit classical hypotheses, with P and NP on
+  Mathlib's Turing machines. This is a reduction pipeline: all the difficulty is in the open
+  hypothesis.
