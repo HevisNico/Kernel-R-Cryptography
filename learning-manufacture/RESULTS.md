@@ -701,7 +701,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Calibration.** For Z₃ over F₃ a degree-1 invariant exists (Gauss), and the proof of Theorem A breaks exactly there: |Sat| = 3^e ≡ 0 cannot be normalised.
 - **Conjecture B.** For A₅ over F₂, F₃ and F₅, where the proof breaks in the same way (60^e ≡ 0), designs of degree Ω(n) exist on random hosts. Open.
 
-**Proved on paper** (author V2; refereed by a second collaborator, R2, who checked every claim and whose corrections are included; not in Lean).
+**Proved on paper** (author V2; refereed by a second collaborator, R2, who checked every claim and whose corrections are included; the deterministic core is in Lean, next entry).
 - **Cov reformulation.** Designs and separators are decided by packings of at most d lessons, with a dual condition local to each packing. Packings are split partial assignments (|G| ≥ 3).
 - **Nullstellensatz.** The inclusion S3 ⊆ NS (lesson encoding), and the one-directional relation with one-hot pseudo-expectations. A global signed measure with satisfied marginals gives a design; the converse fails on K₄.
 - **Theorem A.** Uniform measures on the solutions of expansion closures, peeling and consistency. q ∤ |G| is used only to invert |Sat(K)|, a power of |G|. Classical in substance (Grigoriev, Buss–Grigoriev–Impagliazzo–Pitassi, Ben-Sasson–Impagliazzo, Schoenebeck, Tulsiani, Chan; "design" from Beame–Impagliazzo–Krajíček–Pitassi–Pudlák); only the invariant reading is new.
@@ -723,10 +723,29 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Closure.** At d ≥ 2 the closure of an invariant can do more than a design: on a degenerate tiny host, degree-2 separators exist but no degree-2 invariant (checked). For lower bounds a design suffices.
 
 **Scope.**
-- **Lean.** Nothing.
+- **Lean.** The deterministic core (duality, Lemma 1(b), Theorem A for every field in which |G| is invertible, Proposition 3, steps (i), (ii), (iv) of Proposition B) is in Lean, next entry. Random expansion and the modular case are not.
 - **Tiny-host checks only** (Y; at most 8 constraints, none in the regime of Theorem A). At d ≤ 2 a zero-set invariant exists exactly when a degree-1 one does. A₅ on K₄ has none of degree ≤ 2 over F₂, F₃, F₅, through a degree-2 dual test validated in 18 cases but not proved line by line. The TRI host shows the strictness above. Without the disjointness guard the answers collapse to d = 1. A degree-3 separator for Z₃ over F₅ on K₄ is a small-host artefact.
 - **Literature.** Recalled from abstracts and HTML versions; Lichter–Pago, Berkholz–Grohe and parts of Chan–Ng–Peng were read in full by B2 and R3.
 - **The class.** No barrier applies to S3 (`last-gate/TOPDOWN.md` §5ter); Proposition B is a no-go for one class of design constructions, not a barrier in that sense. The degree of a polynomial is not circuit size: nothing here is a circuit lower bound.
+
+## Degree-d zero-set invariants in Lean: designs, Theorem A and the frozen base solutions (Lean, `lean/DegreeDesign.lean`)
+
+**Claim.** The deterministic core of rung S3 (previous entry) is machine-checked, for the instance curriculum C_b of any finite group.
+- **Duality.** A design of degree d excludes every separator and every zero-set invariant of degree ≤ d, and a design exists iff no separator of degree ≤ d does. Designs are equivalent to solutions of the Cov equations (Lemma 1(b)).
+- **Theorem A.** With injective scopes and expansion `Expands W c s` as explicit hypotheses, C_b has a design of every degree d ≤ c·s/(2(c + 3)) over every field in which |G| is invertible, hence no separator and no zero-set invariant of that degree. Over F_q this is the case q ∤ |G|. Expansion also gives s_sat ≥ s_exp.
+- **Upper bound (Proposition 3).** An unsatisfiable set T₀ gives a monomial separator of degree ≤ 4|T₀|, so of degree ≤ 4(s_sat + 1). This needs only |G| ≥ 2.
+- **Proposition B, steps (i), (ii), (iv).** Over an integral domain in which no divisor h > 1 of |G| is a unit, a base solution whose constraint laws are pairwise independent is frozen at a satisfying assignment. Over ℤ this holds for every G; over F_p it holds for p-groups, which covers the Z₃ / F₃ calibration.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,484 declarations, standard axioms only).
+- `IsDesign.not_isSeparator`, `IsDesign.not_isZeroSetInvariant`, `IsZeroSetInvariant.exists_separator`, `exists_design_iff`, `exists_design_iff_covSolution`: the duality.
+- `Peels.card_satSet`, `Peels.expect_eq`, `Expands.peels_empty`, `Expands.satisfiableOn`, `exists_closed`, `Closed.peels`, `expect_eq_of_closed`, `covSolution_designFun`: the steps of Theorem A.
+- `theoremA`, `theoremA_not_isSeparator`, `theoremA_not_isZeroSetInvariant`, `theoremA_zmod`: Theorem A.
+- `exists_monomial_separator`, `exists_separator_satWidth`, `separator_degree_bounds`: Proposition 3 and the two bounds of §4.
+- `pi_law_uniform`, `BaseSolution.card_support_eq_of_connected`, `BaseSolution.frozen`, `BaseSolution.frozen_int`, `BaseSolution.frozen_zmod`: Proposition B, steps (i), (ii), (iv).
+
+**Reading.** No paper statement had to be corrected. Two hypotheses turned out unnecessary: Proposition 3 needs only |G| ≥ 2 instead of |G| ≥ 3, and the consistency step of Theorem A needs no expansion, only closed sets of size ≤ s/2.
+
+**Scope.** Expansion is a hypothesis; that random hosts expand (s = Θ(n)) is recalled, not formalised. For A₅ over F₂, F₃, F₅, Proposition B needs its step (iii), which is not formalised, and Conjecture B stays open. Not in Lean: §2 (the Nullstellensatz inclusion), Lemma 1(a) and the converse of Lemma 1(c), the junta invariant, Proposition 4(a), (c)–(e), §6.1–§6.6 and the rest of §6.7.
 
 ## AC⁰ and AC⁰[p] invariants: provable on a ladder host with nothing specific to A₅, open on expanding hosts beyond a depth-2 slice (paper, refereed; `last-gate/CIRCUIT-RUNGS.md`)
 

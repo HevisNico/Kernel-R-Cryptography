@@ -6,7 +6,9 @@ The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conject
 Conjecture B to a nilpotence condition is [paper, not refereed]. B2's second attack (§6.7: the
 integer affine route, and Proposition B, a no-go for constructions with pairwise-independent
 constraint laws) is [paper, refereed by R3], except the points marked as a sketch or a heuristic;
-it neither proves nor refutes Conjecture B. Nothing here is in Lean.** Written up on 2026-12-10.
+it neither proves nor refutes Conjecture B. The deterministic core is in Lean (`lean/DegreeDesign.lean`):
+the design duality, Lemma 1(b), Theorem A for every field in which |G| is invertible, Proposition 3,
+and steps (i), (ii), (iv) of Proposition B.** Written up on 2026-12-10.
 The theory is collaborator V2's. Referee R2 checked every claim independently, re-ran the check of
 the holed marginals with independent code, and required the corrections that are included below.
 V3 attacked Conjecture B. B2 attacked it a second time, and referee R3 checked B2's notes line by
@@ -29,7 +31,8 @@ Tags, as in `LINEAR-INVARIANTS.md`, with [heuristic] added:
 - **[recalled]**: a published statement recalled, or read in an abstract or HTML version only, and
   not re-checked.
 - **[open]**, **[conjecture]**: not proved.
-- **[Lean]**: nothing in this file is in Lean.
+- **[Lean]**: machine-checked in `lean/DegreeDesign.lean` (standard axioms only). Only the items listed
+  under "Lean" in §10 are; everything else here is on paper.
 
 **Nothing here proves NP ⊄ P/poly, and nothing here is a circuit lower bound.** The degree of a
 polynomial is not the size of a circuit (§9).
@@ -1300,7 +1303,23 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
 - **Without expansion**: a lower bound on deg_min(separator) in terms of s_sat alone (the heuristic
   of §4).
 - **K₄**: whether cl_3(A_C) is an invariant for Z₃ over F₅ (no asymptotic interest).
-- **Lean**: nothing is formalised. C_b, Lemma 1, Theorem A and the closure facts are candidates.
+- **Lean** (`lean/DegreeDesign.lean`). Formalised:
+  - the duality of §1.2 (a design excludes every separator and every zero-set invariant of degree
+    ≤ d, and a design exists iff no separator does: `exists_design_iff`) and Lemma 1(b)
+    (`exists_design_iff_covSolution`, without Möbius inversion);
+  - Theorem A with each step as a lemma (peeling, closures, consistency, the design): `theoremA`,
+    `theoremA_not_isSeparator`, `theoremA_not_isZeroSetInvariant`, for every field in which |G| is
+    invertible, and `theoremA_zmod` for F_q with q ∤ |G|. Injective scopes and the expansion
+    `Expands W c s` are explicit hypotheses; `Expands.satisfiableOn` gives s_sat ≥ s_exp;
+  - Proposition 3 and the two bounds of §4 (`exists_monomial_separator`, `exists_separator_satWidth`,
+    `separator_degree_bounds`). The Lean proof needs only |G| ≥ 2, not |G| ≥ 3;
+  - Proposition B, steps (i), (ii) and (iv), for every finite group over every integral domain in which
+    no divisor h > 1 of |G| is a unit (`pi_law_uniform`, `BaseSolution.frozen`, `frozen_int`,
+    `frozen_zmod`). For A₅ over F₂, F₃, F₅ this needs step (iii), which is not formalised.
+
+  Not formalised: random expansion (§1.4) and the Θ(n) consequences, §2, Lemma 1(a) and the converse
+  of Lemma 1(c), the junta invariant, Proposition 4(a), (c)–(e), §6.1–§6.6, the rest of §6.7 (step
+  (iii) of Proposition B, Lemmas 6, 8, 9(b)(c), 11, Propositions 7, 10), and the experiments.
 
 ## Credits
 
@@ -1365,3 +1384,6 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
   Lichter–Pago and Berkholz–Grohe mechanism, the calibration and the convolution lemma. Header,
   tags, §0, §6.2, §6.3, §6.6, §7 (Chan–Ng–Peng, Lichter–Pago, Berkholz–Grohe), §8, §9, §10 and the
   credits updated.
+- 2026-12-10: the deterministic core in Lean (`lean/DegreeDesign.lean`): the design duality, Lemma
+  1(b), Theorem A over every field in which |G| is invertible, Proposition 3 and the bounds of §4,
+  and steps (i), (ii), (iv) of Proposition B. Header, tags and §10 updated.

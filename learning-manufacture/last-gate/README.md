@@ -653,3 +653,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   |∂J| ≤ n/3, an excess of 2k and k ≤ 0.113n for A₅. On random b, Barrington-type embeddings by
   projections carry O(1) bits. R5's repairs (Theorem B with girth > 20 and Lemma 4′, the repaired
   Theorem C) are included.
+- 2026-12-10: rung S3, the deterministic core in Lean (`DegreeDesign.lean`): the design duality,
+  Theorem A over every field in which |G| is invertible (expansion as a hypothesis), Proposition 3 and
+  steps (i), (ii), (iv) of Proposition B. The audit checks 10,484 declarations, standard axioms only.
