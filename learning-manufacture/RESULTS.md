@@ -1290,6 +1290,18 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Scope.** In Lean the private-variable and propagation hypotheses are assumptions; k_H ≥ n/3600 w.h.p. (HOST-MAP §2.2) and the propagation set are on paper. The exactness of the threshold, the non-abelian slices and the reduction to (THR) are on paper.
 
+## MOD_q projects into Im F_H: the AC⁰[p] rung for membership, given the host properties (Lean, `lean/ImageRung.lean`)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,411 declarations, standard axioms only). `lean/ImageRung.lean`, for every finite group G, every homomorphism ι : ZMod q → G and every host; C = Im M ≤ (ZMod q)^m is the twin code and e_j the j-th unit vector:
+- One-hot encoding: `oneHot`, the image pair `imgA`, `imgB`, and `separatesStates_iff` (separating the pair is deciding membership in Im F_H on one-hot inputs).
+- The linear core: under (Proj_N) (e_j ∉ C, N vectors a^σ ∈ e_j + C with pairwise disjoint supports), v(x) = Σ_{σ : x_σ} a^σ satisfies v(x) + c ∈ C iff q divides the number of ones of x, for every c ∈ C (`selSum_add_mem_iff`, `nsmul_mem_iff`).
+- Transfer to G: ι(C) ⊆ Im F_H (`lift_mem_range`); under (Rig) (for every b ≠ 0, fewer than a fraction 2^{−N} of the c ∈ C have ι(b e_j + c) ∈ Im F_H), a first-moment count gives a shift w with ι(v(x) + Mw) ∈ Im F_H iff q divides the number of ones (`exists_forall_not_of_card`, `exists_point_not_mem`).
+- The projection: x ↦ oneHot(ι(v(x) + Mw)) is a literal projection (`isLitProj_point`), so MOD_q projects into the image pair (`exists_modProjects`; `modProjects_linear` for G = ZMod q without (Rig)).
+- The rungs: under `SmolenskyBound`, for primes p ≠ q and every depth h, every depth-h AC⁰[p] program deciding membership in Im F_H has s entries with exp(N^ε) ≤ (q − 1)s + 1 (`rung_AC0p`, `rung_AC0p_linear`); under `HastadBound`, the AC⁰ version for q = 2 (`rung_AC0`, `rung_AC0_linear`).
+- Trees: a ternary tree of depth d + 1 at the constraint j (`TernaryTree`) gives the vectors a^σ = e_j + M z^σ, supported exactly on the leaf constraints of σ and pairwise disjoint (`vec_ne_zero_iff`, `vec_disjoint`), hence (Proj_N) with N = 3·2^d once e_j ∉ C (`TernaryTree.isProj`); the rungs on such hosts (`rung_AC0p_tree`, `rung_AC0p_tree_linear`, `rung_AC0_tree_linear`).
+
+**Scope.** The circuit bounds enter as the hypotheses `SmolenskyBound` and `HastadBound`. The host properties are hypotheses: the tree (a tree-like ball of radius about ½ log₆ n), e_j ∉ C, and (Rig) for G = A₅. Their verification on random hosts, and with it the statement that Im F_H ∉ AC⁰[p] for A₅ at every p on random hosts, is a paper result not yet in the docs.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
