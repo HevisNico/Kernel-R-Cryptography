@@ -769,3 +769,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: Lemma 3.2‴ in Lean: the pair-unit lemma (P) and the class lemma (K), with density
   ≤ 1/2 for every G and ≤ 1/5 for A₅ (`MatchingLocal.lean`, author LE), and the locality lemma (G)
   with a selection count and sharpness examples (`BergeLocal.lean`, LG).
+- 2026-12-10: (K) is false w.h.p. (`CIRCUIT-RUNGS.md` §5.5; KM, refereed by R14): on random
+  4-regular hosts every cut has min(L_J, L_Jc) ≤ 5 with probability 1 − O(1/n), by a first moment
+  over a coarse labelling certified twice with interval arithmetic. For |G| even, A₅ included, no
+  cut has both boundary projections 5-wise uniform, for any b, and two-sided peeling certifies at
+  most 4-wise uniformity for every G. |G| odd and other host families are open.

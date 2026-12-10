@@ -122,7 +122,9 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   template of the ladder host H_L with expanders in place of paths, and the bound holds for Z₅ too.
   What it shows is that Θ(n)-uniform cuts exist on some expanding host families that are not
   3-uniform. The obstructions of `CIRCUIT-RUNGS.md` §5.5 (see its erratum) concern 3-uniform hosts
-  whose variables, boundary included, have degree ≥ 3. (K) of `CIRCUIT-RUNGS.md` §5.4 is untouched.
+  whose variables, boundary included, have degree ≥ 3. (K) of `CIRCUIT-RUNGS.md` §5.4 is untouched
+  here; it is false w.h.p. on random 4-regular hosts for |G| even (§5.5 there, KM), so on those
+  3-uniform hosts no cut is even 5-uniform on both sides, in contrast with H_ext.
 
 ## 1. Setting, injectivity and stopping sets
 
@@ -718,7 +720,9 @@ h_{jℓ} ≠ 0, and Q is *on a matching* 𝔐 if I(Q) ⊆ 𝔐. An output is *ac
 in an edge of I(Q); r(Q) is the number of active outputs, and χ_Q := ω^Q. A *system on 𝔐* is
 {y : Q_i(y) = a_i, i ≤ t} with every Q_i on 𝔐. B^{(L)}_H is the set of constraints that lie on a
 Berge cycle of length ≤ L, and B*_H is B^{(3)}_H together with the constraints that contain a
-variable of a Berge 2-cycle. i(G) is the least index of a proper subgroup of G (5 for A₅).
+variable of a Berge 2-cycle. i(G) is the least index of a proper subgroup of G (5 for A₅). The
+labels (P), (K), (G) are local to Lemma 3.2‴; (K) here is not the conjecture (K) of
+`CIRCUIT-RUNGS.md` §5.4.
 
 **Lemma 3.2‴** [paper, refereed by R13; KD]. Let Hom(G, Z_p) = 0.
 - (P) For Φ : G² → F_p and λ, μ, ν ∈ G, Φ(λbμcν, d) + U(b, c) + V(b, d) + W(c, d) is constant for
@@ -1138,7 +1142,7 @@ of size σ. Its AC⁰ rung holds under (NC_5) at that v, by §4.2(v).
 - **What H_ext reformulates** [paper, refereed]. It turns the existence of a Θ(n)-uniform cut for
   the doubled-host curricula C_{H_ext(v*), g, g′} into the unsatisfiability of b_{g,g′}. (K) of
   `CIRCUIT-RUNGS.md` §5.4, which is about random 3-uniform 4-regular hosts with random b, is
-  untouched.
+  untouched here; it is false w.h.p. there for |G| even (`CIRCUIT-RUNGS.md` §5.5, KM).
 - **The ladder template** [paper, refereed; R6]. H_ext is the template of the ladder host H_L of
   `CIRCUIT-RUNGS.md` §3: two copies glued along degree-2 seam variables u_j, with the two paths of
   H_L replaced by expanders. Unlike H_L, H_ext is expanding: unique-neighbour expansion is inherited
@@ -1482,3 +1486,5 @@ or abstracts), except where marked.
 - 2026-12-10: Lemma 3.2‴ in Lean: (P) and (K), with the densities 1/2 and, for A₅, 1/5
   (`lean/MatchingLocal.lean`), and (G) with a selection count and sharpness examples
   (`lean/BergeLocal.lean`); §3.2‴, status, §5 and credits updated.
+- 2026-12-10: pointers to the refutation of (K) of `CIRCUIT-RUNGS.md` §5.4 (§0 Reading, §4.6); the
+  label (K) of Lemma 3.2‴ disambiguated.

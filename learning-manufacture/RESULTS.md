@@ -764,7 +764,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Reading.**
 - **The rung must be posed on expanding hosts without a channel.** H_L satisfies every host hypothesis of S2 and none of Theorem A, and there the rung is provable by Håstad and Smolensky for any G that is not a p-group. On expanding hosts nothing beyond the exact-degree depth-2 slice is proved.
-- **Three open statements.** (K): k-uniform cuts with k = n^{Ω(1)} for A₅ on random 4-regular hosts (gives AC⁰). (P_p): probabilistic F_p-degree ≥ n^δ for A₅ there (gives AC⁰[p]; false for Z₃ at p = 3). (SD_q): designs of degree n^{Ω(1)} with support exp(n^{o(1)}) for b a bounded number of violations from satisfiable (gives AC⁰[q] through the union bound).
+- **Three open statements.** (K): k-uniform cuts with k = n^{Ω(1)} for A₅ on random 4-regular hosts (gives AC⁰); refuted w.h.p. for |G| even, see the entry "(K) is false w.h.p.". (P_p): probabilistic F_p-degree ≥ n^δ for A₅ there (gives AC⁰[p]; false for Z₃ at p = 3). (SD_q): designs of degree n^{Ω(1)} with support exp(n^{o(1)}) for b a bounded number of violations from satisfiable (gives AC⁰[q] through the union bound).
 - **The twin test.** (E8) applies at AC⁰[p] for every p, not only p = 3. Since lower bounds for problems in P are legitimate there, the test becomes: the argument must fail for the twins contained in AC⁰[p]. The per-rung table of `last-gate/TOPDOWN.md` §5ter is amended accordingly.
 
 **Scope.**
@@ -789,7 +789,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Scope.** Separators are arbitrary Boolean functions and projections are literal projections; circuit size and depth (the AC⁰ cost of the local tests, the decoding and the reductions) are not formalised, and Håstad and Razborov–Smolensky enter only as hypotheses. Not in Lean: Corollary 2.2(4), the Z₃ interpolant, D₀ = Θ(N) for random b, s_sat and s_exp of H_L, and §§4–7.
 
-## Obstructions to (K): certificates of k-uniform cuts valid for every b stop at k ≤ max(11, n/39); (K) for a fixed random b is not refuted (paper, refereed, with an erratum: KP's Theorem A is false; `last-gate/CIRCUIT-RUNGS.md` §5.5)
+## Obstructions to (K): certificates of k-uniform cuts valid for every b stop at k ≤ max(11, n/39); (K) itself is refuted w.h.p. on random hosts for |G| even in the next entry (paper, refereed, with an erratum: KP's Theorem A is false; `last-gate/CIRCUIT-RUNGS.md` §5.5)
 
 **Claim.** (K) is the open statement of the previous entry: on random 4-regular hosts with random unsatisfiable b (G = A₅), some cut J has both boundary projections, of Unif Sat(J) and of Unif Sat(J^c), k-wise uniform with k = n^{Ω(1)}. By Theorem 5.2 it would give AC⁰ bounds. The results below obstruct it; they do not refute it.
 - **Peeling is capped at k ≤ max(11, n/39) on every 4-regular host (k ≤ max(11, n/51) and k = O(n^{0.387}) by KX's Theorem A′, in Lean: see the PeelScale entry); k ≤ 11 is open beyond n < 612.** If both sides of a cut peel relative to every set of at most k boundary variables (the closure lemma of Benabbas–Georgiou–Magen–Tulsiani and Kothari–Mori–O'Donnell–Witmer), both projections are k-wise uniform, for every G and every b. Such a cut needs |∂J| ≥ n/3 + 2k. KP's Theorem A (|∂J| ≤ n/3 when both closing costs are ≥ 13) is false: collaborator LK found a counterexample while formalising it in Lean (a 4-regular host with injective scopes, closing costs 13 and ∞, n = 2919N/4 and 3|∂J| = n + 3N/4), re-checked by referee R7 with independent code (`last-gate/kp_theoremA_cex.py`). R7's corrected bound, 12|∂J| ≤ 4n + τ₅ (τ₅ counts the free variables at scale 5), hence |∂J| ≤ 5n/13, caps two-sided peeling at k ≤ max(11, n/39), with no girth and no randomness; k ≥ 12 needs τ₅ ≥ 24k. KP's Corollary A (every cut has a side with a stuck set of at most 12 private boundary variables, so k ≤ 11) lost its proof and is open; LK's Lean file proves it on cuts with 3τ_5 ≤ 2τ(5). Exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
@@ -798,7 +798,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Random b (Corollary B′).** In the same scope, w.h.p. no cut is k-uniform with k > 0.1385·n for A₅ (0.1129·n before the erratum: the corrected bound gives E_b |Sat_b(J)|·|Sat_b(J^c)| ≤ |G|^{2n/39} instead of ≤ 1).
 - **Non-abelian structure.** For A₅ the fusion criterion certifies exactly what peeling does, on sides that peel from ∅. A single cycle of stuck constraints is non-uniform for every b, at total variation ≥ 1/4 for A₅ whatever its length; odd cycles are uniform for every b iff |G| is odd. Uniformity beyond peeling exists (a linear free-factor example), and b enters it only through the holonomy of a port graph, up to simultaneous conjugation.
 - **Embeddings.** On random b the two sides of every cut are at Hamming distance ≥ MinDel/2, with MinDel ≥ 0.147726·m w.h.p. for A₅. So a projection of PARITY, MOD_q or the A₅ word problem into the pair carries O(1) crossing-sensitive bits: Barrington-type embeddings by projections are excluded there.
-- **What is left.** (K) for a fixed random b with k = n^{Ω(1)}. A witness needs |∂J| ≤ 5n/13, an excess of 2k − (|∂J| − n/3) ≥ 2k − 2n/39, sides with 2-cores (satisfiability depending on b) once k > n/39, and k ≤ 0.1385n. Below n/39, after the erratum, even two-sided peeling witnesses are excluded only on cuts with τ₅ < 24k, and numerically (n ≤ 90). No candidate is known.
+- **What was left** (superseded on random 4-regular hosts by the next entry). (K) for a fixed random b with k = n^{Ω(1)}. A witness needs |∂J| ≤ 5n/13, an excess of 2k − (|∂J| − n/3) ≥ 2k − 2n/39, sides with 2-cores (satisfiability depending on b) once k > n/39, and k ≤ 0.1385n. Below n/39, after the erratum, even two-sided peeling witnesses are excluded only on cuts with τ₅ < 24k, and numerically (n ≤ 90). No candidate is known.
 
 **Proved on paper** (authors KP, KN, KL, KA and KB; refereed by R5, who checked every claim, re-ran most computations with independent code, and whose repairs are included; KP's Theorem A is false, found by LK in the Lean formalisation and checked by referee R7, whose corrections are included; part of the peeling count in Lean, see Scope).
 - **Erratum (LK, R7).** KP's proof of Theorem A uses one terminal count τ for the thresholds θ = 3 and θ = 5; at θ = 3 all terminals have scale 3, and Lemma 3 gives only 12|∂J| ≤ 4n + 3τ(3). LK's counterexample has L_J = 13, L_Jc = ∞ and 3|∂J| = n + 3N/4. Lemmas 1–3, (PEEL), the counting bound and Lemma 4 stand. R7's corrected Theorem A (12|∂J| ≤ 4n + τ₅ when min(L_J, L_Jc) ≥ 13, so |∂J| ≤ 5n/13) replaces it; the largest |∂J| under its hypothesis lies between n/3 + n/2919 and 5n/13.
@@ -810,7 +810,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 **Reading.**
 - **Closed.** Every certificate of k-wise uniformity valid for all b, with both sides satisfiable for all b, stops at k ≤ max(11, n/39): peeling on every 4-regular host, and all-b surjective uniformity under incidence girth > 20 or w.h.p. for |G| even.
 - **Reopened by the erratum.** Whether these certificates stop at k ≤ 11 (KP's Corollary A for peeling) is open, so peeling witnesses with k = n^{Ω(1)} are excluded by no proof; exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
-- **Open.** (K) for a fixed random b is not refuted. Its witnesses must be cuts chosen after b, with internal dependencies on both sides. Single cycles fail for A₅.
+- **Open before the next entry.** (K) for a fixed random b was not refuted; on random 4-regular hosts it now is, for |G| even. Off random hosts, its witnesses must be cuts chosen after b, with internal dependencies on both sides. Single cycles fail for A₅.
 - **Embeddings.** On random b, word-problem embeddings by projections are dead; they survive only for MinDel = O(1) or through coded AC⁰[p] reductions, both open.
 
 **Scope.**
@@ -819,6 +819,40 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Not refereed, not used.** KA's obstruction theorem for Z_p on random hosts and first-moment computation for thin cuts.
 - **Literature.** The closure lemmas (BGMT, KMOW), Puder–Parzanchevski and the irregular Moore bound are recalled.
 - **The class.** AC⁰ only. These are obstructions to one route to AC⁰ bounds on expanding hosts; none of this bears on P versus NP directly.
+
+
+## (K) is false w.h.p.: on random 4-regular hosts every cut has min(L_J, L_Jc) ≤ 5 (paper, refereed; certified twice with interval arithmetic: `last-gate/CIRCUIT-RUNGS.md` §5.5)
+
+**Claim.** Consider random 4-regular hosts (configuration model with rejection). With probability 1 − O(1/n), every cut with J, J^c ≠ ∅ has min(L_J, L_Jc) ≤ 5, where L_S is the least closing cost of side S.
+- For |G| even, A₅ included, every b and every cut, some side has Sat_b(S) = ∅ or a boundary projection that is not 5-wise uniform. So k ≤ 4, and (K) of the previous entries is false.
+- The obstruction is on supports. It also excludes (K_supp) and (k, δ)-almost uniformity with δ < 1/4.
+- Through Lemma 1 (d_S ≤ L_S), min(d_J, d_Jc) ≤ 5: two-sided peeling certifies at most 4-wise uniformity, for every G.
+
+**Proof** (collaborator KM; refereed by R14 with independent code and an independent certificate).
+- **Local form.** L_S ≥ 6 iff S has no f0 constraint, no free variable lies in two f1 constraints, and no f2 has two f1-variables. Costs 3, 4, 5 are an f0, a double f1, and a path f1–f2–f1.
+- **Coarse labelling.** The half-edges get labels B / F1 / N1 / N0 per side. An admissible labelling exists iff min(L_J, L_Jc) ≥ 6, and it is then unique; the sides interact only through the boundary.
+- **First moment.** E[#cuts] ≤ poly(n)·exp(n sup Φ₆). Small sides contribute 1.25/n + O(n^{−1.4}), because L_S ≥ 6 forces |F_S| ≥ 7|S|/16.
+- **Certification.** sup Φ₆ < 0 on σ ∈ [1/256, 1/2], by weak duality and the vertices of boxes, re-evaluated in exact rationals and interval arithmetic.
+  - The original certificate: 12,918 boxes, sup Φ₆ ≤ −0.0075, re-verified (boxes disjoint, exact volume).
+  - An independent certificate: 8,367 boxes, ≤ −0.0050.
+- **Images.** W.h.p. no three constraints have cycle rank ≥ 2. So a cheapest closing tree maps onto a stuck tree, a tight 2-cycle or a tight 3-cycle, and these are never surjective when |G| is even.
+- **The threshold is sharp for the method.** sup Φ₅ ≥ 0.0202, so 5 is beyond the first moment. This agrees with the exact search (min(L_J, L_Jc) = 5 on 20 of 26 hosts).
+
+**Checks** (R14, independent code).
+- The local form against the greatest fixed point on 33,568 sides.
+- The coarse encoding against all 73,722 cuts of six small hosts.
+- 2-cycles in all 36 slot patterns, and 3-cycles in all 216.
+- Exhaustive search on 11 hosts with n ≤ 18.
+- 0 mismatches throughout.
+
+**Scope.**
+- **Asymptotic.** The failure probability is about 100/n.
+- **|G| odd is open.** Tight 3-cycles are uniform there, and random hosts contain about 36 cycles of three constraints.
+- **Bound.** k ≤ 4, not k ≤ 3.
+- **Host model.** Only random 4-regular 3-uniform hosts are covered.
+- **Not affected.** (TD), (P_p), (SD_q), and the AC⁰ rung by other routes.
+- **Assumption.** Correct directed rounding in mpmath.
+- **Lean.** Not formalised. The closing costs themselves are in `lean/KUniform.lean`; the certificate is numerical (interval arithmetic).
 
 ## The native pair is universal: every disjoint pair of CNF projections is a literal projection of an arrow-of-time pair (Lean, `lean/UniversalPair.lean`)
 

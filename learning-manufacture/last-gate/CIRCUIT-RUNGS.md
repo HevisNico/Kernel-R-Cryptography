@@ -6,17 +6,22 @@ uniform interpolants (Theorem 2.1, Corollary 2.2), the MOD_q embedding on the la
 implication "k-uniform cut ⇒ AC⁰ bound" (Theorem 5.2), the exact-degree depth-2 slice of AC⁰[q]
 and the calibration facts are [paper, refereed by a second collaborator]. Theorem 3.3(b),
 Theorem 5.2 and §7.3 hold only in the referee's repaired form, which is the form stated. On
-expanding hosts both rungs are open beyond that depth-2 slice; three precise open statements, (K),
-(P_p) and (SD_q), are isolated. The obstructions to (K) of §5.5 are [paper, refereed by referee
+expanding hosts both rungs are open beyond that depth-2 slice; three precise statements are
+isolated: (K), refuted w.h.p. on random 4-regular hosts for |G| even (§5.5), and the open
+statements (P_p) and (SD_q). The obstructions to (K) of §5.5 are [paper, refereed by referee
 R5], in R5's repaired form, except KP's Theorem A, which is false (erratum, found by collaborator
 LK during the Lean formalisation and checked by referee R7). With R7's corrected bound
 |∂J| ≤ 5n/13 in its place, certificates of k-wise uniformity valid for every b stop at
 k ≤ max(11, n/39). Collaborator KX's sharper Theorem A′ (|∂J| ≤ 19n/51, in Lean) caps two-sided
 peeling at k ≤ max(11, n/51), proves Corollary A on hosts with n < 612, and in its multiscale form
-shows that two-sided peeling certifies only k = O(n^{0.387}); Corollary A is open beyond n < 612,
-and (K) for a fixed random b stays open. The deterministic core of §§1–3 is in Lean
-(`lean/PinnedSplit.lean`): Theorem 2.1, Corollary 2.2, Lemmas 3.1 and 3.2 with the reductions of
-Theorem 3.3, and the bounds of §1.3; circuit size and depth, and the classical bounds, are not.**
+shows that two-sided peeling certifies only k = O(n^{0.387}); Corollary A is open beyond n < 612.
+(K) itself is false w.h.p. (§5.5; collaborator KM, refereed by referee R14 with independent code
+and an independent certificate): on random 4-regular hosts every cut has min(L_J, L_Jc) ≤ 5 with
+probability 1 − O(1/n), so for A₅ (any |G| even) no cut has both boundary projections 5-wise
+uniform, for any b. The AC⁰ rung on random hosts remains open by other routes. The deterministic
+core of §§1–3 is in Lean (`lean/PinnedSplit.lean`): Theorem 2.1, Corollary 2.2, Lemmas 3.1 and
+3.2 with the reductions of Theorem 3.3, and the bounds of §1.3; circuit size and depth, and the
+classical bounds, are not.**
 Written up on 2026-12-10. The
 theory is collaborator AC's (a label, not the class AC⁰). Referee R4 checked every claim
 independently, re-ran AC's two checks, ran independent ones, and required the corrections that are
@@ -91,8 +96,9 @@ circuits read the N port bits of a state.
   specific to A₅. [paper, refereed, repaired]
 - **Expanding hosts, AC⁰.** Braverman–Tal transfers to the alphabet G. If the pair (H, b) has a
   k-uniform cut, every depth-h AC⁰ separator has size exp(k^{Ω(1/h)}) − poly(N) (Theorem 5.2).
-  Whether random hosts have such cuts is open (K), and k-wise indistinguishability alone would not
-  suffice. [paper, refereed, repaired; (K) conjecture]
+  On random 4-regular hosts such cuts do not exist w.h.p. for k ≥ 5 when |G| is even, A₅ included
+  ((K) is false, §5.5), and k-wise indistinguishability alone would not suffice. [paper, refereed,
+  repaired; (K) false w.h.p. for |G| even]
 - **Obstructions to (K) (§5.5).** Collaborators KP, KN, KL, KA and KB attacked (K); referee R5
   checked them, with repairs. Peeling (the closure lemma of BGMT and KMOW) makes both boundary
   projections k-wise uniform for every G and b. KP's Theorem A (|∂J| ≤ n/3 when both closing
@@ -105,11 +111,19 @@ circuits read the N port bits of a state.
   (n ≤ 90).
   Every certificate valid for all b, with both sides satisfiable for all b, stops at
   k ≤ max(11, n/39) under incidence girth > 20, and w.h.p. on random hosts when |G| is even (the
-  repaired Theorem C). For a fixed random b, (K) is not refuted: a witness needs |∂J| ≤ 5n/13, an
-  excess of 2k − (|∂J| − n/3) ≥ 2k − 2n/39 over the b-average count of solutions (so sides with
-  2-cores once k > n/39), and k ≤ 0.1385n for A₅. Single cycles
-  fail for A₅, at total variation ≥ 1/4. On random b, Barrington-type embeddings by projections
-  carry O(1) bits. [paper, refereed, partly repaired; Theorem A false; checked; (K) open]
+  repaired Theorem C). These caps left (K) open for a fixed random b (a witness needed
+  |∂J| ≤ 5n/13, an excess of 2k − (|∂J| − n/3) over the b-average count of solutions, and
+  k ≤ 0.1385n for A₅); the next item refutes it on random hosts. Single cycles fail for A₅, at
+  total variation ≥ 1/4. On random b, Barrington-type embeddings by projections carry O(1) bits.
+  [paper, refereed, partly repaired; Theorem A false; checked]
+- **(K) is false w.h.p. (§5.5)** [paper, refereed by R14; certified twice with interval
+  arithmetic]. Collaborator KM: on random 4-regular hosts, with probability 1 − O(1/n), every cut
+  has min(L_J, L_Jc) ≤ 5. So for |G| even, A₅ included, every cut has a side whose boundary
+  projection is not 5-wise uniform, for every b (k ≤ 4), and two-sided peeling certifies at most
+  4-wise uniformity for every G. A first moment over a coarse labelling of half-edges, exact for
+  min(L_J, L_Jc) ≥ 6, has exponent sup Φ₆ < 0; at 5 it is positive (sup Φ₅ ≥ 0.0202), in line with
+  KS's exact search. Asymptotic (failure probability about 100/n); |G| odd and other host families
+  are open.
 - **Expanding hosts, AC⁰[p].** Razborov–Smolensky arguments are lower bounds on the probabilistic
   F_p-degree pdeg. The exact designs of rung S3 do not reach it on random b (their supports are too
   large for the union bound). They do give the exact-degree depth-2 slice: if q ∤ |G|, no Boolean
@@ -618,13 +632,24 @@ class (§7.4).
 - So the uniformity of the pins (Braverman), not equality of moments, carries the AC⁰ rung (AC; the
   logic is confirmed by R4).
 
-### 5.4 Do k-uniform cuts exist? [conjecture, open; the partial result is paper, refereed, with R4's scope; obstructions in 5.5]
+### 5.4 Do k-uniform cuts exist? [conjecture; false w.h.p. for |G| even (5.5)]
 
-**(K)** [conjecture] On random 4-regular hosts with random unsatisfiable b (G = A₅), some cut J has
-proj_{∂J} Unif Sat(J) and proj_{∂J} Unif Sat(J^c) both k-wise uniform, with k = n^{Ω(1)}. AC expects
-k = Θ(n). By Theorem 5.2, (K) gives the AC⁰ rung on such hosts, with size exp(n^{Ω(1/h)}).
+**(K)** [conjecture; false w.h.p., §5.5] On random 4-regular hosts with random unsatisfiable b
+(G = A₅), some cut J has proj_{∂J} Unif Sat(J) and proj_{∂J} Unif Sat(J^c) both k-wise uniform,
+with k = n^{Ω(1)}. AC expects k = Θ(n). By Theorem 5.2, (K) would give the AC⁰ rung on such
+hosts, with size exp(n^{Ω(1/h)}).
 
-**Status** (after 5.5 and its erratum). (K) is open. Every certificate of k-wise uniformity valid
+**Status** (after 5.5). **(K) is false w.h.p.** (KM, refereed by R14). On random 4-regular hosts,
+with probability 1 − O(1/n), every cut has min(L_J, L_Jc) ≤ 5. For |G| even, A₅ included, a
+cheapest closing tree then maps onto a tree or a tight cycle of at most three constraints, which
+kills 5-wise uniformity of that side for every b. So k ≤ 4 for every cut and every b, and
+two-sided peeling gives k ≤ 4 for every G. The result is asymptotic (failure probability about
+100/n) and specific to this host model. Still open: |G| odd on unconditioned random hosts (tight
+3-cycles are uniform there); other host families; k ≤ 3 asymptotically (it holds on KS's 26
+hosts); (TD). The caps below remain the best results off random hosts.
+
+*Status before KM's result* (after 5.5 and its erratum). (K) was open. Every certificate of k-wise
+uniformity valid
 for all b, with both sides satisfiable for all b, stops at k ≤ max(11, n/39): for peeling on every
 4-regular host, and for all such certificates under incidence girth > 20, or w.h.p. on random hosts
 when |G| is even. These caps were k ≤ 11 before KP's Theorem A was found false; k ≤ 11 is now
@@ -664,14 +689,15 @@ expectation.
 - **Missing.** Large supports (|I| > s), where expansion says nothing: a global statement of the
   code-distance type, which AC compares to the closure step of Theorem A [heuristic].
 
-### 5.5 Obstructions to (K) [paper, refereed, partly repaired; Theorem A false; Lean in part; (K) open]
+### 5.5 Obstructions to (K) [paper, refereed; Theorem A false; Lean in part; (K) false w.h.p.]
 
 This is the attack on (K) by collaborators KP, KN, KL, KA and KB, refereed by R5. Here [paper,
 refereed] means proved on paper by the collaborator named and checked step by step by R5, with
 R5's repairs included; arguments marked R5 are R5's own. Where a collaborator and R5 differ, R5's
 version is given, and the repair is said. R5 re-ran most computations with code independent of
-the collaborators'; the exceptions are marked. **The outcome is a set of obstructions, not a
-refutation.**
+the collaborators'; the exceptions are marked. **The outcome of that attack is a set of
+obstructions, not a refutation;** the refutation of (K) on random hosts for |G| even came later,
+from KM's first moment (refereed by R14), in the block after KS's exact search.
 
 **Erratum** (2026-12-10). KP's Theorem A below is false. Collaborator LK found this while
 formalising the section in Lean (`lean/KUniform.lean`), with an explicit counterexample; R5 had
@@ -1105,8 +1131,84 @@ constant corrected by R7 after the erratum].
   on the 30 hosts). On hosts without cycles of at most 3 constraints (n ≤ 120), trees alone exclude
   min(L_J, L_Jc) ≥ 5 on 5 of 6 hosts, so removing short cycles also removes the witnesses with
   L = 5; on hosts without cycles of at most 4 constraints (n = 180 to 300), "M(J) ≥ 5" is
-  undecided after 600 s. These girth hosts come from switchings and are not uniform. The asymptotic
-  direction is open both ways, and nothing here bears on k = n^{Ω(1)}.
+  undecided after 600 s. These girth hosts come from switchings and are not uniform.
+  Asymptotically, min(L_J, L_Jc) ≤ 5 w.h.p. (KM, next block); whether ≤ 4 holds asymptotically is
+  open.
+
+**First moment for two-sided closing costs: (K) is false w.h.p. (KM; refereed by R14)** [paper,
+refereed; certified with interval arithmetic, twice; checked].
+- **Theorem (KM).** On random 4-regular hosts (configuration model with rejection: m = 4n/3
+  ordered triples of distinct variables, distinct scopes), with probability 1 − O(1/n), every cut
+  with J, J^c ≠ ∅ has min(L_J, L_Jc) ≤ 5.
+- **Corollary.** With probability 1 − O(1/n):
+  - (a) min(d_J, d_Jc) ≤ 5 for every cut (Lemma 1). So two-sided peeling certifies at most 4-wise
+    uniformity, for every G: the random-host form of Corollary A, with 5 for 12 (R14).
+  - (b) If |G| is even, A₅ included, then for every b and every cut some side S has
+    Sat_b(S) = ∅ or a boundary projection that is not 5-wise uniform. The obstruction is on
+    supports. So k ≤ 4 for every cut and every b, and (K) is false (5.4); so are (K_supp) and
+    (k, δ)-almost uniformity with δ < 1/4.
+- *Local form* (KM) [paper; checked R14: 33,568 sides against the greatest fixed point, 0
+  mismatches]. c(v, j) = 1 at boundary variables and c(v, j) ≥ 2 at free ones, with equality iff
+  another constraint of v is an f1 whose free variable is v (f_i: a constraint of S with i free
+  variables; an *f1-variable* is the free variable of an f1). Cost 3 means an f0; cost 4 means an
+  f1 whose free variable lies in a second f1; cost 5 means a path f1–f2–f1 through an f2 with two
+  f1-variables. So L_S ≥ 5 iff (i) S has no f0 and (ii) no free variable lies in two f1; L_S ≥ 6
+  iff moreover (iii) no f2 has two f1-variables. A cover stuck tree of cost c has c − 2
+  constraints.
+- *Encoding* (KM) [paper; checked R14: labellings counted by backtracking on all 73,722 cuts of six
+  hosts with n = 9 and 12, 0 mismatches]. Each half-edge is labelled by its side and by B (its
+  variable is a boundary variable), F1 (the edge of an f1-variable into its f1), N1 (the three
+  other edges of an f1-variable) or N0 (the edges of the other free variables). Allowed variables:
+  mixed sides with all labels B, or one side with N0⁴ or F1 N1³. Allowed constraints: one side,
+  with multiset {F1, B, B}, {N0, N0, B}, {N0, N1, B}, or any multiset in {N0, N1}³. An admissible
+  labelling exists iff min(L_J, L_Jc) ≥ 6, and it is then unique. The sides interact only through
+  the common boundary.
+- *First moment* [paper]. E[number of cuts with min(L_J, L_Jc) ≥ 6] ≤ poly(n)·exp(n sup Φ₆), with
+  Φ = H(q_v) + (4/3)H(q_c) − 4H(μ), from multinomial bounds alone; simple hosts have probability
+  bounded below (about e^{−3}). Given σ = |J|/m and the shares (u₁, u₂, u₃) of f1, f2, f3 on each
+  side, with 3u₁ ≤ u₂ + 3u₃, the inner maximisation is explicit. sup Φ₆ = −0.1226, −0.0952,
+  −0.0588, −0.0453, −0.0166 and −0.0082 at σ = 1/2, 0.3, 0.1, 0.05, 0.01 and 1/256 [checked: KM;
+  R14 by two methods].
+- *Small sides* (KM; analytic bound R14). L_S ≥ 6 gives 3e₁ ≤ e₂ + 3e₃ and
+  4|F_S| = e₁ + 2e₂ + 3e₃ (e_i the number of f_i), so |F_S| ≥ 7|S|/16, and all 4|F_S| half-edges of
+  F_S lie in the 3|S| slots of S. Over |S| ≤ m/256 the union bound is
+  Σ C(m,s)C(n,f)[3s]_{4f}/[4n]_{4f} = 1.25/n + O(n^{−1.4}), since t(s,f) ≤ (4.872·(s/n)^{5/16})^s
+  and 4.872·192^{−5/16} = 0.942. The leading term (s = 2) vanishes on simple hosts.
+- *Certification* [checked; KM, and independently R14]. Weak duality gives
+  U(μ) := log Zv(λ) + (4/3) log Zc(ρ) − 4⟨λ + ρ, μ⟩ + 4Σ μ log μ ≥ Φ for all duals. U is convex and
+  μ is multi-affine in the box coordinates, so the maximum over a box is at its 32 vertices.
+  Vertices are re-evaluated with exact rationals and mpmath interval arithmetic; infeasible boxes
+  are discarded by an exact test.
+  - KM: 12,918 boxes; sup Φ₆ ≤ −0.0075 on [1/256, 0.1] and ≤ −0.0300 on [0.1, 1/2].
+  - R14 (other coordinates, other duals, own code): 8,367 boxes; ≤ −0.0050 and ≤ −0.0200.
+  - R14 re-verified KM's boxes: pairwise disjoint (KM's script assumed it), exact volume, all upper
+    ends < 0.
+  - J ↔ J^c covers σ > 1/2. Assumed: correct directed rounding in mpmath.
+- *Images* [paper; checked R14]. W.h.p. no three constraints have cycle rank ≥ 2 (about 100/n
+  expected). The image of a cover stuck tree of cost ≤ 5 is therefore a stuck tree (Lemma 4), a
+  tight 2-cycle with at most one pendant constraint (KN's even cycle, every G ≠ 1), a tight
+  3-cycle (KN's odd cycle: not surjective iff |G| is even), or a non-tight unicyclic set
+  (counting). Checks: 2-cycles in all 36 slot patterns over Z₂, Z₃, S₃, A₄, A₅, never surjective;
+  tight 3-cycles in all 216 patterns, never surjective over S₃ and A₅, always surjective over Z₃.
+- *T = 5 is beyond the first moment.* sup Φ₅ ≥ 0.0202, certified at σ = 0.235 with sides
+  (f1, f2, f3) = (0.081, 0.135, 0.019) and (0.123, 0.365, 0.277) and |∂J|/n = 0.303. This proves
+  nothing about existence, and it agrees with KS (min(L_J, L_Jc) = 5 on 20 of 26 hosts).
+  Exhaustive search (R14): no cut with min(L_J, L_Jc) ≥ 6 for n = 12, 15, 18 (11 hosts).
+- *Scope.*
+  - Asymptotic only: the failure probability is about 100/n, dominated by triples of constraints
+    of cycle rank 2.
+  - k ≤ 4, not k ≤ 3 (k ≤ 3 holds on KS's 26 hosts).
+  - For |G| odd the argument fails exactly at tight 3-cycle images, and random hosts have about 36
+    cycles of three constraints. It holds for every G ≠ 1 on hosts without them, for example
+    random hosts conditioned on that event. A planted first moment should handle |G| odd on
+    unconditioned hosts; this has not been done.
+  - Only random 4-regular 3-uniform hosts are covered: nothing for 3-regular or mixed hosts, other
+    degrees or arities, explicit families, or hosts whose girth grows with n.
+  - Not touched: (TD), i.e. k-wise indistinguishability; Theorem 5.2 and the AC⁰ rung by other
+    routes; (P_p); (SD_q).
+  - The 2-cycle part is KN's even-cycle theorem at ℓ = 2. "Validated against the Lean fixed
+    point" in KM's notes means against a Python reimplementation of `closeOp`.
+
 
 **Fourier analysis, cycles, free factors and holonomy (KN)** [paper, refereed; checked].
 - **Fourier peeling.** The Fourier coefficients of proj_K Unif Sat_b(J) are sums over labellings ρ
@@ -1348,7 +1450,17 @@ checked].
     changes Θ(n) outputs; H1 does not limit it. No such reduction is known. Calibration (KB): for
     Z₃ at p = 3 it must fail, since the Gauss form separates in depth-2 AC⁰[3] (§7.1).
 
-**What is left of (K)** (R5's verdict, stated precisely; corrected by R7 after the erratum).
+**What is left of (K)** (R5's verdict, corrected by R7 after the erratum; superseded on random
+hosts by KM, refereed by R14).
+- **Refuted w.h.p.: (K) as stated.** For A₅, and every G of even order, on random 4-regular hosts,
+  with probability 1 − O(1/n), no cut has both boundary projections 5-wise uniform, for any b. This
+  also excludes (K_supp) and (k, δ)-almost uniformity with δ < 1/4. Peeling certifies at most
+  k = 4 there, for every G.
+- **Open:** |G| odd on random hosts; other host families (3-regular, mixed, explicit, girth growing
+  with n); k ≤ 3 asymptotically; (TD); Corollary A on every 4-regular host.
+- The items below, written before KM's result, remain the best results off random hosts. Under
+  incidence girth > 20 and on every 4-regular host they are unchanged, and the requirements listed
+  under "Not refuted" now describe a witness only on such hosts.
 - **Capped linearly, k ≤ 11 open: k-wise uniformity certified for every b.** Before the erratum
   each item read k ≤ 11; that came from Theorem A.
   - **Peeling**, on every 4-regular host with injective scopes, with no girth and no randomness:
@@ -1380,7 +1492,8 @@ checked].
   every b, at total variation ≥ 1/4, whatever its length. By Lemma 4′, for |G| even every connected
   stuck set of cycle rank ≤ 1 with at most k private variables kills k-wise uniformity, for every
   b.
-- **Neither direction is settled.** Nothing here refutes (K) with k = n^{Ω(1)}, and no candidate
+- **Before KM's result neither direction was settled.** For A₅ on random 4-regular hosts (K) is
+  now refuted (KM); a witness, if any, must be sought on other hosts or for odd |G|. No candidate
   witness is known. After the erratum even peeling is excluded by proof only above n/39. The
   exact searches for peeling stop at n = 90. Those for stuck trees and tight unicyclic sets (KS)
   hold for every b and reach n = 300: for A₅ they exclude 4-wise uniformity on every host tested,
@@ -1589,6 +1702,8 @@ shadow, two boundary variables joined inside J kill the 2-wise uniformity of the
 | R5 | 5.5, Lemma 3: 973 random one-sided structures, every admissible θ; 12 perturbation runs from all-f2 sides | largest slack −2 (−1 under local search); never above 0 |
 | R5 | 5.5, local search maximising min(L_J, L_Jc), n = 60 to 240 | never above 4 (not the maximum: 5 by exact search, KS) |
 | KS, re-checked by R11 | 5.5, exact SAT search over all cuts for stuck trees (closing costs) and tight unicyclic stuck sets of cost ≤ 4, 30 random 4-regular hosts (`reg.py`, n = 60 to 300, seeds 1–5) | A₅: no cut with M(J) ≥ 5 on 26 hosts (n ≤ 240, and n = 300 seed 1); M(J) = 4 on all 30 (27 by a star); trees only: max min(L_J, L_Jc) = 5 on 20 hosts, 4 on 6, never 6; Z₃ (even cycles only): no cut with M(J) ≥ 5 for n ≤ 240; hosts without cycles of ≤ 4 constraints: undecided |
+| KM, re-checked by R14 | 5.5, first moment for min(L_J, L_Jc) ≥ 6: interval certificate of sup Φ₆ (12,918 boxes, exact vertex re-evaluation), and Φ₅ at σ = 0.235 | sup Φ₆ ≤ −0.0075 on [1/256, 1/2]; sup Φ₅ ≥ 0.0202 |
+| R14 | 5.5, local form against the greatest fixed point (33,568 sides); coarse encoding against all 73,722 cuts of six hosts (n = 9, 12); 2- and 3-cycles over all slot patterns (Z₂, Z₃, S₃, A₄, A₅); independent certificate (8,367 boxes); disjointness of KM's boxes; exhaustive search, n = 12, 15, 18 (11 hosts) | 0 mismatches; 2-cycles never surjective, tight 3-cycles never surjective over S₃, A₅ and always over Z₃; sup Φ₆ ≤ −0.0050; boxes disjoint; no cut with min(L_J, L_Jc) ≥ 6 |
 | LK, re-checked by R7 | 5.5, the counterexample to Theorem A, N = 4 and 8 (`kp_theoremA_cex.py`): closing costs by Knuth's algorithm and by plain iteration, Lemma 3 for θ = 3, 4, 5, the boundary identity, the Lean bounds, d_J and d_Jc | L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4: Theorem A fails; Lemma 3 holds, with equality at θ = 3; 12\|∂J\| ≤ 4n + τ₅ holds; d_J = 4, d_Jc = 0 |
 | R7 | 5.5, simulated annealing over 4-regular hosts and cuts maximising min(d_J, d_Jc), exact d_S by MILP, n = 30, 45 (two seeds), 60, about 26 minutes per run | min(d_J, d_Jc) = 3 in every run (reached within 901 steps), never 4 |
 | R5 | 5.5, validation of the exact search: MaxSAT d_S against exhaustive search (600 triples), lazy search against exhaustive search (120 decisions) | 0 mismatches |
@@ -1671,7 +1786,9 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   variables.
 - **Three precise open statements** (R4's assessment).
   - **(K)**: k-uniform cuts of (H, b) with k = n^{Ω(1)}, for A₅ on random 4-regular hosts with
-    random unsatisfiable b. It gives the AC⁰ rung (Theorem 5.2). After 5.5 and its erratum,
+    random unsatisfiable b. It would give the AC⁰ rung (Theorem 5.2). **It is false w.h.p.**
+    (KM, refereed by R14; 5.5): every cut has min(L_J, L_Jc) ≤ 5, so k ≤ 4 for |G| even, for
+    every b. What follows is the assessment before that result. After 5.5 and its erratum,
     certificates valid for every b, peeling included, stop at k ≤ max(11, n/39), which does not
     exclude k = n^{Ω(1)}; whether they stop at k ≤ 11 is open. A witness for a fixed random b needs
     |∂J| ≤ 5n/13, an excess t_J + t_Jc ≥ 2k − (|∂J| − n/3) (sides with 2-cores once k > n/39) and
@@ -1686,7 +1803,8 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   is open, and the exact searches find min(d_J, d_Jc) ≤ 3 up to n = 90. Certificates that hold
   for every b with both sides satisfiable for every b are capped likewise (the repaired Theorem C,
   under incidence girth > 20, or w.h.p. for |G| even). So peeling-type certificates of (K) with
-  12 ≤ k ≤ n/39 are not excluded by proof, only made implausible by the searches. Above n/39
+  12 ≤ k ≤ n/39 are not excluded by proof on every host, only made implausible by the searches; on
+  random hosts KM's first moment excludes k ≥ 5 w.h.p. for every G (min(d_J, d_Jc) ≤ 5). Above n/39
   what is left is a statement for a fixed b, about cuts whose sides have 2-cores and a large
   excess. On random b, KB's Lemma H puts the two sides of every cut at Hamming distance
   ≥ MinDel/2 = Θ(n) (§1.3), so word-problem embeddings by projections, the mechanism of §3, carry
@@ -1713,16 +1831,18 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 
 ## 11. Open
 
-- **(K)**, **(P_p)** and **(SD_q)** (§10). For (K): certificates valid for every b with
-  12 ≤ k ≤ n/39, and, for a fixed random b, cuts with |∂J| ≤ 5n/13, excess
-  t_J + t_Jc ≥ 2k − (|∂J| − n/3) and k ≤ 0.1385n (5.5, after the erratum).
+- **(P_p)** and **(SD_q)** (§10). (K) is false w.h.p. on random 4-regular hosts for |G| even
+  (5.5, KM). Open around it: |G| odd on random hosts (tight 3-cycles), k ≤ 3 asymptotically, other
+  host families; off random hosts, certificates valid for every b with 12 ≤ k ≤ n/39, and, for a
+  fixed b, cuts with |∂J| ≤ 5n/13, excess t_J + t_Jc ≥ 2k − (|∂J| − n/3) and k ≤ 0.1385n.
 - **Long propagation chains** on random hosts (4.3).
 - **k-uniform cuts beyond the partial result** (5.4): both sides of the cut, non-abelian G, and
   supports larger than s.
 - **Back to 3-uniform hosts** (`HOST-MAP.md` §4.6): the doubled-host curricula have Θ(n)-uniform
   cuts thanks to a degree-2 seam and arity 4. Whether such cuts can be kept on 3-uniform 4-regular
   hosts is where they meet the obstructions of 5.5.
-- **The peeling constant** (5.5): max min(d_J, d_Jc) is at most 3 on every 4-regular host tested.
+- **The peeling constant** (5.5): max min(d_J, d_Jc) is at most 3 on every 4-regular host tested,
+  and at most 5 w.h.p. on random 4-regular hosts (KM's first moment, through Lemma 1).
   KP's Corollary A (≤ 12 on every 4-regular host) is open after the erratum beyond n < 612; what
   is proved is k ≤ max(11, n/51) and k = O(n^{0.387}) for two-sided peeling (Theorem A′).
   Whether min(d_J, d_Jc) is bounded at all, and whether ≤ 3 holds, are open. A counterexample to Corollary A must use the stopping distance on both sides (the
@@ -1873,6 +1993,12 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   lemma). Refereed by R11 with independent code, who corrected two counts (27 stars, 20 hosts with
   max min(L) = 5), added the hosts without short cycles, and corrected "least fixed point" to
   "greatest fixed point" in the definition of closing costs.
+- **First moment for two-sided closing costs (§5.5):** KM (the theorem, the local form, the coarse
+  encoding, the first moment and the certificate). Refereed by R14 with independent code and an
+  independent certificate (8,367 boxes), who also gave the analytic bound for small sides,
+  checked the disjointness of KM's boxes, added the corollary on peeling, the images of cost-5
+  trees (2- and 3-cycles over all slot patterns) and the exhaustive search for n ≤ 18, and
+  delimited the scope (|G| odd, failure probability about 100/n).
 - **Refereeing of the erratum to §5.5:** R7. R7 re-checked LK's counterexample with independent
   code (`kp_theoremA_cex.py`), located the failing step, and corrected the dependent statements:
   - the corrected Theorem A (|∂J| ≤ n/3 + τ₅/12, hence 5n/13) from LK's Lean bounds, and the
@@ -1933,3 +2059,9 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 - 2026-12-10: §5.5 and §8, KS's exact search for tree and tight-unicyclic obstructions (A₅ and Z₃,
   n ≤ 300), re-checked by R11 with independent code; R5's local-search value 4 for min(L_J, L_Jc)
   is not the maximum (5 on 20 of 26 hosts); closing costs are a greatest fixed point (R11).
+- 2026-12-10: §5.5, (K) is false w.h.p.: on random 4-regular hosts every cut has
+  min(L_J, L_Jc) ≤ 5 with probability 1 − O(1/n) (KM's first moment over a coarse labelling,
+  certified with interval arithmetic; refereed by R14 with an independent certificate). For |G|
+  even, A₅ included, no cut has both boundary projections 5-wise uniform, for any b; two-sided
+  peeling certifies at most 4-wise uniformity for every G. Header, §0, §5.4, KS's block, "What is
+  left of (K)", §§10–11, credits updated.
