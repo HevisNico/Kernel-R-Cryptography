@@ -341,6 +341,32 @@ with J given by m bits, P by n bits and x in one-hot form.
 uniformly in J, an interpolant of the unsatisfiable system b cut into J and J^c along the shared
 variables ∂J.
 
+**Moving one constraint across the cut** [Lean: `lean/CutTransition.lean`; statements KC, Lean
+LT]. Write Φ_J(y) for the cut state of Corollary 2.2(1), Con(j, a) for the ports of the label
+(j, a) and Var(v, g) for those of (v, g), valid lessons or not.
+- **Normal form** (`cutMap_eq_biUnion`). For every assignment z, Φ_J(z|_{∂J}) is the disjoint
+  union of the Con(j, z|_j), j ∈ J, and of the Var(v, z_v), v interior to J.
+- **Transition** (`cutMap_insert`, with three disjointness lemmas). For j ∉ J, Φ_{J∪{j}} is Φ_J
+  plus Con(j, z|_j) plus the Var(v, z_v) of the variables that j closes, all pairwise disjoint.
+  Φ_J(y) ⊆ Φ_{J′}(y′) iff J ⊆ J′ and y, y′ agree on ∂J ∩ ∂J′ (`cutMap_subset_cutMap_iff`).
+- **Lived block** (`block_valid`, `cutMap_insert_sdiff_mem_arrowA_iff`). If z satisfies j, the
+  added block is a family of at most 4 pairwise disjoint lessons of C_b; the added set is a
+  packing union iff z can be changed on the private variables of j so as to satisfy j.
+- **Fusion** (`cutMap_union`): for disjoint J₁, J₂, Φ_{J₁∪J₂} is Φ_{J₁} ⊔ Φ_{J₂} plus the Var
+  lessons of the variables that the fusion closes.
+- **Lesson commutation** (`sep_cutMap_insert_of_cutU`, `sep_cutMap_insert_of_cutV`). For every
+  separator D and every z satisfying j: if z|_{∂J} ∈ U_J or z|_{∂J′} ∈ V_{J′}, then D takes the
+  same value on Φ_J(z|_{∂J}) and on Φ_{J′}(z|_{∂J′}) (`LessonSwitch.separator_family`).
+- **Freedom** (`cutMap_sigma_injective`, `exists_separator_cutMap`). If b is unsatisfiable,
+  (J, y) ↦ Φ_J(y) is injective, and any values on the neutral cut states (in neither A_C nor B_C)
+  are taken by some separator. So lesson commutation is the only relation that all separators
+  share across cuts: on neutral states the interpolants of different cuts are unrelated.
+- *Reading* (KC). An argument for (Sep) that uses only properties common to all separators is an
+  argument cut by cut (Corollary 2.2(1)); the joint structure of the 2^m interpolants can enter
+  only through circuit size. [checked; KC] On small Z₂, Z₃ and S₃ instances, 63–92% of the
+  pinned cut points are neutral, and no instance (170 tested) has an order of the constraints
+  without a neutral-to-neutral step.
+
 **Z₃: the Gauss form is an interpolant** [paper, refereed]. Let λ be a Gauss certificate over F₃:
 Σ_j λ_j row_j = 0 and Σ_j λ_j b_j = β ≠ 0, where row_j·x = x_{W(j,1)} + x_{W(j,2)} + x_{W(j,3)}. Put
 ℓ_J(x) := Σ_{j∈J} λ_j (row_j·x − b_j).
@@ -1136,11 +1162,18 @@ checked].
     ≈ 96% of b [checked; no formula for A₄].
   - This is the first explicit b-dependent uniformity, outside the fusion criterion and
     Theorem C. It lives on sides without 2-cores and does nothing against support obstructions.
-- **Binary cores and local deficiency** [paper, refereed by R10]. If I peels relative to F_I,
+- **Binary cores and local deficiency** [paper, refereed by R10; Lean: `lean/CoreDeficiency.lean`,
+  LB]. If I peels relative to F_I,
   |Sat_b(I)| = |G|^{|F_I|} for every b, by (PEEL) (`card_extensions_eq`); a binary stuck set of
   rank ≥ 2 and cost ≤ k kills k-uniformity for every G and b (rank 1: TV = 1/4 for odd cycles,
   ≥ 2/3 for even ones). A stuck I that peels from ∅ with |∂₁I| > |vars(I)| − |I| is a support
   obstruction of cost |∂₁I|, independent of b. This extends Lemma 4 (trees) and Lemma 4′.
+  - In Lean: `BinaryCore.card_solSet` and `BinaryCore.not_kWise` (rank ≥ 2 as |F_I| < |I|);
+    `proj_mono`, `not_kWise_of_stuck` (the "peels from ∅" form); `peelsRel_empty_of_connected`
+    and `connected_not_kWise` (a connected core of degree ≤ 2 with a leg peels from ∅);
+    `sign_not_kWise` (a non-trivial homomorphism to an exponent-2 group and even degrees off the
+    legs); `one_sub_le_tvUnif_marginal` (TV ≥ 1 − |Sat_b(I)|/|G|^{|K|} for every law supported
+    on Sat_b(S)). Not in Lean: Proposition F, the rank-1 values (1/4, 2/3), general Lemma 4′.
 - **(K_supp) and almost-uniformity** [paper, refereed by R10]. Theorem 5.2 uses only k-uniform
   laws supported on U_J and V_J, so (K_supp) suffices, and it implies (TD) at a fixed cut
   (`FORMULA-RUNGS.md` §4.3); every known obstruction and every counting cap applies to it. The
@@ -1762,6 +1795,10 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
     2-regular cores (Proposition F), annihilating cores, binary cores, local deficiency, (K_supp)
     and the AGM correction.
   - **LK3:** the Lean formalisation of Theorem A′ (`lean/PeelScale.lean`).
+  - **LB:** the Lean formalisation of binary cores and local deficiency
+    (`lean/CoreDeficiency.lean`).
+- **§2, moving one constraint across the cut:** statements and numerics by KC; Lean formalisation
+  by LT (`lean/CutTransition.lean`).
 - **Refereeing of KX's holonomy block:** R10, with independent code: the hypotheses (totally
   real G, Γᵘ_I connected) and conventions of Proposition F, its topological reading, the scope of
   the TV estimates and of the probability 1/5, TV ≥ 1/2 for non-perfect totally real G, the
@@ -1838,3 +1875,6 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 - 2026-12-10: §5.5, KX's holonomy formula for 2-regular cores, annihilating cores, binary cores,
   local deficiency and (K_supp), refereed by R10 (two of KX's claims, "S₃: TV = 1/2 for every e"
   and "A₄ blocked", are false as written and corrected); credits updated.
+- 2026-12-10: §5.5, binary cores and local deficiency in Lean (`lean/CoreDeficiency.lean`, LB).
+- 2026-12-10: §2, moving one constraint across the cut (KC), in Lean (`lean/CutTransition.lean`,
+  LT): normal form, transition, lived block, fusion, lesson commutation and freedom.

@@ -738,3 +738,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   Layers hosts identified block by block have w.h.p. only constant collisions (h·1, h′·1) with
   h³ = h′³, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the resulting AC⁰ bound
   holds for Z₅ too and is not the A₅ rung of `CIRCUIT-RUNGS.md` §10.
+- 2026-12-10: binary cores, local deficiency and the sign obstruction in Lean
+  (`CoreDeficiency.lean`; author LB): support obstructions to k-wise uniformity of a cut side, for
+  every G and every b.
+- 2026-12-10: moving one constraint across the cut in Lean (`CutTransition.lean`; statements KC,
+  author LT): the transition of cut states, lesson commutation for every separator, and freedom on
+  neutral cut states, so that lesson commutation is the only relation all separators share.

@@ -1087,6 +1087,42 @@ Collaborator K2's two-host theorem, refereed by R9 (`last-gate/TWO-HOST.md`), an
 
 **Scope.** Not in Lean: joint expansion w.h.p. (Lemma 8), the absence of far collisions w.h.p. (Lemmas 2–3, Propositions 4, 5, 9), the explicit probability bounds, Proposition 12, the regime Δ ≤ 6 and the AC⁰ consequence. `t ≠ 1` in Lemma 6 needs injective scopes in which every variable occurs; without them it is false. Open: Δ = 6 for A₅, the configuration model, and the one-host statement (NC_5′).
 
+## Support obstructions to k-wise uniformity in Lean: binary cores, local deficiency, the sign obstruction (Lean, `lean/CoreDeficiency.lean`)
+
+Collaborator KX's binary-core and local-deficiency lemmas, refereed by R10 (`last-gate/CIRCUIT-RUNGS.md` §5.5), formalised by collaborator LB on top of `lean/KUniform.lean`. `KWise W b S k` is the conclusion of `boundary_kwise_uniform`: every set K of at most k boundary variables of S has fibres of equal size.
+
+**Claim.**
+- **Binary cores.** If each constraint of I has exactly one position in K, on a variable private to I, then |Sat_b(I)| = |G|^{|vars(I) \ K|} for every b; if moreover |vars(I) \ K| < |I| (rank ≥ 2), the projection of Sat_b(I) on K is not onto, and any side S ⊇ I with K on its boundary and |I| ≤ k is not k-wise uniform, for every G with |G| ≥ 2 and every b.
+- **Local deficiency.** For I ⊆ S, the projection of Sat_b(S) on K ⊆ vars(I) lies in that of Sat_b(I). A stuck I that peels from ∅ with |vars(I)| < |I| + |∂₁I| kills k-wise uniformity at cost |∂₁I|, for every b. A connected core of degree ≤ 2 with a leg peels from ∅, so it has |G|^{|vars(I)| − |I|} solutions.
+- **Sign obstruction.** A non-trivial homomorphism from G to a group of exponent 2, with every non-private variable of even degree, fixes the product of the legs: the projection is not onto.
+- **Laws.** Every law supported on Sat_b(S) has a K-marginal at total variation ≥ 1 − |Sat_b(I)|/|G|^{|K|} from uniform.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,506 declarations, standard axioms only).
+- `BinaryCore.card_solSet`, `BinaryCore.card_solSet_eq`, `BinaryCore.proj_ne_univ`, `BinaryCore.not_kWise`.
+- `proj_mono`, `proj_privates_ne_univ`, `not_kWise_of_subset`, `not_kWise_of_stuck`, `kWise_of_peelsRel`.
+- `peelsRel_empty_of_connected`, `card_solSet_of_connected`, `three_mul_card_add_card_privates`, `connected_not_kWise`.
+- `prod_privates_eq`, `sign_proj_ne_univ`, `sign_not_kWise`.
+- `one_sub_card_div_le_tvUnif`, `one_sub_le_tvUnif_marginal`, `proj_eq_univ_of_marginal_uniform`.
+
+**Scope.** Not in Lean: KX's character formula (Proposition F), the exact rank-1 values (TV = 1/4 for odd cycles, ≥ 2/3 for even ones), Lemma 4′ for general unicyclic sets, and whether such cores occur in 4-regular hosts. The counting statements assume |G| ≥ 2 and Sat_b(S) ≠ ∅ (otherwise `KWise` holds vacuously).
+
+## One constraint across the cut: lesson commutation is the only relation all separators share (Lean, `lean/CutTransition.lean`)
+
+Collaborator KC's transition lemmas for the cut map of `lean/PinnedSplit.lean`, formalised by collaborator LT (`last-gate/CIRCUIT-RUNGS.md` §2). Φ_J(y) is the cut state of Corollary 2.2(1); a separator D is false on A_C and true on B_C.
+
+**Claim.**
+- **Transition.** For j ∉ J and every assignment z, Φ_{J∪{j}}(z) is Φ_J(z) plus the constraint lesson of j and the variable lessons of the variables j closes, pairwise disjoint; if z satisfies j these are at most 4 disjoint lessons of C_b. Two cut states are nested iff the cuts are nested and the boundary values agree. Disjoint cuts fuse in the same way.
+- **Lesson commutation.** For every separator D and every z satisfying j, if z restricted to ∂J lies in U_J, or z restricted to ∂(J ∪ {j}) lies in V_{J∪{j}}, then D(Φ_J) = D(Φ_{J∪{j}}).
+- **Freedom.** If b is unsatisfiable, (J, y) ↦ Φ_J(y) is injective and every choice of values on the neutral cut states (in neither A_C nor B_C) is realised by a separator. So a lower-bound argument that uses only properties common to all separators is an argument cut by cut: the joint structure of the interpolants can enter only through circuit size.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,506 declarations, standard axioms only).
+- `cutMap_eq_biUnion`, `cutMap_insert`, `disjoint_cutMap_conLesson`, `disjoint_cutMap_closedBy`, `cutMap_subset_cutMap_iff`, `cutMap_union`: normal form, transition, nesting, fusion.
+- `block_valid`, `cutMap_insert_sdiff_mem_arrowA_iff`: the lived block.
+- `separator_block`, `sep_cutMap_insert`, `sep_cutMap_insert_of_cutU`, `sep_cutMap_insert_of_cutV`: lesson commutation.
+- `cutMap_sigma_injective`, `exists_separator_eqOn_neutral`, `exists_separator_cutMap`, `exists_separator_ne`: freedom.
+
+**Scope.** Separators are arbitrary Boolean functions here; nothing is said about circuit size. KC's further paper statements (a refutation system "one circuit for all cuts", which bounds only the invariant version (Inv), and a density-transport lemma) are in the working notes and not refereed. KC's numerics: on small Z₂, Z₃ and S₃ instances, 63–92% of the pinned cut points are neutral.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
