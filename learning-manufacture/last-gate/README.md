@@ -539,6 +539,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `keylemma_check.py` | round 8 Key Lemma at minimal (IN, OUT)-obstructions: misses ∪IN, no private lesson, 7\|F\| − 4\|N(F)\| ≥ Σ(a(u) − 4) + \|F₂\| (403/403) | `python3 keylemma_check.py` |
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 | [`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rung S2: rank-r linear invariants of the instance curriculum C_b. Its §9 summarises the checks on tiny hosts: marginal ranks, exact walk searches, the proof run as an algorithm, controls, adversarial searches | none (no script in the repository) |
+| [`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md) (a paper section, refereed except the attack on Conjecture B; its scripts are in the working notes, not in this folder) | rung S3: degree-d zero-set invariants of the instance curriculum C_b. Its §8 summarises the exact computations on tiny hosts: span tests at d ≤ 3, a degree-2 dual test, forced closure, unguarded controls; §6.3 and §6.5 the holed-marginal and nilpotence checks | none (no script in the repository) |
 
 ## Changelog
 
@@ -601,3 +602,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   lies between ⌊s/Δ⌋ + 1 and (2 + 3|G|)(s + 1), with s the satisfiability width. An F_p version holds
   modulo Alon–Linial–Meshulam, with a weaker self-contained Fourier version. One form suffices for
   Z₃ over F₃. Added to the table of §10.
+- 2026-12-10: rung S3 of the invariant ladder, written up as a paper section
+  (`DEGREE-INVARIANTS.md`; author V2, referee R2; attack on Conjecture B by V3, not refereed;
+  experiments by Y; not in Lean). For q ∤ |G|, the instance curriculum C_b has designs of degree
+  Ω(n) on random hosts, so no zero-set invariant of degree o(n) exists over F_q (Theorem A, classical
+  in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B).
+  Added to the table of §10.

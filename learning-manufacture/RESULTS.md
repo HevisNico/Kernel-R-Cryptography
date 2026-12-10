@@ -630,6 +630,38 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 
 **Scope.** Generic only. The instance curriculum C_b, the closure, realisability and local integrality of the previous entry are not formalised, so no lower bound for C_b is proved in Lean. Over GF(p^k) with k > 1 the additive monoid is only the F_p-span, and the general-field statement takes the needed inclusion as a hypothesis.
 
+## Degree-d zero-set invariants: no invariant of degree o(n) when q ∤ |G| (classical), A₅ over F₂, F₃, F₅ open (paper, refereed; `last-gate/DEGREE-INVARIANTS.md`)
+
+**Claim.** This is rung S3 of the ladder. The invariants of the instance curriculum C_b (rank-r entry above) considered here are common zero sets {w : P₁(1_w) = ⋯ = P_k(1_w) = 0} of polynomials of degree ≤ d over F_q.
+- **Designs.** A design of degree d is an F_q-valued weighting of the lived states that every set of at most d ports sees with total weight 1. It exists iff no single polynomial of degree ≤ d vanishes on the lived states and not on [N] (a separator), and then there is no degree-d zero-set invariant.
+- **Inside Nullstellensatz.** A separator of degree d gives a Nullstellensatz refutation of degree d of exact cover in the lesson encoding. With the one-hot encoding the relation is one-directional: an NS pseudo-expectation of degree 3d + 3 gives a design of degree d, not conversely.
+- **Theorem A (q ∤ |G|).** Let G be any finite group and q a prime with q ∤ |G|. If every set I of at most s_exp constraints has at least c|I| variables that lie in exactly one constraint of I, then C_b has a design of degree ⌊c·s_exp/(2(c + 3))⌋ over F_q. On random hosts this is about εn/8: there is no zero-set invariant, and no separator, of degree o(n).
+- **Upper bounds.** A monomial separator of degree ≤ 4(s_sat + 1) exists over every field, with s_sat the satisfiability width; it is not an invariant in general. The junta of the rank-r entry is a zero-set invariant of degree ≤ (2 + 3|G|)(s_sat + 1) (immediate, noted at write-up).
+- **Calibration.** For Z₃ over F₃ a degree-1 invariant exists (Gauss), and the proof of Theorem A breaks exactly there: |Sat| = 3^e ≡ 0 cannot be normalised.
+- **Conjecture B.** For A₅ over F₂, F₃ and F₅, where the proof breaks in the same way (60^e ≡ 0), designs of degree Ω(n) exist on random hosts. Open.
+
+**Proved on paper** (author V2; refereed by a second collaborator, R2, who checked every claim and whose corrections are included; not in Lean).
+- **Cov reformulation.** Designs and separators are decided by packings of at most d lessons, with a dual condition local to each packing. Packings are split partial assignments (|G| ≥ 3).
+- **Nullstellensatz.** The inclusion S3 ⊆ NS (lesson encoding), and the one-directional relation with one-hot pseudo-expectations. A global signed measure with satisfied marginals gives a design; the converse fails on K₄.
+- **Theorem A.** Uniform measures on the solutions of expansion closures, peeling and consistency. q ∤ |G| is used only to invert |Sat(K)|, a power of |G|. Classical in substance (Grigoriev, Buss–Grigoriev–Impagliazzo–Pitassi, Ben-Sasson–Impagliazzo, Schoenebeck, Tulsiani, Chan; "design" from Beame–Impagliazzo–Krajíček–Pitassi–Pudlák); only the invariant reading is new.
+- **Upper bound.** The monomial separator, with constant 4 (R2's improvement of 7).
+- **Closure.** Ind_d, the least closed degree-d variety containing ∅: an invariant exists iff [N] ∉ Ind_d, for families of polynomials. A design suffices; at d = 1 the two conditions coincide (S1); a degree-shift lemma.
+
+**Conjecture B: one strategy** (V2's holed marginals; V3's attack, not refereed).
+- **The strategy.** Product measures with fixed local tables that depend only on b, split into holed marginals (M1) and joint nilpotence (M3) of the pair operators. V3 shows on paper, not refereed, that (M1) and (M3) would give designs of degree Ω(εn/ℓ₀) on expanding hosts: branchings reduce to paths.
+- **Checks.** (M1) holds for A₅ over F₂, F₃, F₅ for all 60 right-hand sides (checked by V2 on a few, and by R2 on all 60 with independent code). (M3) is impossible for S₃ over F₃ (exhaustive), fails for the conjugation-invariant tables of A₄ over F₂ and of A₅ over F₅, and is undecided for A₅ with arbitrary tables (checked, V3). So this ansatz is probably the wrong lock; Conjecture B is neither proved nor refuted.
+
+**Reading.**
+- **Non-modular characteristic.** S3 does not see non-commutativity there: Z₃ over F₂ is as hard as A₅ over F₇.
+- **Conjecture B** is at once the calibrated S3 rung (it would separate A₅ from Z₃ over F₃) and an apparently open proof-complexity target. The known "PC over every field" bounds for random CSPs assume lax templates, and a latin relation is never lax; no linear NS or PC bound for random A₅ equations in characteristic 2, 3 or 5 is known to us. An integer solution of the level-k affine relaxation would give designs of degree ≈ k/3 over every field at once (R2's route, not checked).
+- **Closure.** At d ≥ 2 the closure of an invariant can do more than a design: on a degenerate tiny host, degree-2 separators exist but no degree-2 invariant (checked). For lower bounds a design suffices.
+
+**Scope.**
+- **Lean.** Nothing.
+- **Tiny-host checks only** (Y; at most 8 constraints, none in the regime of Theorem A). At d ≤ 2 a zero-set invariant exists exactly when a degree-1 one does. A₅ on K₄ has none of degree ≤ 2 over F₂, F₃, F₅, through a degree-2 dual test validated in 18 cases but not proved line by line. The TRI host shows the strictness above. Without the disjointness guard the answers collapse to d = 1. A degree-3 separator for Z₃ over F₅ on K₄ is a small-host artefact.
+- **Literature.** Recalled from abstracts and HTML versions.
+- **The class.** No barrier applies to S3 (`last-gate/TOPDOWN.md` §5ter). The degree of a polynomial is not circuit size: nothing here is a circuit lower bound.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

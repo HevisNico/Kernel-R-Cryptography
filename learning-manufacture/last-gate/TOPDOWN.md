@@ -717,10 +717,11 @@ a hardness that is "only monotone" does not exist there.
 ## 5ter. Barriers (W)
 
 Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2
-lower bound cited in the per-rung table (V's, refereed by R, `LINEAR-INVARIANTS.md`). None of W's items is in Lean or
-has been reviewed by a second collaborator. The literature items are [recalled]: W read their abstracts, and the CHOPRS
-text. (E7) of §6 already asked for a non-natural argument; this section says where the known
-barriers sit on the route.
+and S3 results cited in the per-rung table: the S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3
+statements come from `DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over
+F₂, F₃ and F₅, is open). None of W's items is in Lean or has been reviewed by a second collaborator. The literature
+items are [recalled]: W read their abstracts, and the CHOPRS text. (E7) of §6 already asked for a non-natural
+argument; this section says where the known barriers sit on the route.
 
 - **Invariants are constructive but not large.** [paper] For a fixed curriculum C, the property "σ
   is an invariant of C" has density at most 2^{−(|A_C|+|B_C|)}; for the A₅ gadget this is at most
@@ -777,7 +778,7 @@ barriers sit on the route.
   |---|---|---|
   | S1 | none: linear algebra, provable in PV | [paper] |
   | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed]; walk characterisation and rich fibres: [Lean] (`WalkInvariant.lean`) |
-  | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1 | [paper, sketch] |
+  | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1. A degree argument does work when q ∤ \|G\|: then a design of degree Ω(n) exists on random hosts, so there is no zero-set invariant of degree o(n) (Theorem A of `DEGREE-INVARIANTS.md`, classical in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (its Conjecture B); for Z₃ over F₃ a degree-1 invariant exists (Gauss) | barrier: [paper, sketch]; q ∤ \|G\| (Theorem A there): [paper, refereed; classical in substance]; A₅ over F₂, F₃, F₅ (Conjecture B there): [conjecture] ([`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md)) |
   | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
   | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
@@ -981,3 +982,9 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam, with a weaker
   self-contained Fourier version; one form suffices for Z₃ over F₃. The S2 row of §5ter now points
   to it.
+- 2026-12-10: rung S3 written up as a paper section (`DEGREE-INVARIANTS.md`; refereed by a second
+  collaborator, except the attack on Conjecture B; not in Lean). For q ∤ |G|, C_b has designs of
+  degree Ω(n) on random hosts, so no zero-set invariant of degree o(n) exists over F_q (Theorem A
+  of that file, classical in substance; not the Theorem A of §1.5). The modular case, which contains
+  A₅ over F₂, F₃ and F₅, is open (its Conjecture B). The S3 row of §5ter and the opening sentence of
+  §5ter now point to it.

@@ -592,6 +592,8 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   - Non-commutativity enters only through Hom(G, F_p) = 0: for this class, Z₃ over F₂ is as hard as
     A₅.
   - S3 (zero sets of polynomials of degree ≤ d) is where closure would have to do real work.
+    `DEGREE-INVARIANTS.md` §5 finds that at d ≥ 2 closure can do more than a design, so far only on
+    a degenerate tiny host; its lower bounds use designs only.
 
 ## 9. Numerical checks [checked]
 
@@ -713,7 +715,8 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
 - **The large-p window.** It lies between the thresholds of Theorem 2 and r·log₂ p > 2N.
   [conjecture, V]: r·log p ≤ c·s suffices.
 - **Hom(G, F_p) ≠ 0 with a solvable abelianisation** (for example S₃ over F₂). It is not covered.
-- **Beyond S2.** S3, and nonlinear sketches for S₃.
+- **Beyond S2.** S3 is written up in `DEGREE-INVARIANTS.md`: Theorem A (q ∤ |G|, classical in
+  substance) and Conjecture B (A₅ over F₂, F₃, F₅, open). Nonlinear sketches for S₃ remain open.
 - **Lean.** In `lean/WalkInvariant.lean`: Lemma 2, the rich-fibres remark of §2 and the abstract
   form of Step 6. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
   (`WalkInvariant.image_arrowA_subset_reach`). Still missing: C_b itself, Lemma 1, the closure
@@ -734,6 +737,7 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
 
 ## Changelog
 
+- 2026-12-10: §8 and §11 point to the S3 write-up `DEGREE-INVARIANTS.md`.
 - 2026-12-10: Lemma 2, the rich-fibres remark and the abstract form of Step 6 proved in Lean
   (`lean/WalkInvariant.lean`, audited); status lines updated.
 - 2026-12-09: first version. Theorems 1 and 2, Propositions 3 and 6, the full proof, and a summary
