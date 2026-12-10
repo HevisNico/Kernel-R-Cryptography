@@ -645,3 +645,11 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   and a literal projection put the two projections into (A_C, B_C). Exact covers are exactly the
   inputs with both witnesses. For injective f, every separator extracts the input bit by bit. It is
   a reformulation, not progress. The audit checks 10,294 declarations, standard axioms only.
+- 2026-12-10: obstructions to (K), §5.5 of `CIRCUIT-RUNGS.md` (authors KP, KN, KL, KA, KB; referee
+  R5; not in Lean). Two-sided peeling gives at most 11-wise uniform cuts on every 4-regular host
+  (at most 2-wise on every host tested), and every certificate valid for all b, with both sides
+  satisfiable for all b, stops at k ≤ 11 under incidence girth > 20, or w.h.p. on random hosts when
+  |G| is even. For a fixed random b, (K) is not refuted: a witness needs sides with 2-cores,
+  |∂J| ≤ n/3, an excess of 2k and k ≤ 0.113n for A₅. On random b, Barrington-type embeddings by
+  projections carry O(1) bits. R5's repairs (Theorem B with girth > 20 and Lemma 4′, the repaired
+  Theorem C) are included.
