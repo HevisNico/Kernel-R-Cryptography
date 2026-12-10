@@ -1905,8 +1905,10 @@ By-product for §3.2′: ρ_p ≤ 0.97314, 0.97969, 0.99053, 0.99481 at p = 2, 3
 **Free basis** [paper, completed in refereeing, not re-refereed; Stallings recalled; checked]. If no
 two constraints share two variables at the positions (1, 2) and (1, 2), or (2, 3) and (2, 3), the
 bouquet of the m words z_az_bz_c folds into a folded graph of rank m, so the Y_i form a free basis
-of a free subgroup: Y_j ∉ ⟨Y_i : i ≠ j⟩, and no word program in the other outputs computes Y_j,
-however many reads; rank m excludes word programs, not circuits (Theorem H″ below). The rank is m
+of a free subgroup: Y_j ∉ ⟨Y_i : i ≠ j⟩, so no identity of the free group F(V) expresses Y_j
+through the other outputs, however many reads. This holds in F(V) only: over A₅, constant-free
+words in the other outputs compute Y_j wherever these generate A₅ and determine Y_j [paper,
+refereed], and rank m excludes no circuit either (Theorem H″ below). The rank is m
 on all 680 sampled hosts (n = 30–3000), those with such pairs included [checked]. Matrix phases
 φ_i : G → U(d) are open (NA_d, §8): for d ≥ 3 the local kernel contains the c·ρ·c′, ρ irreducible.
 
@@ -2132,8 +2134,8 @@ conclusion of (VAL) (§8) at (H″, j); this is no counterexample, since (VAL) i
 Structure checked on 48 instances (d = 2, 3).
 - **Stallings rank** [paper, refereed; checked]. With the parent in position 1, the leaf first in
   each pair and no triple repeating a sibling pair, the open chain has rank m (24 of 24 chains,
-  m = 260–1748) and the closed circle m − 1. So rank m excludes word programs, not circuits: on H″,
-  Y_j ∈ ⟨Y_{−j}, z_{v₁}⟩, and the decoder guesses a letter and checks it.
+  m = 260–1748) and the closed circle m − 1. So rank m excludes identities of F(V), not circuits:
+  on H″, Y_j ∈ ⟨Y_{−j}, z_{v₁}⟩, and the decoder guesses a letter and checks it.
 
 **Theorem E2-cut** [paper, refereed]. In E2 with p = 2 and q = 3, let C be a circuit over {∧, ⊕, 1}
 with unbounded fan-in and S ∧-gates, and R a set of r internal signals such that, once their
