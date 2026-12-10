@@ -659,3 +659,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the deterministic core of `CIRCUIT-RUNGS.md` §§1–3 in Lean (`PinnedSplit.lean`):
   Theorem 2.1 (|G| ≥ 2 suffices), the fixed-cut literal projection, the ladder host with MOD_q
   through pins, Theorem 3.3 in conditional form, and the bounds of §1.3.
+- 2026-12-10: lesson switching in Lean (`LessonSwitch.lean`). Fix a block of pairwise disjoint
+  lessons. Restricting a separator to that block gives separators of the residual curriculum, and
+  its value on residual packing unions and their complements does not depend on how the block is
+  split between past and future. This is the elementary case of the pinned splits of
+  `CIRCUIT-RUNGS.md` §2. On the odd cycle, parity satisfies every such identity, so the identities
+  alone give no lower bound.

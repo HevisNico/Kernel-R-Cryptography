@@ -846,6 +846,22 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Not in Lean.** The Cook–Levin step from polynomial-time verifiers to the CNFs: in `separator_extracts_bit` the two sets are assumed to be the projections of the given CNFs. The size of the curriculum, which is linear (one port per input value, variable, clause and occurrence; one lesson per variable value and two per occurrence), is not stated.
 - **Repeated lessons.** The curriculum lists each distinct lesson once, as in `lean/GadgetCurriculum.lean`. Every theorem is about that curriculum. That listing a repeated lesson once changes no packing union (every lesson contains a private port) is a remark of the docstring, not a theorem.
 
+## Lesson switching: restrictions of a separator by lesson blocks separate the residual curriculum (Lean, `lean/LessonSwitch.lean`)
+
+**Claim.** Let S separate the arrow-of-time pair of a curriculum c (A_C ⊆ S, S ∩ B_C = ∅), and let L be a lesson of c. The residual curriculum keeps the lessons of c disjoint from L. For every state x disjoint from L that is a packing union of the residual curriculum, or whose complement in the ports outside L is one, x ∈ S iff x ∪ L ∈ S. The separator cannot tell whether the lesson L was lived or is still to come.
+- **Both cases.** A residual packing union x is lived with L off and lived with L on. If the complement of x outside L is a residual packing union, x is a complement with L off and with L on. The two complement identities are univ \ x = ((univ \ L) \ x) ∪ L and univ \ (x ∪ L) = (univ \ L) \ x.
+- **Restrictions.** Both restrictions of S to the states that fix L, y ↦ [y ∈ S] (L off) and y ↦ [y ∪ L ∈ S] (L on), separate the residual pair, the packing unions of the residual curriculum from their complements outside L.
+- **Blocks of lessons.** The same holds for a family F of pairwise disjoint lessons. Take the residual curriculum of the lessons disjoint from all of them. For every sub-family T ⊆ F and every such state x, x ∪ ⋃T ∈ S iff x ∈ S. The value of the separator does not depend on how the block is split between past and future.
+- **Calibration: the identities alone give no lower bound.** On the odd cycle (ports Fin(2k+1), lessons the edges {i, i+1}, k ≥ 1), every packing union has even size and every complement odd size. Parity of the state therefore separates the pair and satisfies every identity above, yet it is a single GF(2) linear form, the GF(q) rung of `ArrowPair.lean`. A lower bound must use more than these identities.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,922 declarations, standard axioms only).
+- `past_case`, `future_case`, `compl_off`, `compl_on`, `union_mem_arrowA`, `biUnion_mem_arrowA`, `union_mem_arrowA_of_residual`, `union_mem_arrowB_of_residual`: the two cases and the block lemmas.
+- `separator_switch`, `IsBoolSeparator.switch`, `restrict_separates`: one lesson.
+- `family_split`, `separator_family`, `IsBoolSeparator.family`: a block of pairwise disjoint lessons.
+- `cycleCurriculum`, `even_card_of_mem_arrowA`, `odd_card_of_mem_arrowB`, `parity_isSeparator`, `parity_isBoolSeparator`, `parity_switch`: the odd-cycle calibration. The case k = 0 is excluded: there the only lesson is {0}, which covers the single port, so the pair meets.
+
+**Reading.** This is the elementary case of the pinned splits of `last-gate/CIRCUIT-RUNGS.md` §2: part of the state is fixed, and the rest is read as a smaller separation problem. Here the fixed part is a block of whole lessons, and the smaller problem is the arrow-of-time pair of the residual curriculum. A lower-bound argument can restrict a separator lesson by lesson and stay inside the native family. The odd cycle shows that it must also use something these identities do not see, such as the computations the restrictions share.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
