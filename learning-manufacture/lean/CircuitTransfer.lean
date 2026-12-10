@@ -3,7 +3,7 @@ import ACCircuit
 
 /-! # Circuit size and depth through literal projections
 
-This file is item M6 of collaborator SP's spine design (link L4′, "transfer through literal
+This file is item M6 of the spine design (link L4′, "transfer through literal
 projections"). It changes no existing file.
 
 Why a new lemma is needed. `MonoCircuit.NSeq.subst` (`NegPoly.lean`) substitutes variables and
@@ -15,7 +15,7 @@ literals.
 Setting. A literal substitution `σ : ACCircuit.LitSubst X Y` sends every variable of `X` to a
 constant or to a literal `y v == b` of `Y` (`ACCircuit.lean`); `V : List Y` is any list holding
 every `v` that `σ` reads negatively. `SizeLE f s` is the straight-line circuit size of
-`MonoCircuit.NSeq` (the body of SP's `CircuitSizeLE`, so either closes the other by `exact`). A
+`MonoCircuit.NSeq` (the body of the spine `CircuitSizeLE`, so either closes the other by `exact`). A
 map `π : (ι → Bool) → Finset α` from bit strings to states is a literal projection (`IsLitProj`,
 the body of `PinnedSplit.IsLiteralProjection`, which is not imported here) if every port is
 constantly in, constantly out, in iff a given bit is `true`, or in iff a given bit is `false`; the
@@ -33,11 +33,11 @@ Main results
    `≤ s + 2|V|` with `≤ t + |V|` NOT gates.
 3. Literal projections. `IsLitProj.exists_litSubst`: a literal projection, read on port bits, is
    a literal substitution: `bitsOf (π y) = σ.apply y`. `transfer_size`: if `f` has circuit size
-   `s`, then `y ↦ f (bitsOf (π y))` has size `≤ s + |ι|` (SP's design states `s + 2|ι|`);
+   `s`, then `y ↦ f (bitsOf (π y))` has size `≤ s + |ι|` (the design states `s + 2|ι|`);
    `transfer_negCircuit`: size `≤ s + 2|ι|` with `≤ t + |ι|` NOT gates; `transfer_AC`: for the
    unbounded fan-in programs of `ACCircuit.lean`, size and depth are kept exactly.
 4. Separation. `ProjectsInto 𝒜 ℬ A B π`: `π` is a literal projection sending `A` into `𝒜` and `B`
-   into `ℬ` (SP's `PairProjects`, for an arbitrary pair of sets of states instead of the lived
+   into `ℬ` (the spine `PairProjects`, for an arbitrary pair of sets of states instead of the lived
    pasts and futures of a curriculum). `SeparatesStates 𝒜 ℬ f`: `f` is `true` on the port bits of
    every state of `𝒜` and `false` on those of every state of `ℬ`. `transfer_size_sep`: a separator
    of `(𝒜, ℬ)`, read through `π`, separates `(A, B)`, with the size bound of `transfer_size`;
@@ -46,8 +46,8 @@ Main results
 Not formalised: no concrete projection is identified here (the ladder projection of CIRCUIT-RUNGS
 Lemma 3.2 is in `PinnedSplit.lean`, the input projection of the universal pair in
 `UniversalPair.lean`), and the passage from `ProjectsInto` and `SeparatesStates` to the lived
-pasts and futures of a curriculum (SP's `PairProjects` and `SeparatesNative`) is left to the spine
-files, where it is a field-by-field repackaging.
+pasts and futures of a curriculum (the spine `PairProjects` and `SeparatesNative`) is left to the
+spine files, where it is a field-by-field repackaging.
 -/
 
 namespace CircuitTransfer
@@ -197,7 +197,7 @@ section Size
 variable {X Y : Type}
 
 /-- **Circuit size** (straight-line De Morgan programs, `MonoCircuit.NSeq`; inputs and constants
-counted). The body is literally that of collaborator SP's `CircuitSizeLE`. -/
+counted). The body is literally that of the spine design's `CircuitSizeLE`. -/
 def SizeLE (f : (X → Bool) → Bool) (s : ℕ) : Prop :=
   ∃ (l : List ((X → Bool) → Bool)) (k : ℕ), NSeq l k ∧ f ∈ l ∧ l.length ≤ s
 
@@ -249,7 +249,7 @@ theorem stateOf_bitsOf {α : Type} [Fintype α] [DecidableEq α] (w : Finset α)
 
 /-- A map from bit strings to states is a **literal projection**: every port is constantly in,
 constantly out, in iff a given bit is `true`, or in iff a given bit is `false`. The body is
-literally that of `PinnedSplit.IsLiteralProjection` (collaborator SP's `IsLitProj`). -/
+literally that of `PinnedSplit.IsLiteralProjection` (the spine design's `IsLitProj`). -/
 def IsLitProj {ι α : Type} (π : (ι → Bool) → Finset α) : Prop :=
   ∀ q, (∀ y, q ∈ π y) ∨ (∀ y, q ∉ π y) ∨
     ∃ k, (∀ y, q ∈ π y ↔ y k = true) ∨ (∀ y, q ∈ π y ↔ y k = false)
@@ -316,7 +316,7 @@ section Separation
 variable {α : Type} [Fintype α] [DecidableEq α]
 
 /-- The pair `(A, B)` of sets of inputs **projects by literals** into the pair `(𝒜, ℬ)` of sets of
-states: `π` is a literal projection sending `A` into `𝒜` and `B` into `ℬ`. (Collaborator SP's
+states: `π` is a literal projection sending `A` into `𝒜` and `B` into `ℬ`. (The spine design's
 `PairProjects`, with an arbitrary pair of sets of states in place of the lived pasts and futures
 of a curriculum.) -/
 structure ProjectsInto {ι : Type} (𝒜 ℬ : Set (Finset α)) (A B : Set (ι → Bool))
@@ -327,7 +327,7 @@ structure ProjectsInto {ι : Type} (𝒜 ℬ : Set (Finset α)) (A B : Set (ι �
 
 omit [DecidableEq α] in
 /-- `f`, read on port bits, **separates** `(𝒜, ℬ)`: `true` on every state of `𝒜`, `false` on every
-state of `ℬ`, anything elsewhere. (The orientation of collaborator SP's `SeparatesNative` and of
+state of `ℬ`, anything elsewhere. (The orientation of the spine design's `SeparatesNative` and of
 `M2.Separates`; `PinnedSplit.IsSeparator` and CIRCUIT-RUNGS use the opposite one.) -/
 def SeparatesStates (𝒜 ℬ : Set (Finset α)) (f : (α → Bool) → Bool) : Prop :=
   (∀ x, stateOf x ∈ 𝒜 → f x = true) ∧ ∀ x, stateOf x ∈ ℬ → f x = false
@@ -340,7 +340,7 @@ theorem SeparatesStates.comp {ι : Type} {𝒜 ℬ : Set (Finset α)} {A B : Set
   ⟨fun y hy => hf.1 _ (by rw [stateOf_bitsOf]; exact hπ.past y hy),
     fun y hy => hf.2 _ (by rw [stateOf_bitsOf]; exact hπ.future y hy)⟩
 
-/-- **Transfer through a literal projection** (collaborator SP's `transfer_size`, with the
+/-- **Transfer through a literal projection** (the spine design's `transfer_size`, with the
 sharper bound `s + t` in place of `s + 2t`): a separator of `(𝒜, ℬ)` of circuit size `s`, read
 through `π`, separates `(A, B)` and has circuit size `≤ s + t`. -/
 theorem transfer_size_sep {t : ℕ} {𝒜 ℬ : Set (Finset α)} {A B : Set (Fin t → Bool)}

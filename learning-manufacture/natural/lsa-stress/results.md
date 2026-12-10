@@ -3,8 +3,8 @@
 Scope: the natural greedy ensemble only. Curriculum of k = round(c·n) uniform random 3-subsets of n ports (duplicates
 merged), random order, greedy maximal packing P, public key (curriculum L, W = ∪P). Task: find any exact cover of W
 by curriculum triples inside W (H_W). c ∈ {3, 4, 4.5, 5} (6.3 added once, for a decoy-density check).
-Following the coordinator's instruction, no new SAT/MILP cost-scaling runs were made. The only CaDiCaL numbers below are
-the fixed-budget side columns in the SP table, which were already running when the instruction arrived.
+No new SAT/MILP cost-scaling runs were made. The only CaDiCaL numbers below are
+the fixed-budget side columns in the SP table, which were already running when such runs were stopped.
 
 ## Verdict (short)
 

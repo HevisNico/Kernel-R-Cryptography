@@ -7,8 +7,8 @@ Context. Lemma 3.2′ of HOST-MAP §3.2′ (degree 1, robustly) bounds the bias
 `D_Δ = 1 + 3(Δ − 1)(2Δ − 1)` (`64` at `Δ = 4`). Its step (b) is combinatorial: among the active
 constraints a greedy choice gives `⌈r/D_Δ⌉` pairwise non-close ones, `C`; after fixing every
 variable outside `⋃_{j ∈ C} vars(j)`, a constraint `i ∉ C` meets at most one `vars(j)`, and in at
-most two variables (simplicity), so the conditional expectation factors over `j ∈ C`. This file,
-by collaborator LC, formalises that combinatorial step. It reuses `HostMap.Simple`.
+most two variables (simplicity), so the conditional expectation factors over `j ∈ C`. This file
+formalises that combinatorial step. It reuses `HostMap.Simple`.
 
 Setting. A host has `m` constraints over `n` variables with scopes `W : Fin m → Fin 3 → Fin n`
 (positions `0, 1, 2`). `vars W j` is the variable set of `j` (the image of `W j`, at most three
@@ -42,7 +42,7 @@ Main statements
    genuine (satisfiable) hypothesis; `close_of_meet`, `meet_self` : closeness is not empty.
 
 Comparison with the paper. This is the selection and conditioning step (b) of Lemma 3.2′ in
-HOST-MAP §3.2′ (paper, refereed by R12), with the paper's constant `D_Δ = 1 + 3(Δ − 1)(2Δ − 1)`.
+HOST-MAP §3.2′ (paper, refereed), with the paper's constant `D_Δ = 1 + 3(Δ − 1)(2Δ − 1)`.
 The selection is stated for an arbitrary finite set `S` of constraints (in the paper, the `r(g)`
 active constraints); the bound on closeness holds on every host of maximum degree `Δ`, and only
 the conditioning bound "at most two shared variables" uses `HostMap.Simple`. Uniqueness of the

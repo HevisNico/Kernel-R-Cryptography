@@ -164,7 +164,7 @@ exposed MARK gives b = 0.1 (`zero_recovery_repaired_by_mark`), and the cell then
 
 ## Verdict on the hypothesis
 
-The owner's hypothesis is "read = entry at 0+, one bit, and each read writes a whole b dose irreversibly".
+The hypothesis is "read = entry at 0+, one bit, and each read writes a whole b dose irreversibly".
 **It does not hold in the native model.**
 
 **Leak channels:**

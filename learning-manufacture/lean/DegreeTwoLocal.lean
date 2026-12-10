@@ -7,8 +7,8 @@ Context. Theorem 3.2″ of HOST-MAP §3.2″ (degree 2, exactly: AI_p(2)) says t
 `≤ 2` vanishes on `Im F_H`. Its proof rests on local facts about functions of one or two group
 variables: a function of degree `≤ 2` has a unique anchored form (step 0), and the tensor
 alternating sums `D₃⊗D₃` (step 1) and `D₂⊗D₂` (step 2) are injective on anchored functions of two
-variables; a remark (KD, "the stuck 4-set must be excluded") exhibits, for every group, a stuck
-set of four constraints carrying a non-zero degree-2 annihilator. This file, by collaborator LD,
+variables; a remark ("the stuck 4-set must be excluded") exhibits, for every group, a stuck
+set of four constraints carrying a non-zero degree-2 annihilator. This file
 formalises these local facts. It reuses `GadgetCurriculum.NoHom`,
 `GadgetCurriculum.noHom_of_perfect` and the host map `HostMap.hostMap`.
 
@@ -40,7 +40,7 @@ Main statements
    `D3D3 h ≡ 0` is zero; `D3D3_injective` : `D₃⊗D₃` is injective on anchored functions.
 5. Step 2. The same for `D₂⊗D₂`: `eq_of_D2D2`, **`sep_of_D2D2`**, `D2D2_eq_zero_iff`,
    **`anchored_eq_zero_of_D2D2`**, `D2D2_injective`.
-6. The stuck 4-set (KD's remark: it must be excluded). `stuckHost` : the host `j = (x₀, x₁, x₂)`,
+6. The stuck 4-set (it must be excluded). `stuckHost` : the host `j = (x₀, x₁, x₂)`,
    `ℓ = (x₃, x₄, x₅)`, `i = (x₀, x₁, x₃)`, `κ = (x₂, x₄, x₅)` (outputs `0, 1, 2, 3`).
    `simple_stuckHost` : it is simple; `stuckHost_card` : every variable lies in exactly two
    constraints, so the four constraints form a stuck set (no private variable) and `k_H ≤ 3`;
@@ -64,10 +64,10 @@ Main statements
    prime `p`, over `F_p` the stuck host has no non-trivial degree-1 annihilator
    (`HostMap.degOne_const_alternatingGroup_five`) but has one of degree 2.
 
-Comparison with the paper. These are the local lemmas of AI_p(2) in HOST-MAP §3.2″ (the project
-owner's proof, refereed by KD): step 0 (the anchored form), step 1 (`D₃⊗D₃` is injective on
+Comparison with the paper. These are the local lemmas of AI_p(2) in HOST-MAP §3.2″ (refereed):
+step 0 (the anchored form), step 1 (`D₃⊗D₃` is injective on
 anchored functions, used in part (1) of the proof of Theorem 3.2″), step 2 (`D₂⊗D₂`, part (2)),
-and KD's stuck-4-set annihilator (the remark "the stuck 4-set must be excluded").
+and the stuck-4-set annihilator (the remark "the stuck 4-set must be excluded").
 - `ker D₃ = constants` is proved as in Lemma 3.2(a) (`HostMap.degOne_const`): `D₃ f(x, y, w) =
   D₂ f(x, yw) − D₂ f(x, y) − D₂ f(x, w)`, so `D₂ f(x, ·)` is additive, hence zero, and then
   `f − f(1)` is additive, hence zero. It is stated for every abelian group `K`, not only `F_p`.
@@ -94,7 +94,7 @@ and KD's stuck-4-set annihilator (the remark "the stuck 4-set must be excluded")
   by itself separate the hypothesis `k_H ≥ 4` from `|E| ≤ k_H` in Theorem 3.2″.
 - Not formalised: the host-level argument of Theorem 3.2″ (components of `Q ∘ F_H`, the competing
   configurations, exceptional pairs, the residue step through Lemma 2.1), random hosts, the
-  planted instances and KD's computations.
+  planted instances and the accompanying computations.
 
 Status. Everything here is proved, from `propext`, `Classical.choice` and `Quot.sound` only.
 -/
@@ -435,7 +435,7 @@ theorem D2D2_injective (hG : NoHom G K) {h h' : G → G → K} (ha : Anchored h)
 
 end DegreeTwo
 
-/-! ## The stuck 4-set (KD's remark: it must be excluded) -/
+/-! ## The stuck 4-set (it must be excluded) -/
 
 section Stuck
 
@@ -481,7 +481,7 @@ theorem isConj_stuck (x : Fin 6 → G) :
     IsConj ((x 0 * x 1 * x 3)⁻¹ * (x 0 * x 1 * x 2)) (x 2 * x 4 * x 5 * (x 3 * x 4 * x 5)⁻¹) :=
   isConj_iff.2 ⟨x 3, by group⟩
 
-/-- **The stuck identity** (KD). For every class function `κ̂` and every `x : Fin 6 → G`,
+/-- **The stuck identity.** For every class function `κ̂` and every `x : Fin 6 → G`,
 `κ̂(y_i⁻¹ y_j) − κ̂(y_κ y_ℓ⁻¹) = 0`, where `y_j = x₀x₁x₂`, `y_ℓ = x₃x₄x₅`, `y_i = x₀x₁x₃` and
 `y_κ = x₂x₄x₅`. -/
 theorem stuck_identity {κ : G → K} (hκ : IsClassFn κ) (x : Fin 6 → G) :
@@ -537,7 +537,7 @@ theorem exists_classFn [Nontrivial G] {a : K} (ha : a ≠ 0) :
   · simp only [conj_eq_one_iff]
   · simp [hg, ha.symm]
 
-/-- **The stuck 4-set, for every group** (KD's remark: it must be excluded). For every non-trivial
+/-- **The stuck 4-set, for every group** (it must be excluded). For every non-trivial
 group `G` and every abelian group `K ≠ 0`, some class function `κ̂` makes `stuckPoly κ̂`, a
 non-zero function of degree `≤ 2`, vanish on `Im F_H` for the (simple) stuck host. -/
 theorem exists_stuck_annihilator [Nontrivial G] {a : K} (ha : a ≠ 0) :

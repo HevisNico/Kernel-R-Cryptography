@@ -4,11 +4,11 @@ import Mathlib.Basic.Real.Basic
 
 /-! # Binary cores and local deficiency: support obstructions to `k`-wise uniformity
 
-This file machine-checks the parts of collaborator KX's binary-core lemma and local-deficiency
-lemma that referee R10 marked as easy to formalise, and the two medium items R10 listed with them
-(a connected core of degree `≤ 2` with a leg peels from `∅`; the sign obstruction). KX proved both
-lemmas on paper in the report on (K) at fixed `b`; R10 refereed them ([paper, proved]) and
-corrected the rank-`1` claim. Both lemmas extend Lemma 4 of `last-gate/CIRCUIT-RUNGS.md`, §5.5.
+This file machine-checks the parts of the binary-core lemma and the local-deficiency lemma that
+are marked as easy to formalise, and the two medium items listed with them (a connected core of
+degree `≤ 2` with a leg peels from `∅`; the sign obstruction). Both lemmas are proved on paper in
+the report on (K) at fixed `b` and refereed ([paper, proved]), and the rank-`1` claim is
+corrected. Both lemmas extend Lemma 4 of `last-gate/CIRCUIT-RUNGS.md`, §5.5.
 The proofs use the (PEEL) count of `KUniform.lean` as it stands (`card_extensions_eq` through
 `card_fibre` and `card_solSet`), its order independence (`peelsRel_of_forall`) and its counting
 form of `k`-wise uniformity (`boundary_kwise_uniform`).
@@ -23,12 +23,12 @@ legs), `deg_I(v) = degIn W I v`, `∂S = boundary W S`, `PeelsRel W K I` and the
 - `KWise W b S k` is the counting `k`-wise uniformity of the boundary projection of `Sat_b(S)`
   that `KUniform.boundary_kwise_uniform` concludes: for every `K ⊆ ∂S` with `|K| ≤ k`, all fibres
   of `Sat_b(S)` over `G^K` have the same size;
-- `BinaryCore W I K` (KX's binary core with visible set `K`): every constraint of `I` has exactly
+- `BinaryCore W I K` (the binary core with visible set `K`): every constraint of `I` has exactly
   one position in `K`, and its variable is private to `I`; `F_I = vars(I) ∖ K`;
 - `conGraph W I`: the graph on `I` in which two constraints are adjacent when they share a
   variable.
 
-In KX's notation `t_I = log_{|G|} |Sat_b(I)| − (|vars(I)| − |I|)` and
+In the paper's notation `t_I = log_{|G|} |Sat_b(I)| − (|vars(I)| − |I|)` and
 `D_I = |∂₁I| − |vars(I)| + |I|`, so `|Sat_b(I)| / |G|^{|∂₁I|} = |G|^{t_I − D_I}`; `I ⊆ S` is
 stuck if `∂₁I ⊆ ∂S`, and it peels from `∅` if `PeelsRel W ∅ I` (then `t_I = 0`).
 
@@ -37,11 +37,11 @@ Main results
    `Sat_b(I)` over `x|_K` is nonempty. `proj_ne_univ_of_card_lt` : `|Sat_b(I)| < |G|^{|K|}` gives
    `proj_K Sat_b(I) ≠ G^K`. `card_sdiff_proj` : at least `|G|^{|K|} − |Sat_b(I)|` points of
    `G^K` are missed (`Pr[N = 0] ≥ 1 − E N`, counting form).
-2. Local deficiency (KX). `proj_mono` : `I ⊆ S` and `K ⊆ vars(I)` give
+2. Local deficiency. `proj_mono` : `I ⊆ S` and `K ⊆ vars(I)` give
    `proj_K Sat_b(S) ⊆ proj_K Sat_b(I)`; `proj_ne_univ_of_subset`. `card_proj_le_of_subset` :
    `|proj_K Sat_b(S)| ≤ |Sat_b(I)|`, so for `K = ∂₁I` the projection covers a fraction at most
    `|G|^{t_I − D_I}` of `G^{∂₁I}`. `card_proj_mul_le` : `|proj_K Sat_b(I)| · c ≤ |Sat_b(I)|` when
-   every nonempty fibre has at least `c` points. The "peels from `∅`" form (R10):
+   every nonempty fibre has at least `c` points. The "peels from `∅`" form:
    `proj_privates_ne_univ`, `proj_privates_ne_univ_of_subset` : if `I ⊆ S` peels from `∅` and
    `|vars(I)| < |I| + |∂₁I|` (`D_I ≥ 1`), then `proj_{∂₁I} Sat_b(S) ≠ G^{∂₁I}` for every `b` and
    every `G` with `|G| ≥ 2`.
@@ -49,9 +49,9 @@ Main results
    gives. `not_kWise_of_proj_ne_univ`, `not_kWise_of_subset` : a missed point over
    `K ⊆ vars(I) ∩ ∂S` with `|K| ≤ k` makes the boundary projection of a nonempty `Sat_b(S)` not
    `k`-wise uniform. `not_kWise_of_stuck` : so does a stuck `I ⊆ S` that peels from `∅`, with
-   `D_I ≥ 1` and cost `|∂₁I| ≤ k` (R10's useful form; Lemma 4 is the case of a stuck tree,
+   `D_I ≥ 1` and cost `|∂₁I| ≤ k` (the useful form; Lemma 4 is the case of a stuck tree,
    `t_I = 0` and `D_I ≥ 1`).
-4. Binary cores (KX's lemma, R10's proof). `BinaryCore.peelsRel` : `I` peels relative to `F_I`.
+4. Binary cores (the binary-core lemma). `BinaryCore.peelsRel` : `I` peels relative to `F_I`.
    `BinaryCore.card_inter` : `|vars(I) ∩ K| = |I|`. `BinaryCore.card_solSet` :
    `|Sat_b(I)| = |G|^{|F_I|}` for every `G` and every `b`. `BinaryCore.card_fibre` : every
    assignment of `F_I` extends to exactly one solution. `BinaryCore.card_solSet_eq` : the count
@@ -60,31 +60,31 @@ Main results
    (`|F_I| < |I|`) gives `proj_K Sat_b(I) ≠ G^K` for every `b`. `BinaryCore.not_kWise` : a binary
    core of rank `≥ 2` with `K ⊆ ∂S` and cost `|K| = |I| ≤ k` kills `k`-wise uniformity of every
    side `S` containing it, for every `G` with `|G| ≥ 2` and every `b` with `Sat_b(S) ≠ ∅`.
-5. Connected cores of degree `≤ 2` (R10's medium item). `peelsRel_empty_of_connected` : if
+5. Connected cores of degree `≤ 2` (a medium item). `peelsRel_empty_of_connected` : if
    `conGraph W I` is connected, every variable lies in at most two constraints of `I` and some
    variable in exactly one (a leg), then `I` peels from `∅`. `card_solSet_of_connected` : then
    `|Sat_b(I)| = |G|^{|vars(I)| − |I|}`. `sum_degIn` (`∑_v deg_I(v) = 3|I|`),
    `three_mul_card_add_card_privates` : `3|I| + |∂₁I| = 2|vars(I)|`, so `2D_I = |∂₁I| − |I|`.
    `connected_not_kWise` : such a stuck core with more legs than constraints kills
    `|∂₁I|`-wise uniformity, for every `b` (the counting case of Lemma 4′, for these cores).
-6. The sign obstruction (R10's medium item, without characters). `prod_scopes` :
+6. The sign obstruction (a medium item, without characters). `prod_scopes` :
    `∏_{j ∈ I} ∏_r f(W(j, r)) = ∏_v f(v)^{deg_I(v)}`. `prod_privates_eq` : for a homomorphism `φ`
    from `G` to a commutative group of exponent `2`, if every variable outside `∂₁I` has even
    `I`-degree, every solution has `∏_{v ∈ ∂₁I} φ(y_v) = ∏_{j ∈ I} φ(b_j)`.
    `sign_proj_ne_univ`, `sign_not_kWise` : with `φ` non-trivial and `∂₁I ≠ ∅`, the legs do not
    take all values, for every `b`.
-7. Laws (R10's support bound). `tvUnif`, `marginal`. `one_sub_card_div_le_tvUnif` : a law
+7. Laws (the support bound). `tvUnif`, `marginal`. `one_sub_card_div_le_tvUnif` : a law
    supported on `A` is at total variation at least `1 − |A| / |α|` from uniform.
    `one_sub_le_tvUnif_marginal` : the `K`-marginal of a law on `Sat_b(S)` is at total variation at
-   least `1 − |Sat_b(I)| / |G|^{|K|}` from uniform (KX's `TV ≥ 1 − |G|^{t_I − D_I}` for
+   least `1 − |Sat_b(I)| / |G|^{|K|}` from uniform (the paper's `TV ≥ 1 − |G|^{t_I − D_I}` for
    `K = ∂₁I`). `proj_eq_univ_of_marginal_uniform` : a law on `Sat_b(S)` with a uniform
    `K`-marginal forces `proj_K Sat_b(S) = G^K`.
 
 Comparison with the paper. Items 1–6 are counts; probability appears only in item 7, where a
-law is any real weight of total mass `1` (nonnegativity is not used). `BinaryCore` takes KX's
+law is any real weight of total mass `1` (nonnegativity is not used). `BinaryCore` takes the paper's
 general visible set `K`, and `BinaryCore.not_kWise` asks only `K ⊆ ∂S`; the stuck case is
-`K = ∂₁I`. R10's rank `r = |I| − |F_I| + 1` enters only through `|F_I| < |I|`; it is the
-cyclomatic rank of the f2 graph only when that graph is connected, which is not used. R10's
+`K = ∂₁I`. The rank `r = |I| − |F_I| + 1` enters only through `|F_I| < |I|`; it is the
+cyclomatic rank of the f2 graph only when that graph is connected, which is not used. The equality
 `TV = Pr[N = 0]` (when `E N ≤ 1`) is formalised as the inequality `TV ≥ 1 − E N`
 (`one_sub_le_tvUnif_marginal` with `I = S`; `card_sdiff_proj`). The killing statements use
 `KWise`, the counting form of `KUniform.lean`, and so assume `Sat_b(S) ≠ ∅`: otherwise every
@@ -95,16 +95,14 @@ trivial group every projection is onto. Connectivity is Mathlib's `SimpleGraph.C
 constraints of `I`, some in exactly one". The sign obstruction allows any commutative target of
 exponent `2` (`ℤˣ`, `ℤ/2`) and asks only that the variables outside `∂₁I` have even `I`-degree.
 
-Not formalised. KX's character formula (Proposition F, for connected cores in which every unpinned
-variable lies in two constraints, and its consequences), which R10 advises against formalising;
-R10's corrected rank-`1` values (`TV = 1/4` for odd cycles only, `TV ≥ 2/3` for even cycles) and
+Not formalised. The character formula (Proposition F, for connected cores in which every unpinned
+variable lies in two constraints, and its consequences), whose formalisation is advised against;
+the corrected rank-`1` values (`TV = 1/4` for odd cycles only, `TV ≥ 2/3` for even cycles) and
 the cycle count behind them; `E N` as an expectation over `x_K` and the equality `TV = Pr[N = 0]`;
 the size of the projection under the sign obstruction (only non-surjectivity is proved);
 Lemma 4′ for unicyclic stuck sets in general (only its counting case for cores of degree `≤ 2`);
 trees and cycle ranks (Lemma 4 enters only through its count `|vars(I)| < |I| + |∂₁I|`); the
 realisability of such cores in 4-regular hosts.
-
-Credit: the lemmas are KX's, refereed by R10; the formalisation is LB's.
 -/
 
 namespace CoreDeficiency
@@ -228,7 +226,7 @@ section Deficiency
 variable {n m : ℕ} {G : Type*} [Group G] [DecidableEq G] [Fintype G]
   {W : Fin m → Fin 3 → Fin n} {b : Fin m → G}
 
-/-- **Local deficiency, support form** (KX). If `I ⊆ S` and `K ⊆ vars(I)`, then
+/-- **Local deficiency, support form.** If `I ⊆ S` and `K ⊆ vars(I)`, then
 `proj_K Sat_b(S) ⊆ proj_K Sat_b(I)`: a solution of `S` is a solution of `I`. -/
 theorem proj_mono {I S : Finset (Fin m)} {K : Finset (Fin n)} (hIS : I ⊆ S)
     (hK : K ⊆ vars W I) : proj W b S K ⊆ proj W b I K := by
@@ -242,8 +240,8 @@ theorem proj_ne_univ_of_subset {I S : Finset (Fin m)} {K : Finset (Fin n)} (hIS 
     (hK : K ⊆ vars W I) (h : proj W b I K ≠ univ) : proj W b S K ≠ univ := fun hS =>
   h (eq_univ_of_forall fun z => proj_mono hIS hK (by rw [hS]; exact mem_univ z))
 
-/-- **Local deficiency, cardinal form** (KX). If `I ⊆ S` and `K ⊆ vars(I)`, then
-`|proj_K Sat_b(S)| ≤ |Sat_b(I)|`. In KX's notation, with `K = ∂₁I`,
+/-- **Local deficiency, cardinal form.** If `I ⊆ S` and `K ⊆ vars(I)`, then
+`|proj_K Sat_b(S)| ≤ |Sat_b(I)|`. In the paper's notation, with `K = ∂₁I`,
 `t_I = log_{|G|} |Sat_b(I)| − (|vars(I)| − |I|)` and `D_I = |∂₁I| − |vars(I)| + |I|`, this reads
 `|proj_{∂₁I} Sat_b(S)| / |G|^{|∂₁I|} ≤ |Sat_b(I)| / |G|^{|∂₁I|} = |G|^{t_I − D_I}`. -/
 theorem card_proj_le_of_subset {I S : Finset (Fin m)} {K : Finset (Fin n)} (hIS : I ⊆ S)
@@ -267,7 +265,7 @@ theorem card_proj_mul_le {I : Finset (Fin m)} {K : Finset (Fin n)} {c : ℕ}
   rw [e]
   exact hc y ⟨y, mem_filter.2 ⟨hy, fun _ _ => rfl⟩⟩
 
-/-- **"Peels from `∅`" form, on `I`** (KX; R10). If `I` peels from `∅` (injective scopes),
+/-- **"Peels from `∅`" form, on `I`.** If `I` peels from `∅` (injective scopes),
 `|G| ≥ 2` and `|vars(I)| < |I| + |∂₁I|` (`D_I ≥ 1`), then `proj_{∂₁I} Sat_b(I) ≠ G^{∂₁I}` for
 every `b`: `|Sat_b(I)| = |G|^{|vars(I)| − |I|} < |G|^{|∂₁I|}`. -/
 theorem proj_privates_ne_univ {I : Finset (Fin m)} (hW : ∀ j ∈ I, Function.Injective (W j))
@@ -281,7 +279,7 @@ theorem proj_privates_ne_univ {I : Finset (Fin m)} (hW : ∀ j ∈ I, Function.I
   exact pow_lt_pow_right₀ hG (by omega)
 
 /-- **A set that peels from `∅` with `D_I ≥ 1` is a support obstruction independent of `b`, of
-cost `|∂₁I|`** (R10). If `I ⊆ S` peels from `∅` (injective scopes), `|G| ≥ 2` and
+cost `|∂₁I|`.** If `I ⊆ S` peels from `∅` (injective scopes), `|G| ≥ 2` and
 `|vars(I)| < |I| + |∂₁I|`, then `proj_{∂₁I} Sat_b(S) ≠ G^{∂₁I}` for every `b`. -/
 theorem proj_privates_ne_univ_of_subset {I S : Finset (Fin m)} (hIS : I ⊆ S)
     (hW : ∀ j ∈ I, Function.Injective (W j)) (hI : PeelsRel W ∅ I) (hG : 1 < Fintype.card G)
@@ -334,8 +332,8 @@ theorem not_kWise_of_subset {I S : Finset (Fin m)} {K : Finset (Fin n)} {k : ℕ
     (hS : (solSet W b S).Nonempty) (h : proj W b I K ≠ univ) : ¬ KWise W b S k :=
   not_kWise_of_proj_ne_univ hS hKS hk (proj_ne_univ_of_subset hIS hKI h)
 
-/-- **A stuck set that peels from `∅` with `D_I ≥ 1` kills `|∂₁I|`-wise uniformity** (R10;
-Lemma 4 is the case of a stuck tree). If `I ⊆ S` is stuck (`∂₁I ⊆ ∂S`), peels from `∅`
+/-- **A stuck set that peels from `∅` with `D_I ≥ 1` kills `|∂₁I|`-wise uniformity**
+(Lemma 4 is the case of a stuck tree). If `I ⊆ S` is stuck (`∂₁I ⊆ ∂S`), peels from `∅`
 (injective scopes), `|vars(I)| < |I| + |∂₁I|`, `|∂₁I| ≤ k`, `|G| ≥ 2` and `Sat_b(S) ≠ ∅`, the
 boundary projection of `Sat_b(S)` is not `k`-wise uniform, for every `b`. -/
 theorem not_kWise_of_stuck {I S : Finset (Fin m)} {k : ℕ} (hIS : I ⊆ S)
@@ -355,7 +353,7 @@ section Binary
 variable {n m : ℕ} {W : Fin m → Fin 3 → Fin n}
 
 variable (W) in
-/-- **Binary core with visible set `K`** (KX). Every constraint of `I` has exactly one position
+/-- **Binary core with visible set `K`.** Every constraint of `I` has exactly one position
 whose variable lies in `K`, and that variable is private to `I`. With `K ⊆ ∂J` the constraints
 are f2 constraints, and `F_I = vars(I) ∖ K` is the vertex set of their f2 graph. -/
 def BinaryCore (I : Finset (Fin m)) (K : Finset (Fin n)) : Prop :=
@@ -371,7 +369,7 @@ theorem mem_privates_of_subset {I I' : Finset (Fin m)} (hI : I' ⊆ I) {v : Fin 
     card_pos.2 ⟨j, mem_filter.2 ⟨hj, hvj⟩⟩
   omega
 
-/-- **A binary core peels relative to `F_I = vars(I) ∖ K`** (R10): every constraint keeps its
+/-- **A binary core peels relative to `F_I = vars(I) ∖ K`**: every constraint keeps its
 private `K`-variable. -/
 theorem BinaryCore.peelsRel {I : Finset (Fin m)} {K : Finset (Fin n)} (h : BinaryCore W I K) :
     PeelsRel W (vars W I \ K) I := by
@@ -411,7 +409,7 @@ theorem BinaryCore.card_eq {I : Finset (Fin m)} {K : Finset (Fin n)} (h : Binary
 
 variable {G : Type*} [Group G] [DecidableEq G] [Fintype G] {b : Fin m → G}
 
-/-- **The binary-core count** (KX's lemma, R10's proof through (PEEL)). If `I` is a binary core
+/-- **The binary-core count** (the lemma, proved through (PEEL)). If `I` is a binary core
 with visible set `K` and injective scopes, then `|Sat_b(I)| = |G|^{|F_I|}` with
 `F_I = vars(I) ∖ K`, for every finite group `G` and every `b`. -/
 theorem BinaryCore.card_solSet {I : Finset (Fin m)} {K : Finset (Fin n)} (h : BinaryCore W I K)
@@ -449,7 +447,7 @@ theorem BinaryCore.card_sdiff_proj {I : Finset (Fin m)} {K : Finset (Fin n)}
   rw [← h.card_solSet hW]
   exact CoreDeficiency.card_sdiff_proj I K
 
-/-- **Non-surjectivity of a binary core of rank `≥ 2`** (R10). If `I` is a binary core with
+/-- **Non-surjectivity of a binary core of rank `≥ 2`.** If `I` is a binary core with
 visible set `K`, injective scopes, `|F_I| < |I|` (rank `r = |I| − |F_I| + 1 ≥ 2`) and `|G| ≥ 2`,
 then `proj_K Sat_b(I) ≠ G^K` for every `b`. -/
 theorem BinaryCore.proj_ne_univ {I : Finset (Fin m)} {K : Finset (Fin n)} (h : BinaryCore W I K)
@@ -461,7 +459,7 @@ theorem BinaryCore.proj_ne_univ {I : Finset (Fin m)} {K : Finset (Fin n)} (h : B
   rw [← h.card_inter]
   exact card_le_card inter_subset_right
 
-/-- **A binary stuck set of rank `≥ 2` and cost `≤ k` kills `k`-wise uniformity** (R10). Let
+/-- **A binary stuck set of rank `≥ 2` and cost `≤ k` kills `k`-wise uniformity.** Let
 `I ⊆ S` be a binary core with visible set `K ⊆ vars(I) ∩ ∂S` (so its cost is `|K| = |I|`), with
 injective scopes and `|F_I| < |I|`, and let `|I| ≤ k` and `|G| ≥ 2`. For every `b` with
 `Sat_b(S) ≠ ∅`, the boundary projection of `Sat_b(S)` is not `k`-wise uniform. -/
@@ -488,7 +486,7 @@ def conGraph (I : Finset (Fin m)) : SimpleGraph I where
   symm := ⟨fun _ _ ⟨hne, r, r', h⟩ => ⟨hne.symm, r', r, h.symm⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-/-- **A connected core of degree `≤ 2` with a leg peels from `∅`** (R10). If the constraint graph
+/-- **A connected core of degree `≤ 2` with a leg peels from `∅`.** If the constraint graph
 of `I` is connected, every variable lies in at most two constraints of `I`, and some variable lies
 in exactly one (a leg), then `I` peels from `∅`. A nonempty proper `I' ⊂ I` has a constraint
 adjacent to one outside `I'`; their shared variable has `I`-degree `2`, hence `I'`-degree `1`. -/
@@ -538,7 +536,7 @@ theorem sum_degIn {I : Finset (Fin m)} (hW : ∀ j ∈ I, Function.Injective (W 
 /-- **Legs against constraints.** If the scopes of `I` are injective and every variable lies in
 at most two constraints of `I`, then `3|I| + |∂₁I| = 2|vars(I)|`. So `2D_I = |∂₁I| − |I|`, and
 `D_I ≥ 1`, i.e. `|vars(I)| < |I| + |∂₁I|`, iff `|∂₁I| > |I|`. With `F_I = vars(I) ∖ ∂₁I` and
-`e = |F_I| − |I|` (the `e` of KX's Proposition F), `D_I = −e`. -/
+`e = |F_I| − |I|` (the `e` of Proposition F), `D_I = −e`. -/
 theorem three_mul_card_add_card_privates {I : Finset (Fin m)}
     (hW : ∀ j ∈ I, Function.Injective (W j)) (hdeg : ∀ v, degIn W I v ≤ 2) :
     3 * I.card + (privates W I).card = 2 * (vars W I).card := by
@@ -617,7 +615,7 @@ theorem prod_scopes {M : Type*} [CommMonoid M] {I : Finset (Fin m)}
 
 variable {G : Type*} [Group G] {b : Fin m → G}
 
-/-- **The sign law** (R10). Let `φ : G → M` be a homomorphism to a commutative group of
+/-- **The sign law.** Let `φ : G → M` be a homomorphism to a commutative group of
 exponent `2` (for instance `ℤˣ`, or `ℤ/2` written multiplicatively). If the scopes of `I` are
 injective and every variable that is not private to `I` has even `I`-degree, then every
 assignment satisfying `I` has `∏_{v ∈ ∂₁I} φ(y_v) = ∏_{j ∈ I} φ(b_j)`. -/
@@ -644,7 +642,7 @@ theorem prod_privates_eq {M : Type*} [CommGroup M] (hM : ∀ u : M, u * u = 1) (
 
 variable [DecidableEq G] [Fintype G]
 
-/-- **The sign obstruction** (R10). Under the hypotheses of `prod_privates_eq`, if `φ` is
+/-- **The sign obstruction.** Under the hypotheses of `prod_privates_eq`, if `φ` is
 non-trivial and `I` has a private variable, then `proj_{∂₁I} Sat_b(I) ≠ G^{∂₁I}` for every `b`:
 multiplying one leg by `g` with `φ(g) ≠ 1` changes `∏_{v ∈ ∂₁I} φ(y_v)`. -/
 theorem sign_proj_ne_univ {M : Type*} [CommGroup M] (hM : ∀ u : M, u * u = 1) (φ : G →* M)
@@ -669,7 +667,7 @@ theorem sign_proj_ne_univ {M : Type*} [CommGroup M] (hM : ∀ u : M, u * u = 1) 
   simp only [Pi.one_apply, map_one, prod_const_one] at e1
   exact hg (e2.trans e1.symm)
 
-/-- **The sign obstruction kills `|∂₁I|`-wise uniformity** (R10). Under the hypotheses of
+/-- **The sign obstruction kills `|∂₁I|`-wise uniformity.** Under the hypotheses of
 `sign_proj_ne_univ`, if `I ⊆ S` is stuck (`∂₁I ⊆ ∂S`), `|∂₁I| ≤ k` and `Sat_b(S) ≠ ∅`, the
 boundary projection of `Sat_b(S)` is not `k`-wise uniform. -/
 theorem sign_not_kWise {M : Type*} [CommGroup M] (hM : ∀ u : M, u * u = 1) (φ : G →* M)
@@ -693,7 +691,7 @@ variable {n m : ℕ} {G : Type*} [DecidableEq G] [Fintype G]
 noncomputable def tvUnif {α : Type*} [Fintype α] (p : α → ℝ) : ℝ :=
   (∑ a, |p a - 1 / Fintype.card α|) / 2
 
-/-- **A law supported on `A` is far from uniform** (R10). If `p` sums to `1` and vanishes off
+/-- **A law supported on `A` is far from uniform.** If `p` sums to `1` and vanishes off
 `A`, then `TV(p, U) ≥ 1 − |A| / |α|`: a law at distance `δ` from uniform has support of size at
 least `(1 − δ)|α|`. -/
 theorem one_sub_card_div_le_tvUnif {α : Type*} [Fintype α] [DecidableEq α] (p : α → ℝ)
@@ -741,10 +739,10 @@ theorem marginal_eq_zero {S : Finset (Fin m)} {K : Finset (Fin n)} {μ : (Fin n 
   rw [← (mem_filter.1 hy).2]
   exact restrict_mem_proj hyS
 
-/-- **Local deficiency in total variation** (KX; R10). Let `μ` be a weight of total mass `1`
+/-- **Local deficiency in total variation.** Let `μ` be a weight of total mass `1`
 supported on `Sat_b(S)` (a law, if nonnegative), `I ⊆ S` and `K ⊆ vars(I)`. Then the `K`-marginal
 of `μ` is at total variation at least `1 − |Sat_b(I)| / |G|^{|K|}` from uniform. With `K = ∂₁I`
-this is KX's `TV ≥ 1 − |G|^{t_I − D_I}`. -/
+this is the paper's `TV ≥ 1 − |G|^{t_I − D_I}`. -/
 theorem one_sub_le_tvUnif_marginal {I S : Finset (Fin m)} {K : Finset (Fin n)} (hIS : I ⊆ S)
     (hK : K ⊆ vars W I) (μ : (Fin n → G) → ℝ) (hμ1 : ∑ y, μ y = 1)
     (hμ : ∀ y ∉ solSet W b S, μ y = 0) :

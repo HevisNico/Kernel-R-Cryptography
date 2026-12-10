@@ -1,37 +1,39 @@
 # Two independent hosts: only constant collisions, and the two-host doubled host
 
-**Status: Theorem 10 is [paper, refereed by R9]. It says that for every finite group G and every
+**Status: Theorem 10 is [paper, refereed]. It says that for every finite group G and every
 Δ ≥ 7, two independent Layers hosts whose indices are identified block by block have, w.h.p., no
 collisions other than the constant pairs (h·1, h′·1) with h³ = h′³. All its ingredients are
-[paper, refereed by R9]: Lemmas 1–3, 6 and 8, Corollary 7, Propositions 4 and 9. So is the
+[paper, refereed]: Lemmas 1–3, 6 and 8, Corollary 7, Propositions 4 and 9. So is the
 two-host statement for A₅: for g of order 5 (or 2) and every g′ ≠ g, the pinned system is
 unsatisfiable w.h.p., for every v* at once. Lemma 11 (peelability in the Layers model),
 Proposition 12 (the first moment is exponentially large for Δ ≤ 5) and Proposition 5 (the
-universal exponent bound, not used by Theorem 10) are [paper, refereed by R9]. The variational
-formula behind Proposition 5 is a sketch, checked numerically by R9. The AC⁰ bound for the
+universal exponent bound, not used by Theorem 10) are [paper, refereed]. The variational
+formula behind Proposition 5 is a sketch, independently checked numerically. The AC⁰ bound for the
 two-host doubled host H_ext(H, H′) is unconditional for A₅ and for Z₅ (§8), given `HOST-MAP.md`
 §§2.1, 4.2–4.3 and Theorem 5.2 of `CIRCUIT-RUNGS.md`. For Z₃ it needs two distinct pins, and its
-uniformity part is R9's sketch. Open: Δ = 6 for A₅, the one-host statement (NC_5′) and the
-configuration model.** Written up on 2026-12-10. The theory is collaborator K2's.
-Referee R9 re-derived every step and required the corrections that are included below. Where K2
-and R9 differ, R9's version is given, and the repair is said. This file carries out the two-host
-variant of `HOST-MAP.md` §4.7: (T1)–(T3) there are proved here, in the Layers model.
+uniformity part is a sketch (§8.3). Open: Δ = 6 for A₅, the one-host statement (NC_5′) and the
+configuration model.** Written up on 2026-12-10.
+Every step was re-derived in an independent refereeing, which required the corrections that are
+included below. Where a statement was repaired, the repaired version is given, and the repair is
+said. This file carries out the two-host variant of `HOST-MAP.md` §4.7: (T1)–(T3) there are proved
+here, in the Layers model.
 Statement numbers (Lemmas 1–3, 6, 8, 11, Propositions 4, 5, 9, 12, Corollary 7, Theorem 10) follow
-K2's working notes, so that they match R9's review.
+the working notes, so that they match the review.
 
 Tags, as in `HOST-MAP.md`:
-- **[paper, refereed by R9]**: proved on paper by K2 and re-derived step by step by R9. Where R9
-  repaired a statement, the repaired form is the one given and the repair is said.
-- **[sketch]**: K2's argument, written down but not in full; how it was checked is said.
-- **[sketch, R9]**: R9's own argument, given in outline; no further referee checked it.
+- **[paper, refereed]**: proved on paper and re-derived step by step in an independent refereeing.
+  Where the refereeing repaired a statement, the repaired form is the one given and the repair is
+  said.
+- **[sketch]**: an argument written down but not in full; how it was checked is said.
+- **[sketch, unrefereed]**: an argument given in outline; it was not independently checked.
 - **[heuristic]**: a count or a reading, not a proof.
-- **[checked]**: an exact or sampled computation with K2's code, run to detect reasoning errors;
-  it does not replace the proofs. **[checked by R9]**: R9's own computation. The scripts and logs
-  are in the working notes, not in the repository. Summary in §9.
-- **[read]**: K2 read the cited text in this repository.
+- **[checked]**: an exact or sampled computation, run to detect reasoning errors; it does not
+  replace the proofs. **[checked independently]**: an independent computation, with separate code.
+  The scripts and logs are in the working notes, not in the repository. Summary in §9.
+- **[read]**: the cited text in this repository was read.
 - **[open]**: not proved.
 
-The deterministic core is in Lean (`lean/TwoHost.lean`, collaborator L2H): Lemma 6, Corollary 7,
+The deterministic core is in Lean (`lean/TwoHost.lean`): Lemma 6, Corollary 7,
 Theorem 10 under joint expansion and no far collision, Lemma 11 through `Expands3` (pinned
 uniformity, with a probability bound for Layers hosts), Lemma 1 as a factorisation over the layers,
 and the cube fact for A₅. The probability bounds (Lemma 8, Propositions 4, 5, 9, 12) are not in
@@ -47,17 +49,18 @@ on the same index set, identified block by block. A collision is a pair (z, z′
 F_H(z) = F_{H′}(z′). With pins v* ∈ [n] and g ≠ g′, it must also satisfy z_{v*} = g and
 z′_{v*} = g′.
 
-- **Only constant collisions (Theorem 10)** [paper, refereed by R9]. For Δ ≥ 7, with probability
+- **Only constant collisions (Theorem 10)** [paper, refereed]. For Δ ≥ 7, with probability
   1 − O_Δ(n^{2−Δ}) − e^{−Ω(n)}, the collisions of (H, H′) are exactly the constant pairs
   (h·1, h′·1) with h³ = h′³.
   - So for every v* and every pin pair with g³ ≠ g′³ the pinned system is unsatisfiable. If
     g³ = g′³ it is satisfiable on every pair of hosts.
   - G enters only through the fibres of x ↦ x³. For A₅ these are {e} ∪ C₃ (21 elements) and 39
     singletons, so pins g of order 5 (or 2) with any g′ ≠ g are covered.
-- **Rates** [paper, refereed by R9]. The failure probability O(n^{2−Δ}) comes from t = 2: two
+- **Rates** [paper, refereed]. The failure probability O(n^{2−Δ}) comes from t = 2: two
   variables that share their triple in every block. For Z₅ this rate is optimal up to a constant
-  [sketch, R9]. In expectation, for a fixed v* and g³ ≠ g′³, E #Coll = O(n^{1−Δ}) + e^{−Ω(n)}.
-- **The first moment and its threshold** [paper, refereed by R9].
+  [sketch, unrefereed]. In expectation, for a fixed v* and g³ ≠ g′³,
+  E #Coll = O(n^{1−Δ}) + e^{−Ω(n)}.
+- **The first moment and its threshold** [paper, refereed].
   - E #Coll factorises exactly over the Δ blocks and depends only on the two marginal count
     vectors (Lemma 1).
   - Dropping one coordinate per triple bounds the far region (Lemma 2, Proposition 4). Its
@@ -66,20 +69,20 @@ z′_{v*} = g′.
   - So Δ = 7 (m > 2n) is exactly the first-moment threshold. Every structured family dies for
     Δ ≥ 7: subgroups, cosets, conjugacy classes, near-constant profiles. For Δ ≤ 5 the first
     moment is exponentially large (Proposition 12).
-- **The corner and the pins** [paper, refereed by R9]. Near a constant corner, a collision has
+- **The corner and the pins** [paper, refereed]. Near a constant corner, a collision has
   three properties (Lemma 6).
   - It forces h³ = h′³.
   - It puts v* among the deviations: this is where the pins act.
   - It makes the deviations a stopping set of the joint 6-uniform hypergraph of the two hosts.
   - A joint expansion property JE(θ) excludes such sets up to size θ_Δ n w.h.p. (Lemma 8).
-- **Peelability** [paper, refereed by R9]. In the Layers model, w.h.p. every set of at most c_Δ n
+- **Peelability** [paper, refereed]. In the Layers model, w.h.p. every set of at most c_Δ n
   constraints has two private variables, with c_Δ = 9/(32e⁶Δ²) (Lemma 11).
-- **The two-host doubled host** [paper, refereed by R9, given `HOST-MAP.md` §§2.1, 4.2–4.3 and
+- **The two-host doubled host** [paper, refereed, given `HOST-MAP.md` §§2.1, 4.2–4.3 and
   Theorem 5.2 of `CIRCUIT-RUNGS.md`]. W.h.p. over (H, H′), the following holds for every v*,
   every g of order 5 and every g′ ≠ g.
   - The A₅ curriculum of H_ext(H, H′) has b_{g,g′} unsatisfiable and a ⌊c_Δ n⌋-uniform cut.
   - So every depth-h AC⁰ separator has size ≥ exp((c_Δ n)^{Ω(1/h)}) − poly(N).
-  - The same holds for Z₅, and for Z₃ with two distinct pins (the cut part is [sketch, R9]).
+  - The same holds for Z₅, and for Z₃ with two distinct pins (the cut part is [sketch, unrefereed]).
   - **This is not the A₅ rung of `CIRCUIT-RUNGS.md` §10.** H_ext is not 3-uniform (arity 4, a
     degree-2 seam). It is the H_L template with expanders, which `HOST-MAP.md` §4.6 classes
     outside the rung.
@@ -89,7 +92,7 @@ z′_{v*} = g′.
   - Z₂ and Z₅, Δ ≥ 7: on samples the only collisions are the diagonal constants, consistent with
     Theorem 10.
   - Δ = 6: the abelian twins have at least 5 kernel dimensions [paper]. Both satisfiable and
-    unsatisfiable v* occur [checked; checked by R9].
+    unsatisfiable v* occur [checked; checked independently].
 - **Numerics** [checked].
   - The variational exponent for Δ = 7, 8, 9, on 4507 profile pairs, never exceeds the bound of
     Proposition 5 (maximum excess 5·10⁻¹⁴).
@@ -149,7 +152,7 @@ z′_{v*} = g′.
 
 ## 2. Exact reduction of the first moment
 
-**Lemma 1 (factorisation)** [paper, refereed by R9]. For fixed z, z′ ∈ G^n,
+**Lemma 1 (factorisation)** [paper, refereed]. For fixed z, z′ ∈ G^n,
 Pr_{H,H′}[F_H(z) = F_{H′}(z′)] = P₁(c(z), c(z′))^Δ. Hence
 
   E #Coll(H, H′) = Σ_{c, c′} N_g(c) N_{g′}(c′) P₁(c, c′)^Δ.
@@ -165,10 +168,9 @@ Arr(c(z′)), independently. ∎
   through N_g and N_{g′}. For one host the joint profile matters, and the first moment is a
   Bethe-type problem on G²-labels (`HOST-MAP.md` §8). This is what makes the two-host statement
   tractable.
-- **The identification matters** (R9's remark; the example is K2's). For an identification of the
-  two index sets that mixes blocks, the factorisation fails. Example [paper; checked by R9, exact
-  enumeration]: G = Z₂ (written additively), n = 6, q = 2, Δ = 2, and z = z′ with exactly two
-  coordinates equal to 1.
+- **The identification matters.** For an identification of the two index sets that mixes blocks,
+  the factorisation fails. Example [paper; checked independently, exact enumeration]: G = Z₂
+  (written additively), n = 6, q = 2, Δ = 2, and z = z′ with exactly two coordinates equal to 1.
   - In one block both triple sums are 0 if the two 1s share a triple (probability 6/15 = 2/5),
     and both are 1 otherwise.
   - Block by block, the collision probability is P₁² = ((2/5)² + (3/5)²)² = 169/625.
@@ -192,7 +194,7 @@ Carlo average uses exhaustive collision counts on random host pairs.
 
 ## 3. The far region: a universal bound
 
-**Lemma 2 (drop one coordinate per triple)** [paper, refereed by R9]. For all count vectors c, c′,
+**Lemma 2 (drop one coordinate per triple)** [paper, refereed]. For all count vectors c, c′,
 
   P₁(c, c′) ≤ S(c′)^{1/3} |Arr(c′)|^{−1/3}.
 
@@ -219,11 +221,11 @@ P₁(c, c′) ≤ (q+1)^{2(Q−1)/3} · max(|Arr(c)|, |Arr(c′)|)^{−1/3}.
 - A split type is fixed by (e⁰, e¹), each a count vector of sum q, and
   C(q+Q−1, Q−1) = ∏_{i=1}^{Q−1}(q+i)/i ≤ (q+1)^{Q−1}. ∎
 
-**Lemma 3** [paper, refereed by R9]. |Arr(c)| ≥ C(n, a(c)): choose the positions of the majority
+**Lemma 3** [paper, refereed]. |Arr(c)| ≥ C(n, a(c)): choose the positions of the majority
 letter. For 1 ≤ s ≤ ⌈n/Q⌉ and a(c) ≥ s, |Arr(c)| ≥ C(n, s). Indeed max_x c_x ≥ ⌈n/Q⌉, so
 s ≤ a(c) ≤ n − ⌈n/Q⌉ ≤ n − s, and C(n, ·) is unimodal.
 
-**Proposition 4 (far region)** [paper, refereed by R9]. Let Δ ≥ 7 and 1 ≤ s ≤ ⌈n/Q⌉. Then
+**Proposition 4 (far region)** [paper, refereed]. Let Δ ≥ 7 and 1 ≤ s ≤ ⌈n/Q⌉. Then
 
   E #{(z, z′) ∈ Coll : max(a(z), a(z′)) ≥ s} ≤ (n+1)^{2(Q−1)} (q+1)^{2(Q−1)Δ/3} C(n, s)^{−(Δ−6)/3}.
 
@@ -257,15 +259,16 @@ c′/n → α′. The method of types gives (1/n) log [N_g(c) N_{g′}(c′) P�
 Here Φ is the exponent that `HOST-MAP.md` §4.7 (T1) calls Ψ. Its Ψ is not the inner entropy
 problem Ψ above.
 
-**The dual** [sketch; R9 checked it numerically, primal–dual gap ≤ 3·10⁻⁷]. H(τ) and the
-conditional entropy H(τ′) − H(π_*τ′) are concave and the constraints are linear, so minimax gives
+**The dual** [sketch; checked numerically and independently, primal–dual gap ≤ 3·10⁻⁷]. H(τ)
+and the conditional entropy H(τ′) − H(π_*τ′) are concave and the constraints are linear, so
+minimax gives
 
   Ψ(α, α′) = min_{λ, λ′ ∈ ℝ^G} [ log Σ_{y∈G} A_λ(y) A_{λ′}(y) − 3⟨λ, α⟩ − 3⟨λ′, α′⟩ ],
   A_λ(y) := Σ_{x₁x₂x₃ = y} e^{λ(x₁)+λ(x₂)+λ(x₃)}.
 
 For A₅ this is a convex problem in dimension 120, and any λ gives an upper bound on Ψ.
 
-**Proposition 5 (universal exponent bound)** [paper, refereed by R9; not used by Theorem 10].
+**Proposition 5 (universal exponent bound)** [paper, refereed; not used by Theorem 10].
 For all α, α′:
 
   Φ(α, α′) ≤ min(H(α), H(α′)) + (1 − Δ/3) max(H(α), H(α′)) ≤ (2 − Δ/3) · max(H(α), H(α′)).
@@ -303,7 +306,7 @@ Proposition 4 instead. Consequences:
 For A ⊆ [n], let T_H(A) := {indices j : vars_H(j) ∩ A ≠ ∅} ⊆ [Δ] × [q]. Define T_{H′}(A′) in the
 same way, with the same index set.
 
-**Lemma 6 (structure of near-constant collisions)** [paper, refereed by R9]. Let
+**Lemma 6 (structure of near-constant collisions)** [paper, refereed]. Let
 (z, z′) ∈ G^n × G^n with F_H(z) = F_{H′}(z′) and t := a(z) + a(z′) < q. Put h = h(z), h′ = h(z′),
 A = A(z) and A′ = A(z′); these are well defined since a < n/2.
 1. h³ = h′³.
@@ -334,7 +337,7 @@ across two independent hosts" (`HOST-MAP.md` §4.7 (T3)).
 **Definition (joint expansion JE(θ)).** For all A, A′ ⊆ [n] with 1 ≤ |A| + |A′| ≤ θn:
 2 |T_H(A) ∪ T_{H′}(A′)| > Δ (|A| + |A′|).
 
-**Corollary 7 (near region, deterministic)** [paper, refereed by R9]. If θ < 1/3 and (H, H′)
+**Corollary 7 (near region, deterministic)** [paper, refereed]. If θ < 1/3 and (H, H′)
 satisfies JE(θ), then every (z, z′) with F_H(z) = F_{H′}(z′) and a(z) + a(z′) ≤ θn is a constant
 pair (h·1, h′·1) with h³ = h′³. In particular, if g³ ≠ g′³, no such pair lies in Coll(H, H′).
 This is Lemma 6, applied with t ≤ θn < q.
@@ -344,7 +347,7 @@ A′ = {v*} and A = {u}. JE asks that the Δ indices of v* in H′ are not exact
 some variable u in H; this fails with probability ≤ n q^{−Δ}. Cube injectivity on elements of
 order 5 is item 2 of Lemma 6.
 
-**Lemma 8 (JE holds w.h.p.)** [paper, refereed by R9; rate repaired by R9]. Let Δ ≥ 3,
+**Lemma 8 (JE holds w.h.p.)** [paper, refereed; rate repaired]. Let Δ ≥ 3,
 γ_Δ := 2e(3e)^{Δ/2} and x_t := γ_Δ (t/n)^{Δ/2−1}. For θ ≤ 1/3,
 
   Pr[¬JE(θ)] ≤ Σ_{t=2}^{⌊θn⌋} t^Δ x_t^t.
@@ -380,7 +383,7 @@ contribute O(n^{4−2Δ}), and pairs sharing a variable (u, w, w′ in one tripl
 contribute O(n^{3−2Δ}). So Pr[¬JE(θ)] ≍ n^{2−Δ}. [checked] At Δ = 7, log₁₀ of the bound is −8.54,
 −13.54 and −18.54 at n = 10⁴, 10⁵ and 10⁶: a slope of −5 per decade.
 
-**Proposition 9 (near region in expectation)** [paper, refereed by R9; rate repaired by R9]. Let
+**Proposition 9 (near region in expectation)** [paper, refereed; rate repaired]. Let
 θ′_Δ := min((4(Q−1)γ_Δ)^{−2/(Δ−2)}, 2/Q), and let ρ be the number of pairs (h, h′) with
 h³ = h′³ (480 for A₅). If g³ ≠ g′³,
 
@@ -399,8 +402,8 @@ a(z) + a(z′) ≤ θ′_Δ n is ≤ ρ Σ_{t=2}^{⌊θ′n⌋} t^Δ ((Q−1)x_t
   C(n−1, a−1)/C(n, a) = a/n ≤ t/n, so the count is ≤ (t/n) C(n,a) C(n,a′) (Q−1)^t.
 - Σ_{a+a′=t} C(n,a)C(n,a′) = C(2n,t). Sum over the ρ pairs (h, h′) and over t ≥ 2. Without pins,
   drop the factor t/n.
-- **The orders.** For t ≤ θ′_Δ n, (Q−1)x_t ≤ 1/4. Split the sum as in Lemma 8; R9 wrote out the
-  unpinned case.
+- **The orders.** For t ≤ θ′_Δ n, (Q−1)x_t ≤ 1/4. Split the sum as in Lemma 8, with the
+  unpinned case written out.
   - t = 2: (ρ/n) 2^{Δ+1} (Q−1)² γ_Δ² (2/n)^{Δ−2} = O(n^{1−Δ}), and without pins O(n^{2−Δ}).
   - t = 3: O(n^{−1−3(Δ−2)/2}), and without pins O(n^{−3(Δ−2)/2}).
   - 4 ≤ t ≤ √n: (Q−1)x_t ≤ (Q−1)ε_n ≤ 1/4 for large n, and the sum is
@@ -414,8 +417,8 @@ P₁ ≤ Pr[T₁(D) ⊆ T(D′), T₁(D′) ⊆ T(D)] ≤ C(q, ⌊t/2⌋)(⌊t/2
 
 ## 5. Main theorem
 
-**Theorem 10 (two independent hosts have only constant collisions)** [paper, refereed by R9;
-statement repaired by R9]. Let G be a finite group, Q = |G|, Δ ≥ 7 and n = 3q. Let H, H′ be
+**Theorem 10 (two independent hosts have only constant collisions)** [paper, refereed;
+statement repaired]. Let G be a finite group, Q = |G|, Δ ≥ 7 and n = 3q. Let H, H′ be
 independent Layers hosts, with their indices identified block by block (§1.1). Put
 γ_Δ = 2e(3e)^{Δ/2}, θ = θ_Δ = min((4γ_Δ)^{−2/(Δ−2)}, 2/Q), and θ′ = θ′_Δ (Proposition 9).
 
@@ -457,15 +460,15 @@ g′ of order 2 or 5. The far term is < 10⁻² only for n ≳ 3·10⁵ at Δ = 
   collision.
 - **Every finite group.** G enters only through the fibres of x ↦ x³: Lemmas 2, 3, Proposition 4
   and Lemma 8 use only latinity, and Lemma 6 uses the cube map.
-- **What was repaired** (R9).
+- **What was repaired.**
   - The statement now names the Layers model, the block-by-block identification and every
     finite group.
-  - (a) has the rate O(n^{2−Δ}); K2 had written O(n^{−(Δ−2)/2}). The bound x_t ≤ ε_n, used for
-    every small t, lost a factor; splitting off t = 2 and t = 3 gives the sharp order.
+  - (a) has the rate O(n^{2−Δ}); an earlier version had O(n^{−(Δ−2)/2}). The bound x_t ≤ ε_n,
+    used for every small t, lost a factor; splitting off t = 2 and t = 3 gives the sharp order.
   - (b) has O(n^{1−Δ}) in place of O(n^{−Δ/2}) for the pinned near region. The unpinned split
     into t = 2, t = 3 and 4 ≤ t ≤ √n is written out (Proposition 9).
 
-### 5.1 The rate is optimal for Z₅ [sketch, R9]
+### 5.1 The rate is optimal for Z₅ [sketch, unrefereed]
 
 Let G = Z₅, written additively, so that the cube map is x ↦ 3x, which is injective.
 - With probability ≍ 2^{Δ−1} n^{2−Δ} (expectation and second moment, as after Lemma 8), two
@@ -481,7 +484,7 @@ Let G = Z₅, written additively, so that the cube map is x ↦ 3x, which is inj
 ### 5.2 Explicit constants (A₅, Q = 60)
 
 [checked: numerical evaluation of the bounds of Theorem 10; n₀ by bisection over multiples of 3.
-R9's bisection gives the same six values.]
+An independent bisection gives the same six values.]
 
 | Δ | θ_Δ (JE) | θ′_Δ (E) | far rate ((Δ−6)/3)h(θ_Δ/2) | n with bound ≤ 10⁻² (w.h.p. / E) |
 |---|----------|----------|------------------------------|----------------------------------|
@@ -512,7 +515,7 @@ is an artefact of summing over all type pairs, and of Hölder over split types.
 
 ## 6. Below the threshold: Δ ≤ 6
 
-**Proposition 12 (lower bound)** [paper, refereed by R9]. For every Δ and n ≥ n₁(Q),
+**Proposition 12 (lower bound)** [paper, refereed]. For every Δ and n ≥ n₁(Q),
 
   E #Coll(H, H′) ≥ Q^{(2−Δ/3)n} / (16 Q² (n+1)^{Q−1}).
 
@@ -538,7 +541,7 @@ is an artefact of summing over all type pairs, and of Hölder over split types.
 
 ## 7. Calibration
 
-### 7.1 General finite groups [paper, refereed by R9]
+### 7.1 General finite groups [paper, refereed]
 
 Theorem 10 holds for every finite group. Lemmas 1–3 and Propositions 4 and 5 use only latinity of
 the triple product, and the corner analysis uses the cube map. For Δ ≥ 7, the only first-moment
@@ -574,17 +577,17 @@ g³ ≠ g′³.
   - Hence rank [M | −M′] ≤ m − (Δ − 1) = 2n − 5 at Δ = 6, and dim ker [M | −M′] ≥ 5.
   - For Δ = 7 this only gives rank ≤ 7n/3 − 6, which is harmless.
   - Z₃ is always satisfiable, through the constants (§7.2).
-- **Δ = 6: Z₂ and Z₅** [checked; checked by R9; heuristic].
+- **Δ = 6: Z₂ and Z₅** [checked; checked independently; heuristic].
   - [checked] For most sampled host pairs, at the tested v* = 0, the projection on (z_{v*},
-    z′_{v*}) has rank 2, so every pin pair is satisfiable. But not for all: K2's sample contains a
+    z′_{v*}) has rank 2, so every pin pair is satisfiable. But not for all: the sample contains a
     host pair (p = 2, n = 60) whose projection has rank 1 at the tested v*.
-  - [checked by R9] About 1/16 of the v* are unsatisfiable for Z₂: between 1 and 8 such v* on
-    each of 40 host pairs at n = 60. For Z₅ the fraction is about 1/625.
+  - [checked independently] About 1/16 of the v* are unsatisfiable for Z₂: between 1 and 8 such
+    v* on each of 40 host pairs at n = 60. For Z₅ the fraction is about 1/625.
   - [heuristic] The fraction is p^{−4}. Generically the kernel has four dimensions beyond the
     constants, and v* is unsatisfiable iff z_{v*} − z′_{v*} vanishes on all of them.
-  - **Repair** (R9). K2 had written that the abelian twins are always satisfiable at Δ = 6. That
-    is false, and K2's own sample contains a counterexample. K2 had also called the Δ ≥ 7 checks
-    "Theorem 10 for abelian G by linear algebra"; they are a consistency check on samples.
+  - **Repair.** An earlier version stated that the abelian twins are always satisfiable at Δ = 6.
+    That is false, and its own sample contains a counterexample. It had also called the Δ ≥ 7
+    checks "Theorem 10 for abelian G by linear algebra"; they are a consistency check on samples.
 - For Δ ≤ 5 the kernel has dimension 2n − m + Δ − 1 on the samples, and all pins are
   satisfiable.
 
@@ -606,7 +609,7 @@ g³ ≠ g′³.
 
 ### 8.1 Peelability in the Layers model
 
-**Lemma 11 (peelability relative to {v*})** [paper, refereed by R9]. Fix Δ ≥ 2, and put
+**Lemma 11 (peelability relative to {v*})** [paper, refereed]. Fix Δ ≥ 2, and put
 B_Δ := 2^{3/2} e³ Δ/3 and c_Δ := 1/(4B_Δ²) = 9/(32 e⁶ Δ²).
 - In the Layers model, with probability 1 − O(n^{−1/2}), every nonempty set I of at most c_Δ n
   constraints has at least two private variables, that is, variables lying in exactly one
@@ -645,7 +648,7 @@ B_Δ := 2^{3/2} e³ Δ/3 and c_Δ := 1/(4B_Δ²) = 9/(32 e⁶ Δ²).
 
 ### 8.2 The two-host doubled host H_ext(H, H′)
 
-**Construction.** This is KH's doubled host of `HOST-MAP.md` §4.2, with copy 1 built on H and copy
+**Construction.** This is the doubled host of `HOST-MAP.md` §4.2, with copy 1 built on H and copy
 2 on H′, in the variant of `HOST-MAP.md` §4.7.
 - Constraint (k, i) of copy 1 and constraint (k, i) of copy 2 share the boundary variable
   u_{(k,i)}, with the block-by-block identification of §1.1.
@@ -657,7 +660,7 @@ B_Δ := 2^{3/2} e³ Δ/3 and c_Δ := 1/(4B_Δ²) = 9/(32 e⁶ Δ²).
 - Repeated triples across blocks are harmless: each u_j is private to its index, so the scopes
   stay injective and the variable sets distinct.
 
-**Theorem (the AC⁰ bound for H_ext(H, H′))** [paper, refereed by R9, given `HOST-MAP.md` §§2.1,
+**Theorem (the AC⁰ bound for H_ext(H, H′))** [paper, refereed, given `HOST-MAP.md` §§2.1,
 4.2 and 4.3 and Theorem 5.2 of `CIRCUIT-RUNGS.md`]. Let G be a finite group with |G| ≥ 3, Δ ≥ 7,
 and k := ⌊c_Δ n⌋. W.h.p. over (H, H′), the following holds for every v* ∈ [n] and every (g, g′)
 with g³ ≠ g′³.
@@ -677,27 +680,28 @@ For A₅ this covers g of order 5 with any g′ ≠ g.
   Lemma 11 make it k-wise uniform. The same holds for J^c, with H′ and g′. Apply Lemma 11 to both
   hosts.
 - **The bound.** Theorem 2.1 and Corollary 2.2(1) of `CIRCUIT-RUNGS.md` hold for this mixed-arity
-  system. This is `HOST-MAP.md` §4.3 [paper, refereed by R6]. Theorem 5.2 of `CIRCUIT-RUNGS.md`
+  system. This is `HOST-MAP.md` §4.3 [paper, refereed]. Theorem 5.2 of `CIRCUIT-RUNGS.md`
   then gives the bound.
 - Every ingredient holds simultaneously for all v* and all pins, on an event of probability
   1 − o(1). ∎
 
-**Repair** (R9). K2's notes stated this consequence as conditional on an arity extension still
+**Repair.** The working notes stated this consequence as conditional on an arity extension still
 being checked. That extension is `HOST-MAP.md` §4.3, so the condition is lifted.
 
 ### 8.3 Z₅, and Z₃ with two pins
 
-- **Z₅** [paper, refereed by R9]. 3g = 3g′ forces g = g′, so the theorem of §8.2 applies to every
+- **Z₅** [paper, refereed]. 3g = 3g′ forces g = g′, so the theorem of §8.2 applies to every
   pin pair g ≠ g′. The AC⁰ bound holds for the Z₅ twin of H_ext(H, H′), unconditionally. This is
   consistent with `HOST-MAP.md` §4.6.
-- **Z₃, two pins: unsatisfiability** [paper; immediate corollary, R9]. Copy 1 gets two pins
+- **Z₃, two pins: unsatisfiability** [paper; immediate corollary]. Copy 1 gets two pins
   z_{v₁} = g₁ and z_{v₂} = g₂, and copy 2 gets z′_{v₁} = g′₁ and z′_{v₂} = g′₂, with g₁ ≠ g₂
   (one copy with distinct pins suffices).
   - On the event of Theorem 10(a), b is unsatisfiable for every G and all v₁ ≠ v₂: every
     collision is constant, and a constant z cannot take two values.
   - The constraints that contain both v₁ and v₂ get arity 2. `HOST-MAP.md` §4.3 allows every
     arity ≥ 1 and any relation (after rotation the two constants need not be adjacent).
-- **Z₃, two pins: the cut** [sketch, R9]. For fixed (v₁, v₂), the cut stays Θ(n)-uniform w.h.p.
+- **Z₃, two pins: the cut** [sketch, unrefereed]. For fixed (v₁, v₂), the cut stays Θ(n)-uniform
+  w.h.p.
   - On the event of Lemma 11, a set I of at most c_Δ n constraints violates the hypothesis of the
     two-pin Lemma 2.1 only if its two private variables are exactly v₁ and v₂.
   - Then r := |vars(I)| ≤ ⌊(3t+2)/2⌋, and R must contain v₁ and v₂. That leaves C(n−2, r₀−2) sets
@@ -731,9 +735,9 @@ being checked. That extension is `HOST-MAP.md` §4.3, so the condition is lifted
 
 ## 9. Numerical checks [checked]
 
-**What these are.** Computations with K2's code, run to detect reasoning errors; they do not
-replace the proofs. Where R9 re-ran or extended a computation, this is said. KH's group tables and
-preimage solver were reused, unmodified, inside K2's scripts. The scripts and logs are in the
+**What these are.** Computations run to detect reasoning errors; they do not replace the proofs.
+Where a computation was re-run or extended independently, this is said. Existing group tables and
+a preimage solver were reused, unmodified, inside the scripts. The scripts and logs are in the
 working notes, not in the repository.
 
 ### 9.1 Ingredients
@@ -746,7 +750,7 @@ working notes, not in the repository.
 - **Lemma 1 against Monte Carlo** (S₃, n = 6): the table of §2. The Δ = 3 and Δ = 4 rows used 3000
   host pairs, and the last Δ = 7 row used 10⁴.
 - **Cube fibres of A₅**: exhaustive (§1.2). No g′ ≠ g has g′³ = g³ for g of order 5.
-- **R9's independent re-runs** [checked by R9] (R9's own code).
+- **Independent re-runs** [checked independently] (independent code).
   - Lemma 1 against Monte Carlo (S₃, n = 6, 4000 host pairs per Δ): 5628.0 ± 24.1, 350.0 ± 2.9
     and 0.2245 ± 0.0095 for Δ = 3, 4, 7.
   - Exact P₁ against Lemma 2 for A₅ (120 pairs at n = 6, 60 at n = 9): 0 violations, equality
@@ -755,8 +759,8 @@ working notes, not in the repository.
     A₅; Δ = 2, 3; about 7.5·10⁵ collisions): 0 violations. No JE violation with t ≤ 3 at Δ = 7
     (n = 30, 90, 300).
   - The n = 6 exhaustive count, re-implemented: 18 of 18 agreements with pure Python and with
-    K2's code; A₅ at Δ = 7: counts 1, 0, 0 (the first equal to K2's on the same hosts), at
-    Δ = 9: 0.
+    the original code; A₅ at Δ = 7: counts 1, 0, 0 (the first equal to the original count on the
+    same hosts), at Δ = 9: 0.
   - The variational survey, re-implemented: maximum excess 6·10⁻¹⁴.
   - The six values of n₀ in §5.2.
 
@@ -764,7 +768,8 @@ working notes, not in the repository.
 
 Ψ was computed by L-BFGS on the dual of §3.1 (120 variables), on 4507 profile pairs, for three
 values of Δ each. Any returned value is an upper bound on the true minimum, so every comparison
-with the bound of Proposition 5 is conservative. R9 checked the primal–dual gap (≤ 3·10⁻⁷).
+with the bound of Proposition 5 is conservative. The primal–dual gap was checked independently
+(≤ 3·10⁻⁷).
 
 - **The universal bound.** The maximum over all evaluated profiles of
   Φ − (2 − Δ/3)·max(H, H′) is 5·10⁻¹⁴ (Δ = 7), 4·10⁻¹⁴ (8) and 6·10⁻¹⁴ (9). This is numerical
@@ -773,7 +778,7 @@ with the bound of Proposition 5 is conservative. R9 checked the primal–dual ga
   subgroups. At Δ = 7, Φ is 0 for 1, −0.2310 for Z₂, −0.3662 for Z₃, −0.4621 for V₄, −0.5365
   for Z₅, −0.5973 for S₃, −0.7675 for D₅, −0.8283 for A₄ and −1.3648 for A₅. At Δ = 8 and 9 the
   values are twice and three times these.
-- **Distinct subgroups** (α = u_K, α′ = u_L, K ≠ L, all 59 × 59 pairs; repaired by R9).
+- **Distinct subgroups** (α = u_K, α′ = u_L, K ≠ L, all 59 × 59 pairs; repaired).
   - The maximum is Φ₇ = −0.924, at (1, Z₂), where the trivial subgroup is included.
   - With both subgroups non-trivial, the maximum is −1.155 at (Z₂, V₄). Then come −1.290 for
     (Z₃, S₃) and −1.461 for (Z₅, D₅).
@@ -880,51 +885,9 @@ stayed at 0 or 1, so only the upper bounds below carry information.] Δ = 7, Lay
 - **Δ ≤ 5.** Existence of collisions w.h.p., through a second moment. [open]
 - **Back to 3-uniform hosts** (`HOST-MAP.md` §4.6). [open]
 
-## Credits
-
-- **Theory:** K2.
-  - Lemma 1 and the reduction of the first moment.
-  - Lemmas 2 and 3 and Proposition 4 (the far region).
-  - The variational form, its dual (sketch) and Proposition 5.
-  - Lemma 6, joint expansion, Corollary 7, Lemma 8, Proposition 9 and Theorem 10.
-  - Proposition 12.
-  - Lemma 11.
-  - The calibration (Z₃, Z₂, Z₅, the block sums at Δ = 6).
-  - The computations of the working notes (§9).
-- **Refereeing:** R9. R9 re-derived every step of Theorem 10 and its ingredients, and checked
-  Lemma 11, Proposition 12, Proposition 5 and the dual sketch. R9 required the corrections
-  included here:
-  - the statement of Theorem 10 names the Layers model, the block-by-block identification (which
-    H_ext(H, H′) must use too) and every finite group;
-  - rates: O(n^{2−Δ}) for (a), O(n^{1−Δ}) for the pinned (b), and the split into t = 2, t = 3 and
-    4 ≤ t ≤ √n for the unpinned (b);
-  - the withdrawal of "the abelian twins are always satisfiable at Δ = 6", which is false;
-  - "consistent with Theorem 10 on samples" in place of "Theorem 10 for abelian G by linear
-    algebra";
-  - §8: the arity condition is lifted (`HOST-MAP.md` §4.3); the bound is stated for Z₅ and, with
-    two pins, for Z₃; H_ext(H, H′) is not the rung of `CIRCUIT-RUNGS.md` §10; and what it adds
-    for A₅;
-  - the numerical reports: the pair counts of the Lemma 1 check, the trivial subgroup in the
-    subgroup-pair maximum, and n₀ ≈ 3.1·10⁵ by bisection.
-- **R9's own arguments:**
-  - the optimality of the rate for Z₅ (§5.1);
-  - the two-pin corollary for Z₃ and the O(n^{−2}) sketch for its cut (§8.3);
-  - the Δ = 6 measurements for Z₂ and Z₅ and the p^{−4} heuristic (§7.3);
-  - the primal–dual check of the dual formula;
-  - the bisection of n₀;
-  - the placement of H_ext(H, H′) relative to `CIRCUIT-RUNGS.md` §10 and `HOST-MAP.md` §4.6.
-- **Background used:**
-  - KH's doubled host H_ext and the two-host variant (`HOST-MAP.md` §§4.2 and 4.7), with R6's
-    corrections and R6's outline (T1)–(T4);
-  - R6's completion of Theorem 2.1 for mixed arities (`HOST-MAP.md` §4.3);
-  - KH's Lemma 2.1 and its pinned version (`HOST-MAP.md` §2.1, refereed by R6);
-  - Theorem 5.2 of `CIRCUIT-RUNGS.md` in its repaired form (refereed by R4);
-  - the Layers model and the box bound of `lean/RegularRandom.lean`;
-  - KH's group tables and preimage solver, reused unmodified in K2's checks.
-
 ## Changelog
 
-- 2026-12-10: first version, with all of R9's corrections included: Theorem 10 (only constant
+- 2026-12-10: first version, with all refereeing corrections included: Theorem 10 (only constant
   collisions for two independent Layers hosts, every finite group, Δ ≥ 7, rate O(n^{2−Δ})), its
   ingredients, Propositions 5 and 12, Lemma 11, the AC⁰ bound for H_ext(H, H′) and its placement
   outside the rung of `CIRCUIT-RUNGS.md` §10, calibration and numerical checks.

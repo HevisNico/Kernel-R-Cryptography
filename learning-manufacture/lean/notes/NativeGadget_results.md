@@ -101,7 +101,7 @@ This is exactly what M2 matches:
 
 Per output, the new gadget has 32 `U'`, 32 `U`, 32 detectors, 62 tree nodes and 1 readout. The blow-up is linear, a factor below 4.6 in cells. Through HardHalf's compiler, a circuit with `G` gates gives `n+G` race bits and `G+m` outputs: `2(n+G) + 159(G+m)` cells.
 
-**Logic depth** (requested by the coordinator). Depth is counted in non-learning (θ = 0) cells between two learning cells within one lesson.
+**Logic depth.** Depth is counted in non-learning (θ = 0) cells between two learning cells within one lesson.
 - In `E`: race → `U'` → `U` → `D`, so depth 2, with 3-input cells.
 - In `R`: `D` → 5 binary tree levels → `O`, so depth 5, with 2-input cells.
 

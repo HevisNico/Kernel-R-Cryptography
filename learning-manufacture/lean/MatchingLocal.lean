@@ -7,8 +7,8 @@ import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 /-! # The local lemmas of Lemma 3.2‴: the pair-unit lemma and the class lemma
 
-Context. Lemma 3.2‴ of HOST-MAP §3.2‴ (in preparation; arguments of collaborator KD, refereed
-by referee R13) uses two local facts about functions `G × G → F_p`. (P), the pair-unit lemma: for
+Context. Lemma 3.2‴ of HOST-MAP §3.2‴ (in preparation; refereed)
+uses two local facts about functions `G × G → F_p`. (P), the pair-unit lemma: for
 `Φ : G² → K` and `λ, μ, ν ∈ G`, some `U, V, W : G² → K` make
 `Φ(λbμcν, d) + U(b, c) + V(b, d) + W(c, d)` constant on `G³` iff `Φ` is separable
 (`Φ(s, d) = α(s) + β(d)`), the "only if" under `Hom(G, K) = 0`; hence, for an anchored `h ≠ 0`,
@@ -17,7 +17,7 @@ most `|N³ − 1 + ω|/N³`. (K), the class lemma: with `h ~ h′` iff `h − h�
 `(T_{α,β} h)(s, t) = h(s, αtβ)`, the set `Sep` of `(λ, ρ) ∈ Λ` for which `X₀ + T_{λ,ρ} h` is
 separable is empty or a coset of `S ∩ Λ`, where `S` is the stabiliser of the class of `h`; `S`
 contains neither `G × 1` nor `1 × G` when `h ≠ 0` is anchored, so `|Sep| ≤ |Λ|/2` for
-`Λ = G × 1, 1 × G, G × G`. This file, by collaborator LE, formalises (P) and (K) with these
+`Λ = G × 1, 1 × G, G × G`. This file formalises (P) and (K) with these
 corollaries, and the bound `|Sep| ≤ |Λ|/5` over `A₅`. It reuses `GadgetCurriculum.NoHom`,
 `DegreeTwoLocal.Separable`, `DegreeTwoLocal.Anchored`, `DegreeTwoLocal.eq_zero_of_noHom`,
 `DegreeTwoLocal.alternatingGroup_five_noHom`, `AffineLocal.norm_sum_le` and
@@ -83,7 +83,7 @@ Main statements
    (`5 |Sep| ≤ 60`, `60`, `3600`), for every abelian group `K`.
 
 Comparison with the paper. These are the local lemmas (P) and (K) of Lemma 3.2‴ in HOST-MAP
-§3.2‴ (collaborator KD's arguments, refereed by referee R13).
+§3.2‴ (refereed).
 - (P) follows the paper's proof: for fixed `d`, `D(s) = Φ(s, d) − Φ(s, 1)` satisfies
   `D(λbμcν) = A(b) + B(c)`, hence `D(xy) = A′(x) + B′(y)` with `x = λbμ`, `y = cν`, so
   `D − D(1)` is additive, hence zero. The paper's second base point `d₀` is taken to be `1`.

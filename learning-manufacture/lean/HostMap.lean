@@ -3,18 +3,18 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 
 /-! # The host map `F_H`: twists, position freedom and degree-1 annihilators
 
-Formalises the elementary part of KH's notes on the host map, as refereed by R6: the `Z₃`-twist
+Formalises the elementary part of the host-map notes (HOST-MAP), as refereed: the `Z₃`-twist
 and the non-injectivity of `F_H` when `3 ∣ |G|`, the characterisation of host-independent twists,
-the abelian-twist ↔ `ker M` equivalence (KH §1.1, §1.4; R6 §1.1), R6's position freedom (R6
-§1.2), and KH's Lemma 3.2 on degree-1 annihilators (KH §3.2; R6 §3). It works in the instance
+the abelian-twist ↔ `ker M` equivalence (HOST-MAP §1.2, §1.3), the position freedom (HOST-MAP
+§1.4), and Lemma 3.2 on degree-1 annihilators (HOST-MAP §3.2). It works in the instance
 system of `GadgetCurriculum.lean` (namespace `GadgetCurriculum`) and reuses its `Sat`,
 `Satisfiable` and `NoHom`.
 
 Setting. `G` is a group, the host has `m` constraints over `n` variables with scopes
 `W : Fin m → Fin 3 → Fin n`, and the host map is `hostMap W : G^n → G^m`,
 `F_H(z)_j = z (W j 0) * z (W j 1) * z (W j 2)`. Positions are `0, 1, 2` (the paper's `1, 2, 3`):
-`OnlyFirst W v` (R6's `P1`) says that `v` occurs only at position `0` of its constraints, and
-`OnlyLast W v` (R6's `P3`) only at position `2`. A collision is a pair `z ≠ z'` with
+`OnlyFirst W v` (the paper's `P1`) says that `v` occurs only at position `0` of its constraints, and
+`OnlyLast W v` (the paper's `P3`) only at position `2`. A collision is a pair `z ≠ z'` with
 `hostMap W z = hostMap W z'`; with pointwise products of `Fin n → G` it is written `z' = z * t`
 (right form) or `z' = s * z` (left form). `Simple W` : injective scopes, and distinct constraints
 have distinct variable sets. Over a field `K`, a degree-1 polynomial on `G^m` is
@@ -28,7 +28,7 @@ Main results
    `Satisfiable W b ↔ b ∈ Set.range (hostMap W)`.
 2. The `Z₃`-twist. `hostMap_mul_const` : if `t ^ 3 = 1` and every `z v` commutes with `t`, then
    `hostMap W (fun v => z v * t) = hostMap W z`, on every host; `hostMap_mul_const_of_mem_zpowers`
-   is the case `z ∈ ⟨t⟩^n`. Position form (R6): `hostMap_mul_const_of_pos` needs the commutation
+   is the case `z ∈ ⟨t⟩^n`. Position form: `hostMap_mul_const_of_pos` needs the commutation
    only at positions `1` and `2` of each constraint, and `hostMap_const_mul_of_pos` (left twist
    `t * z`) only at positions `0` and `1`. `not_injective_of_pow_three` : for `n ≥ 1`,
    `t ^ 3 = 1` and `t ≠ 1`, `hostMap W` is not injective; `not_injective_of_orderOf_eq_three`,
@@ -40,9 +40,9 @@ Main results
    `forall_host_twist_iff` : for `n ≥ 3`, the coordinatewise map `z ↦ φ ∘ z` preserves
    `hostMap W` for every host with injective scopes and every `z` iff `φ x = x * s` with
    `s ∈ Subgroup.center G` and `s ^ 3 = 1`.
-4. Position freedom (R6). `hostMap_update_mul_of_onlyFirst` : for `v ∈ P1`, if `t` twists `z`
+4. Position freedom. `hostMap_update_mul_of_onlyFirst` : for `v ∈ P1`, if `t` twists `z`
    (`hostMap W (z * t) = hostMap W z`), it twists `Function.update z v g` for every `g`.
-   `collision_update_of_onlyFirst` (R6's form) : for a collision `(z, z')` with `z' = z * t` and
+   `collision_update_of_onlyFirst` (as on paper) : for a collision `(z, z')` with `z' = z * t` and
    any `g`, `(update z v g, update z' v (g * t v))` is again a collision.
    `hostMap_mul_update_of_onlyLast`, `collision_update_of_onlyLast` : the same for `v ∈ P3` with
    `z' = s * z` and partner value `s v * g`. `hostMap_mul_const_of_onlyFirst`,
@@ -65,17 +65,17 @@ Main results
    `F_H` is injective iff `ker M = 0`.
 
 Comparison with the paper
-- The twist identity needs only `t ^ 3 = 1` and commutation with `t` (KH: `z ∈ C_G(t)^n`, `t` of
+- The twist identity needs only `t ^ 3 = 1` and commutation with `t` (paper: `z ∈ C_G(t)^n`, `t` of
   order 3); `t ≠ 1` is used only to make `z * t ≠ z`. The position form, where position `0` is
-  free for right twists and position `2` for left twists, is R6's.
-- `twist_iff` is R6's pointwise statement for uniform coordinatewise maps; for maps on `K^n`,
+  free for right twists and position `2` for left twists, is that of §1.4.
+- `twist_iff` is the paper's pointwise statement for uniform coordinatewise maps; for maps on `K^n`,
   `K ≤ G`, apply it to the group `K`. The host-level form needs `n ≥ 3`: for `n < 3` the only
   host with injective scopes has `m = 0`, so the left side holds for every `φ` and the
   equivalence is false (for `|G| ≥ 2`).
 - Position freedom is stated for every collision, written in the right form (P1) or the left
   form (P3); every collision has both forms (`t = z⁻¹ z'`, `s = z' z⁻¹`). Its corollary refutes,
-  at `v ∈ P1 ∪ P3`, KH's claim that values of order 5 avoid every known collision family (R6's
-  verdict). Nothing is claimed for `v ∉ P1 ∪ P3`, where (NC_5′) is open.
+  at `v ∈ P1 ∪ P3`, the earlier claim that values of order 5 avoid every known collision family.
+  Nothing is claimed for `v ∉ P1 ∪ P3`, where (NC_5′) is open.
 - Lemma 3.2: the paper's condition `p ∣ |G^ab|` is replaced by `¬ NoHom G K`
   (`Hom(G, (K, +)) ≠ 0`); the equivalence of the two over `F_p` is not formalised. Part (a)
   uses the 8-term alternating sum over the scope of one constraint (the `U = vars(j)` component
@@ -86,7 +86,7 @@ Comparison with the paper
 
 Not formalised
 - The counts (the fraction `(10·3^n − 9)/60^n`, the `A₄` family and the `S₃`/`D₅` kernel
-  families, all heuristic), R6's converse that the variables allowed to leave `C(t)` in a
+  families, all heuristic), the converse that the variables allowed to leave `C(t)` in a
   `Z₃`-type twist are exactly `P1 ∪ P3`, the frequency `|P1 ∪ P3| ≈ 2n·3^{−Δ}` on random hosts
   and the failure of (INJ_gen), the rank of `M` over `F₂` on random hosts, stopping sets and
   collision supports, the first moments, unit propagation, the AC⁰ rung, Lemma 3.1 (it needs
@@ -140,7 +140,7 @@ theorem const_mul_three {a b c t : G} (ha : Commute a t) (hb : Commute b t) (ht 
     rw [← mul_assoc, ← mul_assoc, ← pow_three', ht, one_mul]
   simp only [mul_assoc, ha.symm.left_comm, hb.symm.left_comm, h3]
 
-/-- **Host-independent twists, pointwise form** (KH §1.4, R6 §1.1). A map `φ : G → G` satisfies
+/-- **Host-independent twists, pointwise form** (§1.3). A map `φ : G → G` satisfies
 `φ(a) φ(b) φ(c) = abc` for all `a, b, c` iff `φ(x) = x s` for a central `s` with `s³ = 1`. -/
 theorem twist_iff {φ : G → G} :
     (∀ a b c : G, φ a * φ b * φ c = a * b * c) ↔
@@ -171,14 +171,14 @@ section Twist
 
 variable {n m : ℕ} {G : Type*} [Group G]
 
-/-- **`Z₃`-twist, position form** (R6 §1.2). If `t³ = 1` and, in every constraint, the values at
+/-- **`Z₃`-twist, position form** (§1.4). If `t³ = 1` and, in every constraint, the values at
 positions `1` and `2` commute with `t`, then `F_H(z t) = F_H(z)` (position `0` is free). -/
 theorem hostMap_mul_const_of_pos {W : Fin m → Fin 3 → Fin n} {z : Fin n → G} {t : G}
     (ht : t ^ 3 = 1) (hz : ∀ j, Commute (z (W j 1)) t ∧ Commute (z (W j 2)) t) :
     hostMap W (fun v => z v * t) = hostMap W z :=
   funext fun j => mul_const_three (hz j).1 (hz j).2 ht
 
-/-- **Left `Z₃`-twist, position form** (R6 §1.2). If `t³ = 1` and, in every constraint, the
+/-- **Left `Z₃`-twist, position form** (§1.4). If `t³ = 1` and, in every constraint, the
 values at positions `0` and `1` commute with `t`, then `F_H(t z) = F_H(z)` (position `2` is
 free). -/
 theorem hostMap_const_mul_of_pos {W : Fin m → Fin 3 → Fin n} {z : Fin n → G} {t : G}
@@ -186,7 +186,7 @@ theorem hostMap_const_mul_of_pos {W : Fin m → Fin 3 → Fin n} {z : Fin n → 
     hostMap W (fun v => t * z v) = hostMap W z :=
   funext fun j => const_mul_three (hz j).1 (hz j).2 ht
 
-/-- **The `Z₃`-twist** (KH §1.4, R6 §1.1). If `t³ = 1` and every `z_v` commutes with `t`, then
+/-- **The `Z₃`-twist** (§1.2). If `t³ = 1` and every `z_v` commutes with `t`, then
 `F_H(z t) = F_H(z)`, on every host. -/
 theorem hostMap_mul_const (W : Fin m → Fin 3 → Fin n) {z : Fin n → G} {t : G}
     (ht : t ^ 3 = 1) (hz : ∀ v, Commute (z v) t) :
@@ -265,7 +265,7 @@ theorem twist_of_hostMap {W : Fin m → Fin 3 → Fin n} {j₀ : Fin m}
   have := congrFun (h fun v => if v = W j₀ 0 then a else if v = W j₀ 1 then b else c) j₀
   simpa [h10, h20, h21] using this
 
-/-- **Host-independent twists** (KH §1.4, R6 §1.1). For `n ≥ 3`, the coordinatewise map
+/-- **Host-independent twists** (§1.3). For `n ≥ 3`, the coordinatewise map
 `z ↦ φ ∘ z` preserves `F_H` on every host with injective scopes and at every `z` iff
 `φ(x) = x s` for a central `s` with `s³ = 1`. -/
 theorem forall_host_twist_iff (hn : 3 ≤ n) {φ : G → G} :
@@ -289,13 +289,13 @@ section Position
 
 variable {n m : ℕ} {G : Type*} [Group G]
 
-/-- `v` occurs only at position `0` of its constraints (R6's `P1`; positions are 0-based). -/
+/-- `v` occurs only at position `0` of its constraints (the paper's `P1`; positions are 0-based). -/
 def OnlyFirst (W : Fin m → Fin 3 → Fin n) (v : Fin n) : Prop := ∀ j r, W j r = v → r = 0
 
-/-- `v` occurs only at position `2` of its constraints (R6's `P3`; positions are 0-based). -/
+/-- `v` occurs only at position `2` of its constraints (the paper's `P3`; positions are 0-based). -/
 def OnlyLast (W : Fin m → Fin 3 → Fin n) (v : Fin n) : Prop := ∀ j r, W j r = v → r = 2
 
-/-- **Position freedom, right form** (R6 §1.2). If `v ∈ P1` and `t` twists `z`
+/-- **Position freedom, right form** (§1.4). If `v ∈ P1` and `t` twists `z`
 (`F_H(z t) = F_H(z)`, pointwise product), then `t` twists `z` with `z_v` replaced by any `g`. -/
 theorem hostMap_update_mul_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyFirst W v) {z t : Fin n → G} (hc : hostMap W (z * t) = hostMap W z) (g : G) :
@@ -317,7 +317,7 @@ theorem hostMap_update_mul_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin
     rw [key]
   · rwa [Function.update_of_ne h0]
 
-/-- **Position freedom, left form** (R6 §1.2). If `v ∈ P3` and `s` twists `z` on the left
+/-- **Position freedom, left form** (§1.4). If `v ∈ P3` and `s` twists `z` on the left
 (`F_H(s z) = F_H(z)`), then `s` twists `z` with `z_v` replaced by any `g`. -/
 theorem hostMap_mul_update_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyLast W v) {z s : Fin n → G} (hc : hostMap W (s * z) = hostMap W z) (g : G) :
@@ -348,7 +348,7 @@ theorem mul_update_left (s z : Fin n → G) (v : Fin n) (g : G) :
     s * Function.update z v g = Function.update (s * z) v (s v * g) := by
   rw [Function.update_mul, Function.update_eq_self]
 
-/-- **Position freedom for collisions, `P1`** (R6 §1.2). If `v ∈ P1` and `(z, z')` is a
+/-- **Position freedom for collisions, `P1`** (§1.4). If `v ∈ P1` and `(z, z')` is a
 collision with `z' = z t`, then for every `g`, `(z[v ↦ g], z'[v ↦ g t_v])` is again a collision:
 the two points are distinct and have the same image. -/
 theorem collision_update_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n}
@@ -367,7 +367,7 @@ theorem collision_update_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n
   · rw [← update_mul_right]
     exact (hostMap_update_mul_of_onlyFirst hv hc.symm g).symm
 
-/-- **Position freedom for collisions, `P3`** (R6 §1.2). If `v ∈ P3` and `(z, z')` is a
+/-- **Position freedom for collisions, `P3`** (§1.4). If `v ∈ P3` and `(z, z')` is a
 collision with `z' = s z`, then for every `g`, `(z[v ↦ g], z'[v ↦ s_v g])` is again a collision:
 the two points are distinct and have the same image. -/
 theorem collision_update_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
@@ -386,7 +386,7 @@ theorem collision_update_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
   · rw [← mul_update_left]
     exact (hostMap_mul_update_of_onlyLast hv hc.symm g).symm
 
-/-- R6's twist at `v ∈ P1`: if `t³ = 1` and every `z_u`, `u ≠ v`, commutes with `t`, then
+/-- The twist at `v ∈ P1` (§1.4): if `t³ = 1` and every `z_u`, `u ≠ v`, commutes with `t`, then
 `F_H(z t) = F_H(z)`, whatever `z_v`. -/
 theorem hostMap_mul_const_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyFirst W v) {z : Fin n → G} {t : G} (ht : t ^ 3 = 1)
@@ -395,7 +395,7 @@ theorem hostMap_mul_const_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin 
   hostMap_mul_const_of_pos ht fun j =>
     ⟨hz _ fun h => absurd (hv j 1 h) (by decide), hz _ fun h => absurd (hv j 2 h) (by decide)⟩
 
-/-- R6's twist at `v ∈ P3`: if `t³ = 1` and every `z_u`, `u ≠ v`, commutes with `t`, then
+/-- The twist at `v ∈ P3` (§1.4): if `t³ = 1` and every `z_u`, `u ≠ v`, commutes with `t`, then
 `F_H(t z) = F_H(z)`, whatever `z_v`. -/
 theorem hostMap_const_mul_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyLast W v) {z : Fin n → G} {t : G} (ht : t ^ 3 = 1)
@@ -404,7 +404,7 @@ theorem hostMap_const_mul_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n
   hostMap_const_mul_of_pos ht fun j =>
     ⟨hz _ fun h => absurd (hv j 0 h) (by decide), hz _ fun h => absurd (hv j 1 h) (by decide)⟩
 
-/-- **Collisions with any value at `v ∈ P1`** (R6 §1.2). If `t³ = 1` and `t ≠ 1`, then for every
+/-- **Collisions with any value at `v ∈ P1`** (§1.4). If `t³ = 1` and `t ≠ 1`, then for every
 `g` there is a collision `z ≠ z'` with `z_v = g` and `z'_v = g t`. -/
 theorem exists_collision_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyFirst W v) {t : G} (ht : t ^ 3 = 1) (ht1 : t ≠ 1) (g : G) :
@@ -416,7 +416,7 @@ theorem exists_collision_of_onlyFirst {W : Fin m → Fin 3 → Fin n} {v : Fin n
   · rw [Function.update_of_ne hu]
     exact Commute.one_left t
 
-/-- **Collisions with any value at `v ∈ P3`** (R6 §1.2). If `t³ = 1` and `t ≠ 1`, then for every
+/-- **Collisions with any value at `v ∈ P3`** (§1.4). If `t³ = 1` and `t ≠ 1`, then for every
 `g` there is a collision `z ≠ z'` with `z_v = g` and `z'_v = t g`. -/
 theorem exists_collision_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyLast W v) {t : G} (ht : t ^ 3 = 1) (ht1 : t ≠ 1) (g : G) :
@@ -428,7 +428,7 @@ theorem exists_collision_of_onlyLast {W : Fin m → Fin 3 → Fin n} {v : Fin n}
   · rw [Function.update_of_ne hu]
     exact Commute.one_left t
 
-/-- **The bit `[z_v = g]` is not a function of `F_H(z)` at `v ∈ P1 ∪ P3`, over `A₅`** (R6 §1.2).
+/-- **The bit `[z_v = g]` is not a function of `F_H(z)` at `v ∈ P1 ∪ P3`, over `A₅`** (§1.4).
 For every `g ∈ A₅` (for instance of order 5) some collision has `z_v = g` and `z'_v ≠ g`. -/
 theorem exists_collision_alternatingGroup_five {W : Fin m → Fin 3 → Fin n} {v : Fin n}
     (hv : OnlyFirst W v ∨ OnlyLast W v) (g : alternatingGroup (Fin 5)) :
@@ -488,7 +488,7 @@ theorem alt8_eq_zero {f : G → G → G → K}
   · rw [h x y w, h x y 1, h 1 y w, h 1 y 1]; ring
   · rw [h x y w, h x 1 w, h 1 y w, h 1 1 w]; ring
 
-/-- **Lemma 3.2(a)** (KH §3.2, R6 §3). On a simple host, if `Hom(G, (K, +)) = 0`, every
+/-- **Lemma 3.2(a)** (§3.2). On a simple host, if `Hom(G, (K, +)) = 0`, every
 degree-1 polynomial `c + ∑_j φ_j(y_j)` vanishing on `Im F_H` has all `φ_j` constant. -/
 theorem degOne_const {W : Fin m → Fin 3 → Fin n} (hW : Simple W) (hG : NoHom G K) {c : K}
     {φ : Fin m → G → K} (hP : ∀ z : Fin n → G, c + ∑ j, φ j (hostMap W z j) = 0)
@@ -563,7 +563,7 @@ theorem sum_mul_incidence (W : Fin m → Fin 3 → Fin n) (lam : Fin m → K) (f
   rw [Finset.sum_comm]
   simp [Fin.sum_univ_three, mul_add, mul_comm]
 
-/-- **Lemma 3.2(b)** (KH §3.2, R6 §3). For an additive `χ : G → K` and a left kernel vector `λ`
+/-- **Lemma 3.2(b)** (§3.2). For an additive `χ : G → K` and a left kernel vector `λ`
 of the incidence matrix (`λ M = 0`), `∑_j λ_j χ(y_j)` vanishes on `Im F_H`. -/
 theorem annihilator_of_hom {W : Fin m → Fin 3 → Fin n} {χ : G → K}
     (hχ : ∀ x y, χ (x * y) = χ x + χ y) {lam : Fin m → K} (hlam : lam ᵥ* incidence K W = 0)
@@ -573,7 +573,7 @@ theorem annihilator_of_hom {W : Fin m → Fin 3 → Fin n} {χ : G → K}
   simp only [hostMap_apply, hχ]
   exact h.symm
 
-/-- **Degree-1 annihilators** (KH §3.2, R6 §3). On a simple host with `n < m`, `Im F_H` has a
+/-- **Degree-1 annihilators** (§3.2). On a simple host with `n < m`, `Im F_H` has a
 degree-1 annihilator `c + ∑_j φ_j(y_j)` with some `φ_j` non-constant iff
 `Hom(G, (K, +)) ≠ 0`. -/
 theorem degOne_iff {W : Fin m → Fin 3 → Fin n} (hW : Simple W) (hmn : n < m) :
@@ -603,7 +603,7 @@ theorem degOne_iff {W : Fin m → Fin 3 → Fin n} (hW : Simple W) (hmn : n < m)
 theorem noHom_alternatingGroup_five : NoHom (alternatingGroup (Fin 5)) K :=
   noHom_of_perfect (commutator_alternatingGroup_eq_top (by simp))
 
-/-- **No degree-1 annihilator over `A₅`** (KH §3.2, R6 §3). On a simple host, over every field,
+/-- **No degree-1 annihilator over `A₅`** (§3.2). On a simple host, over every field,
 every degree-1 polynomial vanishing on `Im F_H` has all `φ_j` constant. -/
 theorem degOne_const_alternatingGroup_five {W : Fin m → Fin 3 → Fin n} (hW : Simple W)
     {c : K} {φ : Fin m → alternatingGroup (Fin 5) → K}
@@ -629,7 +629,7 @@ theorem hostMap_ofAdd (W : Fin m → Fin 3 → Fin n) (t : Fin n → K) :
   rw [incidence_mulVec]
   rfl
 
-/-- **Abelian twists** (KH §1.4, R6 §1.1). Over `G = Multiplicative K`,
+/-- **Abelian twists** (§1.3). Over `G = Multiplicative K`,
 `F_H(z) = F_H(z')` iff `M (z' − z) = 0`. -/
 theorem hostMap_eq_iff_mulVec {W : Fin m → Fin 3 → Fin n} {z z' : Fin n → Multiplicative K} :
     hostMap W z = hostMap W z' ↔

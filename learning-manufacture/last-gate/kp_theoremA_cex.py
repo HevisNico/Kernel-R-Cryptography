@@ -1,5 +1,5 @@
-# Erratum to KP's Theorem A (CIRCUIT-RUNGS.md 5.5): a 4-regular host with injective scopes and a
-# cut J with L_J = 13, L_Jc = inf, but 3|dJ| = n + 3N/4 > n (N divisible by 4; host of LK).
+# Erratum to Theorem A (CIRCUIT-RUNGS.md 5.5): a 4-regular host with injective scopes and a
+# cut J with L_J = 13, L_Jc = inf, but 3|dJ| = n + 3N/4 > n (N divisible by 4).
 # Closing costs are recomputed from their definition, by Knuth's least-fixed-point algorithm,
 # and cross-checked by plain fixed-point iteration. Also checked: Lemma 3 per side, the boundary
 # identity 4|dJ| - m = 2e0 + e1 - e3, the Lean bound 12|dJ| <= 4n + 3tau(3), the corrected bound
@@ -9,7 +9,7 @@ import heapq, math, sys
 INF = math.inf
 
 def host(N):
-    """LK's host. Returns (n, scopes of J, scopes of Jc)."""
+    """The counterexample host. Returns (n, scopes of J, scopes of Jc)."""
     assert N % 4 == 0
     nv = [0]
     def new(k):
@@ -132,13 +132,13 @@ def main(N):
           f'{"Theorem A FAILS" if 4 * B > m else "holds"}')
     assert 4 * B - m == 2 * e[0] + e[1] - e[3] and 4 * B > m and 4 * (3 * B - n) == 3 * N
     print(f'  identity 4|dJ| - m = 2e0 + e1 - e3: {4 * B - m} = {2 * e[0] + e[1] - e[3]}')
-    print(f'  KP\'s step: theta = 3 has tau(3) = {t3} <= tau/2 = {t5 / 2}'
+    print(f'  original step: theta = 3 has tau(3) = {t3} <= tau/2 = {t5 / 2}'
           ' (tau counted at theta = 5),'
           f' but Lemma 3 at theta = 3 only gives m <= 2(n - |dJ|) + tau(3)/2: '
           f'{m} <= {2 * (n - B) + t3 / 2}')
     print(f'  Lean boundary_bound_three: 12|dJ| = {12 * B} <= 4n + 3 tau(3) = {4 * n + 3 * t3}'
           f'  (tight iff e3 = 0)')
-    print(f'  corrected bound (R7): 12|dJ| = {12 * B} <= 4n + tau5 = {4 * n + ts5}')
+    print(f'  corrected bound: 12|dJ| = {12 * B} <= 4n + tau5 = {4 * n + ts5}')
     assert 12 * B <= 4 * n + 3 * t3 and 12 * B <= 4 * n + ts5
     # stopping distances: Jc has no private variable at all; J has a 4-cycle of the ladder
     assert all(sum(not inJ[j] for j in inc[v]) == 3 for v in range(n) if bdry[v])

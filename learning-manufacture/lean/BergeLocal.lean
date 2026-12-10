@@ -2,11 +2,11 @@ import AffineSelect
 
 /-! # Lemma 3.2‴(G): constraints off short Berge cycles, and the triple `F`
 
-Context. Referee R13's lemma (G), to be Lemma 3.2‴(G) of HOST-MAP §3.2‴, is the combinatorial
+Context. The lemma (G), to be Lemma 3.2‴(G) of HOST-MAP §3.2‴, is the combinatorial
 input of a conditioning step: for a constraint `j` that lies on no Berge 2-cycle and no Berge
 3-cycle, and a variable `d` of another constraint `ℓ` with `d ∉ vars(j)`, it produces a set `F`
 of three variables (two of `j`, and `d`) that every constraint other than `j` reads at most once.
-This file, by collaborator LG, formalises the lemma, a selection count for such sets, and
+This file formalises the lemma, a selection count for such sets, and
 examples showing that the hypotheses can be met and cannot be dropped. It reuses
 `AffineSelect.vars`, `AffineSelect.Meet`, `AffineSelect.occ`, `AffineSelect.MaxDeg`,
 `AffineSelect.exists_independent_subset` and `HostMap.Simple`.
@@ -20,11 +20,11 @@ first component of `HostMap.Simple`.
 - `Cycle3 W j` (a Berge 3-cycle through `j`): constraints `i ≠ i'`, both `≠ j`, and pairwise
   distinct variables `x, y, z` with `x ∈ vars(j) ∩ vars(i)`, `y ∈ vars(i) ∩ vars(i')`,
   `z ∈ vars(i') ∩ vars(j)`; `Cycle3.exists_meet` : two distinct constraints other than `j` then
-  meet `j`. `InB3 W j := InB2 W j ∨ Cycle3 W j`. `InB2` and `InB3` are the memberships in R13's
-  sets `B₂ ⊆ B₃`.
+  meet `j`. `InB3 W j := InB2 W j ∨ Cycle3 W j`. `InB2` and `InB3` are the memberships in
+  the paper's sets `B₂ ⊆ B₃`.
 - `Anchor W j d w` : `w ∈ vars(j)`, and every constraint `i` through `d` meets `vars(j)` in `w`
   only (for every `x ∈ vars(i) ∩ vars(j)`, `x = w`).
-- `triple W j w d := (vars(j) \ {w}) ∪ {d}`, R13's `F`.
+- `triple W j w d := (vars(j) \ {w}) ∪ {d}`, the paper's `F`.
 - `readers W F` : the constraints reading a variable of `F`; `Conflict W F F'` : some constraint
   reads a variable of `F` and a variable of `F'`.
 
@@ -67,8 +67,8 @@ Main statements
    makes every constraint `i ≠ j` read at most one variable of `F`; so neither half of
    `¬ InB3 W j` can be dropped from (G2) or (G3).
 
-Comparison with the paper. This is referee R13's lemma (G), to be HOST-MAP §3.2‴, Lemma 3.2‴(G),
-with R13's definitions of Berge 2- and 3-cycles and of `F`.
+Comparison with the paper. This is lemma (G), to be HOST-MAP §3.2‴, Lemma 3.2‴(G),
+with the paper's definitions of Berge 2- and 3-cycles and of `F`.
 - (G1)–(G4) need neither simplicity nor injective scopes; injectivity of the scope of `j` (three
   distinct variables) is used only for `|F| = 3` and `|vars(j) ∩ F| = 2`.
 - (G2) is stated with `d ∉ vars(j)` only: the constraint `ℓ` is not needed there, and the
@@ -209,7 +209,7 @@ theorem exists_anchor {j : Fin m} {d : Fin n} (h : ¬ InB3 W j) (hd : d ∉ vars
   · refine ⟨W j 0, mem_vars.2 ⟨0, rfl⟩, fun i hi x hx => ?_⟩
     exact absurd ⟨i, hi, x, hx, trivial⟩ hex
 
-/-- R13's set `F = (vars(j) \ {w}) ∪ {d}`. -/
+/-- The paper's set `F = (vars(j) \ {w}) ∪ {d}`. -/
 def triple (W : Fin m → Fin 3 → Fin n) (j : Fin m) (w d : Fin n) : Finset (Fin n) :=
   insert d ((vars W j).erase w)
 

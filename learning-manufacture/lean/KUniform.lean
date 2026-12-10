@@ -3,9 +3,9 @@ import Mathlib.Data.ENat.BigOperators
 
 /-! # Peeling, counting `k`-wise uniformity and the counting bound for cuts of a group system
 
-This file formalises KP's group-free route to the uniformity property (K), refereed by R5: the
+This file formalises the group-free route to the uniformity property (K), refereed: the
 peeling count (PEEL), the order independence of peeling, the counting form of `k`-wise
-uniformity of the boundary projections, the counting bound of two-sided (K_peel), and KP's
+uniformity of the boundary projections, the counting bound of two-sided (K_peel), and
 Lemmas 1–3 on closing costs in the universal cover. It works in the instance system of
 `GadgetCurriculum.lean` (namespace `GadgetCurriculum`) and reuses its `Sat` and `vars`, and
 `varDegree` from `RankClosure.lean`.
@@ -72,20 +72,20 @@ Main results
 Comparison with the paper. (PEEL) assumes injective scopes only on `J`, any `K` (not necessarily
 inside `∂J`), and is a count, with no probability. `k`-wise uniformity is stated as equal fibre
 sizes of `Sat(J)` over `G^K`, equivalently `|fibre| · |G|^{|K|} = |Sat(J)|`. The counting bound
-needs `k ≤ |∂J|`, which KP derive from `|∂J| ≥ d_S > k` using `P(S) ⊆ ∂J` and `S ≠ ∅`; here this
+needs `k ≤ |∂J|`, derived on paper from `|∂J| ≥ d_S > k` using `P(S) ⊆ ∂J` and `S ≠ ∅`; here this
 is `lt_card_boundary` (all degrees `≥ 2`, a nonempty side). Without it the bound fails on the
 empty host (`n = m = 0`, every `k`). The degree-`4` form only uses `4n ≤ 3m`, so it needs no
-injective scopes; neither does Lemma 1. KP's closing costs are "the least fixed point (min over
+injective scopes; neither does Lemma 1. Closing costs on paper are "the least fixed point (min over
 finite closing trees)": in the pointwise order of `ℕ∞` this is the greatest fixed point
 (`OrderHom.gfp`), and only the inequality `tree cost ≤ c(v, j)` is proved, which is what Lemma 1
-uses. Lemmas 2–3 are KP's, for degree `4`, with the scale defined through `c(T, j)`.
+uses. Lemmas 2–3 are those of the paper, for degree `4`, with the scale defined through `c(T, j)`.
 
-Not formalised. KP's Theorem A as stated (`min(L_J, L_{Jᶜ}) ≥ 13 ⇒ |∂J| ≤ n/3` on 4-regular hosts
+Not formalised. Theorem A as stated (`min(L_J, L_{Jᶜ}) ≥ 13 ⇒ |∂J| ≤ n/3` on 4-regular hosts
 with injective scopes) is false, and its proof has a gap. The step "θ minimising `τ_θ`, `≤ τ/2`"
 uses one `τ` for `θ = 3` and `θ = 5`, but `τ_S` depends on `θ`. Every `s(v, j)` is at least `2`,
 so at `θ = 3` all terminals have scale `3` and Lemma 3 only gives `|S| ≤ 2|F_S| + τ_S/2`; at
 `θ = 5` it needs `3τ₅ ≤ 2τ` (`three_mul_boundary_le_of_scale`). Counterexample (checked
-numerically outside Lean with two independent implementations of the closing costs, KP's
+numerically outside Lean with two independent implementations of the closing costs, the paper's
 definition): for `N` divisible by `4`, a 4-regular host with injective scopes, `n = 2919N/4`, and a
 cut with `L_J = 13`, `L_{Jᶜ} = ∞` and `3|∂J| = n + 3N/4`. Side `J` has free variables with
 `s₁ = 2, 3, 4` (`N`, `3N`, `9N` of them, chained by their bad constraints `(T, b, b')`,
@@ -95,7 +95,7 @@ free variables `u` in constraints `(w, u, b)` and in a cubic graph of constraint
 every boundary variable has `J`-degree `1`. So `boundary_bound_three` is tight, and Corollary A
 (`min(d_J, d_{Jᶜ}) ≤ 12` on every 4-regular host) is not proved here: it is neither proved nor
 refuted. `corollaryA_count` states what its argument still gives. Also not formalised: the
-general-degree form of Theorem A, KP's refinements (`m₂ + 2m₃ ≥ m₀ + 8k`, §2.2), Lemma 4,
+general-degree form of Theorem A, the refinements (`m₂ + 2m₃ ≥ m₀ + 8k`, §2.2), Lemma 4,
 Theorems B and C and Corollary B′.
 -/
 
@@ -876,7 +876,7 @@ theorem lt_cost_of_kPeel {k : ℕ} (hS : KPeel W S k) {j : Fin m} (hj : j ∈ S)
   obtain ⟨I, hIS, hne, hP, hcard⟩ := exists_stuck_of_cost_le hj hlt
   exact absurd (hS I hIS hne hP) (not_lt.2 hcard)
 
-/-- **Lemma 1, `d_S ≤ L_S`, as stated by KP**: `d_S > k ⇒ L_S > k`. -/
+/-- **Lemma 1, `d_S ≤ L_S`, as stated on paper**: `d_S > k ⇒ L_S > k`. -/
 theorem lt_Lside_of_kPeel {k : ℕ} (hS : KPeel W S k) : ((k + 1 : ℕ) : ℕ∞) ≤ Lside W S :=
   le_iInf₂ fun _ hj => lt_cost_of_kPeel hS hj
 
@@ -949,8 +949,8 @@ noncomputable def terminals (θ : ℕ) : Finset (Fin n) :=
   (freeVars W S).filter fun v => ¬ IsCore W S θ v
 
 /-- The terminals of scale `θ` (`τ_{S,θ}` of them): `θ/2 ≤ c(T, j) < θ` at some constraint
-`j ∋ T`. For a terminal, `c(T, j) = s₁(T)` at every `j ∋ T` with `c(T, j) < θ`, so this is KP's
-condition `s₁(T) ∈ [⌈θ/2⌉, θ − 1]`. -/
+`j ∋ T`. For a terminal, `c(T, j) = s₁(T)` at every `j ∋ T` with `c(T, j) < θ`, so this is
+the paper's condition `s₁(T) ∈ [⌈θ/2⌉, θ − 1]`. -/
 noncomputable def scaleTerminals (θ : ℕ) : Finset (Fin n) :=
   (terminals W S θ).filter fun v =>
     ∃ j, (∃ r, W j r = v) ∧ closeCost W S v j < θ ∧ (θ : ℕ∞) ≤ 2 * closeCost W S v j
@@ -1098,7 +1098,7 @@ theorem exists_scale_of_deficient (hW : ∀ j, Function.Injective (W j)) (hθ : 
   have hT : W j r ∈ terminals W S θ := mem_filter.2 ⟨hF, fun hc => absurd
     (le_closeCost_of_core (j := j) (mem_filter.2 ⟨hF, hc⟩)) (not_le.2 hlt)⟩
   exact ⟨W j r, mem_filter.2 ⟨hT, j, ⟨r, rfl⟩, hlt, h2⟩, ⟨r, rfl⟩, hlt⟩
-/-- **Lemma 3 (per-side count)** [KP]. On a host with injective scopes and all degrees `4`, if
+/-- **Lemma 3 (per-side count).** On a host with injective scopes and all degrees `4`, if
 `θ ≥ 3` and `L_S ≥ 3θ − 2`, then `|S| ≤ 2|F_S| − τ_S + (3/2) τ_{S,θ}`. -/
 theorem lemma3 (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDegree W v = 4)
     (hθ : 3 ≤ θ) (hL : ∀ j ∈ S, ((3 * θ - 2 : ℕ) : ℕ∞) ≤ cost W S j) :
@@ -1209,7 +1209,7 @@ theorem card_freeVars_add_card_freeVars_compl (hcov : ∀ v, ∃ j r, W j r = v)
   have h5 : (boundary W J).card ≤ (vars W Jᶜ).card := card_le_card inter_subset_right
   omega
 
-/-- **The two-sided count of KP's Theorem A, as it follows from Lemma 3.** On a host with
+/-- **The two-sided count of Theorem A, as it follows from Lemma 3.** On a host with
 injective scopes and all degrees `4`, if `θ ≥ 3` and `L_J, L_{Jᶜ} ≥ 3θ − 2`, then
 `12|∂J| + 6τ ≤ 4n + 9τ_θ`, where `τ = τ_J + τ_{Jᶜ}` counts the terminals and
 `τ_θ = τ_{J,θ} + τ_{Jᶜ,θ}` the terminals of scale `θ` (both at the threshold `θ`). That is,
@@ -1233,7 +1233,7 @@ theorem boundary_bound (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, var
   omega
 
 /-- **Theorem A under the scale condition.** With the hypotheses of `boundary_bound`, if
-`3τ_θ ≤ 2τ` (the step of KP's proof that is not justified in general), then `|∂J| ≤ n/3`. -/
+`3τ_θ ≤ 2τ` (the step of the paper's proof that is not justified in general), then `|∂J| ≤ n/3`. -/
 theorem three_mul_boundary_le_of_scale (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, varDegree W v = 4) {θ : ℕ} (hθ : 3 ≤ θ) {J : Finset (Fin m)}
     (hLJ : ((3 * θ - 2 : ℕ) : ℕ∞) ≤ Lside W J) (hLJc : ((3 * θ - 2 : ℕ) : ℕ∞) ≤ Lside W Jᶜ)

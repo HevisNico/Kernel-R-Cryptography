@@ -2,12 +2,12 @@ import PeelCap
 
 /-! # Theorem A′: the multiscale bound on the boundary and the peeling bound
 
-This file machine-checks KX's Theorem A′, its multiscale form and the peeling bounds that follow
-from them. KX derived them on paper from LK's lemmas of `KUniform.lean` (the closing costs, the
+This file machine-checks Theorem A′, its multiscale form and the peeling bounds that follow
+from them. They are derived on paper from the lemmas of `KUniform.lean` (the closing costs, the
 terminals, Lemma 1 `lt_Lside_of_kPeel`, Lemma 3 on both sides `boundary_bound`,
-`boundary_bound_three`, the counting bound `counting_bound_kPeel`) and from LK2's decomposition
-`τ(5) = τ(3) + τ₅` of `PeelCap.lean` (R7's correction of KP's Theorem A), which are used here as
-they stand. Formalised by LK3.
+`boundary_bound_three`, the counting bound `counting_bound_kPeel`) and from the decomposition
+`τ(5) = τ(3) + τ₅` of `PeelCap.lean` (the correction of Theorem A), which are used here as
+they stand.
 
 Setting. As in `PeelCap.lean` (namespace `KUniform`): a host with `m` constraints over `n`
 variables and scopes `W : Fin m → Fin 3 → Fin n`, injective (`hW`), every variable of degree `4`
@@ -26,16 +26,17 @@ Main results
    (disjointness, `2h ≤ θ + 1`), `mem_scaleTerminals_of_not_terminal` (cover, degrees `≥ 2`,
    `θ ≤ 2h`), `scaleTerminals_eq_sdiff` : for `h = ⌈θ/2⌉` (`θ ≤ 2h ≤ θ + 1`), the terminals of
    scale `θ` are the terminals at `θ` that are not terminals at `h`; `card_terminals_eq_add` :
-   `τ_S(θ) = τ_S(⌈θ/2⌉) + τ_{S,θ}` on each side. LK2's `θ = 5` results are the case `h = 3`.
-2. Theorem A′ (KX). `card_terminals_add_le` : `τ(θ) + |∂J| ≤ n` (terminals are free).
+   `τ_S(θ) = τ_S(⌈θ/2⌉) + τ_{S,θ}` on each side.
+   The `θ = 5` results of `PeelCap.lean` are the case `h = 3`.
+2. Theorem A′. `card_terminals_add_le` : `τ(θ) + |∂J| ≤ n` (terminals are free).
    `terminals_five_bound` : under `L_J, L_{Jᶜ} ≥ 13`, `τ(3) ≥ 4X`, `τ₅ ≥ 4X + 2τ(3)` and
    `τ(5) ≥ 16X`. `theoremA_prime` : `L_J, L_{Jᶜ} ≥ 13` give `51|∂J| ≤ 19n`.
-3. The multiscale bound (KX). `scale_step` : if `θ ≥ 3`, `h = ⌈θ/2⌉` and
+3. The multiscale bound. `scale_step` : if `θ ≥ 3`, `h = ⌈θ/2⌉` and
    `L_J, L_{Jᶜ} ≥ 3θ − 2`, then `τ(θ) ≥ 4X + 3τ(h)`. `multiscale_terminals` : if
    `L_J, L_{Jᶜ} ≥ 3θ_i − 2 = 3 · 2^{i+1} + 1`, then `τ(θ_i) ≥ 2(3^{i+1} − 1)X`.
    `multiscale_boundary_le` : under the same hypothesis, `3M_i|∂J| ≤ (M_i + 2)n`, i.e.
    `|∂J| ≤ n/3 + 2n/(3M_i)` (`i = 0, 1, 2`: `15|∂J| ≤ 7n`, `51|∂J| ≤ 19n`, `159|∂J| ≤ 55n`).
-4. The peeling bounds (KX). On a nonempty such host with two-sided (K_peel) `d_J, d_{Jᶜ} > k`:
+4. The peeling bounds. On a nonempty such host with two-sided (K_peel) `d_J, d_{Jᶜ} > k`:
    `fiftyone_mul_le_of_kPeel` : `k ≥ 12` gives `51k ≤ n`; `not_kPeel_twelve` : so on hosts with
    `0 < n < 612` two-sided (K_peel) at `k = 12` is impossible (Corollary A for small hosts);
    `le_max_fiftyone_of_kPeel` : `k ≤ max(11, ⌊n/51⌋)`. `multiscale_peeling` :
@@ -43,23 +44,23 @@ Main results
    `le_n_of_kPeel_twentyFour` (`k = 24`, `n ≥ 3816`); `kPeel_log_bound` : `k ≥ 6` gives
    `k · 3^{⌊log₂⌊k/3⌋⌋ + 1} ≤ n`.
 
-Comparison with the paper. KX's key step `τ_θ ≤ τ(θ) − τ(⌈θ/2⌉)` (under `L ≥ 3θ − 2`) is proved
+Comparison with the paper. The key step `τ_θ ≤ τ(θ) − τ(⌈θ/2⌉)` (under `L ≥ 3θ − 2`) is proved
 as an identity (`card_terminals_eq_add`); the inequality only needs injective scopes and
-`L_S ≥ θ + ⌈θ/2⌉ − 1` (disjointness), the identity also degrees `≥ 2` (cover). KX's base
+`L_S ≥ θ + ⌈θ/2⌉ − 1` (disjointness), the identity also degrees `≥ 2` (cover). The paper's base
 `a_2 = τ(2) = 0` is not needed: the base `θ_0 = 3` is `boundary_bound_three`, which only uses
 `τ_3 ≤ τ(3)`. The bounds are stated in `ℕ`, multiplied through by `3`, and hold whatever the sign
-of `X`: `τ(θ) ≥ cX` as `c · 3|∂J| ≤ 3τ(θ) + c · n`, `|∂J| ≤ 19n/51` as `51|∂J| ≤ 19n`. KX's
+of `X`: `τ(θ) ≥ cX` as `c · 3|∂J| ≤ 3τ(θ) + c · n`, `|∂J| ≤ 19n/51` as `51|∂J| ≤ 19n`. The paper's
 arithmetic is correct: at `k = 12`, `X ≥ 24`, `τ(3) ≥ 96`, `τ₅ ≥ 288`, `τ(5) ≥ 384` and
 `τ(5) ≤ 2n/3 − X` give `n ≥ 612`; in general `17X ≤ 2n/3` and `X ≥ 2k` give `51k ≤ n`, and
-`M_i X ≤ 2n/3` gives `3kM_i ≤ n`. Theorem A′ improves R7's `13|∂J| ≤ 5n`
+`M_i X ≤ 2n/3` gives `3kM_i ≤ n`. Theorem A′ improves the corrected bound `13|∂J| ≤ 5n`
 (`thirteen_mul_boundary_le`, `5/13 ≈ 0.385`, here `19/51 ≈ 0.373`) and the peeling cap from
-`39k ≤ n` (`peeling_cap`) to `51k ≤ n`. Sanity check (not formalised): LK's counterexample to
-KP's Theorem A (`n = 2919N/4`, `3|∂J| = n + 3N/4`, `L_J = 13`) has `X = N/4` and `τ(5) = 13N`
+`39k ≤ n` (`peeling_cap`) to `51k ≤ n`. Sanity check (not formalised): the counterexample to
+Theorem A (`n = 2919N/4`, `3|∂J| = n + 3N/4`, `L_J = 13`) has `X = N/4` and `τ(5) = 13N`
 (the `N`, `3N`, `9N` free variables of side `J` with `s₁ = 2, 3, 4`), so it meets
 `τ(5) ≥ 16X = 4N` and `51|∂J| ≤ 19n`.
 
-Not formalised. Corollary A (KP: `min(d_J, d_{Jᶜ}) ≤ 12` on every 4-regular host) is open for
-`n ≥ 612`, and so is the range `k ≤ 11` of the peeling bounds. KX's asymptotic form
+Not formalised. Corollary A (`min(d_J, d_{Jᶜ}) ≤ 12` on every 4-regular host) is open for
+`n ≥ 612`, and so is the range `k ≤ 11` of the peeling bounds. The asymptotic form
 `k = O(n^{log 2 / log 6})` is only given through its explicit form `kPeel_log_bound`, without
 real exponents. `τ(2) = 0` (closing costs are `≥ 1` with injective scopes) is not proved. Theorem
 B, Theorem C and Corollary B′ are not formalised.
@@ -116,7 +117,7 @@ variable {n m : ℕ} {W : Fin m → Fin 3 → Fin n} {S : Finset (Fin m)} {θ h 
 
 /-- **Lemma 2 at the threshold `h`.** If `L_S ≥ θ + h − 1`, a terminal `v` at the threshold `h`
 has a constraint `j_b ∋ v` with `s(v, j_b) < h` and `c(v, j_b) ≥ θ`, and `c(v, j) < h` at its
-other constraints. LK2's `exists_bad_of_terminal_three` is the case `h = 3`. -/
+other constraints. `exists_bad_of_terminal_three` is the case `h = 3`. -/
 theorem exists_bad_of_terminal_half (hW : ∀ j, Function.Injective (W j))
     (hL : ∀ j ∈ S, ((θ + h - 1 : ℕ) : ℕ∞) ≤ cost W S j) {v : Fin n}
     (hv : v ∈ terminals W S h) :
@@ -166,9 +167,9 @@ theorem mem_scaleTerminals_of_not_terminal (hdeg : ∀ v, 2 ≤ varDegree W v) (
     le_closeCost hvb fun j' _ _ hvj' => hcore j' hvj'
   exact mem_filter.2 ⟨hvθ, j, hvj, hup, enat_le_two_mul_of_le hh hlo⟩
 
-/-- **The terminals of scale `θ`** (KX's key step, as an identity). With injective scopes, all
+/-- **The terminals of scale `θ`** (the key step, as an identity). With injective scopes, all
 degrees `≥ 2`, `θ ≤ 2h ≤ θ + 1` (i.e. `h = ⌈θ/2⌉`) and `L_S ≥ θ + h − 1`, the terminals of scale
-`θ` are the terminals at the threshold `θ` that are not terminals at `h`. LK2's
+`θ` are the terminals at the threshold `θ` that are not terminals at `h`.
 `scaleTerminals_five_eq` is the case `θ = 5`, `h = 3`. -/
 theorem scaleTerminals_eq_sdiff (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, 2 ≤ varDegree W v) (hθh : θ ≤ 2 * h) (hhθ : 2 * h ≤ θ + 1)
@@ -181,7 +182,7 @@ theorem scaleTerminals_eq_sdiff (hW : ∀ j, Function.Injective (W j))
 
 /-- **`τ(θ) = τ(⌈θ/2⌉) + τ_θ` on each side.** Under the hypotheses of `scaleTerminals_eq_sdiff`,
 the terminals at the threshold `θ` are, disjointly, the terminals at `h` and the terminals of
-scale `θ`. LK2's `card_terminals_five` is the case `θ = 5`, `h = 3`. -/
+scale `θ`. `card_terminals_five` is the case `θ = 5`, `h = 3`. -/
 theorem card_terminals_eq_add (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, 2 ≤ varDegree W v) (hθh : θ ≤ 2 * h) (hhθ : 2 * h ≤ θ + 1)
     (hL : ∀ j ∈ S, ((θ + h - 1 : ℕ) : ℕ∞) ≤ cost W S j) :
@@ -212,7 +213,7 @@ theorem card_terminals_add_le (hdeg : ∀ v, varDegree W v = 4) (J : Finset (Fin
   have h3 : (terminals W Jᶜ θ).card ≤ (freeVars W Jᶜ).card := card_le_card (filter_subset _ _)
   omega
 
-/-- **KX's scale step.** On a host with injective scopes and all degrees `4`, if `θ ≥ 3`,
+/-- **The scale step.** On a host with injective scopes and all degrees `4`, if `θ ≥ 3`,
 `θ ≤ 2h ≤ θ + 1` (i.e. `h = ⌈θ/2⌉`) and `L_J, L_{Jᶜ} ≥ 3θ − 2`, then
 `12|∂J| + 9τ(h) ≤ 4n + 3τ(θ)`, i.e. `τ(θ) ≥ 4X + 3τ(h)` with `X = |∂J| − n/3` (terminals at the
 two thresholds, summed over the two sides): `boundary_bound` at `θ` and `τ(θ) = τ(h) + τ_θ`. -/
@@ -229,7 +230,7 @@ theorem scale_step (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDegr
   have hb := boundary_bound hW hdeg hθ hLJ hLJc
   omega
 
-/-- **KX's chain at `θ = 3, 5`.** On a host with injective scopes and all degrees `4`, if
+/-- **The chain at `θ = 3, 5`.** On a host with injective scopes and all degrees `4`, if
 `L_J, L_{Jᶜ} ≥ 13`, then, with `X = |∂J| − n/3`: `τ(3) ≥ 4X` (`boundary_bound_three`),
 `τ₅ ≥ 4X + 2τ(3)` and `τ(5) ≥ 16X`. -/
 theorem terminals_five_bound (hW : ∀ j, Function.Injective (W j))
@@ -250,10 +251,10 @@ theorem terminals_five_bound (hW : ∀ j, Function.Injective (W j))
   have e2 := card_terminals_five hW hdeg2 (le_iInf₂_iff.1 h7Jc)
   omega
 
-/-- **Theorem A′** (KX). On a host with injective scopes and all degrees `4`,
+/-- **Theorem A′.** On a host with injective scopes and all degrees `4`,
 `L_J, L_{Jᶜ} ≥ 13` give `51|∂J| ≤ 19n`, i.e. `|∂J| ≤ 19n/51`: `τ(5) ≥ 16X`
 (`terminals_five_bound`) and `τ(5) ≤ n − |∂J| = 2n/3 − X` give `17X ≤ 2n/3`. This improves
-R7's `13|∂J| ≤ 5n` (`thirteen_mul_boundary_le`). -/
+the corrected bound `13|∂J| ≤ 5n` (`thirteen_mul_boundary_le`). -/
 theorem theoremA_prime (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDegree W v = 4)
     {J : Finset (Fin m)} (hLJ : (13 : ℕ∞) ≤ Lside W J) (hLJc : (13 : ℕ∞) ≤ Lside W Jᶜ) :
     51 * (boundary W J).card ≤ 19 * n := by
@@ -261,7 +262,7 @@ theorem theoremA_prime (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, var
   have ht := card_terminals_add_le hdeg J 5
   omega
 
-/-- **KX's induction along `θ_i = 2^{i+1} + 1`.** On a host with injective scopes and all degrees
+/-- **The induction along `θ_i = 2^{i+1} + 1`.** On a host with injective scopes and all degrees
 `4`, if `L_J, L_{Jᶜ} ≥ 3θ_i − 2 = 3 · 2^{i+1} + 1`, then `τ(θ_i) ≥ 2(3^{i+1} − 1)X`, with
 `X = |∂J| − n/3`, stated as `2(3^{i+1} − 1) · 3|∂J| ≤ 3τ(θ_i) + 2(3^{i+1} − 1) n`. The base
 `i = 0` is `boundary_bound_three`; the step is `scale_step` at `θ_{i+1}`, with
@@ -294,7 +295,7 @@ theorem multiscale_terminals (hW : ∀ j, Function.Injective (W j))
     set c := 2 * 3 ^ (i + 1) - 2
     nlinarith
 
-/-- **The multiscale bound** (KX). On a host with injective scopes and all degrees `4`, if
+/-- **The multiscale bound.** On a host with injective scopes and all degrees `4`, if
 `L_J, L_{Jᶜ} ≥ 3 · 2^{i+1} + 1`, then `3M_i|∂J| ≤ (M_i + 2) n` with `M_i = 2 · 3^{i+1} − 1`,
 i.e. `|∂J| ≤ n/3 + 2n/(3M_i)`: `τ(θ_i) ≥ (M_i − 1)X` (`multiscale_terminals`) and
 `τ(θ_i) ≤ 2n/3 − X`. The cases `i = 0, 1, 2` read `15|∂J| ≤ 7n` (`L ≥ 7`), `51|∂J| ≤ 19n`
@@ -321,7 +322,7 @@ section Peeling
 
 variable {n m : ℕ} {W : Fin m → Fin 3 → Fin n}
 
-/-- **Corollary A for small hosts, the linear form** (KX). On a nonempty host with injective
+/-- **Corollary A for small hosts, the linear form.** On a nonempty host with injective
 scopes and all degrees `4`, `d_J, d_{Jᶜ} > k` (two-sided (K_peel)) with `k ≥ 12` gives
 `51k ≤ n`: Lemma 1 gives `L_J, L_{Jᶜ} ≥ 13`, and Theorem A′ meets the counting bound
 `|∂J| ≥ n/3 + 2k`. -/
@@ -334,7 +335,7 @@ theorem fiftyone_mul_le_of_kPeel (hW : ∀ j, Function.Injective (W j))
   have h2 := counting_bound_kPeel hdeg hn hJ hJc
   omega
 
-/-- **Corollary A for small hosts** (KX). On a host with injective scopes, all degrees `4` and
+/-- **Corollary A for small hosts.** On a host with injective scopes, all degrees `4` and
 `0 < n < 612` variables, no cut has `d_J, d_{Jᶜ} ≥ 13` (two-sided (K_peel) at `k = 12`). -/
 theorem not_kPeel_twelve (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, varDegree W v = 4)
     (hn : 0 < n) (hn' : n < 612) (J : Finset (Fin m)) : ¬ (KPeel W J 12 ∧ KPeel W Jᶜ 12) :=
@@ -342,7 +343,7 @@ theorem not_kPeel_twelve (hW : ∀ j, Function.Injective (W j)) (hdeg : ∀ v, v
     have := fiftyone_mul_le_of_kPeel hW hdeg hn le_rfl hJ hJc
     omega
 
-/-- **Two-sided peeling caps `k`** (KX). On a nonempty host with injective scopes and all degrees
+/-- **Two-sided peeling caps `k`.** On a nonempty host with injective scopes and all degrees
 `4`, `d_J, d_{Jᶜ} > k` forces `k ≤ max(11, ⌊n/51⌋)`. -/
 theorem le_max_fiftyone_of_kPeel (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, varDegree W v = 4) (hn : 0 < n) {J : Finset (Fin m)} {k : ℕ}
@@ -352,7 +353,7 @@ theorem le_max_fiftyone_of_kPeel (hW : ∀ j, Function.Injective (W j))
   · exact le_max_of_le_right ((Nat.le_div_iff_mul_le (by norm_num)).2
       (by have := fiftyone_mul_le_of_kPeel hW hdeg hn hk hJ hJc; omega))
 
-/-- **The multiscale peeling bound** (KX). On a nonempty host with injective scopes and all
+/-- **The multiscale peeling bound.** On a nonempty host with injective scopes and all
 degrees `4`, `d_J, d_{Jᶜ} > k` with `k ≥ 3 · 2^{i+1}` forces `3kM_i ≤ n`, `M_i = 2 · 3^{i+1} − 1`:
 Lemma 1 gives `L_J, L_{Jᶜ} ≥ 3 · 2^{i+1} + 1`, and `multiscale_boundary_le` meets the counting
 bound `|∂J| ≥ n/3 + 2k`. -/
@@ -372,7 +373,7 @@ theorem multiscale_peeling (hW : ∀ j, Function.Injective (W j))
   have := Nat.mul_le_mul_left M hc
   nlinarith
 
-/-- **`k = 12`** (KX). On a nonempty host with injective scopes and all degrees `4`,
+/-- **`k = 12`.** On a nonempty host with injective scopes and all degrees `4`,
 `d_J, d_{Jᶜ} ≥ 13` forces `n ≥ 612` (`multiscale_peeling` at `i = 1`). -/
 theorem le_n_of_kPeel_twelve (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, varDegree W v = 4) (hn : 0 < n) {J : Finset (Fin m)} (hJ : KPeel W J 12)
@@ -381,7 +382,7 @@ theorem le_n_of_kPeel_twelve (hW : ∀ j, Function.Injective (W j))
   norm_num at this
   omega
 
-/-- **`k = 24`** (KX). On a nonempty host with injective scopes and all degrees `4`,
+/-- **`k = 24`.** On a nonempty host with injective scopes and all degrees `4`,
 `d_J, d_{Jᶜ} ≥ 25` forces `n ≥ 3816` (`multiscale_peeling` at `i = 2`). -/
 theorem le_n_of_kPeel_twentyFour (hW : ∀ j, Function.Injective (W j))
     (hdeg : ∀ v, varDegree W v = 4) (hn : 0 < n) {J : Finset (Fin m)} (hJ : KPeel W J 24)

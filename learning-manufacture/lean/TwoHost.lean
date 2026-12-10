@@ -4,18 +4,18 @@ import RegularRandom
 
 /-! # The two-host theorem: the deterministic core
 
-This file formalises the deterministic core of K2's two-host theorem (TWO-HOST UNSAT: two
-independent random hosts have only constant collisions), as refereed by R9, who re-derived and
-confirmed it: Lemma 6 (the structure of a collision), Corollary 7, the deterministic part of
+This file formalises the deterministic core of the two-host theorem (TWO-HOST UNSAT: two
+independent random hosts have only constant collisions), refereed, independently re-derived and
+confirmed: Lemma 6 (the structure of a collision), Corollary 7, the deterministic part of
 Theorem 10, the deterministic part of Lemma 11 (two private variables, peeling relative to
 `{v*}`, pinned uniformity), Lemma 1 (factorisation over the layers) in counting form, and the cube
-fact for `A₅`. Formalised by L2H. It uses, as they stand, `hostMap` of `HostMap.lean`, the layer
+fact for `A₅`. It uses, as they stand, `hostMap` of `HostMap.lean`, the layer
 model `Layers d q` and the bound `card_not_expands3_layerWiring_le` of `RegularRandom.lean`,
 `Wiring3` and `Expands3` of `SwitchRandom.lean`, and `PeelsRel`, `peelsRel_of_forall` and the
 peeling count `card_extensions_mul` of `KUniform.lean`.
 
 Setting. `G` is a group. The two hosts are wirings `W W' : Fin m → Fin 3 → Fin n` on the same
-index set `Fin m` (R9: the indices of the two hosts are identified block by block), with host
+index set `Fin m` (the indices of the two hosts are identified block by block), with host
 maps `F_W = hostMap W`, `F_W(z)_j = z(W j 0) z(W j 1) z(W j 2)`. A collision is a pair
 `(z, z')` with `F_W(z) = F_{W'}(z')`. For any `h, h' ∈ G` (not only majority values),
 `A = dev z h = {v | z v ≠ h}`, `A' = dev z' h' = {v | z' v ≠ h'}` and `t = |A| + |A'|`.
@@ -24,7 +24,7 @@ positions, not variables; `posDeg W v = #{(j, r) | W j r = v}` is the positional
 `JE W W' Δ s` is joint expansion `JE(s)`: `2|T_W(A) ∪ T_{W'}(A')| > Δ(|A| + |A'|)` for all
 `A, A'` with `1 ≤ |A| + |A'| ≤ s`. `NoFar G W W' s` (no far collision): every collision has
 `|dev z h| + |dev z' h'| ≤ s` for some `h, h'`. A 3-port wiring `S : Wiring3 n m` has the host
-`scopes S` (injective scopes); a layer tuple `σ : Layers d q` (`n = 3q`, `m = dq`, K2's model)
+`scopes S` (injective scopes); a layer tuple `σ : Layers d q` (`n = 3q`, `m = dq`, as on paper)
 has the host `scopes (layerWiring σ)`, whose constraint `(k, i)` reads
 `z(σ_k(3i)) z(σ_k(3i+1)) z(σ_k(3i+2))`. `P(I)` (`KUniform.privates`) is the set of private
 variables of a set `I` of constraints, those lying in exactly one constraint of `I`.
@@ -74,19 +74,19 @@ Main results
    `S₅` none of order 15. `alternatingGroup_five_eq_of_cube_eq` : for `g ∈ A₅` of order 2 or 5,
    `g³ = g'³` forces `g = g'`, so every pin pair `(g, g')` with `g' ≠ g` has `g³ ≠ g'³`.
 
-Comparison with the paper. Lemma 6 is stated for arbitrary `h, h'` (R9's advice) instead of the
+Comparison with the paper. Lemma 6 is stated for arbitrary `h, h'` instead of the
 majority values, so `a(z) < n/2` is not needed, and its hypothesis `t < q` becomes `Δt < m`
 (equivalent for `m = Δq`); "every variable lies in exactly `Δ` constraints of each host" becomes
 "at most `Δ` positions", which is all the proof uses. Item (3) counts positions, so items (1)–(3)
 need no injective scopes; only `t ≠ 1` does (a variable occurring twice in one scope can hide a
-single deviation), and K2's model has injective scopes (`Wiring3`) in which every port occurs.
-`JE(s)` and the near region are stated at an arbitrary size `s` (K2: `s = θn`, `θ < 1/3`).
-Theorem 10 is stated for every group (R9: every finite group; the deterministic core needs no
-finiteness), with the far region as the hypothesis `NoFar(s)`. For Lemma 11, K2's direct first
+single deviation); the paper's model has injective scopes (`Wiring3`) in which every port occurs.
+`JE(s)` and the near region are stated at an arbitrary size `s` (paper: `s = θn`, `θ < 1/3`).
+Theorem 10 is stated for every group (paper: every finite group; the deterministic core needs no
+finiteness), with the far region as the hypothesis `NoFar(s)`. For Lemma 11, the direct first
 moment (`Δ ≥ 2`, `c_Δ = 9/(32e⁶Δ²)`, failure probability `O(n^{−1/2})`) is replaced by
 `Expands3`, which fails on at most a `64K⁴/n` fraction of the layer tuples whenever `32K⁴s ≤ n`
 (for instance `s = ⌊n/M⌋`, `M = ⌈32K⁴⌉`), for `d ≥ 3`; so the two-private-variable property and
-its probability bound are formalised, with different (also linear and tiny) constants. KH's
+its probability bound are formalised, with different (also linear and tiny) constants. HOST-MAP
 Lemma 2.1 (peeling relative to `{v*}` gives `k`-wise uniformity) is used in the counting form of
 `KUniform.lean`: pinned uniformity is the count `card_pinned_mul`. Lemma 1 is formalised as the
 factorisation over the layers only.
@@ -97,7 +97,7 @@ probability bounds of Theorem 10 (a) and (b), the first moment and the explicit 
 identification of the per-layer factor of Lemma 1 with `P₁(c(z), c(z'))` (`z ∘ σ` uniform on
 `Arr(c(z))`); the count of the 480 constant pairs of `A₅`; Prop. 12 and the regime `Δ ≤ 6`; the
 numerics; and the AC⁰ consequence (the doubled host `H_ext`, its `Θ(n)`-uniform cut and
-Theorem 5.2 of CIRCUIT-RUNGS, which also rests on R6's arity extension).
+Theorem 5.2 of CIRCUIT-RUNGS, which also rests on the arity extension of HOST-MAP §4.3).
 -/
 
 namespace TwoHost
@@ -509,7 +509,7 @@ theorem posDeg_layerWiring {d q : ℕ} (σ : M2.Layers d q) (p : Fin (3 * q)) :
 
 variable {G : Type*} [Group G] [DecidableEq G]
 
-/-- **Theorem 10, deterministic core, for two layer hosts** (K2's model `Layers d q`, `n = 3q`,
+/-- **Theorem 10, deterministic core, for two layer hosts** (the layer model `Layers d q`, `n = 3q`,
 both hosts on the index set `Fin (dq)`). If `d ≥ 1`, `s < q` and the pair satisfies `JE(s)` (at
 `Δ = d`) and `NoFar(s)`, the collisions are exactly the constant pairs `(h·1, h'·1)` with
 `h³ = h'³`. -/
@@ -593,7 +593,7 @@ theorem two_mul_card_nbhd3_le (S : M2.Wiring3 n m) (I : Finset (Fin m)) :
 
 /-- **More than `|I|/2` private variables.** If the 3-port wiring `S` satisfies `Expands3 S s`
 (every set `T` of `1..s` lessons has `7|T| < 4|N(T)|`), every nonempty set `I` of at most `s`
-constraints has `|I| < 2|P(I)|` (R9: `|P(I)| ≥ 2|N(I)| − 3|I| > |I|/2`). -/
+constraints has `|I| < 2|P(I)|` (`|P(I)| ≥ 2|N(I)| − 3|I| > |I|/2`). -/
 theorem card_lt_two_mul_card_privates (hS : M2.Expands3 S s) {I : Finset (Fin m)}
     (hne : I.Nonempty) (hI : I.card ≤ s) : I.card < 2 * (KUniform.privates (scopes S) I).card := by
   have h1 := two_mul_card_nbhd3_le S I

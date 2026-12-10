@@ -21,9 +21,9 @@ Tags, as in `README.md`, with three more:
   recalled or read in an abstract only, not checked.
 - **[open]**: not proved.
 
-The letters A, C, D, E, F, G, H, I, J, K, L, M, Q, V, W, Z name the working notes each result came from. They are
-kept so that later rounds can refer to them (for example "obstruction M" or "requirement (E8)"). R is
-the referee of V's result on rung S2 (`LINEAR-INVARIANTS.md`).
+The letters A, C, D, E, F, G, H, I, J, K, L, M, Q, W, Z name the working notes each result came
+from. They are kept so that later rounds can refer to them (for example "obstruction M" or
+"requirement (E8)").
 
 **Nothing here proves NP ⊄ P/poly.** A statement marked "(⇒ NP ⊄ P/poly)" would imply it if it
 were proved.
@@ -89,7 +89,7 @@ polynomial circuits for Reach_{K_n}. So a superpolynomial bound for one family K
 superpolynomial in N_n.
 - ⇐ is §1.3 then §1.2(b).
 - ⇒ needs a fixed K_n that is universal *in the state*. `LawHub.lean` does not give one: in
-  `hub_lived_iff_exactCover` the input is the curriculum, not the state. A builds one with
+  `hub_lived_iff_exactCover` the input is the curriculum, not the state. One is built with
   activators (template K_{H,2} over all triples, tokens e_{v,j,b}, activators a_{j,α}, dummy
   cells). SAT(φ) ⇔ Reach_K(s(φ)). [checked: 0 mismatches on 140 instances, 25 of them
   unsatisfiable] The map φ ↦ s(φ) is polynomial-time but not a monotone projection.
@@ -189,7 +189,7 @@ States are sets x ⊆ [N]. Fix a family `pos` of positives, all of size w.
 - **Formulas.** Formula size gives β > C_f·b·log₂N + ω(log N), with C_f ≈ 5.3 the exponent of a
   monotone threshold formula (Valiant [recalled]).
 - **Consequence.** A band bound says something only beyond 2^{b log N}. The window
-  1 ≤ b < (witness weight) noted by C is not free: it sits under the line unless β grows faster
+  1 ≤ b < (witness weight) is not free: it sits under the line unless β grows faster
   than b·log N. [paper]
 - **Test cases**, all easy at b = 0, hence at b = 1:
 
@@ -231,7 +231,7 @@ between 10⁻⁵ and 10⁻⁴ [checked].
   like 1/log N, but b ≥ N/2 and the model gives NP ⊄ NC¹ at best. For circuits, CKR 20: the excess
   would have to drop from N/2 to about √N/log² N. The lightest negatives are Rossman's (b = o(N)),
   with a tiny β.
-- **Correction to C.** [recalled, abstract] Rossman's *proved* average-case theorem uses two
+- **Correction.** [recalled, abstract] Rossman's *proved* average-case theorem uses two
   densities (p against 2p), so b = Θ(pN) = Θ(W). The single-density form, which would give
   b ≈ √(W log n), is a conjecture. Either way b·log N ≫ (k/4) log n.
 - **Three mechanisms, each forcing the excess.** [paper]
@@ -242,7 +242,7 @@ between 10⁻⁵ and 10⁻⁴ [checked].
     clause of width r must fail on ≤ M^{−r} of the negatives, so b ≥ N(1 − 1/M) − w ≥ N/2.
   - **(O3) projective lifting** (GGKS, GKRS, LMMPZ, dRMN+, PR17). Each lifted clause has its
     Y-part satisfied with probability 1 − 2^{−k}, so b ≈ (1 − 2^{−k})N; making Bob lighter is
-    excluded by C's density lemmas (§5, C).
+    excluded by the density lemmas of §5, C.
 - **No known method has a favourable trade-off.** In (O1) b grows linearly with β; in (O2) and (O3)
   b/N is bounded below. Crossing the line needs negatives within about β/log N of the positives,
   that is, a slice measure.
@@ -295,7 +295,7 @@ constraints, injective scopes W(j, r).
   - The LP, SA level 3 and the cover equations over every field never refute [paper + measured].
   - CDCL and guess-and-propagate are exponential, with small constants (2^{0.15n}–2^{0.34n} for
     guess-and-propagate).
-  - Pair collisions kill only at m ≳ 0.8·n^{3/2}. The notes of I recommend linear H.
+  - Pair collisions kill only at m ≳ 0.8·n^{3/2}. Linear H is recommended.
 - **Prior work: the host is BBKK's candidate (Z).** The host is not new as an object; what is new
   here is the curriculum reading and the measurements. Numbers in `../RESULTS.md`, blocks "Prior work"
   and "Measured, literature attacks".
@@ -306,7 +306,7 @@ constraints, injective scopes W(j, r).
     elimination and SoS for m = n^{1.5−ε}. The SoS part follows from KMOW; the Gaussian-elimination
     part rests on evidence, and the authors say they have not studied the candidate extensively.
   - [recalled: CHVW, TCC 2019, ePrint 2019/1085, abstract read] A subclass of the candidate falls to
-    a rank attack. As reconstructed by Z, it needs a 2 × 2 rectangle of constraints (u_i, s, w_k),
+    a rank attack. As reconstructed, it needs a 2 × 2 rectangle of constraints (u_i, s, w_k),
     two of which share two vertices: it is built on pair collisions and is empty on every linear
     host [paper]. Measured: 0 rectangles on linear d = 4, 5 hosts with n ≤ 240 and on non-linear
     regular hosts; on uniform triples it fires from m ≈ 3–6·n^{3/2} at n = 40–60, with a constant
@@ -383,19 +383,19 @@ mon(f_b) ≈ N^{Θ(b)} would make it exact. K_{H,M} is the natural test.
 
 Notation: σ = √(Np(1 − p)); w_t the witness weight; h_W = log₂(#witnesses);
 ρ_W = h_W/(w_t·log₂N), the entropy rate per witness port.
-- **The weight-preserving decoy pair exists.** [paper] On A's activator gadget applied to clique as
-  a CSP: μ⁺ = background X of weight W − w_t plus a planted k-clique, μ⁻ = X plus w_t + b uniform
-  activators. Every band separator is correct except when X ∪ B contains a k-clique, which has
-  probability ≤ n^{−1} slightly below the threshold. Decoys come from the background, so presence is
-  not local and C's Lemma 1 does not apply. Raw exact cover would not do: its witnesses are only
-  balanced, and "at least t lessons inside s" detects them; average-case hardness needs strictly
-  balanced witnesses.
+- **The weight-preserving decoy pair exists.** [paper] On the activator gadget of §1.4 applied to
+  clique as a CSP: μ⁺ = background X of weight W − w_t plus a planted k-clique, μ⁻ = X plus
+  w_t + b uniform activators. Every band separator is correct except when X ∪ B contains a
+  k-clique, which has probability ≤ n^{−1} slightly below the threshold. Decoys come from the
+  background, so presence is not local and Lemma 1 of §5, C does not apply. Raw exact cover would
+  not do: its witnesses are only balanced, and "at least t lessons inside s" detects them;
+  average-case hardness needs strictly balanced witnesses.
 - **F1 (advantage of a band separator).** [paper; checked, window mass within 0.5% of
   φ·(b + w_t + 1)/σ] Pr⁺[C = 1] − Pr⁻[C = 1] ≥ φ((W − Np)/σ)·(b + w_t + 1)/σ·(1 + o(1)) − λ. The
   best threshold has advantage φ(0)·w_t/σ.
 - **F2.** [paper] A method certifying advantage ≤ (1 + ε)·(threshold advantage) + η refutes band
-  separators only for b ≥ ε·w_t + η·σ/φ(0) − 1. C's floor b ≥ Ω(w_t) is the case ε = Θ(1); the
-  floor is the method's precision, not a law.
+  separators only for b ≥ ε·w_t + η·σ/φ(0) − 1. The floor b ≥ Ω(w_t) of §5, C is the case ε = Θ(1);
+  the floor is the method's precision, not a law.
 - **Against the line.** [paper] Crossing needs ρ_W > ε to first order (ρ_W > 4ε with a Rossman-type
   exponent h_W/4). On the clique host ρ_W = 1/(k − 1), so the method must beat the threshold to
   within a factor 1 + O(1/k).
@@ -414,10 +414,11 @@ See §3.
 ### K. The host exists; the method is the bottleneck
 
 - **The host.** [paper] The coloured subgraph problem for a d-regular expander motif H on k
-  vertices (equivalently binary CSP-SAT on H with a polynomial alphabet, A's K_{H,M}) is succinct,
-  strictly balanced, has ρ_W → 1/d, shows the Rossman phenomenon (w_t/σ between 3.6·10⁻⁵ and
-  5.7·10⁻⁴ at the parameters checked [checked]), and has polymorphisms = projections. F's estimate
-  ρ = O(1/k²) for activator CSPs is wrong once the alphabet is polynomial.
+  vertices (equivalently binary CSP-SAT on H with a polynomial alphabet, the K_{H,M} of §1.5) is
+  succinct, strictly balanced, has ρ_W → 1/d, shows the Rossman phenomenon (w_t/σ between
+  3.6·10⁻⁵ and 5.7·10⁻⁴ at the parameters checked [checked]), and has
+  polymorphisms = projections. The earlier estimate ρ = O(1/k²) for activator CSPs is wrong once
+  the alphabet is polynomial.
 
   | host | ρ_W |
   |---|---|
@@ -447,12 +448,13 @@ See §3.
   its CSP has a solution.
 - **Linear templates fall.** [paper; measured; checked] K_⊕ and K₃ (x + y + z = c over GF(3)) are
   solved by Gauss. On K₃ the GF(3) cover equations separate planted from random on 30 of 30
-  (`a5-killtest/logs/control_k3.log`), and D's check found 0 mismatches on 1,748 states.
+  (`a5-killtest/logs/control_k3.log`), and a further check found 0 mismatches on 1,748 states.
 - **Lemma T.** 3-forcing predicates have one-variable switches, so their gadgets are not binding.
   Now in Lean (§7).
-- **Corrected by G.** D's claim that selector templates cannot be rigid on the whole curriculum is
-  false once each Con(j, ·) carries the constraint port c_j (§4). D's "converse" (rigidity ⇒ affine)
-  is a Boolean phenomenon; latin and non-abelian over an alphabet of size 60 escapes it.
+- **Correction.** The earlier claim that selector templates cannot be rigid on the whole curriculum
+  is false once each Con(j, ·) carries the constraint port c_j (§4). The claimed "converse"
+  (rigidity ⇒ affine) is a Boolean phenomenon; latin and non-abelian over an alphabet of size 60
+  escapes it.
 
 ### J. A₅ on paper: forcing excluded, no pp-reduction fits
 
@@ -467,8 +469,8 @@ mon(M_j) = mon(CSP-SAT_{Γ′} on the scopes of H).
   unique-neighbour variables and the girth exceeds k/δ, every gadget of ≤ γm constraints peels to a hyperforest with
   leaves in its interface, so every unary projection is all of G. No gadget defines a constant or a
   unary restriction, and the Jeavons / GKRS reductions need Θ(n′) of them. **On the sparse target
-  the monotone bound on M_j is open, and the pp / lifting route cannot give it as such.** L shows J3
-  holds for every latin predicate.
+  the monotone bound on M_j is open, and the pp / lifting route cannot give it as such.** J3 holds
+  for every latin predicate (§5, L).
 - **J4 (hybrid).** [paper] Expander ⊔ gadget blocks has both hardnesses, at different weights: the
   hard inputs of J1 are heavy in the gadget part (b ≈ Θ(N_gad), β = N_gad^ε), below the line.
 - **On the chart.** J1 composes (O3) with (O2): b ≳ N/4, B(b) ≈ 0.8N ≫ β. Off the chart.
@@ -544,19 +546,19 @@ mon(M_j) = mon(CSP-SAT_{Γ′} on the scopes of H).
     magnification giving oracles of small fan-in and a technique robust to them. Here the handle
     itself gives an unconditional upper bound with fan-in O(1) oracles, which Lemma B turns into a
     refutation. The locality sits on the instance (gadgets), not on the circuit.
-  - **E's magnification is not local.** [paper] Its contrapositive is a circuit with
+  - **The magnification of §5, E is not local.** [paper] Its contrapositive is a circuit with
     q = Σ_{i≤b} C(N,i) oracle gates f₀ of fan-in ≈ N, adaptivity 1, then a threshold. With fan-in
     ≈ N, the CHOPRS barrier as stated does not apply. The analogous obstruction is the quantity
-    q = N^b: K's slope barrier (T2, T3).
+    q = N^b: the slope barrier of §5, K (T2, T3).
 
 ### M. The abelian twin
 
-- **The twin.** [paper; measured, `a5-killtest/logs/twin.log`] Every rigidity proof above (G's
-  switch lemma, J3's peeling, J5's latin repair, the resolution width) uses only "latin, |G| ≥ 3".
-  Z₃ and Z₅ are latin and pairwise uniform, so they satisfy all of it; and K₃ is in P by Gauss
-  (§5, D). On random hypergraphs with n = 8–9, the least switch over S₃ and A₅ equals the
-  hypergraph bound in every finished case, while over Z₃ it takes all n variables in 6 of 7 cases:
-  **the twin is more rigid.** Rigidity is not where the hardness lives. In the abelian case,
+- **The twin.** [paper; measured, `a5-killtest/logs/twin.log`] Every rigidity proof above (the
+  switch lemma of §4, J3's peeling, J5's latin repair, the resolution width) uses only
+  "latin, |G| ≥ 3". Z₃ and Z₅ are latin and pairwise uniform, so they satisfy all of it; and K₃ is
+  in P by Gauss (§5, D). On random hypergraphs with n = 8–9, the least switch over S₃ and A₅ equals
+  the hypergraph bound in every finished case, while over Z₃ it takes all n variables in 6 of 7
+  cases: **the twin is more rigid.** Rigidity is not where the hardness lives. In the abelian case,
   cancelling means commuting (dual vectors, Gauss).
 - **Collapse on D.** [paper] On D, ¬σ_{j,c} = ⋁_{c′≠c} σ_{j,c′}, so every circuit becomes monotone
   at cost |C| + O(60²·m). The NOT vector is empty and the last-inverter invariant is {C = 1}
@@ -593,9 +595,9 @@ mon(M_j) = mon(CSP-SAT_{Γ′} on the scopes of H).
 
 ### Q. Four easy twins on the same hypergraph, and three channels
 
-Everything in this subsection comes from Q's notes. Each proof is written on paper there and backed
-by numerical checks, but none has been reviewed by a second collaborator and none is in Lean. The
-tag below is **[paper + checked, unreviewed]**.
+Each proof in this subsection is written on paper in the working notes and backed by numerical
+checks, but none has been independently reviewed and none is in Lean. The tag below is
+**[paper + checked, unreviewed]**.
 
 **Setting.** A ternary host H, a finite group G, φ(x)_e = x_{a1}x_{a2}x_{a3}, g_{G,H}(b) =
 [b ∈ Im φ] on D. The presentation complex X_H has one loop per variable and one triangular 2-cell
@@ -645,7 +647,7 @@ only x-free certificates are laws of A₅. [open]
     a commutator;
   - transposed (u,v,w) & (w,v,u): full for A₅;
   - **rotated** (u,v,w) & (v,w,u): b₁ ~ b₂ (conjugate), 914 of 3600 for A₅ (914 = Σ|C|²) and 14 of
-    36 for S₃. These are L's conjugation-type relations of §5, L.
+    36 for S₃. These are the conjugation-type relations of §5, L.
 - **Lemma C (conjugacy tests).** On a linear host, a conjugacy test exists iff B has two distinct
   reduced closed walks with the same cyclic sequence of signed labels that never meet. So if B is a
   forest, channel C is empty. The same holds if each vertex is the middle of at most one constraint.
@@ -679,7 +681,7 @@ binary shadow keeps its cycles.
 | μ_clos (M) | passes | tautological (⇔ the goal) |
 
 **The Goldreich link.** [paper, trivial] If φ_{A₅} is a PRG against size s (Im φ is
-indistinguishable from uniform), then g ∉ SIZE(s). So Q's bet, g_{A₅,H} ∉ P/poly on channel-free
+indistinguishable from uniform), then g ∉ SIZE(s). So the bet, g_{A₅,H} ∉ P/poly on channel-free
 expander hosts, follows from the security of Goldreich's function with the product predicate over
 A₅ on these hosts. The classical attacks on Goldreich's function match the twins [recalled]:
 - linearisation (Gauss) ↔ A;
@@ -711,7 +713,7 @@ Every known technique forces an exact handle of tractable type. [paper, with the
 | projective reduction by gadgets | useful ports = local certificates of Alice's past, no decoy | singletons and propagation; lifted Tseitin is a projection of 3XOR-SAT (Gauss, NC²) | C, Lemmas 1–3 |
 | pp-definition of a constant or restriction (Jeavons, GKRS) | gadgets with fixed pattern; 𝓕 = image of the source | the source's language: Tseitin and XOR (affine), pebbling (Horn), all tractable; a random-CNF source needs all scopes, hence overdetermination | J1, J1′ |
 | overdetermination (aligned 2-cycles) | x′ = b′b⁻¹x, a bijection | propagation, \|A\| trials per component, O(\|A\|·m) | L [checked: \|R\| = 6 in S₃, 60 in A₅] |
-| proper forcing set | coordinates outside the set are insensitive | one-variable switches; Bogdanov–Qiao inversion (average case) | D's Lemma T, J; the census of 97,536 predicates (`a5-killtest/`) |
+| proper forcing set | coordinates outside the set are insensitive | one-variable switches; Bogdanov–Qiao inversion (average case) | D, Lemma T; J; the census of 97,536 predicates (`a5-killtest/`) |
 | WNU | closure of each R_b | Bulatov–Zhuk, P on every instance | Bulatov 2017, Zhuk 2020 [recalled] |
 | linear consequences | constraint-by-constraint abelianisation | Gauss: exact if P is affine, else one-sided refutation | [paper] |
 | product measure / spread | μ⁺ and μ⁻ of different weights | the threshold T_{w+1}; on D the weight is constant and the gap collapses | H (O1–O3), K (T1–T3) |
@@ -724,14 +726,16 @@ a hardness that is "only monotone" does not exist there.
 
 ## 5ter. Barriers (W)
 
-Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2,
-S3, AC⁰, AC⁰[p] and De Morgan formula results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from
-D's notes. The S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3 statements come from
-`DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over F₂, F₃ and F₅, is open);
-the AC⁰ and AC⁰[p] statements are collaborator AC's, refereed by R4 (`CIRCUIT-RUNGS.md`); the De Morgan formula statements are collaborator FR's, refereed by R8 (`FORMULA-RUNGS.md`). None of W's or D's
-items is in Lean or has been reviewed by a second collaborator. W's literature items are [recalled]: W read their
-abstracts, and the CHOPRS text; D's are tagged in D's block. (E7) of §6 already asked for a non-natural argument;
-this section says where the known barriers sit on the route.
+Here W labels this section (obstruction W of §5), not the channel W of §5, Q. The per-rung table
+cites results of paper sections: the S2 lower bound is refereed (`LINEAR-INVARIANTS.md`); the S3
+statements come from `DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its
+Conjecture B, for A₅ over F₂, F₃ and F₅, is open); the AC⁰ and AC⁰[p] statements are refereed
+(`CIRCUIT-RUNGS.md`); the De Morgan formula statements are refereed (`FORMULA-RUNGS.md`). None of
+the other items of this section, the closing block "Algorithmic doors" included, is in Lean or has
+been independently reviewed. The literature items of this section are [recalled]: their abstracts
+were read, and so was the CHOPRS text; those of the closing block are tagged there. (E7) of §6
+already asked for a non-natural argument; this section says where the known barriers sit on the
+route.
 
 - **Invariants are constructive but not large.** [paper] For a fixed curriculum C, the property "σ
   is an invariant of C" has density at most 2^{−(|A_C|+|B_C|)}; for the A₅ gadget this is at most
@@ -759,12 +763,12 @@ this section says where the known barriers sit on the route.
   BBKK candidate (§4). If it is a PRG with subexponential security against circuits, GGM gives PRFs
   in P/poly, and RR rules out P/poly-natural properties useful against P/poly. A natural proof of the
   route's bound would then be, through these reductions, an attack on the A₅ candidate itself. This
-  is the converse side of Q's Goldreich link (§5, Q).
+  is the converse side of the Goldreich link of §5, Q.
 - **Locality.** [paper, sketch] The CHOPRS barrier does not apply as stated (§5, L): the oracle form of
   slice → band has N^b oracle gates of fan-in ≈ N. A monotone oracle of fan-in k is simulable at size
   O(2^k/√k), so robustness to fan-in O(log N) oracles is vacuous. The barrier would bite only if an
   unconditional monotone circuit for f_b of size 2^{o(β)}, with oracles of fan-in ω(log N), existed;
-  none is known. The operative obstructions are K's slope (T2, T3) and the RR line above.
+  none is known. The operative obstructions are the slope of §5, K (T2, T3) and the RR line above.
 - **Bounded arithmetic.** [paper, sketch; witnessing theorems and Razborov 1995 recalled]
   - "No invariant of size s" is ∀σ ∃(w, L) Viol(σ, w, L) with Viol polynomial-time: σ(∅) = 0, or
     σ([N]) = 1, or a lesson L ∈ C disjoint from w has σ(w) = 1 and σ(w ⊔ L) = 0. A proof in PV or S¹₂
@@ -780,7 +784,7 @@ this section says where the known barriers sit on the route.
     it. The unprovability results of Pich–Santhanam (2019, 2021), Li–Oliveira (2023) and
     Chen–Li–Oliveira (2024) concern strong, average-case or co-nondeterministic bounds, not
     superpolynomial worst-case ones.
-- **Per rung.** The invariant classes are named as in W's notes: S1, subspace invariants
+- **Per rung.** The invariant classes are named as in the working notes: S1, subspace invariants
   (`LinearInvariant.lean`); S2, functions of r ≤ εn linear forms over F_p; S3, zero sets of
   polynomials of degree ≤ d over F_q.
 
@@ -789,15 +793,15 @@ this section says where the known barriers sit on the route.
   | S1 | none: linear algebra, provable in PV | [paper] |
   | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed]; both bounds over F₂ and the self-contained F_p version, with the A₅ corollaries: [Lean] (`WalkInvariant.lean`, `GadgetCurriculum.lean`, `RankClosure.lean`, `RankBounds.lean`); ALM version: not in Lean |
   | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1. A degree argument does work when q ∤ \|G\|: then a design of degree Ω(n) exists on random hosts, so there is no zero-set invariant of degree o(n) (Theorem A of `DEGREE-INVARIANTS.md`, classical in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (its Conjecture B; its Proposition B, a narrow no-go for pairwise-independent constructions there, is not a barrier in this sense); for Z₃ over F₃ a degree-1 invariant exists (Gauss) | barrier: [paper, sketch]; q ∤ \|G\| (Theorem A there): [paper, refereed; classical in substance]; A₅ over F₂, F₃, F₅ (Conjecture B there): [conjecture]; Proposition B there: [paper, refereed] ([`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md)) |
-  | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). Provable on some hosts: on the ladder host H_L (s_sat = m − 1, s_exp = O(1)) MOD_q projects into the pair through pins, so every separator of A_C from B_C, hence every invariant, needs depth-h AC⁰ size exp(Ω(N^{1/(h−1)})) if G has an involution and AC⁰[p] size exp(Ω_{p,q}(N^{1/(2h)})) if G is not a p-group (q ≠ p prime), with nothing specific to A₅. So the rung must be stated on expanding hosts without a channel; there it is open: the exact-degree depth-2 slice (MOD_q over ANDs of small fan-in) follows from Theorem A of `DEGREE-INVARIANTS.md` (q ∤ \|G\|) and would follow from its Conjecture B (q \| 60), and AC⁰ would follow from a k-uniform cut of (H, b). (E8) applies at every p: AC⁰[p] contains the Z_p twin and, for random b, every G with Hom(G, Z_p) ≠ 0; since lower bounds for problems in P are legitimate here, the test is that the argument must fail for the twins contained in AC⁰[p] ([`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md)) | barrier: [recalled]; H_L, depth-2 slice, calibration: [paper, refereed] (AC, refereed by R4); k-uniform cuts: [conjecture]; expanding hosts: [open] |
+  | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). Provable on some hosts: on the ladder host H_L (s_sat = m − 1, s_exp = O(1)) MOD_q projects into the pair through pins, so every separator of A_C from B_C, hence every invariant, needs depth-h AC⁰ size exp(Ω(N^{1/(h−1)})) if G has an involution and AC⁰[p] size exp(Ω_{p,q}(N^{1/(2h)})) if G is not a p-group (q ≠ p prime), with nothing specific to A₅. So the rung must be stated on expanding hosts without a channel; there it is open: the exact-degree depth-2 slice (MOD_q over ANDs of small fan-in) follows from Theorem A of `DEGREE-INVARIANTS.md` (q ∤ \|G\|) and would follow from its Conjecture B (q \| 60), and AC⁰ would follow from a k-uniform cut of (H, b). (E8) applies at every p: AC⁰[p] contains the Z_p twin and, for random b, every G with Hom(G, Z_p) ≠ 0; since lower bounds for problems in P are legitimate here, the test is that the argument must fail for the twins contained in AC⁰[p] ([`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md)) | barrier: [recalled]; H_L, depth-2 slice, calibration: [paper, refereed]; k-uniform cuts: [conjecture]; expanding hosts: [open] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
   | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
-  | De Morgan formulas (size) | none recorded at the polynomial scale at stake (the best explicit lower bounds are cubic); a superpolynomial bound, that is NC¹, faces RR through the PRFs of the TC⁰ row, since TC⁰ ⊆ NC¹. On random hosts the classical methods are capped by Lemma H′ (positive-weight adversaries at (N/MinDel)², Karchmer–Wigderson covers, Nechiporuk at O(N)): a limit of methods, not a barrier in this sense. Proved for A₅ C_b on random hosts: only L_sep ≥ s_sat + 1 = Ω(N), tight as a block count. The quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported, with nothing specific to A₅; (TD), which (K) implies, would give N^{1+2ε} at k = N^{1/2+ε} and is open ([`FORMULA-RUNGS.md`](FORMULA-RUNGS.md)) | barrier: [recalled]; linear bound, caps, transported bounds: [paper, refereed]; Nechiporuk cap, odd cycle O(N log N): R8's own, [paper]; (TD), KKN LP: [open]; odd-cycle depth-2 separator in Lean (`OddRun.lean`), nothing else |
+  | De Morgan formulas (size) | none recorded at the polynomial scale at stake (the best explicit lower bounds are cubic); a superpolynomial bound, that is NC¹, faces RR through the PRFs of the TC⁰ row, since TC⁰ ⊆ NC¹. On random hosts the classical methods are capped by Lemma H′ (positive-weight adversaries at (N/MinDel)², Karchmer–Wigderson covers, Nechiporuk at O(N)): a limit of methods, not a barrier in this sense. Proved for A₅ C_b on random hosts: only L_sep ≥ s_sat + 1 = Ω(N), tight as a block count. The quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported, with nothing specific to A₅; (TD), which (K) implies, would give N^{1+2ε} at k = N^{1/2+ε} and is open ([`FORMULA-RUNGS.md`](FORMULA-RUNGS.md)) | barrier: [recalled]; linear bound, caps, transported bounds: [paper, refereed]; Nechiporuk cap, odd cycle O(N log N): [paper, from the refereeing, not re-refereed]; (TD), KKN LP: [open]; odd-cycle depth-2 separator in Lean (`OddRun.lean`), nothing else |
   | band above the line | RR relative to slice functions | [paper, sketch, conditional on PRFs] |
   | P/poly | RR, also through the host; Razborov 1995-type unprovability (conditional transfer, two caveats); non-relativizing and non-algebrizing techniques needed (generic) | [recalled] + [paper, sketch] |
 
-- **What an escaping argument needs.** [paper, sketch] W lists six requirements:
-  - (P1) use closure on superpolynomially many states, across layers (M's pins obstruction);
+- **What an escaping argument needs.** [paper, sketch] It must:
+  - (P1) use closure on superpolynomially many states, across layers (the pin obstruction of §5, M);
   - (P2) rest on a driving inequality that is false both for random slice families and for slice
     families built from PRFs;
   - (P3) fail on the four easy twins ((E8)–(E10));
@@ -806,17 +810,17 @@ this section says where the known barriers sit on the route.
   - (P6) not rest on a gate-by-gate union bound (a slope, as in K).
 
   The core is (P2), which forces the use of cross-layer closure (pins) and of non-commutativity.
-  W's conclusion: the closure property is constructive, useful and not large, which is the shape Williams shows to be
-  unavoidable (NEXP ⊄ C iff some polynomial-time algorithm tells some function from all C-functions
-  [recalled, abstract]). The only known non-natural technique compatible with it is Williams'
-  algorithmic method, and it yields NEXP or NQP lower bounds, not NP ⊄ P/poly [recalled]. No known
-  technique turns global closure into size without naturalizing.
+  The conclusion: the closure property is constructive, useful and not large, which is the shape
+  Williams shows to be unavoidable (NEXP ⊄ C iff some polynomial-time algorithm tells some function
+  from all C-functions [recalled, abstract]). The only known non-natural technique compatible with
+  it is Williams' algorithmic method, and it yields NEXP or NQP lower bounds, not NP ⊄ P/poly
+  [recalled]. No known technique turns global closure into size without naturalizing.
 
-**Algorithmic doors (D).** D examined three doors: the algorithmic method (satisfiability
-algorithms ⇒ lower bounds), learning ⇒ lower bounds, and range avoidance. This block is not
-obstruction D of §5 (the selector cube). None of its items is in Lean or has been reviewed by a
-second collaborator. D read the texts of Williams (SICOMP 2016) and OS17 (Oliveira–Santhanam), so
-they are [cited], and KKO13 and FK09 are cited through OS17; every other paper below is [recalled]
+**Algorithmic doors.** Three doors are examined here: the algorithmic method (satisfiability
+algorithms ⇒ lower bounds), learning ⇒ lower bounds, and range avoidance. None of the items of
+this block is in Lean or has been independently reviewed. The texts of Williams (SICOMP 2016) and
+OS17 (Oliveira–Santhanam) were read, so they are [cited], and KKO13 and FK09 are cited through
+OS17; every other paper below is [recalled]
 (an abstract, a search snippet, or memory). Notation: 𝒮 is a circuit class; Inv_𝒮(C) is the least
 size of an 𝒮-circuit computing an invariant of C (a set containing ∅, excluding [N], closed under
 lived steps w → w ⊔ L); a CTI (counterexample to induction) of σ is a pair (w, L) with L ∈ C,
@@ -863,7 +867,7 @@ L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
   - [cited + paper] Williams (SICOMP 2016, Theorems 1.1–1.2): NEXP ⊄ 𝒞 iff some polynomial-time
     property useful against 𝒞 exists, with no largeness condition. "σ is an invariant of C" is such
     a property (time 2^{O(N)}·|C| on the truth table), useful against 𝒮 iff Inv_𝒮(C) is
-    superpolynomial, and not large: Williams' shape, as W noted. For a P-uniform C, usefulness
+    superpolynomial, and not large: Williams' shape, as noted above. For a P-uniform C, usefulness
     already gives NP ⊄ 𝒮, far more than NEXP ⊄ 𝒮; the direction from NEXP ⊄ 𝒞 to a property builds
     the property from NEXP-hard functions, not from invariants of polynomial-size curricula.
   - [paper, sketch] The NOT budget. Satisfiability for circuits with Fisch(n) − 1 NOTs is
@@ -883,10 +887,10 @@ L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
   and non-triviality is preserved.
   - [cited, through OS17] With KKO13, non-trivial deterministic CTI inference gives EXP ⊄ 𝒞; with
     FK09, polynomial-time CTI inference gives EXP^NP ⊄ 𝒞 (BPEXP ⊄ 𝒞 if randomized). An OS17-type
-    consequence (randomized non-trivial ⇒ BPE ⊄ 𝒞) needs OS17's MQ+EQ version; D did not check it.
+    consequence (randomized non-trivial ⇒ BPE ⊄ 𝒞) needs OS17's MQ+EQ version (not checked).
   - [recalled] FISS (POPL 2020): learning from CTIs is harder than exact learning, with an
     exponential query lower bound for polynomial-length invariants in the Hoare-query model.
-  - D's reading: correct but curriculum-free. The hardness already lives on the trivial curricula
+  - Reading: correct but curriculum-free. The hardness already lives on the trivial curricula
     C_f, the A₅ instances play no role, and the payoff is exactly KKO, FK and OS for the class of
     invariants.
   - [paper] The route's natural learner is a fixed greedy dynamics (apply the lessons in order, skip
@@ -915,7 +919,7 @@ L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
     curricula with Inv ≥ 2^n/n, that is Inv ≈ |C|/log|C|: the wrong regime, since the route wants
     Inv ≫ |C|. To use fixed-polynomial bounds of Kannan–Cai type (S₂P ⊄ SIZE(n^k)), the route would
     need a disjoint NP pair that is not SIZE(n^k)-separable; none is known.
-  - D's verdict: closed for the route's target (relativization, no counting reason).
+  - Verdict: closed for the route's target (relativization, no counting reason).
 - **The only contact: §8bis read as a proof complexity generator.** [paper, sketch] The A₅ block
   map G_H : x ↦ (x_{W(j,1)} x_{W(j,2)} x_{W(j,3)})_j has linear stretch and is block-local (3 blocks
   per output, NC⁰ of locality 18 in bits). Avoid(G_H) asks for an unsatisfiable right-hand side b.
@@ -933,7 +937,7 @@ L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
     noticeable fraction of b, then a random sub-system has no b with a short P-proof of
     unsatisfiability, hence no P-provably closed small invariant for any b. This feeds §8bis, not
     circuits.
-- **D's verdict and recommendation.** Door 1 (algorithmic): INV-CHECK ≡ SAT or CAPP of AND₂∘𝒮,
+- **Verdict and recommendation.** Door 1 (algorithmic): INV-CHECK ≡ SAT or CAPP of AND₂∘𝒮,
   whose consequences are those of Williams' ACC⁰ bounds, MW18, Williams 2016 and CW19, with no
   curriculum content (single-lesson curricula suffice); for the route's target it is closed by the
   witness-length ladder (polynomial curricula give NP pairs, exponential ones give E), by the fact
@@ -943,8 +947,8 @@ L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
   absence of a counting reason; its only contact is the reading of §8bis above. The single step
   with a lower-bound payoff reachable through these doors is non-trivial CAPP (that is, CTI-density
   estimation) for polynomial-size THR∘MAJ, which gives NEXP ⊄ THR∘THR (CW19): curriculum-free, and
-  an open frontier since 2018–19. D's final report recommends recording these lemmas and investing
-  no further in these three doors (the recommendation is in D's report, not in the notes).
+  an open frontier since 2018–19. The recommendation is to record these lemmas and to invest no
+  further in these three doors.
 
 ## 6. Requirements on an argument that escapes
 
@@ -963,8 +967,8 @@ recorded to prune attempts early.
   *global* closure of σ. The true set P₀ of lived states is itself closed and separating, and
   satisfies every property checked on bounded neighbourhoods; a contradiction can only come from
   the *size* of σ, used globally (counting, compression, rank ladders).
-- **(E5) No per-gate union bound with independent losses** (slope ≥ β, K's T2/T3). Losses must be
-  amortised over the N^b restrictions, as the band recurrence shares them.
+- **(E5) No per-gate union bound with independent losses** (slope ≥ β, T2/T3 of §5, K). Losses
+  must be amortised over the N^b restrictions, as the band recurrence shares them.
 - **(E6) Not gate-by-gate approximation of σ.** σ is a general circuit, and Razborov's limitation
   caps such methods at ρ ≤ O(n·n₀) = O(n²) [cited, through Pich].
 - **(E7) Non-natural.** On D the argument is a general bound (Lemma B), so Razborov–Rudich applies.
@@ -972,7 +976,7 @@ recorded to prune attempts early.
   and on the band the natural line is the magnification line, monotone or not (§5ter).
 - **(E8) The twin test.** An argument whose every step also holds for the abelian twin (x + y + z = b
   over Z_p) proves a lower bound for a problem in P, so it is wrong. The argument must use a
-  property the twin lacks: non-commutativity (obstruction M). Q extends the test to the four easy
+  property the twin lacks: non-commutativity (obstruction M). The test is extended to the four easy
   twins on the same hypergraph: the abelian twin, Barrington, the binary shadow and the
   collapsible hosts (§5, Q).
 - **(E9) Beyond G^{ab} and beyond holonomy.** The argument must depend on G beyond its abelianisation
@@ -1032,10 +1036,10 @@ sides (`a5-killtest/`).
 
 **The converse fails.** "No one-variable flip, hence rigid, hence hard" is false. `latin_Z3` places
 the twin in the same file: every statement of `LatinHost.lean` holds for x + y + z = b over ℤ₃, and
-G's switch lemma and J5's repair hold for it on paper, yet Gaussian elimination solves it. The twin
-is even more rigid than A₅ (§5, M). So no statement built from latinity, flips or peeling counts can
-separate A₅ from ℤ₃: Lemma T says what a host must avoid, not what makes it hard. This is
-requirement (E8).
+the switch lemma of §4 and J5's repair hold for it on paper, yet Gaussian elimination solves it.
+The twin is even more rigid than A₅ (§5, M). So no statement built from latinity, flips or peeling
+counts can separate A₅ from ℤ₃: Lemma T says what a host must avoid, not what makes it hard. This
+is requirement (E8).
 
 ## 8. Relation to PR #43 (`PresenceTypical.lean`)
 
@@ -1053,10 +1057,10 @@ exponentially hard to certify in Res(⊕), while every R lesson has a one-port a
   5,337 / 6,000 at Δ = 2 and 9,892 / 10,000 at Δ = 4 (n = 20), and 4,800 / 4,800 at n = 24, Δ = 4.
 - **`lemmaGX` is hardness with one pin.** It is Lemma G with one exceptional constraint, a unit
   literal (`unit_hQ`) or a forbidden local pattern (`pattern_hQ`), under the same 2-stifledness
-  hypothesis. That is exactly the shape of M's pin obstruction: the lower slices of Reach on the A₅
-  host are sub-instances with unary constraints chosen by the input. #43 shows that the PC degree
-  bound survives one pin for maj5. Open: many pins at once, and any bound at all for A₅, where by J3
-  pins cannot come from pp-definitions.
+  hypothesis. That is exactly the shape of the pin obstruction of §5, M: the lower slices of Reach
+  on the A₅ host are sub-instances with unary constraints chosen by the input. #43 shows that the
+  PC degree bound survives one pin for maj5. Open: many pins at once, and any bound at all for A₅,
+  where by J3 pins cannot come from pp-definitions.
 - **Proof hardness, not circuit hardness.** The kill test shows that single-input vote + WalkSAT
   inverts planted maj5 right-hand sides (all but one at n = 1024). So #43's Res(⊕) bound is a gap
   between proofs and algorithms: presence is hard to certify, while a planted past is easy to find
@@ -1092,10 +1096,10 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
 - **Uniqueness of the planted solution at d = 4** (J). It is measured up to n = 30 (I). A
   first-moment argument at the right scale remains to be written.
 - **The AC⁰[p] side product** (M).
-- **Q's lemmas** (F, 2C, C and the hosts without a channel) need a review. Further questions:
-  channel C beyond B-forest orientations, Lemma C without linearity, and whether law tests cut out
-  Im φ. The Goldreich literature over non-abelian groups is partly checked (§4); CHVW's full text
-  has not been read.
+- **The lemmas of §5, Q** (F, 2C, C and the hosts without a channel) need a review. Further
+  questions: channel C beyond B-forest orientations, Lemma C without linearity, and whether law
+  tests cut out Im φ. The Goldreich literature over non-abelian groups is partly checked (§4);
+  CHVW's full text has not been read.
 - **The A₅ gadget at scale** (I). It is built and kill-tested (`a5-killtest/gadget/`). Still open:
   CDCL on the gadget CNF beyond n = 12, SoS (untested), the worst case at fixed H, and the small
   exponential constants.
@@ -1108,7 +1112,7 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   (b, β) chart, the A₅ host, obstructions A, C, E, F, H, K, D, J, L, M, the handle table,
   requirements (E1)–(E8), Lemma T and the abelian twin, the relation to PR #43. Lean modules
   `SliceBand`, `SliceCircuit`, `ForcingSwitch`, `LatinHost` (audited, 9,424 declarations).
-- 2026-12-09: obstruction Q (from Q's notes, unreviewed): four easy twins on the same hypergraph,
+- 2026-12-09: obstruction Q (unreviewed): four easy twins on the same hypergraph,
   the channels W / C / A and the refined bet "non-abelian Stokes", Lemmas F, 2C and C, hosts without
   a channel, the killed candidates, the Goldreich link, requirements (E9) and (E10). The binary
   shadow refutes the phrasing "errors cannot commute around host cycles".
@@ -1121,38 +1125,38 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   a refuge on the slice [sketch, conditional on PRFs]; invariants are constructive but not large;
   locality, bounded arithmetic and a per-rung table. Row W of §5, a summary bullet, (E7) and open
   items updated.
-- 2026-12-09: rung S2 written up as a refereed paper section (V, refereed by R; not in Lean):
+- 2026-12-09: rung S2 written up as a refereed paper section (not in Lean):
   `LINEAR-INVARIANTS.md`. Over F₂, if Hom(G, F₂) = 0 and b is unsatisfiable, the least number of
   linear forms of an invariant of C_b lies between ⌊s/Δ⌋ + 1 and (2 + 3|G|)(s + 1), with s the
   satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam, with a weaker
   self-contained Fourier version; one form suffices for Z₃ over F₃. The S2 row of §5ter now points
   to it.
-- 2026-12-10: rung S3 written up as a paper section (`DEGREE-INVARIANTS.md`; refereed by a second
-  collaborator, except the attack on Conjecture B; not in Lean). For q ∤ |G|, C_b has designs of
+- 2026-12-10: rung S3 written up as a paper section (`DEGREE-INVARIANTS.md`; refereed,
+  except the attack on Conjecture B; not in Lean). For q ∤ |G|, C_b has designs of
   degree Ω(n) on random hosts, so no zero-set invariant of degree o(n) exists over F_q (Theorem A
   of that file, classical in substance; not the Theorem A of §1.5). The modular case, which contains
   A₅ over F₂, F₃ and F₅, is open (its Conjecture B). The S3 row of §5ter and the opening sentence of
   §5ter now point to it. Later the same day, the S3 row also mentions that file's Proposition B, a
   refereed no-go for pairwise-independent constructions in the modular case.
-- 2026-12-10: §5ter, block "Algorithmic doors (D)", from D's notes (not in Lean; not reviewed by a
-  second collaborator). Checking that a circuit is an invariant is satisfiability: R1 reduces
+- 2026-12-10: §5ter, block "Algorithmic doors" (not in Lean; not independently
+  reviewed). Checking that a circuit is an invariant is satisfiability: R1 reduces
   INV-CHECK to |C| SAT calls for AND₂∘(𝒮, ¬𝒮), and R2 reduces SAT to INV-CHECK with one singleton
   lesson, so the structure of the curriculum plays no role [paper]; the CAPP and search versions.
   Prop L: CTI inference is at least exact MQ+EQ learning, already on curricula C_f without structure
   [paper]. The range-avoidance door relativizes (QBF oracle) and has no counting reason [paper]. The
   witness-length obstruction [paper, sketch]. §8bis of `README.md` read as "the A₅ map is a proof
-  complexity generator" [paper, sketch]. D's final report recommends recording these lemmas and
-  investing no further in these doors. The opening sentence of §5ter now names D's block.
+  complexity generator" [paper, sketch]. The recommendation is to record these lemmas and
+  to invest no further in these doors. The opening sentence of §5ter now names the block.
 - 2026-12-10: rungs AC⁰ and AC⁰[p] written up as a refereed paper section (`CIRCUIT-RUNGS.md`;
-  author AC, referee R4; not in Lean). Separating the lived states of C_b from their complements is,
+  not in Lean). Separating the lived states of C_b from their complements is,
   up to small AC⁰ reductions, computing a Craig interpolant for every constraint cut. On a ladder
   host H_L with s_sat = m − 1 and s_exp = O(1), Håstad and Smolensky give AC⁰ and AC⁰[p] bounds for
   every G that is not a p-group, with nothing specific to A₅; on expanding hosts only the
   exact-degree depth-2 slice is proved, and (K), (P_p), (SD_q) are open. The AC⁰, AC⁰[p] row of
-  §5ter is replaced following R4: (E8) applies at every p, the twin test becomes "fail for the twins
-  contained in AC⁰[p]", and the rung is stated on expanding hosts without a channel. The opening
-  sentence of §5ter now points to the file.
-- 2026-12-10: §5ter, a per-rung row for De Morgan formulas, from `FORMULA-RUNGS.md` (author FR,
-  referee R8). For A₅ on random hosts only a linear bound is proved; Lemma H′ caps the classical
+  §5ter is replaced following the refereeing: (E8) applies at every p, the twin test becomes
+  "fail for the twins contained in AC⁰[p]", and the rung is stated on expanding hosts without a
+  channel. The opening sentence of §5ter now points to the file.
+- 2026-12-10: §5ter, a per-rung row for De Morgan formulas, from `FORMULA-RUNGS.md`
+  (refereed). For A₅ on random hosts only a linear bound is proved; Lemma H′ caps the classical
   methods; the quadratic and cubic bounds are transported. The opening sentence of §5ter now points
   to the file.

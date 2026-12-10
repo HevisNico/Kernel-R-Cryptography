@@ -7,36 +7,38 @@ k-wise indistinguishable distributions to formula size (Proposition 2.2), restri
 (Proposition 3.4), Nechiporuk's method on the abelian twins and on the odd cycle, the cubic bound
 for general curricula through the universal lemma, the odd-cycle separator, the quadratic bounds
 on the ladder host H_L and on the doubled host H_ext (the latter conditional on
-unsatisfiability), the upper bounds for the twins and the circuit remarks are [paper, refereed by
-a second collaborator]. Among the referee's own results: Nechiporuk's method gives only O(N) on
-random b, so FR's statement (NR_ε) is false (§3.4); and the odd-cycle pair has a separator with
-at most 2N log₂ N + O(N) leaves (§6). Proposition 2.1 is the duality of `CIRCUIT-RUNGS.md` §5.3,
-and Proposition 3.1 is the property-testing barrier of Høyer–Lee–Špalek: both are cited, not new.
+unsatisfiability), the upper bounds for the twins and the circuit remarks are [paper, refereed].
+Moreover: Nechiporuk's method gives only O(N) on random b, so the statement (NR_ε) is false
+(§3.4); and the odd-cycle pair has a separator with at most 2N log₂ N + O(N) leaves (§6).
+Proposition 2.1 is the duality of `CIRCUIT-RUNGS.md` §5.3, and Proposition 3.1 is the
+property-testing barrier of Høyer–Lee–Špalek: both are cited, not new.
 The calibration test, the reading of shrinkage, the Andreev template for C_b and the
 gate-elimination reading are [heuristic]. (TD), the KKN partition LP of the pair and (NC_5′) are
 open. In Lean: Propositions 4.1 and 4.2 and the tightness of §2.2 (`lean/DeMorgan.lean`), and the
-odd-cycle separator, its depth-2 form, R8's O(N log N) formula and the lower bound N (§6,
-`lean/OddRun.lean`, `lean/OddRunFormula.lean`). Nothing here uses KP's Theorem A of
+odd-cycle separator, its depth-2 form, the O(N log N) chain formula and the lower bound N (§6,
+`lean/OddRun.lean`, `lean/OddRunFormula.lean`). Nothing here uses Theorem A of
 `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).**
-Written up on 2026-12-10. The theory is collaborator FR's.
-Referee R8 checked every claim step by step, ran independent code for every computation reported
-here, and required the corrections that are included below; where FR and R8 differ, R8's version
-is given, and the repair is said. This file sits next to the rungs AC⁰ / AC⁰[p] of
-`CIRCUIT-RUNGS.md`: the same pair (A_C, B_C), measured by the size of De Morgan formulas.
-Proposition numbers follow FR's working notes, so that they match R8's review.
+Written up on 2026-12-10.
+Every claim was refereed step by step, every computation reported here was re-run with
+independent code, and the corrections required are included below; where a statement was
+repaired, the repaired version is given, and the repair is said. This file sits next to the
+rungs AC⁰ / AC⁰[p] of `CIRCUIT-RUNGS.md`: the same pair (A_C, B_C), measured by the size of
+De Morgan formulas.
+Proposition numbers follow the working notes, so that they match the review.
 
 Tags, as in `HOST-MAP.md`:
-- **[paper, refereed]**: proved on paper by FR and checked step by step by R8. Where R8 repaired a
-  statement, the repaired form is the one given and the repair is said. R8's own arguments are
-  marked R8, as R6's are in `HOST-MAP.md`; no further referee checked them.
+- **[paper, refereed]**: proved on paper and checked step by step in refereeing. Where the
+  refereeing repaired a statement, the repaired form is the one given and the repair is said.
+  Arguments marked **not independently refereed** arose in the refereeing and were not checked
+  further.
 - **[paper, sketch]**: the argument is written down but not in full.
 - **given recalled theorems**: the proof is complete once the recalled theorems named are granted.
 - **[heuristic]**: a reading or a template, not a proof.
-- **[checked]**: an exact computation with R8's code, independent of FR's. FR's own computations
-  agree where both exist, and are not reported separately. The scripts and logs are in the
-  working notes, not in the repository. Summary in §9.
+- **[checked]**: an exact computation with re-check code, independent of the original code. The
+  original computations agree where both exist, and are not reported separately. The scripts and
+  logs are in the working notes, not in the repository. Summary in §9.
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
-  **[read]**: the text was read (by whom is said).
+  **[read]**: the text was read.
 - **[open]**: not proved.
 - **[Lean]**: for results cited from `lean/UniversalPair.lean` and `lean/LessonSwitch.lean`; for
   Propositions 4.1 and 4.2 and §2.2 (`lean/DeMorgan.lean`); for §§6.1–6.3 (`lean/OddRun.lean`,
@@ -68,10 +70,10 @@ N/MinDel ≤ 1,232.
   [paper, refereed; recalled where said]
 - **Distance is not easiness.** A coded parity pair has its two sides at linear Hamming distance
   and still costs Θ(N²) leaves. Lemma H′ kills positive weights, not hardness. [paper, refereed]
-- **Nechiporuk is O(N) on random b** (R8). The conflict graph of a block that meets fewer than
+- **Nechiporuk is O(N) on random b.** The conflict graph of a block that meets fewer than
   MinDel constraint blocks is bipartite, so the Nechiporuk sum is at most N + N²/MinDel ≤ 1,233·N.
-  FR's (NR_ε), proposed as the calibrated route to N^{1+ε}, is false w.h.p. and is withdrawn.
-  [paper, refereed, R8; checked]
+  The statement (NR_ε), proposed as the calibrated route to N^{1+ε}, is false w.h.p. and is
+  withdrawn. [paper, not independently refereed; checked]
 - **Shrinkage reduces the problem to itself.** A restriction that leaves both sides nonempty
   leaves at least MinDel live ports, and the residual satisfies Lemma H′ again, so shrinkage
   amplifies by at most (N/MinDel)^Γ = O(1) [paper, refereed]. The residual is a pair of the same
@@ -91,12 +93,12 @@ N/MinDel ≤ 1,232.
 - **The odd cycle.** Its pair has no exact cover and every separator satisfies the lesson-switching
   identities, yet it is separated in depth-2 AC⁰ (in Lean, `lean/OddRun.lean`) and by a formula
   with at most 2N log₂ N + O(N)
-  leaves (R8; FR's O(N log² N) first), against Θ(N²) for its parity witness. So an argument that
-  uses only these two facts gives at most O(N log N). [paper, refereed; checked]
+  leaves (after a first formula with O(N log² N)), against Θ(N²) for its parity witness. So an
+  argument that uses only these two facts gives at most O(N log N). [paper, refereed; checked]
 - **Circuits.** If MinDel ≥ 2, no port is read by every separator; the promise sensitivity is 0
   and the block sensitivity at most N/MinDel. Gate elimination starts only at block level.
   [paper, refereed; the gate-elimination reading heuristic]
-- **Calibration** [heuristic]. In R8's repaired test, a calibrated bound on random hosts must, for
+- **Calibration** [heuristic]. In the repaired test, a calibrated bound on random hosts must, for
   each twin, use a hypothesis false for it or beat its cost; must not be a projection of a known
   hard function; and must use more than the odd cycle has. Nothing on random hosts is calibrated
   now: (NR_ε) is false and (TD) is undecided.
@@ -128,8 +130,8 @@ N/MinDel ≤ 1,232.
 
 ### 1.2 Lemma H′ and the constants
 
-These are KB's statements in `CIRCUIT-RUNGS.md` §5.5, refereed by R5. They do not use KP's
-Theorem A.
+These are statements of `CIRCUIT-RUNGS.md` §5.5, refereed there. They do not use Theorem A of
+that section.
 - **(H′_d)** for a disjoint pair (A, B): |a Δ w| ≥ d for all a ∈ A and w ∈ B.
 - **Lemma H′** (needs |G| ≥ 3). C_b satisfies (H′_d) with d = MinDel(b). More precisely, the ports
   of a Δ w meet at least MinDel(b) distinct blocks (the "bad blocks" of its proof).
@@ -172,14 +174,14 @@ circuit separator has at least s_sat gates.
   242.7n). It is Ω(N) at fixed G. In any case s_sat < m = N/182, so the constant per port is below
   1/182 on every host.
 - The same holds verbatim for the Z₃ twin.
-- [Lean] `lean/DeMorgan.lean` (LF), for every finite group and both orientations:
+- [Lean] `lean/DeMorgan.lean`, for every finite group and both orientations:
   `not_satisfiableOn_touched_vars` (R is unsatisfiable) and `succ_le_leaves` (L_sep ≥ s + 1 when
   every set of at most s constraints is satisfiable), in a De Morgan model whose size is the number
   of literal leaves. The circuit form (at least s_sat gates) and the constants are not formalised.
 - It is the block form, for formulas, of `CIRCUIT-RUNGS.md` §1.4 ("a junta on at most s_sat ports
   fails").
 
-### 2.2 Tightness as a block count (R8) [paper, refereed; Lean]
+### 2.2 Tightness as a block count [paper, refereed; Lean]
 
 By `LINEAR-INVARIANTS.md` Step 7, for an unsatisfiable core T of s_sat + 1 constraints the set
 I_T := {w : w ∩ blocks(T) is a disjoint union of traces of lessons} is an invariant. An invariant
@@ -204,8 +206,8 @@ outside blocks(T) are disjoint, and some separator ignores blocks(T).
   the block sensitivity is at most N/MinDel (disjoint flip blocks have size at least MinDel).
 - [checked] On small Z₃ and S₃ instances with MinDel = 2 the outside projections are disjoint for
   every |T| ≤ 1 and meet for most |T| = 2 (§9), so the threshold MinDel is sharp there.
-- [Lean] `minDel_le_of_agree`, `exists_separator_disjoint_blocks`, `exists_separator_not_mem`
-  (LF). The Lean proof needs no |G| ≥ 3: if a ∈ A_C and w ∈ B_C agree on blocks(T), then T is
+- [Lean] `minDel_le_of_agree`, `exists_separator_disjoint_blocks`, `exists_separator_not_mem`.
+  The Lean proof needs no |G| ≥ 3: if a ∈ A_C and w ∈ B_C agree on blocks(T), then T is
   satisfiable, for every finite group. The sensitivity remarks are not formalised.
 
 ## 3. Methods capped by Lemma H′
@@ -218,9 +220,9 @@ nonnegative matrix Γ ≠ 0 on A × B, ‖Γ‖ ≤ (N/d)·max_i ‖Γ ∘ D_i�
   entrywise. On nonnegative matrices the spectral norm is monotone under entrywise domination
   (‖M‖ = max uᵀMv over nonnegative unit vectors u, v). So
   d‖Γ‖ ≤ ‖Σ_i Γ ∘ D_i‖ ≤ N·max_i ‖Γ ∘ D_i‖. ∎
-- **Known** (R8). This is the property-testing barrier of the positive-weight adversary: if every
+- **Known.** This is the property-testing barrier of the positive-weight adversary: if every
   0-input differs from every 1-input in at least εN positions, then ADV⁺ ≤ 1/ε (Høyer–Lee–Špalek,
-  STOC 2007) [recalled]. Here ε = MinDel/N. FR's proof is correct and self-contained.
+  STOC 2007) [recalled]. Here ε = MinDel/N. The proof above is correct and self-contained.
 - **Consequences** [paper, refereed; the formula bounds recalled].
   - Khrapchenko's measure |E|²/(|A′||B′|) (E the pairs at distance 1, A′ ⊆ A, B′ ⊆ B) and
     Koutsoupias' spectral measure vanish when d ≥ 2.
@@ -230,8 +232,8 @@ nonnegative matrix Γ ≠ 0 on A × B, ‖Γ‖ ≤ (N/d)·max_i ‖Γ ∘ D_i�
     Z₃, constants.
   - **Projections.** A weighted version of Proposition 3.1, with the weights c_i of H1
     (Σ_i c_i ≤ N, weighted distance ≥ MinDel), gives ADV⁺ ≤ N/MinDel for every projected promise
-    (R8). FR's Khrapchenko version (each promise point has at most N/MinDel crossing-sensitive
-    neighbours) is also correct.
+    (not independently refereed). A Khrapchenko version (each promise point has at most N/MinDel
+    crossing-sensitive neighbours) is also correct.
   - **Residuals.** After any restriction the residual pair satisfies (H′_MinDel) again (§3.5).
   - **Calibration.** On H_L (MinDel = 1) and on H_ext (MinDel ≤ Δ) nothing is capped, consistently
     with the quadratic bounds there (§5). Proposition 2.3 shows that what dies is the
@@ -278,18 +280,18 @@ L = Θ(N²) when δ′ is a constant, and ADV⁺(A, B) ≤ 1/δ.
   pair, independently of Lemma H′.
 - **The KKN LP** [open for the pair; the cap recalled]. The LP of Karchmer–Kushilevitz–Nisan is the
   fractional *partition* of the KW matrix. Its dual has signed weights, and Khrapchenko's bound is
-  a dual solution. Its value is O(N²) for every function [recalled; FR read the abstract]. For this
+  a dual solution. Its value is O(N²) for every function [recalled; abstract only]. For this
   pair it is [open]: Lemma H′ bounds only nonnegative duals, and Proposition 2.3 shows that linear
   distance does not exclude quadratic hardness. Even a value Θ(N²) would stay below the upper
   bound O(N^{log₂ 6}) of the Z₃ twin (§5.4), so its calibration would be undecided.
 - **The partition number.** A formula with L leaves partitions KW into L monochromatic rectangles,
   so L_sep ≥ χ(KW). The converse is only quasi-polynomial for functions (Aho–Ullman–Yannakakis,
-  with Spira), and no standard converse is known for relations [recalled]. FR's "partition number
-  = L_sep up to the usual polynomial relation" is not a known fact (R8).
+  with Spira), and no standard converse is known for relations [recalled]. The earlier claim
+  "partition number = L_sep up to the usual polynomial relation" is not a known fact.
 
-### 3.4 Nechiporuk: O(N) on random b (R8)
+### 3.4 Nechiporuk: O(N) on random b
 
-**The method** [recalled, standard; the adaptation to pairs is FR's, paper]. For a partition of the
+**The method** [recalled, standard; the adaptation to pairs: paper]. For a partition of the
 ports into blocks Y, let G_Y be the conflict graph on the contexts z ∈ {0,1}^{Y^c}: z ~ z′ iff
 some y has (y, z) and (y, z′) in A ∪ B with different labels. The subfunctions F(·, z) of any
 separator colour G_Y, so
@@ -298,14 +300,16 @@ separator colour G_Y, so
 
 The generic ceiling is N²/log N.
 
-**Lemma N1** (R8) [paper, R8; checked]. Let T be a set of constraints with |T| < MinDel(b), and Y
-any set of ports inside blocks(T). Then G_Y is bipartite, so χ(G_Y) ≤ 2 and ω(G_Y) ≤ 2.
+**Lemma N1** [paper, not independently refereed; checked]. Let T be a set of constraints with
+|T| < MinDel(b), and Y any set of ports inside blocks(T). Then G_Y is bipartite, so χ(G_Y) ≤ 2
+and ω(G_Y) ≤ 2.
 - *Proof.* By Proposition 4.2 the projections of A_C and B_C onto the ports outside blocks(T) are
   disjoint, hence so are their projections P_A and P_B onto Y^c, which contains those ports. An
   edge z ~ z′ with (y, z) ∈ A_C and (y, z′) ∈ B_C has z ∈ P_A and z′ ∈ P_B, so every edge joins
   P_A to P_B. ∎
 
-**Consequence** [paper, R8]. Take any partition of the ports into Nechiporuk blocks Y_i.
+**Consequence** [paper, not independently refereed]. Take any partition of the ports into
+Nechiporuk blocks Y_i.
 - A block that meets fewer than MinDel constraint blocks has log₂ χ(G_{Y_i}) ≤ 1.
 - A block that meets at least MinDel constraint blocks has at least MinDel ports, so there are at
   most N/MinDel such blocks, each with log₂ χ(G_{Y_i}) ≤ |Y_i^c| < N.
@@ -314,20 +318,20 @@ any set of ports inside blocks(T). Then G_Y is bipartite, so χ(G_Y) ≤ 2 and �
 
 So the Nechiporuk bound, in the χ-form and a fortiori in the ω-form, is O(N) on random b.
 
-**(NR_ε) is false** (R8). FR's statement (NR_ε) asked that, for a partition of [m] into blocks Q
+**(NR_ε) is false.** The statement (NR_ε) asked that, for a partition of [m] into blocks Q
 of q = Θ(log n) constraints, log₂ ω(G_Y) ≥ q·N^ε for Y = blocks(Q); it would give
 L_sep = Ω(N^{1+ε}). Since q < MinDel = Θ(n), Lemma N1 gives ω(G_Y) ≤ 2, so (NR_ε) is false w.h.p.
-FR presented it as the calibrated route to N^{1+ε} and as the only route whose proof provably
-fails on every twin; both claims, and the open problem built on them, are withdrawn. FR's
-heuristic analysis of the contexts is consistent with the lemma: for |Q| < MinDel the outside
-alone decides the label.
+It was presented as the calibrated route to N^{1+ε} and as the only route whose proof provably
+fails on every twin; both claims, and the open problem built on them, are withdrawn. Even as
+stated, it did not reach ε → 1. The heuristic analysis of the contexts in the working
+notes is consistent with the lemma: for |Q| < MinDel the outside alone decides the label.
 
 **What survives** [open]. Only a non-standard joint variant: the least, over separators F, of
 Σ_i log c_i(F), where c_i(F) counts the subfunctions of the one separator F on Y_i. Proposition
 4.2 gives each block its own separator that ignores it, but no single separator ignores every
 block (Proposition 4.1). This is not Nechiporuk's method, and nothing is known about it.
 
-**The calibrators: Proposition 3.3** (FR).
+**The calibrators: Proposition 3.3.**
 - [paper, refereed] If a pair has a separator of the form h(Σ_p φ_p(w_p)), with the φ_p valued in
   an abelian group K, the subfunction on Y depends on z only through Σ_{p∉Y} φ_p(z_p), so
   χ(G_Y) ≤ |K| and Nechiporuk gives O(N log|K|). This covers the Z₃ twin on every host and the
@@ -384,11 +388,11 @@ theorem.
 ### 4.1 Duality (cited)
 
 `CIRCUIT-RUNGS.md` §5.3, "Duality" [paper, refereed; for total functions, BIVW Corollary 1.3,
-read by R4]. For k ≥ 0, exactly one of the following holds: some real polynomial of degree ≤ k in
+read]. For k ≥ 0, exactly one of the following holds: some real polynomial of degree ≤ k in
 the N port bits is negative on A_C and positive on B_C; or there are probability distributions μ_A
 on A_C and μ_B on B_C with E_{μ_A}[∏_{i∈S} w_i] = E_{μ_B}[∏_{i∈S} w_i] for every |S| ≤ k (μ_A and
-μ_B are *k-wise indistinguishable*). FR re-derived it by Gordan's alternative (Proposition 2.1 of
-the notes, checked by R8); it is not new.
+μ_B are *k-wise indistinguishable*). It was re-derived by Gordan's alternative (Proposition 2.1
+of the notes, refereed); it is not new.
 
 ### 4.2 Proposition 2.2: formula size from moments [paper, refereed, given recalled theorems]
 
@@ -405,7 +409,7 @@ separator F of (A, B) has L(F) = Ω(k²).
     k^{2−o(1)}.
   - So k < 2Q(F) = O(√L(F)). ∎
 - **Ceiling.** Q ≤ N, so this route gives at most N².
-- This is FR's new content beside the duality. Proposition 2.3 (§3.2) and the doubled host
+- This is the new content beside the duality. Proposition 2.3 (§3.2) and the doubled host
   (§5.2) are instances.
 
 ### 4.3 (TD) and (K) [open; (K) ⇒ (TD) is paper, refereed]
@@ -421,7 +425,7 @@ They may mix cuts and pins, and need not be uniform on anything.
   (Proposition 2.2), besides the AC⁰ bound of Theorem 5.2 there. (TD) asks less: no single cut
   and no uniformity (whether it is strictly weaker is not proved). (TD) with k ≥ N^{1/2+ε} is
   [open]; the ceiling is N², at k = Θ(N).
-- **What does not bear on it** [a reading, confirmed by R8]. The obstructions of `CIRCUIT-RUNGS.md`
+- **What does not bear on it** [a reading, refereed]. The obstructions of `CIRCUIT-RUNGS.md`
   §5.5 (see its erratum) concern certified uniformity of Unif Sat on cuts; they do not apply to
   (TD) as such. Lemma H′ does not cap this route either (Proposition 2.3).
 - **Calibration of (TD)** [open]. Undecided: (TD) might hold for the Z₃ twin too, whose upper bound
@@ -453,19 +457,19 @@ C_{H_ext(v*), g, g′} has L = Ω(k_H(v*)²). On random hosts, w.h.p. k_H(v*) �
 - *Proof.* proj_{∂J} Unif Sat(J) is the law of F_H(z)^{−1} with z_{v*} = g and the other
   coordinates uniform, and it is k_H(v*)-wise uniform by the pinned version of Lemma 2.1 there;
   likewise with g′ for J^c (`HOST-MAP.md` §4.2(iv)). By Theorem 2.1 for mixed arities
-  (`HOST-MAP.md` §4.3, completed by R6), Φ_J pushes these laws forward to distributions on A_C and
+  (`HOST-MAP.md` §4.3, completed there), Φ_J pushes these laws forward to distributions on A_C and
   B_C. A set of k ports reads at most k symbols, so the second alternative of §4.1 holds with
   k = k_H(v*), and Proposition 2.2 gives Ω(k²). ∎
 - **Where unsatisfiability enters.** Only in making the pair disjoint. The implication "b_{g,g′}
   unsatisfiable ⇒ L_sep = Ω(N²)" needs nothing more, given the recalled theorems and
   k_H(v*) = Θ(n).
-- **For A₅** (the repair; R8, after R6). (NC_5) is false at every v* ∈ P1 ∪ P3: there b_{g,g′} is
+- **For A₅** (the repair). (NC_5) is false at every v* ∈ P1 ∪ P3: there b_{g,g′} is
   satisfiable for every g′ ∈ g·{elements of order 3}, the two sides meet, and no separator exists
   (`HOST-MAP.md` §1.4). So the bound holds **for v* ∉ P1 ∪ P3 and g of order 5, under (NC_5) at
   v***, and **for any (v*, g, g′) whose b_{g,g′} is unsatisfiable**. Such v* exist, since
   |P1 ∪ P3| ≈ 2n·3^{−Δ}. (NC_5) at every v* ∉ P1 ∪ P3 is the hypothesis (NC_5′) of `HOST-MAP.md`
-  §4.5, stated there for Δ ≥ 7: [open], with low confidence. FR's "Ω(N²) conditional on (NC_5)",
-  without naming v*, is not used.
+  §4.5, stated there for Δ ≥ 7: [open], with low confidence. The earlier "Ω(N²) conditional on
+  (NC_5)", without naming v*, is not used.
 - MinDel(H_ext) ≤ Δ: deleting the copy-1 constraints that contained v* leaves a satisfiable system.
   So Lemma H′ says nothing there, consistently with §3.
 - **Nothing specific to A₅: the Z₅ twin** [paper, refereed]. For G = Z₅, b_{g,g′} is unsatisfiable
@@ -500,8 +504,8 @@ C_{H_ext(v*), g, g′} has L = Ω(k_H(v*)²). On random hosts, w.h.p. k_H(v*) �
   (Håstad 1998; Tal 2014) [recalled].
 - **Reading.** Nothing native is used: this is the cubic record transported. Every explicit formula
   lower bound for a function with linear-size circuits transfers the same way. A bound above N³
-  for an explicit native pair would be a new explicit formula lower bound; none above cubic is
-  known to FR or R8 [recalled].
+  for an explicit native pair would be a new explicit formula lower bound; none above cubic was
+  found [recalled].
 
 ### 5.4 The twins: upper bounds [paper, refereed]
 
@@ -537,7 +541,7 @@ is, of the states whose cyclic 1-runs all have even length, and B the set of the
   - For w ∈ B with w ≠ [N], the 0-runs of w are the 1-runs of a matching union, hence even, so
     |[N] ∖ w| is even, |w| is odd, and some 1-run of w is odd. OddRun([N]) = 1 by the convention,
     which is needed: [N] ∈ B has no run bounded by zeros. ∎
-- [Lean] `lean/OddRun.lean` (LO): for N = 2k + 1 with k ≥ 1, A is exactly the set of states with
+- [Lean] `lean/OddRun.lean`: for N = 2k + 1 with k ≥ 1, A is exactly the set of states with
   no odd run (`arrowA_eq`), and OddRun separates the pair (`oddRun_isSeparator`); it differs from
   parity (`oddRun_ne_parity`).
 
@@ -546,10 +550,10 @@ is, of the states whose cyclic 1-runs all have even length, and B the set of the
 - **Depth 2.** The DNF over the arcs of odd length ≤ N − 2 with zeros at both ends, plus the
   all-ones term, has N(N − 1)/2 terms and O(N³) leaves: OddRun is in depth-2 AC⁰. [Lean]
   `oddRunBits_hasAC`, `evenRunsBits_separates`: the DNF and its dual CNF, at most N³ + 2 entries.
-- **FR's formula, O(N log² N).** A balanced recursion carries, for each segment, "all ones", the
+- **A first formula, O(N log² N).** A balanced recursion carries, for each segment, "all ones", the
   parities of its prefix and suffix 1-runs and "an odd 1-run touching neither end". The run
   parities cost O(n log n) per segment of length n.
-- **R8's chain formula, O(N log N)** (R8). For a segment X put So(X) := "X is not all ones and its
+- **The chain formula, O(N log N).** For a segment X put So(X) := "X is not all ones and its
   suffix 1-run is odd" and Se(X) := "X is not all ones and its suffix 1-run is even". Then
 
     So(X′x) = x ∧ Se(X′),  Se(X′x) = ¬x ∨ So(X′),  So(x) = 0,  Se(x) = ¬x,
@@ -562,21 +566,22 @@ is, of the states whose cyclic 1-runs all have even length, and B the set of the
 
   where the last line is taken on the cycle cut at any point, and its last two terms are the run
   that wraps around. So odd(n) = 2·odd(n/2) + 2n, and **L(OddRun) ≤ 2N log₂ N + O(N)**.
-- [checked] Both formulas equal the semantic OddRun on all 2^N inputs for N = 3, 5, …, 21. R8's
-  formula has 230 leaves at N = 21 (FR's: 1,108), 22,554 at N = 1,025 (FR's: 170,114) and 106,526
-  at N = 4,097; leaves/(N log₂ N) decreases from 2.40 at N = 33 to 2.17 at N = 4,097.
-- [Lean] `lean/OddRunFormula.lean` (LF): R8's chain formula, built from the empty segment and
+- [checked] Both formulas equal the semantic OddRun on all 2^N inputs for N = 3, 5, …, 21. The
+  chain formula has 230 leaves at N = 21 (the first: 1,108), 22,554 at N = 1,025 (the first:
+  170,114) and 106,526 at N = 4,097; leaves/(N log₂ N) decreases from 2.40 at N = 33 to 2.17 at
+  N = 4,097.
+- [Lean] `lean/OddRunFormula.lean`: the chain formula, built from the empty segment and
   without propagating constants, computes OddRun (`eval_oddRunF`) with at most
   2N⌈log₂ N⌉ + 5N leaves (`leaves_oddRunF_le_clog`), or 2N⌊log₂ N⌋ + 7N (`leaves_oddRunF_le_log`);
   it separates the pair (`oddRunF_separates`, `exists_formula_separator`). Its leaf counts are
-  above R8's (293 at N = 21), with the same leading term.
+  above those of the checked implementation (293 at N = 21), with the same leading term.
 
 ### 6.3 Lower bound [paper, refereed; checked]
 
 - ∅ ∈ A and {v} ∈ B, since [N] ∖ {v} is a path with an even number of vertices, a matching union.
   So every port is essential, and every separator has at least N leaves. Equivalently,
   Khrapchenko's measure on {∅} × {singletons} is N. [Lean] `eq_univ_of_separates` (every
-  separator depends on every port) and `le_leaves_of_separates` (at least N leaves; LF).
+  separator depends on every port) and `le_leaves_of_separates` (at least N leaves).
 - The Khrapchenko measure of the whole rectangle A × B rises to 14.92 at N = 7 and then
   decreases, to 3.09 at N = 21 (9.0 at N = 3) [checked]. It is not the maximum over
   sub-rectangles.
@@ -611,7 +616,7 @@ is, of the states whose cyclic 1-runs all have even length, and B the set of the
 | A₅ C_b, random host | — | Ω(N) | blocks (Prop. 4.1) |
 | universal curriculum, Andreev | — | N^{3−o(1)} | Andreev through the lemma |
 
-**The test** (FR's definitions, in R8's repaired form). A lower bound
+**The test** (in its repaired form). A lower bound
 L_sep(A₅ C_b, random host) ≥ f(N), obtained by a method 𝔐, is *calibrated* if:
 - **(CT1)** for each twin T on the same host family (the Z₃ twin, and the twins with
   Hom(G, Z_p) ≠ 0), either 𝔐 uses a hypothesis that is false for T, or f = ω(U_T), with U_T the
@@ -625,20 +630,20 @@ L_sep(A₅ C_b, random host) ≥ f(N), obtained by a method 𝔐, is *calibrated
 - **(CT3)** a method that claims ω(N log N) uses a hypothesis violated by the odd-cycle pair, that
   is, more than "no exact cover" and the lesson-switching identities (§6.4).
 
-**What was repaired** (R8).
-- FR's (CT1) had the single alternative "f > U_{Z₃}". That is too weak: the twins with
+**What was repaired.**
+- The first (CT1) had the single alternative "f > U_{Z₃}". That is too weak: the twins with
   Hom(G, Z_p) ≠ 0 have U = O(N^{log₂ 2p}), above U_{Z₃} for p ≥ 5, and a bound with
   N^{2.585} < f ≤ N^{3.32} is not shown to fail on a Z₅-quotient twin. The test is per twin.
-- FR justified (CT2) by H1 alone, which misses coded projections.
-- FR's (CT3), "𝔐 proves at most Õ(N) for the odd cycle", holds for every correct proof, since every
-  correct bound is O(N log N) there; as stated it only detects errors. The form above is the
+- (CT2) was first justified by H1 alone, which misses coded projections.
+- The first (CT3), "𝔐 proves at most Õ(N) for the odd cycle", holds for every correct proof, since
+  every correct bound is O(N log N) there; as stated it only detects errors. The form above is the
   useful one. The odd cycle has its sides at distance 1, so methods resting on Lemma H′ pass it
   trivially.
 
 **Motivation and verdict.** As in `CIRCUIT-RUNGS.md` §§7.3–7.4. At the formula level every twin
 has polynomial cost, so the test is about specificity to A₅, not about soundness. After the
-repairs the test is coherent and well motivated (R8). Under it nothing on random hosts is
-calibrated now: (NR_ε) is false (§3.4) and (TD) is undecided (§4.3). FR's reading that the
+repairs the test is coherent and well motivated. Under it nothing on random hosts is
+calibrated now: (NR_ε) is false (§3.4) and (TD) is undecided (§4.3). The reading that the
 alternative f = ω(U_T) is closed in practice, because beyond N² only shrinkage is known and §3.5
 blocks its amplification on random hosts, is [heuristic].
 
@@ -658,7 +663,7 @@ blocks its amplification on random hosts, is [heuristic].
   - (ii) A chain of lesson restrictions is a packing, with at most n + m = N/104 steps (A₅, Δ = 4:
     N/(n + m) = 182m/(7m/4) = 104). A bound c·N then needs about 104c gates killed per step on
     average: gates fed by many of the up to 236 ports of a Var lesson must become constant, not
-    pass-through. (FR wrote ≈ 78c, an arithmetic slip corrected by R8.)
+    pass-through. (A first version had ≈ 78c, an arithmetic slip, since corrected.)
   - (iii) Promise sensitivity 0 and block sensitivity ≤ N/MinDel make the usual non-degeneracy
     invariant ("the restricted function still depends on every remaining variable") unavailable.
   - So gate elimination starts only at block level and certifies Θ(n) = Θ(N/|G|), far below the
@@ -667,17 +672,19 @@ blocks its amplification on random hosts, is [heuristic].
 
 ## 9. Numerical checks [checked]
 
-**What these are.** Exact computations with R8's code, independent of FR's (FR's code was used
-only to compare numbers), run to detect reasoning errors; they do not replace the proofs. The
-instances are tiny. The scripts and logs are in the working notes, not in the repository.
+**What these are.** Exact computations with re-check code, independent of the original code
+(which was used only to compare numbers), run to detect reasoning errors; they do not replace the
+proofs. The instances are tiny. The scripts and logs are in the working notes, not in the
+repository.
 
 - **The odd cycle** (§6), N = 3, 5, …, 21, on all 2^N inputs. A is generated from the edge
   matchings, and |A| is the Lucas number (4 to 24,476); A ∩ B = ∅. The semantic OddRun (the
-  depth-2 DNF), FR's formula re-implemented from FR's notes, and R8's chain formula all separate.
-  Leaves: FR's 57 to 1,108, R8's 16 to 230. The Khrapchenko measure of the whole pair goes from
-  9.0 to 3.09, with the same numbers as FR's.
-- **Odd-cycle leaf counts**, N = 33 to 4,097. FR's formula reproduces FR's counts (2,027, 30,316
-  and 170,114 at N = 33, 257 and 1,025). R8's has 400 to 106,526 leaves, about 2.2·N log₂ N.
+  depth-2 DNF), the first formula re-implemented from the working notes, and the chain formula all
+  separate. Leaves: the first 57 to 1,108, the chain formula 16 to 230. The Khrapchenko measure of
+  the whole pair goes from 9.0 to 3.09, with the same numbers as the original computation.
+- **Odd-cycle leaf counts**, N = 33 to 4,097. The first formula reproduces the counts of the
+  working notes (2,027, 30,316 and 170,114 at N = 33, 257 and 1,025). The chain formula has 400
+  to 106,526 leaves, about 2.2·N log₂ N.
 - **Proposition 4.2 and Lemma N1** (§§2.3, 3.4). Full enumeration of A_C (27,295 to 2,834,491
   lived states) on Z₃ instances with MinDel = 2 (one hand-made with repeated scopes, n = m = 4,
   N = 44; four random, n = 5, m = 6, N = 66) and on an S₃ instance with MinDel = 2 (n = m = 4,
@@ -695,7 +702,7 @@ instances are tiny. The scripts and logs are in the working notes, not in the re
 
 ## 10. Literature
 
-R8 recalled the published statements below, or relied on FR's reading of abstracts; none was
+The published statements below are recalled, or rest on a reading of abstracts; none was
 re-read for this file, except where marked.
 - **Adversaries and Khrapchenko.** Khrapchenko (1971); Koutsoupias (1993); Laplante–Lee–Szegedy
   (CCC 2005; Computational Complexity 15, 2006): L ≥ ADV(f)², for partial functions through KW;
@@ -704,15 +711,15 @@ re-read for this file, except where marked.
   barrier. [recalled]
 - **Karchmer–Wigderson and its LPs.** Karchmer–Wigderson [recalled, standard];
   Karchmer–Kushilevitz–Nisan (SIAM J. Discrete Math. 8, 1995): the LP bound, at most quadratic for
-  every function [recalled; FR read the abstract]; Razborov, "On submodular complexity measures"
+  every function [recalled; abstract only]; Razborov, "On submodular complexity measures"
   (Boolean Function Complexity, LMS Lecture Note Series 169, 1992) [recalled];
   Aho–Ullman–Yannakakis, with Spira, for the partition number [recalled].
 - **Nechiporuk's method** [recalled, standard].
 - **The polynomial method.** Beals–Buhrman–Cleve–Mosca–de Wolf (J. ACM 48, 2001); Reichardt
   (SODA 2011); Ambainis–Childs–Reichardt–Špalek–Zhang (FOCS 2007; SICOMP 2010) [recalled];
-  Bogdanov–Ishai–Viola–Williamson, Corollary 1.3, as in `CIRCUIT-RUNGS.md` §5.3 [read by R4].
+  Bogdanov–Ishai–Viola–Williamson, Corollary 1.3, as in `CIRCUIT-RUNGS.md` §5.3 [read].
 - **Shrinkage and cubic bounds.** Andreev's function; Håstad (SICOMP 27, 1998); Tal (FOCS 2014):
-  L(A_n) = Ω(n³/(log² n·log log n)) [recalled; Tal's form read by FR in a search snippet]. No
+  L(A_n) = Ω(n³/(log² n·log log n)) [recalled; Tal's form read in a search snippet]. No
   explicit formula lower bound above cubic was found [recalled].
 - **Codes.** The GV-type bound for random linear codes and their cosets [recalled, standard].
 - **Circuits.** Find–Golovnev–Hirsch–Kulikov (FOCS 2016); Li–Yang (STOC 2022) [recalled].
@@ -723,7 +730,7 @@ re-read for this file, except where marked.
 
 - **Random hosts.** For A₅ C_b only Ω(N) is proved, and it is tight as a block count. The classical
   methods are capped there: positive weights at (N/MinDel)², KW covers and fooling sets at
-  2N/MinDel, rank and submodular measures at O(N), Nechiporuk at O(N) (R8), and shrinkage reduces
+  2N/MinDel, rank and submodular measures at O(N), Nechiporuk at O(N), and shrinkage reduces
   the problem to itself. Two routes are not capped by Lemma H′: the polynomial route ((TD),
   ceiling N²) and the KKN partition LP (ceiling O(N²) for every function). Both are open for this
   pair, and Proposition 2.3 shows that linear distance does not exclude them.
@@ -763,58 +770,21 @@ re-read for this file, except where marked.
 - **Above N³** for any explicit native pair: it would be a new explicit formula lower bound.
 - **(NR_ε) is not open**: it is false (§3.4).
 
-## Credits
-
-- **Theory:** FR. Proposition 4.1 and its circuit form; Proposition 4.2 with the sensitivity
-  remarks; Proposition 3.1 (re-derived; it is the barrier of Høyer–Lee–Špalek); Proposition 3.2;
-  coded parity (Proposition 2.3); Proposition 2.2 (and Proposition 2.1, re-derived; it is the
-  duality of `CIRCUIT-RUNGS.md` §5.3); restriction rigidity (Proposition 3.4) and its lesson-block
-  form; Nechiporuk on the calibrators (Proposition 3.3); the bounds on H_L; the doubled-host bound
-  (Proposition 4.3); the cubic bound through the universal lemma; the recursion for the twins; the
-  odd-cycle separator (OddRun, depth 2, the O(N log² N) formula); the calibration test; the circuit
-  remarks; the literature; and the odd-cycle computations of the working notes.
-- **Refereeing:** R8. R8 checked every claim step by step, re-ran every computation reported here
-  with independent code, and required the corrections included here:
-  - (NR_ε) false, with the withdrawal of "the calibrated route to N^{1+ε}", of "the only route
-    whose proof provably fails on every twin" and of FR's first open problem; and the remark that
-    ε → 1 was not reachable there as stated;
-  - H_ext stated for v* ∉ P1 ∪ P3 under (NC_5) at v*, or for b_{g,g′} unsatisfiable, in place of
-    "conditional on (NC_5)";
-  - O(N log N) in place of O(N log² N) as the best formula for the odd cycle, and "between N and
-    O(N log N)" for its cost;
-  - Proposition 2.1 cited as `CIRCUIT-RUNGS.md` §5.3, and Proposition 3.1 as the property-testing
-    barrier;
-  - "partition number = L_sep up to a polynomial" replaced by L_sep ≥ χ(KW);
-  - for shrinkage, the inequality as proved and "reduces the problem to itself" as a reading;
-    "Andreev is dead for C_b" as a reading;
-  - Nechiporuk on the calibrators: a sketch for H_L and a heuristic for H_ext, not [paper]
-    throughout;
-  - the calibration test: (CT1) per twin and with ω, (CT2) as a nativeness filter that excludes
-    coded projections by fiat, (CT3) in its useful form;
-  - ≈ 104c in place of ≈ 78c.
-- **R8's own arguments:** Lemma N1 and its consequence for Nechiporuk; the chain formula for the
-  odd cycle; the identification of Propositions 2.1 and 3.1 as known; the tightness of
-  Proposition 4.1 as a block count; the weighted form of Proposition 3.1 for projections; the
-  joint Nechiporuk variant as the only survivor.
-- **Background used:** KB's Lemmas H′ and H1 and the constant δ* (`CIRCUIT-RUNGS.md` §5.5,
-  refereed by R5); KH's doubled host with R6's corrections (`HOST-MAP.md`); AC's pinned splits and
-  ladder host (`CIRCUIT-RUNGS.md`, refereed by R4); the universal projection lemma and lesson
-  switching (Lean).
-
 ## Changelog
 
 - 2026-12-10: first version. The linear bound L_sep ≥ s_sat + 1 (Proposition 4.1), tight as a
   block count, and no essential port (Proposition 4.2); the caps from Lemma H′ on positive-weight
-  adversaries (the barrier of Høyer–Lee–Špalek), Karchmer–Wigderson covers and fooling sets and,
-  by R8, Nechiporuk's method, so FR's (NR_ε) is false; rank and the KKN LP; coded parity;
+  adversaries (the barrier of Høyer–Lee–Špalek), Karchmer–Wigderson covers and fooling sets and
+  Nechiporuk's method, so the statement (NR_ε) is false; rank and the KKN LP; coded parity;
   restriction rigidity and shrinkage, with its reading; the polynomial route (Proposition 2.2;
   the duality is `CIRCUIT-RUNGS.md` §5.3) and (TD); the transported bounds on H_L, on H_ext in its
   repaired form and for general curricula through the universal lemma; the upper bounds for the
-  twins; the odd cycle, with R8's O(N log N) formula; the repaired calibration test; the circuit
-  remarks; a summary of R8's checks. All of R8's corrections are included. Nothing here relies on
-  KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).
-- 2026-12-10: the odd-cycle separator and its depth-2 form are in Lean (`lean/OddRun.lean`, LO);
+  twins; the odd cycle, with the O(N log N) chain formula; the repaired calibration test; the
+  circuit remarks; a summary of the independent checks. All corrections required in refereeing
+  are included. Nothing here relies on Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found
+  false (erratum there).
+- 2026-12-10: the odd-cycle separator and its depth-2 form are in Lean (`lean/OddRun.lean`);
   §§0, 6 and the tags updated. "(TD) is strictly weaker" replaced by what is proved.
-- 2026-12-10: Propositions 4.1 and 4.2, the tightness of §2.2, R8's O(N log N) formula and the
-  lower bound N for the odd cycle in Lean (`lean/DeMorgan.lean`, `lean/OddRunFormula.lean`, LF);
+- 2026-12-10: Propositions 4.1 and 4.2, the tightness of §2.2, the O(N log N) chain formula and
+  the lower bound N for the odd cycle in Lean (`lean/DeMorgan.lean`, `lean/OddRunFormula.lean`);
   status, tags and §§2, 6 updated.

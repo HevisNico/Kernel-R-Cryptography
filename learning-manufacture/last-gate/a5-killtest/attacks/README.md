@@ -10,7 +10,7 @@ triples taken from a regular hypergraph.
 **What is tested.**
 - **Rank attack** (`rankattack.py`). The attack of Chen, Hhan, Vaikuntanathan and Wee (CHVW, TCC 2019,
   IACR ePrint 2019/1085) on a subclass of the BBKK candidate. Only CHVW's abstract was read. The index
-  pattern used here is the collaborator's reconstruction from search excerpts, not CHVW's text: a
+  pattern used here is a reconstruction from search excerpts, not CHVW's text: a
   *rectangle* is four constraints (u_i, s, w_k), i, k ∈ {1, 2}, with a shared middle variable s. For a
   planted b the 8 × 8 matrix [ρ(b_{ik})] (ρ the 4-dimensional standard representation of A₅, rank mod
   10007) factors through ρ(x_s) and has rank ≤ 4. This is the exact consequence
@@ -64,8 +64,8 @@ were compared with the logs (times excepted).
   every label: an earlier version capped m there. Their hosts are not linear (P < m). The current script
   does not reproduce them; it gives m = c·n^{3/2}. Every record of this run reports 0 refutations.
 - `spectral_cert_theta.log` and `spectral_orth.log` were produced when the folder was integrated. The
-  collaborator's run of `regime_theta` printed to the terminal only; the rerun matches the numbers in
-  the collaborator's notes (‖A‖ ≈ 14–24 against thresholds 5.3–6.7).
+  original run of `regime_theta` printed to the terminal only; the rerun matches the numbers in
+  the original notes (‖A‖ ≈ 14–24 against thresholds 5.3–6.7).
 
 | script | measures | command that produced the log |
 |---|---|---|
@@ -77,5 +77,5 @@ were compared with the logs (times excepted).
 | `e4core_lin.py` | library: `make_linear` (degree-preserving swaps until no two constraints share two vertices) | — |
 
 **Not kept.** The downloaded papers, the compiled `__pycache__`, and a copy of `a5lib.py` identical to
-`../gadget/a5lib.py`. Apart from the import path (now `../gadget/` and this folder), the collaborator's
+`../gadget/a5lib.py`. Apart from the import path (now `../gadget/` and this folder), the original
 scripts are unchanged.

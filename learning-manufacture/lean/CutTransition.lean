@@ -3,11 +3,11 @@ import LessonSwitch
 
 /-! # Cut transitions: the cut map when constraints cross the cut
 
-This file machine-checks KC's transition lemmas for the cut map `Φ_J` of `PinnedSplit.lean`
+This file machine-checks the transition lemmas for the cut map `Φ_J` of `PinnedSplit.lean`
 (Corollary 2.2(1) of `last-gate/CIRCUIT-RUNGS.md`): the normal form of `Φ_J` (T1), its change
 when one constraint crosses the cut (T2), the lived block (T3), the fusion of two cuts (T5), the
 commutation of separators with the lessons of a block (C2) and the freedom of separators on the
-neutral states (C3). KC proved them on paper and checked them numerically on tens of thousands
+neutral states (C3). On paper they are proved and checked numerically on tens of thousands
 of cases; here they are proved from the definitions of `PinnedSplit.lean`, with
 `separator_family` of `LessonSwitch.lean` for C2.
 
@@ -65,15 +65,15 @@ Main results
    states `Φ_J(y)`, indexed by `(J, y)`, are taken by some separator. `exists_separator_ne` : two
    distinct neutral cut states are told apart by some separator.
 
-Comparison with KC's statements
+Comparison with the statements on paper
 - Hypotheses on `G`: T1, T2, T3, T5 and C2 hold for every finite group (C2 uses only
   `Φ_J(U_J) ⊆ A_C` and `Φ_J(V_J) ⊆ B_C`, `cutMap_mem_arrowA`, `cutMap_mem_arrowB`). T3(b) is proved
   without `[Nontrivial G]`, and C3 without `|G| ≥ 2`: only the unsatisfiability of `b` is used.
 - T1 is proved by computing the cells of `Φ_J(z|_{∂J})`, not by reusing the identity `hS` of
-  `state_mem_arrowA_of_pinSat`, which is a local step of that proof and is not exported. As KC
-  notes, no satisfiability enters.
+  `state_mem_arrowA_of_pinSat`, which is a local step of that proof and is not exported. As noted
+  on paper, no satisfiability enters.
 - Compatibility is proved for arbitrary `J`, `J'` and arbitrary boundary values, with `J ⊆ J'` as
-  part of the equivalence; for `J' = J ∪ {j}` it is exactly KC's statement.
+  part of the equivalence; for `J' = J ∪ {j}` it is exactly the statement on paper.
 - T3(a) is stated for the family `block W J j z : Finset (Finset (Port m G))`. Two lessons
   `Var(v, z_v)` can coincide as sets (both empty when `|G| = 1`), and the family then has fewer
   members; its union is the same (`biUnion_block`), and distinct members are disjoint.
@@ -82,7 +82,7 @@ Comparison with KC's statements
 - T5 is an identity for all `J₁`, `J₂`; disjointness of `J₁`, `J₂` is used only for the
   disjointness of the pieces. T2 is the case `J₂ = {j}` of T5 on paper; here both are proved
   from T1.
-- C2 is stated for one step `J' = J ∪ {j}`, `j ∉ J`, as KC states it. The residual hypotheses of
+- C2 is stated for one step `J' = J ∪ {j}`, `j ∉ J`, as stated on paper. The residual hypotheses of
   `separator_family` are derived, not assumed: a packing union disjoint from the block is a
   packing union of the residual curriculum, and the complement of `Φ_{J'}(z|_{∂J'})` is disjoint
   from the block.
@@ -92,7 +92,7 @@ Comparison with KC's statements
   forced value; on pairs of neutral cut states no relation is shared.
 
 Not formalised
-- KC's numerical checks. Circuit size and depth: as in `PinnedSplit.lean`, a separator is an
+- The numerical checks. Circuit size and depth: as in `PinnedSplit.lean`, a separator is an
   arbitrary Boolean function.
 - C2 for several constraints at once (a fusion `J₁ ∪ J₂` in place of `J ∪ {j}`), and the
   characterisation of `Φ_{J'}(z|_{∂J'}) \ Φ_J(z|_{∂J})` for a fusion of two arbitrary cuts.

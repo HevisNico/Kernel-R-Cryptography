@@ -3,7 +3,7 @@ import Mathlib.Tactic.DeriveFintype
 
 /-! # The universal projection lemma: one curriculum for a pair of CNF projections
 
-This file formalises the project owner's paper lemma (the *universal projection lemma*), in the
+This file formalises the paper lemma (the *universal projection lemma*), in the
 model of `ArrowPair.lean` (namespace `M2`): ports form a finite type, a curriculum is a list of
 lessons (sets of ports), a packing is a sub-multiset of pairwise disjoint lessons,
 `arrowA c` is the set of packing unions and `arrowB c` the set of their complements.

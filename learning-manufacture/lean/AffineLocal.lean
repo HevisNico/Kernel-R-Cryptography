@@ -8,8 +8,8 @@ characters on `Im F_H`. Its local lemma (L) says: if `Hom(G, Z_p) = 0`, `h : G �
 non-constant and `a, b, c : G² → F_p` are arbitrary, then
 `Z(x, y, w) = h(xyw) + a(x, y) + b(x, w) + c(y, w)` is not constant on `G³` and
 `|E ω^Z| ≤ ρ_p := |N³ − 1 + ω|/N³`; and for every non-constant `h : G → F_p`,
-`|E_g ω^{h(g)}| ≤ ζ_p := |N − 1 + ω|/N` (`N = |G|`, `ω = e^{2πi/p}`). This file, by collaborator
-LA, formalises (L). It reuses `GadgetCurriculum.NoHom` and `HostMap.noHom_alternatingGroup_five`.
+`|E_g ω^{h(g)}| ≤ ζ_p := |N − 1 + ω|/N` (`N = |G|`, `ω = e^{2πi/p}`). This file
+formalises (L). It reuses `GadgetCurriculum.NoHom` and `HostMap.noHom_alternatingGroup_five`.
 
 Setting. `G` is a group and `NoHom G K` (from `GadgetCurriculum.lean`) says that every
 homomorphism `G → (K, +)` is trivial; for `K = ZMod p` this is `Hom(G, Z_p) = 0`. The bias is
@@ -40,7 +40,7 @@ Main statements
    prime `p`, through `HostMap.noHom_alternatingGroup_five`.
 
 Comparison with the paper. This is the local lemma (L) of Lemma 3.2′ in HOST-MAP §3.2′, the
-degree-1 small-bias lemma (paper, refereed by R12).
+degree-1 small-bias lemma (paper, refereed).
 - Non-constancy follows the paper: the 8-term identity is the one of `HostMap.degOne_const`
   (Lemma 3.2(a)), and `ψ = h − h(1)` is killed by `Hom(G, K) = 0` in two steps (first
   `B(x, ·) = ψ(x ·) − ψ(x) − ψ(·)`, then `ψ`). It is stated for every abelian group `K`, not only
@@ -52,7 +52,7 @@ degree-1 small-bias lemma (paper, refereed by R12).
   distinct values, and `|S|² ≤ M² − 2(1 − cos(2π/p))(M − 1) = |M − 1 + ω|²`. The conclusion is
   the paper's.
 - The selection and conditioning step (b), the factorisation of the conditional expectation,
-  Lemma 2.1 (step (a)), the estimates (c) and (d), and R12's numerical bounds on `ρ_p` for `A₅`
+  Lemma 2.1 (step (a)), the estimates (c) and (d), and the numerical bounds on `ρ_p` for `A₅`
   (`ρ_p ≤ 0.98687, …`) are not in this file.
 
 Status. Everything here is proved, from `propext`, `Classical.choice` and `Quot.sound` only.

@@ -1,4 +1,4 @@
-"""A5 target (collaborator I): group tables, hypergraphs, LawHub gadget E_A5 (G's encoding, with c_j),
+"""A5 target: group tables, hypergraphs, LawHub gadget E_A5 (the encoding with c_j),
 literal learner, exact-cover search, CSP encodings."""
 import itertools, random
 import numpy as np

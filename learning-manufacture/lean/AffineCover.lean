@@ -4,11 +4,11 @@ import Mathlib.Algebra.Order.Chebyshev
 
 /-! # Affine covers of `Im F_H`: the Fourier step, covering and compression
 
-Context. HOST-MAP §3.2′ (the refereed degree-1 small-bias result, referee R12) bounds the bias of
+Context. HOST-MAP §3.2′ (the refereed degree-1 small-bias result) bounds the bias of
 the host map `F_H = hostMap W : G^n → G^m` of `HostMap.lean` against degree-1 characters: for
 every `g : Fin m → G → F_p`, the character `χ_g(y) = ω^{∑_j g_j(y_j)}`, `ω = exp(2πi/p)`,
 satisfies `|E_μ χ_g − E_ν χ_g| ≤ η`, where `μ` is the law of `F_H(z)` for `z` uniform on `G^n`
-and `ν` is uniform on `G^m`. This file, by collaborator LB, formalises what the paper derives
+and `ν` is uniform on `G^m`. This file formalises what the paper derives
 from that bound: Lemma 3.2′(d) (every system is fooled), Corollary 3.2′(ii) (covering) and
 Corollary 3.2′(iv) (compression). The bias bound is a hypothesis throughout (`hbias` for general
 weights, `CharFooled` for `F_H`); it is never proved or postulated here.
@@ -64,7 +64,7 @@ Main statements
 
 Comparison with the paper
 - These are Lemma 3.2′(d) and Corollary 3.2′(ii) and (iv) of HOST-MAP §3.2′, the refereed
-  degree-1 small-bias result (referee R12). The bias bound itself (the small-bias lemma and the
+  degree-1 small-bias result. The bias bound itself (the small-bias lemma and the
   value of `η`) is a hypothesis here.
 - `p` is any positive integer (`NeZero p`), not necessarily prime: orthogonality
   `∑_{c ∈ (ZMod p)^t} ω^{⟨c, k⟩} = p^t [k = 0]` (`sum_stdAddChar_dot`) holds for every `p`, via
