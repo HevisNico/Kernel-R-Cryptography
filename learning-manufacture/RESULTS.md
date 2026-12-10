@@ -758,7 +758,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Expanding hosts, AC⁰[p].** Razborov–Smolensky arguments are lower bounds on the probabilistic F_p-degree. The exact designs of rung S3 do not reach it on random b: their supports are too large for the union bound. They do give the exact-degree depth-2 slice: if q ∤ |G|, no Boolean combination of t MOD_q gates over ANDs of fan-in d separates, of any size, when t·d·(q − 1) is below about εn/8 on random hosts (Theorem A of the S3 entry). For A₅ and q ∈ {2, 3, 5} this would follow from Conjecture B.
 - **Calibration.** Z₃ has a depth-2 AC⁰[3] separator and invariant (Gauss). If Hom(G, Z_p) ≠ 0, a random b has w.h.p. an AC⁰[p] invariant, one MOD_p gate. On random b the necessary condition at fixed p is Hom(G, F_p) = 0, which already implies an element of prime order ≠ p.
 
-**Proved on paper** (author AC; refereed by a second collaborator, R4, who checked every claim, re-ran AC's checks, ran independent ones, and whose corrections are included; not in Lean).
+**Proved on paper** (author AC; refereed by a second collaborator, R4, who checked every claim, re-ran AC's checks, ran independent ones, and whose corrections are included; the deterministic core is in Lean, next entry).
 - **Repairs.** Theorem 3.3(b) needs q prime: for G = Z₄ and p = 2, MOD₄ is in AC⁰[2]. AC's two-query promise reduction was correct only for q = 3; R4's (q − 1)-copy reduction MOD_q(y) = ∧_{c=1}^{q−1} ¬P(y^{×c}) replaces it. The hypothesis of Theorem 5.2 is on the pair (H, b), not on the host (an S₃ example; for abelian G it does not depend on b). The provable cases hold on some hosts, not on arbitrary ones. The calibration condition is Hom(G, F_p) = 0, not "perfection plus an element of order prime to p". No implication between the approximate statement (P_p) and Conjecture B is known in either direction.
 - **R4's own arguments.** The bound MinDel ≤ D₀ ≤ 5·MinDel and the union bound; the precise reductions of Corollary 2.2; s_sat = m − 1 and s_exp = O(1) for H_L; the explicit AC⁰[p] invariant when Hom(G, Z_p) ≠ 0; abstract examples showing that exact and approximate degree properties are independent.
 
@@ -768,10 +768,26 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **The twin test.** (E8) applies at AC⁰[p] for every p, not only p = 3. Since lower bounds for problems in P are legitimate there, the test becomes: the argument must fail for the twins contained in AC⁰[p]. The per-rung table of `last-gate/TOPDOWN.md` §5ter is amended accordingly.
 
 **Scope.**
-- **Lean.** Nothing.
+- **Lean.** The deterministic core (Theorem 2.1, Corollary 2.2 (1)–(3), Lemmas 3.1 and 3.2 with the reductions of Theorem 3.3, §1.3) is in Lean, next entry. Circuit size and depth, and the classical bounds, are not.
 - **Checks.** Theorem 2.1 by AC (360 states) and by R4 (870 SAT-based trials on Z₃, S₃, A₄ and Z₅, and full enumeration on 5 tiny instances); Lemma 3.2 by AC (32 states) and by R4 (184 states, every pin pattern, up to 3,640 ports); the Z₃ interpolant, the S₃ invariant, the promise reductions and the Braverman lift. They detect reasoning errors; they do not replace the proofs.
 - **Literature.** Recalled, or read in abstracts; R4 read the introduction of Bogdanov–Ishai–Viola–Williamson and the introduction and §2 of Fleming–Pankratov–Pitassi–Robere (FPPR). No prior work on the AC⁰[p] separation of such NP pairs was found, without a systematic search; for monotone circuits there is (FPPR, Hrubeš–Pudlák).
 - **The class.** AC⁰ and AC⁰[p] are weak and barrier-free (`last-gate/TOPDOWN.md` §5ter). Nothing here is a lower bound against a strong class, and none of this bears on P versus NP directly.
+
+## Pinned splits in Lean: Theorem 2.1, the fixed-cut projection and the ladder host (Lean, `lean/PinnedSplit.lean`)
+
+**Claim.** The deterministic core of §§1–3 of `last-gate/CIRCUIT-RUNGS.md` (previous entry) is machine-checked, for the instance curriculum C_b of any finite group with |G| ≥ 2.
+- **Theorem 2.1.** A pinned state w(J, P, x, τ) is lived iff J with the pins is satisfiable, and a complement iff J^c with the pins is. Every doubly consistent state is the state of its decoded pinned split. The paper asked for |G| ≥ 3; the Lean proof needs |G| ≥ 2, and uses |G| ≥ 3 only for the correctness of the local tests.
+- **Corollary 2.2 (1)–(3).** For a fixed cut J, y ↦ w(J, ∂J, y) is a literal projection sending U_J into A_C and V_J into B_C, so every separator of (A_C, B_C) composed with it separates (U_J, V_J). The forward map is local, and a separator of the pinned-split pair gives back a separator of (A_C, B_C).
+- **The ladder host.** b^{(a)} is unsatisfiable on H_L for a ≠ 1 (Lemma 3.1). On H_{2K}, the pinned states read MOD_{ord(a)} of the pin bits (Lemma 3.2) through a literal projection; a separator computes parity when ord(a) = 2 and MOD_q through q − 1 copies. Theorem 3.3 is stated in conditional form: if a class is closed under these projections and the parity or MOD_q lower bound holds for it (an explicit hypothesis), it has no separator.
+- **§1.3.** MinDel ≤ D₀ ≤ 5·MinDel; no weight threshold separates when 2·D₀ ≤ N; the weights of A_C and B_C are dense.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,873 declarations, standard axioms only).
+- `state_mem_arrowA_of_pinSat`, `pinSat_of_state_mem_arrowA`, `state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `isPinnedSplit_decode`, `state_decode`, `doublyConsistent_mem_iff`, `passA_of_mem_arrowA`, `passB_of_mem_arrowB`: Theorem 2.1.
+- `cutMap_literal`, `cutMap_mem_arrowA_iff`, `cutMap_mem_arrowB_iff`, `disjoint_cutU_cutV`, `isSeparator_comp_cutMap`, `forwardState_cell_iff`, `isSeparator_comp_forwardState`, `isSeparator_backSep`: Corollary 2.2 (1)–(3).
+- `ladder_not_satisfiable`, `ladderState_mem_arrowA_iff`, `ladderState_mem_arrowB_iff`, `isLiteralProjection_ladderState`, `ladder_promise`, `ladder_parity`, `mod_iff_of_promise`, `ladder_mod`, `no_separator_of_parity_bound`, `no_separator_of_mod_bound`: the ladder host.
+- `minDel_le_distFull_le`, `two_mul_distFull_le`, `not_isSeparator_threshold`, `weights_dense_arrowA`, `weights_dense_arrowB`: §1.3.
+
+**Scope.** Separators are arbitrary Boolean functions and projections are literal projections; circuit size and depth (the AC⁰ cost of the local tests, the decoding and the reductions) are not formalised, and Håstad and Razborov–Smolensky enter only as hypotheses. Not in Lean: Corollary 2.2(4), the Z₃ interpolant, D₀ = Θ(N) for random b, s_sat and s_exp of H_L, and §§4–7.
 
 ## Obstructions to (K): certificates of k-uniform cuts valid for every b stop at k ≤ 11; (K) for a fixed random b is not refuted (paper, refereed; `last-gate/CIRCUIT-RUNGS.md` §5.5)
 

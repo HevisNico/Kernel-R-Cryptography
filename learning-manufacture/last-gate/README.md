@@ -656,3 +656,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: rung S3, the deterministic core in Lean (`DegreeDesign.lean`): the design duality,
   Theorem A over every field in which |G| is invertible (expansion as a hypothesis), Proposition 3 and
   steps (i), (ii), (iv) of Proposition B. The audit checks 10,484 declarations, standard axioms only.
+- 2026-12-10: the deterministic core of `CIRCUIT-RUNGS.md` §§1–3 in Lean (`PinnedSplit.lean`):
+  Theorem 2.1 (|G| ≥ 2 suffices), the fixed-cut literal projection, the ladder host with MOD_q
+  through pins, Theorem 3.3 in conditional form, and the bounds of §1.3.

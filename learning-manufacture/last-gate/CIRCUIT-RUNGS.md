@@ -9,7 +9,10 @@ Theorem 5.2 and §7.3 hold only in the referee's repaired form, which is the for
 expanding hosts both rungs are open beyond that depth-2 slice; three precise open statements, (K),
 (P_p) and (SD_q), are isolated. The obstructions to (K) of §5.5 are [paper, refereed by referee
 R5], in R5's repaired form: certificates of k-wise uniformity valid for every b stop at k ≤ 11,
-and (K) for a fixed random b stays open. Nothing here is in Lean.** Written up on 2026-12-10. The
+and (K) for a fixed random b stays open. The deterministic core of §§1–3 is in Lean
+(`lean/PinnedSplit.lean`): Theorem 2.1, Corollary 2.2, Lemmas 3.1 and 3.2 with the reductions of
+Theorem 3.3, and the bounds of §1.3; circuit size and depth, and the classical bounds, are not.**
+Written up on 2026-12-10. The
 theory is collaborator AC's (a label, not the class AC⁰). Referee R4 checked every claim
 independently, re-ran AC's two checks, ran independent ones, and required the corrections that are
 included below. §5.5 was added the same day: collaborators KP, KN, KL, KA and KB attacked (K), and
@@ -36,7 +39,8 @@ Tags, as in `DEGREE-INVARIANTS.md`:
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
   **[read]**: R4 read the relevant text.
 - **[open]**, **[conjecture]**: not proved.
-- **[Lean]**: nothing in this file is in Lean.
+- **[Lean]**: machine-checked in `lean/PinnedSplit.lean` (standard axioms only); only the items listed
+  under "Lean" in §11 are. Everything else here is on paper.
 
 **Nothing here proves NP ⊄ P/poly, and nothing here is a lower bound against a strong class.** The
 lower bounds that are proved concern AC⁰ and AC⁰[p] on a special host, where they follow from
@@ -1380,8 +1384,26 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   a sketch).
 - **(Sep) versus (Inv)**: a class in which C_b has a small separator but no small invariant, which
   would make the fallback of §1.2 necessary.
-- **Lean**: nothing is formalised. Theorem 2.1, Lemmas 3.1 and 3.2, and MinDel ≤ D₀ ≤ 5·MinDel are
-  candidates.
+- **Lean** (`lean/PinnedSplit.lean`). Formalised:
+  - Theorem 2.1 (a)–(c) (`state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `state_decode`,
+    `doublyConsistent_mem_iff`), with |G| ≥ 2 instead of |G| ≥ 3; |G| ≥ 3 is used only for the
+    correctness of the local tests (`passA_of_mem_arrowA`, `passB_of_mem_arrowB`);
+  - Corollary 2.2 (1)–(3): the fixed-cut literal projection (`cutMap_literal`,
+    `cutMap_mem_arrowA_iff`, `cutMap_mem_arrowB_iff`, `isSeparator_comp_cutMap`), the forward map
+    with its locality and the backward separator (`isSeparator_comp_forwardState`,
+    `isSeparator_backSep`);
+  - the ladder host: Lemma 3.1 (`ladder_not_satisfiable`), Lemma 3.2 (`ladderState_mem_arrowA_iff`,
+    `ladderState_mem_arrowB_iff`, `isLiteralProjection_ladderState`), the parity and q − 1 copy
+    reductions (`ladder_parity`, `ladder_mod`), and Theorem 3.3 in conditional form, with the
+    classical bounds as explicit hypotheses (`no_separator_of_parity_bound`,
+    `no_separator_of_mod_bound`);
+  - §1.3: MinDel ≤ D₀ ≤ 5·MinDel (`minDel_le_distFull_le`), no weight threshold separates
+    (`not_isSeparator_threshold`), and the weights are dense (`weights_dense_arrowA`,
+    `weights_dense_arrowB`).
+
+  Not formalised: circuit size and depth (the AC⁰ cost of the local tests, the decoding and the
+  reductions), Håstad and Razborov–Smolensky (hypotheses only), Corollary 2.2(4), the Z₃ interpolant,
+  D₀ = Θ(N) for random b, s_sat and s_exp of H_L, and §§4–7.
 
 ## Credits
 
@@ -1466,3 +1488,6 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   reduction; KL's Lemma M and Z₃ cycles; KA's Lemmas 2 and 4; KB's Lemmas H, H′, H1 and
   δ* = 0.147726; and what is left of (K). All of R5's corrections are included. Header, tags, §0,
   §5.4, §8, §9, §10, §11 and the credits updated.
+- 2026-12-10: the deterministic core of §§1–3 in Lean (`lean/PinnedSplit.lean`): Theorem 2.1,
+  Corollary 2.2 (1)–(3), Lemmas 3.1 and 3.2 with the reductions of Theorem 3.3 in conditional form,
+  and the bounds of §1.3. Header, tags and §11 updated.
