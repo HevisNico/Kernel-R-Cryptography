@@ -13,17 +13,19 @@ subspaces) are [paper, refereed], and Theorem 3.2″ (AI_p(2) on random hosts) i
 refereed]. The robust degree-2 statements of §3.2‴ (matchings, bounded interaction degree,
 cut rank) are [paper, refereed]. So are the solvable twins of §1.11 (membership in P for S₃ and D₅
 on random hosts, modulo full F₂-rank) and, in §1.12, NP-completeness on designed hosts and the
-magnification Theorem M1; the other items of §§1.11–1.12 are tagged in place. Exact injectivity
-of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2 and
-(R-AI_p) beyond the tests of §§3.2′ and 3.2‴ are open. The elementary
+magnification Theorem M1; the other items of §§1.11–1.12 are tagged in place. The slice degree
+bound of §3.3′ (one-hot degree ≥ ⌊k_H/2⌋ + 1 for the indicator of Im F_H at every p, the density
+bound, and the reduction of AC⁰[p] to the threshold statement (THR)) is [paper, refereed]. Exact
+injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond
+degree 2, (R-AI_p) beyond the tests of §§3.2′ and 3.2‴, and (THR) are open. The elementary
 part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of
 §1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′–3.2‴ with the
 consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
 `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
 `lean/BergeLocal.lean`), and so is the layer linearisation of §1.11 for dihedral groups
-(`lean/DihedralTwin.lean`); list in §5; the rest is on paper. Nothing
-here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
-there).** Written up on 2026-12-10.
+(`lean/DihedralTwin.lean`), and so is the algebraic core of §3.3′ (`lean/SliceDegree.lean`);
+list in §5; the rest is on paper. Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which
+has been found false (erratum there).** Written up on 2026-12-10.
 Every claim was checked step by step, with independent code for every computation reported here,
 and the corrections that the refereeing required are included below; where the original and the
 refereed versions differ, the refereed version is given, and the repair is said. This file sits
@@ -115,6 +117,12 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   lemma on the uniform side and a qualitative transfer complete it. Again only Hom(G, Z_p) = 0 is
   used, so it holds for Z₃ at p = 2; a check of the claw shows that perfectness first matters
   at degree 4. Unbounded interaction degree (Applebaum's Question 4.11 for F_H) is open.
+- **The slice degree bound (§3.3′)** [paper, refereed; Lean in part]. On a cyclic subgroup K of
+  prime order q ≠ p, the twin code C = Im_{F_q} M has dual distance > k_H, so an annihilator of
+  Im F_H of degree ≤ k_H/2 vanishes on all of K^m; a propagation count puts most of K^m outside
+  Im F_H, so the indicator of Im F_H has degree > k_H/2, for A₅ at every p. A test rejecting some
+  point of K^m errs on C with probability ≥ q^{−3d}. AC⁰[p] would follow from the threshold
+  statement (THR), open beyond degree O(log n). It holds for S₃ and D₅ too.
 - **Solvable twins (§1.11)** [paper, refereed; modulo full F₂-rank; checked]. For S₃ and D₅,
   membership in Im F_H is a linear system over F₂ (the signs) followed by a twisted linear system
   over F₃ or F₅; on random hosts the first has at most one solution, so Im F_H ∈ P w.h.p. S₄ is in
@@ -1156,6 +1164,106 @@ unrelated to the Theorem A of `CIRCUIT-RUNGS.md` §5.5.
   gives |supp ν| ≥ e^{d·dist(y₀, Im F_H)/m} = e^{Ω(d)} for random y₀. This is a remark about the
   union-bound route only. It is not a theorem that R-AI_q fails, or that M has no other use.
 
+### 3.3′ The slice degree bound [paper, refereed; checked; Lean in part]
+
+This section works on a cyclic slice. Let K = ⟨t⟩ ≤ G be cyclic of prime order q ≠ p; for A₅ take
+q = 3 if p ≠ 3 and q = 5 if p = 3. Identify K^m with F_q^m. Let M be the incidence matrix and
+C = Im_{F_q} M. Since F_H(t^x) = t^{Mx}, t^C ⊆ Im F_H ∩ K^m.
+
+- **Dual distance** [paper, refereed; Lean]. If every nonempty set of at most k constraints has a
+  private variable, every nonzero λ with λᵀM = 0 has |supp λ| > k. Proof: a private variable v
+  of supp λ, lying in the constraint j only, gives (λᵀM)_v = λ_j. So C has dual distance
+  d(C^⊥) ≥ k_H + 1.
+- **Restriction** [paper, refereed; Lean for the direct implication].
+  - Over a field of characteristic p ≠ q containing a primitive q-th root of unity, a function of
+    one-hot degree ≤ d on K^m is a combination of characters χ_α with |supp α| ≤ d.
+  - If d(C^⊥) > 2d, these characters stay distinct on C, hence linearly independent there. So a
+    function of degree ≤ d that vanishes on C vanishes on K^m.
+  - The threshold is exact. If λ ∈ C^⊥ ∖ 0 has weight ≤ 2d, split its support into A and B of size
+    ≤ d. Then χ_{λ_A} − χ_{−λ_B} has degree ≤ d, vanishes on C and is nonzero on K^m.
+  - The direct implication is the proof of Rao's bound for orthogonal arrays: a code of dual
+    distance d^⊥ is an orthogonal array of strength d^⊥ − 1 (Delsarte).
+- **Theorem (slice degree bound)** [paper, refereed; Lean given the two host properties]. Assume
+  2d ≤ k_H. Then every Q of one-hot degree ≤ d over F_p that vanishes on Im F_H vanishes on K^m,
+  and, by simultaneous conjugation, on (gKg⁻¹)^m for every g. If some point of K^m lies outside
+  Im F_H, the indicator of Im F_H has one-hot degree > d. For A₅ this holds w.h.p. at every p, by
+  the count below, so deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 ≥ n/7200 over every F_p.
+- **The count** [paper, refereed; checked; Lean given R].
+  - If every variable is reached by propagation from a set R, the latin property encodes each point
+    of Im F_H ∩ K^m by z|_R and the values on the propagating constraints. So
+    |Im F_H ∩ K^m| ≤ |G|^{|R|} q^{n−|R|}.
+  - A set R of about 0.11n variables exists w.h.p. Mark each variable with probability 0.1. In a
+    tree-like ball, the probability that a variable is reached after r rounds follows
+    x₀ = 0.1, x_{r+1} = 1 − 0.9(1 − x_r²)³. At radius 35 the root stays unmarked and unreached
+    with probability 0.9(1 − x₃₄²)⁴ = 2.19955·10⁻⁵ < 2.2·10⁻⁵; radius 36 gives 1.4·10⁻¹³ and a
+    comfortable margin. Berge cycles of length ≤ 70 number O(1) in expectation, so o(n) balls are
+    not trees; the truncated local process bounds the global one; and one good realisation
+    suffices. Unmarked unreached variables are added to R.
+  - This recursion is density evolution on the erasure channel for the (4,3)-regular ensemble. The
+    critical marking density is ρ* = 0.095775, so ρ = 0.1 is 4% above it.
+  - With |R| = 0.11n, |Im F_H ∩ K^m|/q^m ≤ e^{−0.0367n} for q = 3 and e^{−0.2631n} for q = 5. The
+    count needs |R| < 0.1222n for q = 3 and |R| < 0.2159n for q = 5, and it fails for q = 2
+    (exponent +0.143).
+- **Non-abelian slices** [paper, refereed]. The same holds for every subgroup L ≤ G with p ∤ |L|.
+  For deg f ≤ k_H, Lemma 2.1 for L gives |L|^{m−n} Σ_{z∈L^n} f(F_H z) = Σ_{y∈L^m} f(y). The form
+  Σ_y f·g is non-degenerate on functions of degree ≤ d on L^m: split F_p^L = F_p·1 ⊥ W, which
+  needs |L| ≠ 0 in F_p. So an annihilator of degree ≤ k_H/2 is orthogonal to every function of
+  degree ≤ k_H/2, and it vanishes on L^m.
+  - For A₅: L = Z₃ or Z₅ at p = 2, D₅ at p = 3, A₄ at p = 5.
+  - L = A₅ at p ≥ 7 gives AI_p(⌊k_H/2⌋), which is Theorem 3.3(b) with a shorter proof and a better
+    degree (Theorem 3.3(a), the measure M(d), is not recovered this way).
+- **Randomised corollary** [paper, refereed].
+  - A distribution over polynomials of degree ≤ k_H/2 that never errs on C accepts all of K^m
+    almost surely. Only vanishing on C is used.
+  - So every test T with T ≡ 1 on C that rejects a point of K^m has one-sided probabilistic degree
+    > k_H/2. Likewise no AND, of any width, of MOD_p ∘ AND_{≤k_H/2} gates that accepts Im F_H
+    rejects a point of K^m.
+  - In Razborov–Smolensky, the approximant of an OR errs only where the OR is 1, and that of an AND
+    only where the AND is 0. So such a T has an AND gate that is 0, or an OR gate that is 1, at a
+    point of C.
+- **Density** [paper, refereed; Lean]. Let α(P) = Pr_{U(C)}[P ≠ 0] and β(P) = Pr_{U(K^m)}[P ≠ 0].
+  If 2d ≤ k_H and β(P) > 0, then α(P) ≥ q^{−3d}.
+  - P ∘ M is nonzero, by restriction injectivity, and has degree ≤ 3d.
+  - A nonzero function of one-hot degree ≤ D is nonzero on a fraction ≥ q^{−D} of inputs.
+  - The constant 3 aside, the bound is optimal under β > 0 alone: P = Π_{i∈T} [y_i = 0] with
+    |T| = d has α = β = q^{−d}, because C is k_H-wise uniform.
+  - Exhaustive search over the 2²⁵ degree-1 polynomials on four hosts finds min α = 8/27 or 1/3
+    when β > 0. The hypothesis 2d < d(C^⊥) is needed: at d(C^⊥) = 4, d = 2, there are six
+    independent annihilators of C with α = 0, and their β is at most 4/9.
+- **The threshold statement (THR) and AC⁰[p]** [paper, refereed; (THR) open].
+  - (THR): for every a there is B_a such that every P of one-hot degree ≤ (log n)^a with
+    β(P) ≥ 1/2 has α(P) ≥ n^{−B_a}. The hypothesis β ≥ 1/2 can be weakened to β ≥ 1 − n^{−b}.
+  - (THR) implies that Im F_H ∉ AC⁰[p], for A₅ and every p. Restricting a circuit to K-valued
+    inputs is a projection. Razborov–Smolensky with pointwise error n^{−b} gives degree
+    (log n)^{h+1}; then E α(Q) ≤ n^{−b} and E(1 − β(Q)) ≤ n^{−b} + e^{−Ω(n)}, and Markov fixes Q
+    with α ≤ 4n^{−b} and β ≥ 1/2. The type of the last gate plays no role.
+  - (THR) is known up to degree O(log n) (density bound), robustly at degree 1 (Lemma 3.2′,
+    Hom(Z_q, Z_p) = 0), at degree 2 on matchings and bounded interaction degree (§3.2‴), and with
+    zero error up to degree k_H/2 (the theorem). Beyond degree O(log n) it is open. The gap
+    between the density bound and (THR) is an exponential decay q^{−3D} against a required
+    2^{−O(D^{1/a})}, that is, an exponent (log n)^a against log n.
+- **The twin test.** The theorem holds for S₃, D₅ and A₄ at every p (count exponents −0.290 and
+  −0.110 for S₃ with q = 3 and q = 2; −0.460 and −0.054 for D₅ with q = 5 and q = 2), and their
+  membership is in P (§1.11). It uses only a subgroup of order prime to p and the count:
+  perfectness, Hom(G, Z_p) = 0 and non-solvability play no role. Exact degree alone is weak: OR_n
+  has linear degree and is in AC⁰. For Z₃ at p = 3 the mechanism is absent: the enveloping
+  statement fails at degree 1, although deg_{F₃}(1_C) ≥ n/3.
+- **Checks** [checked].
+  - Restriction injectivity coincides with d(C^⊥) > 2d on every sampled case, by exact rank.
+    - Abelian slices: (q, p) ∈ {(3, 2), (3, 5), (5, 3), (5, 2)}, d ≤ 3, n ∈ {9, 12}.
+    - Non-abelian slices: S₃/F₅, V₄/F₃, V₄/F₅, D₅/F₃, A₄/F₅.
+    - Controls with p | |L|: non-injective at degree 1 when Hom(L, Z_p) ≠ 0.
+  - The recursion is computed to 60 digits.
+  - The marking process is simulated at n = 3·10³, 3·10⁴ and 3·10⁵. At ρ = 0.1 no variable stays
+    unreached, below 0.096 the process stops, and the sets found have about 0.097n variables.
+  - On 260 simple hosts at n = 9, rank_{F₃} M = 8 on 257 of them. Among the 201 hosts of full
+    F₂-rank, 146 have Im F_H ∩ K^m = t^C exactly. The others have 2 to 18 extra words, each with 6
+    preimages generating A₅, in pairs ±y (conjugation by an involution of N(K)). The hosts with an
+    F₂-kernel have thousands, from the sign twist of §1.11.
+  - "Each column separates" (w ∈ C ⟺ w ∈ S ∧ w + c ∈ S) holds on every host with 0, 2, 4 or 8
+    extra words and fails on some with 6, 12 or 18. For the two words ±y it is automatic. At large
+    n it would give an exact reduction of 1_C to 1_S, which is not proved.
+
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
@@ -1163,7 +1271,13 @@ unrelated to the Theorem A of `CIRCUIT-RUNGS.md` §5.5.
   1 robustly (Lemma 3.2′); degree ≥ 3 is open (the sketch in §3.2″; the check of the claw in
   §3.2‴: perfectness enters at d ≥ 4). It is the analogue of
   Conjecture B of `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety),
-  with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
+  with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}). §3.3′ proves a
+  weaker form at every p: an annihilator of degree ≤ k_H/2 vanishes on L^m for every subgroup L
+  with p ∤ |L| (at p = 2, the conjugates of Z₃ and Z₅), and the indicator of Im F_H has degree
+  > k_H/2.
+- **(THR)** (§3.3′): low-degree tests that reject half of a cyclic slice K^m reject a fraction
+  n^{−O(1)} of the twin code C. It implies Im F_H ∉ AC⁰[p] for A₅ at every p; it holds up to
+  degree O(log n) and with zero error up to degree k_H/2.
 - **(R-AI_p) for A₅, every p, p ≥ 7 included**: needed for AC⁰[p] non-invertibility through Lemma
   3.1. It is a one-sided "local PRG fools low-degree polynomials" statement at linear stretch. It is
   cleaner than (P_p) of `CIRCUIT-RUNGS.md` §6.5 (an explicit pair of distributions instead of all
@@ -1513,7 +1627,8 @@ the repository.
 
 **Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
 `lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`,
-`lean/MatchingLocal.lean`, `lean/BergeLocal.lean` and `lean/DihedralTwin.lean`; the theorem names
+`lean/MatchingLocal.lean`, `lean/BergeLocal.lean`, `lean/DihedralTwin.lean` and
+`lean/SliceDegree.lean`; the theorem names
 and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
@@ -1527,6 +1642,12 @@ and the audit are in their entries in `RESULTS.md`).
   `mem_range_iff`, `mem_range_iff_mulVec`, `sign_unique`, `mem_range_iff_of_ker`,
   `ker_incidence_iff`, the instances `mem_range_iff_S3`, `mem_range_iff_D5`, the other encoding
   `idxMirror_hostMap`, and a check by `decide` on D₃.
+- In Lean (§3.3′, `lean/SliceDegree.lean`), with the private-variable and propagation hypotheses
+  as assumptions: the dual distance `lt_card_supp_of_orthogonal` (over any semiring:
+  `eq_zero_of_vecMul_eq_zero`); restriction injectivity `eq_zero_of_mem_juntaDeg`; the transfer
+  `hostMap_comp_hom`; the slice bound `eq_zero_on_slice`, `ne_indicator_range`; the count
+  `ncard_slice_range_le`, `ne_indicator_range_of_card`; the density bound
+  `card_pow_le_ncard_comp_mulVec`.
 - In Lean (§3.2′): the local lemma (L), `local_nonconst`, with the bounds `zeta_bound` and
   `rho_bound` and their A₅ instances (`lean/AffineLocal.lean`); the closeness
   count `card_closeNbhd_le`, the selection `exists_select_ceil` and `conditioning`
@@ -1649,6 +1770,8 @@ or abstracts), except where marked.
   (Lemma 3.2‴R) from U(G^m) to F_H(U); and the covering bound of Corollary 3.2′(ii) for S₃ over F₂
   and A₄ over F₃.
 - **(R-AI_p)** for A₅ and every p, and its pinned version with a threshold > 1/2 (§§3.4–3.5).
+- **(THR)** beyond degree O(log n) (§3.3′), and whether "each column separates" holds at large n,
+  which would reduce 1_C exactly to 1_{Im F_H}.
 - **AC⁰[2] non-invertibility of the Z₃ twin** (§3.4).
 - **Back to 3-uniform hosts** (§4.6): whether H_ext-type curricula, with their degree-2 seam, can be
   brought back to 3-uniform 4-regular hosts without losing k-uniformity; the obstructions of
@@ -1713,3 +1836,9 @@ or abstracts), except where marked.
   updated.
 - 2026-12-10: the layer linearisation of §1.11 in Lean (`lean/DihedralTwin.lean`), for
   DihedralGroup k and every host; §1.11 tag, status and §5 updated.
+- 2026-12-10: §3.3′, the slice degree bound (refereed): dual distance of the twin code C from
+  private variables, restriction injectivity with its exact threshold, the propagation count
+  (a set of 0.11n variables, by density evolution), so deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 for A₅ at
+  every p; non-abelian slices, which reprove Theorem 3.3(b) with a better degree; the randomised
+  corollary; the density bound α ≥ q^{−3d}; the reduction of AC⁰[p] to (THR). Its algebraic core
+  in Lean (`lean/SliceDegree.lean`). Status, §0, §3.4, §5 and §8 updated.

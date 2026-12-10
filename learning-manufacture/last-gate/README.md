@@ -793,3 +793,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the layer linearisation of `HOST-MAP.md` §1.11 in Lean (`lean/DihedralTwin.lean`):
   over DihedralGroup k and every host, membership in Im F_H is a sign system over F₂ followed by
   a twisted system over ZMod k, with no branching when ker_{F₂} M = 0.
+- 2026-12-10: the slice degree bound (`HOST-MAP.md` §3.3′; refereed; Lean,
+  `lean/SliceDegree.lean`): on a cyclic slice K^m of order prime to p, an annihilator of Im F_H of
+  degree ≤ k_H/2 vanishes on all of K^m, so deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 for A₅ at every p; the
+  density bound α ≥ q^{−3d}, and AC⁰[p] reduced to the threshold statement (THR), open beyond
+  degree O(log n).

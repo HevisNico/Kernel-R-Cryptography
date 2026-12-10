@@ -1269,7 +1269,16 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Scope.** Not in Lean, except the direction ⇒ (`np_not_in_ppoly_image`). Nothing here proves a lower bound: M1 relocates the difficulty into a weak bound for hosts of growing arity, and the known techniques localise below its threshold.
 
-## The slice degree bound in Lean: dual distance from private variables, vanishing on a cyclic slice, and the q^{−3d} density bound (Lean, `lean/SliceDegree.lean`)
+## The slice degree bound: one-hot degree > k_H/2 for Im F_H at every p, the q^{−3d} density bound, and AC⁰[p] reduced to a threshold statement (paper, refereed: `last-gate/HOST-MAP.md` §3.3′; checked; Lean, `lean/SliceDegree.lean`)
+
+**Claim.** Let K ≤ G be cyclic of prime order q ≠ p (for A₅, q = 3 if p ≠ 3 and q = 5 if p = 3), C = Im_{F_q} M the twin code (M the incidence matrix), α(P) = Pr_{U(C)}[P ≠ 0] and β(P) = Pr_{U(K^m)}[P ≠ 0].
+- **Slice degree bound.** C has dual distance > k_H, so over F_p a function of one-hot degree ≤ k_H/2 that vanishes on C vanishes on K^m (the threshold 2d < d(C^⊥) is exact; this is the proof of Rao's bound for orthogonal arrays). An annihilator of Im F_H of degree ≤ k_H/2 therefore vanishes on (gKg⁻¹)^m for every g. For A₅ a propagation set of 0.11n variables exists w.h.p. (density evolution for the (4,3)-regular ensemble, critical marking density 0.0958), so |Im F_H ∩ K^m|/q^m ≤ e^{−0.0367n} (q = 3) or e^{−0.2631n} (q = 5), and deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 at every p.
+- **Non-abelian slices.** The same holds on L^m for every subgroup L with p ∤ |L|; L = G with p ∤ |G| reproves Theorem 3.3(b) of HOST-MAP with a better degree.
+- **Randomised corollary and density.** A distribution over polynomials of degree ≤ k_H/2 that never errs on C accepts all of K^m. If 2d ≤ k_H and β(P) > 0, then α(P) ≥ q^{−3d}, optimal up to the constant 3.
+- **(THR)** [open]: every P of degree ≤ (log n)^a with β(P) ≥ 1/2 has α(P) ≥ n^{−B_a}. (THR) implies Im F_H ∉ AC⁰[p] for A₅ at every p (Razborov–Smolensky with pointwise error, then Markov; the last gate plays no role). It holds up to degree O(log n) by the density bound.
+- **Twin test.** The theorem holds for S₃, D₅ and A₄, whose membership is in P: it uses a subgroup of order prime to p and the count, not non-solvability.
+
+**Checks.** Restriction injectivity against d(C^⊥) > 2d by exact rank (abelian and non-abelian slices, controls with p | |L|); the recursion to 60 digits; the marking process at n = 3·10³ to 3·10⁵ (sets of about 0.097n); the extra words of Im F_H ∩ K^m on 260 hosts at n = 9; the degree-1 polynomials exhaustively (min α = 8/27 or 1/3 when β > 0).
 
 **Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,284 declarations, standard axioms only). `lean/SliceDegree.lean`, for every group G, every host with injective scopes and every k such that each nonempty set of at most k constraints has a private variable; M is the incidence matrix, C = Im M ≤ (ZMod q)^m, and ι : ZMod q → G is a homomorphism:
 - Dual distance (any semiring): `eq_zero_of_vecMul_eq_zero`, `eq_zero_of_vecMul_incidence`, and `lt_card_supp_of_orthogonal` (every nonzero a orthogonal to C has |supp a| > k). At a private variable v of supp λ, (λM)_v = λ_j exactly, so no hypothesis on zero divisors is needed.
@@ -1279,9 +1288,7 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 - The count: `ncard_slice_range_le` (if every variable is reached by propagation from R, at most |G|^{|R|} q^{n−|R|} slice points lie in Im F_H) and `ne_indicator_range_of_card` (for injective ι, |G|^{|R|} q^{n−|R|} < q^m gives one-hot degree > d).
 - Density: `card_pow_le_ncard_mul` (over every field and finite alphabet X, a nonzero f of one-hot degree ≤ D has |X|^n ≤ |{f ≠ 0}| · |X|^D), `comp_mulVec_mem_juntaDeg` (P ∘ M has degree ≤ 3d) and `card_pow_le_ncard_comp_mulVec` (under the hypotheses of the slice bound, a nonzero P of degree ≤ d has P ∘ M ≠ 0 on a fraction ≥ q^{−3d} of (ZMod q)^n).
 
-**Use.** Random hosts have k_H ≥ n/3600 w.h.p. (HOST-MAP §2.2). For A₅ with q = 3 (p ≠ 3) or q = 5 (p = 3), a propagation set R of size about 0.11n makes |G|^{|R|} q^{n−|R|} < q^m, and the theorems above then give deg(1_{Im F_H}) ≥ ⌊k_H/2⌋ + 1 over F_p for every p. The existence of such an R on random hosts is a paper statement that is not yet in the docs.
-
-**Scope.** The private-variable and propagation hypotheses are assumptions; their verification on random hosts is not formalised.
+**Scope.** In Lean the private-variable and propagation hypotheses are assumptions; k_H ≥ n/3600 w.h.p. (HOST-MAP §2.2) and the propagation set are on paper. The exactness of the threshold, the non-abelian slices and the reduction to (THR) are on paper.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
