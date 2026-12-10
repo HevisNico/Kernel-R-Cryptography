@@ -12,8 +12,10 @@ of the H_ext rung and the analogy with the ladder host H_L are the referee's own
 subspaces) are [paper, refereed by R12], and Theorem 3.2″ (AI_p(2) on random hosts) is [paper,
 refereed by KD]. Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at
 p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p) beyond the tests of §3.2′ are open. The elementary
-part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so is the image bridge of
-§1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
+part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of
+§1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′ and 3.2″ with the
+consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
+`lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`); list in §5; the rest is on paper. Nothing
 here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
 there).** Written up on 2026-12-10. The theory is collaborator KH's, except §§1.10, 3.2′ and
 3.2″, which the project owner proposed.
@@ -41,8 +43,8 @@ Tags, as in `CIRCUIT-RUNGS.md`:
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
   **[read]**: R6 read the relevant text.
 - **[open]**: not proved.
-- **[Lean]**, **[Lean in part]**: machine-checked in `lean/HostMap.lean` or `lean/ImageBridge.lean`
-  (entries in `RESULTS.md`).
+- **[Lean]**, **[Lean in part]**: machine-checked in the Lean files listed in §5 (entries in
+  `RESULTS.md`).
   Only the items listed under "Lean" in §5 are; everything else here is on paper.
 
 **Nothing here proves NP ⊄ P/poly, and nothing here bears on P versus NP directly.** The lower bound
@@ -512,7 +514,7 @@ function is such a polynomial.
   prediction in every case (2 hosts each; n = 15, and n = 12 for A₅): Z₃ over F₂: 0, over F₃: 6;
   S₃ over F₂: 5, over F₃ and F₅: 0; A₄ over F₂: 0, over F₃: 6; A₅ over F₂, F₃, F₅ and F₇: 0.
 
-### 3.2′ Degree 1, robustly: small bias, unions of affine subspaces [paper, refereed by R12]
+### 3.2′ Degree 1, robustly: small bias, affine subspaces [paper, refereed by R12; Lean in part]
 
 Classical in substance (see the first remark after the proof). The project owner proposed this
 rung. Referee R12 checked every step and ran independent code; the marks [checked by R12] below
@@ -596,8 +598,14 @@ constraints have a private variable. Put D_Δ := 1 + 3(Δ − 1)(2Δ − 1) (64 
   pivots and rank are both Θ(n)) [open; cf. Applebaum's Question 4.11]; AC⁰[p] (Lemma 3.1 needs
   R-AI_p for polynomials of polylogarithmic degree); inversion (the test of Theorem 2.3 does not
   have low affine complexity); P/poly.
+- **[Lean in part]** (§5). (L) with the bounds ζ_p and ρ_p (`lean/AffineLocal.lean`); the
+  closeness count, the selection of ⌈r/D_Δ⌉ pairwise non-close constraints and the conditioning
+  facts of (b) (`lean/AffineSelect.lean`); (d), (ii) and (iv) in the form η Σ_{λ≠0}|ĝ(λ)| ≤
+  p^{r/2}η, from the bias bound of (c) taken as a hypothesis (`lean/AffineCover.lean`). Not in
+  Lean: (a), the factorisation of the conditional expectation, hence (b) and (c) themselves; R12's
+  constants for A₅; (i), (iii), (v) and the evaluation (p − 1)p^{s−1}η.
 
-### 3.2″ Degree 2, exactly: AI_p(2) [paper, refereed by KD]
+### 3.2″ Degree 2, exactly: AI_p(2) [paper, refereed by KD; Lean in part]
 
 The project owner's proof. Collaborator KD refereed it independently (KD had reached the same
 component argument), listed the competing configurations exhaustively, and gave the constants and
@@ -669,6 +677,12 @@ non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
   first real obstacle is |P_j| = 0, first at d = 4 (a claw: j and three outputs through its three
   variables), where that operator has a kernel. The method plausibly reaches d = O(log n), limited
   by cycles of length O(d); o(n) would need a global argument.
+- **[Lean in part]** (`lean/DegreeTwoLocal.lean`, §5). The local lemmas: ker D₂ = ker D₃ =
+  constants under Hom(G, K) = 0, for every abelian group K; the anchored form of a function of two
+  variables, which exists and is unique; D₃⊗D₃ and D₂⊗D₂ are injective on anchored functions; the
+  stuck 4-set carries a degree-2 annihilator that is not of degree ≤ 1, for every non-trivial G and
+  K ≠ 0, A₅ over every F_p included. Not in Lean: the host-level argument (components of Q∘F_H,
+  the competitors, E, step (3)), random hosts and KD's computations.
 
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
@@ -1053,8 +1067,9 @@ The scripts and logs are in the working notes, not in the repository.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
-**Lean** (`lean/HostMap.lean` and `lean/ImageBridge.lean`; the theorem names and the audit are in
-their entries in `RESULTS.md`).
+**Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
+`lean/AffineSelect.lean`, `lean/AffineCover.lean` and `lean/DegreeTwoLocal.lean`; the theorem
+names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -1063,11 +1078,20 @@ their entries in `RESULTS.md`).
   and (b) with the equivalence for m > n and the A₅ case (§3.2).
 - In Lean (`lean/ImageBridge.lean`): the image bridge of §1.10, with `hasExactCover_congr`,
   `nativeFn_imgSubst`, `circuit_transfer`, the slice sizes and `spine_image_a5`.
+- In Lean (§3.2′): the local lemma (L), `local_nonconst`, with the bounds `zeta_bound` and
+  `rho_bound` and their A₅ instances (`lean/AffineLocal.lean`, collaborator LA); the closeness
+  count `card_closeNbhd_le`, the selection `exists_select_ceil` and `conditioning`
+  (`lean/AffineSelect.lean`, LC); (d) `abs_mass_system_sub_le`, the covering bounds
+  `one_le_mul_of_host_cover` and `abs_mass_host_iUnion_sub_le`, and compression
+  `abs_host_comp_sub_le`, with the bias bound as a hypothesis (`lean/AffineCover.lean`, LB).
+- In Lean (§3.2″, `lean/DegreeTwoLocal.lean`, LD): `const_of_D2`, `const_of_D3`,
+  `existsUnique_decomp` (the anchored form), `D3D3_injective`, `D2D2_injective` and the stuck
+  4-set `exists_stuck_annihilator`, `stuck_alternatingGroup_five_zmod`.
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
   P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
   (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
-  gluing lemma and Theorem 3.3, §§3.2′ and 3.2″, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0
-  to p | |G^{ab}|.
+  gluing lemma and Theorem 3.3, the parts of §§3.2′ and 3.2″ listed there, §4 (H_ext), and the
+  step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -1203,7 +1227,9 @@ or abstracts), except where marked.
   configuration.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
-  the Lean is collaborator LI's.
+  the Lean is collaborator LI's. The Lean of §§3.2′ and 3.2″ is by collaborators LA
+  (`lean/AffineLocal.lean`), LC (`lean/AffineSelect.lean`), LB (`lean/AffineCover.lean`) and LD
+  (`lean/DegreeTwoLocal.lean`).
 
 ## Changelog
 
@@ -1232,3 +1258,8 @@ or abstracts), except where marked.
 - 2026-12-10: §3.2″, AI_p(2) exactly (Theorem 3.2″): if Hom(G, F_p) = 0, no non-zero function of
   degree ≤ 2 vanishes on Im F_H, w.h.p. on random hosts; a stuck 4-set must be excluded. The
   project owner's proof, refereed by KD; §0, status, §3.4, §5, §8 and credits updated.
+- 2026-12-10: the Lean of §§3.2′ and 3.2″: the local lemma (L) and the bounds ζ_p, ρ_p
+  (`lean/AffineLocal.lean`), selection and conditioning (`lean/AffineSelect.lean`), the
+  consequences of the bias bound, (d), (ii) and (iv) (`lean/AffineCover.lean`), and the local
+  lemmas of AI_p(2) with the stuck 4-set (`lean/DegreeTwoLocal.lean`); status, tags, §§3.2′, 3.2″,
+  §5 and credits updated.

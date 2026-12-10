@@ -757,3 +757,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   KD): if Hom(G, F_p) = 0, no non-zero function of degree ≤ 2 vanishes on Im F_H, w.h.p. on random
   hosts (A₅ at every p); a stuck set of 4 constraints must be excluded. Zero-error only, and it
   holds for Z₃ at p = 2 too.
+- 2026-12-10: the Lean of `HOST-MAP.md` §§3.2′ and 3.2″: the local lemma (L) and the bounds
+  ζ_p, ρ_p (`AffineLocal.lean`, author LA), selection and conditioning (`AffineSelect.lean`, LC),
+  the consequences of the bias bound, taken as a hypothesis: systems fooled, covering, compression
+  (`AffineCover.lean`, LB), and the local lemmas of AI_p(2) with the stuck 4-set
+  (`DegreeTwoLocal.lean`, LD). The bias bound and the host-level argument stay on paper.

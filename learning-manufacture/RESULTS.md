@@ -1141,6 +1141,34 @@ The project owner's construction, formalised by collaborator LI on top of `lean/
 
 **Scope.** The circuits are constrained on one-hot inputs only (a promise problem); a one-hot check costs O(|G|²m) gates, not formalised. The lower bounds are hypotheses (definitions of propositions, never postulated) and are open; `ImageMissingLowerBound` implies ¬ InPpoly ExactCoverLang, so the known barriers apply. The bridge transports lower bounds against any circuit class closed under substitution of constants and variables to the native function at the same size; no such lower bound for membership in Im F_H against a strong class is known.
 
+## Degree 1 robustly and degree 2 exactly for F_H: the local lemmas, selection, and the consequences of the bias bound (paper, refereed: `last-gate/HOST-MAP.md` §§3.2′, 3.2″; Lean, `lean/AffineLocal.lean`, `lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`)
+
+Lemma 3.2′ and its corollary (small bias of F_H(U) against one-hot F_p-characters when Hom(G, Z_p) = 0; proposed by the project owner, refereed by R12) and Theorem 3.2″ (AI_p(2): no non-zero degree-2 annihilator of Im F_H; the project owner's proof, refereed by KD) are on paper. Four collaborators formalised their local, combinatorial and deductive steps.
+
+**Claim.**
+- **The local lemma (L)** (collaborator LA). If Hom(G, K) = 0, then h(xyw) + a(x, y) + b(x, w) + c(y, w) is constant only when h is. For a non-constant F_p-valued Z on M points, |Σ ω^Z| ≤ |M − 1 + ω| (M − 2 at p = 2). Hence the bounds ζ_p = |N − 1 + ω|/N and ρ_p = |N³ − 1 + ω|/N³, both < 1, with the instances for A₅ (N = 60) at every prime p.
+- **Selection and conditioning** (collaborator LC). On a host of maximum degree Δ every constraint is close to at most 3(Δ − 1)(2Δ − 1) others (no simplicity needed). Every set S of constraints contains a pairwise non-close C with ⌈|S|/D_Δ⌉ ≤ |C|, where D_4 = 64. On a simple host, a constraint outside C meets at most one member of C, in at most two variables.
+- **The consequences of the bias bound** (collaborator LB). Assume every one-hot character is η-fooled by F_H. Then:
+  - every one-hot affine system is η-fooled (Lemma 3.2′(d));
+  - q systems contained in Im F_H and covering it satisfy 1 ≤ q(|G|^n/|G|^m + η); q systems disjoint from Im F_H and covering its complement satisfy 1 − |G|^n/|G|^m ≤ qη;
+  - unions of q systems are (2^q − 1)η-fooled (Corollary 3.2′(ii));
+  - |E g(L(F_H z)) − E g(L(y))| ≤ η p^{r/2} for |g| ≤ 1 and r affine forms (Corollary 3.2′(iv)).
+- **The local lemmas of AI_p(2)** (collaborator LD).
+  - Under Hom(G, K) = 0, for every abelian group K: ker D₂ = ker D₃ = constants.
+  - The anchored form of a function of two variables exists and is unique.
+  - D₃⊗D₃ and D₂⊗D₂ are injective on anchored functions.
+  - The stuck 4-set carries a non-zero degree-2 annihilator for every non-trivial G and K ≠ 0; under Hom(G, K) = 0 it is not of degree ≤ 1. This holds for A₅ over every F_p.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,880 declarations, standard axioms only).
+- `lean/AffineLocal.lean`: `local_const`, `local_nonconst`, `norm_sum_le`, `norm_sum_le_two`, `norm_natCast_sub_one_add_lt`, `zeta_bound`, `rho_bound`, `zeta_bound_avg`, `rho_bound_avg`, `card_alternatingGroup_five`, `zeta_bound_alternatingGroup_five`, `rho_bound_alternatingGroup_five`.
+- `lean/AffineSelect.lean`: `exists_independent_subset`, `card_closeNbhd_le`, `exists_select`, `exists_select_ceil`, `dDelta_four`, `meet_unique`, `disjoint_vars`, `card_inter_vars_le_two`, `card_inter_biUnion_le_two`, `conditioning`, `maxDeg_card`.
+- `lean/AffineCover.lean`: `indicator_system`, `abs_mass_system_sub_le`, `one_sub_le_mul_of_cover`, `mass_iUnion_le_of_null`, `abs_mass_iUnion_sub_le`, `system_inter_system`, `one_le_mul_of_host_cover`, `le_card_of_host_cover`, `one_sub_le_mul_of_host_cover_compl`, `abs_mass_host_iUnion_sub_le`, `fourier_inversion`, `sum_norm_fourier_sq`, `norm_E_comp_sub_le_sqrt`, `abs_host_comp_sub_le`. Non-vacuity: `charFooled_two`, `exists_host_cover`.
+- `lean/DegreeTwoLocal.lean`: `D3D3_eq`, `const_of_D2`, `const_of_D3`, `existsUnique_decomp`, `sep_of_D3D3`, `D3D3_eq_zero_iff`, `anchored_eq_zero_of_D3D3`, `D3D3_injective`, `sep_of_D2D2`, `anchored_eq_zero_of_D2D2`, `D2D2_injective`, `simple_stuckHost`, `stuck_identity`, `stuckPoly_hostMap`, `stuckPoly_ne_zero`, `stuckPoly_not_degOne`, `exists_stuck_annihilator`, `alternatingGroup_five_noHom`, `stuck_alternatingGroup_five_zmod`.
+
+**Scope.**
+- **What stays on paper.** The bias bound itself is a hypothesis in `AffineCover` (`CharFooled`), never postulated. Proving it would need Lemma 2.1 (step (a)) and the factorisation of the conditional expectation in step (b); these are not formalised, and neither are R12's constants for A₅ (ρ₂ ≤ 0.98687, …). For AI_p(2), the host-level argument is on paper: the components of Q∘F_H, the competing configurations, the exceptional set E and the residue step. Random hosts and the numerical checks are on paper as well.
+- **What the results say.** All of this uses only Hom(G, F_p) = 0, so it holds for Z₃ at p = 2 as well: it does not distinguish A₅ from an abelian group. It gives zero-error and small-bias statements at degrees 1 and 2. It says nothing on AC⁰[p], which would need R-AI_p at polylogarithmic degree, nor on P/poly.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
