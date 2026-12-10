@@ -1,0 +1,954 @@
+# The host map F_H: collisions, stopping sets, inversion in AC⁰ and AC⁰[p], the doubled host
+
+**Status: the Z₃-twist (F_H is never injective when 3 divides |G|), the characterisations of
+host-independent and abelian twists, the stopping-set bounds on collisions, the propagation
+inverter, the AC⁰ rung for inverting F_H (Lemma 2.1, Theorem 2.3; folklore in substance), the
+reduction of the AC⁰[p] rung to a robust low-degree statement and its exact parts (Lemmas 3.1 and
+3.2, the gluing lemma, Theorem 3.3; classical in substance), the doubled host H_ext with its claims
+(i)–(v), Proposition 4.1 (abstract) and Corollary 4.2 in its repaired form are [paper, refereed by
+a second collaborator]. Position freedom, the failure of (INJ_gen), full F₂-rank, the Z₅ instance
+of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Exact
+injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} and (R-AI_p)
+are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`; list in
+§5); the rest is on paper. Nothing here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has
+been found false (erratum there).** Written up on 2026-12-10. The theory is collaborator KH's.
+Referee R6 checked every claim step by step, ran independent code for every computation reported
+here, and required the corrections that are included below; where KH and R6 differ, R6's version
+is given, and the repair is said. This file sits next to the rung AC⁰ / AC⁰[p] of
+`CIRCUIT-RUNGS.md`. It is about inverting the explicit map whose image is the set of satisfiable
+right-hand sides of the A₅ host (`TOPDOWN.md` §4 and §5 Q), not about separating (A_C, B_C) for a
+random b; its §4 connects the two through a doubled host. Statement numbers (Lemma 2.1, Theorem
+2.3, Lemmas 3.1 and 3.2, Theorem 3.3, Proposition 4.1, Corollary 4.2) follow KH's working notes, so
+that they match R6's review.
+
+Tags, as in `CIRCUIT-RUNGS.md`:
+- **[paper, refereed]**: proved on paper by KH and checked step by step by R6. Where R6 repaired a
+  statement, the repaired form is the one given and the repair is said. R6's own arguments are
+  marked R6, as R4's and R5's are in `CIRCUIT-RUNGS.md`; no further referee checked them.
+- **[paper, refereed by R6]**: a sketch of KH whose proof R6 completed (only Theorem 2.1 for mixed
+  arities, §4.3).
+- **folklore in substance**, **classical in substance**: correct, and the argument is known; the
+  sources are in §6.
+- **[heuristic]**: a count or a reading, not a proof.
+- **[checked]**: an exact or sampled computation with R6's code, independent of KH's. KH's own
+  computations agree where both exist, and are not reported separately. The scripts and logs are
+  in the working notes, not in the repository. Summary in §5.
+- **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
+  **[read]**: R6 read the relevant text.
+- **[open]**: not proved.
+- **[Lean]**, **[Lean in part]**: machine-checked in `lean/HostMap.lean` (entry in `RESULTS.md`).
+  Only the items listed under "Lean" in §5 are; everything else here is on paper.
+
+**Nothing here proves NP ⊄ P/poly, and nothing here bears on P versus NP directly.** The lower bound
+that is proved (§2) is against AC⁰; it is folklore in substance and uses nothing specific to A₅. At
+AC⁰[p] only exact, zero-error degree statements are proved (§3).
+
+## 0. Results in brief
+
+Fix a finite group G and a 3-uniform Δ-regular host H with n variables and m = Δn/3 constraints.
+The host map is F_H : G^n → G^m, F_H(z)_j = z_{W(j,1)} z_{W(j,2)} z_{W(j,3)}; its image is the set
+of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
+
+- **F_H is never injective when 3 | |G|** (the Z₃-twist). For t of order 3 and z ∈ C_G(t)^n, z·t has
+  the same image as z. This holds on every host and for every Δ, so the earlier working hypothesis
+  "F_H is probably injective when m ≥ n" is false. The host-independent twists are exactly these.
+  Abelian twists inside a subgroup F_p^r exist iff ker_{F_p} M ≠ 0 (M the incidence matrix); over F₂
+  there is none w.h.p. (R6). [paper, refereed; checked]
+- **Position freedom** (R6). A variable that occurs only at position 1 (or only at position 3) of
+  its constraints can take any value in a collision. Random hosts have about 2n·3^{−Δ} such
+  variables, so collisions with an element of order 5 at a prescribed variable exist there, and F_H
+  is not injective even on the inputs two of whose coordinates generate A₅. [paper, refereed; R6;
+  checked]
+- **Other collisions** [heuristic]. A₄-quotient twists (exponentially many for Δ ≤ 8), metabelian
+  kernel twists in S₃ and D₅ (only at Δ = 4), and generic collisions in a symmetric ansatz. The
+  ansatz gives only a lower bound on the annealed exponent, and it misses every structured family.
+- **Stopping sets.** The support of a collision is a stopping set of the host. Under expansion
+  none has size ≤ 2εn/Δ, and a direct first moment shows that w.h.p. every collision differs in at
+  least (δ_stop − o(1))n coordinates, with δ_stop = 0.4924 at Δ = 4. Unit propagation recovers z
+  from z_S iff V ∖ S contains no non-empty stopping set; this inverts F_H in time
+  60^{(1−δ_stop+η)n}·poly(n). [paper, refereed; checked]
+- **The AC⁰ rung for inversion (Theorem 2.3)** [paper, refereed; folklore in substance]. For every
+  G: if every set of at most k constraints has a private variable, F_H(U) is k-wise uniform, and no
+  depth-h AC⁰ circuit of size exp(k^{Ω(1/h)}) finds a preimage with probability above
+  |G|^{n−m} + 2ε. Random hosts have k ≥ n/3600. No injectivity and no cut are used, and the
+  statement holds for Z₃.
+- **The AC⁰[p] rung for inversion** [paper, refereed for the reductions and exact parts; the rung
+  is open]. It reduces to a one-sided robust low-degree statement (R-AI_p) on (F_H(U), U(G^m))
+  (Lemma 3.1). Exact parts: a non-trivial degree-1 annihilator of Im F_H over F_p exists iff
+  p | |G^{ab}|, so none for A₅ (Lemma 3.2); for a prime q ∤ |G| there is none of degree
+  ≤ c·s_exp/(2(c + 3)), about εn/8 on random hosts (Theorem 3.3: the proof of Theorem A of
+  `DEGREE-INVARIANTS.md` gives a global measure M(d)). Classical in substance. Open: A₅ at
+  p ∈ {2, 3, 5} beyond degree 1, and (R-AI_p) for every p.
+- **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
+  Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
+  with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
+  arities (R6 completed the proof). The cut is Θ(n)-uniform on both sides, so Theorem 5.2 there
+  gives AC⁰ separator bounds, which are vacuous unless b_{g,g′} is unsatisfiable. For G = Z₅ they
+  are unconditional and non-vacuous (R6). For A₅, (NC_5) fails at the position-free variables and
+  is [open] elsewhere, with low confidence; Corollary 4.2 holds in R6's repaired form.
+- **Reading.** The doubled-host AC⁰ rung is **not** the rung of `CIRCUIT-RUNGS.md` §10: H_ext is the
+  template of the ladder host H_L with expanders in place of paths, and the bound holds for Z₅ too.
+  What it shows is that Θ(n)-uniform cuts exist on some expanding host families that are not
+  3-uniform. The obstructions of `CIRCUIT-RUNGS.md` §5.5 (see its erratum) concern 3-uniform hosts
+  whose variables, boundary included, have degree ≥ 3. (K) of `CIRCUIT-RUNGS.md` §5.4 is untouched.
+
+## 1. Setting, injectivity and stopping sets
+
+### 1.1 Setting
+
+- **Hosts.** H has n variables and m = Δn/3 constraints j = (W(j,1), W(j,2), W(j,3)), each with
+  three distinct variables; every variable lies in exactly Δ constraints. H is *simple* if no two
+  constraints have the same variable set. Random hosts are drawn from the configuration model
+  conditioned on simplicity, which costs a constant factor [recalled, standard]. Default Δ = 4, so
+  m = 4n/3. These are the hosts of the instance curriculum C_b (`CIRCUIT-RUNGS.md` §1.1) and of the
+  A₅ host of `TOPDOWN.md` §4, where the map below is the block-local PRG candidate of BBKK.
+- **The host map.** F_H : G^n → G^m, F_H(z)_j := z_{W(j,1)} z_{W(j,2)} z_{W(j,3)}. It is the map φ
+  of `TOPDOWN.md` §5 Q, and Im F_H is the set of b for which the system of C_b is satisfiable. F_H
+  is *latin*: with the other two coordinates fixed, z_v ↦ F_H(z)_j is a bijection for every v ∈ j.
+- **Circuits** read y ∈ G^m in one-hot form and output z in one-hot form (wires w_{v,g}). To
+  *invert* F_H on y ∈ Im F_H is to output any preimage.
+- **M** is the m × n incidence matrix (M_{j,v} = 1 iff v ∈ j), over the field at hand. |G| is the
+  order of G (60 for A₅); q denotes a prime, as in `DEGREE-INVARIANTS.md`.
+- **Collisions.** A collision is a pair z ≠ z′ with F_H(z) = F_H(z′). Its support is
+  D(z, z′) := {v : z_v ≠ z′_v}.
+- **Stopping sets and private variables.** D ⊆ V is a *stopping set* if no constraint meets D in
+  exactly one variable. A variable is *private* to a set I of constraints if it lies in exactly
+  one constraint of I, and I is *stuck* if it has no private variable. k_H is the largest k such
+  that every set of at most k constraints has a private variable, and k_H(v*) the largest k such
+  that every such set has a private variable other than v*.
+- **Positions.** P1 is the set of variables that occur only at position 1 of their constraints, and
+  P3 the set of those that occur only at position 3.
+- **Bit sets.** U_{v,g} := {y : ∃z, F_H(z) = y, z_v = g}.
+
+### 1.2 The Z₃-twist: F_H is never injective when 3 | |G| [paper, refereed; checked; Lean]
+
+**Proposition (Z₃-twist).** Let t ∈ G have order 3, z ∈ C_G(t)^n and z′ := z·t (z′_v = z_v t for
+every v). Then F_H(z′)_j = z_a t z_b t z_c t = z_a z_b z_c t³ = F_H(z)_j for every j = (a, b, c).
+
+- So **F_H has collisions on every host and for every Δ as soon as 3 | |G|** (Cauchy), in
+  particular for A₅. The earlier working hypothesis of the project, "F_H is probably injective when
+  m ≥ n", is false, and no choice of Δ repairs it: the twist does not depend on the host.
+- Over Z₃ every row of M sums to 3 ≡ 0, so the all-ones vector lies in ker_{F₃} M and the Z₃ twin is
+  never injective. The Z₃-twist is this constant kernel, lifted through the subgroups of order 3.
+- For A₅, C(t) = ⟨t⟩. The 10 subgroups of order 3 meet pairwise in {e}, so the fraction of inputs
+  with a sibling is at least (10·3^n − 9)/60^n (R6's count; KH wrote 10·20^{−n}). This is
+  exponentially small, and random sampling does not see the twist. §1.4 enlarges the family.
+- [checked] 30 of 30 twists are collisions, for each Δ ∈ {4, 5, 7, 9} and n ∈ {12, 30, 90}.
+
+### 1.3 Host-independent and abelian twists [paper, refereed; checked; Lean in part]
+
+**Host-independent twists.** Let K ≤ G and σ : K → K with σ(x)σ(y)σ(w) = xyw for all x, y, w ∈ K.
+Then σ(x) = x·s with s := σ(e) ∈ Z(K) and s³ = e; conversely, every such map works.
+- *Proof* (as re-derived by R6). y = w = e gives σ(x) = x·s^{−2}. x = y = w = e gives s³ = e, so
+  σ(x) = x·s. x = w = e gives s·y·s² = y, so s ∈ Z(K). ∎
+- The statement is about uniform coordinatewise maps z ↦ (σ(z_v))_v on K^n, which preserve F_H on
+  every host, and in that sense it is exact: the host-independent twists are the Z₃-twists by
+  central elements. Z(A₅) = 1, so for A₅ they live in abelian subgroups K = ⟨t⟩.
+- [checked] Exhaustive search over all maps σ: Z₃ has 3 twists, S₃ and Z₄ only the identity, and Z₉
+  has 3 (searched by s); all are of the form x·s.
+
+**Abelian twists.** Let K ≤ G be elementary abelian, K ≅ F_p^r, and z, z′ ∈ K^n. Then
+F_H(z) = F_H(z′) iff M(z′ − z) = 0 over F_p, coordinatewise in F_p^r. So collisions inside K^n exist
+iff ker_{F_p} M ≠ 0, an exact equivalence. For A₅ the relevant subgroups are Z₂ and V₄ (p = 2), Z₃
+(p = 3, where the constants always lie in the kernel, §1.2) and Z₅ (p = 5).
+- [checked] On R6's hosts (Δ = 4 and 5; n = 30, 60, 150, 300; 3 hosts each) the kernel dimensions
+  over (F₂, F₃, F₅) are (0, 1, 0) on every host.
+- **Over F₂: full rank w.h.p. for Δ ≥ 4** [paper, refereed; R6; modulo the recalled random-host
+  expansion of `DEGREE-INVARIANTS.md` §1.4]. A kernel vector over F₂ is a stopping set that meets
+  every constraint in 0 or 2 variables, so its support has size δn with δ ≤ 2/3. Counting as in
+  §1.7, its first-moment exponent is
+
+    s_even(δ) = (Δ/3)·[h(3δ/2) + (3δ/2) log 3] − (Δ − 1)·h(δ),
+
+  with h the binary entropy in nats. It is negative on (0, 2/3] for Δ ≥ 4 [checked, numerically].
+  Small supports are excluded by the small-support lemma of §1.7. So w.h.p. there is no twist inside
+  a subgroup Z₂ or V₄.
+- **Over F₅** [heuristic]. The corresponding exponent is negative only within the symmetric ansatz
+  of §1.6 (−0.54 at Δ = 4). Full rank holds on every host sampled.
+
+### 1.4 Position freedom [paper, refereed; R6; checked; Lean in part]
+
+**Observation** (R6). Write a collision as z′_v = z_v t_v. For j = (a, b, c),
+F_H(z′)_j = F_H(z)_j iff t_a z′_b z′_c = z_b z_c, which does not involve z_a. So if v ∈ P1, z_v can
+be replaced by any value h, with z′_v := h t_v, and the collision survives. Symmetrically, the left
+form z′_v = s_v z_v frees the variables of P3.
+
+**Consequence.** Take the Z₃-twist with z ∈ ⟨t⟩^{V∖P1}, z_{v*} = g of order 5 for some v* ∈ P1, and
+z′ = z·t. This is a collision with z_{v*} = g and z′_{v*} = g·t. For v* ∈ P3, use z′ = t·z.
+- A finer analysis of Z₃-type twists (one t, each variable twisted on the left or on the right)
+  shows that the variables allowed to leave C(t) are exactly those of P1 ∪ P3: a variable at
+  position 2 always sits between two factors t.
+- In random hosts the order inside a scope is uniform, so Pr[v ∈ P1] ≈ 3^{−Δ} and
+  |P1 ∪ P3| ≈ 2n·3^{−Δ}: linear in n, and non-empty w.h.p. once n ≫ 3^Δ.
+- [checked] (Δ, n) = (4, 300), (5, 1200), (7, 9000), (9, 60000): |P1 ∪ P3| = 7, 9, 11, 8 (expected
+  7.4, 9.9, 8.2, 6.1). Every tested v* ∈ P1 ∪ P3 (3 + 3 per host) gives a verified collision with
+  z_{v*} of order 5, sometimes with z′_{v*} of order 5 too. On control variables (at position 2, or
+  at two distinct positions) a value of order 5 breaks the twist.
+- KH's small-n experiments (n ≤ 90 at Δ = 7) could not see this, since 2n/3⁷ < 0.1 there.
+
+**Effects.**
+- **(NC_5) fails at every v* ∈ P1 ∪ P3** ((NC_5) is stated in §4.5): there b_{g,g′} is satisfiable
+  for every g′ ∈ g·{elements of order 3}. At v* ∈ P1 the satisfiability of b_{g,g′} depends on
+  g^{−1}g′ only, and at v* ∈ P3 on g′g^{−1} only.
+- **(INJ_gen) fails w.h.p.** Let D_gen be the set of inputs two of whose coordinates generate A₅,
+  and (INJ_gen, Δ) the hypothesis that F_H is injective on D_gen. Take v₁ ∈ P1, z_{v₁} = a of order
+  5 with ⟨a, t⟩ = A₅, one coordinate equal to t and the others in ⟨t⟩, and z′ = z·t. Then
+  z, z′ ∈ D_gen, z ≠ z′ and F_H(z) = F_H(z′). So (INJ_gen, Δ) is false w.h.p. for every fixed Δ as
+  n → ∞. [checked at (Δ, n) = (4, 300) and (7, 9000)]
+- So the choice of a pin g of order 5, which KH made to avoid the known collision families, does not
+  avoid them.
+- **Repair for (NC_5) and (INJ_gen)-type statements.** Orient the host so that P1 ∪ P3 = ∅ (every
+  variable occurs at position 2, or at two distinct positions), or exclude P1 ∪ P3 explicitly.
+  Whether other exceptional variables exist is [open]. The orientation does not touch the Z₃-twist
+  inside ⟨t⟩^n, so F_H stays non-injective.
+- The variants (V2) and (V3) of §1.9 are not affected: they kill the Z₃-twist itself (R6).
+
+### 1.5 Further structured families [heuristic; partly checked]
+
+- **A₄-quotient twists** [heuristic, supported]. Let φ : A₄ → Z₃ be the abelianisation. Take
+  z ∈ A₄^n and t_v ∈ φ^{−1}(1), and put z′_v := z_v t_v. The Z₃-part of each constraint holds
+  automatically (3·1 = 0). The V₄-part is an affine system of 2m equations over F₂ in the 2n
+  coordinates of the V₄-corrections (V₄ is abelian and normal, and conjugation acts F₂-linearly).
+  The expected number of pairs (z, t) is about 12^n·4^{n−m} = exp(n(log 48 − (Δ/3) log 4)): +0.64n
+  at Δ = 7, +0.17n at Δ = 8, −0.29n at Δ = 9. This is the right annealed count, and for Δ ≥ 7 the
+  joint system is overdetermined, so no quenched/annealed trap is visible.
+  - [checked] E_z[#t] against the prediction 4^{n−m}: 2.1e-2 and 1.5e-2 (1.56e-2) at Δ = 4, n = 9;
+    4.5e-3 and 3.8e-3 (3.9e-3) at n = 12; 9.5e-4 and 1.2e-3 (9.8e-4) at n = 15; 2.25e-4 twice
+    (2.44e-4) at Δ = 5, n = 9. Δ = 7 and 8 cannot be tested at these sizes.
+- **Quotient twists** need a subgroup with a quotient Z₃. Among the subgroups of A₅ (1, Z₂, Z₃, V₄,
+  Z₅, S₃, D₅, A₄, A₅) only Z₃ and A₄ have one. This is correct for quotient twists, but the list of
+  families is incomplete (R6):
+- **Metabelian kernel twists** [heuristic; R6]. In K = Z_p ⋊ Z₂ (S₃ for p = 3, D₅ for p = 5) take
+  z ∈ K^n and z′_v := z_v c^{d_v}, with c of order p and d ∈ F_p^n. The condition is M_ε d = 0 over
+  F_p, where M_ε is a signed incidence matrix whose signs depend only on the Z₂-pattern ε of z; the
+  Z_p-parts of z are free. D₅ contains elements of order 5, so this family matters for (NC_5).
+  R6's symmetric-ansatz exponent for the existence of a bad pair (ε, d ≠ 0) is
+  log 2 + max_{δ ≥ δ_stop} [f_sym(δ; p) − log p]: for D₅, +0.157 (Δ = 4), −0.380 (5), −0.916 (6),
+  −1.453 (7); for S₃, +0.327 (4), −0.039 (5), −0.78 (7). So the family is heuristically present
+  only at Δ = 4, absent for Δ ≥ 5, and does not threaten (NC_5) at Δ ≥ 7.
+- **Partial twists** (supported on a proper stopping set, with boundary variables that conjugate t
+  to t^{−1}: S₃-structures) exist as local patterns; their number was not computed [open].
+
+### 1.6 Generic collisions: the symmetric ansatz [heuristic; checked]
+
+The annealed count of collision pairs at distance δn, assuming that the labels (z_v, z′_v) on the
+support are uniform off-diagonal pairs, is exp(n·f(δ) + o(n)) with
+
+  f(δ) = log|G| + (Δ/3)·max_π [H(π) + π₂ log 3 + (π₂ + π₃) log(|G| − 1) + π₃ log(|G| − 2)]
+         − (Δ − 1)·[h(δ) + δ log(|G| − 1)],
+
+where π = (π₀, π₂, π₃) is the profile of constraints that meet the support in 0, 2 or 3 variables,
+with 2π₂ + 3π₃ = 3δ.
+- R6 re-derived f from the configuration model (a constraint of type 2 holds with probability
+  1/(|G| − 1), one of type 3 with probability (|G| − 2)/(|G| − 1)²). It matches KH's formula.
+- [checked] |G| = 60, maxima on [δ_stop, 1]: 2.7296 at Δ = 4 (at δ = 59/60, the birthday value
+  (2 − Δ/3) log 60), 1.4355 (Δ = 5), 0.1263 (6), −1.2070 (7), −2.5527 (8), −3.9058 (9).
+- **What it says.** The ansatz gives only a lower bound on the annealed exponent, so f < 0 proves
+  nothing. Within it, collisions are predicted for Δ ≤ 5 (about 60^{2n/3} pairs at Δ = 4, so a
+  fraction ≲ 60^{−n/3} of inputs with a sibling), Δ = 6 is borderline, and Δ ≥ 7 gives a negative
+  exponent. The ansatz misses every structured family of §§1.2–1.5, and §1.4 shows that those reach
+  elements of order 5.
+- For δ < δ_stop the annealed f is positive but s(δ) < 0 (§1.7): that region is carried by rare
+  hosts, and it is empty w.h.p.
+
+### 1.7 Stopping sets [paper, refereed; checked]
+
+- **Collision supports are stopping sets.** If F_H(z) = F_H(z′), a constraint that meets D(z, z′) in
+  exactly one variable is violated (latin). So every constraint meets D in 0, 2 or 3 variables.
+- **Small-support lemma.** Let Δ ≥ 3, and suppose that every set I of at most εn constraints has
+  |vars(I)| ≥ (2 − δ)|I| with δ < 1/3. Then no non-empty stopping set, hence no collision support,
+  has size ≤ 2εn/Δ, for every group.
+  - *Proof.* Let D be a non-empty stopping set, I the set of constraints that meet it, and I₂, I₃
+    those that meet it in 2 and 3 variables. Then Δ|D| = 2|I₂| + 3|I₃|, so |I| ≤ Δ|D|/2 ≤ εn, and
+    |vars(I)| ≤ |D| + |I₂|. Expansion gives |D| ≥ (1 − δ)|I₂| + (2 − δ)|I₃|, while
+    |D| = (2|I₂| + 3|I₃|)/Δ with 2/Δ < 1 − δ and 3/Δ < 2 − δ: impossible. ∎
+- **First moment, by a direct count** (R6 re-derived it; no recalled enumerator is needed). In the
+  configuration model the Δ|D| half-edges of a fixed D land on a uniform subset of the Δn slots, and
+  the number of slot sets that meet every constraint in 0, 2 or 3 slots is
+  Σ m!/(m₀! m₂! m₃!)·3^{m₂}. So E[#stopping sets of size δn] = C(n, δn)·Σ/C(Δn, Δδn), which is
+  exp(n·s(δ) + o(n)) with
+
+    s(δ) = (Δ/3)·max_π [H(π₀, π₂, π₃) + π₂ log 3] − (Δ − 1)·h(δ),  2π₂ + 3π₃ = 3δ.
+
+- [checked] s < 0 on all of (0, δ_stop), with supremum 0 approached only at the endpoints;
+  δ_stop = 0.4924 (Δ = 4), 0.6059 (5), 0.6706 (6), 0.7127 (7), 0.7427 (8), 0.7653 (9). KH's values
+  agree to 1e-4.
+- **Consequence.** W.h.p. every non-empty stopping set has size ≥ (δ_stop − o(1))n, so **every
+  collision differs in at least (δ_stop − o(1))n coordinates**, for every group. This uses the
+  random-host expansion of `DEGREE-INVARIANTS.md` §1.4 [recalled] for small δ, and the
+  conditioning on simplicity.
+- **Minimum stopping sets, not collision supports** [checked]. KH's computed "minimum collision
+  supports" are minimum stopping sets: lower bounds on the size of collision supports. R6, with an
+  independent CP-SAT model on independent hosts (Δ = 4, 3 hosts per size, all solved to
+  optimality):
+  - minimum stopping set at n = 24, 30, 45, 60: 14–15, 16–19, 25–26, 31–34;
+  - minimum stuck set (k_H + 1): 4–7, 4–9, 6–10, 7–12;
+  - the minimum stuck set relative to v* (k_H(v*) + 1) can be smaller: 8 against 10 at n = 45 and
+    at n = 60.
+
+  These agree with KH's computations.
+
+### 1.8 Propagation, and an exponential inverter [paper, refereed]
+
+- **Propagation and stopping sets.** Unit propagation (a constraint with exactly one unknown
+  variable determines it) recovers z from (F_H(z), z_S) iff V ∖ S contains no non-empty stopping
+  set. Its fixpoint leaves unknown exactly the largest stopping set inside V ∖ S: a stopping set is
+  never entered, since the first of its variables to be fixed would need a constraint that meets it
+  once.
+- So any proof of injectivity, for any variant, must handle collision supports of linear size
+  (≥ δ_stop·n), where latin propagation says nothing: it must be global and group-specific (for
+  Z_p, linear algebra).
+- **The inverter.** Guess z on a set S with |S| ≥ (1 − δ_stop + η)n and propagate. W.h.p. over the
+  host this inverts F_H on every y ∈ Im F_H in time 60^{(1−δ_stop+η)n}·poly(n): about 60^{0.51n} at
+  Δ = 4 and 60^{0.29n} at Δ = 7. Hardness of inversion, if any, is exponential with a reduced
+  constant, as for Goldreich-type functions [recalled].
+- The predicate z_a z_b z_c is 2-wise independent (its output is independent of any two of its
+  inputs), so attacks through the correlation of the output with one input (Bogdanov–Qiao type
+  [recalled]) do not apply directly.
+
+### 1.9 Exact injectivity: what survives
+
+- **Why it matters.** The universal projection lemma (`README.md` §4, `lean/UniversalPair.lean`)
+  needs two disjoint sets with polynomial-time CNF verifiers. For the bit pairs
+  {y : ∃z, F(z) = y, z_v = g} and {y : ∃z, F(z) = y, z_v ≠ g}, disjointness is exact injectivity of
+  F. With collisions the two sets meet, the curriculum has an exact cover, and no separator
+  exists. "Almost injective" gives only a promise pair, whose sides are not NP sets.
+- **(V1), a generic domain**, is excluded: (INJ_gen) is false w.h.p. (§1.4).
+- **(V2), mixed arities** (KH's candidate): add binary products z_a z_b on a perfect matching, or
+  use arities 3 and 4. A constant twist then needs t² = t³ = e, so t = e, and the A₄-quotient twist
+  would need 2 ≡ 3 ≡ 0 mod 3. A birthday count asks for at least 2n + ω(1) outputs in total
+  [heuristic].
+- **(V3), keyed products** (KH's candidate): z_a c_j z_b d_j z_c with fixed constants that generate
+  A₅. The map is still latin, and central twists are impossible since Z(A₅) = 1.
+- (V2) and (V3) kill the Z₃-twist itself, so position freedom does not apply to them (R6). **Their
+  injectivity is [open].** Exact injectivity is a coNP-type hypothesis about a fixed explicit map,
+  and it is not proved for any variant. Appending a few outputs does not help (about 60^{2n/3}
+  generic pairs remain at Δ = 4 in the ansatz), and a larger Δ alone does not remove the Z₃-twist.
+
+## 2. The AC⁰ rung for inverting F_H [paper, refereed; folklore in substance]
+
+### 2.1 k-wise uniformity for every group
+
+**Lemma 2.1** [paper, refereed; checked]. Let T be a set of constraints such that every non-empty
+I ⊆ T contains a constraint with a variable private to I. Then for every finite group G and every
+y_T ∈ G^T, #{z ∈ G^n : F_T(z) = y_T} = |G|^{n − |T|}. Hence, if every set of at most k constraints
+has a private variable (k ≤ k_H), F_H(U(G^n)) is k-wise uniform on G^m.
+- *Proof.* Remove a constraint j with a private variable v and sum over the other coordinates:
+  z_v ↦ F_H(z)_j is a bijection (latin). The hypothesis passes to subsets. Induct on |T|. ∎
+- This is peeling, the closure lemma of BGMT and KMOW ((PEEL) of `CIRCUIT-RUNGS.md` §5.5, with
+  K = ∅), applied to the image of F_H. No cut is involved, so the obstructions of
+  `CIRCUIT-RUNGS.md` §5.5 (see its erratum) do not arise.
+- **Pinned version.** The same proof with z_{v*} fixed: if every non-empty I ⊆ T has a private
+  variable other than v*, the law of F_T(z), with z_{v*} fixed and the other coordinates uniform, is
+  uniform on G^T.
+- [checked] Exact distributions: every peelable T is exactly uniform (S₃ at n = 6: 382 of 382; A₄ at
+  n = 5: 76 of 76; Z₃ at n = 8: 1,399 of 1,399), and so is every T in the pinned version (378, 74
+  and 1,295 sets). Non-peelable sets are sometimes uniform, as expected.
+
+### 2.2 Random hosts [paper, refereed]
+
+- A stuck set I of t constraints has |vars(I)| ≤ 1.5t. In the configuration model its 3t slots land
+  in a fixed set of v variables with probability ≤ (v/n)^{3t}, so, for Δ = 4,
+
+    E[#{I : |I| = t, I stuck}] ≤ C(m, t)·C(n, ⌊1.5t⌋)·(1.5t/n)^{3t} ≤ [29.84·(t/n)^{1/2}]^t,
+
+  where 29.84 = (4e/3)·e^{1.5}·1.5^{1.5} (recomputed by R6).
+- t = 1 and t = 2 are excluded by simplicity. For 3 ≤ t ≤ n/3600 the base is < 1/2 (0.497 at
+  t = n/3600), and splitting at t₀ = 4 log₂ n gives a total of O((log n)^{3/2} n^{−3/2}).
+  Conditioning on simplicity costs a constant factor [recalled, standard].
+- So **w.h.p. k_H ≥ n/3600** (any fixed Δ, with another constant). The same count with
+  |vars(I)| ≤ (3t + 1)/2 gives **k_H(v*) ≥ n/3600 for all v* simultaneously**: the count over I
+  already covers every v*, and the term t = 3 is O(1/n) (R6).
+- The constant 1/3600 is very lossy: the exact values at n ≤ 60 (§1.7) are k_H = 3 to 11.
+
+### 2.3 Theorem 2.3: AC⁰ circuits do not invert F_H [paper, refereed; folklore in substance]
+
+**Theorem 2.3.** Let G be a finite group and H a simple host with k_H ≥ k. Let C be a depth-h,
+size-S AC⁰ circuit with one-hot input y ∈ G^m and one-hot output wires w_{v,g}, and let T be the
+test below, with w = C(y). Put p := Pr_z[T(F_H(z)) = 1], the probability that C outputs a
+well-formed preimage. Then
+
+  p ≤ |G|^{n−m} + 2ε  whenever  k ≥ (log(S′/ε))^{a(h+3)},
+
+with S′ := 2S + |G|³m + |G|²n + poly(n + m) and a an absolute constant (Braverman, with Tal's
+bound).
+
+*Proof.*
+- **The test.** T(y) := WF(w) ∧ ∧_j [F_j(w) = y_j], with
+  WF(w) := ∧_v (∨_g w_{v,g} ∧ ∧_{g<g′} ¬(w_{v,g} ∧ w_{v,g′})) and, for j = (a, b, c),
+  [F_j(w) = y_j] := ∨_{(g₁,g₂,g₃)} (w_{a,g₁} ∧ w_{b,g₂} ∧ w_{c,g₃} ∧ [y_j = g₁g₂g₃]).
+  WF uses the negated outputs ¬w_{v,g}. With negations only at the inputs these come from the De
+  Morgan dual of C, so the size of C counts twice (R6). After merging gates of the same type, T has
+  depth ≤ h + 3 and size ≤ S′.
+- T(y) = 1 implies y ∈ Im F_H, so E_{U(G^m)} T ≤ |Im F_H|/|G|^m ≤ |G|^{n−m}.
+- E_{F_H(U)} T = p.
+- F_H(U) is k-wise uniform on G^m (Lemma 2.1). By the transfer of Braverman–Tal to the alphabet G
+  (`CIRCUIT-RUNGS.md` §5.1, which adds depth 2 and polynomial size),
+  |E_{F_H(U)} T − E_U T| ≤ 2ε. ∎
+
+**Corollary** [paper, refereed]. On random 4-regular hosts, for every G (m = 4n/3, and k = n/3600
+w.h.p.), every depth-h AC⁰ inverter of size S that succeeds with probability ≥ |G|^{−n/3} + 2ε has
+2S ≥ ε·exp((n/3600)^{1/(a(h+3))}) − poly(n). For A₅, |G|^{−n/3} = 60^{−n/3}.
+- With Harsha–Srinivasan's form of the bound, k = (log S)^{O(h)}·log(1/ε) [recalled; arXiv
+  1604.08121, abstract], the error can be taken exp(−n/(log S′)^{O(h)}).
+- It needs m > n (Δ ≥ 4); Δ = 3 gives nothing.
+- No injectivity is used: inverting means finding any preimage. No cut is used either.
+
+### 2.4 Folklore in substance [read by R6]
+
+R6 read Proposition 4.10 and §4.2.1 of Applebaum's survey of random local functions (ECCC
+TR15-027), in the text extracted by KH. A local function whose outputs have k-unique-neighbour
+expansion is k-wise independent, hence fools AC⁰ by Braverman, and "for d ≥ 3 and m = O(n) a random
+hypergraph has k-unique expansion with k = Ω(n)". With the trivial direction "a PRG is hard to
+invert" [recalled], this is Theorem 2.3. KH's additions, which are stated as such: the statement for
+latin predicates over an arbitrary finite group G (the survey treats Boolean predicates), the
+explicit test T, and the alphabet lift of `CIRCUIT-RUNGS.md` §5.1.
+
+### 2.5 Calibration [paper; from Lemma 3.2(b) and §1.3]
+
+- **Z₃ at AC⁰.** Theorem 2.3 holds for Z₃, as it must: no abelian twin lies in AC⁰
+  (`CIRCUIT-RUNGS.md` §7.4).
+- **Z₃ at AC⁰[3].** Non-invertibility must fail there, and it does. Lemma 3.2(b) gives a degree-1
+  annihilator of Im F_H over F₃: one MOD₃ gate, equal to 1 on Im F_H and to 1 with probability 1/3
+  on uniform y. Since ker_{F₃} M = F₃·1 on every host sampled (§1.3), a fixed F₃-linear map recovers
+  the preimage with z_{v₀} = 0, and each output bit [z_v = g] is one MOD₃ gate on the one-hot
+  inputs: depth 2 AC⁰[3], built from the host.
+
+## 3. The AC⁰[p] rung for inverting F_H
+
+Polynomials are over F_p in the one-hot variables X_{j,h} = [y_j = h]. The degree of a monomial is
+the number of output coordinates it involves, which is at most its ordinary degree. On G^m every
+function is such a polynomial.
+
+### 3.1 What is needed: a one-sided robust statement [paper, refereed]
+
+- **(AI_p(d))**: no non-zero function Q on G^m of degree ≤ d vanishes on Im F_H.
+- **(R-AI_p(D, ε₀))**: every polynomial Q of degree ≤ D with Pr_z[Q(F_H(z)) = 0] ≥ 1 − ε₀ satisfies
+  Pr_{y∼U(G^m)}[Q(y) = 0] ≥ 1/2.
+- **(FOOL_p(D, δ))**: |Pr_z[P(F_H(z)) = 0] − Pr_y[P(y) = 0]| ≤ δ for every P of degree ≤ D.
+
+**Lemma 3.1.** If R-AI_p(D, ε₀ + 2ε) holds with D = ((p − 1)⌈log(S′/ε)⌉)^{h+3}, and
+|G|^{n−m} + 2ε < 1/2, then no depth-h AC⁰[p] circuit of size S inverts F_H with success probability
+≥ 1 − ε₀ (S′ as in Theorem 2.3).
+- *Proof.* Take the test T of Theorem 2.3 (depth h + 3). Razborov–Smolensky [recalled, as in
+  `CIRCUIT-RUNGS.md` §6.1] gives a random polynomial of degree D that differs from ¬T at each y with
+  probability ≤ ε. Averaging, fix Q with Pr_z[Q(F_H z) ≠ ¬T(F_H z)] + Pr_y[Q(y) ≠ ¬T(y)] ≤ 2ε. Then
+  Pr_z[Q(F_H z) = 0] ≥ 1 − ε₀ − 2ε, and Pr_y[Q(y) = 0] ≤ Pr_y[T(y) = 1] + 2ε ≤ |G|^{n−m} + 2ε < 1/2,
+  against R-AI_p. ∎
+- FOOL_p(D, δ) implies that F_H(U) (δ + 2ε)-fools AC⁰[p] at the corresponding size and depth, the
+  right condition by `CIRCUIT-RUNGS.md` §6.4, and hence the conclusion of Lemma 3.1.
+- **Exact moment matching does not help.** E_{F_H(U)} P = E_U P for every P of degree ≤ k_H (over
+  the reals, hence over every F_p after reducing the counting identity) holds for every G by Lemma
+  2.1, and is useless at AC⁰[p]: for Z₃ one MOD₃ gate separates (§2.5; `CIRCUIT-RUNGS.md` §6.4). The
+  non-trivial exact statement is the one-sided zero-set statement AI_p.
+
+### 3.2 Degree 1 [paper, refereed; classical in substance; checked; Lean]
+
+**Lemma 3.2.** Let H be simple and F a field.
+- (a) If Hom(G, (F, +)) = 0, every P = c + Σ_j φ_j(y_j) that vanishes on Im F_H has all φ_j
+  constant.
+- (b) If Hom(G, F) contains φ ≠ 0 and M has a non-zero left-kernel vector λ over F (true if m > n),
+  then Σ_j λ_j φ(y_j) is a non-constant degree-1 annihilator of Im F_H.
+
+*Proof.*
+- (a) Decompose functions on G^V as f = Σ_U f_U, with f_U(z) := Σ_{W⊆U} (−1)^{|U∖W|} f(z^W), where
+  z^W equals z on W and e elsewhere. The map f ↦ f_U is linear, and if f depends only on z_A with
+  U ⊄ A, the alternating sum cancels and f_U = 0. By simplicity, only φ_j contributes to the
+  component U = vars(j) of P∘F_H. With ψ := φ_j − φ_j(e) that component reads
+  ψ(xyw) − ψ(xy) − ψ(xw) − ψ(yw) + ψ(x) + ψ(y) + ψ(w) = 0. With B(x, y) := ψ(xy) − ψ(x) − ψ(y) this
+  is B(x, yw) = B(x, y) + B(x, w), so B(x, ·) ∈ Hom(G, F) = 0, hence ψ ∈ Hom(G, F) = 0.
+- (b) Σ_j λ_j φ(F_H(z)_j) = Σ_v φ(z_v) Σ_{j∋v} λ_j = 0. ∎
+
+- So, for m > n, a non-trivial degree-1 annihilator over F_p exists iff p divides |G^{ab}|. A₅ is
+  perfect: there is none, for every p.
+- [Lean] (a), (b), the equivalence for m > n in the form Hom(G, (F, +)) ≠ 0, and the A₅ case over
+  every field. The step from Hom(G, F_p) ≠ 0 to p | |G^{ab}| is not formalised.
+- [checked] Sampled upper bounds on the number of non-trivial degree-1 annihilators equal the
+  prediction in every case (2 hosts each; n = 15, and n = 12 for A₅): Z₃ over F₂: 0, over F₃: 6;
+  S₃ over F₂: 5, over F₃ and F₅: 0; A₄ over F₂: 0, over F₃: 6; A₅ over F₂, F₃, F₅ and F₇: 0.
+
+### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
+
+**Gluing lemma** [paper, refereed; folklore in substance]. Let 𝒜 be a family of subsets of V and,
+for A ∈ 𝒜, let μ_A be an F-valued signed measure on G^A, with marg_{A∩B} μ_A = marg_{A∩B} μ_B for
+all A, B ∈ 𝒜 (the masses agree when A ∩ B = ∅). Then some signed measure M on G^V has marg_A M = μ_A
+for every A ∈ 𝒜.
+- *Proof.* Duality for finite linear systems, in the tensor basis of functions on G^V built from
+  {1} ∪ {δ_g : g ≠ e}, that is, the monomials m_{S,g} = Π_{v∈S} δ_{g_v}(z_v). The system is solvable
+  iff every relation Σ_A φ_A∘π_A = 0 has Σ_A ⟨μ_A, φ_A⟩ = 0. A relation splits monomial by monomial
+  into Σ_{A⊇S} c_A = 0 for each (S, g), and ⟨μ_A, m_{S,g}⟩ depends only on marg_S μ_A, which is the
+  same for all A ⊇ S. ∎
+
+**Theorem 3.3.** Let q be a prime with q ∤ |G|, H a 3-uniform host, c > 0 and s := s_exp(c) (every
+set I of at most s constraints has at least c|I| private variables; `DEGREE-INVARIANTS.md` §1.4),
+and d ≤ c·s/(2(c + 3)).
+- (a) For every b ∈ G^m, the system b satisfies M(d) of `DEGREE-INVARIANTS.md` Proposition 2(b):
+  there is an F_q-valued signed measure of mass 1 on G^V whose marginal on vars(S) vanishes outside
+  Sat(S) for every set S of at most d constraints.
+- (b) For every y₀ ∈ G^m and every polynomial P of degree ≤ d over F_q: if P vanishes on Im F_H,
+  then P(y₀) = 0. So AI_q(d) holds; on random hosts d is about εn/8.
+
+*Proof.*
+- (a) In the proof of Theorem A of `DEGREE-INVARIANTS.md` (§3, steps (i)–(iii)), the measures
+  Unif(K), for K closed with |K| ≤ k₀ = (1 + 3/c)d, are pairwise consistent on
+  vars(K₁) ∩ vars(K₂), and two closed sets with the same variable set give the same measure (step
+  (iii)). This uses only latinity and q ∤ |G|, for every b. Glue these measures into M (gluing
+  lemma). For |S| ≤ d, Cl(S) is defined (d ≤ c·s/6) and closed, with |Cl(S)| ≤ k₀, and
+  marg_{vars(S)} M = marg_{vars(S)} Unif(Cl(S)) is supported in Sat(S).
+- (b) Take b = y₀ and M from (a). Since P∘F_H ≡ 0, 0 = Σ_z M(z) P(F_H(z)). Write
+  P = Σ_{T,h} c_{T,h} Π_{j∈T} [y_j = h_j] with |T| ≤ d. The term of (T, h) is c_{T,h} times the
+  mass, under marg_{vars(T)} M, of {F_T = h_T}. That marginal lives on Sat(T) = {F_T = y₀,T} and has
+  mass 1, so the term is c_{T,h}·[h_T = y₀,T], and the sum is P(y₀). ∎
+
+The Theorem A used here is the refereed, Lean-checked Theorem A of `DEGREE-INVARIANTS.md` §3. It is
+unrelated to KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5.
+
+**Remarks** [paper, refereed].
+- (i) The proof of Theorem A thus yields M(d), not only a design. This does not clash with
+  `DEGREE-INVARIANTS.md` Proposition 2(d) (M(d) is strictly stronger than a design in general):
+  the example there, K₄, is not an expander.
+- (ii) A degree-d annihilator P with P(y₀) = 1 gives, by telescoping
+  P(y₀) − P(y) = Σ_j (1 − [y_j = y₀,j])·g_j(y) and substituting y = F_H(z), a one-hot
+  Nullstellensatz refutation of {F_H(z) = y₀} of degree ≤ 3d + 3 in which every multiplier factors
+  through y = F_H(z). (R6: the formal degree is 3d + 3, not the 3d of KH's notes; it can be reduced
+  to 3d.) So AI_p(d) is the absence of such "y-measurable" refutations. The one-hot NS lower bound
+  Ẽ(3d + 3) for every unsatisfiable y₀ implies M(d) (`DEGREE-INVARIANTS.md` Proposition 2(c)), hence
+  both AI_p(d) and designs of degree d for C_{y₀}: a sufficient condition shared with Conjecture B.
+  No implication between AI_p and Conjecture B is known [open].
+- (iii) Theorem 3.3 is exact (zero error), and it does not give R-AI_q through the union bound:
+  ν := (F_H)_*M lives in Im F_H, and the argument of `CIRCUIT-RUNGS.md` §6.2 with a random d-set
+  gives |supp ν| ≥ e^{d·dist(y₀, Im F_H)/m} = e^{Ω(d)} for random y₀. This is a remark about the
+  union-bound route only. It is not a theorem that R-AI_q fails, or that M has no other use.
+
+### 3.4 The open statements [open]
+
+- **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
+  F_p. Only degree 1 is proved (Lemma 3.2). It is the analogue of Conjecture B of
+  `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety), with the same
+  sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
+- **(R-AI_p) for A₅, every p, p ≥ 7 included**: needed for AC⁰[p] non-invertibility through Lemma
+  3.1. It is a one-sided "local PRG fools low-degree polynomials" statement at linear stretch. It is
+  cleaner than (P_p) of `CIRCUIT-RUNGS.md` §6.5 (an explicit pair of distributions instead of all
+  pinned splits of a curriculum), but not visibly easier: Applebaum's Question 4.11 (fooling
+  degree-2 F₂-polynomials by local generators) is listed as open in the survey (§6), and fooling
+  AC⁰[p] with short seeds is open (`CIRCUIT-RUNGS.md` §6.4).
+- **Calibration.** (R-AI_p) fails for Z₃ over F₃, S₃ over F₂ and A₄ over F₃, already at degree 1
+  (Lemma 3.2(b)). For Z₃ at p = 2 (non-modular, abelian) even AC⁰[2] non-invertibility is not
+  proved here: it asks for MOD₃-type hardness of a dense F₃-linear form on a k-wise uniform subspace
+  [open].
+
+### 3.5 The pinned version, and the doubled host [paper, refereed; repaired by R6]
+
+The robust statement transfers to the doubled-host curricula of §4.2 only with a threshold strictly
+above 1/2, posed for both pinned maps.
+
+**Statement.** Fix v* and g ≠ g′ such that b_{g,g′} (§4.2) is unsatisfiable, and let μ_g be the law
+of F_H(z) with z_{v*} = g and the other coordinates uniform. Suppose that, for both μ = μ_g and
+μ = μ_{g′}, every polynomial Q of degree ≤ D over F_p with Pr_μ[Q = 0] ≥ 1 − 2ε satisfies
+Pr_{U(G^m)}[Q = 0] ≥ θ, for a constant θ > 1/2. Then the curriculum C_{H_ext(v*), g, g′} has no
+depth-h AC⁰[p] separator of size S with ((p − 1)⌈log(S/ε)⌉)^h ≤ D.
+- *Proof.* Let Sep be such a separator. By §4.2(ii)–(iii), F′(y) := Sep(Φ_J(y^{−1})) is 0 on
+  U_{v*,g} ⊇ supp μ_g and 1 on U_{v*,g′} ⊇ supp μ_{g′}, and y ↦ Φ_J(y^{−1}) is a projection.
+  Razborov–Smolensky and averaging give Q of degree ≤ D with Pr_{μ_g}[Q = 0] ≥ 1 − 2ε and
+  Pr_{μ_{g′}}[Q = 1] ≥ 1 − 2ε. Apply the hypothesis to Q at g and to 1 − Q at g′:
+  Pr_U[Q = 0] ≥ θ and Pr_U[Q = 1] ≥ θ, so 2θ ≤ 1, a contradiction. ∎
+- **The repair** (R6). The threshold must be > 1/2: with 1/2 the two conclusions are compatible.
+  The robust statement must be posed for the two pinned maps, not for F_H(U). Injectivity is not
+  needed, only the unsatisfiability of b_{g,g′}. (The constants 2ε and D are written out here from
+  R6's sketch.)
+- So the AC⁰[p] rung for these curricula would follow from the pinned robust statement, in this
+  direction only. For A₅ it also needs b_{g,g′} unsatisfiable, which fails at v* ∈ P1 ∪ P3 (§1.4).
+
+## 4. Inversion through the universal lemma, and the doubled host H_ext
+
+### 4.1 Proposition 4.1 (abstract) [paper, refereed, given the universal lemma]
+
+The universal projection lemma (`README.md` §4; `lean/UniversalPair.lean`) turns two disjoint sets
+with polynomial-time CNF verifiers into a curriculum C and a literal projection s into (A_C, B_C).
+
+**Proposition 4.1.** Let D ⊆ G^n be decidable in polynomial time, and suppose F := F_H|_D is
+injective. For v ∈ V and g ∈ G let U_{v,g} := {y : ∃z ∈ D, F(z) = y, z_v = g} and
+V_{v,g} := {y : ∃z ∈ D, F(z) = y, z_v ≠ g}. They are disjoint and have polynomial-time CNF verifiers
+(witness z, m local checks, the D-check). Let C_{v,g} and s_{v,g} be given by the lemma. If every
+pair (A_{C_{v,g}}, B_{C_{v,g}}) has a separator Sep_{v,g} of size σ, then
+y ↦ ([z_v = g] := ¬Sep_{v,g}(s_{v,g}(y)))_{v,g} inverts F on F(D), with size ≤ n|G|σ + O(n|G|).
+- Contrapositive: if no circuit of size n|G|σ + O(n|G|) inverts F on F(D) in the worst case, some
+  native pair has no separator of size σ.
+- **The instance D = D_gen is void**, since (INJ_gen) fails (§1.4). No domain on which F_H is proved
+  injective is known, and for (V2) and (V3) of §1.9 injectivity is open.
+- The hypothesis already implies NP ⊄ P/poly directly (search to decision), and it is of UP type:
+  worst-case one-way injective functions exist iff P ≠ UP (Grollmann–Selman, Ko) [recalled]. The
+  lemma adds no strength. Its value is to land the hardness on native pairs by literal projections,
+  so that lower bounds transfer to every projection-closed class.
+- On general curricula the restricted rungs are immediate (plant PARITY or MOD_q into the lemma;
+  `README.md` §4), so a rung is informative only for named families: random hosts, H_L, H_ext.
+
+### 4.2 The doubled host H_ext [paper, refereed; checked]
+
+**Construction** (KH). Fix v* ∈ V and g ≠ g′ in G. The variables are z¹_v and z²_v for v ≠ v*, and
+u_j for j ∈ [m]. The constraints are positive products.
+- Copy i ∈ {1, 2}, constraint j = (a, b, c) not containing v*: z^i_a z^i_b z^i_c u_j = e (arity 4).
+- Copy i, constraint j containing v*: substitute z^i_{v*} := h, with h := g for i = 1 and h := g′
+  for i = 2, and rotate cyclically (allowed since the right-hand side is e) so that the constant
+  comes first. This gives z^i_b z^i_c u_j = h^{−1} if v* is first in j, z^i_c u_j z^i_a = h^{−1} if
+  it is second, and u_j z^i_a z^i_b = h^{−1} if it is third (arity 3).
+
+b_{g,g′} denotes these right-hand sides. J is the set of copy-1 constraints and J^c the set of
+copy-2 constraints, so ∂J = {u_j : j ∈ [m]}, and each u_j has degree 2. The scopes are injective and
+the variable sets distinct (the u_j are distinct); n_ext = 2(n − 1) + m and m_ext = 2m. The
+curriculum C_{H_ext(v*), g, g′} is the instance curriculum of this system, with the lessons of §4.3;
+|G| ≥ 3.
+
+**Claims.**
+- **(i)** b_{g,g′} is unsatisfiable iff F_H has no collision (z, z′) with z_{v*} = g and
+  z′_{v*} = g′: a solution is (z¹, z², u) with u_j = F_H(z¹)_j^{−1} = F_H(z²)_j^{−1}.
+- **(ii)** U_J := proj_{∂J} Sat(J) = {F_H(z)^{−1} : z_{v*} = g} = {x : x^{−1} ∈ U_{v*,g}}, and V_J
+  is the same with g′. The map y ↦ Φ_J(y^{−1}) = w(J, ∂J, y^{−1}, II) is a projection: each port is
+  0, 1 or a one-hot bit [y_j = h^{−1}].
+- **(iii)** Theorem 2.1 and Corollary 2.2(1) of `CIRCUIT-RUNGS.md` hold for this mixed-arity system
+  (§4.3). So Φ_J maps U_J into A_C and V_J into B_C, and a separator of (A_C, B_C) of size σ gives a
+  circuit of size σ that is 0 on U_{v*,g} and 1 on U_{v*,g′}.
+- **(iv) The cut is k_H(v*)-uniform on both sides.** proj_{∂J} Unif Sat(J) is the law of F_H(z)^{−1}
+  with z_{v*} = g and the other coordinates uniform, and by the pinned version of Lemma 2.1 every
+  k_H(v*) of its coordinates are jointly uniform. The same holds for J^c with g′. On random hosts
+  k_H(v*) = Θ(n) w.h.p. (§2.2), for every G and every pair of pins. In the language of
+  `CIRCUIT-RUNGS.md` §5.5: a set I ⊆ J is stuck iff every z¹-variable of I has I-degree ≥ 2 (the u_j
+  of I have I-degree 1 and lie in ∂J), its cost is |I|, and d_J = k_H(v*) + 1; the same holds for
+  J^c. So two-sided (K_peel) holds with k = k_H(v*).
+- **(v) The AC⁰ bound.** Theorem 5.2 of `CIRCUIT-RUNGS.md`, composed with Φ_J, gives: every depth-h
+  AC⁰ separator of (A_C, B_C) has size ≥ exp(k_H(v*)^{Ω(1/h)}) − poly(N). This is true
+  unconditionally, but vacuous when b_{g,g′} is satisfiable, since then no separator exists. The
+  unsatisfiability of b_{g,g′} is what makes the pair a legitimate instance of the rung.
+
+**Checks** [checked].
+- The full curriculum of H_ext, with membership in A_C and B_C decided by exact cover (Algorithm X)
+  against brute-force images U_{v*,g} and U_{v*,g′}: S₃ at n = m = 5 (4 hosts) and n = m = 6 (3
+  hosts), Z₃ at n = m = 5 (2 hosts), A₄ at n = m = 4 (2 hosts). 300 trials, 0 mismatches, with 134
+  states in A_C and 146 in B_C; both satisfiable and unsatisfiable b occur.
+- Cut uniformity with exact distributions (S₃ at n = 6 and A₄ at n = 5, 5 hosts): the predicted k
+  equals the true uniformity radius on every host, and no set is peelable but not uniform.
+
+**The obstructions of `CIRCUIT-RUNGS.md` §5.5 (see its erratum) do not apply, on two counts**
+[paper, refereed]. They concern 3-uniform hosts with injective scopes in which every variable has
+degree ≥ 3, and their closing costs are arity-3 arguments. In H_ext the free variables have degree
+Δ ≥ 3, but the boundary variables u_j have degree 2, and the copy constraints have arity 4. Even
+formally there is no tension with the counting bound of §5.5: n_ext + |∂J| − 2k ≥ m_ext reads
+(2n − 2 + m) + m − 2k ≥ 2m, that is, k ≤ n − 1.
+
+### 4.3 Theorem 2.1 for mixed arities [paper, refereed by R6]
+
+KH sketched the extension; R6 completed the proof.
+
+**Setting.** A system has constraints j with injective scopes (W(j, 1), …, W(j, k_j)) of any arities
+k_j ≥ 1 and right-hand sides b_j, with R_{b_j} = {a ∈ G^{k_j} : a₁⋯a_{k_j} = b_j}; any relation
+would do. The curriculum has
+- block(j) = {c_j, σ_j} ∪ {e_{v,j,h} : v ∈ j, h ∈ G};
+- Var(v, g) = {e_{v,j,h} : j ∋ v, h ≠ g};
+- Con(j, a) = {c_j, σ_j} ∪ {e_{W(j,r),j,a_r} : r ≤ k_j}, for a ∈ R_{b_j};
+
+and |G| ≥ 3. Pinned splits w(J, P, x, τ) are as in `CIRCUIT-RUNGS.md` §2.
+
+**Claim.** Theorem 2.1(a), (b) and Corollary 2.2(1) of `CIRCUIT-RUNGS.md` hold verbatim.
+
+*Proof.*
+- **(a), ⇐.** Let z solve J and extend x. Use Con(j, z|_j) for j ∈ J, Var(v, z_v) for the free
+  variables of J, Var(v, x_v) for the type-I pins, and nothing for the type-II pins. These lessons
+  are disjoint: Con lessons lie in distinct blocks, Var lessons belong to distinct variables, and
+  Con(j, z|_j) holds e_{v,j,z_v}, which Var(v, z_v) omits. Their union is w, block by block.
+- **(a), ⇒.** Only Con(j, ·) contains c_j, so a block with c_j ∈ w carries exactly one Con(j, a^j),
+  and the other blocks none.
+  - A type-II pin shows ∅ or a singleton in each block. A Var lesson would put |G| − 1 ≥ 2 cells in
+    every block of v, so none is used, and the singleton {x_v} of a J-block comes from Con:
+    a^j_r = x_v.
+  - A type-I pin shows G ∖ {x_v} in a J^c-block, where no Con lesson is used, so these cells need
+    Var lessons. Two Var lessons of v overlap since |G| ≥ 3, so exactly one is used, and it is
+    Var(v, x_v). In its J-blocks the cell e_{v,j,x_v} then comes from Con: a^j_r = x_v.
+  - A free J-variable shows G in each of its blocks. Con covers one cell, so exactly one Var(v, g_v)
+    is used, and a^j_r = g_v in every block of v.
+  - So the a^j glue into a solution of J that extends x.
+- **(b).** κ(w(J, P, x, τ)) = w(J^c, P, x, τ̄), block by block. Apply (a).
+- **Corollary 2.2(1).** The ports of Φ_J(x) are constants or bits [x_v = h].
+- Neither the arity, nor the product form, nor latinity is used. So Theorem 5.2 of
+  `CIRCUIT-RUNGS.md` (through Φ_J and §5.1) holds unchanged. ∎
+
+[checked] The H_ext checks of §4.2 are on mixed-arity curricula and confirm the claim.
+
+### 4.4 An unconditional, non-vacuous instance: G = Z₅ [paper, refereed; R6]
+
+- For G = Z₅, b_{g,g′} is unsatisfiable iff ker_{F₅} M contains no vector whose v*-coordinate is
+  g − g′ (§1.3).
+- So on every host with ker_{F₅} M = 0 (all sampled hosts, §1.3) and k_H(v*) = Θ(n) (w.h.p., §2.2),
+  the Z₅ curriculum C_{H_ext(v*), g, g′} has a Θ(n)-uniform cut for every g ≠ g′, and the AC⁰ rung
+  of §4.2(v) holds, unconditionally and non-vacuously.
+- This is consistent with calibration: no abelian twin lies in AC⁰, and Gauss elimination gives an
+  AC⁰[5] interpolant.
+- It also shows that the bound of §4.2(v) is not specific to A₅ (§4.6).
+
+### 4.5 (NC_5), the inverter, and Corollary 4.2 (repaired)
+
+**(NC_5) at v*.** For every g of order 5 and every g′ ≠ g, F_H has no collision (z, z′) with
+z_{v*} = g and z′_{v*} = g′.
+- (NC_5) is **false at every v* ∈ P1 ∪ P3** (§1.4).
+- **(NC_5′)**, (NC_5) at every v* ∉ P1 ∪ P3 for Δ ≥ 7, is [open], with **low confidence**. Its
+  heuristic support is weak: the symmetric ansatz (§1.6) missed every structured family, and the
+  list of families was incomplete (position freedom, §1.4; metabelian kernels, §1.5). The D₅ kernel
+  family is heuristically absent for Δ ≥ 5, and abelian twists inside Z₅ are excluded when
+  ker_{F₅} M = 0 (§1.3).
+
+**The inverter** [paper, refereed]. Suppose (NC_5) holds at v. On Im F_H the bit [z_v = g], for g of
+order 5, is then well defined, and
+
+  [z_v = g] = ∧_{g′≠g} ¬Sep_{g,g′}(Φ(y)),
+
+where Sep_{g,g′} separates the pair of C_{H_ext(v), g, g′} and Φ is the projection of §4.2(ii). If
+z_v = g₀ ≠ g, then y ∈ U_{v,g₀} and Sep_{g,g₀} = 1; if z_v = g, every Sep_{g,g′} is 0.
+
+**Corollary 4.2 (repaired, conditional)** [paper, refereed; repaired by R6]. Let Δ ≥ 7, and let H be
+a host on which every non-empty stopping set has size ≥ (δ_stop − η)n (true w.h.p., §1.7) and
+(NC_5) holds at every v ∉ P1 ∪ P3. If no circuit of size 24·59·nσ + poly(n) inverts F_H with
+probability ≥ 1 − e^{−Ω(n)} over a uniform input z, then some explicit native A₅ gadget curriculum
+C_{H_ext(v), g, g′}, with v ∉ P1 ∪ P3, g of order 5 and g′ ≠ g (arities 3 and 4), has no separator
+of size σ. Its AC⁰ rung holds under (NC_5) at that v, by §4.2(v).
+- *Proof.* Separators of size σ for all these curricula give, through the inverter, the
+  coordinates of order 5 at every v ∉ P1 ∪ P3: 24 elements g of order 5 and 59 values g′ per v, so
+  size 24·59·nσ + poly(n). Leave P1 ∪ P3 unknown. The unknown set has size about
+  (0.6 + 0.8·3^{−Δ})n, below (δ_stop − η)n for Δ ≥ 6, so it contains no non-empty stopping set and
+  unit propagation recovers z (§1.8; propagation has polynomial size, but is not AC⁰). By a Chernoff
+  bound on the coordinates of order 5 (mean 0.4n, while 1 − δ_stop < 0.29 at Δ = 7), this succeeds
+  with probability 1 − e^{−Ω(n)} over z. ∎
+- **What was repaired** (R6). KH's version assumed (NC_5) at every v. That fails w.h.p. on random
+  hosts (n ≫ 3^Δ, §1.4), so that version is vacuous. The repair restricts to v ∉ P1 ∪ P3, adds the
+  stopping-set hypothesis on the host, measures success as a probability over z rather than as a
+  fraction of the image, and says that the AC⁰ rung holds under (NC_5) at that v.
+
+### 4.6 What the doubled-host rung is, and what it is not
+
+- **What H_ext reformulates** [paper, refereed]. It turns the existence of a Θ(n)-uniform cut for
+  the doubled-host curricula C_{H_ext(v*), g, g′} into the unsatisfiability of b_{g,g′}. (K) of
+  `CIRCUIT-RUNGS.md` §5.4, which is about random 3-uniform 4-regular hosts with random b, is
+  untouched.
+- **The ladder template** [paper, refereed; R6]. H_ext is the template of the ladder host H_L of
+  `CIRCUIT-RUNGS.md` §3: two copies glued along degree-2 seam variables u_j, with the two paths of
+  H_L replaced by expanders. Unlike H_L, H_ext is expanding: unique-neighbour expansion is inherited
+  up to constants (|∂₁I| ≥ c|I| − 2, since v* is removed), so s_exp = Θ(n), and a seam variable is
+  private to I unless both copies of j lie in I. So H_ext does not violate the "expanding"
+  requirement.
+- **Nothing specific to A₅** [paper, refereed; R6]. For Z₅ the single-host H_ext rung holds
+  unconditionally on hosts with ker_{F₅} M = 0 (§4.4). The two-host rung of §4.7 holds for Z₅
+  whenever the only F₅-dependencies among the columns of [M | −M′] are the constant pairs: constant
+  pairs need 3c = 3c′, so c = c′, and the pins g ≠ g′ exclude them. The mechanism is the folklore
+  one: each side is the image of a local map with k-wise independent outputs (Applebaum,
+  Proposition 4.10), transported by Theorem 2.1.
+- **Assessment** [heuristic; R6]. `CIRCUIT-RUNGS.md` §10 rejects H_L because there the rung is
+  provable now, with nothing specific to A₅. The doubled-host rung has the same defect: it is
+  provable, or would be after (T2) of §4.7, for abelian groups too. **So it is not the AC⁰ rung of
+  `CIRCUIT-RUNGS.md` §10**, which concerns random 3-uniform 4-regular channel-free hosts with random
+  unsatisfiable b ((K) of §5.4).
+- **What it does show.** Θ(n)-uniform cuts exist on some expanding host families, which are not
+  3-uniform and have a degree-2 seam. The obstructions of `CIRCUIT-RUNGS.md` §5.5 (see its erratum)
+  concern 3-uniform hosts whose variables, boundary included, have degree ≥ 3; a degree-2 seam, or
+  arity 4, is exactly what H_ext uses to avoid them. Whether H_ext can be brought back to 3-uniform
+  4-regular hosts while keeping k-uniformity is therefore the real question [open] (§8).
+- Whether H_ext is "channel-free" in the sense of `TOPDOWN.md` §5 Q cannot be asked as stated: the
+  channels of Q are defined for ternary hosts [open].
+
+### 4.7 Two independent hosts [heuristic; the reduction to a first moment is paper, refereed]
+
+**Variant** (KH). Use two independent random hosts in H_ext, H for copy 1 and H′ for copy 2, with
+the same pins. Then b is unsatisfiable iff no z, z′ with z_{v*} = g and z′_{v*} = g′ have
+F_H(z) = F_{H′}(z′). Each side of the cut is a peelable copy and stays Θ(n)-uniform, so
+unsatisfiability w.h.p. would give an unconditional Θ(n)-uniform cut, hence the AC⁰ rung through
+Theorem 5.2, for a random doubled-host family of native gadget curricula (arities 3 and 4,
+boundary degree 2). The pair is then "Im F_H versus Im F_{H′}", not an inversion pair.
+
+**A first-moment question** [paper, refereed]. Let
+X := #{(z, z′) : z_{v*} = g, z′_{v*} = g′, F_H(z) = F_{H′}(z′)}. b is unsatisfiable iff X = 0, so
+E X → 0 suffices (Markov). For one host this fails: the Z₃-twist makes E X exponentially large. For
+two independent hosts E X decouples: E X = Σ_y E N_g(y)·E N′_{g′}(y), where N_g(y) counts the
+preimages of y under F_H with z_{v*} = g, and N′_{g′}(y) those under F_{H′} with z′_{v*} = g′.
+
+**What a proof needs** [heuristic outline; R6]. R6 numbers these steps (P1)–(P4); they are (T1)–(T4)
+here, to avoid a clash with the position classes P1 and P3.
+- **(T1)** [paper, standard; R6]. Exchangeability of the constraint indices gives
+  E X = Σ_θ |G|^{2(n−1)} P_g(θ) P_{g′}(θ)/|T_θ|, where θ is the type of y. In the configuration
+  model, Pr[triple type ρ] = exp(m[H(ρ) − 3H(τ)] + O(log n)) for z of type τ. So E X ≈ exp(n·max Ψ),
+  with
+
+    Ψ = H(τ) + H(τ′) + (Δ/3)·[(H(ρ) − 3H(τ)) + (H(ρ′) − 3H(τ′)) − H(θ)],  ρ, ρ′ ↦ θ.
+
+  At uniform types Ψ = (2 − Δ/3) log|G|; uniform on a subgroup K gives (2 − Δ/3) log|K|; the
+  constant corner (z ≡ h, z′ ≡ h′ with h³ = h′³) gives Ψ = 0.
+- **(T2)** [open; the crux]. The global variational inequality Ψ < 0 away from the constant corners,
+  for Δ ≥ 7 and G = A₅. The inner problem is over triple types in Δ(G³) (dimension 60³), the outer
+  one over τ, τ′ and θ in 59-dimensional simplices. It is plausible but needs a real proof: a
+  Lagrange reduction to exponential families ρ ∝ α(a)β(b)γ(c)λ(abc), then an analytic inequality or
+  certified numerics.
+- **(T3)** [heuristic; R6]. The near-corner analysis. The pins exclude the exact corners: for g of
+  order 5, g′³ = g³ forces g′ = g [checked]. Pairs that deviate from constants on small sets D and
+  D′ must produce identical output-deviation index sets S in two independent hosts, at a cost
+  n^{|D|+|D′|−|S|}, with |S| ≳ (Δ/6)(|D| + |D′|) > |D| + |D′| exactly when Δ > 6. So the near corner
+  is plausibly controlled, again only for Δ ≥ 7 (m > 2n).
+- **(T4)** [recalled, standard]. Conditioning on simplicity costs a constant factor.
+- **Verdict** (R6). KH's "within reach" is optimistic but not unreasonable: (T1) and (T3) are
+  routine, and (T2) is a genuine high-dimensional variational problem. Not done. Even if it were,
+  the resulting rung would hold for abelian groups too (§4.6), and it would not be the rung of
+  `CIRCUIT-RUNGS.md` §10.
+
+## 5. Numerical checks [checked], and Lean
+
+**What these are.** Exact or sampled computations with R6's own code, independent of KH's, run to
+detect reasoning errors; they do not replace the proofs. Exact distributions and exact covers are
+computed on tiny hosts (n ≤ 8); the rank, twist and position-freedom checks go up to n = 60,000.
+The scripts and logs are in the working notes, not in the repository.
+
+- **Twists** (§§1.2–1.4): Z₃-twist collisions (30 of 30 for each Δ ∈ {4, 5, 7, 9} and
+  n ∈ {12, 30, 90}); the host-independent twists of Z₃, S₃, Z₄ and Z₉ by exhaustive search; kernel
+  dimensions (0, 1, 0) over (F₂, F₃, F₅) on 24 hosts with Δ ∈ {4, 5} and n ≤ 300; P1/P3 collisions
+  with an element of order 5 at 24 tested variables on 4 hosts up to n = 60,000, with controls; the
+  failure of (INJ_gen) at (4, 300) and (7, 9000); no g′ ≠ g with g′³ = g³ for g of order 5.
+- **Counts** (§§1.3, 1.5–1.7): δ_stop, the maxima of f and s_even, the A₄ count E_z[#t] against
+  4^{n−m}, and the metabelian exponents.
+- **Stopping and stuck sets** (§1.7): exact minima by CP-SAT, Δ = 4, n ≤ 60, 3 hosts per size.
+- **Lemma 2.1** (§2.1): exact distributions for S₃, A₄ and Z₃, with the pinned version.
+- **Degree-1 annihilators** (§3.2): Z₃, S₃, A₄ and A₅ over F₂, F₃, F₅ (and F₇ for A₅).
+- **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
+  mismatches; cut uniformity with exact distributions on 5 hosts.
+
+**Lean** (`lean/HostMap.lean`; the theorem names and the audit are in its entry in `RESULTS.md`).
+- In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
+  position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
+  host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
+  the additive group of a field (§1.3); position freedom, R6's collision update at P1 and P3 and
+  the existence of collisions with any prescribed value there, A₅ included (§1.4); Lemma 3.2 (a)
+  and (b) with the equivalence for m > n and the A₅ case (§3.2).
+- Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
+  P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
+  (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
+  gluing lemma and Theorem 3.3, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
+
+## 6. Literature
+
+R6 read Proposition 4.10 and §4.2.1 of Applebaum's survey; the other items are [recalled] (memory
+or abstracts), except where marked.
+- **Random local functions.** Applebaum, survey of cryptography with random local functions (ECCC
+  TR15-027): Proposition 4.10 and §4.2.1 (k-unique expansion ⇒ k-wise independence ⇒ AC⁰ is
+  fooled, via Braverman) [read by R6]; §5.1 (for Boolean predicates every non-XOR predicate has an
+  insensitive input, which yields near collisions; XOR collisions come from Gauss) and Question 4.11
+  (fooling degree-2 F₂-polynomials by local generators, listed as open) [read by KH, not re-read
+  by R6]. Latin predicates are the large-alphabet analogue of XOR for sensitivity, which is why
+  collisions need stopping sets (§1.7). Applebaum–Lovett (STOC 2016; SICOMP 2018): algebraic attacks
+  on random local functions, characterised by the rational degree of the predicate [recalled,
+  abstract]; Theorem 3.3 is in that spirit, for latin predicates over groups at linear stretch.
+- **Fooling AC⁰.** Braverman (polylog-wise independence fools AC⁰), Tal (k = (log(S/ε))^{O(h)}), as
+  in `CIRCUIT-RUNGS.md` §9. Harsha–Srinivasan (arXiv 1604.08121), the form
+  k = (log S)^{O(d)}·log(1/ε) [recalled, abstract].
+- **Bounded depth with MOD gates.** Razborov and Smolensky, probabilistic F_p-polynomials, as in
+  `CIRCUIT-RUNGS.md` §§6.1 and 9.
+- **Peeling.** The closure lemmas of BGMT (Benabbas–Georgiou–Magen–Tulsiani) and KMOW
+  (Kothari–Mori–O'Donnell–Witmer), as in `CIRCUIT-RUNGS.md` §9: Lemma 2.1 is their case K = ∅ for
+  latin predicates.
+- **Designs and pseudo-expectations on boundary expanders.** Grigoriev;
+  Buss–Grigoriev–Impagliazzo–Pitassi; Ben-Sasson–Impagliazzo (via `DEGREE-INVARIANTS.md` §3).
+  Lemma 3.2 and Theorem 3.3 are classical in substance; their reading for F_H, and the remark that
+  the proof of Theorem A gives M(d), appear new in this project.
+- **Stopping sets.** The stopping-set enumerators of the LDPC literature
+  (Orlitsky–Viswanathan–Zhang type); R6's direct count (§1.7) makes the recalled enumerator
+  unnecessary.
+- **One-way injective functions.** Grollmann–Selman and Ko: worst-case one-way injective functions
+  exist iff P ≠ UP.
+- **Correlation attacks.** Bogdanov–Qiao, for predicates correlated with one input (§1.8).
+- **The candidate.** The A₅ host map is the block-local PRG candidate of BBKK
+  (Barak–Brakerski–Komargodski–Kothari), with hypergraph indices (`TOPDOWN.md` §4).
+- **Barriers** (§7). HILL and GGM (one-way functions give PRFs), and Razborov–Rudich natural
+  proofs.
+
+## 7. Reading
+
+- **Injectivity.** F_H is never injective when 3 | |G|, and with position freedom not even on
+  generic inputs. Collisions are far apart (at least (δ_stop − o(1))n coordinates) and occupy an
+  exponentially small fraction of inputs in the known families, but exact injectivity, which the
+  bit pairs of the universal lemma need, is false for F_H and open for every proposed variant.
+- **Inversion at AC⁰.** Theorem 2.3 is folklore in substance. It holds for every finite group, Z₃
+  included, and uses nothing specific to A₅; at AC⁰ this is consistent with calibration
+  (`CIRCUIT-RUNGS.md` §7.4).
+- **Inversion at AC⁰[p].** The rung reduces to (R-AI_p). Its exact parts (degree 1; degree Θ(n) for
+  q ∤ |G|) are classical in substance. It is open where it matters: A₅ at p ∈ {2, 3, 5} for the
+  exact statement, and every p for the robust one.
+- **The doubled host.** Bit pairs of F_H are fixed-cut pinned-split pairs of native gadget curricula
+  with Θ(n)-uniform cuts. This is new in this project, and it is the H_L template with expanders.
+  It is not the rung of `CIRCUIT-RUNGS.md` §10; it is a counterpoint to the obstructions of §5.5
+  there (see its erratum), which are specific to 3-uniform hosts with all degrees ≥ 3.
+- **Barriers** [recalled]. At P/poly, hardness of inverting F_H is a one-wayness assumption: a proof
+  would prove NP ⊄ P/poly, indeed UP ⊄ P/poly. If F_H were a strong one-way function, PRFs would
+  exist (HILL, GGM), and natural proofs of its hardness would be excluded. The AC⁰ proof is natural,
+  which is fine at AC⁰, where there are no PRFs.
+- **What this is not.** AC⁰ and AC⁰[p] are weak classes, for which exponential lower bounds for
+  explicit functions are classical, and the AC⁰ rung for inverting F_H is folklore in substance.
+  Nothing here is a lower bound against a strong class, nothing here proves NP ⊄ P/poly, and none
+  of this bears on P versus NP directly. Nothing here establishes that F_H, or any variant, is
+  injective or one-way. The doubled-host rung does not address (K) of `CIRCUIT-RUNGS.md` §5.4, and
+  it holds for abelian groups too.
+
+## 8. Open
+
+- **(NC_5′)** [low confidence]: (NC_5) at every v* ∉ P1 ∪ P3 for Δ ≥ 7, and whether exceptional
+  variables other than P1 ∪ P3 exist. A full first moment over all label profiles (a Bethe-type
+  variational problem on G²-labels) would settle the heuristic side.
+- **Injectivity of the variants** (V2) and (V3) (§1.9); the number of partial twists (§1.5).
+- **Full F₅-rank of M w.h.p.** (§1.3): only heuristic beyond the sampled hosts.
+- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 2 (§3.4).
+- **(R-AI_p)** for A₅ and every p, and its pinned version with a threshold > 1/2 (§§3.4–3.5).
+- **AC⁰[2] non-invertibility of the Z₃ twin** (§3.4).
+- **Back to 3-uniform hosts** (§4.6): whether H_ext-type curricula, with their degree-2 seam, can be
+  brought back to 3-uniform 4-regular hosts without losing k-uniformity; the obstructions of
+  `CIRCUIT-RUNGS.md` §5.5 (see its erratum) bear on it.
+- **(T2)**, the variational inequality of the two-host variant (§4.7).
+- **Channels** for hosts that are not ternary, such as H_ext (§4.6).
+
+## Credits
+
+- **Theory:** KH. The Z₃-twist and the non-injectivity of F_H; the host-independent twists and the
+  abelian-twist criterion; the A₄-quotient family; the symmetric ansatz; the small-support lemma,
+  the first moment of stopping sets, propagation and the exponential inverter; Lemma 2.1, the
+  random-host bound and Theorem 2.3 with its test; Lemmas 3.1 and 3.2, the gluing lemma and Theorem
+  3.3 with its remarks; Proposition 4.1; the doubled host H_ext with (i)–(v) and the sketch of the
+  arity extension; the inverter and Corollary 4.2; the two-host variant; the literature (including
+  the reading of Applebaum's survey); and the computations of the working notes.
+- **Refereeing:** R6. R6 checked every claim step by step, re-ran every computation reported here
+  with independent code, and required the corrections included here:
+  - position freedom: "g of order 5" does not avoid the known families, (INJ_gen) fails w.h.p., and
+    (NC_5) fails at P1 ∪ P3 and is open elsewhere, with low confidence;
+  - Corollary 4.2 restricted to v ∉ P1 ∪ P3, with the stopping-set hypothesis on the host and
+    success measured over z;
+  - §3.5 with a threshold strictly above 1/2, posed for both pinned maps, with unsatisfiability in
+    place of injectivity;
+  - "minimum stopping sets" in place of "minimum collision supports";
+  - the direct count of stopping sets, with the tag [recalled] dropped;
+  - the size 2S and the definition of p in Theorem 2.3;
+  - degree 3d + 3 in remark (ii) of Theorem 3.3, and remark (iii) as a statement about the
+    union-bound route only;
+  - the fraction (10·3^n − 9)/60^n;
+  - both reasons why the obstructions of `CIRCUIT-RUNGS.md` §5.5 do not apply (arity 4 and the
+    degree-2 boundary);
+  - the statement of §4.6 in place of "H_ext turns (K) into a collision-freeness hypothesis";
+  - "folklore in substance" for Theorem 2.3, "classical in substance" for Lemma 3.2 and Theorem 3.3,
+    and "new in this project", with the H_L analogy, for H_ext.
+- **R6's own arguments:** position freedom and its consequences; the metabelian kernel family; full
+  F₂-rank w.h.p.; the completion of Theorem 2.1 for mixed arities; the Z₅ instance; the H_L analogy
+  and the assessment of §4.6; the outline (T1)–(T4) of the two-host variant.
+- **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
+  with R6 as referee.
+
+## Changelog
+
+- 2026-12-10: first version. The host map F_H and its collisions (the Z₃-twist, so F_H is never
+  injective when 3 | |G|; host-independent and abelian twists; full F₂-rank; position freedom, with
+  the failure of (INJ_gen) and of (NC_5) at P1 ∪ P3; the A₄, metabelian and generic families as
+  heuristics); stopping sets (small supports, the direct first moment, δ_stop, minimum stopping and
+  stuck sets, propagation and the exponential inverter); the AC⁰ rung for inversion (Lemma 2.1,
+  Theorem 2.3, folklore in substance); the AC⁰[p] rung (Lemmas 3.1 and 3.2, the gluing lemma,
+  Theorem 3.3, the open statements and the repaired pinned version); Proposition 4.1; the doubled
+  host H_ext with Theorem 2.1 for mixed arities, the Z₅ instance and the repaired Corollary 4.2;
+  the two-host outline; the assessment against `CIRCUIT-RUNGS.md` §10. All of R6's corrections are
+  included. The elementary part is in Lean (`lean/HostMap.lean`). Nothing here relies on KP's
+  Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).

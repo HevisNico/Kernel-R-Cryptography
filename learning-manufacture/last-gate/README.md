@@ -183,6 +183,8 @@ Exact Cover by 3-Sets.
 - **Injective f.** Take the curricula for {f(z) : z_i = 1} against {f(z) : z_i = 0}. Their
   separators recover z bit by bit (`separator_extracts_bit`). This is the Grollmann–Selman
   correspondence between disjoint NP pairs and injective one-way functions.
+  The A₅ host map F_H is not such an f: it is never injective when 3 divides |G|, and no domain
+  on which it is proved injective is known (`HOST-MAP.md` §§1 and 4.1).
 - **Status.** As in §3, this is a clean reformulation, not progress. It also shows that a restricted
   rung is trivial on general curricula (plant PARITY or MOD_q). Lower bounds must therefore be for
   specific native families such as C_b.
@@ -561,7 +563,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `expansion_check.py` | largest s with (2 − 0.19)-expansion of all ≤ s lessons (MILP, needs `highspy`) | `python3 expansion_check.py 30 2 1` |
 | [`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rung S2: rank-r linear invariants of the instance curriculum C_b. Its §9 summarises the checks on tiny hosts: marginal ranks, exact walk searches, the proof run as an algorithm, controls, adversarial searches | none (no script in the repository) |
 | [`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md) (a paper section, refereed except the first attack on Conjecture B (V3); its scripts are in the working notes, not in this folder) | rung S3: degree-d zero-set invariants of the instance curriculum C_b. Its §8 summarises the exact computations on tiny hosts: span tests at d ≤ 3, a degree-2 dual test, forced closure, unguarded controls; §6.3 and §6.5 the holed-marginal and nilpotence checks | none (no script in the repository) |
-| [`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | rungs AC⁰ and AC⁰[p]: circuit separators and invariants of the instance curriculum C_b. Its §8 summarises the checks: the pinned-split theorem (random trials and full enumeration on tiny instances), the MOD_q embedding on the ladder host H_L, the Z₃ interpolant, the S₃ linear invariant, the promise reductions, the Braverman lift | none (no script in the repository) |
+| [`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md) (a paper section, refereed, with an erratum to §5.5; its scripts are in the working notes, not in this folder, except `kp_theoremA_cex.py`) | rungs AC⁰ and AC⁰[p]: circuit separators and invariants of the instance curriculum C_b. Its §8 summarises the checks: the pinned-split theorem (random trials and full enumeration on tiny instances), the MOD_q embedding on the ladder host H_L, the Z₃ interpolant, the S₃ linear invariant, the promise reductions, the Braverman lift | none, except the next row |
+| `kp_theoremA_cex.py` | `CIRCUIT-RUNGS.md` §5.5, erratum: LK's counterexample to KP's Theorem A (4-regular host, injective scopes, L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4), closing costs by Knuth's algorithm and by plain iteration, Lemma 3 at θ = 3, 4, 5, the boundary identity, LK's Lean bounds, R7's corrected bound 12\|∂J\| ≤ 4n + τ₅, d_J and d_Jc; written by R7, independent of LK's and R5's code | `python3 kp_theoremA_cex.py` (N = 4 and 8; `python3 kp_theoremA_cex.py 12` for N = 12) |
+| [`HOST-MAP.md`](HOST-MAP.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | the host map F_H: collisions, stopping sets, inverting F_H at AC⁰ and AC⁰[p], the doubled host H_ext. Its §5 summarises the checks: Z₃-twist and P1/P3 collisions up to n = 60,000, kernel ranks over F₂, F₃, F₅, exact minimum stopping sets by CP-SAT, exact distributions for Lemma 2.1, degree-1 annihilators, Theorem 2.1 on mixed-arity curricula | none (no script in the repository) |
 
 ## Changelog
 
@@ -652,7 +656,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   |G| is even. For a fixed random b, (K) is not refuted: a witness needs sides with 2-cores,
   |∂J| ≤ n/3, an excess of 2k and k ≤ 0.113n for A₅. On random b, Barrington-type embeddings by
   projections carry O(1) bits. R5's repairs (Theorem B with girth > 20 and Lemma 4′, the repaired
-  Theorem C) are included.
+  Theorem C) are included. (Partly superseded by the erratum below: KP's Theorem A is false, so
+  k ≤ 11 becomes k ≤ max(11, n/39), |∂J| ≤ n/3 becomes 5n/13 and 0.113n becomes 0.1385n;
+  Corollary A, "at most 11-wise" for peeling, is open.)
 - 2026-12-10: rung S3, the deterministic core in Lean (`DegreeDesign.lean`): the design duality,
   Theorem A over every field in which |G| is invertible (expansion as a hypothesis), Proposition 3 and
   steps (i), (ii), (iv) of Proposition B. The audit checks 10,484 declarations, standard axioms only.
@@ -682,3 +688,17 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   x ↦ x·s with s central and s³ = 1. Variables only in the first or only in the last position are
   free in collisions (R6). A non-trivial degree-1 annihilator of the image exists iff
   Hom(G, (K, +)) ≠ 0, so none for A₅.
+- 2026-12-10: erratum to §5.5 of `CIRCUIT-RUNGS.md`. KP's Theorem A (|∂J| ≤ n/3 when both closing
+  costs are ≥ 13) is false: LK found the gap (one terminal count used for two thresholds) and a
+  4-regular counterexample with 3|∂J| = n + 3N/4 while formalising §5.5 in Lean
+  (`lean/KUniform.lean`); referee R7 re-checked it with independent code (`kp_theoremA_cex.py`,
+  added). Lemmas 1–3, (PEEL) and the counting bound stand. R7's corrected bound |∂J| ≤ 5n/13
+  gives k ≤ max(11, n/39) for two-sided peeling, Theorem B and the repaired Theorem C, and 0.1385·n
+  in Corollary B′. Corollary A (k ≤ 11) is open; (K) stays open.
+- 2026-12-10: the host map F_H, written up as a refereed paper section (`HOST-MAP.md`; author KH,
+  referee R6; the elementary part in Lean, `HostMap.lean`). F_H is never injective when 3 | |G|,
+  and by position freedom (R6) not even on inputs two of whose coordinates generate A₅. Collisions
+  live on stopping sets of linear size. Inverting F_H is AC⁰-hard for every G, folklore in
+  substance; at AC⁰[p] the rung reduces to a robust low-degree statement, open for A₅. A doubled
+  host H_ext has Θ(n)-uniform cuts, but its rung holds for Z₅ too, and it is not the rung of
+  `CIRCUIT-RUNGS.md` §10. Added to the table of §10.

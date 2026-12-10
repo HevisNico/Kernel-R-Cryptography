@@ -317,6 +317,10 @@ constraints, injective scopes W(j, r).
     Gauss refutes 5 of 5 random b and keeps 5 of 5 planted b at m = 4n/3, n = 30–480 [measured].
   - The SoS and Sherali–Adams lower bounds (KMOW, BGMT [recalled, abstracts read]) hold for the Z₃
     twin as well, so they fail the twin test (E8).
+  - [paper, refereed; `HOST-MAP.md`] The host map F_H, z ↦ (z_a z_b z_c)_j, is never injective when
+    3 | |G| (the Z₃-twist), so never for A₅. Inverting it is hard for AC⁰ for every G, which is
+    folklore in substance (Applebaum's Proposition 4.10 for latin predicates); at AC⁰[p] the
+    question is open for A₅.
 
 What the host lacks: any unconditional lower bound, and NP-hardness for a *fixed* H. The latter is
 a Goldreich-type average-case assumption; a bound for one K still suffices by §1.3.
@@ -681,6 +685,10 @@ A₅ on these hosts. The classical attacks on Goldreich's function match the twi
 - linearisation (Gauss) ↔ A;
 - locality-2 propagation ↔ W;
 - no stretch (collapse) ↔ the tree host.
+
+The map φ_{A₅} itself is studied in `HOST-MAP.md`: it is never injective (the Z₃-twist), its image
+is k-wise uniform with k = Θ(n) on random hosts, so it fools AC⁰ (folklore in substance), and
+fooling or non-invertibility at AC⁰[p] is open for A₅.
 
 The literature on Goldreich's function, or planted CSPs, over non-abelian groups is **partly
 checked** (Z, §4): the A₅ host is the BBKK candidate, and CHVW's rank attack on it is built on pair
