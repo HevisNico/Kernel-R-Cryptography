@@ -778,7 +778,7 @@ argument; this section says where the known barriers sit on the route.
   |---|---|---|
   | S1 | none: linear algebra, provable in PV | [paper] |
   | S2 | none: the class is learnable in time p^{O(r)}·poly, so it holds no PRF; Fourier and rank arguments may be natural. A rank argument does work here: if Hom(G, F₂) = 0 and b is unsatisfiable, ⌊s/Δ⌋ + 1 ≤ r_min ≤ (2 + 3\|G\|)(s + 1) over F₂, with s the satisfiability width; an F_p version holds modulo Alon–Linial–Meshulam; one form suffices for Z₃ over F₃ ([`LINEAR-INVARIANTS.md`](LINEAR-INVARIANTS.md)) | barrier: [paper, sketch]; lower bound: [paper, refereed]; lower bound over F₂, with the A₅ corollary: [Lean] (`WalkInvariant.lean`, `GadgetCurriculum.lean`, `RankClosure.lean`); F_p version: not in Lean |
-  | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1. A degree argument does work when q ∤ \|G\|: then a design of degree Ω(n) exists on random hosts, so there is no zero-set invariant of degree o(n) (Theorem A of `DEGREE-INVARIANTS.md`, classical in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (its Conjecture B); for Z₃ over F₃ a degree-1 invariant exists (Gauss) | barrier: [paper, sketch]; q ∤ \|G\| (Theorem A there): [paper, refereed; classical in substance]; A₅ over F₂, F₃, F₅ (Conjecture B there): [conjecture] ([`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md)) |
+  | S3 | none: "F_q-degree > d(q − 1)" is natural and useful for every d < N − 1. A degree argument does work when q ∤ \|G\|: then a design of degree Ω(n) exists on random hosts, so there is no zero-set invariant of degree o(n) (Theorem A of `DEGREE-INVARIANTS.md`, classical in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (its Conjecture B; its Proposition B, a narrow no-go for pairwise-independent constructions there, is not a barrier in this sense); for Z₃ over F₃ a degree-1 invariant exists (Gauss) | barrier: [paper, sketch]; q ∤ \|G\| (Theorem A there): [paper, refereed; classical in substance]; A₅ over F₂, F₃, F₅ (Conjecture B there): [conjecture]; Proposition B there: [paper, refereed] ([`DEGREE-INVARIANTS.md`](DEGREE-INVARIANTS.md)) |
   | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). AC⁰[3] contains the Z₃ twin, so (E8) applies there | [recalled] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
   | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
@@ -987,4 +987,5 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   degree Ω(n) on random hosts, so no zero-set invariant of degree o(n) exists over F_q (Theorem A
   of that file, classical in substance; not the Theorem A of §1.5). The modular case, which contains
   A₅ over F₂, F₃ and F₅, is open (its Conjecture B). The S3 row of §5ter and the opening sentence of
-  §5ter now point to it.
+  §5ter now point to it. Later the same day, the S3 row also mentions that file's Proposition B, a
+  refereed no-go for pairwise-independent constructions in the modular case.

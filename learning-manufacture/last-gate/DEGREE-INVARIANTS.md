@@ -3,20 +3,26 @@
 **Status: the reformulations, the Nullstellensatz inclusion, Theorem A, the upper bound and the
 closure facts are [paper, refereed by a second collaborator]. Theorem A is classical in substance.
 The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B). V3's reduction of
-Conjecture B to a nilpotence condition is [paper, not refereed]. Nothing here is in Lean.** Written
-up on 2026-12-10. The theory is collaborator V2's. Referee R2 checked every claim independently,
-re-ran the check of the holed marginals with independent code, and required the corrections that
-are included below. V3 attacked Conjecture B. Y ran the exact computations on tiny hosts. This file
-is rung S3 of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace
-invariants (`lean/LinearInvariant.lean`), S2 is functions of r linear forms
-(`LINEAR-INVARIANTS.md`), and S3 is zero sets of polynomials of degree ≤ d.
+Conjecture B to a nilpotence condition is [paper, not refereed]. B2's second attack (§6.7: the
+integer affine route, and Proposition B, a no-go for constructions with pairwise-independent
+constraint laws) is [paper, refereed by R3], except the points marked as a sketch or a heuristic;
+it neither proves nor refutes Conjecture B. Nothing here is in Lean.** Written up on 2026-12-10.
+The theory is collaborator V2's. Referee R2 checked every claim independently, re-ran the check of
+the holed marginals with independent code, and required the corrections that are included below.
+V3 attacked Conjecture B. B2 attacked it a second time, and referee R3 checked B2's notes line by
+line, with independent code. Y ran the exact computations on tiny hosts. This file is rung S3 of
+the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
+(`lean/LinearInvariant.lean`), S2 is functions of r linear forms (`LINEAR-INVARIANTS.md`), and S3
+is zero sets of polynomials of degree ≤ d.
 
-Tags, as in `LINEAR-INVARIANTS.md`:
+Tags, as in `LINEAR-INVARIANTS.md`, with [heuristic] added:
 - **[paper, refereed]**: proved on paper by V2 and checked step by step by R2, with R2's
-  corrections included.
+  corrections included. In §6.7 and the items of §7 that cite it: proved on paper by B2 and checked
+  step by step by R3, with R3's corrections and R3's own short arguments (marked R3) included.
 - **[paper, not refereed]**: proved on paper by V3, or noted at write-up, and not checked by a
   second collaborator.
 - **[paper, sketch]**: the argument is written down but not in full.
+- **[heuristic]**: a guiding principle, stated without proof.
 - **[checked]**: an exact or numerical computation run with the scripts of the working notes. Those
   scripts are not in the repository. **[checked, tiny host]**: on a host with at most 8
   constraints, outside the regime of every theorem below.
@@ -59,11 +65,29 @@ the full state [N], and then there is no degree-d zero-set invariant.
   V3 shows that (M1) and (M3) would suffice [paper, not refereed], that (M3) is impossible for S₃
   over F₃ within this strategy, and that it fails for the natural symmetric tables of A₄ over F₂
   and A₅ over F₅ [checked].
+- **The integer affine route (B2).** For k up to the level of Theorem A,
+  Z-sol(k) ⇔ ∧_{q∈{2,3,5}} Z_(q)-sol(k) ⇒ ∧_q F_q-sol(k) ⇒ designs of degree ⌊k/3⌋ over F₂, F₃,
+  F₅, where X-sol(k) means a solution over X of the level-k affine relaxation. Theorem A is itself
+  a Sherali–Adams solution with values in Z[1/|G|]. The last two arrows are not reversible a
+  priori, so the integer lift is stronger than Conjecture B; whether the integer affine relaxation
+  refutes random latin CSPs at level o(n) appears open. [paper, refereed]
+- **Proposition B (B2): a no-go for pairwise-independent constructions.** Over any integral domain
+  in which 60 is not invertible (F₂, F₃, F₅, Z_(q) with q | 60, Z), a solution of the base affine
+  system of an A₅ instance whose constraint laws are all pairwise independent has point-mass single
+  marginals and constraint laws, at one assignment that satisfies every constraint. This holds on
+  connected hosts whose "port graph" has cycles of holonomy of orders 3 and 5, which is the case
+  w.h.p. on random instances (one step sketched). It excludes the transport to these rings of the
+  uniform-measure constructions (Theorem A, Grigoriev, Tulsiani, Chan) and of the q′-local escape
+  of Berkholz–Grohe and Lichter–Pago, not correlated constraint laws ((M1)/(M3)), combinations of
+  solutions over different rings, or designs not built from local measures. A real but narrow
+  no-go: it neither proves nor refutes Conjecture B. [paper, refereed, in R3's corrected form]
 - **Literature.** The known "PC over every field" lower bounds for random CSPs assume lax
-  templates, and a latin relation is never lax. No linear NS or PC degree bound for random A₅
-  equations in characteristic 2, 3 or 5 is known to us. [recalled]
+  templates, and a latin relation is never lax. Chan–Ng–Peng's AIP lower bound for random CSPs
+  needs a neutrality that a latin relation cannot have (by step (i) of Proposition B). No linear NS
+  or PC degree bound for random A₅ equations in characteristic 2, 3 or 5 is known to us. [recalled]
 - **Reading.** Conjecture B is at once the calibrated S3 rung and an apparently open
-  proof-complexity target. No barrier applies to S3.
+  proof-complexity target. No barrier in the sense of `TOPDOWN.md` §5ter applies to S3;
+  Proposition B is a no-go for one class of constructions, not a barrier of that kind.
 
 ## 1. Setting
 
@@ -244,8 +268,9 @@ stronger than a design of degree d. [paper, refereed; the designs are checked, t
   no separator and no zero-set invariant of degree ≤ c·s_exp/(2(c + 3)) over F_q.
 
 The only property of the constraints that the proof uses is that they are latin: any two
-coordinates of R_b fix the third. (The names Theorem A and Conjecture B follow the working notes.
-This Theorem A is unrelated to the Theorem A of `TOPDOWN.md` §1.5.)
+coordinates of R_b fix the third. (The names Theorem A, Conjecture B and Proposition B (§6.7)
+follow the working notes. This Theorem A is unrelated to the Theorem A of `TOPDOWN.md` §1.5, and
+Proposition B to its Theorem B.)
 
 *Proof.* For a set K of constraints with |Sat(K)| ≢ 0 mod q, put
 Unif(K) := |Sat(K)|^{−1}·Σ_{x∈Sat(K)} δ_x, an F_q-valued measure on G^{vars(K)}.
@@ -465,6 +490,9 @@ R2's assessment: plausible, weakly supported, open, and not covered by the liter
   latin sub-squares R_b ∩ (S₁ × S₂ × S₃), whose sides are cosets of a subgroup H, with q ∤ |H|. A
   pairwise-independent measure with full support, or with uniform pair marginals, exists iff
   q ∤ |G|.
+  - This is step (i) of Proposition B (§6.7), proved there over every integral domain, signed
+    measures included. The exact form of the sides is Lemma 9: aK, Kc and K′d with K′ = c^{−1}Kc,
+    cosets of one subgroup and of a conjugate.
 
 ### 6.3 Product measures and holed marginals
 
@@ -487,7 +515,10 @@ points are missing for that:
   one-private step, and every position of every constraint to occur as a private one. This is
   plausible on random hosts but not proved for every notion of closure;
 - with one ψ_v per variable one gets a coset structure per variable, that is, a solution of a
-  quotient CSP. This should fail w.h.p. for random b, but the argument is not written [open].
+  quotient CSP (the coset CSP of §6.7). That this fails w.h.p. for random b is now proved in §6.7,
+  up to the sketched giant component of the (H2) argument (R3): for 1 < h < 60 by the holonomy
+  argument of Proposition B, step (iii); h = 1 is a satisfying assignment; h = 60 needs q ∤ |G|.
+  The first point remains.
 
 **Holed marginals (M1)** [paper, refereed, with R2's correction of one factor]. Take ψ = 1_A with
 |A| ≢ 0 mod q, and tables φ_b on R_b ∩ A³ such that
@@ -645,28 +676,434 @@ that A₅ lacks. Conjecture B is neither proved nor refuted.
 
 - **(a) Constraint-dependent tables, or a gauge per variable** [open; V3]. Self-dual flags F^v, one
   per variable, with N̂_j^{(rs)} F^{v_s}_i ⊆ F^{v_r}_{i+1} for each constraint j.
-- **(b) The integer affine relaxation** [paper, R2's suggestion; not checked]. An integer solution
-  of the level-k affine system (Sherali–Adams of level k without positivity, over Z; affine
-  k-consistency, BA^k in the sense of Berkholz–Grohe and Lichter–Pago [recalled]) reduces mod q to a
-  degree-k NS pseudo-expectation of the one-hot encoding over F_q, for every q at once. By
-  Proposition 2(c), in its valid direction, this gives a design of degree ⌊k/3⌋ − O(1) over every
-  F_q. So Conjecture B would follow from a lower bound of level Ω(n) for the integer affine
-  relaxation on random A₅ systems. This is a natural question in the setting of Chan–Ng and
-  Lichter–Pago, open to R2's knowledge for latin templates.
+  - B2's remark [paper, sketch; not refereed]: a gauge x_v = α_v x′_v β_v turns x_u x_v x_w = b
+    into x′_u c₁ x′_v c₂ x′_w = b′ with constants inserted, and the relations between neighbouring
+    constraints are the edges of the port graph of §6.7. A frame per variable linked by elements of
+    G must then be coherent around the cycles of that graph, whose holonomy is A₅ on random
+    instances, which brings it back to V3's ansatz (tables that depend only on b) unless the flags
+    are generic.
+- **(b) The integer affine relaxation** [paper, refereed; §6.7]. R2's suggestion, carried out by B2
+  and refereed by R3. An integer solution of the level-k affine system (Sherali–Adams of level k
+  without positivity, over Z; affine k-consistency, BA^k in the sense of Berkholz–Grohe and
+  Lichter–Pago [recalled]) reduces mod q to an F_q-solution, and an F_q-solution of level k gives a
+  design of degree ⌊k/3⌋ directly (Lemma 8), without the −O(1) of the route through Proposition
+  2(c). For k up to the level of Theorem A, integer solutions exist iff Z_(2)-, Z_(3)- and
+  Z_(5)-solutions do (Lemma 6, Proposition 7). So Conjecture B would follow from a lower bound of
+  level Ω(n) for the integer affine relaxation on random A₅ systems, a statement that is a priori
+  stronger. It appears to be open, to the knowledge of R2, B2 and R3, for latin templates (§7).
 - **(c) Non-product constructions** [open]: global measures as in Proposition 2(b), or designs not
-  built from a measure at all.
+  built from a measure at all. By Proposition B (§6.7), w.h.p., a construction that yields a
+  solution of the base affine system over F₂, F₃ or F₅ on an unsatisfiable random A₅ instance must
+  have at least one constraint law that is not pairwise independent. Constructions with correlated
+  constraint laws, such as (M1)/(M3), are the route that Proposition B leaves open among
+  constructions by local measures.
+
+### 6.7 The integer affine route and a barrier for pairwise-independent constructions
+
+This is B2's second attack on Conjecture B, refereed by R3. Here [paper, refereed] means proved on
+paper by B2 and checked step by step by R3, with R3's corrections included; arguments marked R3 are
+R3's own. Where B2 and R3 differ, R3's version is given. Route (b) of §6.6 becomes a chain of
+validated implications, and a new no-go, Proposition B, excludes one natural class of
+constructions. **Proposition B is a real but narrow no-go: it neither proves nor refutes
+Conjecture B.** It gives no construction and no obstruction.
+
+**The affine systems.** Fix the host, the right-hand side b and k ≥ 1.
+- An assignment f : X → G of a set X of variables is *valid* if it satisfies every constraint whose
+  scope lies in X.
+- L_k, the level-k affine relaxation (BA^k, affine k-consistency, as in Berkholz–Grohe and
+  Lichter–Pago [recalled]), has one unknown z(X, f) for each set X of at most k variables and each
+  valid f on X, and the equations
+
+    (L1)  Σ_{f′ valid on X, f′|_{X∖{v}} = f} z(X, f′) = z(X ∖ {v}, f)  for every v ∈ X,
+    (L2)  z(∅, ∅) = 1.
+
+  Its coefficients are 0 and ±1. A solution over a ring R is a family of consistent R-valued local
+  measures of mass 1 that vanish on the assignments violating a constraint inside their domain.
+  Over Q with nonnegative values it is a Sherali–Adams solution of level k. Lichter–Pago's variant
+  ("Z-affine k-consistency") keeps only the unknowns of the largest k-consistent family of partial
+  assignments. Everything below holds level by level and variant by variant. X-sol(k) means that
+  L_k has a solution over the ring X.
+- The *base system* keeps only the single marginals z({v}, ·) and the constraint laws
+  μ_j := z(vars(j), ·), with the consistency equations between them (over Z, the AIP relaxation
+  [recalled]). For k ≥ 3, a solution of L_k restricts to a solution of the base system.
+- A constraint law μ_j is *pairwise independent* (PI) if each of its pair marginals is the product
+  of its single marginals: μ_j^{(rs)} = β_r ⊗ β_s.
+
+**Lemma 6 (local–global)** [paper, refereed]. A linear system Mz = c with integer coefficients has
+a solution over Z iff it has one over Z_(p) for every prime p. Once it is solvable over Q, only the
+primes that divide the invariant factors of M matter. Solvability over F_p does not imply
+solvability over Z_(p).
+- *Proof.* Smith normal form: M = UDV, with U and V unimodular and D = diag(d₁, …, d_r, 0, …). For
+  Z ⊆ R ⊆ Q, U and V stay invertible over R, and Mz = c iff D(Vz) = U^{−1}c =: c′. So the system is
+  solvable over R iff c′_i = 0 for i > r and c′_i/d_i ∈ R for i ≤ r. Since Z = ∩_p Z_(p) inside Q,
+  the first claim follows. ∎
+- Over Z_(p) one needs c′_i = 0 for i > r and v_p(d_i) ≤ v_p(c′_i); over F_p, only p | c′_i
+  whenever p | d_i (with d_i := 0 for i > r). The smallest example is p²z = p: solvable over F_p
+  (0 = 0), not over Z_(p) (z = 1/p). Reduction mod p gives Z_(p)-sol ⇒ F_p-sol.
+- Berkholz–Grohe's Lemma 2.1 (Lichter–Pago's Lemma 2.2) is a constructive form: a p-solution and a
+  q-solution (rational solutions with values in {0} ∪ {p^z}, resp. {0} ∪ {q^z}), p ≠ q, combine
+  into the integer solution αp^z·x + βq^z·y, where αp^z + βq^z = 1 [recalled; checked in the text
+  by R3].
+
+**Proposition 7 (Theorem A is a Sherali–Adams solution)** [paper, refereed]. Take the hypotheses
+of Theorem A without any condition on q, and put k_A := ⌊c·s/(2(c + 3))⌋ with s = s_exp(c). For
+every k ≤ k_A, L_k has a solution with values in Z[1/|G|] ∩ [0, 1]: a Sherali–Adams solution of
+level k whose support is a k-consistent family. For A₅ it is a Z_(p)-solution for every p ≥ 7.
+- *Construction.* For |X| ≤ k, let A(X) consist of one constraint through each variable of X
+  (every variable lies in a constraint), and K_X := Cl(A(X)), the closure of §3(ii). Since
+  |A(X)| ≤ k ≤ c·s/6, the closure stays in the regime of expansion and |K_X| ≤ (1 + 3/c)k ≤ s/2.
+  Put z(X, f) := Unif(K_X)[x_X = f].
+- *(L1), (L2), and independence of the choices.* By §3(iii), two closed sets of size ≤ s/2 have the
+  same marginal on their common variables, which contain X. K_∅ = ∅.
+- *The constraints are respected.* If scope(j) ⊆ X and j ∉ K_X, then I = {j} has
+  ∂I = scope(j) ⊆ vars(K_X) and 1 ≤ |I| ≤ s/2: a bad set, which contradicts the closedness of K_X.
+  So j ∈ K_X, and z(X, ·) vanishes on the f that violate j.
+- *Values.* |Sat(K)| = |G|^{|vars K| − |K|} (§3(i)), so z(X, f), a number of extensions divided by
+  |Sat(K_X)|, lies in Z[1/|G|] ∩ [0, 1]. The support is closed under restriction (marginals) and
+  has the forth property (positivity), so it lies in the largest k-consistent family, and
+  Lichter–Pago's variant is solved as well.
+- *Exactly uniform constraint laws when c > 3/5* (R3). Let K := K_{vars(j)}, which contains j. If a
+  nonempty I ⊆ K ∖ {j} had ∂I ⊆ vars(j), then ∂(I ∪ {j}) ⊆ vars(j) ∖ vars(I) would have at most
+  3 − |∂I| elements, and expansion would give c(|I| + 1) ≤ 3 − c|I|, that is c(2|I| + 1) ≤ 3.
+  Linearity excludes |I| = 1, and |I| ≥ 2 needs c ≤ 3/5. So K ∖ {j} is {j}-peelable, and
+  μ_j = Unif(R_{b_j}), a PI law. On random hosts c ≈ 1 − 2δ.
+- Classical in substance: Sherali–Adams lower bounds of level Ω(n) for predicates that carry a
+  pairwise-uniform law [recalled].
+
+**Lemma 8 (level 3d gives degree d)** [paper, refereed]. An F_q-solution of L_k with k ≥ 3d gives a
+design of degree d over F_q.
+- *Proof.* For a packing R with |R| ≤ d, U(R) has at most 3|R| ≤ k variables; put
+  f(R) := Σ_y z(U(R), y) over the valid y on U(R) with R ⊆ π_y. Let |T| ≤ d and X_T := vars(J(T)),
+  so that |X_T| ≤ 3d ≤ k and U(R) ⊆ X_T for every R ∈ Cov(T). By induction on (L1), the marginal of
+  z(X_T, ·) on Y ⊆ X_T is z(Y, ·) (Lichter–Pago, Lemma 2.3 [recalled]), and a valid assignment of
+  X_T restricts to a valid one of Y. So
+
+    Σ_{R∈Cov(T)} f(R) = Σ_{y valid on X_T} z(X_T, y)·#{R ∈ Cov(T) : R ⊆ π_y}.
+
+  A valid y on X_T satisfies J(T), whose scopes lie in X_T, so ∪π_y ⊇ blocks(J(T)) ⊇ T and exactly
+  one R ∈ Cov(T) lies in π_y. The sum is z(∅, ∅) = 1, and Lemma 1(b) gives the design. ∎
+- This is Proposition 2(b) with a consistent local family in place of a global measure. Only the
+  marginals on the sets vars(J) with |J| ≤ d, and on their subsets, are used.
+- It is an implication without loss: d = ⌊k/3⌋, without the −O(1) of R2's route through one-hot
+  Nullstellensatz (Proposition 2(c)). "Without loss" is not optimality: the implication is not an
+  equivalence, and no bound in the other direction is known (compare §2(d)).
+
+**The chain** [paper, refereed]. For A₅ and k ≤ k_A,
+
+  Z-sol(k) ⇔ ∧_{q∈{2,3,5}} Z_(q)-sol(k) ⇒ ∧_{q∈{2,3,5}} F_q-sol(k)
+           ⇒ ∧_{q∈{2,3,5}} (a design of degree ⌊k/3⌋ over F_q).
+
+- The equivalence is Lemma 6 with Proposition 7, which supplies the Z_(p)-solutions for p ≥ 7; so
+  it holds only for k ≤ k_A. The middle arrow is reduction mod q, the last one is Lemma 8.
+- The last two arrows are not reversible a priori (Lemma 6, Lemma 8). So a lower bound of level
+  Ω(n) for the integer affine relaxation on random A₅ systems, equivalently Z_(2)-, Z_(3)- and
+  Z_(5)-solutions of level Ω(n), would prove Conjecture B, and is a priori a stronger statement.
+- Whether the integer affine relaxation (affine k-consistency over Z, or AIP) refutes random latin
+  CSPs at level o(n) is open, to the knowledge of B2 and R3. Lichter–Pago's Theorem 1.2 does not
+  cover it (R_b is not a coset, §7). Neither do the "PC over every field" theorems (a latin relation
+  is not lax) nor Chan–Ng–Peng's AIP theorem (a latin relation is not τ-neutral, §7).
+
+**Lemma 9 (latin sub-squares are cosets)** [paper, refereed]. For A ⊆ G put Lt(A) := {g : gA = A}
+and Rt(A) := {g : Ag = A}.
+- (a) If |AB| = |A| = |B|, then A = aK and B = Kc with K = Rt(A) = Lt(B).
+- (b) If R_b ∩ (A₁ × A₂ × A₃) is a latin sub-square (each of its three projections to a pair of
+  coordinates is a bijection onto A_r × A_s), then |A₁| = |A₂| = |A₃| =: h, Rt(A₁) = Lt(A₂),
+  Rt(A₂) = Lt(A₃) and Lt(A₁) = b·Rt(A₃)·b^{−1}. So the sides are cosets A₁ = aK, A₂ = Kc = cK′ and
+  A₃ = K′d, with K′ = c^{−1}Kc.
+- (c) Conversely, for cosets A₁ = aK, A₂ = Kc = cK′ and A₃ = K′d, R_b ∩ (A₁ × A₂ × A₃) is a latin
+  sub-square iff b ∈ A₁A₂A₃. The third relation of (b) follows from the first two and
+  b ∈ A₁A₂A₃.
+
+*Proof (R3).*
+- (a) For a ∈ A, aB ⊆ AB and |aB| = |AB|, so aB = AB, and A^{−1}A ⊆ K := Lt(B). K acts freely on
+  B, so |K| ≤ |B|, and A ⊆ aK gives |A| ≤ |K|. So A = aK, B = Kc and K = Rt(A) = Lt(B).
+- (b) If the sub-square is latin, its pair projections are bijections, so |A_r| = h for every r,
+  and A₁A₂ ⊆ bA₃^{−1}, A₂A₃ ⊆ A₁^{−1}b, A₃b^{−1}A₁ ⊆ A₂^{−1}. So each of these products has size h,
+  and (a) gives the relations.
+- (c) With A₁ = aK, A₂ = Kc = cK′, A₃ = K′d and b ∈ aKcd, the three completions are checked
+  directly. ∎
+
+[checked] R3 tested "latin iff Rt(A₁) = Lt(A₂), Rt(A₂) = Lt(A₃) and b ∈ A₁A₂A₃" with independent
+code on 6,372,212 quadruples (A₁, A₂, A₃, b) of cosets of the same size, with A₃ arbitrary (290,600
+latin, 6,081,612 not): no exception, and the third relation was never independent. B2's own test
+was correct but not discriminating (it took A₃ forced by A₁, A₂ and b, so both sides of the
+equivalence always held), and the size-3 part of B2's second test was circular. The proof makes
+both unnecessary.
+
+**The port graph and the coset CSP** [paper, refereed, as statements about the coset CSP].
+- *Port graph* (B2's term; its vertices are not ports of C_b). Two vertices L_v and R_v for each
+  variable v. A constraint j with scope (u, v, w) and right-hand side b gives three edges: R_u — L_v
+  and R_v — L_w without voltage, and R_w → L_u with voltage b. A *value* is an assignment p ↦ γ_p
+  of subgroups of G with γ_p equal at the two ends of an edge without voltage, and
+  γ_{L_u} = b·γ_{R_w}·b^{−1} along a voltage edge. By Lemma 9, sets S_v such that every
+  R_{b_j} ∩ Π_r S_{W(j,r)} is a latin sub-square give the value γ_{L_v} := Lt(S_v),
+  γ_{R_v} := Rt(S_v).
+- *Holonomy.* The holonomy of a closed walk is the product of the voltages along it, with b^{−1}
+  for a voltage edge traversed backwards. If γ is a value and a cycle based at p has holonomy x,
+  then x normalises γ_p. Hol_p is the group of the holonomies of the closed walks at p.
+- *Shape.* On a 4-regular host the port graph is bipartite (R against L) and 4-regular, with no
+  edge L_v — R_v. A path R_a — L_b — R_c means that a and c both precede b, in two constraints, so
+  the cycles of length 2ℓ are the Berge cycles of length 2ℓ of the host with alternating
+  orientation. On a linear host the shortest have length 4. Each constraint has a single voltage
+  edge, so when the b_j are random and independent of the host, the holonomy of a cycle with at
+  least one voltage edge is uniform on G.
+- *The coset CSP* (R3's definition). Fix a subgroup H. The variables are those of the instance; the
+  domain D_H is the set of left cosets of the conjugates of H; constraint j allows
+  (A_u, A_v, A_w) ∈ D_H³ iff R_{b_j} ∩ (A_u × A_v × A_w) is a latin sub-square. For H = 1 it is the
+  instance itself.
+
+The subgroups of A₅ [checked: B2's table, reproduced by R3 with independent code and the opposite
+composition convention]. A₅ has one conjugacy class of subgroups of each order 1, 2, 3, 4, 5, 6,
+10, 12, 60. For the proper nontrivial ones:
+
+| H | [G : N(H)] (conjugates) | \|N(H)\| | [N(H) : H] | elements that normalise no conjugate of H | primes q \| 60 with q ∤ \|H\| |
+|---|---|---|---|---|---|
+| Z₂ | 15 | 4 | 2 | orders 3 and 5 | 3, 5 |
+| Z₃ | 10 | 6 | 2 | order 5 | 2, 5 |
+| V₄ | 5 | 12 | 3 | order 5 | 3, 5 |
+| Z₅ | 6 | 10 | 2 | order 3 | 2, 3 |
+| S₃ | 10 | 6 | 1 | order 5 | 5 |
+| D₅ | 6 | 10 | 1 | order 3 | 3 |
+| A₄ | 5 | 12 | 1 | order 5 | 5 |
+
+**Proposition 10 (the coset CSP is refuted)** [paper, refereed]. Let H ≠ 1, G, and let R be a ring
+in which [G : N(H)] is not invertible. If some vertex p has Hol_p transitive on the conjugates of H
+(Hol_p = A₅ suffices), then the coset CSP has no R-solution of level 3. For R = F_q or Z_(q) it
+suffices that every Hol_p-orbit on the conjugates of H has a size divisible by q.
+- *Proof.* A solution gives consistent laws ζ_v on D_H and ζ_j on the allowed triples. Push ζ_v
+  forward by Lt and Rt to laws on the conjugates of H at L_v and R_v. On the support of ζ_j the
+  edge relations hold pointwise, so along each edge one law is the image of the other under the
+  voltage, and the law at p is invariant under Hol_p. If Hol_p is transitive, the law at p is a
+  constant c on the [G : N(H)] conjugates, and its mass c·[G : N(H)] cannot be 1. In the second
+  case the law is constant on each orbit, and its mass lies in qR. ∎
+- For A₅ over F_q or Z_(q), this covers every proper nontrivial H of order prime to q except
+  (q, H) = (3, V₄), since [G : N(V₄)] = 5.
+- Pointwise: a cycle whose holonomy normalises no conjugate of H carries no value. The constraints
+  of a 4-cycle of the port graph involve at most 8 variables, so near a 4-cycle of bad holonomy the
+  coset CSP is unsatisfiable on at most 8 variables.
+- *Three layers* [heuristic; B2]. |G| = [G : N(H)]·[N(H) : H]·|H| splits a coset structure into a
+  port layer (a value in the conjugates of H, the voltage CSP above), an internal layer (the choice
+  of a coset in its N(H)-class, an N(H)/H-torsor, with the condition b ∈ A₁A₂A₃), and the uniform
+  measure inside the coset. A measure uniform in every layer has denominator |G|, so when q | |G|
+  one layer would have to be a genuine global choice. This guides the reading; it is not proved.
+
+**Proposition B (pairwise-independent constraint laws are frozen; B2)** [paper, refereed, in R3's
+corrected form]. Let G = A₅ and let R be an integral domain in which 60 is not invertible (for
+instance F₂, F₃, F₅, Z_(2), Z_(3), Z_(5) or Z). Assume:
+- (H1) the host is connected;
+- (H2) the port graph has a cycle whose holonomy has order 5 and a cycle whose holonomy has order 3.
+
+Let z be an R-solution of the base system whose constraint laws μ_j are all pairwise independent.
+Then every single marginal is a point mass δ_{g_v}, every constraint law is μ_j = δ_{g|vars(j)},
+and the assignment g satisfies every constraint. In particular an unsatisfiable instance has no
+such solution.
+- Positivity is never used, so signed measures are covered. A solution of L_k with k ≥ 3, or of its
+  k-consistent variant, restricts to a solution of the base system, so "level ≥ 3" in B2's draft is
+  more than is needed.
+- (H2) is used only through this: for every order h of a proper nontrivial subgroup with h
+  invertible in R, some cycle has a holonomy that normalises no subgroup of order h. Over F₅ and
+  Z_(5) (h ∈ {2, 3, 4, 6, 12}) one cycle of order 5 suffices. Over F₂ and Z_(2) (h ∈ {3, 5}), and
+  over F₃ and Z_(3) (h ∈ {2, 4, 5, 10}), both orders are needed. Over Z, step (i) alone gives h = 1.
+- If 60 is invertible in R, the uniform law on R_b passes: for c > 3/5, Proposition 7 gives PI
+  solutions, with h = 60, over Z[1/60] for k ≤ k_A.
+
+*Proof.*
+- (i) *A PI law is uniform on a latin sub-square of invertible side.* A measure on R_b is determined
+  by any one of its pair marginals, so PI gives μ(a) = β₁(a₁)β₂(a₂) = β₁(a₁)β₃(a₃) = β₂(a₂)β₃(a₃)
+  on R_b. The supports S_r of the β_r are nonempty, since Σβ_r = 1. For (a₁, a₂) ∈ S₁ × S₂,
+  β₁(a₁)β₂(a₂) ≠ 0 because R is a domain, so the completion a₃ lies in S₃; likewise for the other
+  pairs. So R_b ∩ ΠS_r is a latin sub-square, |S_r| = h, and Lemma 9 applies. Cancelling nonzero
+  factors gives β₁(a₁) = β₂(a₂) = β₃(a₃) on every triple of the sub-square, so the three β_r equal
+  one constant c on their supports. Then hc = 1, h is invertible in R, and μ = c²·1_{sub-square}.
+  Only integrality is used.
+- (ii) *h depends only on v, and is constant.* β_v = z({v}, ·) is the single marginal at v of every
+  constraint law that contains v, so S_v and h depend only on v. The three sides of a sub-square
+  have the same size, so h is constant on a connected host (H1).
+- (iii) *1 < h < 60 is impossible.* h ≠ 60 since 60 is not invertible. Otherwise the S_v are cosets
+  of conjugates of a subgroup of order h, Lemma 9 holds on every constraint with these global S_v,
+  so (Lt(S_v), Rt(S_v))_v is a value of the port graph, and the holonomy of every cycle normalises
+  the value at its base. By the table, an element of order 5 normalises no subgroup of order 2, 3,
+  4, 6 or 12, and an element of order 3 none of order 2, 5 or 10. This contradicts (H2).
+- (iv) *h = 1.* Then β_v = δ_{g_v}, and μ_j = δ_{g|vars(j)} is supported on R_{b_j}. So g
+  satisfies every constraint. ∎
+
+[checked] R3, exhaustively: the PI measures on R_b with values in F_m are exactly the uniform
+measures on latin sub-squares of side invertible mod m, Σ_K [G : K]² of them over the subgroups K
+of order invertible mod m. For Z₃ (m = 2, 3, 5), S₃ (m = 2, 3, 5), Z₆ (m = 3) and A₄ (m = 2) this
+gives 10, 9, 10, 40, 63, 68, 45 and 208 measures.
+
+**Two corrections** (R3).
+- *Only the single marginals and the constraint laws are frozen.* B2's draft concluded that z itself
+  is the indicator of g. This is false. R3's counterexample [paper, refereed; checked]: A₅,
+  variables 0, …, 4, constraints (0, 1, 2) and (2, 3, 4), g a satisfying assignment, and
+
+    z(X, ·) := δ_{g|X} + [{0, 3} ⊆ X]·ν ⊗ δ_{g|X∖{0,3}},  ν := (δ_x − δ_{x′}) ⊗ (δ_y − δ_{y′}),
+
+  with ν a law on (x₀, x₃), x ≠ x′ and y ≠ y′. ν has zero single marginals, and at level 3 no set X
+  that contains {0, 3} contains a scope, so z solves L₃ over Z, hence over every ring (1,002
+  equations checked). Its single marginals and constraint laws are point masses, but z({0, 3}, ·)
+  has 5 support points. A global signed measure on Sat with 5 support points does the same at every
+  level. The correct conclusion is the one stated above, and it suffices for "an unsatisfiable
+  instance has no PI solution".
+- *Mixtures of latin sub-square laws are not covered.* B2's draft said that the barrier also covers
+  mixtures of uniform laws on latin sub-squares. This is false as stated. Every R-valued law on R_b
+  is a combination of point masses, which are uniform laws on latin sub-squares of side 1, so these
+  mixtures are all laws, including those of a hypothetical solution proving Conjecture B; and a
+  combination of PI laws is not PI, since Σ_i w_iβ_i^r ⊗ β_i^s ≠ (Σ_i w_iβ_i^r) ⊗ (Σ_i w_iβ_i^s) in
+  general. What holds besides Proposition B concerns *lifted solutions*: solutions of the affine
+  relaxation of the coset CSP for a proper nontrivial H of invertible order (h ≠ 1, 60), pushed onto
+  the instance with the uniform law on each sub-square. They are refuted at level 8 near a 4-cycle
+  of bad holonomy (on a given random instance, with probability ≥ 1 − e^{−Θ(1)}); at level O(log n)
+  w.h.p. [paper, sketch: through the cycles of P₀ below, with, for q = 2, 3, a connected set that
+  carries both kinds of cycles]; and at level 3 when q | [G : N(H)] (Proposition 10). Lifts that
+  include h = 1 are as general as solutions of L_k themselves, and are not excluded.
+
+**(H1) and (H2) on random instances.** Random host; b_j independent, uniform on A₅, and
+independent of the host.
+- (H1) holds w.h.p. [recalled]. The port graph was connected in every sample [checked].
+- (H2) [paper, refereed, except the giant component, which is a sketch; R3]. Let P₀ be the subgraph
+  of the port graph formed by the edges without voltage. Call the voltage edge of j *internal* if
+  R_{W(j,3)} and L_{W(j,1)} lie in the same component of P₀. A path of P₀ closed by an internal
+  voltage edge is a cycle with holonomy exactly b_j^{±1}. Given the host, with N internal voltage
+  edges, (H2) fails with probability at most 0.6^N + (2/3)^N, and the cycle of order 5, which is
+  all that is needed over F₅ and Z_(5), is missing with probability at most 0.6^N. Hol_p = A₅ as
+  soon as the internal b_j generate A₅. It remains that N → ∞ w.h.p.: P₀ has mean degree 8/3
+  and branching factor E[D(D − 1)]/E[D] = 2 > 1 (D ≈ Bin(4, 2/3)), so it has a giant component by
+  a standard argument of Molloy–Reed type [paper, sketch; not written]. This replaces B2's sketch
+  with cycles of length O(log n) and independent holonomies, which needed a family of cycles with
+  disjoint voltage edges that was not constructed.
+- *Numerics* [checked: B2's scripts rerun by R3, and R3's independent code, with another generator
+  of linear hosts, exact enumeration of the 4-cycles and the opposite composition convention]. On 9
+  instances (n = 300 three times, 3,000 three times, 30,000 once, and two planted instances): the
+  port graph is connected and Hol = A₅; there are 17 to 26 four-cycles (expected 20.25 in the
+  configuration model: 6⁴/8 Berge 4-cycles, a fraction 2/16 of them with alternating orientation);
+  holonomies of orders 1, 2, 3 and 5 occur on 4-cycles in all 9. The expected proportions on
+  4-cycles are about 21 %, 20 %, 27 % and 32 % for orders 1, 2, 3 and 5, and about 20 % of the
+  4-cycles carry no voltage edge. (B2's draft gave about 40 % of order 5 and 1/3 of order 3 on
+  4-cycles, slightly high; about 40 % and 33 % is what R3 measured among internal voltage edges, as
+  the uniform law on A₅ predicts: 24/60 and 20/60.) The giant component of P₀ holds about 98 % of
+  the vertices, and about 90 % of the voltage edges are internal. 4-cycles alone give (H2) only with
+  probability 1 − e^{−Θ(1)}: there is no 4-cycle of order 5 with probability about e^{−6.4}.
+- *Planted instances* (b_j = x_u x_v x_w for a random x). The holonomy has the same law [checked],
+  and the only PI solution is the point mass at a solution. So Proposition B is about a class of
+  constructions, not about satisfiability.
+
+**Scope** [paper, refereed; R3].
+- *What Proposition B excludes.* Every construction that yields an R-solution of the base system (a
+  fortiori of L_k with k ≥ 3, or of its k-consistent variant), R a domain in which 60 is not
+  invertible, in which every constraint law is PI, equivalently (step (i)) uniform on one latin
+  sub-square. Under (H1) and (H2), so w.h.p. on random instances (one step sketched), such a
+  solution exists only if the instance is satisfiable. This contains:
+  - the uniform measures on the solutions of a closure: Theorem A, Grigoriev,
+    Buss–Grigoriev–Impagliazzo–Pitassi, Schoenebeck, Tulsiani and Chan, whose constraint laws are
+    uniform on R_b (exactly so for c > 3/5, Proposition 7);
+  - the q′-local escape of Berkholz–Grohe and Lichter–Pago (below), whose laws are uniform on
+    R_b ∩ ΠS_v.
+
+  So these constructions do not transport to F₂, F₃, F₅, or to the Z_(q) lift, on random A₅
+  instances. For constructions of this kind, Proposition B carries out the repair R2 asked for in
+  §6.3: w.h.p. there is no coset structure per variable with 1 < h < 60.
+- *What it does not exclude.*
+  1. Constructions with correlated (non-PI) constraint laws, in particular the (M1)/(M3) ansatz of
+     §6.3–§6.5.
+  2. Affine or integer combinations of PI solutions over different rings. In the mechanism of
+     Berkholz–Grohe's Lemma 2.1, a combination of Q-solutions with various denominators can be a
+     Z_(q)-solution although none of them is, and its laws are not PI.
+  3. Mixtures at the level of laws (above).
+  4. Lifts of the coset CSP that include h = 1.
+  5. Constructions that are PI on most constraints only. The local version (if all constraint laws
+     of a connected sub-hypergraph are PI, and its port graph has a cycle of bad holonomy for every
+     invertible h, then the solution is frozen there) freezes the PI region but contradicts
+     nothing, since a frozen satisfiable region is allowed.
+  6. Designs that come from no family of local measures. Conjecture B is about designs, which are
+     weaker than F_q-solutions of L_{3d} (Lemma 8).
+- *Consequence.* W.h.p., in characteristic 2, 3 or 5, a solution of the base system on an
+  unsatisfiable random A₅ instance has at least one constraint law that is not PI. For A₅ the PI
+  class fails in the port layer, which has the same law on planted instances, so the failure is not
+  a refutation and signals no invariant of low degree.
+
+**The Lichter–Pago and Berkholz–Grohe mechanism** [recalled, read in full text by B2 and R3; the
+analysis for A₅ is paper, refereed].
+- *What it does* (B2's reading). (a) Local–global, as in Lemma 6. (b) For Tseitin systems over an
+  abelian group Γ on an expander, the uniform measure on the robustly consistent partial
+  assignments, Ψ([ψ]) = |Γ|^{−rk(dom ψ)} (Berkholz–Grohe, Lemma 4.8): Theorem A in substance. (c) If
+  all constants lie in a p-subgroup Δ ≤ Γ, restricting every variable to Δ gives a Tseitin system
+  over Δ, whose solution (b) has powers of p as denominators (Berkholz–Grohe, Corollary 4.9;
+  Lichter–Pago, Lemma 4.10, which they derive from Berkholz–Grohe's Lemmas 4.6 and 4.8 and
+  Corollary 4.9). (d) An "or-construction": the instance contains, for each prime p_i, a global mode
+  in which (c) applies (Lichter–Pago, Theorem 1.1 with Z₂ and Z₃; Theorem 1.2(2), the same coded in
+  S₁₈). In short: for each q, a global escape to a structure of order prime to q, compatible with
+  all the constants, inside which Theorem A applies.
+- *Why it does not apply to random A₅.* The escape would be a solution of the coset CSP for some H
+  of order prime to q: cosets S_v with every R_{b_j} ∩ ΠS_v latin, carrying uniform laws. Its
+  constraint laws are PI, so Proposition B excludes it. As a solution of the coset CSP it fails near
+  any 4-cycle of bad holonomy, and w.h.p. globally (by the (H2) argument, one step sketched); for
+  q | [G : N(H)] even its affine relaxation is refuted at level 3 (Proposition 10). So step (c) has
+  no analogue on random A₅ instances, for any H and any q ∈ {2, 3, 5}. Step (a) is not excluded as
+  such (item 2 above).
+- *When it does apply.* If all b_j lie in one subgroup of order prime to q, which is not generic.
+  For instance, if all b_j lie in A₄, Proposition 7 for the group A₄ (on an expanding host),
+  extended by 0, gives a Z[1/12]-solution, hence a Z_(5)-solution. This is Theorem A for A₄, not
+  Berkholz–Grohe's Corollary 4.9, which is stated for abelian Γ (R3's correction of B2).
+
+**Calibration: Z₃ over F₃** [paper, refereed]. The only subgroup of order prime to 3 is 1, so steps
+(i), (ii) and (iv) of Proposition B, under (H1) only, freeze every PI solution: h ∈ {1, 3}, and 3 is
+not invertible. No holonomy is involved, since Z₃ is abelian.
+- This is consistent but nearly vacuous: for Z₃ over F₃ and an unsatisfiable b, the base system
+  itself is refuted by Gauss. Take λ with λᵀM = 0 and λᵀb ≠ 0 for the linear system over Z₃, and
+  apply it to the expectations E_{μ_j}[a₁ + a₂ + a₃] = b_j.
+- For Z₆ over F₃ with H = Z₂, the construction fails in the internal layer, which is the quotient
+  system over Z₃, refuted by Gauss through Z₆ → Z₃ (Hom(Z₆, F₃) ≠ 0).
+- For A₅ it fails in the port layer, which is present on planted instances as well, so there the
+  failure of the PI class is not a refutation. Over F₂, h = 3 is allowed for Z₃, and Theorem A
+  applies.
+
+**Lemma 11 (convolution; B2)** [paper, refereed; narrow scope]. In V3's formalisation (§6.4) take
+A = G, so that β : G → F_q^×. Suppose N̂_{(12)} and N̂_{(21)} are both convolution operators:
+N̂_{(12)}[x, y] = κ(x^{−1}y) and N̂_{(21)}[y, x] = κ′(y^{−1}x). Then supp κ ⊆ K := {g : β(xg) = β(x)
+for all x}, a subgroup of order prime to q, so κ ∈ F_q[K]. If moreover κ lies in the Jacobson
+radical J(F_q[G]), then κ = 0.
+- *Proof.* β-adjointness gives β(x)κ(x^{−1}y) = β(y)κ′(y^{−1}x); with y = xg,
+  β(x)κ(g) = β(xg)κ′(g^{−1}). For g ∈ supp κ, β(xg)/β(x) =: λ(g) does not depend on x, and summing
+  β(xg) = λ(g)β(x) over x gives λ(g) = 1. β is constant on the cosets xK and has mass 1, so |K| is
+  invertible in F_q. If α ∈ J(F_qG) ∩ F_qK and γ ∈ F_qK, then 1 − γα is invertible in F_qG; the
+  F_qK-bilinear projection π_K : F_qG → F_qK gives π_K((1 − γα)^{−1})·(1 − γα) = 1, a left inverse
+  in F_qK, hence an inverse. So α ∈ J(F_qK), which is 0 by Maschke. ∎
+- So the most natural source of nilpotence that is robust to holonomy, the two-sided ideal
+  J(F_q[A₅]), cannot be used in convolution form. For q = 2, K ∈ {1, Z₃, Z₅} and F₂[K] is
+  commutative and semisimple, so every nilpotent correlation of convolution type vanishes. For
+  q = 3 and q = 5 the non-abelian candidates, K = D₅, resp. S₃ and A₄, leave nilpotents of F_q[K]:
+  not excluded, and not tested.
+- Scope: the lemma needs A = G and both operators of convolution type. It does not cover
+  A = G ∖ {e}, which §6.5 treats (holes and group algebras).
+
+**Reading.**
+- Route (b) of §6.6 is now a validated chain. The integer, or Z_(q), lift would prove Conjecture B
+  and is a priori stronger; its status is that of an apparently open question on the integer affine
+  relaxation of random latin CSPs.
+- Proposition B is a real but narrow no-go. It formalises that neither the uniform construction of
+  Theorem A nor the q′-local escape of Berkholz–Grohe and Lichter–Pago transports to
+  characteristic 2, 3 or 5 for random A₅, and it explains why Chan–Ng–Peng's AIP neutrality fails
+  for latin relations (§7).
+- It neither proves nor refutes Conjecture B. Among constructions by local measures, those with
+  correlated constraint laws, such as (M1)/(M3), are the route it leaves open; combinations of
+  solutions over different rings, and designs not built from local measures, are not excluded
+  either.
 
 ## 7. Literature [recalled]
 
-R2 read abstracts and HTML versions only; V2's items are recalled. To the best of the collaborators'
+R2 read abstracts and HTML versions only; V2's items are recalled. B2 and R3 read Lichter–Pago
+and Berkholz–Grohe in full text, and R3 read §1 and §4 of Chan–Ng–Peng; what they report keeps the
+tag [recalled], except the short arguments marked otherwise. To the best of the collaborators'
 knowledge:
 - **Real SoS and Sherali–Adams.** R_b carries a pairwise-uniform law (it is latin), so SoS needs
   degree Ω(n) on random instances (Benabbas–Georgiou–Magen–Tulsiani; Kothari–Mori–O'Donnell–Witmer
   2017). This is characteristic 0 only; Z₃ shows that it says nothing in a characteristic q with
   q | |G|.
 - **PC over every field for random CSPs.** Conneryd–de Rezende–Nordström–Pang–Risse (FOCS 2023;
-  3-colouring of random graphs), Chan–Ng (STOC 2025) and Conneryd–Ghannane–Pang (SODA 2026: PC
-  degree Ω(n) over every field for random CSPs whose templates are "lax and null-constraining").
+  3-colouring of random graphs), Chan–Ng (STOC 2025; ECCC TR25-026) and Conneryd–Ghannane–Pang
+  (SODA 2026: PC degree Ω(n) over every field for random CSPs whose templates are "lax and
+  null-constraining").
   - Lax means: for each coordinate, some values of the other coordinates make every value of that
     coordinate satisfying.
   - A latin relation is never lax, since two coordinates fix the third. So these theorems exclude
@@ -677,11 +1114,30 @@ knowledge:
   do not concern random instances on a 4-regular linear host.
 - **Alekhnovich–Razborov immunity.** R_b has degree-2 consequences in the one-hot encoding, so the
   immunity argument does not apply as such (V2).
-- **Lichter–Pago** (ICALP 2025): limits of affine relaxations over Z (BA^k, affine k-consistency).
-  A neighbouring object (signed local measures) and a different question.
+- **Chan–Ng–Peng** ("How random CSPs fool hierarchies", ECCC TR24-066). Their Theorem 1.1 gives
+  AIP lower bounds of linear level on random instances, under "τ-neutrality for AIP" with τ ≥ 2
+  (Definitions 4.1–4.3: for every a ∈ D^k, each relation carries a Z-valued measure whose marginals
+  on every set T of at most τ coordinates are the point masses at a_T). A latin relation R_b is
+  never τ-neutral for τ ≥ 2 [paper, refereed; R3]: for a ∉ R_b such a measure would be PI over Z,
+  hence, by step (i) of Proposition B (Z^× = {±1}), a point mass at a point of R_b, whence a ∈ R_b.
+  So the theorem does not cover latin CSPs, and step (i) is exactly what forbids it.
+- **Lichter–Pago** (ICALP 2025; arXiv 2407.09097): limits of affine relaxations over Z (BA^k,
+  affine k-consistency). Theorem 1.1 uses a 7-element Maltsev template and constructed instances;
+  Theorem 1.2 concerns coset-CSPs, with an S₁₈ version in 1.2(2); there are no random instances.
+  Their Lemma 2.4: a relation is a coset of a subgroup of Γ^r iff xy^{−1}z is a polymorphism. For A₅
+  the relation R_e is not closed under it [paper, refereed; R3]: (a, a^{−1}, e), (e, e, e) and
+  (c, c^{−1}, e) give (ac, a^{−1}c^{−1}, e), which lies in R_e only if a and c commute. So equations
+  over A₅ are not a coset-CSP, and Theorem 1.2 does not apply. Lichter–Pago also recall that systems
+  of equations over Γ are NP-complete iff Γ is non-abelian. Their Lemma 4.10, derived from
+  Berkholz–Grohe, is the restriction step of the q′-local escape (§6.7).
+- **Berkholz–Grohe** (arXiv 1607.04287): the local–global Lemma 2.1, Tseitin systems over abelian
+  groups (Lemma 4.8, the uniform measure on robustly consistent assignments; Corollary 4.9, the
+  restriction to a p-subgroup), and CFI structures. Nothing on random equations over A₅.
 - **No linear NS or PC degree bound is known to us for random equations over A₅, or over any
   non-abelian group, in a characteristic dividing |G|** (a quick, non-exhaustive search). Conjecture
-  B is weaker than such a bound (Proposition 2), and appears to be new and open.
+  B is weaker than such a bound (Proposition 2), and appears to be new and open. Nor is a lower
+  bound of level Ω(n) for the integer affine relaxation, or AIP, on random latin CSPs known to B2
+  and R3; it would give Conjecture B (§6.7).
 
 ## 8. Experiments on tiny hosts [checked, tiny host]
 
@@ -771,6 +1227,11 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
 - R2: the (M1) table of §6.3, with independent code; the exhaustive search for packings covering
   the set Q of Proposition 3; the expansion profiles of K₄ and of the Möbius–Kantor host.
 - V3: the flag searches and the exact computation for A₅ over F₅ (§6.5).
+- B2 and R3 (§6.7; these are not tiny-host computations): the subgroup table of A₅; the test of
+  Lemma 9 (B2's not discriminating, R3's independent one on 6,372,212 quadruples); the holonomy of
+  the port graph on random and planted instances up to n = 30,000 (B2's scripts rerun by R3, and
+  R3's independent code); R3's exhaustive classification of PI measures for Z₃, S₃, Z₆ and A₄; and
+  R3's check of the level-3 counterexample of §6.7 (1,002 equations of L₃).
 
 ## 9. Reading
 
@@ -783,14 +1244,25 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
     Z₃ has a degree-1 invariant and A₅ would have none of degree o(n). With Theorem A, A₅ would have
     no good field;
   - **an apparently open proof-complexity target.** It would follow from a linear NS degree bound
-    for random A₅ equations in characteristic 2, 3 or 5, or from a linear lower bound for the
-    integer affine relaxation, and neither is known (§7).
+    for random A₅ equations in characteristic 2, 3 or 5, or from a lower bound of level Ω(n) for
+    the integer affine relaxation (equivalently, Z_(2)-, Z_(3)- and Z_(5)-solutions of that level;
+    §6.7), and neither is known (§7). Both are a priori stronger than Conjecture B.
+- **A no-go for one class of constructions.** In characteristic 2, 3 or 5, and over Z_(2), Z_(3),
+  Z_(5), Proposition B shows that the uniform-measure argument of Theorem A, and the q′-local escape
+  of Berkholz–Grohe and Lichter–Pago, do not transport to random A₅ instances (w.h.p., with one step
+  sketched): pairwise-independent constraint laws are frozen at a satisfying assignment. The
+  obstruction sits in the holonomy of the port graph, which has the same law on planted instances;
+  it signals no invariant of low degree. This is narrow: it says nothing about correlated
+  constraint laws, combinations of solutions over different rings, or designs not built from local
+  measures, and it neither proves nor refutes Conjecture B.
 - **Closure.** At d ≥ 2 the closure of an invariant can do more than a design (§5). This is shown
   only on a degenerate tiny host. For lower bounds the design suffices, and that is what Theorem A
   proves.
 - **No barrier.** By the table of `TOPDOWN.md` §5ter, "F_q-degree > d(q − 1)" is natural and useful
   for every d < N − 1, so no barrier applies to S3. That a degree argument (Theorem A) works in the
-  non-modular case is consistent with this.
+  non-modular case is consistent with this. Proposition B is not a barrier in this sense: it is a
+  no-go for one class of constructions of designs (pairwise-independent constraint laws), internal
+  to the S3 question, not an obstruction of the natural-proofs or relativization type.
 - **Not a circuit bound.** The degree of a polynomial is not circuit size: a polynomial of degree
   Θ(n) can have a small circuit. Nothing here is a circuit lower bound, and nothing here proves
   NP ⊄ P/poly.
@@ -800,10 +1272,24 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
 - **Conjecture B**: A₅ over F₂, F₃ and F₅, on random hosts.
 - **(M3)** for A₅ with arbitrary tables, not conjugation-invariant; tables that depend on the
   constraint, or a gauge per variable (§6.6(a)).
-- **The integer affine relaxation**: a lower bound of level Ω(n) on random A₅ systems, which would
-  give Conjecture B (§6.6(b)).
+- **The Z_(q) lift (the Z-affine question)**: whether random A₅ systems have Z_(2)-, Z_(3)- and
+  Z_(5)-solutions of the level-k affine relaxation for k = Ω(n), equivalently integer solutions.
+  This would give Conjecture B and is a priori stronger (§6.7). It is the question "does the
+  integer affine relaxation, or AIP, refute random latin CSPs at level o(n)?", open to the
+  knowledge of R2, B2 and R3.
+- **Constructions with correlated constraint laws**: the route that Proposition B leaves open among
+  constructions by local measures (§6.7). B2's suggested next steps:
+  - (M3) for A₅ with A = G ∖ {e} and non-symmetric tables that depend on b, through an ansatz
+    equivariant under the centraliser C_G(b), or through rank computations on the algebra
+    generated by the words, in place of the flag search;
+  - decorrelation through nilpotents of F_q[K] for a non-abelian subgroup K of order prime to q
+    that stabilises β: D₅ for q = 3, S₃ or A₄ for q = 5. This is what Lemma 11 leaves; untested.
+- **(H2) w.h.p.**: a written proof that the voltage-free subgraph P₀ of the port graph has a giant
+  component, with N → ∞ internal voltage edges (§6.7; sketched, and checked numerically).
 - **A review of V3's material**: the expansion in W₀-labellings and Proposition 5.
-- **Product measures with one ψ_v per variable**: the quotient-CSP argument for the no-go (§6.3).
+- **Product measures with one ψ_v per variable**: the coset-structure part of the no-go is now
+  given by Proposition B, up to the sketched giant component; the full-support condition of §6.3
+  remains.
 - **The other modular pairs with Hom(G, F_q) = 0**, S₃ over F₃ and A₄ over F₂: not covered by
   Theorem A. For S₃ over F₃ the fixed-table strategy is impossible (§6.5), which says nothing about
   designs as such.
@@ -837,6 +1323,33 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
   the integer affine route.
 - **Attack on Conjecture B:** V3. The formalisation of (M3), the expansion in W₀-labellings,
   Proposition 5, and the negative computations.
+- **Second attack on Conjecture B:** B2. The integer affine chain (local–global, Theorem A as a
+  Sherali–Adams solution, level 3d ⇒ degree d), latin sub-squares as cosets, the port graph and
+  its holonomy, Proposition B, the analysis of the Lichter–Pago and Berkholz–Grohe mechanism, the
+  calibration, the convolution lemma, the holonomy computations, and the full-text reading of
+  Lichter–Pago and Berkholz–Grohe (with the attribution of Lemma 4.10 to Lichter–Pago, confirmed by
+  R3).
+- **Refereeing of the second attack:** R3. R3 validated B2's notes line by line and required the
+  corrections included in §6.7:
+  - the conclusion of Proposition B (point-mass single marginals and constraint laws, not an
+    indicator), with a counterexample;
+  - its hypotheses: integral domains in which 60 is not invertible, the base system in place of
+    level 3, and (H2) stated per q;
+  - the argument for (H2) w.h.p. through the voltage-free subgraph P₀, in place of B2's sketch;
+  - the removal of the claim about mixtures, and the distinction between PI laws and lifted
+    solutions of the coset CSP;
+  - the scope as a class of constructions, with the list of what is not excluded;
+  - "level 3d ⇒ degree d" as an implication without loss, not an equivalence;
+  - the definition of the coset CSP, and the tag [heuristic] for the three layers;
+  - the remark that B2's test of Lemma 9 is not discriminating, and the corrected holonomy
+    proportions;
+  - the attribution of the case b_j ∈ A₄ to Theorem A for A₄, not to Berkholz–Grohe's Corollary
+    4.9.
+
+  R3 also gave the short proof of Lemma 9, proved the exact uniformity of the constraint laws of
+  Theorem A for c > 3/5 and the link with Chan–Ng–Peng's τ-neutrality, ran the independent test of
+  Lemma 9, the exhaustive classification of PI measures on small groups and independent holonomy
+  code, and read Chan–Ng–Peng (§1, §4).
 - **Experiments:** Y. The exact span tests, dual2, the forced closure, the unguarded controls and
   the tiny-host instances.
 
@@ -845,3 +1358,10 @@ At d = 3, Z₃ on K₄ is "in" over F₂ and "not" over F₅.
 - 2026-12-10: first version. The Cov reformulation, the Nullstellensatz inclusion, Theorem A
   (classical in substance), the upper bounds, the closure facts, Conjecture B with V2's strategy and
   V3's attack, the literature, and a summary of Y's, R2's and V3's computations.
+- 2026-12-10: §6.7 added: B2's second attack on Conjecture B, refereed by R3. The integer affine
+  chain (route (b) of §6.6, now validated, with degree ⌊k/3⌋), Theorem A as a Sherali–Adams
+  solution, latin sub-squares as cosets, the port graph and the coset CSP, Proposition B (a no-go
+  for pairwise-independent constructions, in R3's corrected form, with its scope), the
+  Lichter–Pago and Berkholz–Grohe mechanism, the calibration and the convolution lemma. Header,
+  tags, §0, §6.2, §6.3, §6.6, §7 (Chan–Ng–Peng, Lichter–Pago, Berkholz–Grohe), §8, §9, §10 and the
+  credits updated.
