@@ -591,7 +591,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
   - At r = 1, once p > (2 + 3|G|)(s + 1), some linear form λ has λ(1_a) ≠ λ(1_[N]) for every lived state a, so the fibre lemma's route is closed. The walk still reaches λ(1_[N]).
   - Every lower bound fails once r·log₂ p > 2N, because a random u is injective on states.
 
-**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; everything but the closure, realisability, the rank formula of the marginals and the upper bound is in Lean, next two entries).
+**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; the lower bound over F₂ is in Lean, with its A₅ corollary, next three entries; the F_p version, the rank formula of the marginals and the upper bound are not).
 - **Walk.** The walk characterisation, and exact traces: blocks(T) is a disjoint union of lesson traces iff T is satisfiable.
 - **Closure.** Over F₂, a greedy closure adds a lesson whenever removing it drops the rank outside the closure. Over F_p there are two closures: one by Edmonds/Nash-Williams base packing, with k disjoint bases, followed by ALM; and one by sparse dual forms, followed by a Fourier count of subset sums. The constraints met by the closure number at most s, so they are satisfiable.
 - **Local integrality.** For any set T of constraints and any x satisfying T, the F_p cover equations have a solution that equals the packing of x on every lesson meeting the blocks of T. It rests on the rank 3|G| − 2 − dim Hom(G, F_p) of the marginal map F_p^{R_b} → (F_p^G)³ (Pexider argument). This is the only use of Hom(G, F_p) = 0.
@@ -606,7 +606,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **What this is.** A calibrated lower bound for a class of instance invariants that is not a proof system.
 
 **Scope.**
-- **Lean.** C_b, exact traces, the invariant/satisfiability equivalence, the walk characterisation, local integrality (with the surjectivity criterion for the marginals), the phase condition and the final walk are in Lean (next two entries). The closure, realisability, the rank formula of the marginals and the upper bound are not.
+- **Lean.** The lower bound over F₂, ⌊s/Δ⌋ + 1 ≤ r_min(2), is fully in Lean, with the A₅ corollary (next three entries). Not in Lean: the F_p version (its closures and ALM or the Fourier count), the rank formula of the marginals and the upper bound.
 - **ALM.** The F_p version (i) rests on Alon–Linial–Meshulam, recalled from the abstract only, with the constant not re-read. Version (ii) is self-contained but weaker: rank Ω(√s) instead of Ω(s/log s).
 - **Tiny-host checks only.** All hosts have ≤ 52 constraints, and A₅ was run only on the Fano host (s = 3). The checks cover the marginal ranks (36 cases), exact walk searches, the proof run as an algorithm (217 runs at p = 2, 196 + 21 at odd p) with the controls, and adversarial searches over several million labellings. They detect reasoning errors; they do not replace the proof.
 - **The class is weak.** It is local consistency plus S1. The bound counts linear measurements, not circuit size. Closure is used only through the walk, and the class is learnable, so no barrier applies (`last-gate/TOPDOWN.md` §5ter). Only the satisfiability width s enters, not expansion. A literature check found no prior statement of this result.
@@ -649,9 +649,28 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - `SumsCover`, `realisableFrozen_of_sumsCover`, `not_invariant_preimage_of_sumsCover`, `not_invariant_preimage_of_width`: from (R) to the conclusion.
 - `not_coverEq_compl_packUnion`, `exists_not_coverEq_compl_packUnion`: the false strengthening.
 
-**Reading.** In Lean, the rank-r lower bound now reduces to one combinatorial statement: for every u of rank r ≤ s/Δ (over F₂; under the ALM or counting bound over F_p), the closure Z touches at most s constraints and satisfies (R). That is Steps 1 and 2 of the paper proof, which remain on paper.
+**Reading.** In Lean, the rank-r lower bound now reduces to one combinatorial statement: for every u of rank r ≤ s/Δ (over F₂; under the ALM or counting bound over F_p), the closure Z touches at most s constraints and satisfies (R). That is Steps 1 and 2 of the paper proof. Over F₂ they are now in Lean (next entry); over F_p they remain on paper.
 
 **Scope.** Not in Lean: the closure and realisability (Steps 1–2), the rank formula of the marginal map and the description of its image, the upper bound, and the perfection of A₅ (`noHom_of_perfect` takes [G, G] = G as a hypothesis). The paper's phase condition (Φ) is consistent with `PhaseEq`; only the Lean hypothesis of the previous entry's frozen theorem was too strong.
+
+## Rank-r linear invariants over F₂ in Lean: ⌊s/Δ⌋ + 1 ≤ r_min(2), with the A₅ corollary (Lean, `lean/RankClosure.lean`)
+
+**Claim.** The lower bound of Theorem 1 of the rank-r entry is proved in Lean. Let G have no nontrivial homomorphism to F₂ (for example A₅), let every variable lie in at most Δ constraints, and let every set of at most s constraints be satisfiable. Then no invariant of the instance curriculum C_b has the form {w : u(1_w) ∈ S} with u an F₂-linear map of rank r and Δ·r ≤ s, whatever S. Equivalently, such an invariant needs r ≥ ⌊s/Δ⌋ + 1. On random sparse hosts s = Θ(n), so r = Θ(n) at bounded Δ.
+- **Greedy closure (Step 1a).** Add a lesson disjoint from the frozen set whenever removing it lowers the rank of the remaining port features. Each round lowers that rank by at least 1, so there are at most rank(u) rounds, and the frozen set touches at most Δ·rank(u) constraints. The closure terminates, and the bounds hold for every run.
+- **Realisability (Step 2a).** When the closure stops, removing any lesson disjoint from the frozen set keeps the span of the remaining features. Over F₂ a span is the set of subset sums, so the realisability property (R) holds, and the previous entry concludes.
+- **A₅.** A₅ is perfect (from Mathlib's commutator of the alternating group), so it has no nontrivial homomorphism to any abelian group.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,890 declarations, standard axioms only).
+- `rho`, `GreedyStep`, `GreedyStopped`, `GreedyRun`, `rho_lt_of_greedyStep`, `GreedyRun.add_rho_le`, `GreedyRun.le_of_rho_le`, `GreedyRun.card_image_le`, `exists_greedyRun_stopped`: the closure, over any ZMod p.
+- `varDegree`, `card_touched_ports_le`, `card_touched_le_of_mem_curriculum`: a lesson touches at most Δ constraints.
+- `spanFeat_eq_of_stopped`, `mem_spanFeat_two_iff`, `sumsCover_of_stopped`, `exists_sumsCover`: realisability over F₂.
+- `not_invariant_preimage_of_rank`, `not_invariant_preimage_of_mul_le`, `lt_mul_rho_of_invariant`, `div_add_one_le_of_invariant`: Theorem 1, lower bound.
+- `spanFeat_univ_eq_range`, `rho_univ_eq_finrank`, `rho_univ_le_of_fin`: the rank of u.
+- `noHom_alternatingGroup_five`, `not_invariant_preimage_alternatingGroup_five`, `div_add_one_le_of_invariant_alternatingGroup_five`: the A₅ corollary.
+
+**Reading.** This is the first rung beyond S1 whose lower bound is fully machine-checked. It is a calibrated statement: for Z₃ over F₃ one form suffices (Gauss), and the proof uses Hom(G, F₂) = 0 exactly once, in local integrality. It remains a weak class (local consistency plus S1, rank-r entry); the bound counts linear measurements, not circuit size.
+
+**Scope.** Over F₂ only. Over F_p with p odd, subset sums are not the span, so a stopped greedy closure does not give (R); Theorem 2 needs the Edmonds–Nash-Williams closure and Alon–Linial–Meshulam, or the Fourier closure and its character-sum count, none of which is in Lean. The upper bound and the rank formula of the marginals are not in Lean. The satisfiability width s is a hypothesis: that s = Θ(n) on random hosts is the recalled expansion fact, not formalised.
 
 ## Degree-d zero-set invariants: no invariant of degree o(n) when q ∤ |G| (classical), A₅ over F₂, F₃, F₅ open (paper, refereed; `last-gate/DEGREE-INVARIANTS.md`)
 

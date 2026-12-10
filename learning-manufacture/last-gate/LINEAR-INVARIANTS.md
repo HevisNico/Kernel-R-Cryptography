@@ -1,9 +1,10 @@
 # Rank-r linear invariants of an instance curriculum (rung S2)
 
-**Status: [paper, refereed by a second collaborator]. C_b, Lemmas 1, 2 and 5, Corollary 1, the
-surjectivity criterion of Lemma 4 and Steps 5 and 6 are in Lean (`lean/WalkInvariant.lean`,
-`lean/GadgetCurriculum.lean`), which reduces Theorems 1 and 2 to Steps 1 and 2; the closure
-(Step 1) and realisability (Step 2) are not in Lean.** Started on 2026-12-09. The proof
+**Status: [paper, refereed by a second collaborator]. The lower bound of Theorem 1 (F₂) is in Lean,
+with its A₅ corollary (`lean/WalkInvariant.lean`, `lean/GadgetCurriculum.lean`,
+`lean/RankClosure.lean`): C_b, Lemmas 1, 2 and 5, Corollary 1, the surjectivity criterion of
+Lemma 4, Steps 1a, 2a, 5 and 6. Not in Lean: Theorem 2 (F_p, Steps 1b, 1c, 2b, 2c), the rank
+formula of Lemma 4 and the upper bound (Step 7).** Started on 2026-12-09. The proof
 is collaborator V's. Referee R checked every step independently, required the corrections that are
 included below, and reconstructed the Fourier version of Steps 1c and 2c. This file is the rung S2
 of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
@@ -196,7 +197,12 @@ So everything S2 adds to S1 comes from the guard (§6).
 
 ## 3. Theorems
 
-**Theorem 1 (F₂)** [paper, refereed].
+**Theorem 1 (F₂)** [paper, refereed; lower bound: Lean, `GadgetCurriculum.div_add_one_le_of_invariant`
+and `not_invariant_preimage_of_rank`; for A₅, `div_add_one_le_of_invariant_alternatingGroup_five`].
+In Lean, Δ is any bound on the number of constraints through a variable, scopes need not be
+injective, b need not be unsatisfiable (if it is satisfiable there is no invariant at all), and the
+bound reads Δ·rank(u) ≤ s ⇒ no invariant I(u, S); `div_add_one_le_of_invariant` is the form
+⌊s/Δ⌋ + 1 ≤ r for u valued in F₂^r.
 - **Hypotheses.**
   - G is a finite group with Hom(G, F₂) = 0, that is, with no subgroup of index 2. Examples: A₅,
     A₄, Z₃, every group of odd order.
@@ -299,6 +305,9 @@ construction depends on the version.
 - While some lesson L with L ∩ Z = ∅ has ρ(out ∖ L) < ρ(out), put Z := Z ∪ L.
 - Each round lowers ρ(out) by at least 1, and ρ([N]) ≤ r, so there are at most r rounds.
 - Each added lesson meets at most Δ blocks, so |T₀| ≤ Δr.
+- Lean: `GadgetCurriculum.GreedyRun`, `GreedyRun.add_rho_le` (k rounds lower ρ(out) by k, over any
+  ZMod p), `GreedyRun.card_image_le`, `card_touched_ports_le`, `exists_greedyRun_stopped`. The bounds
+  hold for every run, whatever the order of the lessons.
 
 **1b (p odd, Edmonds closure, for (i)).**
 - Let k := D′ + k_ALM(p, r).
@@ -326,7 +335,8 @@ The closure gives the following property:
   (R) for every lesson L with L ∩ Z = ∅: Sums(out ∖ L) ⊇ U_out.
 
 **2a (p = 2).** Every L that avoids Z has U(out ∖ L) = U_out, by inclusion and equal dimension
-(Step 1a stopped). Over F₂, Sums = U.
+(Step 1a stopped). Over F₂, Sums = U. [Lean: `spanFeat_eq_of_stopped`, `mem_spanFeat_two_iff`,
+`sumsCover_of_stopped`.]
 
 **2b (ALM).**
 - A lesson L that avoids Z has at most D′ ports, so it meets at most D′ of the k bases.
@@ -735,13 +745,14 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   substance) and Conjecture B (A₅ over F₂, F₃, F₅, open). Nonlinear sketches for S₃ remain open.
 - **Lean.** In `lean/WalkInvariant.lean` and `lean/GadgetCurriculum.lean`: C_b, Lemma 1,
   Corollary 1, Lemma 2 and the rich-fibres remark of §2, the surjectivity criterion of Lemma 4,
-  Lemma 5, and Steps 5 and 6. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
-  (`WalkInvariant.image_arrowA_subset_reach`). `GadgetCurriculum.not_invariant_preimage_of_width`
-  reduces Theorems 1 and 2 to Steps 1 and 2: it remains to prove that, for every u of rank
-  r ≤ s/Δ over F₂ (and under the ALM or counting bound over F_p), the closure Z satisfies
-  |T₀(Z)| ≤ s and (R) (`SumsCover`). Also not in Lean: the rank formula of Lemma 4 and the
-  description of its image, the perfection of A₅ (`noHom_of_perfect` takes [G, G] = G as a
-  hypothesis), and the upper bound (Step 7).
+  Lemma 5, and Steps 5 and 6; in `lean/RankClosure.lean`: Steps 1a and 2a, hence the lower bound of
+  Theorem 1, and the perfection of A₅ (`noHom_alternatingGroup_five`, from Mathlib's
+  `commutator_alternatingGroup_eq_top`). Lemma 2 refines the fibre lemma
+  `LinearInvariant.not_invariant_preimage` (`WalkInvariant.image_arrowA_subset_reach`). Not in Lean:
+  Theorem 2, which needs a closure giving (R) over F_p, where Sums ≠ U (Steps 1b and 2b need the
+  Edmonds–Nash-Williams base packing and Alon–Linial–Meshulam, neither in Mathlib; Steps 1c and 2c
+  need the character-sum count); the rank formula of Lemma 4 and the description of its image; the
+  upper bound (Step 7).
 
 ## Credits
 
@@ -753,12 +764,15 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   - the written Fourier version;
   - the removal of an obsolete draft of the integrality step.
 - **W:** the rich-fibres remark of §2 and the barrier remark of §8.
-- **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`, and a fourth
-  `lean/GadgetCurriculum.lean`. The fourth found that the stronger form of (Φ) first used in Lean is
-  false in general (Step 5).
+- **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`, a fourth
+  `lean/GadgetCurriculum.lean`, and a fifth `lean/RankClosure.lean`. The fourth found that the
+  stronger form of (Φ) first used in Lean is false in general (Step 5). The fifth found Steps 1a
+  and 2a correct as written.
 
 ## Changelog
 
+- 2026-12-10: Steps 1a and 2a and the perfection of A₅ proved in Lean (`lean/RankClosure.lean`,
+  audited): the lower bound of Theorem 1 (F₂) is now fully in Lean, with its A₅ corollary.
 - 2026-12-10: C_b, Lemma 1, Corollary 1, the surjectivity criterion of Lemma 4, Lemma 5 and
   Steps 5–6 proved in Lean (`lean/GadgetCurriculum.lean`, audited); Theorems 1 and 2 reduced in Lean
   to Steps 1 and 2. The Lean note on Step 6 is corrected: the cover equations of [N] ∖ a by lessons
