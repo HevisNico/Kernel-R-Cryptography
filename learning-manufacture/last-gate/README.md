@@ -722,3 +722,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported,
   with nothing specific to A₅. The odd cycle has a separator with O(N log N) leaves (R8). (TD) and
   the KKN LP are open. Added to the table of §10.
+- 2026-12-10: De Morgan formulas in Lean (`DeMorgan.lean`, `OddRunFormula.lean`; author LF, from
+  `FORMULA-RUNGS.md`). A separator of an instance curriculum reads ports of an unsatisfiable set
+  of blocks, so L_sep ≥ s_sat + 1, and this is tight as a block count; Proposition 4.2 holds for
+  every finite group. The odd cycle has a formula separator with at most 2N⌈log₂ N⌉ + 5N leaves,
+  and every separator of it has at least N leaves.

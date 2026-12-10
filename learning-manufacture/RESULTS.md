@@ -996,7 +996,7 @@ By collaborator LK2, from LK's lemmas of `lean/KUniform.lean`, used as they stan
 - **The odd cycle.** The odd-cycle pair of `lean/LessonSwitch.lean` has no exact cover, and every separator of it satisfies every lesson-switching identity. Yet it has a separator in depth-2 AC⁰ (in Lean, `lean/OddRun.lean`, next entry) and one with at most 2N log₂ N + O(N) leaves (R8), and it costs at least N. So "no exact cover" and the lesson-switching identities alone give at most O(N log N) for formulas.
 - **Circuits.** At least s_sat gates. Gate elimination starts only at block level: no port is essential, and a chain of lesson restrictions has at most N/104 steps for A₅.
 
-**Proved on paper** (author FR; refereed by R8, who checked every claim step by step, re-ran every computation reported with independent code, and whose corrections are included; only the odd-cycle separator is in Lean).
+**Proved on paper** (author FR; refereed by R8, who checked every claim step by step, re-ran every computation reported with independent code, and whose corrections are included; the parts listed under Scope are in Lean).
 - **Repairs.** (NR_ε) is false; FR's "calibrated route to N^{1+ε}" and the open problem built on it are withdrawn. The H_ext bound holds for v* ∉ P1 ∪ P3 under (NC_5) at v*, or whenever b_{g,g′} is unsatisfiable, not "conditional on (NC_5)". The best odd-cycle formula is O(N log N), not O(N log² N). Propositions 2.1 and 3.1 are known: the duality of `CIRCUIT-RUNGS.md` §5.3 and the barrier of Høyer–Lee–Špalek. The partition number gives only L_sep ≥ χ(KW). For shrinkage the inequality is proved and "reduces the problem to itself" is a reading; "Andreev is dead for C_b" is a reading about one template. Nechiporuk on the calibrators is a sketch on H_L and a heuristic on H_ext. The calibration test is repaired: per twin and with ω, a nativeness filter that excludes coded projections by fiat, and the odd-cycle condition in a useful form. Gate elimination needs about 104c gates killed per step, not 78c.
 - **R8's own arguments.** Lemma N1 and the O(N) bound for Nechiporuk's method; the chain formula for the odd cycle; the identification of Propositions 2.1 and 3.1; the tightness of Proposition 4.1 as a block count; the weighted adversary bound for projections; the joint Nechiporuk variant as the only survivor (open).
 
@@ -1005,7 +1005,7 @@ By collaborator LK2, from LK's lemmas of `lean/KUniform.lean`, used as they stan
 - **Transported bounds.** Formula lower bounds land on native pairs through literal projections, with nothing specific to A₅. A bound above N³ for an explicit native pair would be a new explicit formula lower bound.
 
 **Scope.**
-- **Lean.** Only the odd-cycle separator and its depth-2 form (`lean/OddRun.lean`, next entry). The file cites `lean/UniversalPair.lean` (the universal lemma) and `lean/LessonSwitch.lean` (lesson switching and the odd cycle). It does not use KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which is false.
+- **Lean.** Propositions 4.1 and 4.2, the tightness as a block count, the odd-cycle separator, its depth-2 form, R8's O(N log N) formula and the lower bound N (`lean/OddRun.lean`, `lean/DeMorgan.lean`, `lean/OddRunFormula.lean`; the next two entries). The file cites `lean/UniversalPair.lean` (the universal lemma) and `lean/LessonSwitch.lean` (lesson switching and the odd cycle). It does not use KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which is false.
 - **Checks.** R8's own code: the odd cycle for N = 3, …, 21 on all inputs (FR's formula and R8's chain formula both equal OddRun) and leaf counts up to N = 4,097; Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2 (up to 2,834,491 lived states), with sharpness at |T| = MinDel; Propositions 2.3 and 3.1 on toy codes. They detect reasoning errors; they do not replace the proofs. The scripts are in the working notes, not in the repository.
 - **Literature.** Recalled, or read in abstracts by FR (KKN; Tal's form of the cubic bound, in a search snippet); BIVW as read by R4 for `CIRCUIT-RUNGS.md`.
 - **The class.** De Morgan formula size is a weak measure at the polynomial scale: the best explicit lower bounds are cubic, and superpolynomial ones are open. Nothing here is a lower bound against a strong class, and none of this bears on P versus NP directly.
@@ -1029,10 +1029,29 @@ The separator and its depth-2 form are collaborator FR's; referee R8 checked the
 **Reading.** The odd-cycle pair has no exact cover and satisfies every lesson-switching identity. Parity separates it, but overstates its cost: parity is not in AC⁰ (Håstad), while the pair is separated in depth 2 by a local test. So an argument that uses only these properties gives no lower bound above (2k+1)³ + 2 entries for the programs of `lean/ACCircuit.lean`, at any depth ≥ 2 and with any gates. A lower bound for the native family must use structure the odd cycle lacks; the A₅ instance curriculum is meant to provide it.
 
 **Scope.** Not in Lean:
-- the De Morgan formula for the odd-run test with O(N log N) leaves (N = 2k+1; R8), since the repository has no formula model;
-- the lower bound N for the formula size of the pair (every port is essential);
+- the De Morgan formula with O(N log N) leaves (N = 2k+1; R8) and the lower bound N: they are in `lean/OddRunFormula.lean` (next entry);
 - that parity is not in AC⁰ (`HastadBound` is not used);
 - any lower bound for the pair.
+
+## De Morgan formulas in Lean: a separator of an instance curriculum reads an unsatisfiable set of blocks, and the odd cycle costs between N and 2N⌈log₂ N⌉ + 5N leaves (Lean, `lean/DeMorgan.lean`, `lean/OddRunFormula.lean`)
+
+By collaborator LF, from `last-gate/FORMULA-RUNGS.md` §§1, 2 and 6 (author FR, referee R8). A De Morgan formula over the ports has literal leaves, constants, binary AND and OR; its size is the number of literal leaves. A separator is 0 on one side of the native pair and 1 on the other, in either orientation (`SeparatesEither`).
+
+**Claim.**
+- **Proposition 4.1.** For the instance curriculum of any finite group G and any wiring, a separator reads ports of an unsatisfiable set of constraint blocks. So if every set of at most s constraints is satisfiable, every formula separator has at least s + 1 leaves.
+- **Tightness as a block count** (R8). If b is unsatisfiable, some formula separator touches exactly s_sat + 1 blocks.
+- **Proposition 4.2.** If a lived state and a complement agree outside blocks(T), then MinDel ≤ |T|. So for |T| < MinDel some separator ignores blocks(T), and with MinDel ≥ 2 no port is read by every separator. The Lean proof needs no |G| ≥ 3.
+- **The odd cycle** (N = 2k + 1). R8's chain formula computes the odd-run test with at most 2N⌈log₂ N⌉ + 5N leaves and separates the pair. Every separator depends on every port, so every formula separator has at least N leaves.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,118 declarations, standard axioms only).
+- `Formula`, `eval`, `leaves`, `vars`, `eval_congr`, `dependsOn_eval`, `card_vars_le_leaves`, `neg`, `exists_constFree`, `exists_eval_eq`: the model. A formula depends only on the ports it reads, reads at most as many ports as it has leaves, and can be taken without constants.
+- `not_satisfiableOn_touched`, `not_satisfiableOn_touched_vars`, `succ_le_card_touched`, `succ_le_leaves`: Proposition 4.1.
+- `exists_separator_card_touched`: the tightness.
+- `minDel_le_of_agree`, `minDel_le_card_touched_symmDiff`, `exists_separator_disjoint_blocks`, `exists_separator_not_mem`: Proposition 4.2 and the block form of Lemma H′.
+- `eval_oddRunF`, `leaves_oddRunF_le`, `leaves_oddRunF_le_clog`, `leaves_oddRunF_le_log`, `oddRunF_separates`, `exists_formula_separator`: the odd-cycle formula, with at most 2N⌈log₂ N⌉ + 5N, or 2N⌊log₂ N⌋ + 7N, leaves.
+- `eq_univ_of_separates`, `le_leaves_of_separates`, `formula_cost_bounds`: the lower bound N.
+
+**Scope.** Not in Lean: the circuit form of Proposition 4.1 (at least s_sat gates), since the repository has no fan-in-2 gate count; the constants s_sat ≥ n/3600 and L_sep ≥ N/873,600 on random hosts; the formula size of the junta of the tightness; the sensitivity remarks; FR's O(N log² N) formula. The Lean formula starts its chains from the empty segment and does not propagate constants, so its leaf counts are above R8's (293 against 230 at N = 21); the leading term is the same. Whether the odd cycle costs Θ(N) is open. Nothing here is a lower bound beyond the linear one.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

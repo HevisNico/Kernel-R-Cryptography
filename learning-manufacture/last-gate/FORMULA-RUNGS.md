@@ -14,9 +14,11 @@ at most 2N log₂ N + O(N) leaves (§6). Proposition 2.1 is the duality of `CIRC
 and Proposition 3.1 is the property-testing barrier of Høyer–Lee–Špalek: both are cited, not new.
 The calibration test, the reading of shrinkage, the Andreev template for C_b and the
 gate-elimination reading are [heuristic]. (TD), the KKN partition LP of the pair and (NC_5′) are
-open. In Lean: only the odd-cycle separator and its depth-2 form (§6, `lean/OddRun.lean`). Nothing
-here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which
-has been found false (erratum there).** Written up on 2026-12-10. The theory is collaborator FR's.
+open. In Lean: Propositions 4.1 and 4.2 and the tightness of §2.2 (`lean/DeMorgan.lean`), and the
+odd-cycle separator, its depth-2 form, R8's O(N log N) formula and the lower bound N (§6,
+`lean/OddRun.lean`, `lean/OddRunFormula.lean`). Nothing here uses KP's Theorem A of
+`CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).**
+Written up on 2026-12-10. The theory is collaborator FR's.
 Referee R8 checked every claim step by step, ran independent code for every computation reported
 here, and required the corrections that are included below; where FR and R8 differ, R8's version
 is given, and the repair is said. This file sits next to the rungs AC⁰ / AC⁰[p] of
@@ -36,9 +38,9 @@ Tags, as in `HOST-MAP.md`:
 - **[recalled]**: a published statement recalled, or read in an abstract only, and not re-checked.
   **[read]**: the text was read (by whom is said).
 - **[open]**: not proved.
-- **[Lean]**: for results cited from `lean/UniversalPair.lean` and `lean/LessonSwitch.lean`, and
-  for the odd-cycle separator of §6 (`lean/OddRun.lean`). Nothing else proved in this file is in
-  Lean.
+- **[Lean]**: for results cited from `lean/UniversalPair.lean` and `lean/LessonSwitch.lean`; for
+  Propositions 4.1 and 4.2 and §2.2 (`lean/DeMorgan.lean`); for §§6.1–6.3 (`lean/OddRun.lean`,
+  `lean/OddRunFormula.lean`). Nothing else proved in this file is in Lean.
 
 **Nothing here proves NP ⊄ P/poly, and nothing here bears on P versus NP directly.** For A₅ C_b on
 random hosts the only bound proved is linear. The quadratic and cubic bounds are transported from
@@ -156,7 +158,7 @@ Theorem A.
 
 ## 2. The linear bound
 
-### 2.1 Proposition 4.1: every separator reads an unsatisfiable set of blocks [paper, refereed]
+### 2.1 Proposition 4.1: a separator reads an unsatisfiable set of blocks [paper, refereed; Lean]
 
 **Proposition 4.1.** Let F be a separator and R the set of constraints whose block contains a port
 read by F. Then R is unsatisfiable. Hence |R| ≥ s_sat + 1, L_sep ≥ s_sat + 1, and every fan-in-2
@@ -170,10 +172,14 @@ circuit separator has at least s_sat gates.
   242.7n). It is Ω(N) at fixed G. In any case s_sat < m = N/182, so the constant per port is below
   1/182 on every host.
 - The same holds verbatim for the Z₃ twin.
+- [Lean] `lean/DeMorgan.lean` (LF), for every finite group and both orientations:
+  `not_satisfiableOn_touched_vars` (R is unsatisfiable) and `succ_le_leaves` (L_sep ≥ s + 1 when
+  every set of at most s constraints is satisfiable), in a De Morgan model whose size is the number
+  of literal leaves. The circuit form (at least s_sat gates) and the constants are not formalised.
 - It is the block form, for formulas, of `CIRCUIT-RUNGS.md` §1.4 ("a junta on at most s_sat ports
   fails").
 
-### 2.2 Tightness as a block count (R8) [paper, refereed]
+### 2.2 Tightness as a block count (R8) [paper, refereed; Lean]
 
 By `LINEAR-INVARIANTS.md` Step 7, for an unsatisfiable core T of s_sat + 1 constraints the set
 I_T := {w : w ∩ blocks(T) is a disjoint union of traces of lessons} is an invariant. An invariant
@@ -181,8 +187,11 @@ contains A_C and avoids B_C (`CIRCUIT-RUNGS.md` §1.2), so ¬I_T is a separator,
 the ports of blocks(T). So "every separator reads ports of more than s_sat blocks" cannot be
 improved by counting blocks: a superlinear bound must use how the ports are read. (¬I_T reads
 (2 + 3|G|)(s_sat + 1) ports; its formula size is not bounded here.)
+- [Lean] `exists_separator_card_touched`: if b is unsatisfiable, some formula separator touches
+  exactly s + 1 constraints, where every set of at most s constraints is satisfiable; with
+  Proposition 4.1 this forces s = s_sat.
 
-### 2.3 Proposition 4.2: no essential port [paper, refereed]
+### 2.3 Proposition 4.2: no essential port [paper, refereed; Lean]
 
 **Proposition 4.2.** Let T be a set of constraints. If a ∈ A_C and w ∈ B_C agree outside
 blocks(T), then MinDel ≤ |T|. So, for |T| < MinDel, the projections of A_C and B_C onto the ports
@@ -195,6 +204,9 @@ outside blocks(T) are disjoint, and some separator ignores blocks(T).
   the block sensitivity is at most N/MinDel (disjoint flip blocks have size at least MinDel).
 - [checked] On small Z₃ and S₃ instances with MinDel = 2 the outside projections are disjoint for
   every |T| ≤ 1 and meet for most |T| = 2 (§9), so the threshold MinDel is sharp there.
+- [Lean] `minDel_le_of_agree`, `exists_separator_disjoint_blocks`, `exists_separator_not_mem`
+  (LF). The Lean proof needs no |G| ≥ 3: if a ∈ A_C and w ∈ B_C agree on blocks(T), then T is
+  satisfiable, for every finite group. The sensitivity remarks are not formalised.
 
 ## 3. Methods capped by Lemma H′
 
@@ -553,12 +565,18 @@ is, of the states whose cyclic 1-runs all have even length, and B the set of the
 - [checked] Both formulas equal the semantic OddRun on all 2^N inputs for N = 3, 5, …, 21. R8's
   formula has 230 leaves at N = 21 (FR's: 1,108), 22,554 at N = 1,025 (FR's: 170,114) and 106,526
   at N = 4,097; leaves/(N log₂ N) decreases from 2.40 at N = 33 to 2.17 at N = 4,097.
+- [Lean] `lean/OddRunFormula.lean` (LF): R8's chain formula, built from the empty segment and
+  without propagating constants, computes OddRun (`eval_oddRunF`) with at most
+  2N⌈log₂ N⌉ + 5N leaves (`leaves_oddRunF_le_clog`), or 2N⌊log₂ N⌋ + 7N (`leaves_oddRunF_le_log`);
+  it separates the pair (`oddRunF_separates`, `exists_formula_separator`). Its leaf counts are
+  above R8's (293 at N = 21), with the same leading term.
 
 ### 6.3 Lower bound [paper, refereed; checked]
 
 - ∅ ∈ A and {v} ∈ B, since [N] ∖ {v} is a path with an even number of vertices, a matching union.
   So every port is essential, and every separator has at least N leaves. Equivalently,
-  Khrapchenko's measure on {∅} × {singletons} is N.
+  Khrapchenko's measure on {∅} × {singletons} is N. [Lean] `eq_univ_of_separates` (every
+  separator depends on every port) and `le_leaves_of_separates` (at least N leaves; LF).
 - The Khrapchenko measure of the whole rectangle A × B rises to 14.92 at N = 7 and then
   decreases, to 3.09 at N = 21 (9.0 at N = 3) [checked]. It is not the maximum over
   sub-rectangles.
@@ -797,3 +815,6 @@ re-read for this file, except where marked.
   KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).
 - 2026-12-10: the odd-cycle separator and its depth-2 form are in Lean (`lean/OddRun.lean`, LO);
   §§0, 6 and the tags updated. "(TD) is strictly weaker" replaced by what is proved.
+- 2026-12-10: Propositions 4.1 and 4.2, the tightness of §2.2, R8's O(N log N) formula and the
+  lower bound N for the odd cycle in Lean (`lean/DeMorgan.lean`, `lean/OddRunFormula.lean`, LF);
+  status, tags and §§2, 6 updated.
