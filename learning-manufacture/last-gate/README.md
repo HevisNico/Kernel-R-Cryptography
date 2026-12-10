@@ -813,3 +813,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   Im F_H for every G that is not a p-group, and the word problem of A₅ projects, so Im F_H is
   NC¹-hard under projections and Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰. Second refereeing of Proposition
   3.2‴C_q: proved.
+- 2026-12-10: the inversion rung of `HOST-MAP.md` §3.3″ in Lean (`lean/InversionRung.lean`): an
+  AC⁰[p] inverter of F_H computes MOD_q through the gauge on a ternary tree, given Proposition P at
+  the constraint and a robust approximation bound.

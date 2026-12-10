@@ -30,8 +30,9 @@ the consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.
 `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
 `lean/BergeLocal.lean`), and so is the layer linearisation of §1.11 for dihedral groups
 (`lean/DihedralTwin.lean`), and so are the algebraic core of §3.3′ (`lean/SliceDegree.lean`) and the
-linear core of §3.3″ (`lean/ImageRung.lean`); list in §5; the rest is on paper. Nothing here uses
-Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).** Written up on
+linear core and the inversion rung of §3.3″ (`lean/ImageRung.lean`, `lean/InversionRung.lean`); list
+in §5; the rest is on paper. Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
+found false (erratum there).** Written up on
 2026-12-10.
 Every claim was checked step by step, with independent code for every computation reported here,
 and the corrections that the refereeing required are included below; where the original and the
@@ -1625,12 +1626,17 @@ K = ⟨g⟩. W.h.p. on random hosts:
   and A₄ are covered at every p. The twin test passes in the AC⁰[p] sense: the argument fails for
   Z_p at p, where membership is in AC⁰[p]. The gauge is Kilian's randomisation in substance (§6).
   The constants are asymptotic: the statements are empty below n ≈ 10⁸–10¹⁰.
-- **[Lean in part]** (`lean/ImageRung.lean`). The linear core of R1 and of Theorem 3.3″A(a), the
-  first-moment choice of the shift w, the literal projection and the rungs under `SmolenskyBound`
-  (and `HastadBound` at q = 2), with (Proj_N) and the rigidity hypothesis (Rig) as assumptions;
-  Construction 3.3″b from a ternary tree (`TernaryTree.isProj`). (Rig) is the union-bound condition
-  of R1, which coset rigidity gives. The tree ball, the absence of coloops and coset rigidity on
-  random hosts are on paper, and so is R2.
+- **[Lean in part]** (`lean/ImageRung.lean`, `lean/InversionRung.lean`). The linear core of R1 and
+  of Theorem 3.3″A(a), the first-moment choice of the shift w, the literal projection and the rungs
+  under `SmolenskyBound` (and `HastadBound` at q = 2), with (Proj_N) and the rigidity hypothesis
+  (Rig) as assumptions; Construction 3.3″b from a ternary tree (`TernaryTree.isProj`). (Rig) is the
+  union-bound condition of R1, which coset rigidity gives. R2 is in Lean given a ternary tree at j,
+  Proposition P at j and a robust approximation bound `SmolenskyApprox` (error ≤ 1/(4q) against
+  [X ≡ 0 mod q] forces size exp(N^ε)): the gauge on the tree with the corrected block parameters,
+  its exact uniformity (each point of G^n has |G| seeds), the projected point and its
+  quasi-collision case, averaging over seeds and the OR of t copies, at depth ℓ + 4
+  (`rung_inversion`, with (1 − β)^t + tθ ≤ 1/(4q) in place of t = ⌈ln 10/β⌉). The tree ball, the
+  absence of coloops, coset rigidity and Proposition P on random hosts are on paper.
 - [checked] Construction 3.3″b and "y ∈ C iff Σx ≡ 0" at n = 600–1200 (h = 2, q = 2, 3, 5): no
   error, exhaustively and with random seeds; trees for h = 3 from n ≈ 6000. The gauge for A₅ at
   n = 3000 (h = 2) and n = 15000 (h = 3, N = 12, |B| = 129), and for S₃: internal and outer
@@ -2124,8 +2130,8 @@ the repository.
 **Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
 `lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`,
 `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`, `lean/DihedralTwin.lean`,
-`lean/SliceDegree.lean` and `lean/ImageRung.lean`; the theorem names and the audit are in their
-entries in `RESULTS.md`).
+`lean/SliceDegree.lean`, `lean/ImageRung.lean` and `lean/InversionRung.lean`; the theorem names and
+the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -2149,6 +2155,12 @@ entries in `RESULTS.md`).
   `selSum_add_mem_iff`, `lift_mem_range`, `exists_point_not_mem`, `isLitProj_point`,
   `exists_modProjects`, the rungs `rung_AC0p` and `rung_AC0`, and the trees `TernaryTree.isProj`,
   `rung_AC0p_tree`.
+- In Lean (§3.3″, R2, `lean/InversionRung.lean`), with `SmolenskyApprox` as hypothesis and the tree
+  and Proposition P at j as assumptions: the abstract rung (`Gauge.point_of_dvd`,
+  `point_of_not_dvd`, `Gauge.exists_litSubst`, `Gauge.exists_seeds`, `Gauge.hasAC_orTest`,
+  `rung_inversion_of_gauge`), the gauge on a ternary tree (`blockParam_gauge`, `gauge_mul`,
+  `hostMap_gaugeZ_root`, `hostMap_gaugeZ_internal`, `dependsOnOne_gaugeZ`, `gaugeZ_injective`,
+  `card_gaugeZ`, `treeGauge`), and `rung_inversion`.
 - In Lean (§3.2′): the local lemma (L), `local_nonconst`, with the bounds `zeta_bound` and
   `rho_bound` and their A₅ instances (`lean/AffineLocal.lean`); the closeness
   count `card_closeNbhd_le`, the selection `exists_select_ceil` and `conditioning`
@@ -2167,8 +2179,8 @@ entries in `RESULTS.md`).
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
   Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13, Proposition
-  3.2‴D, the random-host parts of §3.3″ and R2, §3.3‴, and the step from Hom(G, F_p) ≠ 0 to p |
-  |G^{ab}|.
+  3.2‴D, the random-host parts of §3.3″ and Proposition P, §3.3‴, and the step from Hom(G, F_p) ≠ 0
+  to p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -2418,3 +2430,5 @@ or abstracts), except where marked.
   every G that is not a p-group, and the word problem of A₅ projects, so Im F_H is NC¹-hard under
   projections; Propositions C, O and N (the cut design, its optimality in a narrow class, and the
   form any projection must take). Status, §0, §1.10, §§5–8 updated.
+- 2026-12-10: R2 of §3.3″ in Lean (`lean/InversionRung.lean`), given a ternary tree, Proposition P
+  at the constraint and a robust approximation bound. Status, §3.3″ and §5 updated.
