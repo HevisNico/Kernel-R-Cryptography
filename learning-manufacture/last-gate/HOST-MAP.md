@@ -48,7 +48,8 @@ Tags, as in `CIRCUIT-RUNGS.md`:
   checked them.
 - **[paper, refereed; completed in refereeing]**: a sketch whose proof was completed in the
   refereeing, with no further referee check of the completion (Theorem 2.1 for mixed arities, §4.3;
-  the parts of §§1.13, 3.2‴ and 3.3″ marked "completed in refereeing, not re-refereed").
+  the parts of §§1.13, 3.2‴ and 3.3″ marked "completed in refereeing, not re-refereed"). A
+  completion that a second referee then checked is marked **second refereeing** (3.2‴C_q).
 - **folklore in substance**, **classical in substance**: correct, and the argument is known; the
   sources are in §6.
 - **[heuristic]**: a count or a reading, not a proof.
@@ -125,8 +126,8 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   Again only Hom(G, Z_p) = 0 is used, so it holds for Z₃ at p = 2; a check of the claw shows that
   perfectness first matters at degree 4. Unbounded interaction degree is covered by Proposition
   3.2‴D: F_H(U) fools every degree-2 test with error exp(−Ω(n)), the analogue of Applebaum's
-  Question 4.11 for the group predicate; one ingredient, 3.2‴C_q, was completed in refereeing and is
-  not re-refereed.
+  Question 4.11 for the group predicate; its ingredient 3.2‴C_q, completed in refereeing, passed a
+  second refereeing.
 - **The slice degree bound (§3.3′)** [paper, refereed; Lean in part]. On a cyclic subgroup K of
   prime order q ≠ p, the twin code C = Im_{F_q} M has dual distance > k_H, so an annihilator of
   Im F_H of degree ≤ k_H/2 vanishes on all of K^m; a propagation count puts most of K^m outside
@@ -1190,9 +1191,11 @@ refereeing]. Same hypotheses, with I(Q) of maximum degree ≤ D′. Put
 - Uniform side. Apply the same argument to the host H₀ with three private variables per
   constraint, where U(G^m) = F_{H₀}(U). ∎
 - The randomisation over the sources is needed: with competitors built to cancel, degeneracy does
-  occur (Z₃/F₂ with two competitors: 51/320 ≈ 0.16, bound 1/3; never with one) [checked].
-- The full write-up, for values in Z/q, is Proposition 3.2‴C_q in 3.2‴D [completed in refereeing,
-  not re-refereed].
+  occur (Z₃/F₂: with one competitor h_{jκ} = −h_{jℓ}, probability exactly 1/3, the bound 1/i(Z₃),
+  for q = 2 and q = 4; with two, 51/320 ≈ 0.16) [checked]. The bound of the averaging step is
+  attained.
+- The full write-up, for values in Z/q, is Proposition 3.2‴C_q in 3.2‴D [completed in refereeing;
+  second refereeing].
 
 **Lemma 3.2‴R (cut rank, uniform side)** [paper, refereed; repaired].
 Let [m] = S ⊔ S^c and Q = A(u) + B(v) + Σ_{j∈S, w∈S^c} h_{jw}(u_j, v_w), with A and B
@@ -1229,8 +1232,8 @@ variables. Then h_{jℓ} = 0 for every regular pair.
   degenerate" instead of "Q∘F_H ≡ 0", and (K) instead of D₃⊗D₃ and D₂⊗D₂.
 
 **Proposition 3.2‴D (degree 2, unbounded interaction degree)** [paper, refereed; the full write-up
-of 3.2‴C_q below was completed in refereeing and is not re-refereed]. Let G be finite, p prime,
-Hom(G, Z_p) = 0, q := p for odd p and q := 4 for p = 2, H simple of degree ≤ Δ, k ≤ k_H,
+of 3.2‴C_q below was completed in refereeing, then checked in a second refereeing]. Let G be finite,
+p prime, Hom(G, Z_p) = 0, q := p for odd p and q := 4 for p = 2, H simple of degree ≤ Δ, k ≤ k_H,
 D := 3(Δ − 1)(2Δ − 1) and (D + 1)|B*_H| ≤ k/2. For every Q of degree ≤ 2 in the outputs and every
 r ≥ 1,
 
@@ -1261,16 +1264,27 @@ w.h.p. on random hosts, for A₅ at every p.
 - *Assembly.* If ρ* ≥ r, Lemma D and Lemma R on the uniform side give 2√2·e^{−c(N³,p)r/2}. Otherwise
   expand ω^{xy} (ℓ¹ norm p) or i^{XᵀS̃X} (Parseval: ≤ 2^{R₂/2}) and apply 3.2‴C_q with D′ = D to
   each term. FOOL follows from Pr[Q = 0] = p⁻¹Σ_λ E ω^{λQ}.
-- **Proposition 3.2‴C_q** (the full form of 3.2‴C). For q ≥ 2 with Hom(G, Z/q) = 0 and functions
-  with values in Z/q, put e_q(t) = e^{2πit/q}, ρ_q = |N³ − 1 + e_q(1)|/N³,
-  ξ_q = |N² − 1 + e_q(1)|/N² and θ_q = 1 − (1 − ρ_q)(1 − 1/i(G)). Then (a) the laws agree for r ≤ k,
-  and (b) |E_z e_q(ψ∘F_H)| ≤ θ_q^{⌈(r − (D′+1)|B*|)⁺/(20Δ²(D′+1)²)⌉} and
-  |E_U e_q(ψ)| ≤ ξ_q^{⌈r/(2(D′+1)²)⌉}. q = p is 3.2‴C, and q = 4 is the variant for p = 2, with pair
-  terms in 2Z/4. The proof uses the values only through five local facts, each in Lean for every
-  abelian group of values or for every ZMod q: (L) `local_nonconst`, ker D₃ `const_of_D3`, (P)
+- **Proposition 3.2‴C_q** (the full form of 3.2‴C) [completed in refereeing; second refereeing:
+  proved]. For q ≥ 2 with Hom(G, Z/q) = 0 and functions with values in Z/q, put e_q(t) = e^{2πit/q},
+  ρ_q = |N³ − 1 + e_q(1)|/N³, ξ_q = |N² − 1 + e_q(1)|/N² and θ_q = 1 − (1 − ρ_q)(1 − 1/i(G)). Then
+  (a) the laws agree for r ≤ k, and (b) |E_z e_q(ψ∘F_H)| ≤ θ_q^{⌈(r − (D′+1)|B*|)⁺/(20Δ²(D′+1)²)⌉}
+  (with the positive part) and |E_U e_q(ψ)| ≤ ξ_q^{⌈r/(2(D′+1)²)⌉}. q = p is 3.2‴C, stronger on the
+  uniform side since ξ_p ≤ ρ_p, and q = 4 is the variant for p = 2; pair terms in 2Z/4 are a special
+  case, not a requirement. The proof uses the values only through five local facts, each in Lean for
+  every abelian group of values or for every ZMod q: (L) `local_nonconst`, ker D₃ `const_of_D3`, (P)
   `sep_of_pairUnit`, (K) `sepSet_eq_empty_or` with the index bounds, and the bias bound
   `norm_sum_le`, `bias_bound`. Hom(G, Z/4) = 0 iff Hom(G, Z/2) = 0. The write-up recovers the
-  conflict constant 20Δ²(D′ + 1)² of 3.2‴C.
+  conflict constant 20Δ²(D′ + 1)² of 3.2‴C. The second refereeing repaired five imprecisions, none
+  of which changes the statement or the constants: the index argument (for Λ = 1 × G compare with
+  A = 1 × G, not G × 1: [Λ : S ∩ Λ] ≥ [A : S ∩ A] for A ≤ Λ); three disjointness facts used in the
+  factorisation (F_σ ∩ F_τ = ∅, V_σ ∩ F_τ = ∅, w_σ ∉ F_τ), which follow from the first conflict
+  condition; the conflict count written in full, with |V_σ| ≤ 2(Δ − 1) and
+  9Δ²(D′+1)² + (2Δ² + 9Δ)(D′+1) ≤ 20Δ²(D′+1)² − 1; singleton units on the uniform side
+  (ζ_q ≤ ξ_q ≤ ρ_q); and the positive part. The bias bound for a non-separable Φ with an arbitrary
+  X₀ is `bias_bound_of_not_sep`. For general G the density 1/i(G) is on paper; Lean has 1/2 for
+  every G and 1/5 for A₅. [checked] Host-side conditions on 45 cases (Δ = 3, 4, 5, n up to 3000,
+  including E = Γ with D′ = D), the factorisation exactly by enumerating Gⁿ on small instances, and
+  the instantiations at `ZMod 4`.
 - **Twins.** Only Hom(G, Z_p) = 0 is used. The statement holds for Z₃/F₂, S₃/F₃, D₅/F₅ and A₄/F₂,
   and fails for Z₃/F₃, S₃/F₂, D₅/F₂ and A₄/F₃, where degree-1 annihilators L_t exist and
   Q = Σ L_t L′_t breaks Lemma D (cut rank 0 against rank 4) [checked]. Degree 2 is not where
@@ -2176,8 +2190,8 @@ or abstracts), except where marked.
   sufficient condition only, since §3.3″.
 - **(THR)** beyond degree O(log n) (§3.3′), and whether "each column separates" holds at large n,
   which would reduce 1_C exactly to 1_{Im F_H}.
-- **Second refereeing** of the parts completed in refereeing: Proposition 3.2‴C_q (§3.2‴D),
-  Proposition P and the rigidity at t ≤ 3 constraints (§1.13).
+- **Second refereeing** of the parts completed in refereeing: Proposition P and the rigidity at
+  t ≤ 3 constraints (§1.13).
 - **Beyond §3.3″**: average-case membership against ½F_H(U) + ½U; the identification of the
   constrained supremum with the family N(K), which would give c ≈ 0.045; the hypothesis on Z(G) in
   R2; Δ = 3; effective constants.
@@ -2263,3 +2277,6 @@ or abstracts), except where marked.
   for A₅ at every p, the Z_q twins at p ≠ q, the corrected gauge), with its linear core in Lean
   (`lean/ImageRung.lean`). Refereed; the parts completed in refereeing are marked. Status, tags, §0,
   §§1.3, 1.7, 1.11, 1.12, 3.1, 3.2‴, 3.3′, 3.4, §§5–8 updated.
+- 2026-12-10: second refereeing of Proposition 3.2‴C_q (§3.2‴D): proved, with five imprecisions
+  repaired that change neither the statement nor the constants; the remark on degeneracy with one
+  competitor corrected (probability 1/3, the bound). Status, tags, §3.2‴ and §8 updated.
