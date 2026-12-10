@@ -762,3 +762,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   the consequences of the bias bound, taken as a hypothesis: systems fooled, covering, compression
   (`AffineCover.lean`, LB), and the local lemmas of AI_p(2) with the stuck 4-set
   (`DegreeTwoLocal.lean`, LD). The bias bound and the host-level argument stay on paper.
+- 2026-12-10: degree 2 robustly for F_H (`HOST-MAP.md` §3.2‴; KD's arguments, refereed by R13):
+  if Hom(G, Z_p) = 0, F_H(U) fools degree-2 systems on a matching and degree-2 characters of
+  bounded interaction degree, w.h.p. on random hosts. It holds for Z₃ at p = 2 too; R13's check of
+  the claw shows that perfectness first matters at degree 4. Unbounded interaction degree is open.

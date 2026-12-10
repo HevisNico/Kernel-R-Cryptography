@@ -10,15 +10,18 @@ a second collaborator]. Position freedom, the failure of (INJ_gen), full F₂-ra
 of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Lemma
 3.2′ and its corollary (§3.2′: small bias against one-hot F_p-characters, and unions of affine
 subspaces) are [paper, refereed by R12], and Theorem 3.2″ (AI_p(2) on random hosts) is [paper,
-refereed by KD]. Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at
-p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p) beyond the tests of §3.2′ are open. The elementary
+refereed by KD]. The robust degree-2 statements of §3.2‴ (matchings, bounded interaction degree,
+cut rank) are [paper, refereed by R13], on arguments of collaborator KD. Exact injectivity of every
+proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p)
+beyond the tests of §§3.2′ and 3.2‴ are open. The elementary
 part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of
 §1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′ and 3.2″ with the
 consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
 `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`); list in §5; the rest is on paper. Nothing
 here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
 there).** Written up on 2026-12-10. The theory is collaborator KH's, except §§1.10, 3.2′ and
-3.2″, which the project owner proposed.
+3.2″, which the project owner proposed, and §3.2‴, which is collaborator KD's (Lemma 3.2‴R: the
+project owner's, repaired by KD).
 Referee R6 checked every claim step by step, ran independent code for every computation reported
 here, and required the corrections that are included below; where KH and R6 differ, R6's version
 is given, and the repair is said. This file sits next to the rung AC⁰ / AC⁰[p] of
@@ -93,12 +96,20 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   q ≥ 1/(|G|^{n−m} + η), and tests of low affine complexity (few pivots, or a function of few
   affine forms, such as quadratic forms of rank O(k_H)) are fooled. It holds for Z₃ at p = 2, so it
   is a modular statement, not a non-abelian one; the constants bite only for n above about 10^7.
-  General degree 2 is open.
+  Degree 2 is covered robustly on matchings and bounded interaction degree (§3.2‴); unbounded
+  interaction degree is open.
 - **Degree 2, exactly (Theorem 3.2″)** [paper, refereed by KD]. If Hom(G, F_p) = 0, on a simple host
   with k_H ≥ 4 whose exceptional pairs (glued to 2-cycles, or closing an 8-cycle) involve at most
   k_H outputs, no non-zero function of degree ≤ 2 vanishes on Im F_H. This holds w.h.p. on random
   hosts, for A₅ at every p. A stuck set of 4 constraints must be excluded, for every G.
   Zero-error only: no FOOL, no R-AI, and it holds for Z₃ at p = 2 as well.
+- **Degree 2, robustly, on matchings and bounded interaction degree (§3.2‴)** [paper, refereed by
+  R13; KD]. If Hom(G, Z_p) = 0, F_H(U) fools every system of degree-2 equations on a matching with
+  error η₂ = exp(−Ω(k_H)), w.h.p. on random hosts (only Berge cycles of length ≤ 3 are excluded),
+  and degree-2 characters of interaction degree ≤ D′ with error exp(−Ω_G(k_H/D′²)). A cut-rank
+  lemma on the uniform side and a qualitative transfer complete it. Again only Hom(G, Z_p) = 0 is
+  used, so it holds for Z₃ at p = 2; R13's check of the claw shows that perfectness first matters
+  at degree 4. Unbounded interaction degree (Applebaum's Question 4.11 for F_H) is open.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -594,8 +605,10 @@ constraints have a private variable. Put D_Δ := 1 + 3(Δ − 1)(2Δ − 1) (64 
   a Boolean function of r affine forms has A ≤ N^t p^{r/2}. Hence R-AI_p holds for it when
   N^t p^{r/2} η ≤ 1/2 − ε₀. (iii) (many forms, few pivots) and (iv) (dense interaction graph, few
   forms) are incomparable; (v) contains both.
-- **Not covered:** general degree 2 (for instance Σ_i h(y_{2i−1}, y_{2i}) on a matching, where
-  pivots and rank are both Θ(n)) [open; cf. Applebaum's Question 4.11]; AC⁰[p] (Lemma 3.1 needs
+- **Not covered here:** general degree 2 (for instance Σ_i h(y_{2i−1}, y_{2i}) on a matching,
+  where pivots and rank are both Θ(n)); §3.2‴ covers matchings and bounded interaction degree
+  (Corollary 3.2‴(i)), and unbounded interaction degree with rank Θ(n) is [open; cf. Applebaum's
+  Question 4.11]; AC⁰[p] (Lemma 3.1 needs
   R-AI_p for polynomials of polylogarithmic degree); inversion (the test of Theorem 2.3 does not
   have low affine complexity); P/poly.
 - **[Lean in part]** (§5). (L) with the bounds ζ_p and ρ_p (`lean/AffineLocal.lean`); the
@@ -676,13 +689,175 @@ non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
   in the d-tuple, shared variables set to e) isolates the top component when every |P_j| ≥ 1. The
   first real obstacle is |P_j| = 0, first at d = 4 (a claw: j and three outputs through its three
   variables), where that operator has a kernel. The method plausibly reaches d = O(log n), limited
-  by cycles of length O(d); o(n) would need a global argument.
+  by cycles of length O(d) [heuristic: no argument yet (R13, §3.2‴)]; o(n) would need a global
+  argument. R13 checked the claw kernel (§3.2‴): perfectness enters there.
 - **[Lean in part]** (`lean/DegreeTwoLocal.lean`, §5). The local lemmas: ker D₂ = ker D₃ =
   constants under Hom(G, K) = 0, for every abelian group K; the anchored form of a function of two
   variables, which exists and is unique; D₃⊗D₃ and D₂⊗D₂ are injective on anchored functions; the
   stuck 4-set carries a degree-2 annihilator that is not of degree ≤ 1, for every non-trivial G and
   K ≠ 0, A₅ over every F_p included. Not in Lean: the host-level argument (components of Q∘F_H,
   the competitors, E, step (3)), random hosts and KD's computations.
+
+### 3.2‴ Degree 2, robustly: matchings and bounded interaction degree [paper, refereed by R13]
+
+The arguments are collaborator KD's, except Lemma 3.2‴R, which the project owner proposed and KD
+repaired. Referee R13 checked every step and ran independent code; the marks [checked by R13]
+refer to R13's computations. R13's corrections are included: the elementary bound of §3.2′
+replaces KD's box-norm bound (valid, but 8 times weaker in the exponent); only Berge cycles of
+length ≤ 3 through one output of each pair need to be excluded, not cycles of length ≤ 4 through
+both, and KD's "at most one connector" is false as stated (two connectors can share both
+endpoints); the exclusion holds w.h.p. on random hosts, not only in expectation; in KD's sketch
+for bounded interaction degree, R13 supplied the uniform side, the independence of the random
+sources and the conflict count.
+
+Notation, in this subsection. N, ω, ζ_p and ρ_p := |N³ − 1 + ω|/N³ are as in §3.2′;
+ξ_p := |N² − 1 + ω|/N² ≤ 1 − 2(1 − cos(π/p))/N², with equality at p = 2. A function Q of degree
+≤ 2 is written in its anchored form (§3.2″). Its interaction graph I(Q) has the edges {j, ℓ} with
+h_{jℓ} ≠ 0, and Q is *on a matching* 𝔐 if I(Q) ⊆ 𝔐. An output is *active* if u_j ≠ 0 or it lies
+in an edge of I(Q); r(Q) is the number of active outputs, and χ_Q := ω^Q. A *system on 𝔐* is
+{y : Q_i(y) = a_i, i ≤ t} with every Q_i on 𝔐. B^{(L)}_H is the set of constraints that lie on a
+Berge cycle of length ≤ L, and B*_H is B^{(3)}_H together with the constraints that contain a
+variable of a Berge 2-cycle. i(G) is the least index of a proper subgroup of G (5 for A₅).
+
+**Lemma 3.2‴** [paper, refereed by R13; KD]. Let Hom(G, Z_p) = 0.
+- (P) For Φ : G² → F_p and λ, μ, ν ∈ G, Φ(λbμcν, d) + U(b, c) + V(b, d) + W(c, d) is constant for
+  some U, V, W iff Φ is separable (Φ(s, d) = α(s) + β(d)). Hence, for anchored h ≠ 0,
+  h(λbμcν, ρdσ) + U + V + W is never constant, and |E ω^Z| ≤ ρ_p.
+- (K) For anchored h ≠ 0, X₀ : G² → F_p and Λ ∈ {G×1, 1×G, G×G}, the set of (λ, ρ) ∈ Λ for which
+  X₀(s, d) + h(s, λdρ) is separable is empty or a coset of a proper subgroup of Λ. Its density is
+  ≤ 1/i(G) ≤ 1/2.
+- (G) Let H have three distinct variables per constraint and let j ∉ B^{(3)}_H. For every
+  constraint ℓ ≠ j and every d ∈ ℓ∖j, all constraints through d that meet j meet it in one and
+  the same variable w (if there is none, let w ∈ j be arbitrary). Then F := (j∖{w}) ∪ {d}
+  satisfies ℓ ∩ F = {d}, and every constraint other than j meets F in at most one variable. If
+  only j ∉ B^{(2)}_H, every constraint other than j meets vars(j) in at most one variable.
+
+*Proof.*
+- (P) If Φ(λbμcν, d) = U + V + W, then D(s) := Φ(s, d) − Φ(s, d₀) satisfies D(xy) = A(x) + B(y),
+  so D − D(e) ∈ Hom(G, F_p) = 0. An anchored separable h is 0. The bound on |E ω^Z| is the
+  elementary bound of §3.2′ with M = N³.
+- (K) The maps T_{α,β}h(s, t) := h(s, αtβ) preserve separable functions and compose as G^op × G.
+  So the stabiliser S of the class of h modulo separable functions is a subgroup, and the set is
+  empty or a coset of S ∩ Λ. If G×1 ⊆ S, anchoring gives h(s, αt) = h(s, α) + h(s, t), so
+  h(s, ·) ∈ Hom = 0; likewise for 1×G. A proper subgroup of G×G has index ≥ i(G).
+- (G) Two constraints through d meeting j at x ≠ x′ form, with j, a Berge 3-cycle through j; a
+  constraint meeting j in two variables forms a 2-cycle with j. ∎
+
+**Proposition 3.2‴A (matchings)** [paper, refereed by R13; KD, constants by R13]. Let
+Hom(G, Z_p) = 0, let H have three distinct variables per constraint, no repeated variable set and
+maximum degree Δ, and let k ≤ k_H. For every Q on a matching:
+- (a) if r ≤ k, E_z χ_Q(F_H z) = E_U χ_Q;
+- (b) |E_U χ_Q| ≤ ξ_p^{⌈r/2⌉} and |E_z χ_Q(F_H z)| ≤ ρ_p^{⌈(⌈r/2⌉ − |B^{(3)}_H|)/(18Δ²)⌉};
+- (c) hence the error is ≤ η₂ := ρ_p^{(k/2 − |B^{(3)}_H|)/(18Δ²)} + ξ_p^{k/2}, for χ_Q and for the
+  indicator of every system on a matching.
+
+*Proof.*
+- (a) Lemma 2.1.
+- Units. The active outputs form at least ⌈r/2⌉ units (pairs of I(Q) and singletons), each with a
+  non-constant factor. Under U the units are independent, which gives the first bound in (b).
+- Choice of F. A pair is good if one of its outputs is not in B^{(3)}_H; call it j and take F_σ
+  from (G). A singleton j is good if j ∉ B^{(2)}_H; take F_σ := vars(j). At most |B^{(3)}_H| units
+  are not good. By (G), every other unit reads at most two variables of F_σ.
+- Selection. σ and σ′ are in conflict if some unit reads both F_σ and F_σ′. Counting σ itself,
+  there are at most 3Δ·6·Δ = 18Δ² such σ′ (288 at Δ = 4); select greedily.
+- Conditioning. Fix the variables outside ∪F_σ. The conditional expectation factors into terms
+  E ω^{Z_σ}, where Z_σ is the factor of σ plus functions of two of the three variables of F_σ. Z_σ
+  is non-constant by (P) (by (L) of §3.2′ for singletons), so each term is ≤ ρ_p in absolute
+  value.
+- (c) Split at r = k. An F_p-combination of functions on 𝔐 is on 𝔐, and the indicator of a system
+  expands as in Lemma 3.2′(d). ∎
+
+Remarks on Proposition 3.2‴A.
+- KD's box-norm bound ‖ω^Z‖_□⁸ ≤ 1 − (1 − cos(2π/p))/N³ is correct, but 8 times weaker in the
+  exponent. KD's exclusion of B^{(4)} through both outputs also works (B^{(4)} ⊇ B^{(3)}), but it is
+  not needed: at n = 300, |B^{(4)}_H| is about 90% of m.
+- **Random hosts.** E[#Berge cycles of length L] → (2(Δ − 1))^L/(2L): 9, 36, 162 for L = 2, 3, 4 at
+  Δ = 4 (KD; conditioning on simplicity does not change the limits [recalled]). So
+  E|B^{(3)}_H| ≤ 126(1 + o(1)), and |B^{(3)}_H| ≤ log n w.h.p., by Markov. [checked by R13:
+  |B^{(3)}| = 114–125 and |B^{(4)}| = 496–704 at n = 600–3000.]
+- For A₅ at p = 2 and k = n/3600: η₂ ≤ e^{−n/2.2·10¹¹} + e^{−n/1.3·10⁷} [checked by R13]. Nothing
+  bites before n ≈ 10¹².
+
+**Corollary 3.2‴** [paper, refereed by R13].
+- (i) FOOL and R-AI_p hold, with error η₂, for every system on a matching; the example
+  Σ_i h(y_{2i−1}, y_{2i}) of Corollary 3.2′ is covered.
+- (ii) If Im F_H = T₁ ∪ … ∪ T_q with each T_ℓ a system on its own matching, then
+  q ≥ 1/(N^{n−m} + η₂). The two-sided bound by inclusion–exclusion requires one common matching.
+- (iii) If I(Q) is a matching outside t outputs, the error is ≤ N^t·η₂.
+
+**Proposition 3.2‴C (bounded interaction degree)** [paper, refereed by R13; KD's sketch, completed
+by R13]. Same hypotheses, with I(Q) of maximum degree ≤ D′. Put θ_G := 1 − (1 − ρ_p)(1 − 1/i(G)).
+Then:
+- (a) if r ≤ k, the laws agree exactly;
+- (b) |E_z χ_Q(F_H z)| ≤ θ_G^{⌈(r − (D′+1)|B*_H|)/(20Δ²(D′+1)²)⌉} and
+  |E_U χ_Q| ≤ ρ_p^{⌈r/(2(D′+1)²)⌉};
+- (c) the error is exp(−Ω_G(k/D′²)) when D′|B*_H| = o(k), and N^t times that with branching on
+  t outputs.
+
+*Proof.*
+- Pivots. Take j with a partner ℓ, j ∉ B^{(3)}_H, and d ∈ ℓ∖j lying on no Berge 2-cycle. Take F_j
+  from (G), the source R_j := ℓ∖{d}, and V_j := ∪(ℓ′∖{d}) over the other partners ℓ′ ∋ d. An
+  active output without partner is a pivot if it is not in B^{(2)}_H. At most (D′ + 1)|B*_H|
+  active outputs are not pivots (E|B*_H| ≤ 198; 157 measured at n = 3000 [checked by R13]).
+- Locality. By (G), Z_j = Φ_j(λbμcν, d) + (functions of two variables), with
+  Φ_j(s, d) = u_j(s) + Σ_{ℓ′∋d} h_{jℓ′}(s, α_{ℓ′}dβ_{ℓ′}) (at most Δ competing terms).
+- Randomness. (α_ℓ, β_ℓ) is uniform on some Λ and depends only on R_j, which is disjoint from
+  F_j ∪ V_j. By (K), Φ_j is separable with probability ≤ 1/i(G).
+- Selection. Conflicts are terms reading two F's, or a source meeting another unit's F ∪ R ∪ V.
+  The conflict degree is ≤ 20Δ²(D′+1)². Condition, factor, and average over the disjoint sources.
+- Uniform side. Apply the same argument to the host H₀ with three private variables per
+  constraint, where U(G^m) = F_{H₀}(U). ∎
+- The randomisation over the sources is needed: with competitors built to cancel, degeneracy does
+  occur (Z₃/F₂ with two competitors: 51/320 ≈ 0.16, bound 1/3; never with one) [checked by R13].
+
+**Lemma 3.2‴R (cut rank, uniform side)** [paper, refereed by R13; the project owner's, repaired by
+KD]. Let [m] = S ⊔ S^c and Q = A(u) + B(v) + Σ_{j∈S, w∈S^c} h_{jw}(u_j, v_w), with A and B
+arbitrary and the h_{jw} anchored. Let M_S be the F_p-matrix with rows (j, g ≠ e), columns
+(w, g′ ≠ e) and entries h_{jw}(g, g′), and R := rank M_S. For y uniform and
+0 < ε ≤ 1/(2(N − 1)):
+
+  |E ω^Q|² ≤ 2^{H(ε)R}·(1 − 1/N)^{(1−(N−1)ε)R/(N−1)} + ζ_p^{εR}.
+
+*Proof.* Cauchy–Schwarz in v, conditioning on (u, u′); non-zero blocks of xᵀM_S are non-constant
+by anchoring. Restrict to at most R column blocks carrying the rank, take a union over fewer than
+εR exceptional blocks, and use the pivot bound with u′ fixed, revealing blocks from right to
+left. ∎
+- At N = 60, p = 2 and ε = 10⁻⁵: |E ω^Q|² ≤ e^{−1.6·10⁻⁴R} + e^{−3.39·10⁻⁷R} ≤ 2e^{−3.39·10⁻⁷R}.
+  KD's form, with a second Cauchy–Schwarz, is |E ω^Q|⁴ ≤ 2e^{−c₂R} with c₂ = 6.78·10⁻⁷; both give
+  |E ω^Q| ≤ 2^{1/2}e^{−1.7·10⁻⁷R}. The choice ε ≈ 2.2·10⁻⁵ gives 7.6·10⁻⁷ (resp. c₂ = 1.5·10⁻⁶)
+  [checked by R13].
+- R is a cut rank, which is determined by Q. The symmetric block matrix of all pairs is not a
+  valid measure: e₂ for odd p, and L·L′ for p = 2, have full block rank, cut rank ≤ 2 and bias
+  bounded away from 0 [checked by R13; KD's warning].
+- This is a statement about U(G^m) only; no quantitative transfer of rank to F_H(U) is known.
+
+**Proposition 3.2‴T (qualitative transfer)** [paper, refereed by R13; KD]. Let Hom(G, Z_p) = 0,
+and call {j, ℓ} ∈ I(Q) regular if, for one orientation, j ∉ B^{(3)}_H and ℓ has a variable d ∉ j
+on no Berge 2-cycle. Suppose that, for every regular orientation, every F of (G) and every
+assignment of the other variables, Q∘F_H restricted to F is a sum of functions of two of its three
+variables. Then h_{jℓ} = 0 for every regular pair.
+- *Proof.* (K): Φ_j would be separable on all of Λ. ∎
+- For Hom(G, Z_p) ≠ 0 this fails: for Z₃ over F₃, Σ_t L_t M_t with L_t degree-1 annihilators has
+  Q∘F_H ≡ 0 and 1225 non-zero regular pairs at n = 60 [checked by R13].
+- Exceptional pairs are not covered here. Exact AI_p(2), exceptional pairs included, is Theorem
+  3.2″; 3.2‴T is the local three-variable form of its steps (1)–(2), with the hypothesis "locally
+  degenerate" instead of "Q∘F_H ≡ 0", and (K) instead of D₃⊗D₃ and D₂⊗D₂.
+
+Remarks on §3.2‴ [paper, refereed by R13].
+- **No twin.** As for Theorem 3.2″, only Hom(G, Z_p) = 0 is used (nothing at all for 3.2‴R):
+  everything holds verbatim for Z₃/F₂, A₄/F₂ and S₃/F₃, with 1/i(G) = 1/3, 1/3, 1/2 in place of
+  1/5. So degree 2, as reached here, does not separate A₅ from Z₃ at p = 2.
+- **Higher degree** (on KD's sketch in §3.2″) [open]. R13's check: ⊗D_{|P_j|} isolates h_T up to
+  competitors when every |P_j| ≥ 1, and the claw (d = 4) has a kernel. For A₅ the pair functions
+  independent of the shared variable form a space of dimension 59 when the shared variable is
+  first, or last, in both outputs, and 0 otherwise; for S₃, A₄ and Z₃ there are |G^{ab}| − 1 more
+  dimensions at every position [checked by R13]. So **perfectness enters at d ≥ 4**: there, unlike
+  at degree ≤ 2, the answer depends on G^{ab} and not only on Hom(G, Z_p). The elementary bound
+  decays like N^{−O(d)}, and "d = O(log n)" has no argument.
+- **What this is not.** Matchings and bounded interaction degree are not the dense
+  polylog-degree polynomials of Razborov–Smolensky. Nothing here gives R-AI_p at that degree,
+  AC⁰[p] bounds, or anything at P/poly. Applebaum's Question 4.11 remains open for F_H: unbounded
+  interaction degree with rank Θ(n) is not covered.
 
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
@@ -741,7 +916,8 @@ unrelated to KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5.
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
   F_p. Degree ≤ 2 is proved exactly (Lemma 3.2; Theorem 3.2″, w.h.p. on random hosts), and degree
-  1 robustly (Lemma 3.2′); degree ≥ 3 is open (KD's sketch in §3.2″). It is the analogue of
+  1 robustly (Lemma 3.2′); degree ≥ 3 is open (KD's sketch in §3.2″; R13's check of the claw in
+  §3.2‴: perfectness enters at d ≥ 4). It is the analogue of
   Conjecture B of `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety),
   with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
 - **(R-AI_p) for A₅, every p, p ≥ 7 included**: needed for AC⁰[p] non-invertibility through Lemma
@@ -750,7 +926,8 @@ unrelated to KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5.
   pinned splits of a curriculum), but not visibly easier: Applebaum's Question 4.11 (fooling
   degree-2 F₂-polynomials by local generators) is listed as open in the survey (§6), and fooling
   AC⁰[p] with short seeds is open (`CIRCUIT-RUNGS.md` §6.4). Proved: degree 1 and the tests of
-  low affine complexity (Corollary 3.2′); general degree 2 is open.
+  low affine complexity (Corollary 3.2′), and degree 2 robustly on matchings and bounded
+  interaction degree (§3.2‴); unbounded interaction degree is open.
 - **Calibration.** (R-AI_p) fails for Z₃ over F₃, S₃ over F₂ and A₄ over F₃, already at degree 1
   (Lemma 3.2(b)). For Z₃ at p = 2 (non-modular, abelian) even AC⁰[2] non-invertibility is not
   proved here: it asks for MOD₃-type hardness of a dense F₃-linear form on a k-wise uniform subspace
@@ -1064,6 +1241,14 @@ The scripts and logs are in the working notes, not in the repository.
   bounds on ρ_p for A₅.
 - **Theorem 3.2″** (§3.2″; KD's code): kernels of D₂ and D₃; annihilators of degree ≤ 2 on clean,
   non-linear and planted (stuck 4-set) hosts with n = 30, for Z₃, S₃ and A₄ over F₂ and F₃.
+- **§3.2‴** (R13's code, independent of KD's): ker D₂ (rank N − 1) and the injectivity of
+  h ↦ h(λbμcν, ρdσ) modulo span{U, V, W} on anchored h for the 9 position patterns; lemma (G) on
+  about 90,000 pairs (hosts with n = 60–300), and KD's connector claim refuted there; the
+  factorisation of Proposition 3.2‴A end to end (Z₃/F₂, S₃/F₃, A₄/F₂), with controls for
+  Hom ≠ 0; Berge cycles, B^{(3)}, B^{(4)} and B* at n = 600–3000; the class lemma (stabilisers,
+  cosets, proper subgroups); locality and disjoint sources for 3.2‴C, and degeneracy under
+  adversarial competitors; the counterexamples to the block rank; the calibration of 3.2‴T for
+  Z₃/F₃; the claw kernels; the constants.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -1100,12 +1285,16 @@ or abstracts), except where marked.
 - **Random local functions.** Applebaum, survey of cryptography with random local functions (ECCC
   TR15-027): Proposition 4.10 and §4.2.1 (k-unique expansion ⇒ k-wise independence ⇒ AC⁰ is
   fooled, via Braverman) [read by R6]; §5.1 (for Boolean predicates every non-XOR predicate has an
-  insensitive input, which yields near collisions; XOR collisions come from Gauss) and Question 4.11
-  (fooling degree-2 F₂-polynomials by local generators, listed as open) [read by KH, not re-read
-  by R6]. Latin predicates are the large-alphabet analogue of XOR for sensitivity, which is why
-  collisions need stopping sets (§1.7). Applebaum–Lovett (STOC 2016; SICOMP 2018): algebraic attacks
-  on random local functions, characterised by the rational degree of the predicate [recalled,
-  abstract]; Theorem 3.3 is in that spirit, for latin predicates over groups at linear stretch.
+  insensitive input, which yields near collisions; XOR collisions come from Gauss) [read by KH,
+  not re-read by R6]; Question 4.11, "For which predicates P and output lengths m, the collection
+  F_{P,n,m} o(1)-fools degree-2 polynomials over F₂?", with the sentences around it (the noisy-XOR
+  case was proven by Applebaum–Barak–Wigderson, and constant-degree local generators follow from
+  Viola's "The sum of d small-bias generators fools polynomials of degree d", CCC 2008) [read by
+  R13; ABW and Viola themselves recalled]. Latin predicates are the large-alphabet analogue of
+  XOR for sensitivity, which is why collisions need stopping sets (§1.7). Applebaum–Lovett (STOC
+  2016; SICOMP 2018): algebraic attacks on random local functions, characterised by the rational
+  degree of the predicate [recalled, abstract]; Theorem 3.3 is in that spirit, for latin
+  predicates over groups at linear stretch.
 - **Small-bias local generators** (§3.2′). Applebaum–Bogdanov–Rosen, "A dichotomy for local
   small-bias generators" (TCC 2012; J. Cryptology 29, 2016; ECCC TR11-126): the light/heavy split
   "following [MST]", Lemma 3.4 on heavy tests through (ℓ, b)-independent sets, Corollary 3.3, and
@@ -1172,11 +1361,12 @@ or abstracts), except where marked.
   variational problem on G²-labels) would settle the heuristic side.
 - **Injectivity of the variants** (V2) and (V3) (§1.9); the number of partial twists (§1.5).
 - **Full F₅-rank of M w.h.p.** (§1.3): only heuristic beyond the sampled hosts.
-- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 3 (§3.4; KD's sketch and the claw obstacle in
-  §3.2″).
-- **General degree 2 against F_H(U)** (§3.2′): tests such as Σ_i h(y_{2i−1}, y_{2i}) on a matching,
-  with Θ(n) pivots and rank Θ(n); and the covering bound of Corollary 3.2′(ii) for S₃ over F₂ and
-  A₄ over F₃.
+- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 3 (§3.4; KD's sketch in §3.2″, and R13's check of
+  the claw obstacle in §3.2‴, where perfectness enters).
+- **Degree 2 against F_H(U) with unbounded interaction degree** (§3.2‴): rank Θ(n) and Θ(n)
+  pivots, beyond matchings and bounded interaction degree; a quantitative transfer of the cut rank
+  (Lemma 3.2‴R) from U(G^m) to F_H(U); and the covering bound of Corollary 3.2′(ii) for S₃ over F₂
+  and A₄ over F₃.
 - **(R-AI_p)** for A₅ and every p, and its pinned version with a threshold > 1/2 (§§3.4–3.5).
 - **AC⁰[2] non-invertibility of the Z₃ twin** (§3.4).
 - **Back to 3-uniform hosts** (§4.6): whether H_ext-type curricula, with their degree-2 seam, can be
@@ -1225,6 +1415,11 @@ or abstracts), except where marked.
   configurations (type C needs an 8-cycle), gave the constants, the residual set E and the
   stuck-4-set annihilator, and ran the checks. LD noticed that |E| ≤ k_H already excludes that
   configuration.
+- **§3.2‴:** the arguments are KD's (matchings, the class lemma and the sketch for bounded
+  interaction degree, the repair of the cut-rank lemma and its warning, the qualitative transfer);
+  the cut-rank lemma was proposed by the project owner. R13 refereed them, gave lemma (G) and the
+  elementary constants, completed Proposition 3.2‴C (uniform side, independent sources, conflict
+  count), corrected the connector claim, checked the claw, and ran the checks of §5.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
   the Lean is collaborator LI's. The Lean of §§3.2′ and 3.2″ is by collaborators LA
@@ -1263,3 +1458,7 @@ or abstracts), except where marked.
   consequences of the bias bound, (d), (ii) and (iv) (`lean/AffineCover.lean`), and the local
   lemmas of AI_p(2) with the stuck 4-set (`lean/DegreeTwoLocal.lean`); status, tags, §§3.2′, 3.2″,
   §5 and credits updated.
+- 2026-12-10: §3.2‴, degree 2 robustly: if Hom(G, Z_p) = 0, F_H(U) fools degree-2 systems on a
+  matching and degree-2 characters of bounded interaction degree, w.h.p. on random hosts; the
+  cut-rank lemma on the uniform side and the qualitative transfer. KD's arguments, refereed by
+  R13; status, §0, Corollary 3.2′, §3.4, §5, §6, §8 and credits updated.
