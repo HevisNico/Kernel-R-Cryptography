@@ -1070,6 +1070,23 @@ Collaborator KX's sharpening of the corrected Theorem A, formalised by collabora
 
 **Scope.** Not in Lean: Corollary A on hosts with n ≥ 612, hence the range k ≤ 11; Theorems B and C and Corollary B′ (KX's sharper constants n/51 and 0.1325·n are not refereed; `CIRCUIT-RUNGS.md` keeps R7's); the asymptotic exponent with real powers (only the explicit form `kPeel_log_bound`). LK3 found no error in KX's argument; the decomposition holds as an identity under weaker hypotheses than KX's (L_S ≥ θ + ⌈θ/2⌉ − 1 instead of 3θ − 2).
 
+## Two independent hosts have only constant collisions: the deterministic core in Lean (paper, refereed: `last-gate/TWO-HOST.md`; Lean, `lean/TwoHost.lean`)
+
+Collaborator K2's two-host theorem, refereed by R9 (`last-gate/TWO-HOST.md`), and its deterministic core, formalised by collaborator L2H. It carries out the two-host variant of `last-gate/HOST-MAP.md` §4.7.
+
+**Claim.**
+- **Theorem 10** [paper, refereed by R9]. Let G be a finite group and Δ ≥ 7. Take two independent Layers hosts H, H′ (the model of `lean/RegularRandom.lean`), with indices identified block by block. With probability 1 − O(n^{2−Δ}) − e^{−Ω(n)}, the only collisions F_H(z) = F_{H′}(z′) are the constant pairs (h·1, h′·1) with h³ = h′³. So for every v* and every pin pair (g, g′) with g³ ≠ g′³, the pinned two-host system is unsatisfiable; for A₅ this covers g of order 2 or 5 and every g′ ≠ g.
+- **Consequence** [paper, refereed by R9]. The two-host doubled host H_ext(H, H′) has an unsatisfiable right-hand side and a Θ(n)-uniform cut, so the AC⁰ bound of Theorem 5.2 holds on its curricula, unconditionally for A₅. It holds for Z₅ too, and for Z₃ with two pins, and H_ext is not 3-uniform: it is not the A₅ rung of `last-gate/CIRCUIT-RUNGS.md` §10.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,295 declarations, standard axioms only). Hosts are wirings W, W′ on one index set, z, z′ assignments, and for arbitrary h, h′ the deviation sets A = {z ≠ h}, A′ = {z′ ≠ h′}.
+- Lemma 6: `cube_eq_of_degree` (positional degrees ≤ Δ and Δ(|A| + |A′|) < m force h³ = h′³), `two_mul_card_touched_le` (2|T(A) ∪ T′(A′)| ≤ Δ(|A| + |A′|)), `card_add_card_ne_one`, `mem_dev_union_of_collision` (a pinned variable deviates).
+- Corollary 7 and the core of Theorem 10, for every group: `eq_const_of_near`, `not_near_of_pins`; `collisions_eq` (under joint expansion JE(s) and no far collision, the collisions are exactly the constant pairs with h³ = h′³), `no_pinned_collision`, `collisions_eq_layers`.
+- Lemma 11 through `Expands3`: `two_le_card_privates`, `peelsRel_of_expands3`, `card_pinned_mul` and `pinnedUniform_of_expands3` (pinned s-wise uniformity for every v* at once), `card_not_pinnedUniform_le` (at most a 64K⁴/(3q) fraction of Layers hosts fail it, K = 2e³d/3).
+- Lemma 1 as a factorisation over the layers: `hostMap_layer_eq_iff`, `card_collide_layers`.
+- The cube fact: `alternatingGroup_five_eq_of_cube_eq` (for g ∈ A₅ of order 2 or 5, g³ = g′³ forces g = g′).
+
+**Scope.** Not in Lean: joint expansion w.h.p. (Lemma 8), the absence of far collisions w.h.p. (Lemmas 2–3, Propositions 4, 5, 9), the explicit probability bounds, Proposition 12, the regime Δ ≤ 6 and the AC⁰ consequence. `t ≠ 1` in Lemma 6 needs injective scopes in which every variable occurs; without them it is false. Open: Δ = 6 for A₅, the configuration model, and the one-host statement (NC_5′).
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

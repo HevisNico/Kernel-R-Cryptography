@@ -756,7 +756,7 @@ of size σ. Its AC⁰ rung holds under (NC_5) at that v, by §4.2(v).
   the Z₅ twin, which also has L_sep = O(N^{log₂ 10}) (`FORMULA-RUNGS.md` §5.2; FR, refereed by
   R8).
 
-### 4.7 Two independent hosts [heuristic; the reduction to a first moment is paper, refereed]
+### 4.7 Two independent hosts [paper, refereed by R9, Layers model: `TWO-HOST.md`; Lean in part]
 
 **Variant** (KH). Use two independent random hosts in H_ext, H for copy 1 and H′ for copy 2, with
 the same pins. Then b is unsatisfiable iff no z, z′ with z_{v*} = g and z′_{v*} = g′ have
@@ -797,6 +797,23 @@ here, to avoid a clash with the position classes P1 and P3.
   routine, and (T2) is a genuine high-dimensional variational problem. Not done. Even if it were,
   the resulting rung would hold for abelian groups too (§4.6), and it would not be the rung of
   `CIRCUIT-RUNGS.md` §10.
+
+**Done** (K2, refereed by R9; `TWO-HOST.md`). In the Layers model of `lean/RegularRandom.lean`,
+with the indices of the two hosts identified block by block, for every finite group and Δ ≥ 7:
+w.h.p. the only collisions F_H(z) = F_{H′}(z′) are the constant pairs (h·1, h′·1) with h³ = h′³
+(failure probability O(n^{2−Δ}) + e^{−Ω(n)}). So the pinned system is unsatisfiable for every v*
+and every (g, g′) with g³ ≠ g′³; for A₅ this covers g of order 2 or 5 and every g′ ≠ g.
+- (T1) is K2's exact factorisation over the blocks (Lemma 1). (T2) is avoided: a counting bound
+  (Lemma 2, Proposition 4) controls the far region at finite n, and the variational inequality
+  is only its asymptotic shadow. (T3) is K2's Lemma 6 with joint expansion (Lemma 8). (T4) does
+  not arise in the Layers model; the configuration model is open.
+- The rung is the one R6 anticipated: the AC⁰ bound on H_ext(H, H′) is unconditional for A₅ and
+  for Z₅ (and for Z₃ with two pins), so it is not specific to A₅, and it is not the rung of
+  `CIRCUIT-RUNGS.md` §10. A false claim of the working notes (abelian twins always satisfiable
+  at Δ = 6) was removed by R9.
+- Lean (`lean/TwoHost.lean`, L2H): the deterministic core, Theorem 10 under joint expansion and
+  no far collision (`collisions_eq`, `no_pinned_collision`), Lemma 11 through `Expands3`, and the
+  cube fact for A₅ (`alternatingGroup_five_eq_of_cube_eq`).
 
 ## 5. Numerical checks [checked], and Lean
 
@@ -906,7 +923,8 @@ or abstracts), except where marked.
 - **Back to 3-uniform hosts** (§4.6): whether H_ext-type curricula, with their degree-2 seam, can be
   brought back to 3-uniform 4-regular hosts without losing k-uniformity; the obstructions of
   `CIRCUIT-RUNGS.md` §5.5 (see its erratum) bear on it.
-- **(T2)**, the variational inequality of the two-host variant (§4.7).
+- **Two hosts** (§4.7, `TWO-HOST.md` §10): Δ = 6 for A₅, the configuration model, and the
+  one-host statement (NC_5′).
 - **Channels** for hosts that are not ternary, such as H_ext (§4.6).
 
 ## Credits
@@ -957,3 +975,5 @@ or abstracts), except where marked.
   included. The elementary part is in Lean (`lean/HostMap.lean`). Nothing here relies on KP's
   Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).
 - 2026-12-10: §4.6, a pointer to the formula bound on the doubled host (`FORMULA-RUNGS.md` §5.2).
+- 2026-12-10: §4.7, the two-host theorem (K2, refereed by R9; `TWO-HOST.md`) and its
+  deterministic core in Lean (`lean/TwoHost.lean`, L2H); §8 updated.

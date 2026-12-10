@@ -833,7 +833,7 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
       peeling certifies only k = O(n^{log 2/log 6}) = O(n^{0.387}).
     - This still allows k = n^{Ω(1)}, which is what Theorem 5.2 needs. The constants of Theorems
       B and C and Corollary B′ below keep R7's values; KX's sharper constants (n/51 and 0.1325·n)
-      are not refereed.
+      are not refereed (R10 re-read their arithmetic and found no error).
   - *One side is not enough* [paper; R7; large-girth covers recalled]. Every finite graph has
     finite covers of arbitrarily large girth [recalled]. Lift the incidence graph of LK's host to
     one of incidence girth ≥ 26, with J lifted to its preimage. Degrees, injective scopes, closing
@@ -1102,6 +1102,50 @@ constant corrected by R7 after the erratum].
   - [checked; R5] R4's S₃ example of 5.2, run over A₅: the pair (0, 1) is uniform iff b₄ = e (all
     60 values of b₄, three random (b₁, b₂, b₃) each). Over S₃ (24 cases) and A₄ (48 cases): uniform
     iff the normal closure of b₄ is abelian, with no exception.
+
+**Holonomy formula for 2-regular cores, annihilation, support (KX)** [paper, refereed by R10;
+checked].
+- **Proposition F** (KX; hypotheses and conventions repaired by R10). Let G be totally real (every
+  irreducible representation is real orthogonal: A₅ and S₃ are, A₄ and Z₃ are not), the scopes
+  injective, every unpinned variable in exactly two constraints of I, and the graph Γᵘ_I connected
+  (vertices the constraints of I, one edge per unpinned variable; connectivity through pinned
+  variables does not suffice, and R10 gives a counterexample). With V = |I|, E the number of
+  unpinned variables and e = E − V,
+
+    N(x_P) = |G|^e Σ_ρ d_ρ^{−e} Π_L χ_ρ(h_L),
+
+  over the boundary loops L of the thickened graph, h_L the product of the labels in the order of
+  travel (b_j^{−1} on the closing edge of each constraint, inverted when an edge is travelled
+  backwards). For disconnected Γᵘ_I, N is the product over the components. It is a
+  Frobenius–Mednykh-type formula [recalled; R10]: the thickened surface is orientable iff Γᵘ_I is
+  bipartite, which explains the Z₃ criterion (an alternating form iff bipartite).
+  - [checked; R10, independent code] A₅: 52 cores, 624 tests, maximum error 9·10⁻¹³; S₃: 1,248
+    tests, exact.
+- **With legs** (the K-variables of degree 1 in I, at least one). The core peels from ∅, so
+  |Sat_b(I)| = |G|^{|K|+e} for every G and every b, and the side has no 2-core [R10]. Exact
+  uniformity on K holds iff C_ρ := Π_l χ_ρ(c_l) = 0 for every ρ ≠ 1, over the legless loops l.
+  - For A₅ this needs at least three legless loops; with exactly three, each carrying some b_j,
+    it holds for 1/5 of b. Without legless loops, TV = (c_s/2)·3^{−e}(1 + o(1)) with c_s ≤ 1
+    decreasing in the number s of legged loops. If e ≥ s + L₀ + 2, N > 0 everywhere (A₅).
+  - For totally real G that is not perfect, a real linear character gives TV ≥ 1/2 for every b
+    (KX's "S₃: TV = 1/2 for every e" is false as written). Exact uniformity for a given b where an
+    abelian quotient has an implied form requires G perfect [proved for totally real G; sketched
+    in general].
+  - Example (CUBE: orientable, two legs, e = 4): A₅ is exactly uniform for ≈ 20% of b, while Z₃
+    has TV = 2/3 for every b. On PRISM (not orientable) Z₃ is uniform too, and A₄ is uniform for
+    ≈ 96% of b [checked; no formula for A₄].
+  - This is the first explicit b-dependent uniformity, outside the fusion criterion and
+    Theorem C. It lives on sides without 2-cores and does nothing against support obstructions.
+- **Binary cores and local deficiency** [paper, refereed by R10]. If I peels relative to F_I,
+  |Sat_b(I)| = |G|^{|F_I|} for every b, by (PEEL) (`card_extensions_eq`); a binary stuck set of
+  rank ≥ 2 and cost ≤ k kills k-uniformity for every G and b (rank 1: TV = 1/4 for odd cycles,
+  ≥ 2/3 for even ones). A stuck I that peels from ∅ with |∂₁I| > |vars(I)| − |I| is a support
+  obstruction of cost |∂₁I|, independent of b. This extends Lemma 4 (trees) and Lemma 4′.
+- **(K_supp) and almost-uniformity** [paper, refereed by R10]. Theorem 5.2 uses only k-uniform
+  laws supported on U_J and V_J, so (K_supp) suffices, and it implies (TD) at a fixed cut
+  (`FORMULA-RUNGS.md` §4.3); every known obstruction and every counting cap applies to it. The
+  AGM correction makes a (k, δ)-almost uniform law exactly k-uniform at distance ≤ 2δ(S_k − 1),
+  so δ = n^{−c} buys only k ≈ c by this route.
 
 **Lemma M, Z₃ cycles and free factors (KL)** [paper, refereed; Puder–Parzanchevski recalled].
 - **Lemma M.** Suppose both sides satisfy (K_peel) with k ≥ 3, and let e_i, e_i′ be the numbers of
@@ -1714,8 +1758,14 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
     and the counterexample host.
   - **LK2:** the Lean formalisation of R7's corrected Theorem A and the peeling cap
     (`lean/PeelCap.lean`).
-  - **KX:** Theorem A′ and its multiscale form, from LK's Lean bounds.
+  - **KX:** Theorem A′ and its multiscale form, from LK's Lean bounds; the holonomy formula for
+    2-regular cores (Proposition F), annihilating cores, binary cores, local deficiency, (K_supp)
+    and the AGM correction.
   - **LK3:** the Lean formalisation of Theorem A′ (`lean/PeelScale.lean`).
+- **Refereeing of KX's holonomy block:** R10, with independent code: the hypotheses (totally
+  real G, Γᵘ_I connected) and conventions of Proposition F, its topological reading, the scope of
+  the TV estimates and of the probability 1/5, TV ≥ 1/2 for non-perfect totally real G, the
+  binary-core rank-1 correction, the AGM constant 2δ(S_k − 1).
 - **Refereeing of §5.5:** R5. R5 checked every claim, re-ran most computations with independent
   code (reproducing KP's hosts by seed), and required the corrections included in §5.5:
   - Theorem B with incidence girth > 20 in place of 62 or 30; on random hosts, Lemma 4′ for |G|
@@ -1785,3 +1835,6 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   both closing costs are ≥ 13, two-sided peeling capped at k ≤ max(11, n/51), Corollary A on hosts
   with n < 612, and k = O(n^{0.387}) for two-sided peeling. Header, §0, §5.5, §11 and the credits
   updated.
+- 2026-12-10: §5.5, KX's holonomy formula for 2-regular cores, annihilating cores, binary cores,
+  local deficiency and (K_supp), refereed by R10 (two of KX's claims, "S₃: TV = 1/2 for every e"
+  and "A₄ blocked", are false as written and corrected); credits updated.

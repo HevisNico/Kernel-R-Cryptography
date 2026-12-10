@@ -569,6 +569,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | `kp_theoremA_cex.py` | `CIRCUIT-RUNGS.md` §5.5, erratum: LK's counterexample to KP's Theorem A (4-regular host, injective scopes, L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4), closing costs by Knuth's algorithm and by plain iteration, Lemma 3 at θ = 3, 4, 5, the boundary identity, LK's Lean bounds, R7's corrected bound 12\|∂J\| ≤ 4n + τ₅, d_J and d_Jc; written by R7, independent of LK's and R5's code | `python3 kp_theoremA_cex.py` (N = 4 and 8; `python3 kp_theoremA_cex.py 12` for N = 12) |
 | [`HOST-MAP.md`](HOST-MAP.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | the host map F_H: collisions, stopping sets, inverting F_H at AC⁰ and AC⁰[p], the doubled host H_ext. Its §5 summarises the checks: Z₃-twist and P1/P3 collisions up to n = 60,000, kernel ranks over F₂, F₃, F₅, exact minimum stopping sets by CP-SAT, exact distributions for Lemma 2.1, degree-1 annihilators, Theorem 2.1 on mixed-arity curricula | none (no script in the repository) |
 | [`FORMULA-RUNGS.md`](FORMULA-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | De Morgan formula size of separators of (A_C, B_C): the linear bound, the caps from Lemma H′, the polynomial route, the transported bounds, the odd cycle. Its §9 summarises R8's checks: the odd cycle for N = 3, …, 21 on all inputs and leaf counts up to N = 4,097, Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2, coded parity and the adversary bound on toy codes | none (no script in the repository) |
+| [`TWO-HOST.md`](TWO-HOST.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | two independent Layers hosts: for every finite group and Δ ≥ 7, w.h.p. only constant collisions of the host maps, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the AC⁰ bound on the two-host doubled host, for A₅, Z₅ and Z₃ with two pins (not specific to A₅). Its §9 summarises the checks: exact P₁ against Lemma 2, Lemma 1 against Monte Carlo, Lemma 6 on every small collision, joint expansion, the variational survey, the n₀ values | none (no script in the repository) |
 
 ## Changelog
 
@@ -732,3 +733,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   peeling past k ≥ 12 forces 51k ≤ n, so Corollary A holds on hosts with n < 612; a multiscale
   form shows that two-sided peeling certifies only k = O(n^{0.387}), which still allows
   k = n^{Ω(1)}.
+- 2026-12-10: the two-host theorem (`TWO-HOST.md`; author K2, referee R9) and its deterministic
+  core in Lean (`TwoHost.lean`; author L2H). For every finite group and Δ ≥ 7, two independent
+  Layers hosts identified block by block have w.h.p. only constant collisions (h·1, h′·1) with
+  h³ = h′³, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the resulting AC⁰ bound
+  holds for Z₅ too and is not the A₅ rung of `CIRCUIT-RUNGS.md` §10.
