@@ -188,6 +188,8 @@ Exact Cover by 3-Sets.
 - **Status.** As in §3, this is a clean reformulation, not progress. It also shows that a restricted
   rung is trivial on general curricula (plant PARITY or MOD_q). Lower bounds must therefore be for
   specific native families such as C_b.
+  For De Morgan formulas, Andreev's function planted the same way gives
+  L_sep = Ω(N³/(log² N·log log N)) on a linear-size curriculum (`FORMULA-RUNGS.md` §5.3).
 
 ## 5. The dictionary: cheap reasons ↔ small separators
 
@@ -566,6 +568,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 | [`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md) (a paper section, refereed, with an erratum to §5.5; its scripts are in the working notes, not in this folder, except `kp_theoremA_cex.py`) | rungs AC⁰ and AC⁰[p]: circuit separators and invariants of the instance curriculum C_b. Its §8 summarises the checks: the pinned-split theorem (random trials and full enumeration on tiny instances), the MOD_q embedding on the ladder host H_L, the Z₃ interpolant, the S₃ linear invariant, the promise reductions, the Braverman lift | none, except the next row |
 | `kp_theoremA_cex.py` | `CIRCUIT-RUNGS.md` §5.5, erratum: LK's counterexample to KP's Theorem A (4-regular host, injective scopes, L_J = 13, L_Jc = ∞, 3\|∂J\| = n + 3N/4), closing costs by Knuth's algorithm and by plain iteration, Lemma 3 at θ = 3, 4, 5, the boundary identity, LK's Lean bounds, R7's corrected bound 12\|∂J\| ≤ 4n + τ₅, d_J and d_Jc; written by R7, independent of LK's and R5's code | `python3 kp_theoremA_cex.py` (N = 4 and 8; `python3 kp_theoremA_cex.py 12` for N = 12) |
 | [`HOST-MAP.md`](HOST-MAP.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | the host map F_H: collisions, stopping sets, inverting F_H at AC⁰ and AC⁰[p], the doubled host H_ext. Its §5 summarises the checks: Z₃-twist and P1/P3 collisions up to n = 60,000, kernel ranks over F₂, F₃, F₅, exact minimum stopping sets by CP-SAT, exact distributions for Lemma 2.1, degree-1 annihilators, Theorem 2.1 on mixed-arity curricula | none (no script in the repository) |
+| [`FORMULA-RUNGS.md`](FORMULA-RUNGS.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | De Morgan formula size of separators of (A_C, B_C): the linear bound, the caps from Lemma H′, the polynomial route, the transported bounds, the odd cycle. Its §9 summarises R8's checks: the odd cycle for N = 3, …, 21 on all inputs and leaf counts up to N = 4,097, Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2, coded parity and the adversary bound on toy codes | none (no script in the repository) |
+| [`TWO-HOST.md`](TWO-HOST.md) (a paper section, refereed; its scripts are in the working notes, not in this folder) | two independent Layers hosts: for every finite group and Δ ≥ 7, w.h.p. only constant collisions of the host maps, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the AC⁰ bound on the two-host doubled host, for A₅, Z₅ and Z₃ with two pins (not specific to A₅). Its §9 summarises the checks: exact P₁ against Lemma 2, Lemma 1 against Monte Carlo, Lemma 6 on every small collision, joint expansion, the variational survey, the n₀ values | none (no script in the repository) |
 
 ## Changelog
 
@@ -702,3 +706,41 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   substance; at AC⁰[p] the rung reduces to a robust low-degree statement, open for A₅. A doubled
   host H_ext has Θ(n)-uniform cuts, but its rung holds for Z₅ too, and it is not the rung of
   `CIRCUIT-RUNGS.md` §10. Added to the table of §10.
+- 2026-12-10: R7's corrected Theorem A and the peeling cap in Lean (`PeelCap.lean`; author LK2,
+  from LK's `KUniform.lean`). On 4-regular hosts with injective scopes, min(L_J, L_Jc) ≥ 13 gives
+  12|∂J| ≤ 4n + τ₅, hence |∂J| ≤ 5n/13; two-sided peeling with k ≥ 12 forces τ₅ ≥ 24k and
+  39k ≤ n. Corollary A (k ≤ 11) stays open.
+- 2026-12-10: the odd cycle in Lean (`OddRun.lean`; author LO, from FR's separator refereed by
+  R8). For k ≥ 1 the packing unions of the odd cycle are exactly the states with no odd cyclic run
+  of ports on, so a DNF of (2k+1)k + 1 terms, or its dual CNF, separates the pair in AC⁰ of depth
+  2 with at most (2k+1)³ + 2 entries. The parity separator of `LessonSwitch.lean` overstates the
+  cost of this pair, and the lesson-switching identities alone give no lower bound beyond it.
+- 2026-12-10: De Morgan formulas for the pair (A_C, B_C), written up as a refereed paper section
+  (`FORMULA-RUNGS.md`; author FR, referee R8; the odd-cycle separator in Lean, `OddRun.lean`). For
+  A₅ on random hosts only L_sep ≥ s_sat + 1 = Ω(N) is proved, and it is tight as a block count.
+  Lemma H′ caps the positive-weight adversaries (the barrier of Høyer–Lee–Špalek),
+  Karchmer–Wigderson covers and, by R8, Nechiporuk's method, so FR's (NR_ε) is false. The
+  quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported,
+  with nothing specific to A₅. The odd cycle has a separator with O(N log N) leaves (R8). (TD) and
+  the KKN LP are open. Added to the table of §10.
+- 2026-12-10: De Morgan formulas in Lean (`DeMorgan.lean`, `OddRunFormula.lean`; author LF, from
+  `FORMULA-RUNGS.md`). A separator of an instance curriculum reads ports of an unsatisfiable set
+  of blocks, so L_sep ≥ s_sat + 1, and this is tight as a block count; Proposition 4.2 holds for
+  every finite group. The odd cycle has a formula separator with at most 2N⌈log₂ N⌉ + 5N leaves,
+  and every separator of it has at least N leaves.
+- 2026-12-10: KX's Theorem A′ in Lean (`PeelScale.lean`; author LK3). On 4-regular hosts with
+  injective scopes, min(L_J, L_Jc) ≥ 13 gives 51|∂J| ≤ 19n (better than 5n/13); two-sided
+  peeling past k ≥ 12 forces 51k ≤ n, so Corollary A holds on hosts with n < 612; a multiscale
+  form shows that two-sided peeling certifies only k = O(n^{0.387}), which still allows
+  k = n^{Ω(1)}.
+- 2026-12-10: the two-host theorem (`TWO-HOST.md`; author K2, referee R9) and its deterministic
+  core in Lean (`TwoHost.lean`; author L2H). For every finite group and Δ ≥ 7, two independent
+  Layers hosts identified block by block have w.h.p. only constant collisions (h·1, h′·1) with
+  h³ = h′³, so the pinned two-host system is unsatisfiable when g³ ≠ g′³; the resulting AC⁰ bound
+  holds for Z₅ too and is not the A₅ rung of `CIRCUIT-RUNGS.md` §10.
+- 2026-12-10: binary cores, local deficiency and the sign obstruction in Lean
+  (`CoreDeficiency.lean`; author LB): support obstructions to k-wise uniformity of a cut side, for
+  every G and every b.
+- 2026-12-10: moving one constraint across the cut in Lean (`CutTransition.lean`; statements KC,
+  author LT): the transition of cut states, lesson commutation for every separator, and freedom on
+  neutral cut states, so that lesson commutation is the only relation all separators share.

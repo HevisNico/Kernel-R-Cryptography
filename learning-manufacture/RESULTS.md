@@ -792,7 +792,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 ## Obstructions to (K): certificates of k-uniform cuts valid for every b stop at k ≤ max(11, n/39); (K) for a fixed random b is not refuted (paper, refereed, with an erratum: KP's Theorem A is false; `last-gate/CIRCUIT-RUNGS.md` §5.5)
 
 **Claim.** (K) is the open statement of the previous entry: on random 4-regular hosts with random unsatisfiable b (G = A₅), some cut J has both boundary projections, of Unif Sat(J) and of Unif Sat(J^c), k-wise uniform with k = n^{Ω(1)}. By Theorem 5.2 it would give AC⁰ bounds. The results below obstruct it; they do not refute it.
-- **Peeling is capped at k ≤ max(11, n/39) on every 4-regular host; k ≤ 11 is open.** If both sides of a cut peel relative to every set of at most k boundary variables (the closure lemma of Benabbas–Georgiou–Magen–Tulsiani and Kothari–Mori–O'Donnell–Witmer), both projections are k-wise uniform, for every G and every b. Such a cut needs |∂J| ≥ n/3 + 2k. KP's Theorem A (|∂J| ≤ n/3 when both closing costs are ≥ 13) is false: collaborator LK found a counterexample while formalising it in Lean (a 4-regular host with injective scopes, closing costs 13 and ∞, n = 2919N/4 and 3|∂J| = n + 3N/4), re-checked by referee R7 with independent code (`last-gate/kp_theoremA_cex.py`). R7's corrected bound, 12|∂J| ≤ 4n + τ₅ (τ₅ counts the free variables at scale 5), hence |∂J| ≤ 5n/13, caps two-sided peeling at k ≤ max(11, n/39), with no girth and no randomness; k ≥ 12 needs τ₅ ≥ 24k. KP's Corollary A (every cut has a side with a stuck set of at most 12 private boundary variables, so k ≤ 11) lost its proof and is open; LK's Lean file proves it on cuts with 3τ_5 ≤ 2τ(5). Exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
+- **Peeling is capped at k ≤ max(11, n/39) on every 4-regular host (k ≤ max(11, n/51) and k = O(n^{0.387}) by KX's Theorem A′, in Lean: see the PeelScale entry); k ≤ 11 is open beyond n < 612.** If both sides of a cut peel relative to every set of at most k boundary variables (the closure lemma of Benabbas–Georgiou–Magen–Tulsiani and Kothari–Mori–O'Donnell–Witmer), both projections are k-wise uniform, for every G and every b. Such a cut needs |∂J| ≥ n/3 + 2k. KP's Theorem A (|∂J| ≤ n/3 when both closing costs are ≥ 13) is false: collaborator LK found a counterexample while formalising it in Lean (a 4-regular host with injective scopes, closing costs 13 and ∞, n = 2919N/4 and 3|∂J| = n + 3N/4), re-checked by referee R7 with independent code (`last-gate/kp_theoremA_cex.py`). R7's corrected bound, 12|∂J| ≤ 4n + τ₅ (τ₅ counts the free variables at scale 5), hence |∂J| ≤ 5n/13, caps two-sided peeling at k ≤ max(11, n/39), with no girth and no randomness; k ≥ 12 needs τ₅ ≥ 24k. KP's Corollary A (every cut has a side with a stuck set of at most 12 private boundary variables, so k ≤ 11) lost its proof and is open; LK's Lean file proves it on cuts with 3τ_5 ≤ 2τ(5). Exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
 - **Beyond peeling (Theorem B).** A stuck tree of cost c kills c-wise uniformity for every G and b. Under incidence girth > 20, a cut whose two sides are k-wise uniform with k ≥ 12 has |∂J| ≤ n/3 + τ₅/12, hence |∂J| ≤ 5n/13, and |Sat_b(J)|·|Sat_b(J^c)| is at least |G|^{2k − (|∂J| − n/3)} ≥ |G|^{2k − 2n/39} times its average over b. If both sides peel from ∅, k ≤ max(11, n/39). On random hosts this holds w.h.p. with the same constants when |G| is even, A₅ included; for |G| odd nothing beyond the counting bound is shown (R5's bookkeeping, k ≤ 11 + O_P(1), applied the general-degree Theorem A and is withdrawn). Before the erratum these bounds read |∂J| ≤ n/3, |G|^{2k} and k ≤ 11; those forms are unproved, not refuted.
 - **Certificates valid for every b (Theorem C, repaired).** If every b ∈ G^m satisfies both sides and gives k-wise uniform projections, then k ≤ max(11, n/39), in the scope of Theorem B, and k ≥ 12 needs τ₅ ≥ 24k (k ≤ 11 before the erratum; that form now holds only on cuts with τ₅ < 288 or 3τ_5 ≤ 2τ(5), and is open in general). This covers peeling, Nielsen moves and free factors, and measure-preserving word maps. It does not cover Fourier-support (fusion) or abelian criteria, which certify uniformity only for the b that satisfy the sides.
 - **Random b (Corollary B′).** In the same scope, w.h.p. no cut is k-uniform with k > 0.1385·n for A₅ (0.1129·n before the erratum: the corrected bound gives E_b |Sat_b(J)|·|Sat_b(J^c)| ≤ |G|^{2n/39} instead of ≤ 1).
@@ -814,7 +814,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Embeddings.** On random b, word-problem embeddings by projections are dead; they survive only for MinDel = O(1) or through coded AC⁰[p] reductions, both open.
 
 **Scope.**
-- **Lean.** Part of the peeling side, by LK (`lean/KUniform.lean`): the counting step of (PEEL) and two-sided k-wise uniformity (`card_extensions_eq`, `bilateral_kwise_uniform`), the counting bound (`counting_bound_kPeel`), closing costs and Lemmas 1–3 (`lt_Lside_of_kPeel`, `lemma3`), the boundary bounds (`boundary_bound`, `boundary_bound_three`) and Corollary A under the scale condition 3τ_5 ≤ 2τ(5) (`corollaryA_count`, `corollaryA_of_scale`); no `sorry`, no `native_decide`; the audit checks 11,664 declarations, standard axioms only. R7's corrected Theorem A and everything after it are not in Lean.
+- **Lean.** Part of the peeling side, by LK (`lean/KUniform.lean`): the counting step of (PEEL) and two-sided k-wise uniformity (`card_extensions_eq`, `bilateral_kwise_uniform`), the counting bound (`counting_bound_kPeel`), closing costs and Lemmas 1–3 (`lt_Lside_of_kPeel`, `lemma3`), the boundary bounds (`boundary_bound`, `boundary_bound_three`) and Corollary A under the scale condition 3τ_5 ≤ 2τ(5) (`corollaryA_count`, `corollaryA_of_scale`); no `sorry`, no `native_decide`; the audit checks 11,664 declarations, standard axioms only. R7's corrected Theorem A and the peeling cap are in Lean too, by LK2 (`lean/PeelCap.lean`, entry below); Corollary A (open), Theorems B and C and Corollary B′ are not.
 - **Checks.** LK's counterexample to Theorem A, re-checked by R7 with independent code (`last-gate/kp_theoremA_cex.py`, N = 4 and 8: closing costs by two methods, Lemma 3, the boundary identity, the corrected bound). R7's simulated annealing over 4-regular hosts and cuts (n = 30, 45, 60) never exceeds min(d_J, d_Jc) = 3. Exact search for two-sided peeling: no cut with min(d_J, d_Jc) ≥ 4 on any 4-regular host tested up to n = 90 (KP's 18 hosts, and R5's reruns of 12 of them and 6 fresh hosts with two independent methods); n = 120 undecided. 3-regular hosts: KP's cuts with min d = 5 re-verified; KP's claim that 6 is unreachable at n = 120 and 150 was not reproduced. Exact Z₃ criterion: k_max = 2 at n = 45 and 60 (KA). Lemma 4′ on random unicyclic structures (S₃, A₄, A₅, with counterexamples for Z₃ and F₂₁), the cycle formula, the free-factor example and the A₅ fusion data (R5). They detect reasoning errors; they do not replace the proofs.
 - **Not refereed, not used.** KA's obstruction theorem for Z_p on random hosts and first-moment computation for thin cuts.
 - **Literature.** The closure lemmas (BGMT, KMOW), Puder–Parzanchevski and the irregular Moore bound are recalled.
@@ -855,7 +855,7 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Both cases.** A residual packing union x is lived with L off and lived with L on. If the complement of x outside L is a residual packing union, x is a complement with L off and with L on. The two complement identities are univ \ x = ((univ \ L) \ x) ∪ L and univ \ (x ∪ L) = (univ \ L) \ x.
 - **Restrictions.** Both restrictions of S to the states that fix L, y ↦ [y ∈ S] (L off) and y ↦ [y ∪ L ∈ S] (L on), separate the residual pair, the packing unions of the residual curriculum from their complements outside L.
 - **Blocks of lessons.** The same holds for a family F of pairwise disjoint lessons. Take the residual curriculum of the lessons disjoint from all of them. For every sub-family T ⊆ F and every such state x, x ∪ ⋃T ∈ S iff x ∈ S. The value of the separator does not depend on how the block is split between past and future.
-- **Calibration: the identities alone give no lower bound.** On the odd cycle (ports Fin(2k+1), lessons the edges {i, i+1}, k ≥ 1), every packing union has even size and every complement odd size. Parity of the state therefore separates the pair and satisfies every identity above, yet it is a single GF(2) linear form, the GF(q) rung of `ArrowPair.lean`. A lower bound must use more than these identities.
+- **Calibration: the identities alone give no lower bound.** On the odd cycle (ports Fin(2k+1), lessons the edges {i, i+1}, k ≥ 1), every packing union has even size and every complement odd size. Parity of the state therefore separates the pair and satisfies every identity above, yet it is a single GF(2) linear form, the GF(q) rung of `ArrowPair.lean`. A lower bound must use more than these identities. At the formula level the odd-cycle pair costs between N and O(N log N) leaves (R8's chain formula) and lies in depth-2 AC⁰ (`last-gate/FORMULA-RUNGS.md` §6; in Lean, `lean/OddRun.lean`), so "no exact cover" and the identities together give at most O(N log N); the parity witness, at Θ(N²) leaves, overstates the pair by a factor N/log N.
 
 **Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,922 declarations, standard axioms only).
 - `past_case`, `future_case`, `compl_off`, `compl_on`, `union_mem_arrowA`, `biUnion_mem_arrowA`, `union_mem_arrowA_of_residual`, `union_mem_arrowB_of_residual`: the two cases and the block lemmas.
@@ -971,6 +971,157 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - the failure of (INJ_gen), full rank over F₂, stopping sets and the first moments;
 - the AC⁰ rung for inverting F_H (folklore in substance), Lemma 3.1, the gluing lemma and Theorem 3.3, and the doubled host H_ext;
 - the equivalence between Hom(G, F_p) ≠ 0 and p dividing |G^ab|.
+
+## The corrected Theorem A and the peeling cap in Lean: 13|∂J| ≤ 5n, and two-sided k-peeling with k ≥ 12 forces 39k ≤ n (Lean, `lean/PeelCap.lean`)
+
+By collaborator LK2, from LK's lemmas of `lean/KUniform.lean`, used as they stand. It machine-checks referee R7's correction of KP's Theorem A and the peeling cap that follows (`last-gate/CIRCUIT-RUNGS.md` §5.5; the entry "Obstructions to (K)" above). Setting: a host with m constraints over n variables, injective scopes, every variable of degree 4, and a cut J. τ₅ counts the free variables of both sides with s₁ ∈ {3, 4}.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,807 declarations, standard axioms only).
+- `theoremA_corrected`: min(L_J, L_Jc) ≥ 13 gives 12|∂J| ≤ 4n + τ₅, that is |∂J| ≤ n/3 + τ₅/12.
+- `card_scaleTerminals_le`, `thirteen_mul_boundary_le`: τ₅ ≤ n − |∂J|, hence 13|∂J| ≤ 5n.
+- `peeling_cap`, `le_max_of_kPeel`: on a host with n ≥ 1, if both sides peel past k ≥ 12 (d_J, d_Jc > k), then τ₅ ≥ 24k and 39k ≤ n. So two-sided peeling certifies at most k ≤ max(11, ⌊n/39⌋).
+- `exists_bad_of_terminal_three`, `scaleTerminals_five_eq`, `mem_scaleTerminals_five_iff`, `card_terminals_five`: LK's τ₅ is R7's, and τ(5) = τ(3) + τ₅ on each side. This needs only L_S ≥ 7 and degrees ≥ 2; R7's paper argument uses L ≥ 13.
+
+**Scope.** Not in Lean: Corollary A (open), hence the range k ≤ 11 of the peeling cap; Theorems B and C and Corollary B′ with R7's corrected constants (5n/13, max(11, n/39), 0.1385); the general-degree form of Theorem A (false); R7's remark that one side is not enough. The hypothesis n ≥ 1 of the peeling cap is needed: on the empty host every k peels. LK's counterexample to KP's Theorem A meets the corrected bound (12|∂J| = 2922N ≤ 4n + τ₅ = 2931N); this check is not formalised.
+
+## De Morgan formula separators: a linear bound for A₅ on random hosts, the classical methods capped, quadratic and cubic bounds only transported (paper, refereed; `last-gate/FORMULA-RUNGS.md`)
+
+**Claim.** Collaborator FR's results on the size of De Morgan formulas that separate the lived states A_C of the instance curriculum C_b from their complements B_C, in the form refereed by R8. A separator is 0 on A_C and 1 on B_C, as in the AC⁰ entry above; L_sep is the least number of leaves of a formula for a separator. Main case: A₅, Δ = 4, uniform b on random hosts, where N = 182m and N/MinDel ≤ 1,232 w.h.p.
+- **A linear bound, tight as a block count (Proposition 4.1).** Every separator reads ports of an unsatisfiable set of constraint blocks, so L_sep ≥ s_sat + 1, and every fan-in-2 circuit separator has at least s_sat gates: Ω(N) at fixed G, with the proved constant N/873,600 for A₅. The junta ¬I_T of `last-gate/LINEAR-INVARIANTS.md` Step 7 reads exactly s_sat + 1 blocks, so counting blocks cannot give more (R8). When MinDel ≥ 2, no port is read by every separator (Proposition 4.2).
+- **The classical methods are capped by Lemma H′.** Every lived state differs from every complement in at least MinDel = Θ(N) ports (KB's Lemma H′, `last-gate/CIRCUIT-RUNGS.md` §5.5). So ADV⁺ ≤ N/MinDel, which is the property-testing barrier of Høyer–Lee–Špalek, and every Khrapchenko, Koutsoupias or Laplante–Lee–Szegedy bound is at most (N/MinDel)² ≤ 1.52·10⁶, a constant, for projected promises too. Karchmer–Wigderson covers and fooling sets are at most 2N/MinDel; rank and submodular measures are O(N) for every function (Razborov). Nechiporuk's method gives only O(N) on random b (R8: the conflict graph of a block that meets fewer than MinDel constraints is bipartite), so FR's statement (NR_ε) is false. A non-trivial restriction leaves at least MinDel live ports with Lemma H′ intact, so shrinkage reduces the problem to itself.
+- **Distance is not easiness (Proposition 2.3).** Coded parity has linear distance between its two sides and formula size Θ(N²): the caps concern methods, not the pair.
+- **The polynomial route (Proposition 2.2).** k-wise indistinguishable distributions on A_C and B_C force L_sep = Ω(k²) (Beals–Buhrman–Cleve–Mosca–de Wolf and Reichardt). Their existence, (TD), follows from (K) of `CIRCUIT-RUNGS.md` §5.4; at k = N^{1/2+ε} it would give L_sep = Ω(N^{1+2ε}), and it is open, as is the KKN partition LP of the pair. Lemma H′ caps neither. The duality behind the route is that of `CIRCUIT-RUNGS.md` §5.3.
+- **Transported bounds.** On the ladder host H_L, L_sep ≥ N²/529,984 for A₅ (PARITY through pins). On the doubled host H_ext of `last-gate/HOST-MAP.md`, L_sep = Ω(N²) whenever b_{g,g′} is unsatisfiable: for A₅ at v* ∉ P1 ∪ P3 with g of order 5 under (NC_5) at v* (open, low confidence), and for the Z₅ twin on hosts with ker_{F₅} M = 0, where L_sep = O(N^{log₂ 10}) also holds. For general curricula, Andreev's function through the universal lemma gives L_sep = Ω(N³/(log² N·log log N)) (Håstad, Tal). None of these uses anything specific to A₅.
+- **The twins.** The Z₃ twin has a separator with O(N^{log₂ 6}) leaves on every host and for every unsatisfiable b; the twins with Hom(G, Z_p) ≠ 0 have O(N^{log₂ 2p}) on random b.
+- **The odd cycle.** The odd-cycle pair of `lean/LessonSwitch.lean` has no exact cover, and every separator of it satisfies every lesson-switching identity. Yet it has a separator in depth-2 AC⁰ (in Lean, `lean/OddRun.lean`, next entry) and one with at most 2N log₂ N + O(N) leaves (R8), and it costs at least N. So "no exact cover" and the lesson-switching identities alone give at most O(N log N) for formulas.
+- **Circuits.** At least s_sat gates. Gate elimination starts only at block level: no port is essential, and a chain of lesson restrictions has at most N/104 steps for A₅.
+
+**Proved on paper** (author FR; refereed by R8, who checked every claim step by step, re-ran every computation reported with independent code, and whose corrections are included; the parts listed under Scope are in Lean).
+- **Repairs.** (NR_ε) is false; FR's "calibrated route to N^{1+ε}" and the open problem built on it are withdrawn. The H_ext bound holds for v* ∉ P1 ∪ P3 under (NC_5) at v*, or whenever b_{g,g′} is unsatisfiable, not "conditional on (NC_5)". The best odd-cycle formula is O(N log N), not O(N log² N). Propositions 2.1 and 3.1 are known: the duality of `CIRCUIT-RUNGS.md` §5.3 and the barrier of Høyer–Lee–Špalek. The partition number gives only L_sep ≥ χ(KW). For shrinkage the inequality is proved and "reduces the problem to itself" is a reading; "Andreev is dead for C_b" is a reading about one template. Nechiporuk on the calibrators is a sketch on H_L and a heuristic on H_ext. The calibration test is repaired: per twin and with ω, a nativeness filter that excludes coded projections by fiat, and the odd-cycle condition in a useful form. Gate elimination needs about 104c gates killed per step, not 78c.
+- **R8's own arguments.** Lemma N1 and the O(N) bound for Nechiporuk's method; the chain formula for the odd cycle; the identification of Propositions 2.1 and 3.1; the tightness of Proposition 4.1 as a block count; the weighted adversary bound for projections; the joint Nechiporuk variant as the only survivor (open).
+
+**Reading.**
+- **Random hosts.** For A₅ C_b only Ω(N) is proved. The classical methods are capped there. Two routes are not capped by Lemma H′, (TD) (ceiling N²) and the KKN LP (ceiling O(N²)); both are open. The calibration test of `last-gate/FORMULA-RUNGS.md` §7, repaired by R8, is heuristic; under it nothing on random hosts is calibrated now.
+- **Transported bounds.** Formula lower bounds land on native pairs through literal projections, with nothing specific to A₅. A bound above N³ for an explicit native pair would be a new explicit formula lower bound.
+
+**Scope.**
+- **Lean.** Propositions 4.1 and 4.2, the tightness as a block count, the odd-cycle separator, its depth-2 form, R8's O(N log N) formula and the lower bound N (`lean/OddRun.lean`, `lean/DeMorgan.lean`, `lean/OddRunFormula.lean`; the next two entries). The file cites `lean/UniversalPair.lean` (the universal lemma) and `lean/LessonSwitch.lean` (lesson switching and the odd cycle). It does not use KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which is false.
+- **Checks.** R8's own code: the odd cycle for N = 3, …, 21 on all inputs (FR's formula and R8's chain formula both equal OddRun) and leaf counts up to N = 4,097; Proposition 4.2 and Lemma N1 by full enumeration on Z₃ and S₃ instances with MinDel = 2 (up to 2,834,491 lived states), with sharpness at |T| = MinDel; Propositions 2.3 and 3.1 on toy codes. They detect reasoning errors; they do not replace the proofs. The scripts are in the working notes, not in the repository.
+- **Literature.** Recalled, or read in abstracts by FR (KKN; Tal's form of the cubic bound, in a search snippet); BIVW as read by R4 for `CIRCUIT-RUNGS.md`.
+- **The class.** De Morgan formula size is a weak measure at the polynomial scale: the best explicit lower bounds are cubic, and superpolynomial ones are open. Nothing here is a lower bound against a strong class, and none of this bears on P versus NP directly.
+
+## The odd cycle in Lean: the packing unions are the states with no odd run, separated in depth-2 AC⁰ with (2k+1)³ + 2 entries (Lean, `lean/OddRun.lean`)
+
+The separator and its depth-2 form are collaborator FR's; referee R8 checked them, with a proof of its own checked exhaustively for N ≤ 21 (`last-gate/FORMULA-RUNGS.md` §6; previous entry). Collaborator LO formalised them on the odd cycle of `lean/LessonSwitch.lean`: ports Fin(2k+1), lessons the edges {i, i+1}. A state w has an *odd run* if w is the full state, or if some maximal cyclic run of ports on has odd length: a port i off, the ℓ ports i+1, …, i+ℓ on and i+ℓ+1 off, with ℓ odd.
+
+**Claim.** For k ≥ 1, the packing unions of the odd cycle are exactly the states with no odd run, and the complements are the states whose complement has none. So "no odd run" separates the pair. It is not the parity separator of the lesson-switching entry. It is a local test: one OR of ANDs of literals (a DNF), or its dual CNF, computes it. So the pair is separated in AC⁰ of depth 2 with at most (2k+1)³ + 2 entries (exactly 4k³ + 6k² + 4k + 3).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,807 declarations, standard axioms only).
+- `HasOddRun`, `run_length_add_two_le`, `card_runSet`, `mem_runSet_iff`: the definition means what it says. The two ports that bound a run are distinct, and the run has ℓ distinct ports.
+- `not_hasOddRun_of_mem_arrowA`, `mem_arrowA_of_not_hasOddRun`, `mem_arrowA_iff`, `arrowA_eq`, `mem_arrowB_iff`, `hasOddRun_of_mem_arrowB`: the characterisation.
+  - A packing union with a run is a packing union of the residual curriculum of the two bounding ports. The GF(2) indicator of the run vanishes on it, so the run is even.
+  - Conversely, if w has no odd run, the edges {p, p+1} with p ∈ w and an even number of ports on just before p are pairwise disjoint and cover w.
+- `oddRun_isSeparator`, `oddRun_isBoolSeparator`, `no_exactCover`: the separator, in set and Boolean form; the odd cycle has no exact cover.
+- `hasOddRun_even_card`, `oddRun_ne_parity`: it is not the parity separator. On the 5-cycle, {0, 2} has an odd run and even size; it lies in neither A_C nor B_C.
+- `oddRunBits_bitsOf`, `evenRunsBits_eq`, `oddRunBits_hasAC`, `evenRunsBits_hasAC`, `evenRunsBits_separates`, `oddRunBits_separates`, `evenRunsBits_isBoolSeparator`: the DNF and the dual CNF on port bits. Both are `HasAC ∅ _ ((2k+1)³ + 2) 2`. The CNF separates the pair in the orientation of `SeparatesStates`, the DNF in the reverse one.
+- `hasAC_any`, `hasAC_term`, `hasAC_clause`, `hasAC_dnf`, `hasAC_cnf`: a DNF or CNF with t terms of at most m literals has at most t(m+1) + 1 entries and depth 2.
+
+**Reading.** The odd-cycle pair has no exact cover and satisfies every lesson-switching identity. Parity separates it, but overstates its cost: parity is not in AC⁰ (Håstad), while the pair is separated in depth 2 by a local test. So an argument that uses only these properties gives no lower bound above (2k+1)³ + 2 entries for the programs of `lean/ACCircuit.lean`, at any depth ≥ 2 and with any gates. A lower bound for the native family must use structure the odd cycle lacks; the A₅ instance curriculum is meant to provide it.
+
+**Scope.** Not in Lean:
+- the De Morgan formula with O(N log N) leaves (N = 2k+1; R8) and the lower bound N: they are in `lean/OddRunFormula.lean` (next entry);
+- that parity is not in AC⁰ (`HastadBound` is not used);
+- any lower bound for the pair.
+
+## De Morgan formulas in Lean: a separator of an instance curriculum reads an unsatisfiable set of blocks, and the odd cycle costs between N and 2N⌈log₂ N⌉ + 5N leaves (Lean, `lean/DeMorgan.lean`, `lean/OddRunFormula.lean`)
+
+By collaborator LF, from `last-gate/FORMULA-RUNGS.md` §§1, 2 and 6 (author FR, referee R8). A De Morgan formula over the ports has literal leaves, constants, binary AND and OR; its size is the number of literal leaves. A separator is 0 on one side of the native pair and 1 on the other, in either orientation (`SeparatesEither`).
+
+**Claim.**
+- **Proposition 4.1.** For the instance curriculum of any finite group G and any wiring, a separator reads ports of an unsatisfiable set of constraint blocks. So if every set of at most s constraints is satisfiable, every formula separator has at least s + 1 leaves.
+- **Tightness as a block count** (R8). If b is unsatisfiable, some formula separator touches exactly s_sat + 1 blocks.
+- **Proposition 4.2.** If a lived state and a complement agree outside blocks(T), then MinDel ≤ |T|. So for |T| < MinDel some separator ignores blocks(T), and with MinDel ≥ 2 no port is read by every separator. The Lean proof needs no |G| ≥ 3.
+- **The odd cycle** (N = 2k + 1). R8's chain formula computes the odd-run test with at most 2N⌈log₂ N⌉ + 5N leaves and separates the pair. Every separator depends on every port, so every formula separator has at least N leaves.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,118 declarations, standard axioms only).
+- `Formula`, `eval`, `leaves`, `vars`, `eval_congr`, `dependsOn_eval`, `card_vars_le_leaves`, `neg`, `exists_constFree`, `exists_eval_eq`: the model. A formula depends only on the ports it reads, reads at most as many ports as it has leaves, and can be taken without constants.
+- `not_satisfiableOn_touched`, `not_satisfiableOn_touched_vars`, `succ_le_card_touched`, `succ_le_leaves`: Proposition 4.1.
+- `exists_separator_card_touched`: the tightness.
+- `minDel_le_of_agree`, `minDel_le_card_touched_symmDiff`, `exists_separator_disjoint_blocks`, `exists_separator_not_mem`: Proposition 4.2 and the block form of Lemma H′.
+- `eval_oddRunF`, `leaves_oddRunF_le`, `leaves_oddRunF_le_clog`, `leaves_oddRunF_le_log`, `oddRunF_separates`, `exists_formula_separator`: the odd-cycle formula, with at most 2N⌈log₂ N⌉ + 5N, or 2N⌊log₂ N⌋ + 7N, leaves.
+- `eq_univ_of_separates`, `le_leaves_of_separates`, `formula_cost_bounds`: the lower bound N.
+
+**Scope.** Not in Lean: the circuit form of Proposition 4.1 (at least s_sat gates), since the repository has no fan-in-2 gate count; the constants s_sat ≥ n/3600 and L_sep ≥ N/873,600 on random hosts; the formula size of the junta of the tightness; the sensitivity remarks; FR's O(N log² N) formula. The Lean formula starts its chains from the empty segment and does not propagate constants, so its leaf counts are above R8's (293 against 230 at N = 21); the leading term is the same. Whether the odd cycle costs Θ(N) is open. Nothing here is a lower bound beyond the linear one.
+
+## Theorem A′ in Lean: 51|∂J| ≤ 19n, and two-sided peeling certifies only k = O(n^{0.387}) (Lean, `lean/PeelScale.lean`)
+
+Collaborator KX's sharpening of the corrected Theorem A, formalised by collaborator LK3 on top of `lean/PeelCap.lean` (`last-gate/CIRCUIT-RUNGS.md` §5.5). Setting as in the PeelCap entry: 4-regular hosts with injective scopes, a cut J, X := |∂J| − n/3, and τ(θ) the terminals at θ on both sides.
+
+**Claim.**
+- **Scale decomposition.** If L_S ≥ θ + ⌈θ/2⌉ − 1, the terminals of scale θ are exactly the terminals at θ that are not terminals at ⌈θ/2⌉ (degrees ≥ 2 for the cover). So τ(θ) ≥ 4X + 3τ(⌈θ/2⌉) when both closing costs are ≥ 3θ − 2.
+- **Theorem A′.** min(L_J, L_Jc) ≥ 13 gives 51|∂J| ≤ 19n, that is |∂J| ≤ 19n/51 (R7's corrected bound was 5n/13). Along θ_i = 2^{i+1} + 1, with M_i = 2·3^{i+1} − 1, min(L_J, L_Jc) ≥ 3·2^{i+1} + 1 gives 3M_i|∂J| ≤ (M_i + 2)n.
+- **Peeling.** On a host with n ≥ 1, two-sided peeling past k ≥ 12 forces 51k ≤ n; so k ≤ max(11, ⌊n/51⌋), and Corollary A holds on every such host with n < 612. Past k ≥ 3·2^{i+1} it forces 3kM_i ≤ n (k = 24: n ≥ 3816), and k·3^{⌊log₂(k/3)⌋+1} ≤ n: two-sided peeling certifies only k = O(n^{log 2/log 6}) = O(n^{0.387}). This still allows k = n^{Ω(1)}, which is what Theorem 5.2 needs.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,174 declarations, standard axioms only).
+- `scaleTerminals_eq_sdiff`, `card_terminals_eq_add`, `scale_step`, `card_terminals_add_le`: the scale decomposition and the step.
+- `terminals_five_bound`, `theoremA_prime`: Theorem A′.
+- `multiscale_terminals`, `multiscale_boundary_le`: the multiscale form.
+- `fiftyone_mul_le_of_kPeel`, `not_kPeel_twelve`, `le_max_fiftyone_of_kPeel`, `multiscale_peeling`, `le_n_of_kPeel_twelve`, `le_n_of_kPeel_twentyFour`, `kPeel_log_bound`: the peeling bounds.
+
+**Scope.** Not in Lean: Corollary A on hosts with n ≥ 612, hence the range k ≤ 11; Theorems B and C and Corollary B′ (KX's sharper constants n/51 and 0.1325·n are not refereed; `CIRCUIT-RUNGS.md` keeps R7's); the asymptotic exponent with real powers (only the explicit form `kPeel_log_bound`). LK3 found no error in KX's argument; the decomposition holds as an identity under weaker hypotheses than KX's (L_S ≥ θ + ⌈θ/2⌉ − 1 instead of 3θ − 2).
+
+## Two independent hosts have only constant collisions: the deterministic core in Lean (paper, refereed: `last-gate/TWO-HOST.md`; Lean, `lean/TwoHost.lean`)
+
+Collaborator K2's two-host theorem, refereed by R9 (`last-gate/TWO-HOST.md`), and its deterministic core, formalised by collaborator L2H. It carries out the two-host variant of `last-gate/HOST-MAP.md` §4.7.
+
+**Claim.**
+- **Theorem 10** [paper, refereed by R9]. Let G be a finite group and Δ ≥ 7. Take two independent Layers hosts H, H′ (the model of `lean/RegularRandom.lean`), with indices identified block by block. With probability 1 − O(n^{2−Δ}) − e^{−Ω(n)}, the only collisions F_H(z) = F_{H′}(z′) are the constant pairs (h·1, h′·1) with h³ = h′³. So for every v* and every pin pair (g, g′) with g³ ≠ g′³, the pinned two-host system is unsatisfiable; for A₅ this covers g of order 2 or 5 and every g′ ≠ g.
+- **Consequence** [paper, refereed by R9]. The two-host doubled host H_ext(H, H′) has an unsatisfiable right-hand side and a Θ(n)-uniform cut, so the AC⁰ bound of Theorem 5.2 holds on its curricula, unconditionally for A₅. It holds for Z₅ too, and for Z₃ with two pins, and H_ext is not 3-uniform: it is not the A₅ rung of `last-gate/CIRCUIT-RUNGS.md` §10.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,295 declarations, standard axioms only). Hosts are wirings W, W′ on one index set, z, z′ assignments, and for arbitrary h, h′ the deviation sets A = {z ≠ h}, A′ = {z′ ≠ h′}.
+- Lemma 6: `cube_eq_of_degree` (positional degrees ≤ Δ and Δ(|A| + |A′|) < m force h³ = h′³), `two_mul_card_touched_le` (2|T(A) ∪ T′(A′)| ≤ Δ(|A| + |A′|)), `card_add_card_ne_one`, `mem_dev_union_of_collision` (a pinned variable deviates).
+- Corollary 7 and the core of Theorem 10, for every group: `eq_const_of_near`, `not_near_of_pins`; `collisions_eq` (under joint expansion JE(s) and no far collision, the collisions are exactly the constant pairs with h³ = h′³), `no_pinned_collision`, `collisions_eq_layers`.
+- Lemma 11 through `Expands3`: `two_le_card_privates`, `peelsRel_of_expands3`, `card_pinned_mul` and `pinnedUniform_of_expands3` (pinned s-wise uniformity for every v* at once), `card_not_pinnedUniform_le` (at most a 64K⁴/(3q) fraction of Layers hosts fail it, K = 2e³d/3).
+- Lemma 1 as a factorisation over the layers: `hostMap_layer_eq_iff`, `card_collide_layers`.
+- The cube fact: `alternatingGroup_five_eq_of_cube_eq` (for g ∈ A₅ of order 2 or 5, g³ = g′³ forces g = g′).
+
+**Scope.** Not in Lean: joint expansion w.h.p. (Lemma 8), the absence of far collisions w.h.p. (Lemmas 2–3, Propositions 4, 5, 9), the explicit probability bounds, Proposition 12, the regime Δ ≤ 6 and the AC⁰ consequence. `t ≠ 1` in Lemma 6 needs injective scopes in which every variable occurs; without them it is false. Open: Δ = 6 for A₅, the configuration model, and the one-host statement (NC_5′).
+
+## Support obstructions to k-wise uniformity in Lean: binary cores, local deficiency, the sign obstruction (Lean, `lean/CoreDeficiency.lean`)
+
+Collaborator KX's binary-core and local-deficiency lemmas, refereed by R10 (`last-gate/CIRCUIT-RUNGS.md` §5.5), formalised by collaborator LB on top of `lean/KUniform.lean`. `KWise W b S k` is the conclusion of `boundary_kwise_uniform`: every set K of at most k boundary variables of S has fibres of equal size.
+
+**Claim.**
+- **Binary cores.** If each constraint of I has exactly one position in K, on a variable private to I, then |Sat_b(I)| = |G|^{|vars(I) \ K|} for every b; if moreover |vars(I) \ K| < |I| (rank ≥ 2), the projection of Sat_b(I) on K is not onto, and any side S ⊇ I with K on its boundary and |I| ≤ k is not k-wise uniform, for every G with |G| ≥ 2 and every b.
+- **Local deficiency.** For I ⊆ S, the projection of Sat_b(S) on K ⊆ vars(I) lies in that of Sat_b(I). A stuck I that peels from ∅ with |vars(I)| < |I| + |∂₁I| kills k-wise uniformity at cost |∂₁I|, for every b. A connected core of degree ≤ 2 with a leg peels from ∅, so it has |G|^{|vars(I)| − |I|} solutions.
+- **Sign obstruction.** A non-trivial homomorphism from G to a group of exponent 2, with every non-private variable of even degree, fixes the product of the legs: the projection is not onto.
+- **Laws.** Every law supported on Sat_b(S) has a K-marginal at total variation ≥ 1 − |Sat_b(I)|/|G|^{|K|} from uniform.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,506 declarations, standard axioms only).
+- `BinaryCore.card_solSet`, `BinaryCore.card_solSet_eq`, `BinaryCore.proj_ne_univ`, `BinaryCore.not_kWise`.
+- `proj_mono`, `proj_privates_ne_univ`, `not_kWise_of_subset`, `not_kWise_of_stuck`, `kWise_of_peelsRel`.
+- `peelsRel_empty_of_connected`, `card_solSet_of_connected`, `three_mul_card_add_card_privates`, `connected_not_kWise`.
+- `prod_privates_eq`, `sign_proj_ne_univ`, `sign_not_kWise`.
+- `one_sub_card_div_le_tvUnif`, `one_sub_le_tvUnif_marginal`, `proj_eq_univ_of_marginal_uniform`.
+
+**Scope.** Not in Lean: KX's character formula (Proposition F), the exact rank-1 values (TV = 1/4 for odd cycles, ≥ 2/3 for even ones), Lemma 4′ for general unicyclic sets, and whether such cores occur in 4-regular hosts. The counting statements assume |G| ≥ 2 and Sat_b(S) ≠ ∅ (otherwise `KWise` holds vacuously).
+
+## One constraint across the cut: lesson commutation is the only relation all separators share (Lean, `lean/CutTransition.lean`)
+
+Collaborator KC's transition lemmas for the cut map of `lean/PinnedSplit.lean`, formalised by collaborator LT (`last-gate/CIRCUIT-RUNGS.md` §2). Φ_J(y) is the cut state of Corollary 2.2(1); a separator D is false on A_C and true on B_C.
+
+**Claim.**
+- **Transition.** For j ∉ J and every assignment z, Φ_{J∪{j}}(z) is Φ_J(z) plus the constraint lesson of j and the variable lessons of the variables j closes, pairwise disjoint; if z satisfies j these are at most 4 disjoint lessons of C_b. Two cut states are nested iff the cuts are nested and the boundary values agree. Disjoint cuts fuse in the same way.
+- **Lesson commutation.** For every separator D and every z satisfying j, if z restricted to ∂J lies in U_J, or z restricted to ∂(J ∪ {j}) lies in V_{J∪{j}}, then D(Φ_J) = D(Φ_{J∪{j}}).
+- **Freedom.** If b is unsatisfiable, (J, y) ↦ Φ_J(y) is injective and every choice of values on the neutral cut states (in neither A_C nor B_C) is realised by a separator. So a lower-bound argument that uses only properties common to all separators is an argument cut by cut: the joint structure of the interpolants can enter only through circuit size.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 12,506 declarations, standard axioms only).
+- `cutMap_eq_biUnion`, `cutMap_insert`, `disjoint_cutMap_conLesson`, `disjoint_cutMap_closedBy`, `cutMap_subset_cutMap_iff`, `cutMap_union`: normal form, transition, nesting, fusion.
+- `block_valid`, `cutMap_insert_sdiff_mem_arrowA_iff`: the lived block.
+- `separator_block`, `sep_cutMap_insert`, `sep_cutMap_insert_of_cutU`, `sep_cutMap_insert_of_cutV`: lesson commutation.
+- `cutMap_sigma_injective`, `exists_separator_eqOn_neutral`, `exists_separator_cutMap`, `exists_separator_ne`: freedom.
+
+**Scope.** Separators are arbitrary Boolean functions here; nothing is said about circuit size. KC's further paper statements (a refutation system "one circuit for all cuts", which bounds only the invariant version (Inv), and a density-transport lemma) are in the working notes and not refereed. KC's numerics: on small Z₂, Z₃ and S₃ instances, 63–92% of the pinned cut points are neutral.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

@@ -11,8 +11,10 @@ expanding hosts both rungs are open beyond that depth-2 slice; three precise ope
 R5], in R5's repaired form, except KP's Theorem A, which is false (erratum, found by collaborator
 LK during the Lean formalisation and checked by referee R7). With R7's corrected bound
 |∂J| ≤ 5n/13 in its place, certificates of k-wise uniformity valid for every b stop at
-k ≤ max(11, n/39); whether they stop at k ≤ 11 (Corollary A for peeling) is open, and (K) for a
-fixed random b stays open. The deterministic core of §§1–3 is in Lean
+k ≤ max(11, n/39). Collaborator KX's sharper Theorem A′ (|∂J| ≤ 19n/51, in Lean) caps two-sided
+peeling at k ≤ max(11, n/51), proves Corollary A on hosts with n < 612, and in its multiscale form
+shows that two-sided peeling certifies only k = O(n^{0.387}); Corollary A is open beyond n < 612,
+and (K) for a fixed random b stays open. The deterministic core of §§1–3 is in Lean
 (`lean/PinnedSplit.lean`): Theorem 2.1, Corollary 2.2, Lemmas 3.1 and 3.2 with the reductions of
 Theorem 3.3, and the bounds of §1.3; circuit size and depth, and the classical bounds, are not.**
 Written up on 2026-12-10. The
@@ -22,7 +24,8 @@ included below. §5.5 was added the same day: collaborators KP, KN, KL, KA and K
 referee R5 checked their notes line by line, with independent code. Collaborator LK then
 formalised part of §5.5 in Lean (`lean/KUniform.lean`) and found KP's Theorem A false; referee R7
 re-checked the counterexample with independent code (`kp_theoremA_cex.py`) and corrected the
-statements that depend on it. This file is the rung AC⁰ /
+statements that depend on it, and collaborator LK2 formalised R7's corrected Theorem A and the
+peeling cap (`lean/PeelCap.lean`). This file is the rung AC⁰ /
 AC⁰[p] of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter, after S1 (subspace
 invariants, `lean/LinearInvariant.lean`), S2
 (`LINEAR-INVARIANTS.md`) and S3 (`DEGREE-INVARIANTS.md`). Theorem, lemma and subsection numbers in
@@ -50,8 +53,8 @@ Tags, as in `DEGREE-INVARIANTS.md`:
 - **[open]**, **[conjecture]**: not proved.
 - **[Lean]**: machine-checked in `lean/PinnedSplit.lean` (standard axioms only); only the items
   listed under "Lean" in §11 are. Everything else here is on paper. In §5.5, [Lean] refers to LK's
-  `lean/KUniform.lean` (in the audited build, standard axioms only; R7 also re-elaborated the
-  file and printed the axioms of the theorems cited).
+  `lean/KUniform.lean` and LK2's `lean/PeelCap.lean` (both in the audited build, standard axioms
+  only; R7 also re-elaborated `KUniform.lean` and printed the axioms of the theorems cited).
 
 **Nothing here proves NP ⊄ P/poly, and nothing here is a lower bound against a strong class.** The
 lower bounds that are proved concern AC⁰ and AC⁰[p] on a special host, where they follow from
@@ -95,8 +98,10 @@ circuits read the N port bits of a state.
   projections k-wise uniform for every G and b. KP's Theorem A (|∂J| ≤ n/3 when both closing
   costs are ≥ 13) is false: LK found a counterexample in the Lean formalisation, and R7 checked
   it. R7's corrected bound |∂J| ≤ 5n/13 (more precisely n/3 plus a twelfth of a count of free
-  variables) caps two-sided peeling at k ≤ max(11, n/39) on every 4-regular host; KP's
-  Corollary A (k ≤ 11) is open, and exact search finds min(d_J, d_Jc) ≤ 3 on every host tested
+  variables) caps two-sided peeling at k ≤ max(11, n/39) on every 4-regular host. KX's Theorem
+  A′ (|∂J| ≤ 19n/51, in Lean) lowers this to k ≤ max(11, n/51), proves KP's Corollary A (k ≤ 11)
+  on hosts with n < 612, and shows that two-sided peeling certifies only k = O(n^{0.387});
+  Corollary A is open beyond, and exact search finds min(d_J, d_Jc) ≤ 3 on every host tested
   (n ≤ 90).
   Every certificate valid for all b, with both sides satisfiable for all b, stops at
   k ≤ max(11, n/39) under incidence girth > 20, and w.h.p. on random hosts when |G| is even (the
@@ -209,6 +214,9 @@ Every decision tree that separates A_C from B_C has depth > s_sat. A tree of dep
 blocks. T is satisfiable, so a_T ⊇ blocks(T) is a lived state (Lemma 1(b) of
 `LINEAR-INVARIANTS.md`), and it follows the same path. This is κ₁ > s_sat, combined with the generic
 `kappaOne_le_depth` of `lean/ArrowPair.lean`. A junta on at most s_sat ports fails in the same way.
+For De Morgan formulas the block form holds: every separator reads ports of an unsatisfiable set
+of blocks, so L_sep ≥ s_sat + 1, and the junta ¬I_T of `LINEAR-INVARIANTS.md` Step 7 shows that
+counting blocks gives no more (`FORMULA-RUNGS.md` §2).
 
 ### 1.5 Per-variable patterns: the local tests [paper, refereed; needs |G| ≥ 3]
 
@@ -332,6 +340,32 @@ with J given by m bits, P by n bits and x in one-hot form.
 **Reading** [paper, refereed]. Separating the lived states from their complements is computing,
 uniformly in J, an interpolant of the unsatisfiable system b cut into J and J^c along the shared
 variables ∂J.
+
+**Moving one constraint across the cut** [Lean: `lean/CutTransition.lean`; statements KC, Lean
+LT]. Write Φ_J(y) for the cut state of Corollary 2.2(1), Con(j, a) for the ports of the label
+(j, a) and Var(v, g) for those of (v, g), valid lessons or not.
+- **Normal form** (`cutMap_eq_biUnion`). For every assignment z, Φ_J(z|_{∂J}) is the disjoint
+  union of the Con(j, z|_j), j ∈ J, and of the Var(v, z_v), v interior to J.
+- **Transition** (`cutMap_insert`, with three disjointness lemmas). For j ∉ J, Φ_{J∪{j}} is Φ_J
+  plus Con(j, z|_j) plus the Var(v, z_v) of the variables that j closes, all pairwise disjoint.
+  Φ_J(y) ⊆ Φ_{J′}(y′) iff J ⊆ J′ and y, y′ agree on ∂J ∩ ∂J′ (`cutMap_subset_cutMap_iff`).
+- **Lived block** (`block_valid`, `cutMap_insert_sdiff_mem_arrowA_iff`). If z satisfies j, the
+  added block is a family of at most 4 pairwise disjoint lessons of C_b; the added set is a
+  packing union iff z can be changed on the private variables of j so as to satisfy j.
+- **Fusion** (`cutMap_union`): for disjoint J₁, J₂, Φ_{J₁∪J₂} is Φ_{J₁} ⊔ Φ_{J₂} plus the Var
+  lessons of the variables that the fusion closes.
+- **Lesson commutation** (`sep_cutMap_insert_of_cutU`, `sep_cutMap_insert_of_cutV`). For every
+  separator D and every z satisfying j: if z|_{∂J} ∈ U_J or z|_{∂J′} ∈ V_{J′}, then D takes the
+  same value on Φ_J(z|_{∂J}) and on Φ_{J′}(z|_{∂J′}) (`LessonSwitch.separator_family`).
+- **Freedom** (`cutMap_sigma_injective`, `exists_separator_cutMap`). If b is unsatisfiable,
+  (J, y) ↦ Φ_J(y) is injective, and any values on the neutral cut states (in neither A_C nor B_C)
+  are taken by some separator. So lesson commutation is the only relation that all separators
+  share across cuts: on neutral states the interpolants of different cuts are unrelated.
+- *Reading* (KC). An argument for (Sep) that uses only properties common to all separators is an
+  argument cut by cut (Corollary 2.2(1)); the joint structure of the 2^m interpolants can enter
+  only through circuit size. [checked; KC] On small Z₂, Z₃ and S₃ instances, 63–92% of the
+  pinned cut points are neutral, and no instance (170 tested) has an order of the constraints
+  without a neutral-to-neutral step.
 
 **Z₃: the Gauss form is an interpolant** [paper, refereed]. Let λ be a Gauss certificate over F₃:
 Σ_j λ_j row_j = 0 and Σ_j λ_j b_j = β ≠ 0, where row_j·x = x_{W(j,1)} + x_{W(j,2)} + x_{W(j,3)}. Put
@@ -460,6 +494,8 @@ AC⁰ ⊆ AC⁰[p].
   problem is in NC¹ [paper, sketch]: the pinned host has bounded treewidth, and the problem reduces
   to products of Boolean transfer matrices whose states are the |G|² pairs (x_{v_i}, x_{v′_i}) (R4;
   AC's draft counted |G| states).
+- For De Morgan formulas, Lemma 3.2 with a of order 2 gives L_sep ≥ (L/2)² = N²/529,984 for A₅
+  on H_L: PARITY through pins (`FORMULA-RUNGS.md` §5.1).
 - Whether "G is not a p-group" is also necessary on H_L is not shown, and is not claimed.
 
 ## 4. Expanding hosts: what pins can build
@@ -576,6 +612,9 @@ class (§7.4).
   only separators of threshold degree ≤ k, such as circuits of approximate degree ≤ k. For AC⁰ that
   means near-linear size: linear-size depth-h AC⁰ has approximate degree Õ(N^{1−2^{−h}}) (BKT
   [recalled]).
+- For formulas the duality does give a bound: k-wise indistinguishable μ_A and μ_B force
+  L_sep = Ω(k²) (BBCMW and Reichardt). Their existence, (TD), follows from (K); at
+  k = N^{1/2+ε} it would give L_sep = Ω(N^{1+2ε}), and it is open (`FORMULA-RUNGS.md` §§4.2–4.3).
 - So the uniformity of the pins (Braverman), not equality of moments, carries the AC⁰ rung (AC; the
   logic is confirmed by R4).
 
@@ -768,7 +807,8 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     τ(3) = e₁ (the free variables of f1 constraints, distinct once L ≥ 5) and e₀ = 0, this is the
     boundary identity together with e₃ ≥ 0 (R7). It is attained by the counterexample, where
     e₃ = 0, and it adds nothing to the identity.
-  - **Corrected Theorem A** [paper; R7, from `boundary_bound` at θ = 3 and θ = 5; not in Lean].
+  - **Corrected Theorem A** [paper, R7, from `boundary_bound` at θ = 3 and θ = 5; Lean:
+    `theoremA_corrected`, `thirteen_mul_boundary_le`; LK2].
     On a 4-regular host with injective scopes, if min(L_J, L_Jc) ≥ 13, then
 
       12|∂J| ≤ 4n + τ₅,  that is  |∂J| ≤ n/3 + τ₅/12,  and so  |∂J| ≤ 5n/13,
@@ -778,6 +818,8 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
       are those at θ = 3 (s₁ = 2) and those of scale 5 (s₁ ∈ {3, 4}), disjointly:
       τ(5) = τ(3) + τ₅. Twice the bound at θ = 3 plus the bound at θ = 5 gives
       36|∂J| ≤ 12n + 3τ₅. Finally τ₅ ≤ n − |∂J| gives 13|∂J| ≤ 5n. ∎
+    - In Lean (`card_terminals_five`), the decomposition τ(5) = τ(3) + τ₅ needs only L_S ≥ 7 on
+      each side and degrees ≥ 2 (`exists_bad_of_terminal_three` gives the case s₂ ≥ 11 above).
     - Equivalently 3(e₁ − e₃) ≤ τ₅; Lemma 3 at θ = 5 alone reads 3e₁ ≤ e₃ + τ₅.
     - On the counterexample, 12|∂J| = 2922N ≤ 4n + τ₅ = 2931N.
   - So the largest |∂J| over cuts with min(L_J, L_Jc) ≥ 13 on 4-regular hosts lies between
@@ -793,11 +835,31 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     with injective scopes and n ≥ 1, (K_peel) at k = 12 on both sides forces
     6τ(5) + 288 ≤ 9τ_5, that is τ₅ ≥ 2e₁ + 96. So Corollary A holds on every cut with
     3τ_5 ≤ 2τ(5).
-  - **The peeling cap** [paper; R7]. (K_peel) at k ≥ 12 gives L_J, L_Jc ≥ 13, so the corrected
-    Theorem A and the counting bound give 2k ≤ |∂J| − n/3 ≤ τ₅/12, with τ₅ ≤ n − |∂J| ≤ 2n/3 − 2k.
+  - **The peeling cap** [paper, R7; Lean: `peeling_cap`, `le_max_of_kPeel`; LK2]. (K_peel) at
+    k ≥ 12 gives L_J, L_Jc ≥ 13, so the corrected Theorem A and the counting bound give
+    2k ≤ |∂J| − n/3 ≤ τ₅/12, with τ₅ ≤ n − |∂J| ≤ 2n/3 − 2k.
     So 24k ≤ τ₅ and 26k ≤ 2n/3: two-sided peeling certifies at most k ≤ max(11, n/39) on every
-    4-regular host with injective scopes, and k ≥ 12 needs τ₅ ≥ 24k. This linear cap is all that
-    is proved; k ≤ 11 is open.
+    4-regular host with injective scopes, and k ≥ 12 needs τ₅ ≥ 24k. Theorem A′ below sharpens
+    it; k ≤ 11 is open on hosts with n ≥ 612.
+  - **Theorem A′ and the multiscale peeling bound** [paper, KX; Lean: `theoremA_prime`,
+    `multiscale_boundary_le`, `fiftyone_mul_le_of_kPeel`, `not_kPeel_twelve`,
+    `multiscale_peeling`, `kPeel_log_bound`; LK3]. Put X := |∂J| − n/3 and let τ(θ) count the
+    terminals at θ on both sides.
+    - τ(3) ≥ 4X by the bound at θ = 3. If L_S ≥ θ + ⌈θ/2⌉ − 1 on both sides, the terminals of
+      scale θ are the terminals at θ that are not terminals at ⌈θ/2⌉ (`scaleTerminals_eq_sdiff`,
+      which generalises τ(5) = τ(3) + τ₅). With Lemma 3 at θ this gives
+      τ(θ) ≥ 4X + 3τ(⌈θ/2⌉) when L_J, L_Jc ≥ 3θ − 2 (`scale_step`).
+    - Along θ_i = 2^{i+1} + 1, so that ⌈θ_i/2⌉ = θ_{i−1}: τ(θ_i) ≥ 2(3^{i+1} − 1)X, while
+      τ(θ_i) ≤ 2n/3 − X. With M_i := 2·3^{i+1} − 1, L_J, L_Jc ≥ 3·2^{i+1} + 1 give
+      3M_i|∂J| ≤ (M_i + 2)n: 15|∂J| ≤ 7n at L ≥ 7, **51|∂J| ≤ 19n at L ≥ 13** (better than
+      5n/13), 159|∂J| ≤ 55n at L ≥ 25.
+    - Peeling. Two-sided (K_peel) with k ≥ 12 forces 51k ≤ n, so k ≤ max(11, n/51), and
+      Corollary A holds on every such host with n < 612. With k ≥ 3·2^{i+1} it forces
+      3kM_i ≤ n (k = 24: n ≥ 3816), and `kPeel_log_bound` gives k·3^{⌊log₂(k/3)⌋+1} ≤ n: two-sided
+      peeling certifies only k = O(n^{log 2/log 6}) = O(n^{0.387}).
+    - This still allows k = n^{Ω(1)}, which is what Theorem 5.2 needs. The constants of Theorems
+      B and C and Corollary B′ below keep R7's values; KX's sharper constants (n/51 and 0.1325·n)
+      are not refereed (R10 re-read their arithmetic and found no error).
   - *One side is not enough* [paper; R7; large-girth covers recalled]. Every finite graph has
     finite covers of arbitrarily large girth [recalled]. Lift the incidence graph of LK's host to
     one of incidence girth ≥ 26, with J lifted to its preimage. Degrees, injective scopes, closing
@@ -1067,6 +1129,57 @@ constant corrected by R7 after the erratum].
     60 values of b₄, three random (b₁, b₂, b₃) each). Over S₃ (24 cases) and A₄ (48 cases): uniform
     iff the normal closure of b₄ is abelian, with no exception.
 
+**Holonomy formula for 2-regular cores, annihilation, support (KX)** [paper, refereed by R10;
+checked].
+- **Proposition F** (KX; hypotheses and conventions repaired by R10). Let G be totally real (every
+  irreducible representation is real orthogonal: A₅ and S₃ are, A₄ and Z₃ are not), the scopes
+  injective, every unpinned variable in exactly two constraints of I, and the graph Γᵘ_I connected
+  (vertices the constraints of I, one edge per unpinned variable; connectivity through pinned
+  variables does not suffice, and R10 gives a counterexample). With V = |I|, E the number of
+  unpinned variables and e = E − V,
+
+    N(x_P) = |G|^e Σ_ρ d_ρ^{−e} Π_L χ_ρ(h_L),
+
+  over the boundary loops L of the thickened graph, h_L the product of the labels in the order of
+  travel (b_j^{−1} on the closing edge of each constraint, inverted when an edge is travelled
+  backwards). For disconnected Γᵘ_I, N is the product over the components. It is a
+  Frobenius–Mednykh-type formula [recalled; R10]: the thickened surface is orientable iff Γᵘ_I is
+  bipartite, which explains the Z₃ criterion (an alternating form iff bipartite).
+  - [checked; R10, independent code] A₅: 52 cores, 624 tests, maximum error 9·10⁻¹³; S₃: 1,248
+    tests, exact.
+- **With legs** (the K-variables of degree 1 in I, at least one). The core peels from ∅, so
+  |Sat_b(I)| = |G|^{|K|+e} for every G and every b, and the side has no 2-core [R10]. Exact
+  uniformity on K holds iff C_ρ := Π_l χ_ρ(c_l) = 0 for every ρ ≠ 1, over the legless loops l.
+  - For A₅ this needs at least three legless loops; with exactly three, each carrying some b_j,
+    it holds for 1/5 of b. Without legless loops, TV = (c_s/2)·3^{−e}(1 + o(1)) with c_s ≤ 1
+    decreasing in the number s of legged loops. If e ≥ s + L₀ + 2, N > 0 everywhere (A₅).
+  - For totally real G that is not perfect, a real linear character gives TV ≥ 1/2 for every b
+    (KX's "S₃: TV = 1/2 for every e" is false as written). Exact uniformity for a given b where an
+    abelian quotient has an implied form requires G perfect [proved for totally real G; sketched
+    in general].
+  - Example (CUBE: orientable, two legs, e = 4): A₅ is exactly uniform for ≈ 20% of b, while Z₃
+    has TV = 2/3 for every b. On PRISM (not orientable) Z₃ is uniform too, and A₄ is uniform for
+    ≈ 96% of b [checked; no formula for A₄].
+  - This is the first explicit b-dependent uniformity, outside the fusion criterion and
+    Theorem C. It lives on sides without 2-cores and does nothing against support obstructions.
+- **Binary cores and local deficiency** [paper, refereed by R10; Lean: `lean/CoreDeficiency.lean`,
+  LB]. If I peels relative to F_I,
+  |Sat_b(I)| = |G|^{|F_I|} for every b, by (PEEL) (`card_extensions_eq`); a binary stuck set of
+  rank ≥ 2 and cost ≤ k kills k-uniformity for every G and b (rank 1: TV = 1/4 for odd cycles,
+  ≥ 2/3 for even ones). A stuck I that peels from ∅ with |∂₁I| > |vars(I)| − |I| is a support
+  obstruction of cost |∂₁I|, independent of b. This extends Lemma 4 (trees) and Lemma 4′.
+  - In Lean: `BinaryCore.card_solSet` and `BinaryCore.not_kWise` (rank ≥ 2 as |F_I| < |I|);
+    `proj_mono`, `not_kWise_of_stuck` (the "peels from ∅" form); `peelsRel_empty_of_connected`
+    and `connected_not_kWise` (a connected core of degree ≤ 2 with a leg peels from ∅);
+    `sign_not_kWise` (a non-trivial homomorphism to an exponent-2 group and even degrees off the
+    legs); `one_sub_le_tvUnif_marginal` (TV ≥ 1 − |Sat_b(I)|/|G|^{|K|} for every law supported
+    on Sat_b(S)). Not in Lean: Proposition F, the rank-1 values (1/4, 2/3), general Lemma 4′.
+- **(K_supp) and almost-uniformity** [paper, refereed by R10]. Theorem 5.2 uses only k-uniform
+  laws supported on U_J and V_J, so (K_supp) suffices, and it implies (TD) at a fixed cut
+  (`FORMULA-RUNGS.md` §4.3); every known obstruction and every counting cap applies to it. The
+  AGM correction makes a (k, δ)-almost uniform law exactly k-uniform at distance ≤ 2δ(S_k − 1),
+  so δ = n^{−c} buys only k ≈ c by this route.
+
 **Lemma M, Z₃ cycles and free factors (KL)** [paper, refereed; Puder–Parzanchevski recalled].
 - **Lemma M.** Suppose both sides satisfy (K_peel) with k ≥ 3, and let e_i, e_i′ be the numbers of
   f_i constraints of J and J^c. Then:
@@ -1178,6 +1291,10 @@ constant corrected by R7 after the erratum].
   project into (A_C, B_C) only with O(1) input bits: at most 1,232 through the ports (any J, P and
   x, J part of the input), at most 10 for a fixed cut. This holds for every host, every cut and
   every group. The embedding of §3 is consistent with this: H_L has MinDel = 1 (s_sat = m − 1).
+- **Formulas.** Lemma H′ caps the positive-weight adversaries at (N/MinDel)² (the barrier of
+  Høyer–Lee–Špalek), Karchmer–Wigderson covers and fooling sets at 2N/MinDel and, by R8,
+  Nechiporuk's method at O(N). It does not cap hardness: coded parity has linear distance
+  between its sides and quadratic formula size (`FORMULA-RUNGS.md` §3).
 - **What survives** [open].
   - **MinDel = O(1).** Right-hand sides a bounded number of violations from satisfiable (the regime
     of (SD_q) in 6.7, and of H_L), where Lemma H says nothing. This is a different target from
@@ -1542,6 +1659,9 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 - **What this is not.** AC⁰ and AC⁰[p] are weak classes, for which exponential lower bounds for
   explicit functions are classical. Nothing here is a lower bound against a strong class, and none
   of this bears on P versus NP directly. Nothing here proves NP ⊄ P/poly.
+- **Formulas** (`FORMULA-RUNGS.md`, FR, refereed by R8). For A₅ C_b on random hosts only a linear
+  formula bound is proved. The quadratic bounds on H_L and on the doubled host, and the cubic
+  bound for general curricula, are transported, with nothing specific to A₅.
 
 ## 11. Open
 
@@ -1555,13 +1675,14 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   cuts thanks to a degree-2 seam and arity 4. Whether such cuts can be kept on 3-uniform 4-regular
   hosts is where they meet the obstructions of 5.5.
 - **The peeling constant** (5.5): max min(d_J, d_Jc) is at most 3 on every 4-regular host tested.
-  KP's Corollary A (≤ 12 on every 4-regular host) is open after the erratum; only the peeling cap
-  k ≤ max(11, n/39) is proved. Whether min(d_J, d_Jc) is bounded at all, and whether ≤ 3 holds,
-  are open. A counterexample to Corollary A must use the stopping distance on both sides (the
+  KP's Corollary A (≤ 12 on every 4-regular host) is open after the erratum beyond n < 612; what
+  is proved is k ≤ max(11, n/51) and k = O(n^{0.387}) for two-sided peeling (Theorem A′).
+  Whether min(d_J, d_Jc) is bounded at all, and whether ≤ 3 holds, are open. A counterexample to Corollary A must use the stopping distance on both sides (the
   lifted counterexample to Theorem A has d_J ≥ 13).
 - **KP's Theorem A, corrected** (5.5): the largest |∂J| over cuts of 4-regular hosts with
-  min(L_J, L_Jc) ≥ 13 lies between n/3 + n/2919 and 5n/13; on which cuts |∂J| ≤ n/3 holds beyond
-  the scale condition of Lemma 3, and whether a finer charging improves 5n/13, are open.
+  min(L_J, L_Jc) ≥ 13 lies between n/3 + n/2919 and 19n/51 (Theorem A′); on which cuts
+  |∂J| ≤ n/3 holds beyond the scale condition of Lemma 3, and whether a finer charging improves
+  19n/51, are open.
 - **Theorem B without girth for |G| odd** (5.5): R5's bookkeeping, which gave k ≤ 11 + O_P(1) on
   random hosts, used Theorem A and is withdrawn; nothing beyond the counting bound is shown there,
   and whether Theorem B itself can fail there is open.
@@ -1573,6 +1694,7 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   a sketch).
 - **(Sep) versus (Inv)**: a class in which C_b has a small separator but no small invariant, which
   would make the fallback of §1.2 necessary.
+- **(TD)** with k ≥ N^{1/2+ε}, and the KKN partition LP of the pair (`FORMULA-RUNGS.md` §12).
 - **Lean** (`lean/PinnedSplit.lean`). Formalised:
   - Theorem 2.1 (a)–(c) (`state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `state_decode`,
     `doublyConsistent_mem_iff`), with |G| ≥ 2 instead of |G| ≥ 3; |G| ≥ 3 is used only for the
@@ -1599,10 +1721,25 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   (`counting_bound_kPeel`: n + 6k ≤ 3|∂J| on 4-regular hosts with n ≥ 1), Lemma 1
   (`lt_Lside_of_kPeel`), Lemmas 2–3 for degree 4 and every θ ≥ 3 (`lemma3`), and the two-sided
   bounds `boundary_bound`, `three_mul_boundary_le_of_scale`, `boundary_bound_three`,
-  `corollaryA_count` and `corollaryA_of_scale`. Not formalised: KP's Theorem A (false), R7's
-  corrected Theorem A and the constants derived from it, Corollary A (open), the general-degree
-  case, Lemma 4, Theorems B and C and Corollary B′. The file is in the audited build (standard
-  axioms only); R7 also elaborated it and checked the axioms of the theorems cited.
+  `corollaryA_count` and `corollaryA_of_scale`. Not formalised here: KP's Theorem A (false),
+  Corollary A (open), the general-degree case, Lemma 4, Theorems B and C and Corollary B′. The
+  file is in the audited build (standard axioms only); R7 also elaborated it and checked the
+  axioms of the theorems cited.
+- **Lean, corrected Theorem A** (`lean/PeelCap.lean`, LK2, from LK's lemmas as they stand).
+  Formalised: R7's corrected Theorem A, 12|∂J| ≤ 4n + τ₅ (`theoremA_corrected`), and
+  13|∂J| ≤ 5n (`thirteen_mul_boundary_le`); the peeling cap, τ₅ ≥ 24k and 39k ≤ n for two-sided
+  peeling with k ≥ 12 on hosts with n ≥ 1 (`peeling_cap`), hence k ≤ max(11, ⌊n/39⌋)
+  (`le_max_of_kPeel`); the decomposition τ(5) = τ(3) + τ₅ and the identification of LK's τ₅ with
+  R7's (`card_terminals_five`, `mem_scaleTerminals_five_iff`). Not formalised: the range k ≤ 11,
+  the constants of Theorems B and C and Corollary B′, and R7's remark that one side is not enough.
+  The file is in the audited build (standard axioms only).
+- **Lean, Theorem A′** (`lean/PeelScale.lean`, LK3, on top of `PeelCap.lean`). Formalised: the
+  scale decomposition `scaleTerminals_eq_sdiff` (injective scopes, L_S ≥ θ + ⌈θ/2⌉ − 1, degrees
+  ≥ 2), the step `scale_step`, Theorem A′ (`theoremA_prime`: 51|∂J| ≤ 19n), its multiscale form
+  (`multiscale_boundary_le`), and the peeling bounds `fiftyone_mul_le_of_kPeel` (51k ≤ n),
+  `not_kPeel_twelve` (Corollary A for n < 612), `multiscale_peeling` and `kPeel_log_bound`. Not
+  formalised: Corollary A for n ≥ 612, the range k ≤ 11, Theorems B and C and Corollary B′. The
+  file is in the audited build (standard axioms only).
 
 ## Credits
 
@@ -1652,6 +1789,20 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   - **LK:** the Lean formalisation of (PEEL), the counting bound, Lemmas 1–3 and their two-sided
     consequences (`lean/KUniform.lean`); the discovery that Theorem A is false, the failing step,
     and the counterexample host.
+  - **LK2:** the Lean formalisation of R7's corrected Theorem A and the peeling cap
+    (`lean/PeelCap.lean`).
+  - **KX:** Theorem A′ and its multiscale form, from LK's Lean bounds; the holonomy formula for
+    2-regular cores (Proposition F), annihilating cores, binary cores, local deficiency, (K_supp)
+    and the AGM correction.
+  - **LK3:** the Lean formalisation of Theorem A′ (`lean/PeelScale.lean`).
+  - **LB:** the Lean formalisation of binary cores and local deficiency
+    (`lean/CoreDeficiency.lean`).
+- **§2, moving one constraint across the cut:** statements and numerics by KC; Lean formalisation
+  by LT (`lean/CutTransition.lean`).
+- **Refereeing of KX's holonomy block:** R10, with independent code: the hypotheses (totally
+  real G, Γᵘ_I connected) and conventions of Proposition F, its topological reading, the scope of
+  the TV estimates and of the probability 1/5, TV ≥ 1/2 for non-perfect totally real G, the
+  binary-core rank-1 correction, the AGM constant 2δ(S_k − 1).
 - **Refereeing of §5.5:** R5. R5 checked every claim, re-ran most computations with independent
   code (reproducing KP's hosts by seed), and required the corrections included in §5.5:
   - Theorem B with incidence girth > 20 in place of 62 or 30; on random hosts, Lemma 4′ for |G|
@@ -1712,3 +1863,18 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   Corollary B′ gives 0.1385·n instead of 0.1129·n. Corollary A is open; R5's bookkeeping for |G|
   odd on random hosts is withdrawn. Header, tags, §0, §5.4, §5.5, §8, §10, §11 and the credits
   updated.
+- 2026-12-10: R7's corrected Theorem A and the peeling cap in Lean (`lean/PeelCap.lean`, LK2):
+  12|∂J| ≤ 4n + τ₅, 13|∂J| ≤ 5n, and τ₅ ≥ 24k, 39k ≤ n for two-sided peeling with k ≥ 12. Header,
+  tags, §5.5, §11 and the credits updated.
+- 2026-12-10: cross-references to `FORMULA-RUNGS.md` (De Morgan formulas; FR, refereed by R8) in
+  §§1.4, 3, 5.3, 5.5, 10 and 11.
+- 2026-12-10: KX's Theorem A′ in §5.5, in Lean (`lean/PeelScale.lean`, LK3): 51|∂J| ≤ 19n when
+  both closing costs are ≥ 13, two-sided peeling capped at k ≤ max(11, n/51), Corollary A on hosts
+  with n < 612, and k = O(n^{0.387}) for two-sided peeling. Header, §0, §5.5, §11 and the credits
+  updated.
+- 2026-12-10: §5.5, KX's holonomy formula for 2-regular cores, annihilating cores, binary cores,
+  local deficiency and (K_supp), refereed by R10 (two of KX's claims, "S₃: TV = 1/2 for every e"
+  and "A₄ blocked", are false as written and corrected); credits updated.
+- 2026-12-10: §5.5, binary cores and local deficiency in Lean (`lean/CoreDeficiency.lean`, LB).
+- 2026-12-10: §2, moving one constraint across the cut (KC), in Lean (`lean/CutTransition.lean`,
+  LT): normal form, transition, lived block, fusion, lesson commutation and freedom.
