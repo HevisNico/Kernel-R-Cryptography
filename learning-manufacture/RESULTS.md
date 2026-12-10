@@ -1169,6 +1169,26 @@ Lemma 3.2′ and its corollary (small bias of F_H(U) against one-hot F_p-charact
 - **What stays on paper.** The bias bound itself is a hypothesis in `AffineCover` (`CharFooled`), never postulated. Proving it would need Lemma 2.1 (step (a)) and the factorisation of the conditional expectation in step (b); these are not formalised, and neither are R12's constants for A₅ (ρ₂ ≤ 0.98687, …). For AI_p(2), the host-level argument is on paper: the components of Q∘F_H, the competing configurations, the exceptional set E and the residue step. Random hosts and the numerical checks are on paper as well.
 - **What the results say.** All of this uses only Hom(G, F_p) = 0, so it holds for Z₃ at p = 2 as well: it does not distinguish A₅ from an abelian group. It gives zero-error and small-bias statements at degrees 1 and 2. It says nothing on AC⁰[p], which would need R-AI_p at polylogarithmic degree, nor on P/poly.
 
+## Degree 2 robustly for F_H: the pair-unit lemma, the class lemma and the locality lemma (paper, refereed: `last-gate/HOST-MAP.md` §3.2‴; Lean, `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`)
+
+Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(U) fools degree-2 systems on a matching and degree-2 characters of bounded interaction degree when Hom(G, Z_p) = 0. The arguments are collaborator KD's, refereed by R13, who also gave (G). The lemma is in Lean in full, in two files.
+
+**Claim.**
+- **(P), the pair-unit lemma** (collaborator LE). Assume Hom(G, K) = 0. Φ(λbμcν, d) + U(b, c) + V(b, d) + W(c, d) is constant for some U, V, W iff Φ is separable. Hence, for anchored h ≠ 0, h(λbμcν, ρdσ) + U + V + W is never constant, and |Σ ω^Z| ≤ |N³ − 1 + ω|, in particular over A₅.
+- **(K), the class lemma** (LE). The shifts T_{α,β}h(s, t) = h(s, αtβ) form an action of G^op × G. For anchored h ≠ 0, the shifts in Λ that make X₀ + T h separable form either the empty set or a coset of S ∩ Λ, where S is the stabiliser of the class of h modulo separable functions. S ∩ Λ is a proper subgroup of Λ for every Λ ⊇ G×1 or Λ ⊇ 1×G. So the density is ≤ 1/2, and ≤ 1/5 for A₅ in the three cases G×1, 1×G and G×G: every proper subgroup of a finite simple group of order > 24 has index ≥ 5.
+- **(G), locality** (collaborator LG). Let j lie on no Berge cycle of length ≤ 3 and d ∉ vars(j). Then all constraints through d meet j in one variable w. F = (vars(j) ∖ {w}) ∪ {d} has three elements, vars(ℓ) ∩ F = {d} for every ℓ ∋ d, and every constraint other than j reads at most one variable of F.
+  - Examples show that neither the 2-cycle nor the 3-cycle half of the hypothesis can be dropped.
+  - A selection count: if every variable lies in at most K of the sets F, at most 9ΔK units conflict with a given one, and a pairwise conflict-free subfamily of proportion 1/(9ΔK + 1) exists.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,053 declarations, standard axioms only).
+- `lean/MatchingLocal.lean`: `const_of_pexider`, `pairUnit_iff`, `anchored_sep_eq_zero`, `pairUnit_nonconst`, `bias_bound`, `bias_bound_alternatingGroup_five`, `T_T`, `sepSet_eq_coset`, `sepSet_eq_empty_or`, `not_leftSub_le_stab`, `not_rightSub_le_stab`, `stab_inf_lt`, `two_mul_ncard_sepSet_le`, `two_mul_ncard_left_le`, `two_mul_ncard_right_le`, `two_mul_ncard_top_le`, `five_le_index`, `five_le_index_alternatingGroup_five`, `five_mul_ncard_sepSet_le`, `five_mul_ncard_left_le`, `five_mul_ncard_right_le`, `five_mul_ncard_top_le`.
+- `lean/BergeLocal.lean`: `card_inter_le_one`, `exists_anchor`, `inter_triple_of_mem`, `card_inter_triple_le_one`, `card_triple`, `exists_triple`, `exists_triple_of_simple`, `card_readers_le_three`, `card_conflict_le`, `exists_select_units`, `exists_select_triples`, `treeHost_nonvacuous`, `twoCycleHost_sharp`, `triangleHost_sharp`.
+
+**Scope.**
+- **What stays on paper.** The host-level arguments: the conditioning and factorisation steps of Propositions 3.2‴A and 3.2‴C, the independence of the random sources, random hosts, Lemma 3.2‴R (cut rank), Proposition 3.2‴T and the computations.
+- **The selection constant.** In the paper each F_σ lies in the variables of the outputs of σ, and units have disjoint outputs, so K ≤ Δ. That gives at most 9Δ² conflicts, within the 18Δ² used there.
+- **What the results say.** Only Hom(G, Z_p) = 0 is used, so all of it holds for Z₃ at p = 2. It says nothing on AC⁰[p] or P/poly.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

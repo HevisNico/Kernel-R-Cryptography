@@ -15,9 +15,10 @@ cut rank) are [paper, refereed by R13], on arguments of collaborator KD. Exact i
 proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 2 and (R-AI_p)
 beyond the tests of §§3.2′ and 3.2‴ are open. The elementary
 part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are the image bridge of
-§1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′ and 3.2″ with the
+§1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′–3.2‴ with the
 consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
-`lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`); list in §5; the rest is on paper. Nothing
+`lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
+`lean/BergeLocal.lean`); list in §5; the rest is on paper. Nothing
 here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
 there).** Written up on 2026-12-10. The theory is collaborator KH's, except §§1.10, 3.2′ and
 3.2″, which the project owner proposed, and §3.2‴, which is collaborator KD's (Lemma 3.2‴R: the
@@ -698,7 +699,7 @@ non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
   K ≠ 0, A₅ over every F_p included. Not in Lean: the host-level argument (components of Q∘F_H,
   the competitors, E, step (3)), random hosts and KD's computations.
 
-### 3.2‴ Degree 2, robustly: matchings and bounded interaction degree [paper, refereed by R13]
+### 3.2‴ Degree 2, robustly: sparse interaction graphs [paper, refereed by R13; Lean in part]
 
 The arguments are collaborator KD's, except Lemma 3.2‴R, which the project owner proposed and KD
 repaired. Referee R13 checked every step and ran independent code; the marks [checked by R13]
@@ -858,6 +859,16 @@ Remarks on §3.2‴ [paper, refereed by R13].
   polylog-degree polynomials of Razborov–Smolensky. Nothing here gives R-AI_p at that degree,
   AC⁰[p] bounds, or anything at P/poly. Applebaum's Question 4.11 remains open for F_H: unbounded
   interaction degree with rank Θ(n) is not covered.
+- **[Lean in part]** (§5). Lemma 3.2‴ is in Lean in full. (P), with the bias bound and its A₅
+  instance, and (K), with the coset structure, properness and the densities 1/2 for every G and
+  1/5 for A₅ in the three cases (every proper subgroup of a finite simple group of order > 24 has
+  index ≥ 5), are in `lean/MatchingLocal.lean`. (G), with examples showing that neither half of
+  j ∉ B^{(3)}_H can be dropped, and a selection count are in `lean/BergeLocal.lean`. The
+  selection count is stated for families in which every variable lies in at most K of the sets
+  F_σ; here F_σ lies in the variables of the outputs of σ and units have disjoint outputs, so
+  K ≤ Δ and at most 9Δ² units conflict with a given one, within the 18Δ² used above. Not in Lean:
+  the conditioning and factorisation steps of 3.2‴A and 3.2‴C, random hosts, Lemma 3.2‴R,
+  Proposition 3.2‴T and the computations.
 
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
@@ -1253,8 +1264,9 @@ The scripts and logs are in the working notes, not in the repository.
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
 **Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
-`lean/AffineSelect.lean`, `lean/AffineCover.lean` and `lean/DegreeTwoLocal.lean`; the theorem
-names and the audit are in their entries in `RESULTS.md`).
+`lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`,
+`lean/MatchingLocal.lean` and `lean/BergeLocal.lean`; the theorem names and the audit are in their
+entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -1272,11 +1284,16 @@ names and the audit are in their entries in `RESULTS.md`).
 - In Lean (§3.2″, `lean/DegreeTwoLocal.lean`, LD): `const_of_D2`, `const_of_D3`,
   `existsUnique_decomp` (the anchored form), `D3D3_injective`, `D2D2_injective` and the stuck
   4-set `exists_stuck_annihilator`, `stuck_alternatingGroup_five_zmod`.
+- In Lean (§3.2‴): Lemma 3.2‴(P) `pairUnit_iff`, `pairUnit_nonconst`, `bias_bound`,
+  `bias_bound_alternatingGroup_five`, and (K) `sepSet_eq_empty_or`, `stab_inf_lt`,
+  `two_mul_ncard_sepSet_le`, `five_le_index`, `five_mul_ncard_top_le` (`lean/MatchingLocal.lean`,
+  collaborator LE); (G) `exists_triple`, `exists_select_triples`, `twoCycleHost_sharp`,
+  `triangleHost_sharp` (`lean/BergeLocal.lean`, LG).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
   P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
   (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
-  gluing lemma and Theorem 3.3, the parts of §§3.2′ and 3.2″ listed there, §4 (H_ext), and the
-  step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
+  gluing lemma and Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), and
+  the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -1422,9 +1439,9 @@ or abstracts), except where marked.
   count), corrected the connector claim, checked the claw, and ran the checks of §5.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
-  the Lean is collaborator LI's. The Lean of §§3.2′ and 3.2″ is by collaborators LA
-  (`lean/AffineLocal.lean`), LC (`lean/AffineSelect.lean`), LB (`lean/AffineCover.lean`) and LD
-  (`lean/DegreeTwoLocal.lean`).
+  the Lean is collaborator LI's. The Lean of §§3.2′–3.2‴ is by collaborators LA
+  (`lean/AffineLocal.lean`), LC (`lean/AffineSelect.lean`), LB (`lean/AffineCover.lean`), LD
+  (`lean/DegreeTwoLocal.lean`), LE (`lean/MatchingLocal.lean`) and LG (`lean/BergeLocal.lean`).
 
 ## Changelog
 
@@ -1462,3 +1479,6 @@ or abstracts), except where marked.
   matching and degree-2 characters of bounded interaction degree, w.h.p. on random hosts; the
   cut-rank lemma on the uniform side and the qualitative transfer. KD's arguments, refereed by
   R13; status, §0, Corollary 3.2′, §3.4, §5, §6, §8 and credits updated.
+- 2026-12-10: Lemma 3.2‴ in Lean: (P) and (K), with the densities 1/2 and, for A₅, 1/5
+  (`lean/MatchingLocal.lean`), and (G) with a selection count and sharpness examples
+  (`lean/BergeLocal.lean`); §3.2‴, status, §5 and credits updated.

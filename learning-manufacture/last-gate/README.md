@@ -766,3 +766,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   if Hom(G, Z_p) = 0, F_H(U) fools degree-2 systems on a matching and degree-2 characters of
   bounded interaction degree, w.h.p. on random hosts. It holds for Z₃ at p = 2 too; R13's check of
   the claw shows that perfectness first matters at degree 4. Unbounded interaction degree is open.
+- 2026-12-10: Lemma 3.2‴ in Lean: the pair-unit lemma (P) and the class lemma (K), with density
+  ≤ 1/2 for every G and ≤ 1/5 for A₅ (`MatchingLocal.lean`, author LE), and the locality lemma (G)
+  with a selection count and sharpness examples (`BergeLocal.lean`, LG).
