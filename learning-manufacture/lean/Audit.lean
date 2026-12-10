@@ -81,6 +81,27 @@ import PresenceHard
 import PresenceAbsence
 import PresenceTypical
 import RegularRandom
+import SliceBand
+import ForcingSwitch
+import LatinHost
+import SliceCircuit
+import ArrowInvariant
+import LinearInvariant
+import WalkInvariant
+import GadgetCurriculum
+import RankClosure
+import RankBounds
+import UniversalPair
+import DegreeDesign
+import PinnedSplit
+import LessonSwitch
+import ACCircuit
+import CircuitTransfer
+import CircuitRungs
+import SpineProof
+import Spine
+import HostMap
+import KUniform
 
 /-! # Axiom audit
 
@@ -93,7 +114,7 @@ open Lean Elab Command
 def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
 
 /-- The modules whose declarations are audited. -/
-def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `SwitchFree, `SwitchRadius, `SwitchRandom, `OrderDegeneracy, `OrderHamilton, `Deniability, `Perceptron, `HingeSGD, `MinibatchSGD, `Pegasos, `BiasSGD, `ForgerySIS, `OwnerCheck, `ZeroPort, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold, `NativeCells, `NativeGadget, `NativeGadgetScaffold, `PCBasic, `PCReduce, `PCExpander, `LemmaG, `LemmaGRandom, `LemmaGScaffold, `MajXor, `PCSubst, `MajXorPC, `MajXorRandom, `MajXorScaffold, `Oracle, `NativeHonest, `NetFront, `NativeInterface, `BraunPort, `BraunPort.AffineBlockRestriction, `BraunPort.AffineClauseCompression, `BraunPort.AffineClauseRegistry, `BraunPort.AffineClauseResolution, `BraunPort.AffineClauseWeakening, `BraunPort.AffineDAGRegistry, `BraunPort.AffineFamilyRemovalWithUnits, `BraunPort.AffineForm, `BraunPort.AffineLiteralProduct, `BraunPort.AffineRestrictionIdeal, `BraunPort.AffineSystemLinearAlgebra, `BraunPort.BinaryAffineZeroCover, `BraunPort.BinarySemanticAffineCover, `BraunPort.BitPHPClauseTransfer, `BraunPort.BitPHPInitialBridge, `BraunPort.BooleanReduction, `BraunPort.CompactBitDecoder, `BraunPort.CoordinateRestrictionIdeal, `BraunPort.FiniteAffineCoordinates, `BraunPort.FiniteAffinePolynomial, `BraunPort.FiniteAffineSpan, `BraunPort.FreshENSBlock, `BraunPort.GenericAffineSubspaceConsequence, `BraunPort.GenericCNFSubspaceCriterion, `BraunPort.LowRankENS, `BraunPort.MpTelescoping, `BraunPort.OrdinaryRestrictionDimension, `BraunPort.PolynomialCalculus, `BraunPort.PolynomialCalculusReuse, `BraunPort.PolynomialCalculusSubstitution, `BraunSep, `BraunGlue, `BraunResLin, `BraunDensity, `BraunMain, `BraunMajXor, `BraunLinear, `BraunLinearMain, `BraunLinearRandom, `StrongClique, `MonoSwitch, `MonoClique, `MonoNet, `PangBridge, `ResXor.Core, `ResXor.Basic, `ResXor.PangV2, `ResXor.PencilRank, `ResXor.PencilScope, `ResXor.Approx, `ResXor.LeadingTerms, `ResXor.DownsetLYM, `ResXor.MLBasis, `ResXor.Annihilator, `ResXor.Simulation, `ResXor.StdLink, `ResXor.Main, `LawReduce, `LawCapped, `LawBands, `LawPreload, `LawGadget, `LawHub, `StatementProof, `Statement, `MonoPoly, `NegPoly, `FischPoly, `ReceiptFree, `PresenceHard, `PresenceAbsence, `PresenceTypical, `ArrowPair, `ForestCover, `PeelCover, `CspGadget, `CspGadgetMajXor, `CspGadgetFilters, `RegularRandom]
+def auditedModules : List Name := [`OrderNecessity, `General, `OrderGoldreich, `OrderGoldreichL, `GoldKey, `Plurality, `SwitchFree, `ArrowPair, `ForestCover, `PeelCover, `CspGadget, `CspGadgetMajXor, `CspGadgetFilters, `OrderDegeneracy, `OrderHamilton, `Deniability, `Perceptron, `HingeSGD, `MinibatchSGD, `Pegasos, `BiasSGD, `ForgerySIS, `OwnerCheck, `ZeroPort, `Headline, `HardHalf, `HardHalfSize, `HardHalfExpansion, `HardHalfScaffold, `Universal, `TreeResLin, `TreeResLinBound, `TreeResLinBarrier, `TreeResLinMain, `TreeResLinScaffold, `NativeCells, `NativeGadget, `NativeGadgetScaffold, `PCBasic, `PCReduce, `PCExpander, `LemmaG, `LemmaGRandom, `LemmaGScaffold, `MajXor, `PCSubst, `MajXorPC, `MajXorRandom, `MajXorScaffold, `Oracle, `NativeHonest, `NetFront, `NativeInterface, `BraunPort, `BraunPort.AffineBlockRestriction, `BraunPort.AffineClauseCompression, `BraunPort.AffineClauseRegistry, `BraunPort.AffineClauseResolution, `BraunPort.AffineClauseWeakening, `BraunPort.AffineDAGRegistry, `BraunPort.AffineFamilyRemovalWithUnits, `BraunPort.AffineForm, `BraunPort.AffineLiteralProduct, `BraunPort.AffineRestrictionIdeal, `BraunPort.AffineSystemLinearAlgebra, `BraunPort.BinaryAffineZeroCover, `BraunPort.BinarySemanticAffineCover, `BraunPort.BitPHPClauseTransfer, `BraunPort.BitPHPInitialBridge, `BraunPort.BooleanReduction, `BraunPort.CompactBitDecoder, `BraunPort.CoordinateRestrictionIdeal, `BraunPort.FiniteAffineCoordinates, `BraunPort.FiniteAffinePolynomial, `BraunPort.FiniteAffineSpan, `BraunPort.FreshENSBlock, `BraunPort.GenericAffineSubspaceConsequence, `BraunPort.GenericCNFSubspaceCriterion, `BraunPort.LowRankENS, `BraunPort.MpTelescoping, `BraunPort.OrdinaryRestrictionDimension, `BraunPort.PolynomialCalculus, `BraunPort.PolynomialCalculusReuse, `BraunPort.PolynomialCalculusSubstitution, `BraunSep, `BraunGlue, `BraunResLin, `BraunDensity, `BraunMain, `BraunMajXor, `BraunLinear, `BraunLinearMain, `BraunLinearRandom, `StrongClique, `MonoSwitch, `MonoClique, `MonoNet, `MonoPoly, `NegPoly, `FischPoly, `PangBridge, `ResXor.Core, `ResXor.Basic, `ResXor.PangV2, `ResXor.PencilRank, `ResXor.PencilScope, `ResXor.Approx, `ResXor.LeadingTerms, `ResXor.DownsetLYM, `ResXor.MLBasis, `ResXor.Annihilator, `ResXor.Simulation, `ResXor.StdLink, `ResXor.Main, `LawReduce, `LawCapped, `LawBands, `LawPreload, `LawGadget, `LawHub, `StatementProof, `Statement, `SwitchRadius, `SwitchRandom, `ReceiptFree, `PresenceHard, `PresenceAbsence, `RegularRandom, `SliceBand, `ForcingSwitch, `LatinHost, `SliceCircuit, `ArrowInvariant, `LinearInvariant, `WalkInvariant, `GadgetCurriculum, `RankClosure, `RankBounds, `UniversalPair, `DegreeDesign, `PinnedSplit, `LessonSwitch, `ACCircuit, `CircuitTransfer, `CircuitRungs, `SpineProof, `Spine, `PresenceTypical, `HostMap, `KUniform]
 
 /-- Fails unless every declaration of the audited modules uses only allowed axioms. -/
 elab "#audit_project" : command => do

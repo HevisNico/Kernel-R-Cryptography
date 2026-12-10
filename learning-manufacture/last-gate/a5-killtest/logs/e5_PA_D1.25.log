@@ -1,0 +1,7 @@
+{'n': 1024, 'D': 1.25, 'trial': 0, 'cdcl': False, 'conf': 58597, 'time': 1.5, 'walk_ok': True, 'walk_steps': 3484}
+{'n': 1024, 'D': 1.25, 'trial': 1, 'cdcl': False, 'conf': 55626, 'time': 1.6, 'walk_ok': True, 'walk_steps': 4957}
+{'n': 1024, 'D': 1.25, 'trial': 2, 'cdcl': False, 'conf': 39875, 'time': 1.1, 'walk_ok': True, 'walk_steps': 3439}
+{'n': 1536, 'D': 1.25, 'trial': 0, 'cdcl': False, 'conf': 894699, 'time': 52.1, 'walk_ok': True, 'walk_steps': 9217}
+{'n': 1536, 'D': 1.25, 'trial': 1, 'cdcl': False, 'conf': 662373, 'time': 37.5, 'walk_ok': True, 'walk_steps': 2474}
+{'n': 1536, 'D': 1.25, 'trial': 2, 'cdcl': False, 'conf': 805179, 'time': 50.5, 'walk_ok': True, 'walk_steps': 1393}
+{'n': 2048, 'D': 1.25, 'trial': 0, 'cdcl': 'timeout', 'conf': None, 'time': 300.1, 'walk_ok': True, 'walk_steps': 3402}

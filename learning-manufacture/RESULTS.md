@@ -317,6 +317,661 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - Lifting to AC⁰ meets a density obstruction: sparse curricula lose degree under restriction, and at codegree ≥ n/3 only divisibility barriers remain (Keevash–Knox–Mycroft), which fall in the GF(q) row.
 - Fischer's inverter and Kardeş's Lemma 5.1 are not formalised, so neither is the Last-Gate Theorem.
 
+## Kill test of the selector-cube targets: 3-forcing predicates fall in the average case, A₅ survives at the sizes tested (checked, `last-gate/a5-killtest/`)
+
+**Claim.** The top-down plan of `last-gate/` needs a curriculum whose lived states are hard to separate from the unlived ones on one slice. The test bed is the *selector cube*. Every port is present except the right-hand-side selectors, with exactly one selector per constraint, so all states have one weight. On the cube a state is lived iff its CSP has a solution, and its lived pasts are the solutions. A slice separator therefore decides planted against random right-hand sides. Two targets were run against generic engines.
+- **3-forcing predicates fall in the average case.** These are the predicates of the affine and Res(⊕) bounds (`Statement.lean`, `PresenceHard.lean`), maj5 included.
+  - A single-input vote followed by WalkSAT inverts planted b: every one tested for PA and PB, and all but one (at n = 1024) for MAJ5. A random b has no preimage. "Accept iff vote + walk finds a preimage" therefore separates planted from random, with one-sided error, at the sizes tested (n ≤ 2048).
+  - The vote is not luck: every 3-forcing 5-ary predicate has an input whose correlation with the output is at least 1/4.
+- **A₅ survives at the sizes tested.** The relations are xyz = b over A₅.
+  - The CDCL conflicts needed to refute a random b grow from 6.6k at n = 12 to 627k at n = 48 (5-regular).
+  - CDCL needs 235k conflicts to solve a planted b at n = 48.
+  - Min-conflicts local search finds none of 47 planted solutions.
+  - At the gadget level, the curriculum is built and checked at the letter. The LP, Sherali–Adams at level 3 and the cover equations over every field never refute, local statistics are at exact chance, and the only kill found (pair collisions) needs m ≳ 0.8·n^{3/2}.
+  - The attacks of the literature on this object (CHVW's rank attack, an AOW-style spectral test) find nothing at m = Θ(n) on linear hosts.
+
+**Prior work.** The A₅ target is not new as an object. What this section adds is the curriculum reading (lived states on the selector cube, the gadget, the invariants of `last-gate/`) and the measurements.
+- **BBKK** (Barak, Brakerski, Komargodski, Kothari, EUROCRYPT 2018; IACR ePrint 2017/312 = ECCC TR17-060). Our A₅ instances are their block-local PRG candidate over a non-abelian simple group, output j = x_i ∗ x_j ∗ x_k, except that our index triples come from a random d-regular (linear) hypergraph rather than uniformly, at m = Θ(n). The abstract claims that the candidate resists Gaussian elimination and SoS whenever m = n^{1.5−ε}. In §7 the SoS part follows from KMOW, since the predicate supports a pairwise-uniform distribution. The Gaussian-elimination part rests on evidence (equations over non-abelian groups are NP-hard), and the authors say they have not studied the candidate's security extensively. Verified: the ePrint abstract, and §1.1 and §7 of the full text of ECCC TR17-060, revision 1. The ePrint PDF was not reachable, so section numbers may differ in its 2019 revision.
+- **CHVW** (Chen, Hhan, Vaikuntanathan, Wee, TCC 2019; IACR ePrint 2019/1085). A subclass of the BBKK candidate is broken "using simple matrix algebra" (a rank attack). Verified: the ePrint abstract only. That it needs an efficient map of G into a matrix group (A_w, w ≥ 5, included) and a specific index pattern, found in a non-negligible fraction of uniformly drawn index layouts, is from search excerpts. The pattern used below is collaborator Z's reconstruction.
+- **AOW** (Allen, O'Donnell, Witmer, FOCS 2015; arXiv 1505.04383; full text read by Z). If P supports no t-wise uniform distribution, random CSP(P) is refuted efficiently from Õ(n^{t/2}) constraints (Theorem 2.4; larger alphabets in Appendix B). R_b supports a pairwise-uniform distribution but no 3-wise uniform one, so refutation needs m ≫ n^{3/2}, consistent with the pair collisions at 0.8·n^{3/2}.
+- **KMOW** (Kothari, Mori, O'Donnell, Witmer, STOC 2017; arXiv 1701.04521, abstract verified) and **BGMT** (Benabbas, Georgiou, Magen, Tulsiani, Theory of Computing 8, 2012, art. 12; abstract verified). SoS, and Sherali–Adams with the canonical SDP, lower bounds for predicates that support a pairwise-uniform distribution. They hold for the Z₃ twin x + y + z = b too, which Gauss solves, so they are not calibrated: they do not separate A₅ from Z₃.
+- **Bhangale–Khot** (arXiv 2009.02815 v2; v1 had an error in its soundness analysis, fixed in v2; statement verified in the v2 introduction). For every finite non-abelian G, on satisfiable 3-LIN over G it is NP-hard to satisfy more than a 1/|[G,G]| + ε fraction of the equations. For a perfect group such as A₅ this is random assignment. The 1/|[G,G]| algorithm goes through the abelianisation, the same obstruction as our cover equations. This is worst-case hardness, not hardness of random sparse instances.
+- **Goldmann–Russell** (Information and Computation 178, 2002). Solving systems of equations over G is NP-complete for every non-abelian G, and in P for abelian G (from search excerpts).
+
+**Measured, 3-forcing predicates.** Scripts: `e1`–`e5`, `step0.py`, census. PA = `0x18fb3ab` is one of the 384 3-forcing predicates of least maximal single-input correlation; the others are PB = `0x18bf1bb` and MAJ5.
+- **The model** (`step0.log`).
+  - Exact cover ⇔ b in the range of f, on all 1,386 states of a k = 5 instance (0 mismatches).
+  - Constructed orders reach every lived state, and 0 of 31,710 random orders reach an unlived one.
+- **Census** (`predstats.log`, `predcorr.log`).
+  - There are 97,536 3-forcing 5-ary predicates: 384 of degree 3 and 97,152 of degree 4.
+  - All are balanced, and none is 1-resilient.
+  - In every one of them, some single-input Walsh coefficient is at least 8/32. PA attains exactly 8/32 on every input.
+  - The degree-1 weight Σ_i Ŵ(i)² is at least 288/1024.
+- **Inversion of planted b** (`summary_e4.txt`, `e5_*.jsonl`).
+  - PA at Δ = 1.1, 1.25, 1.5, 2 and PB at Δ = 2: vote + walk inverted 6 of 6 planted b at each size tested (n = 64–1024), with median walk length 0.25n to 5.3n flips.
+  - The near-threshold runs (PA, n = 1024–2048, Δ = 1.1 and 1.25): 12 of 12 planted b inverted.
+  - MAJ5 at Δ = 1.25: 6 of 6 up to n = 512, and 5 of 6 at n = 1024.
+  - The vote alone gets 71–83% of the bits right.
+- **Refutation of random b.**
+  - CDCL refutes random b quickly away from the threshold: PA at Δ = 2 needs a median of 13.7k conflicts at n = 1024.
+  - Near the threshold it does not. At Δ = 1.25: median 56k conflicts at n = 1024, 805k (50 s) at n = 1536, and a 300 s timeout at n = 2048 (one run). At Δ = 1.1, 2 of 2 runs time out at n = 1536.
+  - The exact-cover LP (the basic LP, `fracCover_iff_basicLP`) refutes every random b for MAJ5: 60 of 60 at n = 16–96, Δ = 2. For PA it refutes none.
+  - The following never refute: the GF(2) cover equations and unit propagation (n ≤ 128), and the GF(3) and GF(5) cover equations (24 of 24 solvable, PA and MAJ5, n = 12–24).
+  - The minimal unsatisfiable core grows like n/3, and the treewidth upper bound like 0.73n.
+- **Binding** (`summary_e1e2e3.txt`).
+  - PA keeps its value under a one-bit flip at 100 of the 160 (input, position) pairs, so the target is never binding curriculum-wide.
+  - At the planted state, the past is unique in 5–35% of instances at Δ = 1.5, in 20–80% at Δ = 2, and in 80–100% at Δ ≥ 3 (n = 16–64, 20 instances per cell).
+- **Local tests do not see the difference** (`e2`).
+  - Every planted and every random state is locally covered.
+  - So are all 3,600 swap neighbours of planted states. 20 of them are lived, all flips of b_j at one constraint.
+
+**Measured, A₅.** These runs are at the CSP level (`control_a5b.py`, `control_a5_reg.py`, `summary_a5_reg.txt`).
+- **Random 3-uniform, m = 1.5n.**
+  - CDCL refutes every random b (20 of 20, n = 40–64). The median conflicts are 23k, 21k, 137k and 26k at n = 40, 48, 56 and 64, with a large spread (737 to 898k at n = 64).
+  - Min-conflicts with 2000n steps solves 0 of 20 planted b.
+- **Random d-regular.**
+  - Median conflicts to refute a random b, d = 4: 9.6k, 314k and 564k (113 s) at n = 12, 24 and 36.
+  - Same measure, d = 5: 6.6k, 27k, 153k and 627k (171 s) at n = 12, 24, 36 and 48.
+  - Solving a planted b grows too: 197k conflicts at d = 4, n = 36, and 235k at d = 5, n = 48.
+  - Min-conflicts solves 0 of 27 planted b.
+- **Structure** (`ppdef.log`, `lincons.log`, `switch.log`, `expansion2.log`, `percolate.log`).
+  - **pp-definitions.** Those behind the NP-completeness of the selector language check by brute force: multiplication by constants, the centre {1}, constants, inverse and the multiplication graph. R_b is pairwise uniform, and A₅ is perfect.
+  - **No linear consequence.** In the one-hot encoding, the only affine relations vanishing on R_b are the three trivial ones, over GF(2), GF(3) and GF(5). In the 6-bit encoding, the affine hull of R_b is all of GF(2)¹⁸.
+  - **The switch lemma, checked.** The whole-curriculum switch lemma below holds exhaustively with S₃ on 6 small hypergraphs: 0 violations among 5,238 to 3,119,040 switches per hypergraph. Without the constraint port c_j, 2-lesson switches appear.
+  - **Switch size on random hypergraphs.** On random d-regular hypergraphs, the least number of variables a switch must change is between 42 and 51 at n = 90 for d = 4 (3 of 4 runs; the fourth gave only the lower bound 34). For d = 5 at n = 60 it is between 34 and 41.
+  - **Guess-and-propagate.** It needs a greedy seed of about 0.10n, 0.045n, 0.026n and 0.018n variables for d = 3, 4, 5 and 6 (n = 150–600). So it costs 60^{Θ(n)} at constant d.
+
+**Measured, A₅ gadget.** The gadget curriculum is now built and checked at the letter (`a5-killtest/gadget/`, exact commands in its README).
+- **The gadget.** It uses the encoding with the constraint port c_j, `LawHub` (cap 1, t = 2) and the input cube D, of weight 1 + 182m.
+  - On D, only the 3,600 lessons Con(j, a) with a₁a₂a₃ = b_j fit in the state. The state therefore holds 60n + 3,600m lessons and 182m + 1 ports.
+  - H is random d-regular, d = 4, 5. It is linear where stated: two constraints share at most one vertex.
+- **Step 0: the model at the letter** (`step0_run1.log`, `step0_run2.log`).
+  - Exact covers (Algorithm X) and solutions (backtracking) are in bijection on all 18 states tested, planted and random. The instances are K4 (14,640 lessons, 729 ports) and n = 6, d = 3 (21,960 lessons, 1,093 ports).
+  - The literal learner that runs a cover first, then every other lesson, ends exactly on s. Its writers are the cover, and every lesson is blocked at the end, including a sample of 2,000 Con lessons outside the compression. There are 0 mismatches on the 8 states of run 2; run 1 was stopped before its totals.
+  - Over 240 random orders, the final state is always the hub plus a disjoint union of the writers (0 violations). An unsolvable b never reaches s.
+  - So lived ⇔ exact cover ⇔ solution, with pasts ↔ solutions, as on paper.
+- **The planted past is unique** (`e1_rigid_d*.jsonl`; Glucose4 with the clause x ≠ x\*).
+  - d = 4: 1/1, 3/3, 3/3, 2/2 and 1/1 at n = 9, 12, 18, 24 and 30. Each proof takes at most 12.4 s.
+  - d = 5: 3/3 at n = 12 and at n = 18.
+  - The 43 random b that CDCL settled (CSP at d = 4 and 5, and gadget) are all unsatisfiable, as E[#solutions] = 60^{n−m} predicts.
+  - At d = 3 (m = n) the past is not unique: planted states at n = 6 have 1 to 4 solutions.
+  - On paper, a switch between two lived cubes changes some x_v, hence Var(v, ·) and the d lessons Con(j, ·) with j ∋ v. So it takes at least 1 + d lessons and d selectors, and this is attained.
+- **Certificate sizes.**
+  - **Definitions.** A presence certificate for Var(v, x\*_v) is a set of constraints whose subsystem forces x_v = x\*_v. An absence certificate forbids another value of x_v, or (without using j) another assignment of constraint j.
+  - **(A) Deletion-minimal certificates** (`e1_rigid.py`, simple H). They give an upper bound on the least certificate. Presence needs most of the constraints at these sizes: 18 of 24 at n = 18, and 22–23 of 32 at n = 24 (d = 4).
+  - **(B) Least peeling cores** (`e4_core.py`, linear H, SAT). They give a rigorous lower bound. By the peeling lemma (paper), a constraint with a free vertex of degree 1 can be dropped. So every certificate contains a core in which each vertex outside the fixed set has degree 0 or ≥ 2. At d = 4, the presence cores average 6.3, 9.6 and ≥ 13.8 at n = 24, 48 and 96. At d = 5 they average 5.4, 7.6 and ≥ 9.4.
+  - **(C) Excess cores** (`e4b_excess.py`, linear H, MILP). These are cores with more constraints than free variables, so this is a counting heuristic, not a proof. They grow linearly: about 0.7n at d = 4 and 0.5n at d = 5 for presence, from n = 24 to 48. At n = 96 (d = 4) and n = 72 (d = 5) the MILP did not close.
+  - **Small Con-absence certificates.** Those of 3 to 5 constraints come from pairs of constraints sharing two vertices, which simple H allows. On linear H the least Con-absence core is at least 4.
+- **Local statistics predict presence at exact chance** (paper; `e2_local.log`).
+  - **Degree 1.** Every cell lies in 119 lessons (59 Var and 60 Con), and c_j and σ_{j,b_j} lie in 3,600 each. So the multiplicities of the ports sum to the same value for the 60 lessons Var(v, ·), and for the 3,600 lessons Con(j, ·).
+  - **Degree 2.** The overlap profile |L ∩ L′| is the same for every candidate. For example, Con(j, a) agrees with the other Con(j, ·) of the state on exactly 3, 2, 1 or 0 positions for 1, 0, 177 or 3,422 of them, whatever a.
+  - **Consequence.** Every statistic of degree 1 or 2 predicts presence at exact chance: 1/60 for Var and 1/3,600 for Con. For the 3-forcing predicates, by contrast, the single-input vote gets 71–83% of the bits.
+  - **Tree-like balls.** On a constraint hyperforest through v, the restriction of b is independent of x_v. So every predictor that sees only a tree-like ball is at chance. Radius-1 balls are mostly tree-like: from 0.68 to 0.97 at d = 4, and from 0.43 to 0.96 at d = 5, for n = 48 to 768.
+- **Natural decoys** (paper).
+  - The state contains 59n absent lessons Var(v, g′) and 3,599m absent lessons Con(j, a). That is about 4,857.7n at d = 4 and 6,057.3n at d = 5, so 59/60 of the state's Var lessons and 3,599/3,600 of its Con lessons.
+  - At the end every port of s is set, so all of them are blocked. Var(v, g′) is blocked by d + 1 writers. Con(j, a) is blocked by Con(j, x\*|_j) and by Var(u, x\*_u) wherever a differs from x\*.
+  - A decoy is ruled out only by an absence certificate, whose cores are measured above.
+- **Engines, planted b against random b.** A random b is unsatisfiable w.h.p. for d ≥ 4. "Measured" refers to `a5-killtest/gadget/logs/`.
+
+| engine | result | status |
+|---|---|---|
+| exact-cover LP (HiGHS) on the compressed gadget, n = 6, 9, 12, 3 instances each | feasible on planted b, and on random b proved unsatisfiable. The point y_Var = 1/60, y_Con = 1/3,600 is always feasible | measured + paper |
+| Sherali–Adams, level 3 | feasible: uniform on R_{b_j} on a constraint's triple, uniform elsewhere. R_b is 2-uniform, so the marginals agree (any simple H) | paper |
+| Sherali–Adams, level Ω(n) | feasible: the support is 2-independent and H expands (Benabbas–Georgiou–Magen–Tulsiani) | recalled |
+| SoS | not tested: no SDP solver was available | — |
+| cover equations over GF(2), GF(3), GF(5) and Q | always solvable, for every b. The marginal map R_b → G³-marginals has rank 178 = 3·60 − 2 over each field: the kernel of its adjoint solves a Pexider equation on G, and A₅ is perfect. On unsatisfiable K4 instances, rank(A) = rank(A∣1) = 716 | measured + paper |
+| unit propagation, peeling of the gadget | 0 lesson literals implied. The least port multiplicity in the state is 119 | measured |
+| GAC / SAC on the CSP | nothing is forced until two variables of a constraint are fixed (latin) | paper |
+| guess-and-propagate (greedy seed, 30 candidates) | seed/n is 0.062 → 0.057 at d = 4 (n = 250 → 2,000) and 0.040 → 0.036 at d = 5. That costs 60^{0.057n} ≈ 2^{0.34n} and 2^{0.21n}; collaborator G measured 2^{0.27n} and 2^{0.15n} | measured |
+| BP, BP-guided decimation | overlap with x\* 0.000–0.031 (chance 0.017), max-marginal 0.0167 (uniform); decimation 0/4 at n = 24, 48, 96 | measured |
+| min-conflicts, 10% random steps, 20,000n steps | d = 4: 5/5, 2/5 and 0/5 at n = 9, 12 and 18, 24, 36. d = 5: 5/5 and 2/5 at n = 9 and 12 | measured |
+| CDCL (CaDiCaL) on the CSP, d = 4, median conflicts of 3 | planted: 520, 6,215, 90,410, 217,053 and 173,901 (1 timeout) at n = 12, 18, 24, 30 and 36. Random: 7,898, 13,662, 137,541 and 129,102 (1 timeout), then 2 timeouts of 3 at n = 36 (240 s). About 2^{0.4n} | measured |
+| CDCL on the CSP, d = 5 | planted 2,720 → 72,193 and random 7,346 → 175,797 from n = 12 to 48. About 2^{0.13–0.19n} | measured |
+| CDCL on the gadget's exact-cover CNF, d = 4, n = 6, 9, 12 | conflicts comparable to the CSP (planted 53–13,599, random 3,931–19,218), but 50–100× slower per conflict | measured |
+| pair collisions (union-find on pair products) | kill only from m ≈ 0.8·n^{3/2}. There every random b is refuted, and 86–90% of the planted x is determined at c = 0.8 (99.9–100% at c ≥ 1.6), with m = c·n^{3/2}. At c = 0.4, 1 random b of 3 is refuted (n ≥ 500). At m = Θ(n) there are 0–6 collisions and no cycle | measured |
+| abelian quotients, characters | none: A₅ is simple and perfect, so no linear equation follows | paper (standard) |
+
+- **Verdict at the gadget level.** At m = Θ(n), d = 4 and 5, no polynomial engine tested inverts or refutes. The only kill found is the expected one: pair collisions at m ≳ 0.8·n^{3/2}, outside the gadget's regime. d = 4 is the best setting measured, and d = 3 loses uniqueness. The collaborator recommends linear H, which removes the collisions behind the small Con-absence certificates.
+
+**Measured, literature attacks** (collaborator Z; `a5-killtest/attacks/`, exact commands and the reruns in its README). The instances are those of the gadget block, at the CSP level.
+- **CHVW's rank attack is built on pair collisions.** As reconstructed (CHVW's text was not read), it uses a *rectangle*: four constraints (u_i, s, w_k), i, k ∈ {1, 2}, with a shared middle variable s. For a planted b the 8 × 8 matrix [ρ(b_{ik})] in the 4-dimensional representation has rank ≤ 4, which is the exact consequence b₁₁b₂₁⁻¹b₂₂b₁₂⁻¹ = 1. Two constraints of a rectangle share two vertices {u_i, s}. So a rectangle is made of pair collisions, it is a special case of the pair-collision attack above, and a linear host has none at any m [paper].
+  - Linear d = 4 and d = 5 hosts, n = 30–240, 3 instances per cell: 0 rectangles. Simple but non-linear d = 4 hosts, n = 60 and 120: 0 rectangles.
+  - Uniform triples with m = c·n^{3/2}: 0 rectangles at c ≤ 0.8 (n = 60, 120). At n = 40 and n = 60, rectangles appear in 1 and 0 of 3 instances at c = 1.6, in 2 and 1 of 3 at c = 3.2, and in all 3 at c = 6.4 (7–17 rectangles).
+  - Wherever a rectangle exists, a planted b has rank 4 on each of them, and a random b is refuted (rank 6 or 8; the 4-cycle check fails).
+  - The constant grows with n. A first-moment count gives about m⁴/(4n⁷) rectangles on uniform triples, so the attack needs m ≈ n^{7/4} [paper, sketch; added at integration]. It fires later than the pair collisions (≈ 0.8·n^{3/2}).
+- **An AOW-style spectral test refutes nothing at m = Θ(n).** It is built from pairs of constraints that share their third vertex.
+  - Linear d = 4, 5 hosts, n = 60–360, one instance each: ‖A‖ = 14–24 against thresholds 5.3–6.7, so 0 refutations.
+  - Linear hosts with m = c·n^{3/2}, c ≤ 0.6 (n = 60), and uniform triples up to c = 10 (n = 40, m = 2,529): 0 refutations. At c = 10 the random ‖A‖ is still about 1.3 times the threshold, and the matrix is nearly dense.
+  - No threshold value is claimed (finite-size effects). AOW's theorem puts it at m ≫ n^{3/2}.
+  - The scalar-character version separates nothing up to c = 0.6 (planted/random ratio ≈ 1.0, n = 60).
+  - **Normalisation caveat.** Z's threshold m·d/n, with an integer, non-orthogonal basis of the representation, is not a proved certificate: with an orthogonal ρ it would reject planted b. Planted b never fell below it in the runs. With an orthogonal ρ and the Cauchy–Schwarz threshold m²/(n_piv·P), planted and random b give the same ‖A‖ at m = Θ(n) (the largest pivot degree, 3–5), so nothing is refuted either (`spectral_orth.log`, added at integration).
+- **Z₃ control.** GF(3) Gauss on linear d = 4 hosts at m = 4n/3, n = 30–480: planted b consistent in 5 of 5, random b refuted in 5 of 5, at every n. The abelian twin falls at m = Θ(n) on the same hosts.
+- **Scope.** Small sizes: n ≤ 480, and n ≤ 60 where rectangles appear, with 1 to 5 instances per cell. The rectangle is a reconstruction of CHVW's pattern, not checked against their text. These are the attacks on this candidate that we know of from the literature, not all attacks, and nothing here is a lower bound.
+
+**Proved on paper.**
+- **The cube.** The encoding has a constraint port c_j: Var(v, g) = {e_{v,j,h} : j ∋ v, h ≠ g}, and Con(j, a) = {c_j, σ_{j,a₁a₂a₃}} ∪ {e_{W(j,r),j,a_r}}. On the cube, lived ⇔ the system x_{W(j,1)}x_{W(j,2)}x_{W(j,3)} = b_j is solvable, and lived pasts ↔ solutions.
+- **No WNU.** The selector language Γ = {R_b} pp-defines the multiplication graph and the constants. So for every finite simple non-abelian group, Pol(Γ) consists of the projections alone. There is no WNU, and the language is NP-complete (also by Goldmann–Russell, cited). Without selectors the CSP is trivial.
+- **Latin.** R_b is latin: any two coordinates fix the third. So it has no proper forcing set and no one-variable switch.
+- **Whole-curriculum switch lemma.**
+  - Two exact covers of one state differ on a nonempty set S of variables. Every constraint that touches S is used by both covers and contains at least two variables of S.
+  - So every switch changes at least s(H) variables. This is linear in n on sparse random hypergraphs, by the standard density argument (recalled, not re-derived).
+- **No linear consequence (one-hot).** A vanishing affine form gives a homomorphism from A₅ to an abelian group. It is trivial because A₅ is perfect.
+- **The basic LP is feasible for every b.** The uniform distribution on each R_b has uniform marginals (latin), so it is a consistent fractional solution.
+
+**Control** (`control_k3.py`). K₃ is x + y + z = c over GF(3), with the same selector design.
+- The GF(3) cover equations separate 30 of 30: they are solvable on every planted b and on no random b.
+- GF(2) and the LP separate none.
+- Gauss is the handle.
+
+**Reading.** 3-forcing predicates are not targets for the top-down plan. Their Res(⊕) hardness is a proof-system statement. On average, the correlation of one input with the output already inverts them, and the flips that keep their value make the gadget non-binding. A₅ is the target that survives. It has no abelian quotient, so the linear handle that kills K₃ does not exist, and nothing tested finds its planted solutions.
+
+**Scope.**
+- **Small sizes.**
+  - A₅ was run at n ≤ 64 (random) and n ≤ 48 (regular), with a few instances per size.
+  - At the gadget level, CDCL on the gadget CNF reaches only n = 12. Uniqueness was checked only up to n = 30 (d = 4) and n = 18 (d = 5), and deletion-minimal certificates only up to n = 30.
+  - The 3-forcing predicates were run at n ≤ 2048.
+- **Survival is empirical.**
+  - No lower bound of any kind (monotone, Res(⊕), PC, SoS) is claimed for A₅ on sparse hypergraphs, at the CSP or at the gadget level. A resolution width bound Ω(n) is only sketched on paper.
+  - SoS was not tested.
+  - The Sherali–Adams bound at level Ω(n) is recalled, not re-derived. The 2-independence of R_b does not fall directly under Chan's theorem, since R_b is not a subgroup of G³.
+- **Gadget level.**
+  - The gadget curriculum is built (`a5-killtest/gadget/`), and step 0 checks it at the letter on K4 and n = 6.
+  - The larger runs use the compressed state (60n + 3,600m lessons) or the CSP. Step 0 and the paper bijection make these the same question on the cube.
+  - The worst case at a fixed H was not studied.
+- **Small exponential constants.** Guess-and-propagate costs 2^{0.27n}–2^{0.34n} at d = 4 and 2^{0.15n}–2^{0.21n} at d = 5. CDCL grows like 2^{0.13–0.19n} at d = 5.
+- **Certificates and uniqueness.**
+  - The rigorous cores (B) grow, but are not yet visibly linear at n ≤ 96, although expansion predicts a linear slope (the expansion step is recalled).
+  - The linear excess cores (C) are a heuristic.
+  - Uniqueness has no first-moment argument at the right scale yet.
+- **Rigidity does not explain the survival.**
+  - The paper facts above use only "latin, |G| ≥ 3". The abelian twin, x + y + z = b over Z₃ or Z₅, has them too, and it is in P by Gaussian elimination (the K₃ control).
+  - It is even more rigid. On random hypergraphs with n = 8–9 (`twin.log`, partial), the least switch over S₃ and A₅ equals the hypergraph bound in every finished case, while over Z₃ it takes all n variables in 6 of 7 cases.
+  - What separates A₅ from Z₃ is non-commutativity, not rigidity.
+- **Logs.**
+  - The e3–e5 instances are seeded by Python's per-process string hash, so reruns draw fresh instances.
+  - The e5 runs and `twin.py` were stopped by hand.
+  - A first A₅ run (n = 8–32) was lost and is not used.
+  - The gadget scripts use fixed seeds. The reruns listed in `last-gate/a5-killtest/gadget/README.md` reproduce their records. Several gadget runs were stopped by hand or by their time budget, and that README says which.
+  - Exact commands are in `last-gate/a5-killtest/README.md`, `last-gate/a5-killtest/gadget/README.md` and `last-gate/a5-killtest/attacks/README.md`.
+
+## The top-down chain in Lean: Berkowitz on the slice, the band recurrence, Lemma T and latin hosts (Lean, `lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`; notes: `last-gate/TOPDOWN.md`)
+
+**Claim.** Four modules formalise the deterministic skeleton of the top-down route of `last-gate/TOPDOWN.md`.
+- **From the slice to the band, at a factor N^b.** Fix positives of size w on N ports. The band function f_b accepts a state that is heavier than w + b or contains a positive; f₀ is the slice function. A circuit of size s, with NOT gates anywhere, that decides the positives on the slice gives a monotone circuit for f_b of size N^b·(2s + O(N³)). Conversely, a monotone circuit for f_b gives one for f₀ with O(N·w) more gates. So for fixed b the general size of the slice separator and the monotone sizes of f₀ and f_b are polynomially related. A monotone bound 2^β for f_b with β − b·log₂N = ω(log N) is a superpolynomial general bound for the slice separator.
+- **Lemma T.** If an assignment and its flip at one variable both satisfy every constraint through that variable, the two give a switch of the gadget curriculum of `CspGadget.lean`, which is then not binding. Every 3-forcing predicate has such flips. For the 5-ary CSPs of `Statement.lean`, the gadget is therefore not binding as soon as one variable is a sunflower centre (for instance, a variable read by a single constraint), for every right-hand side.
+- **Latin hosts.** In a latin constraint, each position is a bijective function of the others; xyz = b over a group is the type case. Such a constraint has no one-coordinate flip and no proper forcing set, and a latin Boolean predicate is never 3-forcing. A partial assignment missing one position always extends to a solution. When the scopes peel, the number of solutions is the same for every right-hand side, so the planted right-hand side is uniform. All of this also holds for x + y + z = b over ℤ₃ (`latin_Z3`).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,424 declarations, standard axioms only).
+- `lean/SliceBand.lean`. These are statements about sets x ⊆ [N], with band pos w b x :⇔ w + b + 1 ≤ |x| ∨ x contains a positive.
+  - `band_succ` (the band recurrence): if every positive has size w and w + e + 1 ≤ N, then f_{e+1}(x) holds iff at least N − (w + e) ports q satisfy f_e(x ∖ {q}).
+  - `band_zero_iff`: f₀ = f_b ∨ [w + 1 ≤ |x|].
+  - `band_zero_slice`: on |x| = w, f₀(x) holds iff x is a positive.
+  - `band_mono`: every f_b is monotone.
+- `lean/SliceCircuit.lean`. Circuits are the straight-line programs of `MonoSwitch.lean` (monotone) and `NegPoly.lean` (NOT gates anywhere), and every gate is counted, inputs and constants included.
+  - `not_eq_thrOut`: on the slice weight x = w, ¬x_q = T_w(x ∖ q).
+  - `dual_rail`: every program with NOT gates anywhere gets a positive and a negative copy of each entry, exact on the slice, at most 2 gates per gate.
+  - `berkowitz_slice` (Lemma B): a circuit of size s agrees on the slice w with a monotone circuit of size ≤ 2s + N(3 + 2N(w + 1)).
+  - `sep_to_band_zero`: a monotone circuit of size s that agrees with the positives on the slice gives one for f₀ on all inputs, of size s + N + 4 + 2N(w + 2).
+  - `band_succ_circuit` (the recurrence in circuit form, through `bandFn_succ`): size s for f_e gives size N·s + 2 + 2N(N + 1) for f_{e+1}.
+  - `band_circuit`: size s for f₀ gives size N^b·(s + b(2 + 2N(N + 1))) for f_b, whenever w + b ≤ N.
+  - `band_zero_circuit`: size s for f_b gives size s + N + 3 + 2N(w + 2) for f₀.
+  - `slice_to_band`: the composition. A circuit of size s deciding the positives on the slice gives a monotone circuit for f_b of size N^b·(2s + N(3 + 2N(w + 1)) + N + 4 + 2N(w + 2) + b(2 + 2N(N + 1))).
+- `lean/ForcingSwitch.lean` (Lemma T, on `CspGadget.gadgetCurr`, with binding as in `SwitchFree.lean`).
+  - `gadget_switch`: suppose some constraint reads v, and both z and z with v flipped satisfy every constraint through v. Then the two stars (Var(v, ·) followed by Con(j, ·) for the constraints j through v) form a switch.
+  - `gadget_not_binding`: under the same hypotheses, the gadget curriculum is not binding (`binding_iff_switchFree`).
+  - `threeForcing_flip`: a 3-forcing predicate (`Statement.ThreeForcing`) on k ≥ 4 inputs has, for every position i, output b and value c, an input with x_i = c and output b whose output survives flipping position i.
+  - `forcing_not_binding`: take the CSP P(x_{W j 0}, …, x_{W j 4}) = y_j with P 3-forcing. A variable v that some constraint reads, and whose constraints pairwise share only v (`Sunflower W v`), makes the gadget non-binding for every y. A variable read by a single constraint qualifies (`sunflower_of_unique`).
+- `lean/LatinHost.lean` (L1, L3, L4 of `TOPDOWN.md` §5).
+  - `latin_mulList`, `latin_mul3`, `latin_add3`: x₀x₁⋯x_{k−1}, xyz and x + y + z are latin over any group. `latin_A5` (xyz over A₅) and `latin_Z3` (x + y + z over ℤ₃) are instances.
+  - `eq_of_flip`: a latin constraint has no one-coordinate flip. This is the opposite of `threeForcing_flip`.
+  - `exists_extend` (L1): every partial assignment missing a position extends to a solution of P x = b, for every b. `latin_of_extend`: the converse, over a finite alphabet.
+  - `not_forcing`: no proper set of positions forces a value. `not_threeForcing`: a latin Boolean predicate on k ≥ 4 inputs is not 3-forcing.
+  - `card_sol_tree` (L3): a latin hypertree whose c scopes peel has |A|^{1+(k−2)c} solutions for every right-hand side. The variable count 1 + (k − 1)c is the hypothesis `hV`, and k ≥ 2.
+  - `card_sol_uniform` (L4): with the scopes fixed and peeling, every right-hand side has the same number of solutions. Both rest on `card_sol_peel`: |Sol|·|A|^c = |A|^{|V|}.
+
+**Reading.** Three consequences for the top-down route.
+- The band is not an easier target than the slice. Up to N^b, a band bound is a general bound, so the whole difficulty is to beat that factor: β > b·log₂N + ω(log N) (`TOPDOWN.md` §2). Every known monotone bound is far below it (§3).
+- Lemma T says what a host must avoid. Every 3-forcing predicate has one-variable flips, and these predicates are the ones behind the affine and Res(⊕) bounds. The kill test above agrees in the average case.
+- `LatinHost.lean` shows that latin predicates avoid the flips, and also why that is not enough. Every statement in it holds for the abelian twin over ℤ₃, which Gaussian elimination solves. Latinity, flips and peeling counts therefore cannot separate A₅ from ℤ₃ (obstruction M and requirement (E8) in `TOPDOWN.md`).
+
+**Scope.**
+- **No lower bound is proved.** Lean has the transfers and the Boolean identities. A monotone bound for any band width is open.
+- **Sizes.** Lean builds each threshold with `thr_seq`, at O(N²) gates. So the recurrence costs N·s + O(N²) rather than N·s + O(N log N), and the band chain costs N^b rather than the paper's Σ_{i≤b} C(N,i). Two remarks are on paper only: one polynomial-size curriculum suffices because Reach_K ∈ NP, and any slice may serve as the anchor.
+- **Lemma T** is stated for the gadget of `CspGadget.lean`, and, in `forcing_not_binding`, for 5-ary wirings with a sunflower centre. That a random wiring has one is not formalised (measured flips: the kill test above). It gives non-binding only, and says nothing about hardness.
+- **Latin hosts.** L3 and L4 count solutions; they do not bound any algorithm. The relative peeling L2 and Theorem C (the characterisation of hosts without handles) are on paper.
+
+## Invariants of the learner: least and greatest invariants, closed tests, additive relaxations (Lean, `lean/ArrowInvariant.lean`)
+
+**Claim.** For the natural learner of `ArrowPair.lean`, an *invariant* is a set of states that contains ∅, excludes the full state and is closed under lived steps w ↦ w ⊔ L (L a lesson disjoint from w). It is the object the last gate pays for (`last-gate/README.md`, Last-Gate Theorem).
+- **Least and greatest.** Every invariant contains the packing unions A_C and avoids B_C, their complements. A_C is itself an invariant, and so is the complement of B_C, exactly when the curriculum has no exact cover. So an invariant exists iff there is no exact cover, and every invariant separates the arrow pair.
+- **Closed tests.** I ↦ Iᶜ exchanges invariants and refuting closed tests (sets F ∋ full state with F(w ⊔ L) ⇒ F(w)). Every closed test contains B_C.
+- **Relaxations give invariants.** An additive cover relaxation R (R(∅), and R(U ∖ L) ⇒ R(U) for every lesson L ⊆ U) gives the closed test w ↦ R([N] ∖ w), hence an invariant when ¬R([N]). Exact cover is one, with test B_C. The cover equations over any field are another, so unsolvable cover equations, or a linear certificate, give an invariant.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,463 declarations, standard axioms only).
+- `arrowA_subset`, `invariant_disjoint_arrowB`, `subset_compl_arrowB`, `invariant_separates`: least invariant, disjointness from B_C, greatest invariant, separation.
+- `invariant_arrowA_iff`, `invariant_compl_arrowB_iff`, `exists_invariant_iff`: each holds iff there is no exact cover.
+- `invariant_iff_closedTest_compl`, `closedTest_iff_invariant_compl`, `closedTest_sound`: the bijection with refuting closed tests, and soundness.
+- `closedTest_testOf`, `invariant_of_additive`, `additive_arrowA`, `testOf_arrowA`, `additive_coverEq`, `coverEq_univ_iff`, `invariant_of_no_coverEq`, `invariant_of_linear`: additive relaxations, exact cover and the field cover equations.
+
+**Reading.** For circuit sizes, Sep(A_C, B_C) ≤ Inv(C) ≤ size(A_C) (paper, immediate from the above). A lower bound on every invariant is therefore at least as strong as one on A_C, which is in NP once C is given: the reformulation does not lower the bar. What invariants add is closure under lived steps on every layer of states, a property that a proof system can use only when it is provable (`last-gate/README.md` §8bis).
+
+**Scope.** The circuit-size ladder is not formalised (no circuit model in `ArrowPair`). The exact-cover LP is not instantiated; it fits `invariant_of_additive` directly. Twins calibrate the relaxations: the GF(3) cover equations refute the Z₃ twin, while for A₅ they are solvable over every field (kill test above), so they give no invariant there.
+
+## Linear invariants: subspace invariants are exactly unsolvable cover equations, and the fibre lemma for rank-r invariants (Lean, `lean/LinearInvariant.lean`)
+
+**Claim.** This is the first rung of a ladder of restricted invariant classes. Each rung is calibrated: it must contain Gaussian elimination for the Z₃ twin and fail for A₅.
+- **Subspace invariants.** Take a linear map u from port vectors to a K-module and a subspace V. Then {w : u(1_w) ∈ V} is an invariant iff u(1_L) ∈ V for every lesson and u(1_[N]) ∉ V.
+- **Cover equations.** Such an invariant exists, for some u and V, iff the cover equations of all ports are unsolvable over K. One functional suffices (rank 1). This is the Fredholm alternative, i.e. folklore: Gaussian elimination, degree-1 Nullstellensatz. It is stated here as the calibrated base case, not as a new result.
+- **Fibre lemma.** An invariant that is a union of fibres of any map f excludes f([N]) from f(A_C). In particular an invariant that depends on w only through u(1_w), for u of rank r and an arbitrary set S of values, cannot exist when u(1_[N]) ∈ u(A_C). This is the reduction behind the rank-r rung (S2).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,495 declarations, standard axioms only).
+- `invariant_subInv_iff`, `invariant_linInv_iff`: characterisation of subspace and rank-1 invariants.
+- `ind_eq_sum_of_cover`: solvable cover equations of U write 1_U as a combination of lesson vectors, over any semiring.
+- `subInv_subset_compl_testOf`: every subspace invariant lies inside the invariant of the cover equations. `not_invariant_subInv_of_coverEq`: solvable cover equations rule out every subspace invariant.
+- `exists_invariant_linInv_iff`, `exists_invariant_subInv_iff`, `coverEq_univ_iff_forall_not_invariant_subInv`: the equivalence with the cover equations (rank-1 form, and for every module M in the universe `max u v`).
+- `image_univ_notMem_of_saturated`, `not_invariant_preimage`, `not_invariant_of_mem_image`: the fibre lemma and its rank-r form.
+
+**Reading.**
+- For A₅ the cover equations are solvable over every field (kill test above), so no subspace invariant exists. For Z₃ one exists over GF(3).
+- The rank-r rung asks for more: for every u of rank r ≤ εn, some lived state a with u(1_{[N]∖a}) = 0. That is open, and it is the next target. (Update: the next entry settles the walk form of this rung on paper. The single-lived-state form stated here fails for large p and is open for small p.)
+- Without the disjointness guard (L ∩ w = ∅), the closure of the states under adding lessons is their linear span. So everything a richer class can add beyond this rung comes from the guard.
+
+**Scope.** Only the subspace case and the reduction are proved. No lower bound for rank r ≥ 2 with arbitrary S is claimed.
+
+## Rank-r linear invariants: Θ(n) linear forms are needed for A₅ over F₂, one suffices for Z₃ (paper, refereed; `last-gate/LINEAR-INVARIANTS.md`)
+
+**Claim.** This is rung S2 of the ladder of the previous entry.
+- **The objects.** C_b is the instance curriculum: the group gadget of `last-gate/TOPDOWN.md` §4, restricted to one right-hand side b. Its invariants considered here depend on the state w only through r linear forms of its indicator: I = {w : u(1_w) ∈ S}, with u : F_p^N → F_p^r linear and S arbitrary.
+- **The parameters.** The host H is 3-uniform of maximum degree Δ, and b is unsatisfiable. s is the largest t such that every set of t constraints is satisfiable. r_min(p) is the least r for which such an invariant exists.
+- **Walk characterisation.** For a given u, some S works iff u(1_[N]) cannot be reached from 0 by steps ζ → ζ + u(1_L). A step is allowed when some state w with u(1_w) = ζ avoids L. The witness need not be lived, because closure is required at every state of an invariant.
+- **Over F₂.** If Hom(G, F₂) = 0, then ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1). Equivalently, every invariant has Fourier dimension > s/Δ. For A₅ at bounded Δ, on hosts where every set of εn constraints is satisfiable, r_min(2) = Θ(n).
+- **Over F_p.** Let Hom(G, F_p) = 0 (for A₅, every p) and D = Δ(|G| − 1). Then no such invariant exists when r·(max(D, 5) + k_ALM(p, r)) ≤ s (modulo Alon–Linial–Meshulam; k_ALM(p, r) ≥ p − 1), or when r·(max(D, 5) + ⌈p² r ln p⌉) ≤ s (self-contained).
+- **Calibration.** For Z₃ over F₃, one linear form (Gauss) is an invariant for every unsatisfiable b, so r_min(3) = 1. The same holds for S₃ over F₂ and A₄ over F₃ whenever the abelianised system mod p is unsolvable.
+- **Limits.**
+  - At r = 1, once p > (2 + 3|G|)(s + 1), some linear form λ has λ(1_a) ≠ λ(1_[N]) for every lived state a, so the fibre lemma's route is closed. The walk still reaches λ(1_[N]).
+  - Every lower bound fails once r·log₂ p > 2N, because a random u is injective on states.
+
+**Proved on paper** (author V; refereed by a second collaborator, R, who checked every step and whose corrections are included; Theorem 1 over F₂, both bounds, and the self-contained F_p version are in Lean, with their A₅ corollaries, next four entries; the ALM version, the rank formula of the marginals and Propositions 3 and 6(a), 6(b) are not).
+- **Walk.** The walk characterisation, and exact traces: blocks(T) is a disjoint union of lesson traces iff T is satisfiable.
+- **Closure.** Over F₂, a greedy closure adds a lesson whenever removing it drops the rank outside the closure. Over F_p there are two closures: one by Edmonds/Nash-Williams base packing, with k disjoint bases, followed by ALM; and one by sparse dual forms, followed by a Fourier count of subset sums. The constraints met by the closure number at most s, so they are satisfiable.
+- **Local integrality.** For any set T of constraints and any x satisfying T, the F_p cover equations have a solution that equals the packing of x on every lesson meeting the blocks of T. It rests on the rank 3|G| − 2 − dim Hom(G, F_p) of the marginal map F_p^{R_b} → (F_p^G)³ (Pexider argument). This is the only use of Hom(G, F_p) = 0.
+- **Phase condition and walk.** First a lived path to that packing. Then lessons avoiding the closure, each step from a teleported state of the current fibre, which in general is not lived.
+- **Upper bound.** A junta on the blocks of an unsatisfiable core of s + 1 constraints.
+- **Limits.** The limits above.
+
+**Reading.**
+- **S2 is local s-consistency plus S1.** Against C_b, functions of r ≤ s/Δ linear forms are no stronger than s-local consistency combined with F_p Gaussian elimination. The class separates the pairs (G, p) by Hom(G, F_p), so Z₃ over F₂ is as hard as A₅.
+- **Where the proof breaks.** For Z₃/F₃, S₃/F₂ and A₄/F₃ it breaks exactly at the integrality step, where a rank-1 abelian functional exists.
+- **The guard.** The disjointness guard is paid for twice. The closure makes every step outside it realisable. On the closure, the walk follows an honest packing, which needs local satisfiability, the only place where s enters. Without the guard, S2 collapses to S1.
+- **What this is.** A calibrated lower bound for a class of instance invariants that is not a proof system.
+
+**Scope.**
+- **Lean.** Both bounds over F₂, ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1), and the self-contained F_p version r·(max(D, 5) + ⌈p² r ln p⌉) ≤ s ⇒ no invariant, are fully in Lean, with the A₅ corollaries (next four entries). Not in Lean: the ALM version, the rank formula of the marginals, the calibration of Proposition 3 and the limits of Proposition 6(a), 6(b).
+- **ALM.** The F_p version (i) rests on Alon–Linial–Meshulam, recalled from the abstract only, with the constant not re-read. Version (ii) is self-contained but weaker: rank Ω(√s) instead of Ω(s/log s).
+- **Tiny-host checks only.** All hosts have ≤ 52 constraints, and A₅ was run only on the Fano host (s = 3). The checks cover the marginal ranks (36 cases), exact walk searches, the proof run as an algorithm (217 runs at p = 2, 196 + 21 at odd p) with the controls, and adversarial searches over several million labellings. They detect reasoning errors; they do not replace the proof.
+- **The class is weak.** It is local consistency plus S1. The bound counts linear measurements, not circuit size. Closure is used only through the walk, and the class is learnable, so no barrier applies (`last-gate/TOPDOWN.md` §5ter). Only the satisfiability width s enters, not expansion. A literature check found no prior statement of this result.
+
+## Walk invariants: the walk characterisation of pullback invariants, and rich fibres over ZMod p (Lean, `lean/WalkInvariant.lean`)
+
+**Claim.** This formalises the generic parts of the previous entry. Read a state w through any feature map f, and ask for an invariant of the form {w : f(w) ∈ S}.
+- **Walk closure.** Reach(f) is the least set of features that contains f(∅) and, with f(w), contains f(w ∪ L) for every lesson L disjoint from w. The step may start from any state of the current fibre, lived or not (teleportation).
+- **Characterisation.** Some S makes {w : f(w) ∈ S} an invariant iff f([N]) ∉ Reach(f), and then S = Reach(f) gives the least one. The same holds for invariants that are unions of fibres of f. The packing unions map into Reach(f), so the fibre lemma of the entry before last is the case of walks that never teleport.
+- **Rich fibres.** For additive features, Reach(f) lies in the additive monoid generated by the lesson features, and equals it when every step is realisable in its fibre. Over ZMod n that monoid is the span. So, over ZMod p with realisable steps, a pullback invariant exists iff u(1_[N]) lies outside the span of the u(1_L), and solvable cover equations rule out every one, whatever S.
+- **Frozen part.** The same conclusion holds for walks that start at a packing union a and only step from states containing a fixed set Z ⊆ a, given realisable frozen steps and cover equations of [N] ∖ a by lessons inside [N] ∖ a. This hypothesis is stronger than what the rank-r proof supplies, and false in general for C_b; the next entry proves the variant with the weaker phase condition.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,566 declarations, standard axioms only).
+- `Reach`, `reach_subset_of_invariant`, `invariant_preimage_reach_iff`, `exists_invariant_preimage_iff`, `exists_invariant_saturated_iff`: the walk characterisation.
+- `arrowA_subset_preimage_reach`, `image_arrowA_subset_reach`: packing unions and the fibre lemma.
+- `reach_subset_closure`, `add_closure_mem_reach`, `reach_eq_closure`, `reach_feat_eq_closure`, `not_invariant_preimage_of_coverEq`: additive and linear features, with realisable steps.
+- `span_zmod_eq_closure`, `reach_eq_span_zmod`, `exists_invariant_preimage_iff_zmod`, `exists_invariant_preimage_iff_subInv_zmod`, `univ_mem_reach_zmod`, `not_invariant_preimage_zmod`: the ZMod n and ZMod p forms.
+- `ReachFrozen`, `reachFrozen_subset_reach`, `reachFrozen_eq_add_closure`, `univ_mem_reach_frozen_zmod`, `not_invariant_preimage_frozen_zmod`: the frozen part.
+
+**Reading.** With rich fibres, a rank-r linear invariant is exactly a subspace invariant: the only obstruction left is the linear one of `LinearInvariant.lean`. The rank-r lower bound therefore lives in finding, for every u of rank r ≤ s/Δ, a frozen set whose steps are realisable (next entry).
+
+**Scope.** Generic only. The instance curriculum C_b, the closure, realisability and local integrality of the previous entry are not formalised, so no lower bound for C_b is proved in Lean. Over GF(p^k) with k > 1 the additive monoid is only the F_p-span, and the general-field statement takes the needed inclusion as a hypothesis.
+
+## The instance curriculum in Lean: C_b, exact traces, local integrality, and the rank-r theorem reduced to closure and realisability (Lean, `lean/GadgetCurriculum.lean`)
+
+**Claim.** This formalises the parts of the rank-r proof (entry before last) that are specific to the instance curriculum C_b.
+- **C_b.** Ports c_j, σ_j and cells (j, r, h), indexed by the position r in the scope (equivalent to indexing by the variable when scopes are injective); lessons Var(v, g) and Con(j, a) for a₁a₂a₃ = b_j.
+- **Exact traces and Corollary 1.** A set T of constraints is satisfiable iff blocks(T) is covered by pairwise disjoint lesson traces; a solution of T gives a packing whose union a_T is a lived state containing blocks(T). The exact covers of all ports correspond to the solutions of b, so C_b has an invariant iff b is unsatisfiable.
+- **Marginals and local integrality.** Hom(G, K) = 0 (`NoHom`) iff every family of three single-position marginals with equal totals is realised by a weighting of R_β; it holds for perfect G and for |G| coprime to p. Under it, for any T and any x satisfying T, the K-cover equations have a solution that is the packing of x on every lesson meeting blocks(T).
+- **Phase condition and final walk.** Hence the cover equations of [N] ∖ a_T have a solution supported on lessons disjoint from Z ⊆ blocks(T) (`PhaseEq`), which is what the final walk needs. On C_b: if Hom(G, F_p) = 0, every set of at most s constraints is satisfiable, the frozen set Z touches at most s constraints and satisfies the realisability property (R), then no pullback {w : u(1_w) ∈ S} is an invariant, whatever S.
+- **A false strengthening.** The cover equations of [N] ∖ a_T by lessons *inside* [N] ∖ a_T, the hypothesis of the frozen theorem of the previous entry, fail in general: a constraint outside T whose variables all lie in vars(T) and which x violates has no admissible lesson through c_j. An explicit instance exists for every nontrivial G.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,832 declarations, standard axioms only).
+- `Port`, `Label`, `ports`, `curriculum`, `Sat`, `SatisfiableOn`, `Satisfiable`, `blocks`, `packUnion`, `card_block`: the objects.
+- `satisfiableOn_iff_traceCover`, `exactCover_packList`, `packUnion_mem_arrowA`, `blocks_subset_packUnion`, `disjoint_blocks_iff`: exact traces.
+- `satisfiable_iff_exists_exactCover`, `exists_invariant_iff_not_satisfiable`, `exactCover_iff_packLabels`, `packLabels_image_injective`: Corollary 1 and the bijection.
+- `NoHom`, `exists_marginal_iff`, `noHom_of_perfect`, `noHom_of_coprime`: the surjectivity criterion for marginals.
+- `local_integrality`, `coverEq_univ`, `not_invariant_subInv`: local integrality, and rung S1 for C_b.
+- `PhaseEq`, `phaseEq_of_coverEq`, `phaseEq_packUnion`, `not_invariant_preimage_frozen_phase_zmod`, `not_invariant_preimage_of_realisableFrozen`: the phase condition and the final walk.
+- `SumsCover`, `realisableFrozen_of_sumsCover`, `not_invariant_preimage_of_sumsCover`, `not_invariant_preimage_of_width`: from (R) to the conclusion.
+- `not_coverEq_compl_packUnion`, `exists_not_coverEq_compl_packUnion`: the false strengthening.
+
+**Reading.** In Lean, the rank-r lower bound now reduces to one combinatorial statement: for every u of rank r ≤ s/Δ (over F₂; under the ALM or counting bound over F_p), the closure Z touches at most s constraints and satisfies (R). That is Steps 1 and 2 of the paper proof. Over F₂ they are now in Lean (next entry); over F_p they remain on paper.
+
+**Scope.** Not in Lean: the closure and realisability (Steps 1–2), the rank formula of the marginal map and the description of its image, the upper bound, and the perfection of A₅ (`noHom_of_perfect` takes [G, G] = G as a hypothesis). The paper's phase condition (Φ) is consistent with `PhaseEq`; only the Lean hypothesis of the previous entry's frozen theorem was too strong.
+
+## Rank-r linear invariants over F₂ in Lean: ⌊s/Δ⌋ + 1 ≤ r_min(2), with the A₅ corollary (Lean, `lean/RankClosure.lean`)
+
+**Claim.** The lower bound of Theorem 1 of the rank-r entry is proved in Lean. Let G have no nontrivial homomorphism to F₂ (for example A₅), let every variable lie in at most Δ constraints, and let every set of at most s constraints be satisfiable. Then no invariant of the instance curriculum C_b has the form {w : u(1_w) ∈ S} with u an F₂-linear map of rank r and Δ·r ≤ s, whatever S. Equivalently, such an invariant needs r ≥ ⌊s/Δ⌋ + 1. On random sparse hosts s = Θ(n), so r = Θ(n) at bounded Δ.
+- **Greedy closure (Step 1a).** Add a lesson disjoint from the frozen set whenever removing it lowers the rank of the remaining port features. Each round lowers that rank by at least 1, so there are at most rank(u) rounds, and the frozen set touches at most Δ·rank(u) constraints. The closure terminates, and the bounds hold for every run.
+- **Realisability (Step 2a).** When the closure stops, removing any lesson disjoint from the frozen set keeps the span of the remaining features. Over F₂ a span is the set of subset sums, so the realisability property (R) holds, and the previous entry concludes.
+- **A₅.** A₅ is perfect (from Mathlib's commutator of the alternating group), so it has no nontrivial homomorphism to any abelian group.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 9,890 declarations, standard axioms only).
+- `rho`, `GreedyStep`, `GreedyStopped`, `GreedyRun`, `rho_lt_of_greedyStep`, `GreedyRun.add_rho_le`, `GreedyRun.le_of_rho_le`, `GreedyRun.card_image_le`, `exists_greedyRun_stopped`: the closure, over any ZMod p.
+- `varDegree`, `card_touched_ports_le`, `card_touched_le_of_mem_curriculum`: a lesson touches at most Δ constraints.
+- `spanFeat_eq_of_stopped`, `mem_spanFeat_two_iff`, `sumsCover_of_stopped`, `exists_sumsCover`: realisability over F₂.
+- `not_invariant_preimage_of_rank`, `not_invariant_preimage_of_mul_le`, `lt_mul_rho_of_invariant`, `div_add_one_le_of_invariant`: Theorem 1, lower bound.
+- `spanFeat_univ_eq_range`, `rho_univ_eq_finrank`, `rho_univ_le_of_fin`: the rank of u.
+- `noHom_alternatingGroup_five`, `not_invariant_preimage_alternatingGroup_five`, `div_add_one_le_of_invariant_alternatingGroup_five`: the A₅ corollary.
+
+**Reading.** This is the first rung beyond S1 whose lower bound is fully machine-checked. It is a calibrated statement: for Z₃ over F₃ one form suffices (Gauss), and the proof uses Hom(G, F₂) = 0 exactly once, in local integrality. It remains a weak class (local consistency plus S1, rank-r entry); the bound counts linear measurements, not circuit size.
+
+**Scope.** Over F₂ only (the next entry adds the upper bound and the F_p version). Over F_p with p odd, subset sums are not the span, so a stopped greedy closure does not give (R). The rank formula of the marginals is not in Lean. The satisfiability width s is a hypothesis: that s = Θ(n) on random hosts is the recalled expansion fact, not formalised.
+
+## Rank-r linear invariants in Lean: the upper bound, and the F_p version (Lean, `lean/RankBounds.lean`)
+
+**Claim.** The rest of rung S2 that does not need Alon–Linial–Meshulam is proved in Lean.
+- **Upper bound (junta).** For any unsatisfiable set T of constraints, the states whose trace on blocks(T) is a disjoint union of lesson traces form an invariant of C_b that depends only on the (2 + 3|G|)|T| ports of blocks(T), over every semiring with 0 ≠ 1. With an unsatisfiable core of s + 1 constraints: r_min ≤ (2 + 3|G|)(s + 1).
+- **Theorem 1, both bounds.** If Hom(G, F₂) = 0: ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ (2 + 3|G|)(s + 1). For A₅: ⌊s/Δ⌋ + 1 ≤ r_min(2) ≤ 182(s + 1), with no hypothesis on the group.
+- **Theorem 2, version (ii), for every prime p.** If Hom(G, F_p) = 0, scopes are injective and r·(max(Δ(|G| − 1), 5) + ⌈p² r ln p⌉) ≤ s, no invariant has the form {w : u(1_w) ∈ S} with u : F_p^N → F_p^r linear. Hence min(⌊s/(2D′ + 2)⌋, ⌊√(s/(2p² ln p))⌋) + 1 ≤ r_min(p) ≤ (2 + 3|G|)(s + 1), with D′ = max(Δ(|G| − 1), 5); for A₅, D′ = max(59Δ, 5).
+- **The counting lemma.** If every nonzero linear form on an F_p-space of dimension d is nonzero on at least m ≥ p²d ln p / 2 of the vectors v_i, every vector is a subset sum of the v_i (character sums over the finite group, |1 + ω^a| ≤ 2cos(π/p) ≤ 2(1 − 2/p²)).
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,004 declarations, standard axioms only).
+- `junta`, `invariant_junta`, `card_blocks`, `exists_invariant_preimage_of_not_satisfiableOn`, `exists_core`: the upper bound.
+- `HasRankInvariant`, `rMin`, `rMin_two_bounds`, `rMin_two_bounds_alternatingGroup_five`: Theorem 1.
+- `formSupport`, `FourierStep`, `FourierRun`, `FourierStopped`, `rho_lt_of_fourierStep`, `FourierRun.add_rho_le`, `FourierRun.card_le`, `exists_fourierRun_stopped`: the Fourier closure.
+- `counting_lemma`, `exists_subset_sum_eq_of_dual`, `sumsCover_of_fourierStopped`, `card_ports_le`: realisability over F_p.
+- `not_invariant_preimage_of_fourier`, `not_invariant_preimage_fourier`, `rMin_fourier_bounds`, `min_add_one_le_of_invariant_fourier`, `not_invariant_preimage_fourier_alternatingGroup_five`, `rMin_fourier_bounds_alternatingGroup_five`: Theorem 2 (ii).
+
+**Reading.** Rung S2 is now machine-checked except for the ALM version, which gives the stronger rank Ω(s/log s) instead of Ω(√s) over F_p. No step of the paper proof turned out false; the counting constant changed (p²d ln p / 2 instead of (2/π²)p²d ln p) without weakening the theorem, and the asymptotic corollary added at write-up is verified as stated.
+
+**Scope.** The satisfiability width s and the degree bound Δ are hypotheses; s = Θ(n) on random hosts is recalled, not formalised. r_min is an infimum in Lean, so it reads 0 when no invariant exists; every bound on it is stated with an unsatisfiable set, which gives an invariant. Not in Lean: version (i) (Edmonds–Nash-Williams, ALM), the rank formula of the marginals, Propositions 3 and 6(a), 6(b).
+
+## Degree-d zero-set invariants: no invariant of degree o(n) when q ∤ |G| (classical), A₅ over F₂, F₃, F₅ open (paper, refereed; `last-gate/DEGREE-INVARIANTS.md`)
+
+**Claim.** This is rung S3 of the ladder. The invariants of the instance curriculum C_b (rank-r entry above) considered here are common zero sets {w : P₁(1_w) = ⋯ = P_k(1_w) = 0} of polynomials of degree ≤ d over F_q.
+- **Designs.** A design of degree d is an F_q-valued weighting of the lived states that every set of at most d ports sees with total weight 1. It exists iff no single polynomial of degree ≤ d vanishes on the lived states and not on [N] (a separator), and then there is no degree-d zero-set invariant.
+- **Inside Nullstellensatz.** A separator of degree d gives a Nullstellensatz refutation of degree d of exact cover in the lesson encoding. With the one-hot encoding the relation is one-directional: an NS pseudo-expectation of degree 3d + 3 gives a design of degree d, not conversely.
+- **Theorem A (q ∤ |G|).** Let G be any finite group and q a prime with q ∤ |G|. If every set I of at most s_exp constraints has at least c|I| variables that lie in exactly one constraint of I, then C_b has a design of degree ⌊c·s_exp/(2(c + 3))⌋ over F_q. On random hosts this is about εn/8: there is no zero-set invariant, and no separator, of degree o(n).
+- **Upper bounds.** A monomial separator of degree ≤ 4(s_sat + 1) exists over every field, with s_sat the satisfiability width; it is not an invariant in general. The junta of the rank-r entry is a zero-set invariant of degree ≤ (2 + 3|G|)(s_sat + 1) (immediate, noted at write-up).
+- **Calibration.** For Z₃ over F₃ a degree-1 invariant exists (Gauss), and the proof of Theorem A breaks exactly there: |Sat| = 3^e ≡ 0 cannot be normalised.
+- **Conjecture B.** For A₅ over F₂, F₃ and F₅, where the proof breaks in the same way (60^e ≡ 0), designs of degree Ω(n) exist on random hosts. Open.
+
+**Proved on paper** (author V2; refereed by a second collaborator, R2, who checked every claim and whose corrections are included; the deterministic core is in Lean, next entry).
+- **Cov reformulation.** Designs and separators are decided by packings of at most d lessons, with a dual condition local to each packing. Packings are split partial assignments (|G| ≥ 3).
+- **Nullstellensatz.** The inclusion S3 ⊆ NS (lesson encoding), and the one-directional relation with one-hot pseudo-expectations. A global signed measure with satisfied marginals gives a design; the converse fails on K₄.
+- **Theorem A.** Uniform measures on the solutions of expansion closures, peeling and consistency. q ∤ |G| is used only to invert |Sat(K)|, a power of |G|. Classical in substance (Grigoriev, Buss–Grigoriev–Impagliazzo–Pitassi, Ben-Sasson–Impagliazzo, Schoenebeck, Tulsiani, Chan; "design" from Beame–Impagliazzo–Krajíček–Pitassi–Pudlák); only the invariant reading is new.
+- **Upper bound.** The monomial separator, with constant 4 (R2's improvement of 7).
+- **Closure.** Ind_d, the least closed degree-d variety containing ∅: an invariant exists iff [N] ∉ Ind_d, for families of polynomials. A design suffices; at d = 1 the two conditions coincide (S1); a degree-shift lemma.
+
+**Conjecture B: one strategy** (V2's holed marginals; V3's attack, not refereed).
+- **The strategy.** Product measures with fixed local tables that depend only on b, split into holed marginals (M1) and joint nilpotence (M3) of the pair operators. V3 shows on paper, not refereed, that (M1) and (M3) would give designs of degree Ω(εn/ℓ₀) on expanding hosts: branchings reduce to paths.
+- **Checks.** (M1) holds for A₅ over F₂, F₃, F₅ for all 60 right-hand sides (checked by V2 on a few, and by R2 on all 60 with independent code). (M3) is impossible for S₃ over F₃ (exhaustive), fails for the conjugation-invariant tables of A₄ over F₂ and of A₅ over F₅, and is undecided for A₅ with arbitrary tables (checked, V3). So this ansatz is probably the wrong lock; Conjecture B is neither proved nor refuted.
+
+**Conjecture B: the integer affine route and a no-go for pairwise-independent constructions** (B2's second attack, refereed by R3, whose corrections are included; not in Lean).
+- **The chain.** For k up to the level of Theorem A, the level-k affine relaxation has an integer solution iff it has Z_(2)-, Z_(3)- and Z_(5)-solutions (Smith normal form; Theorem A itself is a Sherali–Adams solution with values in Z[1/|G|]). These reduce mod q to F_q-solutions, and an F_q-solution of level 3d gives a design of degree d, without loss. The last two steps are not reversible a priori, so the integer lift is stronger than Conjecture B. Whether the integer affine relaxation, or AIP, refutes random latin CSPs at level o(n) appears open.
+- **Proposition B.** Over any integral domain in which 60 is not invertible (F₂, F₃, F₅, Z_(q) with q | 60, Z), a solution of the base affine system of an A₅ instance whose constraint laws are all pairwise independent has point-mass single marginals and constraint laws at one assignment, which satisfies every constraint; signed measures are covered. (Only these laws are frozen, not the whole solution.) The hypotheses are a connected host and cycles with holonomy of orders 3 and 5 in an auxiliary "port graph" (order 5 alone over F₅ and Z_(5)); they hold w.h.p. on random instances, with one step, a giant component, sketched.
+- **Scope.** This excludes the transport to characteristic 2, 3, 5 of the uniform-measure constructions (Theorem A, Grigoriev, Tulsiani, Chan) and of the q′-local escape of Berkholz–Grohe and Lichter–Pago. It does not exclude correlated constraint laws ((M1)/(M3)), combinations of solutions over different rings, mixtures at the level of laws, constructions PI on most constraints only, or designs not built from local measures. A real but narrow no-go: it neither proves nor refutes Conjecture B.
+
+**Reading.**
+- **Non-modular characteristic.** S3 does not see non-commutativity there: Z₃ over F₂ is as hard as A₅ over F₇.
+- **Conjecture B** is at once the calibrated S3 rung (it would separate A₅ from Z₃ over F₃) and an apparently open proof-complexity target. The known "PC over every field" bounds for random CSPs assume lax templates, and a latin relation is never lax; no linear NS or PC bound for random A₅ equations in characteristic 2, 3 or 5 is known to us, and Chan–Ng–Peng's AIP bound needs a neutrality that latin relations lack. An integer solution of the level-k affine relaxation would give designs of degree ⌊k/3⌋ over every field at once (R2's route, now refereed; see above).
+- **Closure.** At d ≥ 2 the closure of an invariant can do more than a design: on a degenerate tiny host, degree-2 separators exist but no degree-2 invariant (checked). For lower bounds a design suffices.
+
+**Scope.**
+- **Lean.** The deterministic core (duality, Lemma 1(b), Theorem A for every field in which |G| is invertible, Proposition 3, steps (i), (ii), (iv) of Proposition B) is in Lean, next entry. Random expansion and the modular case are not.
+- **Tiny-host checks only** (Y; at most 8 constraints, none in the regime of Theorem A). At d ≤ 2 a zero-set invariant exists exactly when a degree-1 one does. A₅ on K₄ has none of degree ≤ 2 over F₂, F₃, F₅, through a degree-2 dual test validated in 18 cases but not proved line by line. The TRI host shows the strictness above. Without the disjointness guard the answers collapse to d = 1. A degree-3 separator for Z₃ over F₅ on K₄ is a small-host artefact.
+- **Literature.** Recalled from abstracts and HTML versions; Lichter–Pago, Berkholz–Grohe and parts of Chan–Ng–Peng were read in full by B2 and R3.
+- **The class.** No barrier applies to S3 (`last-gate/TOPDOWN.md` §5ter); Proposition B is a no-go for one class of design constructions, not a barrier in that sense. The degree of a polynomial is not circuit size: nothing here is a circuit lower bound.
+
+## Degree-d zero-set invariants in Lean: designs, Theorem A and the frozen base solutions (Lean, `lean/DegreeDesign.lean`)
+
+**Claim.** The deterministic core of rung S3 (previous entry) is machine-checked, for the instance curriculum C_b of any finite group.
+- **Duality.** A design of degree d excludes every separator and every zero-set invariant of degree ≤ d, and a design exists iff no separator of degree ≤ d does. Designs are equivalent to solutions of the Cov equations (Lemma 1(b)).
+- **Theorem A.** With injective scopes and expansion `Expands W c s` as explicit hypotheses, C_b has a design of every degree d ≤ c·s/(2(c + 3)) over every field in which |G| is invertible, hence no separator and no zero-set invariant of that degree. Over F_q this is the case q ∤ |G|. Expansion also gives s_sat ≥ s_exp.
+- **Upper bound (Proposition 3).** An unsatisfiable set T₀ gives a monomial separator of degree ≤ 4|T₀|, so of degree ≤ 4(s_sat + 1). This needs only |G| ≥ 2.
+- **Proposition B, steps (i), (ii), (iv).** Over an integral domain in which no divisor h > 1 of |G| is a unit, a base solution whose constraint laws are pairwise independent is frozen at a satisfying assignment. Over ℤ this holds for every G; over F_p it holds for p-groups, which covers the Z₃ / F₃ calibration.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,484 declarations, standard axioms only).
+- `IsDesign.not_isSeparator`, `IsDesign.not_isZeroSetInvariant`, `IsZeroSetInvariant.exists_separator`, `exists_design_iff`, `exists_design_iff_covSolution`: the duality.
+- `Peels.card_satSet`, `Peels.expect_eq`, `Expands.peels_empty`, `Expands.satisfiableOn`, `exists_closed`, `Closed.peels`, `expect_eq_of_closed`, `covSolution_designFun`: the steps of Theorem A.
+- `theoremA`, `theoremA_not_isSeparator`, `theoremA_not_isZeroSetInvariant`, `theoremA_zmod`: Theorem A.
+- `exists_monomial_separator`, `exists_separator_satWidth`, `separator_degree_bounds`: Proposition 3 and the two bounds of §4.
+- `pi_law_uniform`, `BaseSolution.card_support_eq_of_connected`, `BaseSolution.frozen`, `BaseSolution.frozen_int`, `BaseSolution.frozen_zmod`: Proposition B, steps (i), (ii), (iv).
+
+**Reading.** No paper statement had to be corrected. Two hypotheses turned out unnecessary: Proposition 3 needs only |G| ≥ 2 instead of |G| ≥ 3, and the consistency step of Theorem A needs no expansion, only closed sets of size ≤ s/2.
+
+**Scope.** Expansion is a hypothesis; that random hosts expand (s = Θ(n)) is recalled, not formalised. For A₅ over F₂, F₃, F₅, Proposition B needs its step (iii), which is not formalised, and Conjecture B stays open. Not in Lean: §2 (the Nullstellensatz inclusion), Lemma 1(a) and the converse of Lemma 1(c), the junta invariant, Proposition 4(a), (c)–(e), §6.1–§6.6 and the rest of §6.7.
+
+## AC⁰ and AC⁰[p] invariants: provable on a ladder host with nothing specific to A₅, open on expanding hosts beyond a depth-2 slice (paper, refereed; `last-gate/CIRCUIT-RUNGS.md`)
+
+**Claim.** This is the AC⁰ / AC⁰[p] rung of the ladder, after S1, S2 and S3 (previous entries). The circuits read the N port bits of a state of the instance curriculum C_b (rank-r entry above), with |G| ≥ 3 and b unsatisfiable.
+- **Target.** A separator is 0 on the lived states A_C and 1 on their complements B_C. Every invariant gives one, by negation, so a lower bound for separators (Sep) is one for invariants (Inv). (Sep) is the target at this level, with (Inv) as a fallback; this departs from the global closure that (E4) and (P1) of `last-gate/TOPDOWN.md` ask for on the P/poly route.
+- **No easy separator.** Let D₀ be the distance from [N] to A_C and MinDel the least number of constraints whose deletion makes b satisfiable. Then MinDel ≤ D₀ ≤ 5·MinDel, so D₀ = Θ(N) w.h.p. for uniform b when m ≥ (1 + ε)n. The weights of A_C are D′-dense in [0, N − D₀] (D′ the largest lesson size), so weight does not separate. Decision trees need depth > s_sat. Local per-variable tests are depth-2 AC⁰ and decide every state except the "doubly consistent" ones.
+- **Pinned splits (Theorem 2.1, Corollary 2.2).** The doubly consistent states are exactly the states w(J, P, x, τ) of a constraint cut J with pinned values x on its boundary ∂J. Such a state is lived iff J with the pins is satisfiable, and a complement iff J^c with the pins is. Up to NC⁰ and depth-3 AC⁰ reductions of polynomial size, separating A_C from B_C is computing, uniformly in J ⊆ [m], a Craig interpolant of b cut into J and J^c. For Z₃ the Gauss form gives one MOD₃ gate. The closest antecedent is the interpolation of Fleming–Pankratov–Pitassi–Robere for any unsatisfiable CNF and any partition of its variables.
+- **A ladder host (Theorem 3.3).** On a host H_L with s_sat = m − 1 and s_exp = O(1), and b ≡ e except one right-hand side a of prime order q, MOD_q projects into (A_C, B_C) through pins. So every separator, hence every invariant, needs depth-h AC⁰ size exp(Ω(N^{1/(h−1)})) if G has an involution, and AC⁰[p] size exp(Ω_{p,q}(N^{1/(2h)})) if q ≠ p is a prime dividing |G|. This covers A₅ for every p and Z₃ for every p ≠ 3, and uses nothing specific to A₅.
+- **Expanding hosts, AC⁰ (Theorem 5.2).** Braverman–Tal transfers to the alphabet G. If the pair (H, b) has a cut J whose two boundary projections, of Unif Sat(J) and of Unif Sat(J^c), are k-wise uniform, every depth-h AC⁰ separator has size exp(k^{Ω(1/h)}) − poly(N). Whether random hosts have such cuts is open; k-wise indistinguishability alone would not suffice.
+- **Expanding hosts, AC⁰[p].** Razborov–Smolensky arguments are lower bounds on the probabilistic F_p-degree. The exact designs of rung S3 do not reach it on random b: their supports are too large for the union bound. They do give the exact-degree depth-2 slice: if q ∤ |G|, no Boolean combination of t MOD_q gates over ANDs of fan-in d separates, of any size, when t·d·(q − 1) is below about εn/8 on random hosts (Theorem A of the S3 entry). For A₅ and q ∈ {2, 3, 5} this would follow from Conjecture B.
+- **Calibration.** Z₃ has a depth-2 AC⁰[3] separator and invariant (Gauss). If Hom(G, Z_p) ≠ 0, a random b has w.h.p. an AC⁰[p] invariant, one MOD_p gate. On random b the necessary condition at fixed p is Hom(G, F_p) = 0, which already implies an element of prime order ≠ p.
+
+**Proved on paper** (author AC; refereed by a second collaborator, R4, who checked every claim, re-ran AC's checks, ran independent ones, and whose corrections are included; the deterministic core is in Lean, next entry).
+- **Repairs.** Theorem 3.3(b) needs q prime: for G = Z₄ and p = 2, MOD₄ is in AC⁰[2]. AC's two-query promise reduction was correct only for q = 3; R4's (q − 1)-copy reduction MOD_q(y) = ∧_{c=1}^{q−1} ¬P(y^{×c}) replaces it. The hypothesis of Theorem 5.2 is on the pair (H, b), not on the host (an S₃ example; for abelian G it does not depend on b). The provable cases hold on some hosts, not on arbitrary ones. The calibration condition is Hom(G, F_p) = 0, not "perfection plus an element of order prime to p". No implication between the approximate statement (P_p) and Conjecture B is known in either direction.
+- **R4's own arguments.** The bound MinDel ≤ D₀ ≤ 5·MinDel and the union bound; the precise reductions of Corollary 2.2; s_sat = m − 1 and s_exp = O(1) for H_L; the explicit AC⁰[p] invariant when Hom(G, Z_p) ≠ 0; abstract examples showing that exact and approximate degree properties are independent.
+
+**Reading.**
+- **The rung must be posed on expanding hosts without a channel.** H_L satisfies every host hypothesis of S2 and none of Theorem A, and there the rung is provable by Håstad and Smolensky for any G that is not a p-group. On expanding hosts nothing beyond the exact-degree depth-2 slice is proved.
+- **Three open statements.** (K): k-uniform cuts with k = n^{Ω(1)} for A₅ on random 4-regular hosts (gives AC⁰). (P_p): probabilistic F_p-degree ≥ n^δ for A₅ there (gives AC⁰[p]; false for Z₃ at p = 3). (SD_q): designs of degree n^{Ω(1)} with support exp(n^{o(1)}) for b a bounded number of violations from satisfiable (gives AC⁰[q] through the union bound).
+- **The twin test.** (E8) applies at AC⁰[p] for every p, not only p = 3. Since lower bounds for problems in P are legitimate there, the test becomes: the argument must fail for the twins contained in AC⁰[p]. The per-rung table of `last-gate/TOPDOWN.md` §5ter is amended accordingly.
+
+**Scope.**
+- **Lean.** The deterministic core (Theorem 2.1, Corollary 2.2 (1)–(3), Lemmas 3.1 and 3.2 with the reductions of Theorem 3.3, §1.3) is in Lean, next entry. Circuit size and depth, and the classical bounds, are not.
+- **Checks.** Theorem 2.1 by AC (360 states) and by R4 (870 SAT-based trials on Z₃, S₃, A₄ and Z₅, and full enumeration on 5 tiny instances); Lemma 3.2 by AC (32 states) and by R4 (184 states, every pin pattern, up to 3,640 ports); the Z₃ interpolant, the S₃ invariant, the promise reductions and the Braverman lift. They detect reasoning errors; they do not replace the proofs.
+- **Literature.** Recalled, or read in abstracts; R4 read the introduction of Bogdanov–Ishai–Viola–Williamson and the introduction and §2 of Fleming–Pankratov–Pitassi–Robere (FPPR). No prior work on the AC⁰[p] separation of such NP pairs was found, without a systematic search; for monotone circuits there is (FPPR, Hrubeš–Pudlák).
+- **The class.** AC⁰ and AC⁰[p] are weak and barrier-free (`last-gate/TOPDOWN.md` §5ter). Nothing here is a lower bound against a strong class, and none of this bears on P versus NP directly.
+
+## Pinned splits in Lean: Theorem 2.1, the fixed-cut projection and the ladder host (Lean, `lean/PinnedSplit.lean`)
+
+**Claim.** The deterministic core of §§1–3 of `last-gate/CIRCUIT-RUNGS.md` (previous entry) is machine-checked, for the instance curriculum C_b of any finite group with |G| ≥ 2.
+- **Theorem 2.1.** A pinned state w(J, P, x, τ) is lived iff J with the pins is satisfiable, and a complement iff J^c with the pins is. Every doubly consistent state is the state of its decoded pinned split. The paper asked for |G| ≥ 3; the Lean proof needs |G| ≥ 2, and uses |G| ≥ 3 only for the correctness of the local tests.
+- **Corollary 2.2 (1)–(3).** For a fixed cut J, y ↦ w(J, ∂J, y) is a literal projection sending U_J into A_C and V_J into B_C, so every separator of (A_C, B_C) composed with it separates (U_J, V_J). The forward map is local, and a separator of the pinned-split pair gives back a separator of (A_C, B_C).
+- **The ladder host.** b^{(a)} is unsatisfiable on H_L for a ≠ 1 (Lemma 3.1). On H_{2K}, the pinned states read MOD_{ord(a)} of the pin bits (Lemma 3.2) through a literal projection; a separator computes parity when ord(a) = 2 and MOD_q through q − 1 copies. Theorem 3.3 is stated in conditional form: if a class is closed under these projections and the parity or MOD_q lower bound holds for it (an explicit hypothesis), it has no separator.
+- **§1.3.** MinDel ≤ D₀ ≤ 5·MinDel; no weight threshold separates when 2·D₀ ≤ N; the weights of A_C and B_C are dense.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,873 declarations, standard axioms only).
+- `state_mem_arrowA_of_pinSat`, `pinSat_of_state_mem_arrowA`, `state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `isPinnedSplit_decode`, `state_decode`, `doublyConsistent_mem_iff`, `passA_of_mem_arrowA`, `passB_of_mem_arrowB`: Theorem 2.1.
+- `cutMap_literal`, `cutMap_mem_arrowA_iff`, `cutMap_mem_arrowB_iff`, `disjoint_cutU_cutV`, `isSeparator_comp_cutMap`, `forwardState_cell_iff`, `isSeparator_comp_forwardState`, `isSeparator_backSep`: Corollary 2.2 (1)–(3).
+- `ladder_not_satisfiable`, `ladderState_mem_arrowA_iff`, `ladderState_mem_arrowB_iff`, `isLiteralProjection_ladderState`, `ladder_promise`, `ladder_parity`, `mod_iff_of_promise`, `ladder_mod`, `no_separator_of_parity_bound`, `no_separator_of_mod_bound`: the ladder host.
+- `minDel_le_distFull_le`, `two_mul_distFull_le`, `not_isSeparator_threshold`, `weights_dense_arrowA`, `weights_dense_arrowB`: §1.3.
+
+**Scope.** Separators are arbitrary Boolean functions and projections are literal projections; circuit size and depth (the AC⁰ cost of the local tests, the decoding and the reductions) are not formalised, and Håstad and Razborov–Smolensky enter only as hypotheses. Not in Lean: Corollary 2.2(4), the Z₃ interpolant, D₀ = Θ(N) for random b, s_sat and s_exp of H_L, and §§4–7.
+
+## Obstructions to (K): certificates of k-uniform cuts valid for every b stop at k ≤ max(11, n/39); (K) for a fixed random b is not refuted (paper, refereed, with an erratum: KP's Theorem A is false; `last-gate/CIRCUIT-RUNGS.md` §5.5)
+
+**Claim.** (K) is the open statement of the previous entry: on random 4-regular hosts with random unsatisfiable b (G = A₅), some cut J has both boundary projections, of Unif Sat(J) and of Unif Sat(J^c), k-wise uniform with k = n^{Ω(1)}. By Theorem 5.2 it would give AC⁰ bounds. The results below obstruct it; they do not refute it.
+- **Peeling is capped at k ≤ max(11, n/39) on every 4-regular host; k ≤ 11 is open.** If both sides of a cut peel relative to every set of at most k boundary variables (the closure lemma of Benabbas–Georgiou–Magen–Tulsiani and Kothari–Mori–O'Donnell–Witmer), both projections are k-wise uniform, for every G and every b. Such a cut needs |∂J| ≥ n/3 + 2k. KP's Theorem A (|∂J| ≤ n/3 when both closing costs are ≥ 13) is false: collaborator LK found a counterexample while formalising it in Lean (a 4-regular host with injective scopes, closing costs 13 and ∞, n = 2919N/4 and 3|∂J| = n + 3N/4), re-checked by referee R7 with independent code (`last-gate/kp_theoremA_cex.py`). R7's corrected bound, 12|∂J| ≤ 4n + τ₅ (τ₅ counts the free variables at scale 5), hence |∂J| ≤ 5n/13, caps two-sided peeling at k ≤ max(11, n/39), with no girth and no randomness; k ≥ 12 needs τ₅ ≥ 24k. KP's Corollary A (every cut has a side with a stuck set of at most 12 private boundary variables, so k ≤ 11) lost its proof and is open; LK's Lean file proves it on cuts with 3τ_5 ≤ 2τ(5). Exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
+- **Beyond peeling (Theorem B).** A stuck tree of cost c kills c-wise uniformity for every G and b. Under incidence girth > 20, a cut whose two sides are k-wise uniform with k ≥ 12 has |∂J| ≤ n/3 + τ₅/12, hence |∂J| ≤ 5n/13, and |Sat_b(J)|·|Sat_b(J^c)| is at least |G|^{2k − (|∂J| − n/3)} ≥ |G|^{2k − 2n/39} times its average over b. If both sides peel from ∅, k ≤ max(11, n/39). On random hosts this holds w.h.p. with the same constants when |G| is even, A₅ included; for |G| odd nothing beyond the counting bound is shown (R5's bookkeeping, k ≤ 11 + O_P(1), applied the general-degree Theorem A and is withdrawn). Before the erratum these bounds read |∂J| ≤ n/3, |G|^{2k} and k ≤ 11; those forms are unproved, not refuted.
+- **Certificates valid for every b (Theorem C, repaired).** If every b ∈ G^m satisfies both sides and gives k-wise uniform projections, then k ≤ max(11, n/39), in the scope of Theorem B, and k ≥ 12 needs τ₅ ≥ 24k (k ≤ 11 before the erratum; that form now holds only on cuts with τ₅ < 288 or 3τ_5 ≤ 2τ(5), and is open in general). This covers peeling, Nielsen moves and free factors, and measure-preserving word maps. It does not cover Fourier-support (fusion) or abelian criteria, which certify uniformity only for the b that satisfy the sides.
+- **Random b (Corollary B′).** In the same scope, w.h.p. no cut is k-uniform with k > 0.1385·n for A₅ (0.1129·n before the erratum: the corrected bound gives E_b |Sat_b(J)|·|Sat_b(J^c)| ≤ |G|^{2n/39} instead of ≤ 1).
+- **Non-abelian structure.** For A₅ the fusion criterion certifies exactly what peeling does, on sides that peel from ∅. A single cycle of stuck constraints is non-uniform for every b, at total variation ≥ 1/4 for A₅ whatever its length; odd cycles are uniform for every b iff |G| is odd. Uniformity beyond peeling exists (a linear free-factor example), and b enters it only through the holonomy of a port graph, up to simultaneous conjugation.
+- **Embeddings.** On random b the two sides of every cut are at Hamming distance ≥ MinDel/2, with MinDel ≥ 0.147726·m w.h.p. for A₅. So a projection of PARITY, MOD_q or the A₅ word problem into the pair carries O(1) crossing-sensitive bits: Barrington-type embeddings by projections are excluded there.
+- **What is left.** (K) for a fixed random b with k = n^{Ω(1)}. A witness needs |∂J| ≤ 5n/13, an excess of 2k − (|∂J| − n/3) ≥ 2k − 2n/39, sides with 2-cores (satisfiability depending on b) once k > n/39, and k ≤ 0.1385n. Below n/39, after the erratum, even two-sided peeling witnesses are excluded only on cuts with τ₅ < 24k, and numerically (n ≤ 90). No candidate is known.
+
+**Proved on paper** (authors KP, KN, KL, KA and KB; refereed by R5, who checked every claim, re-ran most computations with independent code, and whose repairs are included; KP's Theorem A is false, found by LK in the Lean formalisation and checked by referee R7, whose corrections are included; part of the peeling count in Lean, see Scope).
+- **Erratum (LK, R7).** KP's proof of Theorem A uses one terminal count τ for the thresholds θ = 3 and θ = 5; at θ = 3 all terminals have scale 3, and Lemma 3 gives only 12|∂J| ≤ 4n + 3τ(3). LK's counterexample has L_J = 13, L_Jc = ∞ and 3|∂J| = n + 3N/4. Lemmas 1–3, (PEEL), the counting bound and Lemma 4 stand. R7's corrected Theorem A (12|∂J| ≤ 4n + τ₅ when min(L_J, L_Jc) ≥ 13, so |∂J| ≤ 5n/13) replaces it; the largest |∂J| under its hypothesis lies between n/3 + n/2919 and 5n/13.
+- **Repairs.** Theorem B needs incidence girth > 20, not 62 or 30. On random hosts, R5's Lemma 4′ (a connected stuck set of cycle rank ≤ 1 kills uniformity when |G| is even) gives the exact constant; it is false for |G| odd (Z₃, F₂₁). Theorem C needs both sides satisfiable for every b: read for satisfiable b only, its step min ≤ avg fails (two constraints with one scope), and fusion or abelian criteria escape it, so only cuts whose sides have 2-cores, with excess ≥ 2k, remain. "3 is attained" holds only for n ≥ 30. KN's holonomy is taken up to simultaneous conjugation on each component. Item (vii) of KL's Lemma M is vacuous for k ≥ 1. KA's "min d^{Z₃} ≥ 13 ⇒ |∂J| ≤ n/3" was valid only under girth > 20, and after the erratum gives there only |∂J| ≤ 5n/13.
+- **R5's own arguments.** Lemma 4′, the girth 20, and the reformulation of what remains (corrected by R7). R5's sharpness of Theorem A (n/3 optimal, 12/13 an artefact) and bookkeeping for random hosts (|G| odd) are withdrawn with Theorem A.
+- **R7's own arguments.** The corrected Theorem A (from LK's `boundary_bound` at θ = 3 and 5), the peeling cap k ≤ max(11, n/39), the corrected constants of Theorems B and C and Corollary B′, and the remark that one side is not enough (a finite cover of LK's host of incidence girth ≥ 26 has d_J ≥ 13 and |∂J| > n/3, with d_Jc = 0; large-girth covers recalled).
+- **Also refereed.** (PEEL) and the counting bound n + |∂J| − 2k ≥ m; KN's Proposition 2, cycle theorem and free-factor example; KL's Z₃ cycle dichotomy (for isolated cycles); KA's refined Singleton bound for Z_p, valid for every cut, and explicit forms; KB's Lemmas H, H′ and H1 and the constant δ*.
+
+**Reading.**
+- **Closed.** Every certificate of k-wise uniformity valid for all b, with both sides satisfiable for all b, stops at k ≤ max(11, n/39): peeling on every 4-regular host, and all-b surjective uniformity under incidence girth > 20 or w.h.p. for |G| even.
+- **Reopened by the erratum.** Whether these certificates stop at k ≤ 11 (KP's Corollary A for peeling) is open, so peeling witnesses with k = n^{Ω(1)} are excluded by no proof; exact search finds min(d_J, d_Jc) ≤ 3 on every host tested (n ≤ 90).
+- **Open.** (K) for a fixed random b is not refuted. Its witnesses must be cuts chosen after b, with internal dependencies on both sides. Single cycles fail for A₅.
+- **Embeddings.** On random b, word-problem embeddings by projections are dead; they survive only for MinDel = O(1) or through coded AC⁰[p] reductions, both open.
+
+**Scope.**
+- **Lean.** Part of the peeling side, by LK (`lean/KUniform.lean`): the counting step of (PEEL) and two-sided k-wise uniformity (`card_extensions_eq`, `bilateral_kwise_uniform`), the counting bound (`counting_bound_kPeel`), closing costs and Lemmas 1–3 (`lt_Lside_of_kPeel`, `lemma3`), the boundary bounds (`boundary_bound`, `boundary_bound_three`) and Corollary A under the scale condition 3τ_5 ≤ 2τ(5) (`corollaryA_count`, `corollaryA_of_scale`); no `sorry`, no `native_decide`; the audit checks 11,664 declarations, standard axioms only. R7's corrected Theorem A and everything after it are not in Lean.
+- **Checks.** LK's counterexample to Theorem A, re-checked by R7 with independent code (`last-gate/kp_theoremA_cex.py`, N = 4 and 8: closing costs by two methods, Lemma 3, the boundary identity, the corrected bound). R7's simulated annealing over 4-regular hosts and cuts (n = 30, 45, 60) never exceeds min(d_J, d_Jc) = 3. Exact search for two-sided peeling: no cut with min(d_J, d_Jc) ≥ 4 on any 4-regular host tested up to n = 90 (KP's 18 hosts, and R5's reruns of 12 of them and 6 fresh hosts with two independent methods); n = 120 undecided. 3-regular hosts: KP's cuts with min d = 5 re-verified; KP's claim that 6 is unreachable at n = 120 and 150 was not reproduced. Exact Z₃ criterion: k_max = 2 at n = 45 and 60 (KA). Lemma 4′ on random unicyclic structures (S₃, A₄, A₅, with counterexamples for Z₃ and F₂₁), the cycle formula, the free-factor example and the A₅ fusion data (R5). They detect reasoning errors; they do not replace the proofs.
+- **Not refereed, not used.** KA's obstruction theorem for Z_p on random hosts and first-moment computation for thin cuts.
+- **Literature.** The closure lemmas (BGMT, KMOW), Puder–Parzanchevski and the irregular Moore bound are recalled.
+- **The class.** AC⁰ only. These are obstructions to one route to AC⁰ bounds on expanding hosts; none of this bears on P versus NP directly.
+
+## The native pair is universal: every disjoint pair of CNF projections is a literal projection of an arrow-of-time pair (Lean, `lean/UniversalPair.lean`)
+
+**Claim** (the project owner's lemma). Take two CNFs φU(x, w) and φV(x, w′) that share the inputs x ∈ {0,1}ⁿ, with any witness variables w, w′. There is one curriculum C = C(φU, φV), which does not depend on x, and a state s(x) of C in which every port bit is a constant, x_i or ¬x_i, such that:
+- s(x) ∈ A_C iff some w satisfies φU(x, w), and s(x) ∈ B_C iff some w′ satisfies φV(x, w′);
+- C has an exact cover of all its ports iff some x has both witnesses, so A_C ∩ B_C = ∅ iff the projections Sol φU and Sol φV are disjoint;
+- every separator of (A_C, B_C), composed with s, separates (Sol φU, Sol φV): a literal projection, so a circuit separator loses at most n negations;
+- **bit extraction**: if f is injective and the two projections are {f(z) : z_i = 1} and {f(z) : z_i = 0}, every separator of the pair recovers z_i from f(z). One curriculum per bit, so n separators invert f on its image.
+
+**Construction.**
+- **Ports.** Shared input ports p_i^0, p_i^1. Two blocks, U and V, each with private ports: one per variable of its side (inputs and witnesses), one per clause and one per occurrence of a literal in a clause.
+- **Lessons of a block.** For a variable v and a value b: the port of v, the occurrences whose literal v := b makes false and, if v is the input i, the input port p_i^b in block U and p_i^{¬b} in block V. For each occurrence: the pair {port of its clause, port of the occurrence}, and its singleton.
+- **The state.** s(x) is all private ports of U and the ports p_i^{x_i}; its complement is all private ports of V and the ports p_i^{¬x_i}. Block V reads the input ports reversed, which is why one curriculum serves both sides.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,294 declarations, standard axioms only).
+- `state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `compl_state_mem_arrowA_iff`: the two memberships.
+- `exists_exactCover_iff`, `no_exactCover_of_disjoint`, `arrow_inter_eq_empty_of_disjoint`, `arrow_disjoint_iff_sol`: exact covers are the inputs with both witnesses, an equivalence.
+- `state_literal_projection`, `u_mem_state`, `v_not_mem_state`, `inp_mem_state`, `compl_state`: s is a literal projection.
+- `separator_reads`, `disjoint_bit_preimages`, `separator_extracts_bit`: every separator reads the projection and, for injective f, extracts the input bit.
+- `exists_sat_of_cover`, `exists_packing_of_sat`: the two block lemmas, for a block placed in any port type. A packing whose lessons cover every private port of a block gives a satisfying assignment, and a satisfying assignment gives such a packing.
+
+**Reading.**
+- **The learner's own pair is universal.** Through Cook–Levin (recalled, not formalised), every disjoint NP pair is a literal projection of a native arrow-of-time pair, with no gadget, code or pads (compare `last-gate/README.md` §3). So some native pair is P/poly-inseparable iff some disjoint NP pair is.
+- **Restricted rungs carry information only on specific families.** On general curricula the AC⁰ and AC⁰[p] rungs follow directly from Håstad and Razborov–Smolensky: take for φU, φV the two parity classes, or two MOD_q classes. Only lower bounds for specific native families, such as the instance curriculum C_b on expanding hosts, say something about the learner.
+- **Bit extraction is the classical correspondence.** It is the link between disjoint NP pairs and injective one-way functions (Grollmann–Selman 1988, recalled). An explicit injective f with a proven superpolynomial circuit lower bound for inversion would already give NP ⊄ P/poly, so the reading meets the same wall. This is a clean reformulation, not progress.
+
+**Scope.**
+- **Not in Lean.** The Cook–Levin step from polynomial-time verifiers to the CNFs: in `separator_extracts_bit` the two sets are assumed to be the projections of the given CNFs. The size of the curriculum, which is linear (one port per input value, variable, clause and occurrence; one lesson per variable value and two per occurrence), is not stated.
+- **Repeated lessons.** The curriculum lists each distinct lesson once, as in `lean/GadgetCurriculum.lean`. Every theorem is about that curriculum. That listing a repeated lesson once changes no packing union (every lesson contains a private port) is a remark of the docstring, not a theorem.
+
+## Lesson switching: restrictions of a separator by lesson blocks separate the residual curriculum (Lean, `lean/LessonSwitch.lean`)
+
+**Claim.** Let S separate the arrow-of-time pair of a curriculum c (A_C ⊆ S, S ∩ B_C = ∅), and let L be a lesson of c. The residual curriculum keeps the lessons of c disjoint from L. For every state x disjoint from L that is a packing union of the residual curriculum, or whose complement in the ports outside L is one, x ∈ S iff x ∪ L ∈ S. The separator cannot tell whether the lesson L was lived or is still to come.
+- **Both cases.** A residual packing union x is lived with L off and lived with L on. If the complement of x outside L is a residual packing union, x is a complement with L off and with L on. The two complement identities are univ \ x = ((univ \ L) \ x) ∪ L and univ \ (x ∪ L) = (univ \ L) \ x.
+- **Restrictions.** Both restrictions of S to the states that fix L, y ↦ [y ∈ S] (L off) and y ↦ [y ∪ L ∈ S] (L on), separate the residual pair, the packing unions of the residual curriculum from their complements outside L.
+- **Blocks of lessons.** The same holds for a family F of pairwise disjoint lessons. Take the residual curriculum of the lessons disjoint from all of them. For every sub-family T ⊆ F and every such state x, x ∪ ⋃T ∈ S iff x ∈ S. The value of the separator does not depend on how the block is split between past and future.
+- **Calibration: the identities alone give no lower bound.** On the odd cycle (ports Fin(2k+1), lessons the edges {i, i+1}, k ≥ 1), every packing union has even size and every complement odd size. Parity of the state therefore separates the pair and satisfies every identity above, yet it is a single GF(2) linear form, the GF(q) rung of `ArrowPair.lean`. A lower bound must use more than these identities.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,922 declarations, standard axioms only).
+- `past_case`, `future_case`, `compl_off`, `compl_on`, `union_mem_arrowA`, `biUnion_mem_arrowA`, `union_mem_arrowA_of_residual`, `union_mem_arrowB_of_residual`: the two cases and the block lemmas.
+- `separator_switch`, `IsBoolSeparator.switch`, `restrict_separates`: one lesson.
+- `family_split`, `separator_family`, `IsBoolSeparator.family`: a block of pairwise disjoint lessons.
+- `cycleCurriculum`, `even_card_of_mem_arrowA`, `odd_card_of_mem_arrowB`, `parity_isSeparator`, `parity_isBoolSeparator`, `parity_switch`: the odd-cycle calibration. The case k = 0 is excluded: there the only lesson is {0}, which covers the single port, so the pair meets.
+
+**Reading.** This is the elementary case of the pinned splits of `last-gate/CIRCUIT-RUNGS.md` §2: part of the state is fixed, and the rest is read as a smaller separation problem. Here the fixed part is a block of whole lessons, and the smaller problem is the arrow-of-time pair of the residual curriculum. A lower-bound argument can restrict a separator lesson by lesson and stay inside the native family. The odd cycle shows that it must also use something these identities do not see, such as the computations the restrictions share.
+
+## AC⁰ and AC⁰[p] programs in Lean: transfer along literal projections, and the decision-tree, AC⁰ and AC⁰[p] rungs through a MOD_q projection (Lean, `lean/ACCircuit.lean`, `lean/CircuitTransfer.lean`, `lean/CircuitRungs.lean`)
+
+**Claim.** The circuit side of the rungs of `last-gate/CIRCUIT-RUNGS.md` is machine-checked. Håstad and Razborov–Smolensky enter as explicit hypotheses.
+- **The model.** A program is a list of entries. An entry is a literal or a constant (depth 0), the NOT of an earlier entry, or the AND, OR or MOD_q of any list of earlier entries, for q in a gate set Q. A MOD_q entry is true iff the number of its true inputs is ≡ 0 mod q. Size counts every entry and depth counts every gate. AC⁰ is Q = ∅ and AC⁰[p] is Q = {p}.
+- **Transfer along literal projections.** Substituting literals for the input bits keeps size and depth exactly. Take a literal projection π, in which each port bit of π(y) is a constant, y_v or ¬y_v. A separator of a pair, composed with π, separates the projected pair with the same AC size and depth. For general circuits (the straight-line programs of the spine) the cost is s + t entries, with t the number of inputs. For circuits with few negations it is s + 2t entries and t more NOT gates.
+- **Promise to MOD_q.** A program that answers the promise "≡ 0 versus ≡ 1 mod q" on (q − 1)n bits decides MOD_q on n bits by querying q − 1 copies. This costs size (q − 1)s + 1 and depth h + 1. It is the repaired reduction of CIRCUIT-RUNGS §3.
+- **The rungs.**
+  - Decision trees: if every s constraints of C_b are satisfiable, every separating decision tree has depth > s.
+  - AC⁰: suppose a literal projection on t bits sends even weights into A_C and odd weights into B_C. Then every depth-h AC⁰ separator has size ≥ exp(t^ε) for t ≥ t₀, assuming Håstad.
+  - AC⁰[p]: the same with MOD_q for a prime q ≠ p, with exp(t^ε) ≤ (q − 1)s + 1, assuming Razborov–Smolensky.
+  - The family versions have ε and t₀ uniform over the family.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,256 declarations, standard axioms only).
+- `ACSeq`, `HasAC`, `HasAC.mono_gates`, `HasAC.not`, `HasAC.all`, `HasAC.litSubst`, `HasAC.andCopies`: the model and its closure properties.
+- `mod_iff_forall_copies`, `promise_to_mod`: the promise reduction.
+- `NSeq.replay`, `NSeq.litSubst`, `SizeLE.litSubst`, `HasNegCircuit.litSubst`, `IsLitProj.exists_litSubst`, `transfer_size`, `transfer_negCircuit`, `transfer_AC`, `SeparatesStates.comp`, `transfer_size_sep`, `transfer_AC_sep`: the transfer.
+- `rung_DT`, `rung_AC0_of_proj`, `rung_AC0p_of_proj`, `rung_AC0_family`, `rung_AC0p_family`: the rungs.
+
+**Hypotheses.** `HastadBound` and `SmolenskyBound` are propositions, never postulated. Their docstrings explain why the classical theorems give them in this model:
+- pushing NOT gates to the inputs at most doubles the size and keeps the depth;
+- the repeated inputs of a MOD_p gate cost at most p − 1 copies;
+- "≡ 0" versus "≢ 0" costs one NOT gate;
+- the existential exponent absorbs these polynomial losses.
+
+**Not yet wired.** The ladder projection of `lean/PinnedSplit.lean` is not yet connected to these files, so the projection is still a hypothesis of the rungs. Nor are the rungs wired into the spine (next entry). Both are the next phase. `NSeq.toAC` is not done.
+
+## The spine in Lean: from the learner to NP ⊄ P/poly and P ≠ NP, with one open hypothesis (Lean, `lean/SpineProof.lean`, `lean/Spine.lean`)
+
+**Claim.** One machine-checked chain goes from kernel-R's learner to the class separations. Everything in it is proved except one open hypothesis, `MissingLowerBound`, and two classical facts stated as explicit hypotheses.
+- **The learner.** The natural learner writes a lesson iff it is disjoint from its state, so it is one guarded cell of kernel-R's network (threshold 1, cap 1). Its lived pasts are the packing unions A_C and its lived futures their complements B_C. The two are disjoint iff the curriculum has no exact cover. Every invariant separates them, and the lived pasts form an invariant iff there is no exact cover.
+- **Three strengths of lower bound** on a family of curricula. Sep (no small separator) implies Inv (no small invariant), which implies Mem (no small circuit for the lived pasts). Hard-wiring one curriculum into a circuit for the native slice keeps its size, so each strength refutes the claim that the native pair is in P/poly.
+- **The hypothesis.** `MissingLowerBound` asks for a sequence of A₅ instance curricula C_b with no exact cover such that, for every degree e, some member has no separator with a circuit of size (N + |C| + 2)^e, where N is the number of ports. Circuits are straight-line programs over AND, OR, NOT, variables and constants.
+- **The conclusions.**
+  - `spine`: MissingLowerBound implies that the native-pair function has no polynomial-size circuits.
+  - `spine_ec`: MissingLowerBound implies that Exact Cover, the native-pair language written as bit strings with a unary header, is not in P/poly.
+  - `np_not_in_ppoly`: with ECinNP (Exact Cover ∈ NP), MissingLowerBound implies NP ⊄ P/poly.
+  - `p_ne_np`: with ECinNP and PsubPpoly (P ⊆ P/poly), MissingLowerBound implies P ≠ NP.
+- **Definitions.**
+  - P and NP use Mathlib's polynomial-time multi-stack Turing machines (`Turing.TM2ComputableInPolyTime`). NP has a polynomial-time verifier and witnesses of polynomial length.
+  - P/poly uses circuits of size (N + 2)^e at every length N.
+  - Mathlib has no P, NP or P/poly, so these definitions are ours, written against Mathlib's API.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,256 declarations, standard axioms only).
+- `cell_eq_learn`, `livedPast_eq`, `livedFuture_eq`, `native_disjoint_iff`, `invariant_separates`, `livedPast_invariant_iff`: the learner and its pair.
+- `sep_to_inv`, `inv_to_mem`, `hardwire`, `spine_mem`, `spine_inv`, `spine_sep`: the three strengths and hard-wiring.
+- `instanceCurriculum_hasExactCover_iff`, `exists_instance_noCover`, `exists_separator_circuit`, `exists_circuitSizeLE`: the hypothesis is not vacuous. Instances with no exact cover exist, separators exist, and every function has some circuit.
+- `encodeEC_mem_iff`, `nativeInPpoly_of_inPpoly`, `spine`, `spine_ec`, `np_not_in_ppoly`, `p_ne_np`: the conclusions.
+
+**Status.** This is a reduction pipeline, not a lower bound. All the difficulty is in MissingLowerBound.
+- It implies NP ⊄ P/poly (with ECinNP), so the known barriers (relativisation, natural proofs, algebrisation) apply to it in full.
+- Through the universal projection lemma and Cook–Levin (recalled), the Mem form for some family of curricula is equivalent to NP ⊄ P/poly. The Sep form on A₅ instances is a priori stronger.
+- What the chain gives is a precise target. Every rung (S1, S2, S3, decision trees, AC⁰, AC⁰[p]) is MissingLowerBound with a weaker class of circuits.
+
+**Not in Lean.**
+- ECinNP and PsubPpoly on Mathlib's Turing machines: the first needs a hand-written verified verifier, the second a tableau simulation by circuits.
+- The Cook–Levin step.
+- Wiring the rungs and the universal branch (with a size bound) into the spine, a later phase.
+
+## The host map F_H: never injective when 3 | |G|; inverting it is AC⁰-hard (folklore in substance) and open at AC⁰[p]; a doubled host with Θ(n)-uniform cuts that is not the rung of CIRCUIT-RUNGS §10 (paper, refereed; `last-gate/HOST-MAP.md`)
+
+**Claim.** Collaborator KH's results on the host map F_H : G^n → G^m, z ↦ (z_a z_b z_c)_j, whose image is the set of satisfiable right-hand sides b of the instance curriculum C_b, in the form refereed by R6. The elementary part is in Lean (next entry).
+- **F_H is never injective when 3 | |G|.** For t of order 3 and z ∈ C_G(t)^n, F_H(z·t) = F_H(z) on every host (the Z₃-twist). The earlier working hypothesis "F_H is probably injective when m ≥ n" is false, for every Δ. The host-independent twists are exactly x ↦ x·s with s central and s³ = e. Abelian twists inside a subgroup F_p^r exist iff ker_{F_p} M ≠ 0 (M the incidence matrix); over F₂ there is none w.h.p. (R6).
+- **Position freedom (R6).** A variable that occurs only at position 1, or only at position 3, of its constraints can take any value in a collision; random hosts have about 2n·3^{−Δ} of them. So F_H is not injective even on the inputs two of whose coordinates generate A₅ ((INJ_gen) fails w.h.p.), and KH's hypothesis (NC_5) fails at these variables: choosing a pin of order 5 does not avoid the known collision families.
+- **Stopping sets.** The support of a collision is a stopping set of the host. W.h.p. every collision differs in at least (δ_stop − o(1))n coordinates (δ_stop = 0.4924 at Δ = 4, by a direct first moment), and unit propagation inverts F_H in time 60^{(1−δ_stop+η)n}·poly(n). The other collision families (A₄ quotients, metabelian kernels in S₃ and D₅, a symmetric ansatz for generic collisions) are heuristic.
+- **AC⁰ (Theorem 2.3; folklore in substance).** If every set of at most k constraints has a private variable, F_H(U) is k-wise uniform, and no depth-h AC⁰ circuit of size exp(k^{Ω(1/h)}) finds a preimage with probability above |G|^{n−m} + 2ε. Random hosts have k ≥ n/3600, for every G, Z₃ included. This is Applebaum's Proposition 4.10 (k-unique expansion ⇒ k-wise independence ⇒ AC⁰ is fooled, via Braverman), stated for latin predicates over a finite group.
+- **AC⁰[p].** The rung reduces to a one-sided robust low-degree statement (R-AI_p) on (F_H(U), U(G^m)) (Lemma 3.1). Exact parts, classical in substance: for m > n a non-trivial degree-1 annihilator of Im F_H over F_p exists iff p | |G^{ab}|, so none for A₅ (Lemma 3.2); for a prime q ∤ |G| there is none of degree up to about εn/8 on random hosts (Theorem 3.3, from the proof of Theorem A of `last-gate/DEGREE-INVARIANTS.md`). (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 1, and (R-AI_p) for every p, are open.
+- **The doubled host H_ext.** Two copies of H, with the variable v* set to g in one copy and to g′ ≠ g in the other, glued along m seam variables of degree 2 (constraints of arity 3 and 4). Its curriculum has a k_H(v*)-uniform cut, with k_H(v*) = Θ(n) w.h.p. Theorem 2.1 of `last-gate/CIRCUIT-RUNGS.md` holds for mixed arities (R6 completed KH's sketch), so by Theorem 5.2 there every depth-h AC⁰ separator has size exp(k_H(v*)^{Ω(1/h)}) − poly(N). The pair is a legitimate instance iff F_H has no collision (z, z′) with z_{v*} = g and z′_{v*} = g′. For G = Z₅ this holds unconditionally on hosts with ker_{F₅} M = 0 (R6).
+- **Corollary 4.2 (repaired, conditional).** For Δ ≥ 7, under (NC_5) at every v ∉ P1 ∪ P3 and a stopping-set hypothesis on the host, a failure of circuits of size 24·59·nσ + poly(n) to invert F_H with probability 1 − e^{−Ω(n)} over z gives an explicit native A₅ curriculum of the doubled host with no separator of size σ. (NC_5) away from P1 ∪ P3 is open, with low confidence. Proposition 4.1 (inversion through the universal lemma) is correct but has no instance: no domain on which F_H is proved injective is known.
+
+**Proved on paper** (author KH; refereed by R6, who checked every claim step by step, ran independent code for every computation reported, and whose corrections are included; the elementary part is in Lean, next entry).
+- **Repairs.** Corollary 4.2 as first stated assumed (NC_5) at every v, which fails w.h.p., so it was vacuous; it is restricted to v ∉ P1 ∪ P3, with the stopping-set hypothesis and success measured over z. The pinned robust statement for the doubled host needs a threshold strictly above 1/2, posed for both pinned maps, with unsatisfiability in place of injectivity. In Theorem 2.3 the test counts the size of the circuit twice (2S). Remark (ii) of Theorem 3.3 has degree 3d + 3. KH's "minimum collision supports" are minimum stopping sets. The fraction of inputs with a Z₃ sibling is (10·3^n − 9)/60^n.
+- **R6's own arguments.** Position freedom and its consequences; the metabelian kernel family; full F₂-rank w.h.p.; the completion of Theorem 2.1 for mixed arities; the Z₅ instance; the analogy with the ladder host H_L and the assessment of the doubled-host rung; the outline of the two-host variant.
+
+**Reading.**
+- **Injectivity.** Exact injectivity, which the bit pairs of the universal projection lemma need, is false for F_H and open for every proposed variant. Collisions are far apart and, in the known families, exponentially rare.
+- **Inversion.** At AC⁰ the rung is folklore in substance and holds for every finite group; at AC⁰[p] it is open where it matters (A₅ at p ∈ {2, 3, 5} for the exact statement, every p for the robust one). At P/poly a proof would prove NP ⊄ P/poly, indeed UP ⊄ P/poly.
+- **The doubled host is not the AC⁰ rung of `last-gate/CIRCUIT-RUNGS.md` §10.** H_ext is the template of the ladder host H_L with the two paths replaced by expanders. Its rung holds for Z₅ too, with nothing specific to A₅, and (K) of `CIRCUIT-RUNGS.md` §5.4 is untouched. What it shows: Θ(n)-uniform cuts exist on some expanding host families that are not 3-uniform and have a degree-2 seam, whereas the obstructions of `CIRCUIT-RUNGS.md` §5.5 (see its erratum) concern 3-uniform hosts whose variables all have degree ≥ 3. Whether H_ext can be brought back to 3-uniform 4-regular hosts while keeping k-uniformity is open.
+
+**Scope.**
+- **Lean.** The Z₃-twist, the host-independent twists, the abelian criterion, position freedom and Lemma 3.2 (next entry). Everything else is on paper.
+- **Checks.** R6's own code: Z₃-twist and P1/P3 collisions up to n = 60,000; kernel dimensions over F₂, F₃, F₅ on 24 hosts; exact minimum stopping and stuck sets by CP-SAT (Δ = 4, n ≤ 60); exact distributions for Lemma 2.1 and its pinned version; degree-1 annihilators; Theorem 2.1 on mixed-arity curricula (300 trials, 0 mismatches) and the cut uniformity of H_ext. They detect reasoning errors; they do not replace the proofs. The scripts are in the working notes, not in the repository.
+- **Literature.** R6 read Proposition 4.10 and §4.2.1 of Applebaum's survey of random local functions (ECCC TR15-027); the rest is recalled (Braverman, Tal, Harsha–Srinivasan, Razborov–Smolensky, BGMT, KMOW, Grollmann–Selman, Ko). The A₅ host map is the block-local PRG candidate of BBKK.
+- **The class.** AC⁰ and AC⁰[p] are weak classes. Nothing here is a lower bound against a strong class, nothing here establishes that F_H or any variant is injective or one-way, and none of this bears on P versus NP directly.
+
+## The host map F_H in Lean: the Z₃ twist, host-independent twists, position freedom and degree-1 annihilators (Lean, `lean/HostMap.lean`)
+
+**Claim.** The elementary part of collaborator KH's results on the host map F_H : G^n → G^m, z ↦ (z_a z_b z_c)_j, is machine-checked, in the form refereed by R6. C_b is satisfiable iff b lies in the image of F_H. The paper write-up, with the parts not formalised, is `last-gate/HOST-MAP.md` (previous entry).
+- **F_H is never injective when 3 divides |G|.** If t³ = 1 and every z_v commutes with t, then F_H(z·t) = F_H(z) on every host. R6's position form needs the commutation only at the second and third positions of each constraint. So for A₅, F_H is never injective. This corrects an earlier guess that F_H might be injective when m ≥ n.
+- **Host-independent twists.** A coordinatewise map φ preserves F_H on every host with injective scopes iff φ(x) = x·s with s central and s³ = 1. The formal statement needs n ≥ 3: for n < 3 there is no such host with a constraint, and every φ qualifies. One constraint with injective scope already forces the identity φ(a)φ(b)φ(c) = abc.
+- **Position freedom (R6).** A variable v that occurs only in the first position of its constraints, or only in the last, is free in collisions. For every g, of order 5 for instance, some collision has z_v = g and z′_v ≠ g. This refutes KH's hypothesis (NC_5) at such variables; on random hosts they are a linear number, about 2n·3^{−Δ} (not formalised).
+- **Degree-1 annihilators (KH's Lemma 3.2).** On a simple host, every degree-1 polynomial c + Σ_j φ_j(y_j) over a field K that vanishes on the image of F_H is trivial when G has no nonzero morphism to (K, +). Conversely, such a morphism and a left kernel vector of the incidence matrix give one. With n < m, a non-trivial one exists iff Hom(G, (K, +)) ≠ 0. A₅ is perfect, so it has none over any field: the calibration against the Z₃ twin, which has one over F₃.
+- **Abelian twists.** For G = (K, +), F_H is injective iff the incidence matrix over K has trivial kernel.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 11,480 declarations, standard axioms only).
+- `forall_sat_iff`, `satisfiable_iff`: satisfiability as membership in the image.
+- `hostMap_mul_const`, `hostMap_mul_const_of_pos`, `hostMap_const_mul_of_pos`, `not_injective_of_pow_three`, `not_injective_of_three_dvd_card`, `not_injective_alternatingGroup_five`: the Z₃ twist.
+- `twist_iff`, `twist_of_hostMap`, `forall_host_twist_iff`: host-independent twists.
+- `collision_update_of_onlyFirst`, `collision_update_of_onlyLast`, `exists_collision_of_onlyFirst`, `exists_collision_of_onlyLast`, `exists_collision_alternatingGroup_five`: position freedom.
+- `degOne_const`, `annihilator_of_hom`, `degOne_iff`, `noHom_alternatingGroup_five`, `degOne_const_alternatingGroup_five`: degree-1 annihilators.
+- `hostMap_eq_iff_mulVec`, `injective_iff_ker`: abelian twists.
+
+**Scope.** Not in Lean:
+- the counts (the A₄ family, kernel families), the frequency of positions that are only first or only last on random hosts, and the converse that only those variables can leave the centraliser of t;
+- the failure of (INJ_gen), full rank over F₂, stopping sets and the first moments;
+- the AC⁰ rung for inverting F_H (folklore in substance), Lemma 3.1, the gluing lemma and Theorem 3.3, and the doubled host H_ext;
+- the equivalence between Hom(G, F_p) ≠ 0 and p dividing |G^ab|.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

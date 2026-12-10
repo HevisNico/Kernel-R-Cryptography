@@ -1,0 +1,10 @@
+K4 all triples planted m=4 solutions=2 covers=2 bijection=True lessons=14640 ports=729 48s
+K4 all triples planted m=4 solutions=4 covers=4 bijection=True lessons=14640 ports=729 114s
+K4 all triples planted m=4 solutions=4 covers=4 bijection=True lessons=14640 ports=729 168s
+K4 all triples random m=4 solutions=2 covers=2 bijection=True lessons=14640 ports=729 228s
+K4 all triples random m=4 solutions=0 covers=0 bijection=True lessons=14640 ports=729 294s
+K4 all triples random m=4 solutions=1 covers=1 bijection=True lessons=14640 ports=729 378s
+n6 d3 planted m=6 solutions=1 covers=1 bijection=True lessons=21960 ports=1093 628s
+n6 d3 planted m=6 solutions=1 covers=1 bijection=True lessons=21960 ports=1093 884s
+n6 d3 planted m=6 solutions=1 covers=1 bijection=True lessons=21960 ports=1093 1126s
+n6 d3 random m=6 solutions=1 covers=1 bijection=True lessons=21960 ports=1093 1326s

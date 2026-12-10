@@ -1,0 +1,12 @@
+(0, 'bits_affdim') 18
+(0, 'onehot', 2) 3
+(0, 'onehot', 3) 3
+(0, 'onehot', 5) 3
+(33, 'bits_affdim') 18
+(33, 'onehot', 2) 3
+(33, 'onehot', 3) 3
+(33, 'onehot', 5) 3
+(7, 'bits_affdim') 18
+(7, 'onehot', 2) 3
+(7, 'onehot', 3) 3
+(7, 'onehot', 5) 3

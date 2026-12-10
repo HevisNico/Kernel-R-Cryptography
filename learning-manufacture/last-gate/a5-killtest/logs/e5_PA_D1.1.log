@@ -1,0 +1,5 @@
+{'n': 1024, 'D': 1.1, 'trial': 0, 'cdcl': False, 'conf': 57192, 'time': 1.5, 'walk_ok': True, 'walk_steps': 4909}
+{'n': 1024, 'D': 1.1, 'trial': 1, 'cdcl': False, 'conf': 128581, 'time': 3.7, 'walk_ok': True, 'walk_steps': 21852}
+{'n': 1024, 'D': 1.1, 'trial': 2, 'cdcl': False, 'conf': 154473, 'time': 5.2, 'walk_ok': True, 'walk_steps': 14037}
+{'n': 1536, 'D': 1.1, 'trial': 0, 'cdcl': 'timeout', 'conf': None, 'time': 300.1, 'walk_ok': True, 'walk_steps': 6116}
+{'n': 1536, 'D': 1.1, 'trial': 1, 'cdcl': 'timeout', 'conf': None, 'time': 300.1, 'walk_ok': True, 'walk_steps': 3187}

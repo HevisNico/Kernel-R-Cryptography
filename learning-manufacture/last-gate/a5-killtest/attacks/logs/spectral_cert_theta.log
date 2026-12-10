@@ -1,0 +1,9 @@
+=== certificate at m=Theta(n): LINEAR d=4 & d=5 regular hosts (the real regime) ===
+  d=4 n=  60 m=  80 thr=   5.3 | ||A|| planted   14.3 random   14.3 | refuted 0 false 0
+  d=4 n= 120 m= 160 thr=   5.3 | ||A|| planted   19.0 random   19.0 | refuted 0 false 0
+  d=4 n= 240 m= 320 thr=   5.3 | ||A|| planted   15.3 random   19.0 | refuted 0 false 0
+  d=4 n= 360 m= 480 thr=   5.3 | ||A|| planted   19.0 random   19.1 | refuted 0 false 0
+  d=5 n=  60 m= 100 thr=   6.7 | ||A|| planted   19.0 random   19.0 | refuted 0 false 0
+  d=5 n= 120 m= 200 thr=   6.7 | ||A|| planted   19.1 random   19.1 | refuted 0 false 0
+  d=5 n= 240 m= 400 thr=   6.7 | ||A|| planted   23.8 random   23.8 | refuted 0 false 0
+  d=5 n= 360 m= 600 thr=   6.7 | ||A|| planted   23.8 random   20.0 | refuted 0 false 0

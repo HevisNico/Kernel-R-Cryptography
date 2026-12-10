@@ -1,0 +1,22 @@
+max|W1|=8 sumW1^2=320 count=384
+max|W1|=12 sumW1^2=288 count=3840
+max|W1|=12 sumW1^2=304 count=5760
+max|W1|=12 sumW1^2=320 count=1920
+max|W1|=12 sumW1^2=352 count=3840
+max|W1|=12 sumW1^2=368 count=7680
+max|W1|=12 sumW1^2=384 count=7680
+max|W1|=12 sumW1^2=400 count=1920
+max|W1|=12 sumW1^2=416 count=3840
+max|W1|=12 sumW1^2=432 count=11520
+max|W1|=12 sumW1^2=448 count=9600
+max|W1|=12 sumW1^2=464 count=5760
+max|W1|=12 sumW1^2=480 count=7680
+max|W1|=12 sumW1^2=496 count=3840
+max|W1|=12 sumW1^2=512 count=11520
+max|W1|=12 sumW1^2=560 count=5760
+max|W1|=12 sumW1^2=576 count=1600
+max|W1|=12 sumW1^2=592 count=2400
+max|W1|=12 sumW1^2=640 count=960
+max|W1|=12 sumW1^2=720 count=32
+best 0x18fb3ab W1= [8, -8, -8, -8, -8] W2max 8
+maj5 in list True W1 [12, 12, 12, 12, 12]

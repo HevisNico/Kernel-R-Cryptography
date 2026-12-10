@@ -1,0 +1,31 @@
+e4_MAJ5_D1.25.jsonl
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 364.0 med time 0.00 | vote acc 0.812 | walk ok 6/6 med steps 128.0 (= 1.00 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 1003.5 med time 0.01 | vote acc 0.820 | walk ok 6/6 med steps 1068.5 (= 4.17 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 8605.5 med time 0.20 | vote acc 0.826 | walk ok 6/6 med steps 1050.0 (= 2.05 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 31666.0 med time 0.77 | vote acc 0.822 | walk ok 5/6 med steps 7838.0 (= 7.65 n)
+e4_PA_D1.1.jsonl
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 528.5 med time 0.00 | vote acc 0.716 | walk ok 6/6 med steps 672.0 (= 5.25 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 1618.0 med time 0.01 | vote acc 0.712 | walk ok 6/6 med steps 532.5 (= 2.08 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 9224.5 med time 0.17 | vote acc 0.715 | walk ok 6/6 med steps 1708.0 (= 3.34 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 64326.5 med time 1.78 | vote acc 0.718 | walk ok 6/6 med steps 3778.5 (= 3.69 n)
+e4_PA_D1.25.jsonl
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 555.0 med time 0.00 | vote acc 0.762 | walk ok 6/6 med steps 42.0 (= 0.33 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 1572.5 med time 0.01 | vote acc 0.732 | walk ok 6/6 med steps 473.0 (= 1.85 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 8093.5 med time 0.11 | vote acc 0.736 | walk ok 6/6 med steps 887.0 (= 1.73 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 42266.5 med time 1.12 | vote acc 0.722 | walk ok 6/6 med steps 1792.0 (= 1.75 n)
+e4_PA_D1.5.jsonl
+  n=64 inst=6 CDCL-refuted-random 6/6 med conf 182.0 med time 0.00 | vote acc 0.763 | walk ok 6/6 med steps 28.0 (= 0.44 n)
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 455.5 med time 0.00 | vote acc 0.767 | walk ok 6/6 med steps 51.0 (= 0.40 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 1322.5 med time 0.01 | vote acc 0.749 | walk ok 6/6 med steps 171.0 (= 0.67 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 7379.0 med time 0.11 | vote acc 0.754 | walk ok 6/6 med steps 434.5 (= 0.85 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 17443.0 med time 0.45 | vote acc 0.745 | walk ok 6/6 med steps 910.0 (= 0.89 n)
+e4_PA_D2.jsonl
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 310.5 med time 0.00 | vote acc 0.768 | walk ok 6/6 med steps 38.0 (= 0.30 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 1022.5 med time 0.01 | vote acc 0.767 | walk ok 6/6 med steps 92.5 (= 0.36 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 5085.5 med time 0.08 | vote acc 0.777 | walk ok 6/6 med steps 220.0 (= 0.43 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 13698.5 med time 0.46 | vote acc 0.781 | walk ok 6/6 med steps 417.5 (= 0.41 n)
+e4_PB_D2.jsonl
+  n=128 inst=6 CDCL-refuted-random 6/6 med conf 406.5 med time 0.00 | vote acc 0.779 | walk ok 6/6 med steps 41.0 (= 0.32 n)
+  n=256 inst=6 CDCL-refuted-random 6/6 med conf 970.0 med time 0.01 | vote acc 0.786 | walk ok 6/6 med steps 65.0 (= 0.25 n)
+  n=512 inst=6 CDCL-refuted-random 6/6 med conf 4632.5 med time 0.06 | vote acc 0.769 | walk ok 6/6 med steps 204.5 (= 0.40 n)
+  n=1024 inst=6 CDCL-refuted-random 6/6 med conf 13816.0 med time 0.41 | vote acc 0.776 | walk ok 6/6 med steps 385.0 (= 0.38 n)

@@ -1,0 +1,10 @@
+{"d": 4, "n": 9, "m": 12, "trial": 0, "unique": true, "t_unique": 0.2, "pres": [[9, 0], [9, 0]], "abs_var": [[7, 0], [4, 0]], "abs_con": [[3, 0], [5, 0]], "secs": 2}
+{"d": 4, "n": 12, "m": 16, "trial": 0, "unique": true, "t_unique": 0.28, "pres": [[12, 0], [12, 0]], "abs_var": [[11, 0], [5, 0]], "abs_con": [[5, 0], [9, 0]], "secs": 7}
+{"d": 4, "n": 12, "m": 16, "trial": 1, "unique": true, "t_unique": 0.4, "pres": [[9, 0], [12, 0]], "abs_var": [[9, 0], [7, 0]], "abs_con": [[4, 0], [9, 0]], "secs": 15}
+{"d": 4, "n": 12, "m": 16, "trial": 2, "unique": true, "t_unique": 0.37, "pres": [[11, 0], [12, 0]], "abs_var": [[5, 0], [9, 0]], "abs_con": [[8, 0], [7, 0]], "secs": 23}
+{"d": 4, "n": 18, "m": 24, "trial": 0, "unique": true, "t_unique": 1.91, "pres": [[18, 1], [18, 1]], "abs_var": [[15, 0], [15, 0]], "abs_con": [[4, 0], [14, 0]], "secs": 321}
+{"d": 4, "n": 18, "m": 24, "trial": 1, "unique": true, "t_unique": 3.32, "pres": [[18, 1], [18, 0]], "abs_var": [[14, 0], [14, 0]], "abs_con": [[12, 0], [12, 0]], "secs": 538}
+{"d": 4, "n": 18, "m": 24, "trial": 2, "unique": true, "t_unique": 5.45, "pres": [[18, 0], [18, 0]], "abs_var": [[17, 0], [15, 0]], "abs_con": [[14, 0], [5, 0]], "secs": 670}
+{"d": 4, "n": 24, "m": 32, "trial": 0, "unique": true, "t_unique": 5.01, "pres": [[23, 2]], "abs_var": [[21, 0]], "abs_con": [[18, 0]], "secs": 437}
+{"d": 4, "n": 24, "m": 32, "trial": 1, "unique": true, "t_unique": 3.34, "pres": [[22, 4]], "abs_var": [[21, 0]], "abs_con": [[21, 0]], "secs": 627}
+{"d": 4, "n": 30, "m": 40, "trial": 0, "unique": true, "t_unique": 12.39, "pres": [[24, 6]], "abs_var": [[29, 2]], "abs_con": [[26, 0]], "secs": 1046}

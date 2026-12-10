@@ -1,0 +1,9 @@
+{"n": 60, "c": 0.1, "m": 46, "P": 46, "thr": 3.066666666666667, "normA_planted": 10.531128874149275, "normA_random": 14.266281297335398, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.1, "m": 46, "P": 46, "thr": 3.066666666666667, "normA_planted": 14.305251910837331, "normA_random": 10.531128874149275, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.1, "m": 46, "P": 46, "thr": 3.066666666666667, "normA_planted": 14.30525191083733, "normA_random": 14.2662812973354, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.3, "m": 139, "P": 139, "thr": 9.266666666666667, "normA_planted": 23.832956562331958, "normA_random": 23.78505411260521, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.3, "m": 139, "P": 139, "thr": 9.266666666666667, "normA_planted": 33.2568164921976, "normA_random": 29.532562594670797, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.3, "m": 139, "P": 139, "thr": 9.266666666666667, "normA_planted": 33.2568164921976, "normA_random": 29.532562594670797, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.6, "m": 278, "P": 278, "thr": 18.533333333333335, "normA_planted": 35.39196791520436, "normA_random": 35.27418734502844, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.6, "m": 278, "P": 278, "thr": 18.533333333333335, "normA_planted": 48.53124121246593, "normA_random": 48.61458424144985, "refuted_random": false, "false_refute_planted": false}
+{"n": 60, "c": 0.6, "m": 278, "P": 278, "thr": 18.533333333333335, "normA_planted": 38.078003356073275, "normA_random": 42.81182993741253, "refuted_random": false, "false_refute_planted": false}

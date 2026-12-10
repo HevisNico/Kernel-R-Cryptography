@@ -1,0 +1,3 @@
+3-forcing PA True PB True MAJ5 True
+exhaustive all-orders (k=3, MAJ3, n=3, m=1): instances 6 mismatches 0 | finals == maximal packing unions
+k=5 PA: states 1386 mismatch(exact cover vs range) 0 | constructed orders reaching s_b: 329 | random orders reaching an unlived s_b: 0 of 31710

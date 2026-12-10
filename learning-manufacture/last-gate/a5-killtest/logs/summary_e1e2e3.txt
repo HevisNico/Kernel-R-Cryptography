@@ -1,0 +1,67 @@
+E1 {'P': '0x18fb3ab', 'insensitive_pairs': 100}
+n D | inst | unique-past frac | mean #pasts (cap40) | min dist (vars) median | min switch (lessons) median | free vars mean | 1-var switches mean
+(16, 1.5) 20 0.3 3.1 1.0 10.0 0 1.1
+(16, 2) 20 0.8 1.2 1.0 16.0 0 0.2
+(16, 3) 20 1.0 1 - - 0 0
+(16, 4) 20 1.0 1 - - 0 0
+(24, 1.5) 20 0.3 2.9 1.0 12.0 0 1.1
+(24, 2) 20 0.55 2 1 12 0 0.55
+(24, 3) 20 0.95 1.1 1 34 0 0.05
+(24, 4) 20 1.0 1 - - 0 0
+(32, 1.5) 20 0.35 5.2 1 10 0 1.15
+(32, 2) 20 0.65 2.1 1 12 0 0.6
+(32, 3) 20 1.0 1 - - 0 0
+(32, 4) 20 1.0 1 - - 0 0
+(48, 1.5) 20 0.05 11.9 1 8 0 2.75
+(48, 2) 20 0.2 3.4 1.0 14.0 0 1.35
+(48, 3) 20 0.95 1.1 1 28 0 0.05
+(48, 4) 20 0.95 1.1 1 22 0 0.05
+(64, 1.5) 20 0.05 20.6 1 8 0 3.7
+(64, 2) 20 0.3 4.5 1.0 11.0 0 1.35
+(64, 3) 20 0.8 1.3 1.0 20.0 0 0.25
+(64, 4) 20 1.0 1 - - 0 0
+
+E2 random/planted s_b: local coverage and lived
+('planted_b', 12, 2, True, True) 6
+('planted_b', 16, 2, True, True) 6
+('planted_b', 16, 3, True, True) 6
+('planted_b', 20, 2, True, True) 6
+('planted_b', 24, 2, True, True) 6
+('random_b', 12, 2, True, False) 6
+('random_b', 16, 2, True, False) 6
+('random_b', 16, 3, True, False) 6
+('random_b', 20, 2, True, False) 6
+('random_b', 24, 2, True, False) 6
+E2 swaps of planted s_b: (removed type, same constraint) -> counts of (local_cov, lived)
+('C', False) {(True, False): 590}
+('C', True) {(True, False): 590, (True, True): 20}
+('X', False) {(True, False): 1200}
+('q', False) {(True, False): 1200}
+
+E3 e3_MAJ5_D2.jsonl
+n | inst | conf UNSAT random (med) | conf SAT planted (med) | vote acc | walk ok | LP feas planted/random | GF2 solv p/r | UP no-conflict p/r | gadget CDCL random med | tw ub med | MUS random med
+16 10 31.0 11.0 0.8 10/10 10/10 0/10 10/10 10/10 10/10 10/10 10.0 13.0 6.5
+24 10 51.0 39.0 0.8 10/10 10/10 0/10 10/10 10/10 10/10 10/10 9.5 19.0 7.5
+32 10 69.0 64.0 0.834 10/10 10/10 0/10 10/10 10/10 10/10 10/10 13.0 25.0 10.0
+48 10 110.0 62.0 0.827 10/10 10/10 0/10 10/10 10/10 10/10 10/10 18.0 36.0 11.5
+64 10 156.0 135.0 0.808 10/10 10/10 0/10 10/10 10/10 10/10 10/10 16.0 47.5 -
+96 10 192.0 267.5 0.865 10/10 10/10 0/10 10/10 10/10 10/10 10/10 - 71.0 -
+
+E3 e3_PA_D2.jsonl
+n | inst | conf UNSAT random (med) | conf SAT planted (med) | vote acc | walk ok | LP feas planted/random | GF2 solv p/r | UP no-conflict p/r | gadget CDCL random med | tw ub med | MUS random med
+16 10 36.0 15.5 0.781 10/10 10/10 10/10 10/10 10/10 10/10 10/10 13.5 13.0 7.0
+24 10 50.5 46.0 0.792 10/10 10/10 10/10 10/10 10/10 10/10 10/10 13.0 18.5 9.5
+32 10 70.5 68.5 0.791 10/10 10/10 10/10 10/10 10/10 10/10 10/10 13.5 24.0 12.0
+48 10 125.0 77.5 0.762 10/10 10/10 10/10 10/10 10/10 10/10 10/10 14.5 36.0 16.0
+64 10 159.0 130.0 0.781 10/10 10/10 10/10 10/10 10/10 10/10 10/10 15.0 47.0 -
+96 10 319.0 220.0 0.787 10/10 10/10 10/10 10/10 10/10 10/10 10/10 - 71.0 -
+128 10 384.0 403.5 0.771 10/10 10/10 10/10 10/10 10/10 10/10 10/10 - 94.0 -
+
+E3 e3_PA_D3.jsonl
+n | inst | conf UNSAT random (med) | conf SAT planted (med) | vote acc | walk ok | LP feas planted/random | GF2 solv p/r | UP no-conflict p/r | gadget CDCL random med | tw ub med | MUS random med
+16 10 30.0 15.0 0.831 10/10 10/10 10/10 10/10 10/10 10/10 10/10 14.0 14.0 8.0
+24 10 59.0 32.5 0.821 10/10 10/10 10/10 10/10 10/10 10/10 10/10 10.5 20.0 9.5
+32 10 71.5 23.5 0.828 10/10 10/10 10/10 10/10 10/10 10/10 10/10 13.0 27.0 11.0
+48 10 76.5 81.0 0.831 10/10 10/10 10/10 10/10 10/10 10/10 10/10 12.5 39.0 13.5
+64 10 150.5 128.5 0.822 10/10 10/10 10/10 10/10 10/10 10/10 10/10 14.0 52.0 -
+96 10 213.0 180.0 0.83 10/10 10/10 10/10 10/10 10/10 10/10 10/10 - 78.0 -

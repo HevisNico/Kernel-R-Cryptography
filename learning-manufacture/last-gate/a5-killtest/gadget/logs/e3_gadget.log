@@ -1,0 +1,23 @@
+(d) b=0 marginal map 180x3600 ranks: {2: 178, 3: 178, 5: 178, 0: 178}
+(d) b=7 marginal map 180x3600 ranks: {2: 178, 3: 178, 5: 178, 0: 178}
+(d) b=31 marginal map 180x3600 ranks: {2: 178, 3: 178, 5: 178, 0: 178}
+n=6 m=8 planted: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 8.9s | root UP ok=True implied lesson literals=0
+n=6 m=8 random-UNSAT: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 9.3s | root UP ok=True implied lesson literals=0
+n=6 m=8 planted: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 9.6s | root UP ok=True implied lesson literals=0
+n=6 m=8 random-UNSAT: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 9.3s | root UP ok=True implied lesson literals=0
+n=6 m=8 planted: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 8.5s | root UP ok=True implied lesson literals=0
+n=6 m=8 random-UNSAT: lessons inside s=29160 ports=1456 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 8.8s | root UP ok=True implied lesson literals=0
+n=9 m=12 planted: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 16.8s | root UP ok=True implied lesson literals=0
+n=9 m=12 random-UNSAT: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 16.4s | root UP ok=True implied lesson literals=0
+n=9 m=12 planted: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 14.9s | root UP ok=True implied lesson literals=0
+n=9 m=12 random-UNSAT: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 15.8s | root UP ok=True implied lesson literals=0
+n=9 m=12 planted: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 19.9s | root UP ok=True implied lesson literals=0
+n=9 m=12 random-UNSAT: lessons inside s=43740 ports=2184 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 20.1s | root UP ok=True implied lesson literals=0
+n=12 m=16 planted: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 39.1s | root UP ok=True implied lesson literals=0
+n=12 m=16 random-UNSAT: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 42.4s | root UP ok=True implied lesson literals=0
+n=12 m=16 planted: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 48.8s | root UP ok=True implied lesson literals=0
+n=12 m=16 random-UNSAT: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 50.5s | root UP ok=True implied lesson literals=0
+n=12 m=16 planted: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 48.4s | root UP ok=True implied lesson literals=0
+n=12 m=16 random-UNSAT: lessons inside s=58320 ports=2912 min multiplicity=119 | LP status=0 (Optimization terminated successfully) 55.6s | root UP ok=True implied lesson literals=0
+(e) K4 UNSAT b=[53, 47, 57, 13]: rank(A), rank(A|1) over GF(2),GF(3),GF(5): {2: (716, 716), 3: (716, 716), 5: (716, 716)} -> solvable (no refutation) iff equal
+(e) K4 UNSAT b=[44, 9, 58, 17]: rank(A), rank(A|1) over GF(2),GF(3),GF(5): {2: (716, 716), 3: (716, 716), 5: (716, 716)} -> solvable (no refutation) iff equal
