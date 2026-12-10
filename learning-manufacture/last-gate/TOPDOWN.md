@@ -717,11 +717,12 @@ a hardness that is "only monotone" does not exist there.
 ## 5ter. Barriers (W)
 
 Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2
-and S3 results cited in the per-rung table: the S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3
-statements come from `DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over
-F₂, F₃ and F₅, is open). None of W's items is in Lean or has been reviewed by a second collaborator. The literature
-items are [recalled]: W read their abstracts, and the CHOPRS text. (E7) of §6 already asked for a non-natural
-argument; this section says where the known barriers sit on the route.
+and S3 results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from D's notes.
+The S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3 statements come from `DEGREE-INVARIANTS.md`
+(its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over F₂, F₃ and F₅, is open). None of W's or D's
+items is in Lean or has been reviewed by a second collaborator. W's literature items are [recalled]: W read their
+abstracts, and the CHOPRS text; D's are tagged in D's block. (E7) of §6 already asked for a non-natural argument;
+this section says where the known barriers sit on the route.
 
 - **Invariants are constructive but not large.** [paper] For a fixed curriculum C, the property "σ
   is an invariant of C" has density at most 2^{−(|A_C|+|B_C|)}; for the A₅ gadget this is at most
@@ -800,6 +801,140 @@ argument; this section says where the known barriers sit on the route.
   [recalled, abstract]). The only known non-natural technique compatible with it is Williams'
   algorithmic method, and it yields NEXP or NQP lower bounds, not NP ⊄ P/poly [recalled]. No known
   technique turns global closure into size without naturalizing.
+
+**Algorithmic doors (D).** D examined three doors: the algorithmic method (satisfiability
+algorithms ⇒ lower bounds), learning ⇒ lower bounds, and range avoidance. This block is not
+obstruction D of §5 (the selector cube). None of its items is in Lean or has been reviewed by a
+second collaborator. D read the texts of Williams (SICOMP 2016) and OS17 (Oliveira–Santhanam), so
+they are [cited], and KKO13 and FK09 are cited through OS17; every other paper below is [recalled]
+(an abstract, a search snippet, or memory). Notation: 𝒮 is a circuit class; Inv_𝒮(C) is the least
+size of an 𝒮-circuit computing an invariant of C (a set containing ∅, excluding [N], closed under
+lived steps w → w ⊔ L); a CTI (counterexample to induction) of σ is a pair (w, L) with L ∈ C,
+L ∩ w = ∅, σ(w) = 1 and σ(w ⊔ L) = 0.
+
+- **INV-CHECK is satisfiability (R1, R2).** INV-CHECK_𝒮: given C and an 𝒮-circuit σ, decide
+  whether {σ = 1} is an invariant of C.
+  - (R1) [paper] {σ = 1} is not an invariant iff σ(∅) = 0, or σ([N]) = 1, or for some L ∈ C the
+    circuit σ|_{L←0} ∧ ¬σ|_{L←1} is satisfiable (disjointness is automatic once w is 0 on L). So
+    INV-CHECK_𝒮 takes |C| satisfiability calls for AND₂∘(𝒮, ¬𝒮) on at most N variables; savings
+    are kept up to the factor |C|.
+  - (R2) [paper] Conversely, for g on n variables take the ports [n] ∪ {p}, the one-lesson
+    curriculum {{p}} and σ′(x, x_p) = [x ≠ 1ⁿ] ∧ (¬x_p ∨ ¬g(x)). Then σ′ is an invariant iff g has
+    no satisfying assignment other than 1ⁿ, which is tested apart. Since N = n + 1, an INV-CHECK
+    algorithm in time 2^N/N^{ω(1)} gives a SAT algorithm in time 2^n/n^{ω(1)}.
+  - [paper] For classes closed under restriction, negation, and AND₂ or OR with a literal (ACC⁰,
+    TC⁰, THR∘THR up to AND₂, P/poly), INV-CHECK_𝒮 ≡ SAT(AND₂∘𝒮) up to polynomial factors, with
+    savings preserved. A single singleton lesson suffices in the hard direction, so the structure
+    of the curriculum (locality, latin, A₅) is irrelevant to the complexity of the check.
+  - Counting version. [paper; CW19 recalled] For closed classes, estimating the CTI density of an
+    𝒮-candidate is at least CAPP for 𝒮 (by R2, the CTI density of σ′ is Pr_{x ≠ 1ⁿ}[g(x) = 1])
+    and at most CAPP for AND₂∘𝒮 (by R1). With CW19 (Chen–Williams, CCC 2019), non-trivial
+    CTI-density estimation for polynomial-size THR∘MAJ candidates would give NEXP ⊄ THR∘THR.
+  - Search version. [paper; definitions] For a fixed curriculum C* with Inv_𝒮(C*) > s, INV-CHECK on
+    𝒮-circuits of size s always answers no. The non-trivial task is CTI-REFUTE(C*, s): given such a
+    σ, output an endpoint violation or a CTI. The output is checkable in polynomial time (closure is
+    local), and the problem is total iff the lower bound holds: a TFNP-type problem, non-uniform in
+    C*, the refuter of constructive separations (CJSW, FOCS 2021) for invariants.
+- **Witness length: no rung of the curriculum ladder matches the algorithmic method.**
+  - [paper] Dynamic programming over the subsets of w decides w ∈ A_C in time 2^{|w|}·|C|·N, so
+    A_C ∈ DTIME[2^N·|C|]. For C computable in time T: if |C| = poly(N), A_C ∈ NP (a packing is a
+    witness of ≤ N·log|C| bits), so a superpolynomial Inv_𝒮 gives NP ⊄ 𝒮 in pair form; if
+    |C| = 2^{O(N)} and C is E-uniform, A_C ∈ E, and conversely, through the curricula C_f of Prop L
+    below, E ⊄ 𝒮 iff some E-uniform curriculum family has superpolynomial 𝒮-invariants; in between,
+    NTIME[T] with short (≤ N·log T) witnesses. Calibration: a superpolynomial Inv_ACC⁰ for the
+    P-uniform A₅ family would give NP ⊄ ACC⁰, open and stronger than the known NQP ⊄ ACC⁰ (MW18
+    [recalled]); a superpolynomial Inv_TC⁰ would give NP ⊄ TC⁰, open (even NEXP ⊄ THR∘THR is open).
+  - [paper, sketch] Williams-type lower bounds (NEXP and NQP ⊄ ACC⁰; NE/1 ∩ coNE/1 without ACC⁰
+    circuits of size n^{log n}) come from NTIME with witnesses much longer than the circuit bound:
+    the instances are succinct and the satisfiability check runs over the index bits of the
+    witness. In a curriculum the witness, a packing, lives in the state space (≤ N·log|C| bits).
+    Encoding such a language into curricula forces N ≥ witness length, and the bound becomes
+    N^{o(1)}. At exponential size nondeterminism disappears (A_C ∈ E by dynamic programming).
+  - [cited + paper] Williams (SICOMP 2016, Theorems 1.1–1.2): NEXP ⊄ 𝒞 iff some polynomial-time
+    property useful against 𝒞 exists, with no largeness condition. "σ is an invariant of C" is such
+    a property (time 2^{O(N)}·|C| on the truth table), useful against 𝒮 iff Inv_𝒮(C) is
+    superpolynomial, and not large: Williams' shape, as W noted. For a P-uniform C, usefulness
+    already gives NP ⊄ 𝒮, far more than NEXP ⊄ 𝒮; the direction from NEXP ⊄ 𝒞 to a property builds
+    the property from NEXP-hard functions, not from invariants of polynomial-size curricula.
+  - [paper, sketch] The NOT budget. Satisfiability for circuits with Fisch(n) − 1 NOTs is
+    savings-equivalent to general Circuit-SAT (Prop C of `README.md`, constructive once the non-hard
+    case is forced: one dummy variable if n + 1 = 2^m, or g(0ⁿ) and g(1ⁿ) tested apart). At
+    Fisch(n) − 2 an exponential bound for an explicit NP function is already in Lean
+    (`lean/FischPoly.lean`), so NEXP ⊄ [Fisch(n) − 2 circuits] is known. The algorithmic method
+    applied to the NOT budget gives nothing new on either side of the last gate.
+- **Prop L: CTI inference is at least exact learning.** [paper] In the CTI model the learner may
+  ask whether a set is a lesson, and may submit a candidate σ and receive an endpoint violation or a
+  CTI (ICE-style learning). For a target f on n bits take N = n + 2 ports [n] ∪ {p, q} and the
+  curriculum C_f with lessons S ∪ {p} for f(S) = 1 and T ∪ {q} for f([n] ∖ T) = 0. C_f has no exact
+  cover; on R = {S ∪ {p}} every invariant restricted to R is f; an invariant of size 2|f| + O(n)
+  exists; a CTI query is answered with one equivalence query on h(S) = σ(S ∪ {p}), and a lesson
+  query with one membership query. So CTI inference for 𝒮-invariants in time T(N) gives exact
+  MQ+EQ learning of any 𝒞 ⊆ 𝒮 (closed under AND, OR, NOT and projection) in time T(n + 2) + poly,
+  and non-triviality is preserved.
+  - [cited, through OS17] With KKO13, non-trivial deterministic CTI inference gives EXP ⊄ 𝒞; with
+    FK09, polynomial-time CTI inference gives EXP^NP ⊄ 𝒞 (BPEXP ⊄ 𝒞 if randomized). An OS17-type
+    consequence (randomized non-trivial ⇒ BPE ⊄ 𝒞) needs OS17's MQ+EQ version; D did not check it.
+  - [recalled] FISS (POPL 2020): learning from CTIs is harder than exact learning, with an
+    exponential query lower bound for polynomial-length invariants in the Hoare-query model.
+  - D's reading: correct but curriculum-free. The hardness already lives on the trivial curricula
+    C_f, the A₅ instances play no role, and the payoff is exactly KKO, FK and OS for the class of
+    invariants.
+  - [paper] The route's natural learner is a fixed greedy dynamics (apply the lessons in order, skip
+    on overlap). It has no hypothesis class, no accuracy notion and no queries, so it is not a
+    learning algorithm for a circuit class, and nothing in FK, KKO, OS or CIKK applies to it as such.
+  - [paper, sketch; CIKK recalled, OS17 cited] The closure property is not large (density bound
+    above), so CIKK extracts no learner from a closure-based argument. Conversely, an invariant lower
+    bound proved through a large property would give, by CIKK, a quasi-polynomial MQ learner for the
+    invariant class: harmless for AC⁰[p] (already learnable), excluded for TC⁰ of depth 4 (DDH or
+    LWE PRFs) and for P/poly. With the OS17 dichotomy, an exponentially secure BBKK A₅ candidate and
+    GGM would make P/poly not non-trivially learnable, consistent with "The host powers the barrier"
+    above.
+- **Range avoidance: the door relativizes.**
+  - [paper; standard] Relative to the oracle O = QBF, NP^O = P^O. So for every polynomial-size
+    curriculum C, A_C ∈ NP ⊆ P^O/poly and Inv^O(C) ≤ poly(N), with Inv measured with O-gates. No
+    relativizing technique therefore proves a superpolynomial Inv for polynomial-size curricula, nor
+    a superpolynomial Fisch(n) − 1 jump for an NP family (Kardeş' equivalence, `README.md` §0, is
+    combinatorial). The Avoid-based near-maximum lower bounds (CHR: S₂E/1 ⊄ SIZE[2^n/n]; Li:
+    S₂E ⊄ i.o.-SIZE[2^n/n]) state that their proofs relativize [recalled].
+  - [paper] No counting reason. Avoid is total by the dual weak pigeonhole principle. "Inv(C) >
+    |C|^c" has no such reason (there are more small circuits than curricula, and A_C ∈ NP), and
+    neither has a Fisch(n) − 1 gap: #{f : L(f) ≤ s} = 2^{Θ(s log s)} < #{f : L_{≤Fisch−1}(f) ≤ s^c},
+    so no compression forces L_{≤Fisch−1} ≫ L.
+  - [recalled] What Avoid does give is off target. Through the curricula C_f (N = n + 2, 2^{n+1}
+    lessons) and Li's single-valued FS₂P algorithm for Avoid, there are S₂E-uniform exponential-size
+    curricula with Inv ≥ 2^n/n, that is Inv ≈ |C|/log|C|: the wrong regime, since the route wants
+    Inv ≫ |C|. To use fixed-polynomial bounds of Kannan–Cai type (S₂P ⊄ SIZE(n^k)), the route would
+    need a disjoint NP pair that is not SIZE(n^k)-separable; none is known.
+  - D's verdict: closed for the route's target (relativization, no counting reason).
+- **The only contact: §8bis read as a proof complexity generator.** [paper, sketch] The A₅ block
+  map G_H : x ↦ (x_{W(j,1)} x_{W(j,2)} x_{W(j,3)})_j has linear stretch and is block-local (3 blocks
+  per output, NC⁰ of locality 18 in bits). Avoid(G_H) asks for an unsatisfiable right-hand side b.
+  An invariant of C_b with a short, p-checkable closure proof is a short proof that b ∉ Im G_H. So
+  "proof lower bounds kill provably closed invariants" (§8bis of `README.md`) reads: G_H is a proof
+  complexity generator in Krajíček's sense [recalled], a known framework. The payoff is in proof
+  complexity, not circuits. Demi-bits make Avoid hard for nondeterministic algorithms and give such
+  generators (arXiv 2511.14061 [recalled]). An FP^NP construction of a provably unsatisfiable b
+  would matter only if A₅-Avoid were as hard as NC⁰₄-Avoid (RSW22, GLW22: NC⁰₄-Avoid in FP^NP
+  would give rigid matrices [recalled]), which is unknown, and the route does not need an explicit
+  b.
+  - [recalled + paper, sketch] arXiv 2609.23228 (abstract): a random subset of the output bits of a
+    demi-bits generator is a proof complexity generator with probability Ω(1). Read on the route,
+    for a proof system P: if random A₅ systems with m = Θ(n) have no short P-refutation for a
+    noticeable fraction of b, then a random sub-system has no b with a short P-proof of
+    unsatisfiability, hence no P-provably closed small invariant for any b. This feeds §8bis, not
+    circuits.
+- **D's verdict and recommendation.** Door 1 (algorithmic): INV-CHECK ≡ SAT or CAPP of AND₂∘𝒮,
+  whose consequences are those of Williams' ACC⁰ bounds, MW18, Williams 2016 and CW19, with no
+  curriculum content (single-lesson curricula suffice); for the route's target it is closed by the
+  witness-length ladder (polynomial curricula give NP pairs, exponential ones give E), by the fact
+  that invariants are coNP-type certificates (guess-and-check runs backwards), and by the NOT
+  budget. Door 2 (learning): Prop L, correct but curriculum-free; the natural learner is not a
+  learner; CIKK cannot use closure. Door 3 (range avoidance): closed by relativization and the
+  absence of a counting reason; its only contact is the reading of §8bis above. The single step
+  with a lower-bound payoff reachable through these doors is non-trivial CAPP (that is, CTI-density
+  estimation) for polynomial-size THR∘MAJ, which gives NEXP ⊄ THR∘THR (CW19): curriculum-free, and
+  an open frontier since 2018–19. D's final report recommends recording these lemmas and investing
+  no further in these three doors (the recommendation is in D's report, not in the notes).
 
 ## 6. Requirements on an argument that escapes
 
@@ -989,3 +1124,12 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   A₅ over F₂, F₃ and F₅, is open (its Conjecture B). The S3 row of §5ter and the opening sentence of
   §5ter now point to it. Later the same day, the S3 row also mentions that file's Proposition B, a
   refereed no-go for pairwise-independent constructions in the modular case.
+- 2026-12-10: §5ter, block "Algorithmic doors (D)", from D's notes (not in Lean; not reviewed by a
+  second collaborator). Checking that a circuit is an invariant is satisfiability: R1 reduces
+  INV-CHECK to |C| SAT calls for AND₂∘(𝒮, ¬𝒮), and R2 reduces SAT to INV-CHECK with one singleton
+  lesson, so the structure of the curriculum plays no role [paper]; the CAPP and search versions.
+  Prop L: CTI inference is at least exact MQ+EQ learning, already on curricula C_f without structure
+  [paper]. The range-avoidance door relativizes (QBF oracle) and has no counting reason [paper]. The
+  witness-length obstruction [paper, sketch]. §8bis of `README.md` read as "the A₅ map is a proof
+  complexity generator" [paper, sketch]. D's final report recommends recording these lemmas and
+  investing no further in these doors. The opening sentence of §5ter now names D's block.

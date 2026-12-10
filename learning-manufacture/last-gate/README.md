@@ -512,6 +512,10 @@ predicate** (`MajXor*.lean`, `PangBridge.lean`), without Lemma 5′.
   slice functions are already monotone (1 above the slice, g on it). Monotonicity is not a refuge on
   the slice; the parameter of the barrier is the distance b to the slice, not the number of NOT
   gates. Details, locality, bounded arithmetic and a per-rung table: `TOPDOWN.md`, §5ter.
+- **Algorithmic doors** (D; not reviewed by a second collaborator). Checking that a given circuit
+  is an invariant is equivalent to SAT for AND₂ of circuits of its class, and one lesson already
+  makes it hard; CTI inference is at least exact learning; the range-avoidance door relativizes.
+  D recommends going no further there: `TOPDOWN.md`, §5ter, "Algorithmic doors (D)".
 - **Algebrization.** Not examined yet.
 
 ## 10. Scripts
@@ -609,3 +613,4 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   in substance). The modular case, which contains A₅ over F₂, F₃ and F₅, is open (Conjecture B).
   Added to the table of §10. Later the same day: the integer affine route and Proposition B, a
   refereed no-go for constructions whose constraint laws are all pairwise independent (§6.7 there).
+- 2026-12-10: §9, a pointer to D's block "Algorithmic doors (D)" in `TOPDOWN.md`, §5ter.
