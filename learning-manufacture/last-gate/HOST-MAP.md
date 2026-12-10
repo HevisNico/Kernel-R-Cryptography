@@ -7,12 +7,15 @@ reduction of the AC⁰[p] rung to a robust low-degree statement and its exact pa
 3.2, the gluing lemma, Theorem 3.3; classical in substance), the doubled host H_ext with its claims
 (i)–(v), Proposition 4.1 (abstract) and Corollary 4.2 in its repaired form are [paper, refereed by
 a second collaborator]. Position freedom, the failure of (INJ_gen), full F₂-rank, the Z₅ instance
-of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Exact
-injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} and (R-AI_p)
-are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so
-is the image bridge of §1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
+of the H_ext rung and the analogy with the ladder host H_L are the referee's own arguments. Lemma
+3.2′ and its corollary (§3.2′: small bias against one-hot F_p-characters, and unions of affine
+subspaces) are [paper, refereed by R12]. Exact injectivity of every proposed variant of F_H,
+(NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond degree 1 and (R-AI_p) beyond the tests of §3.2′ are
+open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so is
+the image bridge of §1.10 (`lean/ImageBridge.lean`); list in §5; the rest is on paper. Nothing
 here uses KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
-there).** Written up on 2026-12-10. The theory is collaborator KH's.
+there).** Written up on 2026-12-10. The theory is collaborator KH's, except §1.10 and §3.2′,
+which the project owner proposed.
 Referee R6 checked every claim step by step, ran independent code for every computation reported
 here, and required the corrections that are included below; where KH and R6 differ, R6's version
 is given, and the repair is said. This file sits next to the rung AC⁰ / AC⁰[p] of
@@ -81,6 +84,13 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   ≤ c·s_exp/(2(c + 3)), about εn/8 on random hosts (Theorem 3.3: the proof of Theorem A of
   `DEGREE-INVARIANTS.md` gives a global measure M(d)). Classical in substance. Open: A₅ at
   p ∈ {2, 3, 5} beyond degree 1, and (R-AI_p) for every p.
+- **Degree 1, robustly (Lemma 3.2′)** [paper, refereed by R12; classical in substance]. If
+  Hom(G, Z_p) = 0, F_H(U) is η-biased against every one-hot F_p-character, η = exp(−Ω(k_H)). So it
+  fools every system of F_p-equations, a union of q such systems equal to Im F_H needs
+  q ≥ 1/(|G|^{n−m} + η), and tests of low affine complexity (few pivots, or a function of few
+  affine forms, such as quadratic forms of rank O(k_H)) are fooled. It holds for Z₃ at p = 2, so it
+  is a modular statement, not a non-abelian one; the constants bite only for n above about 10^7.
+  General degree 2 is open.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -496,6 +506,91 @@ function is such a polynomial.
   prediction in every case (2 hosts each; n = 15, and n = 12 for A₅): Z₃ over F₂: 0, over F₃: 6;
   S₃ over F₂: 5, over F₃ and F₅: 0; A₄ over F₂: 0, over F₃: 6; A₅ over F₂, F₃, F₅ and F₇: 0.
 
+### 3.2′ Degree 1, robustly: small bias, unions of affine subspaces [paper, refereed by R12]
+
+Classical in substance (see the first remark after the proof). The project owner proposed this
+rung. Referee R12 checked every step and ran independent code; the marks [checked by R12] below
+refer to R12's computations. R12's corrections are included: the hypothesis is Hom(G, Z_p) = 0,
+not perfection; no compactness argument is needed, because the factors take values in the p-th
+roots of unity; R12's elementary bound on ρ_p replaces the proposed box-norm bound, which is valid
+but 8 times weaker in the exponent; and the covering bound concerns OR∘AND∘MOD_p only for p = 2
+(see (ii)).
+
+Notation, in this subsection. N := |G|, ω := e^{2πi/p}. For g = (g_j)_j with g_j : G → F_p, put
+χ_g(y) := ω^{Σ_j g_j(y_j)} and r(g) := #{j : g_j non-constant}. A *system* is
+{y : Σ_j h_{i,j}(y_j) = a_i for i ≤ t}, for any t: in one-hot form, an affine subspace over F_p.
+
+**Lemma 3.2′.** Let Hom(G, Z_p) = 0. Let H have three distinct variables per constraint, no two
+constraints with the same variable set, and maximum degree Δ, and let every set of at most k
+constraints have a private variable. Put D_Δ := 1 + 3(Δ − 1)(2Δ − 1) (64 at Δ = 4),
+ζ_p := |N − 1 + ω|/N and ρ_p := |N³ − 1 + ω|/N³.
+- (L) For non-constant h : G → F_p and any a, b, c : G² → F_p, the function
+  Z(x, y, w) := h(xyw) + a(x, y) + b(x, w) + c(y, w) is not constant, and |E ω^Z| ≤ ρ_p.
+- (a) If r(g) ≤ k: E_z χ_g(F_H z) = E_U χ_g.
+- (b) If r(g) ≥ 1: |E_z χ_g(F_H z)| ≤ ρ_p^{⌈r(g)/D_Δ⌉} and |E_U χ_g| ≤ ζ_p^{r(g)}.
+- (c) Hence |E_z χ_g(F_H z) − E_U χ_g| ≤ η := ρ_p^{⌈(k+1)/D_Δ⌉} + ζ_p^{k+1} for every g.
+- (d) For every system T: |Pr_z[F_H z ∈ T] − Pr_U[T]| ≤ η.
+
+*Proof.*
+- (L) If Z were constant, the 8-term alternating sum of h(xyw) would vanish (the terms in a, b, c
+  each ignore one variable). This is the identity in the proof of Lemma 3.2(a), and it forces
+  h − h(e) ∈ Hom(G, F_p) = 0. For a non-constant F_p-valued Z on M equally likely points, with
+  n_s := #Z^{−1}(s): |Σ_s n_s ω^s|² ≤ M² − (1 − cos(2π/p))(M² − Σ_s n_s²) ≤ |M − 1 + ω|², because
+  Σ_s n_s² ≤ (M − 1)² + 1. M = N³ gives ρ_p; M = N gives ζ_p.
+- (a) Lemma 2.1.
+- (b) Call two active constraints close if they share a variable or a third constraint meets both.
+  Each is close to at most 3(Δ − 1)(2Δ − 1) others, so a greedy choice gives ⌈r/D_Δ⌉ pairwise
+  non-close ones, C. Fix every variable outside ∪_{j∈C} vars(j). A constraint i ∉ C then meets at
+  most one vars(j), and in at most two variables (simplicity). The conditional expectation factors
+  over j ∈ C into terms E ω^{Z_j}, with Z_j as in (L) for h = g_j. Under U the coordinates are
+  independent.
+- (c) Split at r = k.
+- (d) 1_T = p^{−t} Σ_{λ∈F_p^t} ω^{−λ·a} χ_{Σ_i λ_i h_{i,·}}: the absolute values of the weights sum
+  to 1. ∎
+
+- This is the light/heavy-test scheme of Mossel–Shpilka–Trevisan and Applebaum–Bogdanov–Rosen
+  (ABR Lemma 3.4, with (ℓ, 3)-independent sets) [read by R12]. ABR's nondegeneracy condition,
+  algebraic degree ≥ 3, is replaced here by (L), that is, by Hom(G, Z_p) = 0.
+- **Not a non-abelian statement.** The lemma holds for Z₃ at p = 2 (there ρ₂ = 7/9 exactly, for the
+  ±1 factors that occur) [checked by R12], as `CIRCUIT-RUNGS.md` §7.3 predicts: A₅ at a fixed p
+  behaves like Z_r with r ≠ p. On simple hosts with m > n and k_H → ∞, FOOL_p(1, o(1)) holds iff
+  Hom(G, Z_p) = 0 (the analogue of ABR's dichotomy; the converse is Lemma 3.2(b)).
+- **Constants.** For A₅ (R12's argument): ρ_p^8 ≤ 1/5 + (4/5)(ζ_p^4 + (1 − ζ_p²)²/3), that is
+  ρ_p ≤ 0.98687, 0.99016, 0.99547, 0.99753 for p = 2, 3, 5, 7. The ingredients are
+  Gowers–Cauchy–Schwarz for the box norm of φ(xyw), the minimal degree 3 of the non-trivial
+  representations of A₅ (Gowers, quasirandom groups), and the fact that the right periods of a
+  non-constant h form a proper subgroup (order ≤ 12). Numerically ρ_p ≈ ζ_p (for h = δ_e and
+  p = 2, ρ ∈ [0.96667, 0.96680]) [checked by R12]. The constants are vacuous at practical sizes: on
+  random hosts (§2.2: Δ = 4, k = n/3600) at p = 2, η ≤ e^{−n/1.8·10^7} + e^{−n/1.1·10^5}, so n must
+  be above about 10^7.
+
+**Corollary 3.2′** [paper, refereed by R12; (iii)–(v) proposed by the project owner].
+- (i) FOOL_p(1, η), and R-AI_p(1, ε₀) for ε₀ ≤ 1/2 − η. A degree-1 P either has at most k
+  non-constant φ_j, and then P(F_H(U)) and P(U) have the same law, or
+  Pr_z[P(F_H z) = 0] ≤ 1/p + ζ_p^{k+1} + η.
+- (ii) Let Z = T₁ ∪ … ∪ T_q (systems) with Pr_z[F_H z ∈ Z] ≥ 1 − ε and every Pr_U[T_ℓ] ≤ δ. Then
+  q ≥ (1 − ε)/(δ + η). If Z = Im F_H exactly, q ≥ 1/(N^{n−m} + η): exp(Ω(n)) on random hosts. If
+  Z ∩ Im F_H = ∅, Pr_U[Z] ≤ qη. Two-sided: |Pr_z[Z] − Pr_U[Z]| ≤ (2^q − 1)η, by
+  inclusion–exclusion (an intersection of systems is a system). For p = 2 this is OR∘AND∘XOR on the
+  one-hot input; for p ≥ 3 only MOD_p gates "≡ a", un-negated, are covered. It controls the number
+  of small terms, not Pr_U[Z] ≥ 1/2: nothing of R-AI_p type follows for unions in general.
+- (iii) If every monomial of Q involves at most one output coordinate outside T, with |T| = t (any
+  degree), then [Q = 0] is fooled with error ≤ N^t η (branch on y_T). So R-AI_p holds for this
+  class when ε₀ + N^t η ≤ 1/2, which holds for t = o(k_H).
+- (iv) For T = g(L₁, …, L_r) with L_i affine in one-hot form, the error is
+  ≤ η Σ_{λ≠0} |ĝ(λ)| ≤ p^{r/2} η. For [L₀ + Σ_{a≤s} L_a M_a = 0] it is ≤ (p − 1)p^{s−1} η, exactly
+  the Fourier sum, whatever the interaction graph: quadratic forms of rank up to Ω(k) are fooled.
+  No division by 2 is used, so p = 2 is included.
+- (v) In general, |E f(F_H(U)) − E f(U)| ≤ η·A(f), with A(f) := min Σ|c_i| over f = Σ c_i χ_{g_i}.
+  A is sub-multiplicative and A ≤ 1 for a system. A test that becomes, after fixing t coordinates,
+  a Boolean function of r affine forms has A ≤ N^t p^{r/2}. Hence R-AI_p holds for it when
+  N^t p^{r/2} η ≤ 1/2 − ε₀. (iii) (many forms, few pivots) and (iv) (dense interaction graph, few
+  forms) are incomparable; (v) contains both.
+- **Not covered:** general degree 2 (for instance Σ_i h(y_{2i−1}, y_{2i}) on a matching, where
+  pivots and rank are both Θ(n)) [open; cf. Applebaum's Question 4.11]; AC⁰[p] (Lemma 3.1 needs
+  R-AI_p for polynomials of polylogarithmic degree); inversion (the test of Theorem 2.3 does not
+  have low affine complexity); P/poly.
+
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
 **Gluing lemma** [paper, refereed; folklore in substance]. Let 𝒜 be a family of subsets of V and,
@@ -552,19 +647,25 @@ unrelated to KP's Theorem A of `CIRCUIT-RUNGS.md` §5.5.
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
-  F_p. Only degree 1 is proved (Lemma 3.2). It is the analogue of Conjecture B of
-  `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety), with the same
-  sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
+  F_p. Only degree 1 is proved (Lemma 3.2, and robustly in Lemma 3.2′). It is the analogue of
+  Conjecture B of `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety),
+  with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}).
 - **(R-AI_p) for A₅, every p, p ≥ 7 included**: needed for AC⁰[p] non-invertibility through Lemma
   3.1. It is a one-sided "local PRG fools low-degree polynomials" statement at linear stretch. It is
   cleaner than (P_p) of `CIRCUIT-RUNGS.md` §6.5 (an explicit pair of distributions instead of all
   pinned splits of a curriculum), but not visibly easier: Applebaum's Question 4.11 (fooling
   degree-2 F₂-polynomials by local generators) is listed as open in the survey (§6), and fooling
-  AC⁰[p] with short seeds is open (`CIRCUIT-RUNGS.md` §6.4).
+  AC⁰[p] with short seeds is open (`CIRCUIT-RUNGS.md` §6.4). Proved: degree 1 and the tests of
+  low affine complexity (Corollary 3.2′); general degree 2 is open.
 - **Calibration.** (R-AI_p) fails for Z₃ over F₃, S₃ over F₂ and A₄ over F₃, already at degree 1
   (Lemma 3.2(b)). For Z₃ at p = 2 (non-modular, abelian) even AC⁰[2] non-invertibility is not
   proved here: it asks for MOD₃-type hardness of a dense F₃-linear form on a k-wise uniform subspace
-  [open].
+  [open]. Lemma 3.2′ and its corollary do hold for Z₃ at p = 2.
+- **Calibration of Lemma 3.2′** [checked by R12]. Its hypothesis and its degree-1 conclusions fail
+  for Z₃ over F₃, S₃ over F₂ and A₄ over F₃ (Lemma 3.2(b) with m > n; in (L), φ(xyw) factorises for
+  φ ∈ Hom, and for every h for Z₃ over F₃). The covering bound (ii) is false for Z₃ over F₃ (Im F_H
+  is one F₃-affine subspace) and not refuted for S₃ over F₂ and A₄ over F₃ [open]. It holds for Z₃
+  over F₂.
 
 ### 3.5 The pinned version, and the doubled host [paper, refereed; repaired by R6]
 
@@ -861,6 +962,12 @@ The scripts and logs are in the working notes, not in the repository.
 - **Stopping and stuck sets** (§1.7): exact minima by CP-SAT, Δ = 4, n ≤ 60, 3 hosts per size.
 - **Lemma 2.1** (§2.1): exact distributions for S₃, A₄ and Z₃, with the pinned version.
 - **Degree-1 annihilators** (§3.2): Z₃, S₃, A₄ and A₅ over F₂, F₃, F₅ (and F₇ for A₅).
+- **Lemma 3.2′** (§3.2′; R12's code, independent of R6's): the local map of (L) has rank 59 of 60
+  for A₅ at p = 2, 3, 5, 7 (kernel: the constants), with the calibration kernels for Z₃, S₃, A₄
+  and Z₅; conflict degrees 30, 63, 108 for Δ = 3, 4, 5 on random hosts (n = 300 and 3000), which
+  is the bound 3(Δ − 1)(2Δ − 1); exact equality of the laws for r ≤ k_H and the bias of larger
+  tests on tiny Z₃ hosts at p = 2; ρ₂ = 7/9 for Z₃ (exhaustive, ±1 factors); box norms and the
+  bounds on ρ_p for A₅.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -877,7 +984,8 @@ their entries in `RESULTS.md`).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of
   P1 ∪ P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of
   (INJ_gen), full F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the
-  gluing lemma and Theorem 3.3, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|.
+  gluing lemma and Theorem 3.3, §3.2′, §4 (H_ext), and the step from Hom(G, F_p) ≠ 0 to
+  p | |G^{ab}|.
 
 ## 6. Literature
 
@@ -892,6 +1000,15 @@ or abstracts), except where marked.
   collisions need stopping sets (§1.7). Applebaum–Lovett (STOC 2016; SICOMP 2018): algebraic attacks
   on random local functions, characterised by the rational degree of the predicate [recalled,
   abstract]; Theorem 3.3 is in that spirit, for latin predicates over groups at linear stretch.
+- **Small-bias local generators** (§3.2′). Applebaum–Bogdanov–Rosen, "A dichotomy for local
+  small-bias generators" (TCC 2012; J. Cryptology 29, 2016; ECCC TR11-126): the light/heavy split
+  "following [MST]", Lemma 3.4 on heavy tests through (ℓ, b)-independent sets, Corollary 3.3, and
+  Theorem 1.2 (degenerate predicates are broken at m = n + Ω(n), the analogue of Lemma 3.2(b))
+  [read by R12]. Mossel–Shpilka–Trevisan, "On ε-biased generators in NC⁰" (FOCS 2003; RSA 29,
+  2006) [recalled, abstract read by R12]. Cohen–Shinkar, "The complexity of DNF of parities" (ITCS
+  2016): DNF_⊕(f) ≥ 2^{n−2k} for affine dispersers of dimension k, a model first studied by Jukna;
+  Corollary 3.2′(ii) is its measure version [recalled, abstract read by R12]. Gowers, "Quasirandom
+  groups" (CPC 17, 2008), for the constant of A₅ [recalled].
 - **Fooling AC⁰.** Braverman (polylog-wise independence fools AC⁰), Tal (k = (log(S/ε))^{O(h)}), as
   in `CIRCUIT-RUNGS.md` §9. Harsha–Srinivasan (arXiv 1604.08121), the form
   k = (log S)^{O(d)}·log(1/ε) [recalled, abstract].
@@ -950,6 +1067,9 @@ or abstracts), except where marked.
 - **Injectivity of the variants** (V2) and (V3) (§1.9); the number of partial twists (§1.5).
 - **Full F₅-rank of M w.h.p.** (§1.3): only heuristic beyond the sampled hosts.
 - **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 2 (§3.4).
+- **General degree 2 against F_H(U)** (§3.2′): tests such as Σ_i h(y_{2i−1}, y_{2i}) on a matching,
+  with Θ(n) pivots and rank Θ(n); and the covering bound of Corollary 3.2′(ii) for S₃ over F₂ and
+  A₄ over F₃.
 - **(R-AI_p)** for A₅ and every p, and its pinned version with a threshold > 1/2 (§§3.4–3.5).
 - **AC⁰[2] non-invertibility of the Z₃ twin** (§3.4).
 - **Back to 3-uniform hosts** (§4.6): whether H_ext-type curricula, with their degree-2 seam, can be
@@ -990,6 +1110,10 @@ or abstracts), except where marked.
 - **R6's own arguments:** position freedom and its consequences; the metabelian kernel family; full
   F₂-rank w.h.p.; the completion of Theorem 2.1 for mixed arities; the Z₅ instance; the H_L analogy
   and the assessment of §4.6; the outline (T1)–(T4) of the two-host variant.
+- **§3.2′:** the rung, the covering consequence and the corollaries (iii)–(v) were proposed by the
+  project owner. R12 refereed them, gave the elementary bound on ρ_p, the bound for A₅, the
+  calibration, the dichotomy and the unified form A(f), and required the corrections listed in
+  §3.2′.
 - **Lean:** `lean/HostMap.lean` formalises the elementary part (§5); `README.md` credits it to KH,
   with R6 as referee. `lean/ImageBridge.lean` formalises the project owner's image bridge (§1.10);
   the Lean is collaborator LI's.
@@ -1014,3 +1138,7 @@ or abstracts), except where marked.
   function, by constants and input bits, so a lower bound for it refutes NativeInPpoly. The
   project owner's construction, in Lean (`lean/ImageBridge.lean`, LI); status, §5 and credits
   updated.
+- 2026-12-10: §3.2′, degree 1 robustly (Lemma 3.2′ and its corollary): small bias of F_H(U) against
+  one-hot F_p-characters when Hom(G, Z_p) = 0, systems and unions of affine subspaces, tests of low
+  affine complexity. Proposed by the project owner, refereed by R12; §0, status, §3.4, §5, §6, §8
+  and credits updated.

@@ -748,3 +748,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   author LI; `HOST-MAP.md` §1.10): membership in Im F_H is a projection of the native function,
   by constants and input bits, so a lower bound for it refutes NativeInPpoly and gives
   NP ⊄ P/poly with ECinNP. It does not give MemLowerBound for a fixed C_b.
+- 2026-12-10: degree 1 robustly for F_H (`HOST-MAP.md` §3.2′; proposed by the project owner,
+  refereed by R12): if Hom(G, Z_p) = 0, F_H(U) is exp(−Ω(k_H))-biased against one-hot
+  F_p-characters, so it fools every system of equations, and a union of q systems equal to Im F_H
+  needs q ≥ 1/(|G|^{n−m} + η). Classical in substance; it holds for Z₃ at p = 2, so it is a modular
+  statement, not a non-abelian one. General degree 2 is open.
