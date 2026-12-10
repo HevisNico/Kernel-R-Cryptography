@@ -1,8 +1,9 @@
 # Rank-r linear invariants of an instance curriculum (rung S2)
 
-**Status: [paper, refereed by a second collaborator]. Lemma 2, the rich-fibres remark and the
-abstract form of Step 6 are in Lean (`lean/WalkInvariant.lean`); the steps specific to C_b are
-not.** Started on 2026-12-09. The proof
+**Status: [paper, refereed by a second collaborator]. C_b, Lemmas 1, 2 and 5, Corollary 1, the
+surjectivity criterion of Lemma 4 and Steps 5 and 6 are in Lean (`lean/WalkInvariant.lean`,
+`lean/GadgetCurriculum.lean`), which reduces Theorems 1 and 2 to Steps 1 and 2; the closure
+(Step 1) and realisability (Step 2) are not in Lean.** Started on 2026-12-09. The proof
 is collaborator V's. Referee R checked every step independently, required the corrections that are
 included below, and reconstructed the Fourier version of Steps 1c and 2c. This file is the rung S2
 of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter. S1 is subspace invariants
@@ -115,7 +116,8 @@ For x satisfying a set T of constraints, put
 
   P_T := {Var(v, x_v) : v ∈ vars(T)} ∪ {Con(j, x|_j) : j ∈ T}  and  a_T := ⊔_{L∈P_T} L.
 
-**Lemma 1 (exact traces)** [paper, refereed]. Let T be a set of constraints and B = blocks(T).
+**Lemma 1 (exact traces)** [paper, refereed; Lean: `GadgetCurriculum.satisfiableOn_iff_traceCover`,
+`exactCover_packList`, `packUnion_mem_arrowA`, `blocks_subset_packUnion`]. Let T be a set of constraints and B = blocks(T).
 - (a) If B is a disjoint union of traces L₁ ∩ B, …, L_k ∩ B of lessons L_i ∈ C_b, then T is
   satisfiable.
 - (b) Conversely, if x satisfies T, the lessons of P_T are pairwise disjoint. So a_T is a lived
@@ -144,6 +146,8 @@ For x satisfying a set T of constraints, put
 
 **Corollary 1.** Take T to be all constraints. Then the exact covers of [N] by C_b correspond to
 the solutions of b. So C_b has an invariant iff b is unsatisfiable (`ArrowInvariant.exists_invariant_iff`).
+[Lean: `GadgetCurriculum.satisfiable_iff_exists_exactCover`, `exists_invariant_iff_not_satisfiable`;
+the bijection, which needs |G| ≥ 2 and every variable in a constraint, is `exactCover_iff_packLabels`.]
 
 ## 2. The walk characterisation
 
@@ -368,7 +372,8 @@ Lemma 1(b), a is a lived state and a ⊇ blocks(T₀) ⊇ Z.
 
 ### Step 4: local integrality
 
-**Lemma 4 (marginals)** [paper; the rank and the surjectivity criterion are refereed, the description of the image by the χ-conditions was added at write-up and is not refereed; ranks checked]. For β ∈ G, consider the marginal map
+**Lemma 4 (marginals)** [paper; the rank and the surjectivity criterion are refereed, the description of the image by the χ-conditions was added at write-up and is not refereed; ranks checked; Lean: the surjectivity criterion only, `GadgetCurriculum.exists_marginal_iff`, over any
+field K, with Hom(G, K) = 0 stated as `NoHom G K`]. For β ∈ G, consider the marginal map
 
   M_β : F_p^{R_β} → (F_p^G)³,  y ↦ (m₁, m₂, m₃),  m_r(h) = Σ_{a∈R_β, a_r=h} y_a.
 
@@ -397,7 +402,8 @@ Lemma 1(b), a is a lived state and a ⊇ blocks(T₀) ⊇ Z.
   - The elements with χ = 0 annihilate exactly the equal-totals triples.
   - The elements with α = γ = 0 give the conditions in χ. ∎
 
-**Lemma 5 (local integrality)** [paper, refereed]. Assume Hom(G, F_p) = 0. Let T be any set of
+**Lemma 5 (local integrality)** [paper, refereed; Lean: `GadgetCurriculum.local_integrality`, over any
+field K with `NoHom G K`]. Assume Hom(G, F_p) = 0. Let T be any set of
 constraints and x an assignment of vars(T) that satisfies T. Then the F_p cover equations
 Σ_{L∋q} y_L = 1 (q ∈ [N]) have a solution y : C_b → F_p that equals the indicator of P_T on 𝓛_T.
 
@@ -434,6 +440,13 @@ whose lessons are pairwise disjoint with union a (Lemma 1(b)). So
 
 and every lesson L ∉ 𝓛_{T₀} avoids blocks(T₀) ⊇ Z.
 
+Lean: `GadgetCurriculum.phaseEq_packUnion`. The phase condition `PhaseEq` says that the cover
+equations of [N] ∖ a have a solution supported on lessons disjoint from Z. These lessons avoid
+blocks(T₀) but may meet a outside it. The stronger form "cover equations of [N] ∖ a by lessons
+inside [N] ∖ a" is false in general: `GadgetCurriculum.not_coverEq_compl_packUnion` (a constraint
+outside T₀ whose variables all lie in vars(T₀) and which a violates), with an explicit instance
+`exists_not_coverEq_compl_packUnion` for every nontrivial G.
+
 ### Step 6: walk with teleportation
 
 **Phase 1 (lived).** a is a packing union. Adding its lessons one at a time from ∅ is a sequence of
@@ -453,11 +466,14 @@ lived steps, each allowed with the current state as witness. So u(1_a) ∈ Reach
   - So ζ_t ∈ Reach(u).
 - **The witnesses are not lived.** In general w is not lived. Lemma 2 allows this (teleportation).
 
-Lean, abstract form of Step 6: `WalkInvariant.univ_mem_reach_frozen_zmod` and
-`not_invariant_preimage_frozen_zmod`. Hypotheses: a packing union a ⊇ Z (Phase 1), every step from a
-reached feature realisable by a state containing Z (`RealisableFrozen`, the form of (R) used here),
-and cover equations of [N] ∖ a over ZMod p by lessons inside [N] ∖ a (the form of (Φ) used here).
-That Steps 1–5 supply these hypotheses for C_b is not formalised.
+Lean, Step 6: `GadgetCurriculum.not_invariant_preimage_frozen_phase_zmod`. Hypotheses: a packing
+union a ⊇ Z (Phase 1), every frozen step realisable (`RealisableFrozen`), and the phase condition
+`PhaseEq` of Step 5. (R) gives realisability: `realisableFrozen_of_sumsCover`, where (R) is
+`SumsCover`. On C_b: `not_invariant_preimage_of_width`: if Hom(G, F_p) = 0, every set of at most s
+constraints is satisfiable, |T₀(Z)| ≤ s and Z satisfies (R), then no I(u, S) is an invariant. An
+earlier version of this note stated Step 6 with cover equations of [N] ∖ a by lessons inside
+[N] ∖ a (`WalkInvariant.not_invariant_preimage_frozen_zmod`). That theorem is correct, but Step 5
+does not supply its hypothesis (see Step 5).
 
 So u(1_[N]) ∈ Reach(u), and by Lemma 2 no S makes I(u, S) an invariant. With Step 1a this proves
 the lower bound of Theorem 1, and with Steps 1b and 1c the two versions of Theorem 2. ∎
@@ -717,11 +733,15 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
 - **Hom(G, F_p) ≠ 0 with a solvable abelianisation** (for example S₃ over F₂). It is not covered.
 - **Beyond S2.** S3 is written up in `DEGREE-INVARIANTS.md`: Theorem A (q ∤ |G|, classical in
   substance) and Conjecture B (A₅ over F₂, F₃, F₅, open). Nonlinear sketches for S₃ remain open.
-- **Lean.** In `lean/WalkInvariant.lean`: Lemma 2, the rich-fibres remark of §2 and the abstract
-  form of Step 6. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
-  (`WalkInvariant.image_arrowA_subset_reach`). Still missing: C_b itself, Lemma 1, the closure
-  (Step 1), realisability (Step 2), Lemmas 4 and 5, and the derivation from them, for every u of
-  rank r ≤ s/Δ, of the hypotheses of `not_invariant_preimage_frozen_zmod`.
+- **Lean.** In `lean/WalkInvariant.lean` and `lean/GadgetCurriculum.lean`: C_b, Lemma 1,
+  Corollary 1, Lemma 2 and the rich-fibres remark of §2, the surjectivity criterion of Lemma 4,
+  Lemma 5, and Steps 5 and 6. Lemma 2 refines the fibre lemma `LinearInvariant.not_invariant_preimage`
+  (`WalkInvariant.image_arrowA_subset_reach`). `GadgetCurriculum.not_invariant_preimage_of_width`
+  reduces Theorems 1 and 2 to Steps 1 and 2: it remains to prove that, for every u of rank
+  r ≤ s/Δ over F₂ (and under the ALM or counting bound over F_p), the closure Z satisfies
+  |T₀(Z)| ≤ s and (R) (`SumsCover`). Also not in Lean: the rank formula of Lemma 4 and the
+  description of its image, the perfection of A₅ (`noHom_of_perfect` takes [G, G] = G as a
+  hypothesis), and the upper bound (Step 7).
 
 ## Credits
 
@@ -733,10 +753,16 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
   - the written Fourier version;
   - the removal of an obsolete draft of the integrality step.
 - **W:** the rich-fibres remark of §2 and the barrier remark of §8.
-- **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`.
+- **Lean:** a third collaborator wrote `lean/WalkInvariant.lean`, and a fourth
+  `lean/GadgetCurriculum.lean`. The fourth found that the stronger form of (Φ) first used in Lean is
+  false in general (Step 5).
 
 ## Changelog
 
+- 2026-12-10: C_b, Lemma 1, Corollary 1, the surjectivity criterion of Lemma 4, Lemma 5 and
+  Steps 5–6 proved in Lean (`lean/GadgetCurriculum.lean`, audited); Theorems 1 and 2 reduced in Lean
+  to Steps 1 and 2. The Lean note on Step 6 is corrected: the cover equations of [N] ∖ a by lessons
+  inside [N] ∖ a are false in general; Step 5 gives the phase condition, which suffices.
 - 2026-12-10: §8 and §11 point to the S3 write-up `DEGREE-INVARIANTS.md`.
 - 2026-12-10: Lemma 2, the rich-fibres remark and the abstract form of Step 6 proved in Lean
   (`lean/WalkInvariant.lean`, audited); status lines updated.
