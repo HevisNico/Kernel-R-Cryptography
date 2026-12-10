@@ -1236,7 +1236,7 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Scope.** The χ² bounds cover only tests supported on one stuck set; random families are blind by construction (E|adv|² = CP(F_H(U)) − |G|^{−m} for random unary tables), so the absence of a global distinguisher is not a proof. Minimal stuck sets are not certified for n ≥ 90. Consistent with Theorem 3.2″ and Propositions 3.2‴A and 3.2‴C; unbounded interaction degree stays open.
 
-## Solvable twins: membership in Im F_H is in P for S₃ and D₅ on random hosts (paper, refereed: `last-gate/HOST-MAP.md` §1.11; checked)
+## Solvable twins: membership in Im F_H is in P for S₃ and D₅ on random hosts (paper, refereed: `last-gate/HOST-MAP.md` §1.11; checked; Lean, `lean/DihedralTwin.lean`)
 
 **Claim.** For a solvable G, membership in Im F_H can be decided one abelian layer of a chief series at a time; each layer is a linear system over F_p, twisted by the layers above, and the number of branches is the product of the sizes of the intermediate solution sets.
 - **S₃ and D₅.** With z_v = c^{t_v} τ^{s_v}, z_a z_b z_c = c^{t_a + (−1)^{s_a} t_b + (−1)^{s_a+s_b} t_c} τ^{s_a+s_b+s_c}. So y ∈ Im F_H iff some s has Ms = σ over F₂ (M the incidence matrix) and the twisted system M_s t = θ is solvable over F₃ (over F₅ for D₅). If ker_{F₂} M = 0, s is unique and two Gaussian eliminations decide membership. Full F₂-rank holds w.h.p. for Δ ≥ 4 (HOST-MAP §1.3, itself modulo the recalled random-host expansion), so Im F_H ∈ P w.h.p. for S₃ and D₅.
@@ -1245,9 +1245,17 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Checks.** The layer algorithm against brute force over every y ∈ G^m, with the fibre sizes: S₃ at n = 6 and 9 (Δ = 4, up to 6^{12} inputs per host), D₅ at n = 6 on four hosts; no disagreement. S₄ kernels exhaustively over s at n = 12, 15, 21 (Δ = 4, 5).
 
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,188 declarations, standard axioms only). `lean/DihedralTwin.lean`, over `DihedralGroup k` for every k (S₃ = D₃, D₅) and every host, with no simplicity or regularity hypothesis:
+- Two-layer multiplication: `sgn_mul`, `idx_mul`, `sgn_mul_mul`, `idx_mul_mul`, `eq_iff_sgn_idx`, `eps_add`, `eps_mul_self`.
+- Layer formulas: `sgn_hostMap`, `idx_hostMap`, `twistForm_apply`, `twistMatrix_mulVec`, `hostMap_mk`.
+- The image: `mem_range_iff` (a sign system over F₂, then a twisted system over ZMod k at that sign vector), `mem_range_iff_mulVec` (matrix form M s = sgn ∘ y, M_s t = idx ∘ y).
+- No branching: `sign_unique`, `sgn_eq_of_hostMap_eq`, `mem_range_iff_of_ker` (if ker_{F₂} M = 0, membership iff the twisted system at the unique sign vector is solvable), `ker_incidence_iff`.
+- Instances and encodings: `mem_range_iff_S3`, `mem_range_iff_D5`; Mathlib writes g = τ^s c^t (rows ε(s_b + s_c), ε(s_c), 1), and `mk_zero_mul_r`, `r_mul_mk_zero`, `idxMirror_mul_mul`, `idxMirror_hostMap` give the encoding g = c^t τ^s with the rows 1, ε(s_a), ε(s_a + s_b) of the paper.
+- Check on D₃ by `decide`: `notMem_range_hostCube_r_one`, `mem_range_hostCube_sr_one`, and `notMem_range_hostCube_r_one_of_layers` from the layers.
+
 **Corrections made with it.** The claw dimensions of HOST-MAP §3.2‴ are |G| − 1 at aligned positions and |G^{ab}| − 1 at the seven other pairs (59 and 0 for A₅, 5 and 1 for S₃); and R-AI_p fails for S₃ over F₂ at degree 2, not 1 (the linear annihilator vanishes with probability exactly 1/2 under U, which meets the threshold).
 
-**Scope.** Not in Lean. The S₃ and D₅ statement is conditional on full F₂-rank, which is itself conditional on the recalled expansion; A₄, S₄ and deeper solvable groups are conditional on bounded twisted kernels. On designed hosts S₃ is NP-complete (next entry): the twins are easy because of properties of random hosts.
+**Scope.** Full F₂-rank on random hosts, the running time, A₄, S₄ and the twin test are not in Lean. The S₃ and D₅ statement is conditional on full F₂-rank, which is itself conditional on the recalled expansion; A₄, S₄ and deeper solvable groups are conditional on bounded twisted kernels. On designed hosts S₃ is NP-complete (next entry): the twins are easy because of properties of random hosts.
 
 ## Designed hosts and magnification: `ImageMissingLowerBound` ⟺ NP ⊄ P/poly, and Theorem M1 (paper, refereed in part: `last-gate/HOST-MAP.md` §1.12)
 

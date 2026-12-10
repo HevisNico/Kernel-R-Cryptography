@@ -20,7 +20,8 @@ part of §§1.1–1.4 and Lemma 3.2 is in Lean (`lean/HostMap.lean`), and so are
 §1.10 (`lean/ImageBridge.lean`) and the local and combinatorial steps of §§3.2′–3.2‴ with the
 consequences of the bias bound (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`,
 `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`,
-`lean/BergeLocal.lean`); list in §5; the rest is on paper. Nothing
+`lean/BergeLocal.lean`), and so is the layer linearisation of §1.11 for dihedral groups
+(`lean/DihedralTwin.lean`); list in §5; the rest is on paper. Nothing
 here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum
 there).** Written up on 2026-12-10.
 Every claim was checked step by step, with independent code for every computation reported here,
@@ -404,7 +405,7 @@ with 2π₂ + 3π₃ = 3δ.
   hosts membership is NP-complete, so `ImageMissingLowerBound` is equivalent to NP ⊄ P/poly; on
   random hosts the solvable twins S₃ and D₅ are in P (§§1.11–1.12).
 
-### 1.11 Solvable twins: membership is in P on random hosts [paper, refereed; modulo §1.3; checked]
+### 1.11 Solvable twins: membership is in P on random hosts [paper, refereed; checked; Lean in part]
 
 Membership in Im F_H is a system of group equations. For a solvable G it can be solved one
 abelian layer at a time; on random hosts the kernels met are small (proved for the sign layer
@@ -430,6 +431,13 @@ over F₂, modulo §1.3, and checked beyond).
   membership. D₅ = Z₅ ⋊ Z₂ is the same over F₅. So **Im F_H ∈ P w.h.p. for S₃ and D₅**, Δ ≥ 4.
   Other conventions for the semidirect product give the same rows up to scaling of rows and
   columns, with the same kernel dimensions [checked, every s at n = 12].
+  - [Lean, `lean/DihedralTwin.lean`] For DihedralGroup k (S₃ = D₃, D₅, every k) and every host:
+    the two layer formulas (`sgn_hostMap`, `idx_hostMap`), membership as the two systems
+    (`mem_range_iff`, matrix form `mem_range_iff_mulVec`), and, if ker_{F₂} M = 0, uniqueness of
+    the sign vector and membership iff the twisted system at that s is solvable (`sign_unique`,
+    `mem_range_iff_of_ker`). Mathlib writes g = τ^s c^t, which gives the rows ε(s_b + s_c),
+    ε(s_c), 1; the rows above, for g = c^t τ^s, are `idxMirror_hostMap`. Full F₂-rank on random
+    hosts and the running time are not in Lean.
   - [checked] Exhaustive comparison with brute force over every y ∈ S₃^m, with the fibre sizes
     3^{dim ker M_s} checked too: n = 6, Δ = 4 (|Im| = 44 712); n = 9, Δ = 4, two hosts with
     6^{12} inputs each, one of F₂-rank 8 and one of full rank (|Im| = 9 687 600 and 10 025 208).
@@ -1505,8 +1513,8 @@ the repository.
 
 **Lean** (`lean/HostMap.lean`, `lean/ImageBridge.lean`, `lean/AffineLocal.lean`,
 `lean/AffineSelect.lean`, `lean/AffineCover.lean`, `lean/DegreeTwoLocal.lean`,
-`lean/MatchingLocal.lean` and `lean/BergeLocal.lean`; the theorem names and the audit are in their
-entries in `RESULTS.md`).
+`lean/MatchingLocal.lean`, `lean/BergeLocal.lean` and `lean/DihedralTwin.lean`; the theorem names
+and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -1515,6 +1523,10 @@ entries in `RESULTS.md`).
   and (b) with the equivalence for m > n and the A₅ case (§3.2).
 - In Lean (`lean/ImageBridge.lean`): the image bridge of §1.10, with `hasExactCover_congr`,
   `nativeFn_imgSubst`, `circuit_transfer`, the slice sizes and `spine_image_a5`.
+- In Lean (§1.11, `lean/DihedralTwin.lean`): over DihedralGroup k, `sgn_hostMap`, `idx_hostMap`,
+  `mem_range_iff`, `mem_range_iff_mulVec`, `sign_unique`, `mem_range_iff_of_ker`,
+  `ker_incidence_iff`, the instances `mem_range_iff_S3`, `mem_range_iff_D5`, the other encoding
+  `idxMirror_hostMap`, and a check by `decide` on D₃.
 - In Lean (§3.2′): the local lemma (L), `local_nonconst`, with the bounds `zeta_bound` and
   `rho_bound` and their A₅ instances (`lean/AffineLocal.lean`); the closeness
   count `card_closeNbhd_le`, the selection `exists_select_ceil` and `conditioning`
@@ -1699,3 +1711,5 @@ or abstracts), except where marked.
   `ImageMissingLowerBound` ⟺ NP ⊄ P/poly), Theorem M1, locality, the twin test and largeness, the
   composed PRG, and discrepancy ((DISC₂) false, (DISC₂′) conjectured). Status, §0, §1.10, §6, §8
   updated.
+- 2026-12-10: the layer linearisation of §1.11 in Lean (`lean/DihedralTwin.lean`), for
+  DihedralGroup k and every host; §1.11 tag, status and §5 updated.
