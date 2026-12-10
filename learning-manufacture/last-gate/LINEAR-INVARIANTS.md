@@ -518,6 +518,8 @@ the lower bound of Theorem 1, and with Steps 1b and 1c the two versions of Theor
   - [N] ∉ I_T by Lemma 1(a).
 - **Rank.** I_T depends only on the |B| coordinates of 1_w on B. So it is I(u, S) for u the
   restriction to B, which has rank |B|, over every field. ∎
+- **Formulas.** ¬I_T is also a separator that reads only blocks(T), so the formula bound
+  L_sep ≥ s_sat + 1 of `FORMULA-RUNGS.md` §2 cannot be improved by counting blocks.
 
 ## 5. Where the proof breaks: Z₃/F₃, S₃/F₂, A₄/F₃
 
@@ -788,6 +790,7 @@ F₂ with a sign-satisfiable b), the theorems claim nothing.
 
 ## Changelog
 
+- 2026-12-10: Step 7 points to the formula bound of `FORMULA-RUNGS.md` §2.
 - 2026-12-10: Step 7, Steps 1c and 2c and the counting lemma proved in Lean (`lean/RankBounds.lean`,
   audited): Theorem 1 (both bounds) and version (ii) of Theorem 2 are now in Lean, with their A₅
   forms; the asymptotic corollary of version (ii), added at write-up, is verified in Lean as stated.

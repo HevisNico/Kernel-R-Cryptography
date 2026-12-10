@@ -725,10 +725,10 @@ a hardness that is "only monotone" does not exist there.
 ## 5ter. Barriers (W)
 
 Here W is the barrier collaborator, not Q's channel W. Everything in this section comes from W's notes, except the S2,
-S3, AC⁰ and AC⁰[p] results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from
+S3, AC⁰, AC⁰[p] and De Morgan formula results cited in the per-rung table and the closing block "Algorithmic doors (D)", which comes from
 D's notes. The S2 lower bound is V's, refereed by R (`LINEAR-INVARIANTS.md`); the S3 statements come from
 `DEGREE-INVARIANTS.md` (its Theorem A, for q ∤ |G|, is refereed; its Conjecture B, for A₅ over F₂, F₃ and F₅, is open);
-the AC⁰ and AC⁰[p] statements are collaborator AC's, refereed by R4 (`CIRCUIT-RUNGS.md`). None of W's or D's
+the AC⁰ and AC⁰[p] statements are collaborator AC's, refereed by R4 (`CIRCUIT-RUNGS.md`); the De Morgan formula statements are collaborator FR's, refereed by R8 (`FORMULA-RUNGS.md`). None of W's or D's
 items is in Lean or has been reviewed by a second collaborator. W's literature items are [recalled]: W read their
 abstracts, and the CHOPRS text; D's are tagged in D's block. (E7) of §6 already asked for a non-natural argument;
 this section says where the known barriers sit on the route.
@@ -792,6 +792,7 @@ this section says where the known barriers sit on the route.
   | AC⁰, AC⁰[p] | none: Håstad and Razborov–Smolensky are natural, and AC⁰[p] has no strong PRFs (CIKK). Provable on some hosts: on the ladder host H_L (s_sat = m − 1, s_exp = O(1)) MOD_q projects into the pair through pins, so every separator of A_C from B_C, hence every invariant, needs depth-h AC⁰ size exp(Ω(N^{1/(h−1)})) if G has an involution and AC⁰[p] size exp(Ω_{p,q}(N^{1/(2h)})) if G is not a p-group (q ≠ p prime), with nothing specific to A₅. So the rung must be stated on expanding hosts without a channel; there it is open: the exact-degree depth-2 slice (MOD_q over ANDs of small fan-in) follows from Theorem A of `DEGREE-INVARIANTS.md` (q ∤ \|G\|) and would follow from its Conjecture B (q \| 60), and AC⁰ would follow from a k-uniform cut of (H, b). (E8) applies at every p: AC⁰[p] contains the Z_p twin and, for random b, every G with Hom(G, Z_p) ≠ 0; since lower bounds for problems in P are legitimate here, the test is that the argument must fail for the twins contained in AC⁰[p] ([`CIRCUIT-RUNGS.md`](CIRCUIT-RUNGS.md)) | barrier: [recalled]; H_L, depth-2 slice, calibration: [paper, refereed] (AC, refereed by R4); k-uniform cuts: [conjecture]; expanding hosts: [open] |
   | ACC⁰, TC⁰ of depth 2–3 | grey: weak-PRF candidates in depth-2 ACC⁰ (BIPSW); depth-3 TC⁰ open | [recalled] |
   | TC⁰ of depth ≥ 4 | RR: Naor–Reingold PRFs under DDH (Krause–Lucks), BPR under LWE | [recalled] |
+  | De Morgan formulas (size) | none recorded at the polynomial scale at stake (the best explicit lower bounds are cubic); a superpolynomial bound, that is NC¹, faces RR through the PRFs of the TC⁰ row, since TC⁰ ⊆ NC¹. On random hosts the classical methods are capped by Lemma H′ (positive-weight adversaries at (N/MinDel)², Karchmer–Wigderson covers, Nechiporuk at O(N)): a limit of methods, not a barrier in this sense. Proved for A₅ C_b on random hosts: only L_sep ≥ s_sat + 1 = Ω(N), tight as a block count. The quadratic bounds on H_L and H_ext and the cubic bound for general curricula are transported, with nothing specific to A₅; (TD), which (K) implies, would give N^{1+2ε} at k = N^{1/2+ε} and is open ([`FORMULA-RUNGS.md`](FORMULA-RUNGS.md)) | barrier: [recalled]; linear bound, caps, transported bounds: [paper, refereed]; Nechiporuk cap, odd cycle O(N log N): R8's own, [paper]; (TD), KKN LP: [open]; odd-cycle depth-2 separator in Lean (`OddRun.lean`), nothing else |
   | band above the line | RR relative to slice functions | [paper, sketch, conditional on PRFs] |
   | P/poly | RR, also through the host; Razborov 1995-type unprovability (conditional transfer, two caveats); non-relativizing and non-algebrizing techniques needed (generic) | [recalled] + [paper, sketch] |
 
@@ -1151,3 +1152,7 @@ statement, Theorems A, B, M and C, and everything in §3–§6 that is not tagge
   §5ter is replaced following R4: (E8) applies at every p, the twin test becomes "fail for the twins
   contained in AC⁰[p]", and the rung is stated on expanding hosts without a channel. The opening
   sentence of §5ter now points to the file.
+- 2026-12-10: §5ter, a per-rung row for De Morgan formulas, from `FORMULA-RUNGS.md` (author FR,
+  referee R8). For A₅ on random hosts only a linear bound is proved; Lemma H′ caps the classical
+  methods; the quadratic and cubic bounds are transported. The opening sentence of §5ter now points
+  to the file.

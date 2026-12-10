@@ -751,6 +751,10 @@ of size σ. Its AC⁰ rung holds under (NC_5) at that v, by §4.2(v).
   4-regular hosts while keeping k-uniformity is therefore the real question [open] (§8).
 - Whether H_ext is "channel-free" in the sense of `TOPDOWN.md` §5 Q cannot be asked as stated: the
   channels of Q are defined for ternary hosts [open].
+- For De Morgan formulas the same cut gives L_sep = Ω(k_H(v*)²) = Ω(N²) through the polynomial
+  method, whenever b_{g,g′} is unsatisfiable; for A₅ at v* ∉ P1 ∪ P3 under (NC_5) at v*, and for
+  the Z₅ twin, which also has L_sep = O(N^{log₂ 10}) (`FORMULA-RUNGS.md` §5.2; FR, refereed by
+  R8).
 
 ### 4.7 Two independent hosts [heuristic; the reduction to a first moment is paper, refereed]
 
@@ -952,3 +956,4 @@ or abstracts), except where marked.
   the two-host outline; the assessment against `CIRCUIT-RUNGS.md` §10. All of R6's corrections are
   included. The elementary part is in Lean (`lean/HostMap.lean`). Nothing here relies on KP's
   Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been found false (erratum there).
+- 2026-12-10: §4.6, a pointer to the formula bound on the doubled host (`FORMULA-RUNGS.md` §5.2).

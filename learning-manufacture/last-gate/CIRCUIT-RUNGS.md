@@ -22,7 +22,8 @@ included below. §5.5 was added the same day: collaborators KP, KN, KL, KA and K
 referee R5 checked their notes line by line, with independent code. Collaborator LK then
 formalised part of §5.5 in Lean (`lean/KUniform.lean`) and found KP's Theorem A false; referee R7
 re-checked the counterexample with independent code (`kp_theoremA_cex.py`) and corrected the
-statements that depend on it. This file is the rung AC⁰ /
+statements that depend on it, and collaborator LK2 formalised R7's corrected Theorem A and the
+peeling cap (`lean/PeelCap.lean`). This file is the rung AC⁰ /
 AC⁰[p] of the ladder of restricted invariant classes in `TOPDOWN.md` §5ter, after S1 (subspace
 invariants, `lean/LinearInvariant.lean`), S2
 (`LINEAR-INVARIANTS.md`) and S3 (`DEGREE-INVARIANTS.md`). Theorem, lemma and subsection numbers in
@@ -50,8 +51,8 @@ Tags, as in `DEGREE-INVARIANTS.md`:
 - **[open]**, **[conjecture]**: not proved.
 - **[Lean]**: machine-checked in `lean/PinnedSplit.lean` (standard axioms only); only the items
   listed under "Lean" in §11 are. Everything else here is on paper. In §5.5, [Lean] refers to LK's
-  `lean/KUniform.lean` (in the audited build, standard axioms only; R7 also re-elaborated the
-  file and printed the axioms of the theorems cited).
+  `lean/KUniform.lean` and LK2's `lean/PeelCap.lean` (both in the audited build, standard axioms
+  only; R7 also re-elaborated `KUniform.lean` and printed the axioms of the theorems cited).
 
 **Nothing here proves NP ⊄ P/poly, and nothing here is a lower bound against a strong class.** The
 lower bounds that are proved concern AC⁰ and AC⁰[p] on a special host, where they follow from
@@ -209,6 +210,9 @@ Every decision tree that separates A_C from B_C has depth > s_sat. A tree of dep
 blocks. T is satisfiable, so a_T ⊇ blocks(T) is a lived state (Lemma 1(b) of
 `LINEAR-INVARIANTS.md`), and it follows the same path. This is κ₁ > s_sat, combined with the generic
 `kappaOne_le_depth` of `lean/ArrowPair.lean`. A junta on at most s_sat ports fails in the same way.
+For De Morgan formulas the block form holds: every separator reads ports of an unsatisfiable set
+of blocks, so L_sep ≥ s_sat + 1, and the junta ¬I_T of `LINEAR-INVARIANTS.md` Step 7 shows that
+counting blocks gives no more (`FORMULA-RUNGS.md` §2).
 
 ### 1.5 Per-variable patterns: the local tests [paper, refereed; needs |G| ≥ 3]
 
@@ -460,6 +464,8 @@ AC⁰ ⊆ AC⁰[p].
   problem is in NC¹ [paper, sketch]: the pinned host has bounded treewidth, and the problem reduces
   to products of Boolean transfer matrices whose states are the |G|² pairs (x_{v_i}, x_{v′_i}) (R4;
   AC's draft counted |G| states).
+- For De Morgan formulas, Lemma 3.2 with a of order 2 gives L_sep ≥ (L/2)² = N²/529,984 for A₅
+  on H_L: PARITY through pins (`FORMULA-RUNGS.md` §5.1).
 - Whether "G is not a p-group" is also necessary on H_L is not shown, and is not claimed.
 
 ## 4. Expanding hosts: what pins can build
@@ -576,6 +582,9 @@ class (§7.4).
   only separators of threshold degree ≤ k, such as circuits of approximate degree ≤ k. For AC⁰ that
   means near-linear size: linear-size depth-h AC⁰ has approximate degree Õ(N^{1−2^{−h}}) (BKT
   [recalled]).
+- For formulas the duality does give a bound: k-wise indistinguishable μ_A and μ_B force
+  L_sep = Ω(k²) (BBCMW and Reichardt). Their existence, (TD), follows from (K); at
+  k = N^{1/2+ε} it would give L_sep = Ω(N^{1+2ε}), and it is open (`FORMULA-RUNGS.md` §§4.2–4.3).
 - So the uniformity of the pins (Braverman), not equality of moments, carries the AC⁰ rung (AC; the
   logic is confirmed by R4).
 
@@ -768,7 +777,8 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     τ(3) = e₁ (the free variables of f1 constraints, distinct once L ≥ 5) and e₀ = 0, this is the
     boundary identity together with e₃ ≥ 0 (R7). It is attained by the counterexample, where
     e₃ = 0, and it adds nothing to the identity.
-  - **Corrected Theorem A** [paper; R7, from `boundary_bound` at θ = 3 and θ = 5; not in Lean].
+  - **Corrected Theorem A** [paper, R7, from `boundary_bound` at θ = 3 and θ = 5; Lean:
+    `theoremA_corrected`, `thirteen_mul_boundary_le`; LK2].
     On a 4-regular host with injective scopes, if min(L_J, L_Jc) ≥ 13, then
 
       12|∂J| ≤ 4n + τ₅,  that is  |∂J| ≤ n/3 + τ₅/12,  and so  |∂J| ≤ 5n/13,
@@ -778,6 +788,8 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
       are those at θ = 3 (s₁ = 2) and those of scale 5 (s₁ ∈ {3, 4}), disjointly:
       τ(5) = τ(3) + τ₅. Twice the bound at θ = 3 plus the bound at θ = 5 gives
       36|∂J| ≤ 12n + 3τ₅. Finally τ₅ ≤ n − |∂J| gives 13|∂J| ≤ 5n. ∎
+    - In Lean (`card_terminals_five`), the decomposition τ(5) = τ(3) + τ₅ needs only L_S ≥ 7 on
+      each side and degrees ≥ 2 (`exists_bad_of_terminal_three` gives the case s₂ ≥ 11 above).
     - Equivalently 3(e₁ − e₃) ≤ τ₅; Lemma 3 at θ = 5 alone reads 3e₁ ≤ e₃ + τ₅.
     - On the counterexample, 12|∂J| = 2922N ≤ 4n + τ₅ = 2931N.
   - So the largest |∂J| over cuts with min(L_J, L_Jc) ≥ 13 on 4-regular hosts lies between
@@ -793,8 +805,9 @@ bounds: LK's in Lean, R7's on paper; Corollary A: open].
     with injective scopes and n ≥ 1, (K_peel) at k = 12 on both sides forces
     6τ(5) + 288 ≤ 9τ_5, that is τ₅ ≥ 2e₁ + 96. So Corollary A holds on every cut with
     3τ_5 ≤ 2τ(5).
-  - **The peeling cap** [paper; R7]. (K_peel) at k ≥ 12 gives L_J, L_Jc ≥ 13, so the corrected
-    Theorem A and the counting bound give 2k ≤ |∂J| − n/3 ≤ τ₅/12, with τ₅ ≤ n − |∂J| ≤ 2n/3 − 2k.
+  - **The peeling cap** [paper, R7; Lean: `peeling_cap`, `le_max_of_kPeel`; LK2]. (K_peel) at
+    k ≥ 12 gives L_J, L_Jc ≥ 13, so the corrected Theorem A and the counting bound give
+    2k ≤ |∂J| − n/3 ≤ τ₅/12, with τ₅ ≤ n − |∂J| ≤ 2n/3 − 2k.
     So 24k ≤ τ₅ and 26k ≤ 2n/3: two-sided peeling certifies at most k ≤ max(11, n/39) on every
     4-regular host with injective scopes, and k ≥ 12 needs τ₅ ≥ 24k. This linear cap is all that
     is proved; k ≤ 11 is open.
@@ -1178,6 +1191,10 @@ constant corrected by R7 after the erratum].
   project into (A_C, B_C) only with O(1) input bits: at most 1,232 through the ports (any J, P and
   x, J part of the input), at most 10 for a fixed cut. This holds for every host, every cut and
   every group. The embedding of §3 is consistent with this: H_L has MinDel = 1 (s_sat = m − 1).
+- **Formulas.** Lemma H′ caps the positive-weight adversaries at (N/MinDel)² (the barrier of
+  Høyer–Lee–Špalek), Karchmer–Wigderson covers and fooling sets at 2N/MinDel and, by R8,
+  Nechiporuk's method at O(N). It does not cap hardness: coded parity has linear distance
+  between its sides and quadratic formula size (`FORMULA-RUNGS.md` §3).
 - **What survives** [open].
   - **MinDel = O(1).** Right-hand sides a bounded number of violations from satisfiable (the regime
     of (SD_q) in 6.7, and of H_L), where Lemma H says nothing. This is a different target from
@@ -1542,6 +1559,9 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
 - **What this is not.** AC⁰ and AC⁰[p] are weak classes, for which exponential lower bounds for
   explicit functions are classical. Nothing here is a lower bound against a strong class, and none
   of this bears on P versus NP directly. Nothing here proves NP ⊄ P/poly.
+- **Formulas** (`FORMULA-RUNGS.md`, FR, refereed by R8). For A₅ C_b on random hosts only a linear
+  formula bound is proved. The quadratic bounds on H_L and on the doubled host, and the cubic
+  bound for general curricula, are transported, with nothing specific to A₅.
 
 ## 11. Open
 
@@ -1573,6 +1593,7 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   a sketch).
 - **(Sep) versus (Inv)**: a class in which C_b has a small separator but no small invariant, which
   would make the fallback of §1.2 necessary.
+- **(TD)** with k ≥ N^{1/2+ε}, and the KKN partition LP of the pair (`FORMULA-RUNGS.md` §12).
 - **Lean** (`lean/PinnedSplit.lean`). Formalised:
   - Theorem 2.1 (a)–(c) (`state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `state_decode`,
     `doublyConsistent_mem_iff`), with |G| ≥ 2 instead of |G| ≥ 3; |G| ≥ 3 is used only for the
@@ -1599,10 +1620,18 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   (`counting_bound_kPeel`: n + 6k ≤ 3|∂J| on 4-regular hosts with n ≥ 1), Lemma 1
   (`lt_Lside_of_kPeel`), Lemmas 2–3 for degree 4 and every θ ≥ 3 (`lemma3`), and the two-sided
   bounds `boundary_bound`, `three_mul_boundary_le_of_scale`, `boundary_bound_three`,
-  `corollaryA_count` and `corollaryA_of_scale`. Not formalised: KP's Theorem A (false), R7's
-  corrected Theorem A and the constants derived from it, Corollary A (open), the general-degree
-  case, Lemma 4, Theorems B and C and Corollary B′. The file is in the audited build (standard
-  axioms only); R7 also elaborated it and checked the axioms of the theorems cited.
+  `corollaryA_count` and `corollaryA_of_scale`. Not formalised here: KP's Theorem A (false),
+  Corollary A (open), the general-degree case, Lemma 4, Theorems B and C and Corollary B′. The
+  file is in the audited build (standard axioms only); R7 also elaborated it and checked the
+  axioms of the theorems cited.
+- **Lean, corrected Theorem A** (`lean/PeelCap.lean`, LK2, from LK's lemmas as they stand).
+  Formalised: R7's corrected Theorem A, 12|∂J| ≤ 4n + τ₅ (`theoremA_corrected`), and
+  13|∂J| ≤ 5n (`thirteen_mul_boundary_le`); the peeling cap, τ₅ ≥ 24k and 39k ≤ n for two-sided
+  peeling with k ≥ 12 on hosts with n ≥ 1 (`peeling_cap`), hence k ≤ max(11, ⌊n/39⌋)
+  (`le_max_of_kPeel`); the decomposition τ(5) = τ(3) + τ₅ and the identification of LK's τ₅ with
+  R7's (`card_terminals_five`, `mem_scaleTerminals_five_iff`). Not formalised: the range k ≤ 11,
+  the constants of Theorems B and C and Corollary B′, and R7's remark that one side is not enough.
+  The file is in the audited build (standard axioms only).
 
 ## Credits
 
@@ -1652,6 +1681,8 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   - **LK:** the Lean formalisation of (PEEL), the counting bound, Lemmas 1–3 and their two-sided
     consequences (`lean/KUniform.lean`); the discovery that Theorem A is false, the failing step,
     and the counterexample host.
+  - **LK2:** the Lean formalisation of R7's corrected Theorem A and the peeling cap
+    (`lean/PeelCap.lean`).
 - **Refereeing of §5.5:** R5. R5 checked every claim, re-ran most computations with independent
   code (reproducing KP's hosts by seed), and required the corrections included in §5.5:
   - Theorem B with incidence girth > 20 in place of 62 or 30; on random hosts, Lemma 4′ for |G|
@@ -1712,3 +1743,8 @@ R4 read the introduction of BIVW and the introduction and §2 of FPPR; the other
   Corollary B′ gives 0.1385·n instead of 0.1129·n. Corollary A is open; R5's bookkeeping for |G|
   odd on random hosts is withdrawn. Header, tags, §0, §5.4, §5.5, §8, §10, §11 and the credits
   updated.
+- 2026-12-10: R7's corrected Theorem A and the peeling cap in Lean (`lean/PeelCap.lean`, LK2):
+  12|∂J| ≤ 4n + τ₅, 13|∂J| ≤ 5n, and τ₅ ≥ 24k, 39k ≤ n for two-sided peeling with k ≥ 12. Header,
+  tags, §5.5, §11 and the credits updated.
+- 2026-12-10: cross-references to `FORMULA-RUNGS.md` (De Morgan formulas; FR, refereed by R8) in
+  §§1.4, 3, 5.3, 5.5, 10 and 11.
