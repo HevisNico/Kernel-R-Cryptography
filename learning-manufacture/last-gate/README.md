@@ -170,6 +170,23 @@ states record their past until the end. Interpolating from the repo's proof boun
 nothing there. Hardness needs *opaque* states, and the natural A_C is opaque: membership in it is
 Exact Cover by 3-Sets.
 
+**The native pair is universal.** [Lean, `lean/UniversalPair.lean`; the project owner's lemma]
+- **Statement.** Take two CNFs φU(x, w), φV(x, w′) on shared inputs x. One curriculum C(φU, φV),
+  which does not depend on x, and a literal projection x ↦ s(x) give:
+  - s(x) ∈ A_C iff ∃w φU(x, w), and s(x) ∈ B_C iff ∃w′ φV(x, w′);
+  - A_C ∩ B_C = ∅ iff the two projections are disjoint (`state_mem_arrowA_iff`,
+    `state_mem_arrowB_iff`, `arrow_disjoint_iff_sol`).
+- **Construction.** Two blocks of lessons share the input ports p_i^0, p_i^1, and the second block
+  reads them reversed.
+- **Consequence.** Through Cook–Levin (not formalised), every disjoint NP pair is a literal
+  projection of a native pair, without the gadget of §3.
+- **Injective f.** Take the curricula for {f(z) : z_i = 1} against {f(z) : z_i = 0}. Their
+  separators recover z bit by bit (`separator_extracts_bit`). This is the Grollmann–Selman
+  correspondence between disjoint NP pairs and injective one-way functions.
+- **Status.** As in §3, this is a clean reformulation, not progress. It also shows that a restricted
+  rung is trivial on general curricula (plant PARITY or MOD_q). Lower bounds must therefore be for
+  specific native families such as C_b.
+
 ## 5. The dictionary: cheap reasons ↔ small separators
 
 | cheap reason that C has no exact cover | separator of (A_C, B_C) | class |
@@ -623,3 +640,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   only the exact-degree depth-2 slice is proved (from Theorem A of `DEGREE-INVARIANTS.md`), and
   (K), (P_p), (SD_q) are open. Added to the table of §10; the AC⁰, AC⁰[p] row of `TOPDOWN.md` §5ter
   is amended.
+- 2026-12-10: §4, the universal projection lemma (the project owner's lemma), in Lean
+  (`UniversalPair.lean`). For two CNFs on shared inputs, one curriculum independent of the input
+  and a literal projection put the two projections into (A_C, B_C). Exact covers are exactly the
+  inputs with both witnesses. For injective f, every separator extracts the input bit by bit. It is
+  a reformulation, not progress. The audit checks 10,294 declarations, standard axioms only.

@@ -754,6 +754,35 @@ If confirmed, ordinary learners would become one-way functions spontaneously, wi
 - **Literature.** Recalled, or read in abstracts; R4 read the introduction of Bogdanov–Ishai–Viola–Williamson and the introduction and §2 of Fleming–Pankratov–Pitassi–Robere (FPPR). No prior work on the AC⁰[p] separation of such NP pairs was found, without a systematic search; for monotone circuits there is (FPPR, Hrubeš–Pudlák).
 - **The class.** AC⁰ and AC⁰[p] are weak and barrier-free (`last-gate/TOPDOWN.md` §5ter). Nothing here is a lower bound against a strong class, and none of this bears on P versus NP directly.
 
+## The native pair is universal: every disjoint pair of CNF projections is a literal projection of an arrow-of-time pair (Lean, `lean/UniversalPair.lean`)
+
+**Claim** (the project owner's lemma). Take two CNFs φU(x, w) and φV(x, w′) that share the inputs x ∈ {0,1}ⁿ, with any witness variables w, w′. There is one curriculum C = C(φU, φV), which does not depend on x, and a state s(x) of C in which every port bit is a constant, x_i or ¬x_i, such that:
+- s(x) ∈ A_C iff some w satisfies φU(x, w), and s(x) ∈ B_C iff some w′ satisfies φV(x, w′);
+- C has an exact cover of all its ports iff some x has both witnesses, so A_C ∩ B_C = ∅ iff the projections Sol φU and Sol φV are disjoint;
+- every separator of (A_C, B_C), composed with s, separates (Sol φU, Sol φV): a literal projection, so a circuit separator loses at most n negations;
+- **bit extraction**: if f is injective and the two projections are {f(z) : z_i = 1} and {f(z) : z_i = 0}, every separator of the pair recovers z_i from f(z). One curriculum per bit, so n separators invert f on its image.
+
+**Construction.**
+- **Ports.** Shared input ports p_i^0, p_i^1. Two blocks, U and V, each with private ports: one per variable of its side (inputs and witnesses), one per clause and one per occurrence of a literal in a clause.
+- **Lessons of a block.** For a variable v and a value b: the port of v, the occurrences whose literal v := b makes false and, if v is the input i, the input port p_i^b in block U and p_i^{¬b} in block V. For each occurrence: the pair {port of its clause, port of the occurrence}, and its singleton.
+- **The state.** s(x) is all private ports of U and the ports p_i^{x_i}; its complement is all private ports of V and the ports p_i^{¬x_i}. Block V reads the input ports reversed, which is why one curriculum serves both sides.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 10,294 declarations, standard axioms only).
+- `state_mem_arrowA_iff`, `state_mem_arrowB_iff`, `compl_state_mem_arrowA_iff`: the two memberships.
+- `exists_exactCover_iff`, `no_exactCover_of_disjoint`, `arrow_inter_eq_empty_of_disjoint`, `arrow_disjoint_iff_sol`: exact covers are the inputs with both witnesses, an equivalence.
+- `state_literal_projection`, `u_mem_state`, `v_not_mem_state`, `inp_mem_state`, `compl_state`: s is a literal projection.
+- `separator_reads`, `disjoint_bit_preimages`, `separator_extracts_bit`: every separator reads the projection and, for injective f, extracts the input bit.
+- `exists_sat_of_cover`, `exists_packing_of_sat`: the two block lemmas, for a block placed in any port type. A packing whose lessons cover every private port of a block gives a satisfying assignment, and a satisfying assignment gives such a packing.
+
+**Reading.**
+- **The learner's own pair is universal.** Through Cook–Levin (recalled, not formalised), every disjoint NP pair is a literal projection of a native arrow-of-time pair, with no gadget, code or pads (compare `last-gate/README.md` §3). So some native pair is P/poly-inseparable iff some disjoint NP pair is.
+- **Restricted rungs carry information only on specific families.** On general curricula the AC⁰ and AC⁰[p] rungs follow directly from Håstad and Razborov–Smolensky: take for φU, φV the two parity classes, or two MOD_q classes. Only lower bounds for specific native families, such as the instance curriculum C_b on expanding hosts, say something about the learner.
+- **Bit extraction is the classical correspondence.** It is the link between disjoint NP pairs and injective one-way functions (Grollmann–Selman 1988, recalled). An explicit injective f with a proven superpolynomial circuit lower bound for inversion would already give NP ⊄ P/poly, so the reading meets the same wall. This is a clean reformulation, not progress.
+
+**Scope.**
+- **Not in Lean.** The Cook–Levin step from polynomial-time verifiers to the CNFs: in `separator_extracts_bit` the two sets are assumed to be the projections of the given CNFs. The size of the curriculum, which is linear (one port per input value, variable, clause and occurrence; one lesson per variable value and two per occurrence), is not stated.
+- **Repeated lessons.** The curriculum lists each distinct lesson once, as in `lean/GadgetCurriculum.lean`. Every theorem is about that curriculum. That listing a repeated lesson once changes no packing union (every lesson contains a private port) is a remark of the docstring, not a theorem.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.
