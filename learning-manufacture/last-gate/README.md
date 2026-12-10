@@ -779,3 +779,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   `CIRCUIT-RUNGS.md` §5.5, with hosts where L_S = 5 and 6 exactly.
 - 2026-12-10: credits and attributions removed from every document, script comment and Lean
   docstring; statuses (refereed, independently re-checked, not re-refereed, Lean) are kept.
+- 2026-12-10: degree 2 for A₅, numerically (`HOST-MAP.md` §3.2‴; two separate implementations):
+  every distinguisher found lives on a small stuck set (advantage up to 0.22 at n = 30 on natural
+  hosts, 0.996 on a planted stuck 4-set), the bounds fall from 0.055 at n = 30 to 1.25·10⁻⁴ at
+  n = 120 (medians), and nothing global is seen for A₅; Z₃ at p = 2 behaves alike. Not a proof.

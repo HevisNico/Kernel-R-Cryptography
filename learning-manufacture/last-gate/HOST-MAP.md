@@ -875,6 +875,39 @@ Remarks on §3.2‴ [paper, refereed].
   K ≤ Δ and at most 9Δ² units conflict with a given one, within the 18Δ² used above. Not in Lean:
   the conditioning and factorisation steps of 3.2‴A and 3.2‴C, random hosts, Lemma 3.2‴R,
   Proposition 3.2‴T and the computations.
+- **Numerical search for degree-2 distinguishers** [checked; two separate implementations].
+  Random 4-regular hosts, G = A₅, p = 2, 3, 5 (p = 3 and 5 up to n = 120), with Z₃, S₃ and A₄
+  as controls; advantage |E_F ω^Q − E_U ω^Q|.
+  - *Where the signal is.* A test that reads at most k_H outputs has advantage exactly 0 (Lemma
+    2.1), and every distinguisher found lives on a stuck set, a set of outputs with no private
+    variable. For a stuck set T of t outputs whose variables all have degree 2 in T,
+    χ²(y_T, U) = Σ_{ρ ≠ 1} d_ρ^{2L−t}, where L counts the closed loops of T and ρ runs over the
+    non-trivial irreducible representations (dimensions 3, 3, 4, 5 for A₅); checked exhaustively
+    for S₃, A₄ and A₅. Its square root bounds every test supported on T. For four constraints the
+    values are 4 (the competing stuck 4-set of 3.2″), 0.3247 and 0.0302.
+  - *Finite size.* On the competing stuck 4-set, planted, a degree-2 test reaches 0.996 at p = 2
+    and 0.743 at p = 3 (the class-function annihilator above gives 0.890 at p = 2). On natural
+    hosts with a stuck set of four constraints (k_H = 3), tests reach 0.084 at n = 24 and 0.22 at
+    n = 30. Such hosts become rare: 8.5 % at n = 30 and 1.5 % at n = 60 (200 hosts each), about
+    75/n².
+  - *Decay.* The median size of a minimal stuck set is 6.5, 11 and 18 at n = 30, 60 and 120, and
+    the median bound √χ² over minimal stuck sets is 0.055, 3.4·10⁻³ and 1.25·10⁻⁴ (largest 0.57,
+    0.055 and 6.5·10⁻⁴): faster than a power of n. At n = 180 and 240 no stuck set has at most 23
+    outputs (complete search with a node budget, five hosts).
+  - *Global tests.* Random dense families, families built from the host, optimised tests with a
+    train/test split, logistic regression on degree-2 features, and exact kernels of explicit
+    degree-2 feature spaces (up to 18,468 features) show nothing beyond noise for A₅ (n ≤ 240;
+    n ≤ 480 for the kernels at p = 2). Four borderline excesses (2.5σ to 3.4σ) vanished on
+    fresh, larger samples. The same methods find the left kernel of Z₃ over F₃ and the sign of S₃
+    over F₂, with advantage 1 at every n.
+  - *Z₃ at p = 2* behaves like A₅: the best targeted test, built from a dual codeword of minimal
+    weight w, has advantage about ((1 + √3)/3)^w ≈ 0.911^w: 0.59 at n = 30, about 0.03 at n = 120.
+  - *Limits.* The χ² bounds cover only tests supported on one stuck set. Random families are
+    blind by construction (for random unary tables E|adv|² = CP(F_H(U)) − |G|^{−m}) and miss
+    planted signals, so the absence of a global distinguisher is no proof. Minimal stuck sets are
+    not certified for n ≥ 90. Nothing here contradicts Theorem 3.2″ or Propositions 3.2‴A and
+    3.2‴C: every distinguisher found is supported on a small stuck set, the configuration excluded
+    in 3.2″ and controlled through k_H in 3.2‴.
 
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
@@ -1258,15 +1291,18 @@ the repository.
   bounds on ρ_p for A₅.
 - **Theorem 3.2″** (§3.2″; refereeing code): kernels of D₂ and D₃; annihilators of degree ≤ 2 on
   clean, non-linear and planted (stuck 4-set) hosts with n = 30, for Z₃, S₃ and A₄ over F₂ and F₃.
-- **§3.2‴** (independent code, separate from the original computations): ker D₂ (rank N − 1) and
-  the injectivity of h ↦ h(λbμcν, ρdσ) modulo span{U, V, W} on anchored h for the 9 position
-  patterns; lemma (G) on about 90,000 pairs (hosts with n = 60–300), and the original connector
-  claim refuted there; the
-  factorisation of Proposition 3.2‴A end to end (Z₃/F₂, S₃/F₃, A₄/F₂), with controls for
+- **§3.2‴** (independent code, separate from the original computations): ker D₂ (rank N − 1) and the
+  injectivity of h ↦ h(λbμcν, ρdσ) modulo span{U, V, W} on anchored h for the 9 position patterns;
+  lemma (G) on about 90,000 pairs (hosts with n = 60–300), and the original connector claim refuted
+  there; the factorisation of Proposition 3.2‴A end to end (Z₃/F₂, S₃/F₃, A₄/F₂), with controls for
   Hom ≠ 0; Berge cycles, B^{(3)}, B^{(4)} and B* at n = 600–3000; the class lemma (stabilisers,
   cosets, proper subgroups); locality and disjoint sources for 3.2‴C, and degeneracy under
   adversarial competitors; the counterexamples to the block rank; the calibration of 3.2‴T for
   Z₃/F₃; the claw kernels; the constants.
+- **Degree-2 distinguishers** (§3.2‴, two separate implementations): stuck-set enumeration with
+  exact χ² by tensor contraction, explicit tests checked against exhaustive values and by
+  sampling (N up to 10⁷), generic and optimised families with fresh-sample re-checks, exact
+  kernels of degree-2 feature spaces, and the Z₃, S₃ and A₄ controls; n = 12 to 480.
 - **H_ext** (§§4.2–4.3): Theorem 2.1 on mixed-arity curricula by exact cover, 300 trials, 0
   mismatches; cut uniformity with exact distributions on 5 hosts.
 
@@ -1440,3 +1476,6 @@ or abstracts), except where marked.
   (`lean/BergeLocal.lean`); §3.2‴, status, §5 and credits updated.
 - 2026-12-10: pointers to the refutation of (K) of `CIRCUIT-RUNGS.md` §5.4 (§0 Reading, §4.6); the
   label (K) of Lemma 3.2‴ disambiguated.
+- 2026-12-10: §3.2‴, numerical search for degree-2 distinguishers (two separate implementations):
+  finite-size distinguishers on stuck sets, the χ² of a stuck set, decay of the bounds with n,
+  nothing global for A₅; Z₃ at p = 2 behaves alike.

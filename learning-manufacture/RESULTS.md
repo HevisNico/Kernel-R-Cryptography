@@ -1223,6 +1223,19 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 - **The selection constant.** In the paper each F_σ lies in the variables of the outputs of σ, and units have disjoint outputs, so K ≤ Δ. That gives at most 9Δ² conflicts, within the 18Δ² used there.
 - **What the results say.** Only Hom(G, Z_p) = 0 is used, so all of it holds for Z₃ at p = 2. It says nothing on AC⁰[p] or P/poly.
 
+## Degree 2 for A₅, numerically: no distinguisher beyond small stuck sets (checked, two separate implementations: `last-gate/HOST-MAP.md` §3.2‴)
+
+**Claim.** On random 4-regular hosts with G = A₅ (p = 2, 3, 5), every degree-2 distinguisher found is supported on a small stuck set (outputs with no private variable), and its effect vanishes quickly as n grows. Nothing global is seen.
+
+**Checks.**
+- **Exact.** A test on at most k_H outputs has advantage 0 (Lemma 2.1). For a stuck set T of t outputs whose variables have degree 2 in T, χ²(y_T, U) = Σ_{ρ ≠ 1} d_ρ^{2L−t}, with L the number of closed loops of T (dimensions 3, 3, 4, 5 for A₅), checked exhaustively for S₃, A₄ and A₅; √χ² bounds every test supported on T.
+- **Finite size.** The competing stuck 4-set of Theorem 3.2″, planted, gives a degree-2 test of advantage 0.996 (p = 2) and 0.743 (p = 3). Natural hosts with a stuck set of four constraints give 0.084 (n = 24) and 0.22 (n = 30); such hosts are about 75/n² of all hosts (8.5 % at n = 30, 1.5 % at n = 60).
+- **Decay.** Median minimal stuck-set size 6.5, 11, 18 and median √χ² bound 0.055, 3.4·10⁻³, 1.25·10⁻⁴ at n = 30, 60, 120; no stuck set of at most 23 outputs at n = 180 and 240.
+- **Global tests.** Random, host-structured and optimised families (train/test split), logistic regression and exact kernels of degree-2 feature spaces (up to 18,468 features, n ≤ 480 at p = 2): nothing beyond noise for A₅; borderline excesses vanished on fresh, larger samples. The controls are found: Z₃ over F₃ (degree 1) and S₃ over F₂ (sign), advantage 1 at every n.
+- **Z₃ at p = 2** behaves like A₅: targeted tests from minimal dual codewords decay like 0.911^w, 0.59 at n = 30 and about 0.03 at n = 120.
+
+**Scope.** The χ² bounds cover only tests supported on one stuck set; random families are blind by construction (E|adv|² = CP(F_H(U)) − |G|^{−m} for random unary tables), so the absence of a global distinguisher is not a proof. Minimal stuck sets are not certified for n ≥ 90. Consistent with Theorem 3.2″ and Propositions 3.2‴A and 3.2‴C; unbounded interaction degree stays open.
+
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
 **Claim.** For a predicate in which any 3 positions can be set to force either output bit, such as maj5, consider all but a 128K⁴/n fraction of wirings (K = 4e⁵Δ). For each of them, every tree-like Res(⊕) certificate that a public state has no lived history has size 2^(Ω(n)). No computational assumption is used.

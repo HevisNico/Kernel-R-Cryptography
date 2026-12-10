@@ -92,9 +92,9 @@ N/MinDel ≤ 1,232.
   conditional where said]
 - **The odd cycle.** Its pair has no exact cover and every separator satisfies the lesson-switching
   identities, yet it is separated in depth-2 AC⁰ (in Lean, `lean/OddRun.lean`) and by a formula
-  with at most 2N log₂ N + O(N)
-  leaves (after a first formula with O(N log² N)), against Θ(N²) for its parity witness. So an
-  argument that uses only these two facts gives at most O(N log N). [paper, refereed; checked]
+  with at most 2N log₂ N + O(N) leaves (after a first formula with O(N log² N)), against Θ(N²) for
+  its parity witness. So an argument that uses only these two facts gives at most O(N log N).
+  [paper, refereed; checked]
 - **Circuits.** If MinDel ≥ 2, no port is read by every separator; the promise sensitivity is 0
   and the block sensitivity at most N/MinDel. Gate elimination starts only at block level.
   [paper, refereed; the gate-elimination reading heuristic]

@@ -87,11 +87,11 @@ circuits read the N port bits of a state.
   MOD₃ gate. The closest antecedent is FPPR's interpolation for any CNF and any variable partition.
   [paper, refereed]
 - **A ladder host (Theorem 3.3).** On a host H_L of length L (so N = Θ(L) at fixed G) with
-  s_sat = m − 1 and s_exp = O(1), MOD_q projects
-  into (A_C, B_C) through pins. Every separator, hence every invariant, needs depth-h AC⁰ size
-  exp(Ω(L^{1/(h−1)})) if G has an involution, and AC⁰[p] size exp(Ω_{p,q}(L^{1/(2h)})) if q ≠ p is
-  a prime dividing |G| (G not a p-group). This covers A₅ for every p and Z₃ for every p ≠ 3, and uses nothing
-  specific to A₅. [paper, refereed, repaired]
+  s_sat = m − 1 and s_exp = O(1), MOD_q projects into (A_C, B_C) through pins. Every separator,
+  hence every invariant, needs depth-h AC⁰ size exp(Ω(L^{1/(h−1)})) if G has an involution, and
+  AC⁰[p] size exp(Ω_{p,q}(L^{1/(2h)})) if q ≠ p is a prime dividing |G| (G not a p-group). This
+  covers A₅ for every p and Z₃ for every p ≠ 3, and uses nothing specific to A₅. [paper, refereed,
+  repaired]
 - **Expanding hosts, AC⁰.** Braverman–Tal transfers to the alphabet G. If the pair (H, b) has a
   k-uniform cut, every depth-h AC⁰ separator has size exp(k^{Ω(1/h)}) − poly(N) (Theorem 5.2).
   On random 4-regular hosts such cuts do not exist w.h.p. for k ≥ 5 when |G| is even, A₅ included
@@ -772,9 +772,9 @@ corrected bounds: in Lean, and on paper; Corollary A: open].
   v ∈ ∂J. If v is S-free, put c(v, j) := min_{j′ ∋ v, j′ ≠ j} Σ_{u ∈ j′, u ≠ v} c(u, j′), as the
   greatest fixed point in ℕ ∪ {∞}, the limit of the iteration from ∞ (∞ if no finite closing
   exists; the least fixed point would be wrong, e.g. 0 on a cycle of free variables; corrected).
-  Then cost(j) := Σ_{v∈j} c(v, j) is the least
-  cost |∂₁I| of a finite stuck tree containing j in the universal cover of the incidence graph.
-  Put L_S := min_{j∈S} cost(j). [Lean: `closeCost`, `cost`, `Lside`.]
+  Then cost(j) := Σ_{v∈j} c(v, j) is the least cost |∂₁I| of a finite stuck tree containing j in the
+  universal cover of the incidence graph. Put L_S := min_{j∈S} cost(j). [Lean: `closeCost`, `cost`,
+  `Lside`.]
 - **Lemma 1.** d_S ≤ L_S. The image in the host of a stuck tree of the cover is a stuck set of no
   larger cost: the covering map is bijective on stars, so a free variable keeps two constraints,
   and a variable of degree 1 in the image is a boundary variable with a private lift. No girth is
@@ -1434,10 +1434,9 @@ checked].
   crossing-sensitive.
 - **The constant δ*** [paper, refereed; independently recomputed]. For uniform b on any host with
   m = 4n/3 and G = A₅, a first moment over pairs of an assignment and a set of deleted
-  constraints gives MinDel ≥ δ*·m − o(m) w.h.p., where
-  δ* = 0.147726 is the root of ln 60·(4δ/3 − 1/3) + (4/3)H(δ) = 0 (H the entropy in nats). So
-  N/MinDel ≤ 1,232 and 2n/MinDel ≤ 10.15. For Z₃ the same computation gives 0.0553. This
-  sharpens the value δ = 0.02 used in §1.3.
+  constraints gives MinDel ≥ δ*·m − o(m) w.h.p., where δ* = 0.147726 is the root of ln 60·(4δ/3 −
+  1/3) + (4/3)H(δ) = 0 (H the entropy in nats). So N/MinDel ≤ 1,232 and 2n/MinDel ≤ 10.15. For Z₃
+  the same computation gives 0.0553. This sharpens the value δ = 0.02 used in §1.3.
 - **Consequence for Barrington-type embeddings.** In PARITY, in MOD_q with the promise "≡ 0 versus
   ≡ 1", and in the A₅ word problem, every relevant bit is crossing-sensitive. So on random b they
   project into (A_C, B_C) only with O(1) input bits: at most 1,232 through the ports (any J, P and
@@ -1502,8 +1501,8 @@ random hosts by the first moment above, refereed).
   candidate witness is known. After the erratum even peeling is excluded by proof only above n/39.
   The exact searches for peeling stop at n = 90. Those for stuck trees and tight unicyclic sets
   hold for every b and reach n = 300: for A₅ they exclude 4-wise uniformity on every host tested,
-  which says nothing about k = n^{Ω(1)}. A witness
-  would still give AC⁰ bounds through Theorem 5.2. Nothing here bears on P versus NP directly.
+  which says nothing about k = n^{Ω(1)}. A witness would still give AC⁰ bounds through Theorem 5.2.
+  Nothing here bears on P versus NP directly.
 
 ## 6. AC⁰[p] on expanding hosts: the Razborov–Smolensky route
 
