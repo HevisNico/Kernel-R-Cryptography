@@ -21,6 +21,8 @@ one-bit queries is a polynomial of degree at most `L`; the circuit is approximat
 polynomials of degree at most `max(1, L) k^h`, exact on every fixed input with probability at
 least `99/100`; for fixed polynomials the moment bound gives the Chernoff tail; the
 approximation, the union over the advice and the average over the masks give the final bound.
+Part G adds the mask side of the gauge of §3: for each fixed `x`, the fresh masks determine the
+planted letters bijectively, so uniform masks give jointly uniform letters.
 
 Setting.
 - Probability. `Ω` is a finite type with weights `μ : Ω → ℝ`; `IsProb μ` says `μ ≥ 0` and
@@ -45,6 +47,18 @@ Setting.
   `Circ.Rand k C` the coins (`k` subsets of its input wires for every gate),
   `Circ.approxEval` the approximate circuit, and `Circ.Good k C ρ v` says that every gate,
   fed with its true inputs on `v`, is approximated exactly by its coins.
+- Fresh masks (§3). `G` is a group. The positions `0, 1, 2` of an ordered triple `(a, b, c)`
+  carry masks `m i = (λ_i, ρ_i)`, and `MaskRules m` is `ρ_a λ_b = ρ_b λ_c = 1`. For a parent
+  at position `p` with masks `(lp, rp)` and fresh masks `f ∈ G × G`, `freshMasks p lp rp f`
+  are the masks of the triple and `kids p` the positions of the two children;
+  `maskLetter (λ, ρ) φ = λ φ ρ` is a letter of phase `φ` (the note's `φ = g^{e_w}`, fixed by
+  `x`), and `childLetters p lp rp φ f` are the letters of the two children. `Shape` describes
+  the planted region below a variable: any finite number of child triples, the position `p` of
+  the variable in each, and the shapes below the two children. `Slots G t` holds two group
+  elements per triple (fresh masks, phases or letters of the children);
+  `Shape.letters t lp rp φ F` are the letters below a variable of masks `(lp, rp)`, and
+  `Shape.ballLetters t φ₀ φ M` all the letters of the ball, centre included, as a function of
+  the masks `M` of the centre and the fresh masks.
 
 Main results
 1. Moment and tail (§4). `one_add_pow_card` : `(1 + s)^{|H|} = ∑_{I ⊆ H} s^{|I|}`;
@@ -93,6 +107,19 @@ Main results
    probability at least `99/100` when `100 S ≤ 2^k`; **`Circ.approxEval_mem_lowDeg`** : on
    inputs of degree at most `d₀`, every wire has degree at most `d₀ k^h` for all coins;
    **`Circ.razborov_smolensky`** : both, with `d₀ = max(1, L)` and the note's `k`.
+5. Fresh masks and uniformity (§3). `freshMasks_rules` : the masks obey the rules and give the
+   parent its masks; `exists_freshMasks_of_rules`, `freshMasks_injective` : every assignment
+   that obeys the rules, with the parent's masks given, comes from exactly one pair of fresh
+   masks; **`childLetters_bijective`** : for each position of the parent, given its masks and
+   the phases (that is, `x`), the two fresh masks determine the two children's letters
+   bijectively; `natCard_fiber_childLetters` (fibres of size one); `bijective_dep`
+   (composition: `(a, x) ↦ (c a, h a x)` is bijective when `c` and every `h a` are),
+   `natCard_fiber_of_bijective`; **`Shape.letters_bijective`** : by induction on the shape,
+   the fresh masks determine all the letters below a variable bijectively;
+   `Shape.bijective_ballLetters`, `Shape.fiberSndEquiv`;
+   **`Shape.natCard_fiber_ballLetters`** : for each fixed `x`, every value of all the letters
+   of the ball is reached by exactly `|G|` choices of the masks; **`Shape.prob_ballLetters`** :
+   uniform masks give jointly uniform letters.
 
 Comparison with the note
 - The moment bound holds for any weights; only Markov uses `μ ≥ 0`. The threshold `q r` is
@@ -118,17 +145,21 @@ Comparison with the note
   as in the note, with independent coins for every gate.
 - `lowDeg` is the notion of degree on the cube used in `DirectProduct.lean` (the span of the
   multilinear monomials); it is restated here because that file is not imported.
-- The gauge of §3 is not formalised here. The planting covers the whole ball: every
-  constraint of a non-terminal variable of the ball is internal and labelled, and each child
-  triple of a variable with prefix `s` labels its two children `s0` and `s1`. That labelling,
-  its exponent algebra and the side constraints are formalised in `DirectProduct.lean`
-  (Part G).
+- The gauge of §3. The planting covers the whole ball: every constraint of a non-terminal
+  variable of the ball is internal and labelled, and each child triple of a variable with
+  prefix `s` labels its two children `s0` and `s1`. That labelling, its exponent algebra and
+  the side constraints are formalised in `DirectProduct.lean` (Part G). Part G here proves
+  only the mask side, which does not depend on the labelling: the phases are arbitrary group
+  elements, so the uniformity holds for every `x` and every assignment of exponents, in
+  particular for `φ_w = g^{e_w}`. A `Shape` allows any number of child triples per variable
+  (three in the host, four at the centre) and any position of the parent in each; the centre
+  draws its two masks, and each triple two fresh masks. The letters of the exterior
+  variables, uniform and independent, are left out.
 
 Not formalised
 - The direct product bound of §2 (here the hypothesis `hdp` of `combined_bound`; it is proved
-  in `DirectProduct.lean`). The gauge of §3: its labelling and exponent algebra are in
-  `DirectProduct.lean` (Part G); the bijection of the fresh masks and the joint uniformity of
-  the letters for fixed `x` are not formalised here.
+  in `DirectProduct.lean`), and the labelling and exponent algebra of the gauge of §3
+  (`DirectProduct.lean`, Part G).
 - The passage from the public word to the cube at fixed masks: that each query reveals at most
   one planted bit is the hypothesis `hans`, and the one-hot encoding of the proposed symbols
   into `Q_i` over `F₄` ("every right symbol gives exactly `f_i`") is the hypothesis
@@ -1258,5 +1289,246 @@ theorem razborov_smolensky {n L : ℕ} (u : Fin N → (Fin n → Bool) → ZMod 
   exact approxEval_eq_of_good _ C ρ _ hρ
 
 end Circ
+
+/-! ## Part G. Fresh masks and the uniformity of the planted letters (§3) -/
+
+section Fresh
+
+universe u
+
+variable {G : Type u} [Group G]
+
+/-- The mask rules of an ordered triple `(a, b, c)` whose positions carry the masks
+`m i = (λ_i, ρ_i)`: `ρ_a λ_b = 1` and `ρ_b λ_c = 1`. -/
+def MaskRules (m : Fin 3 → G × G) : Prop :=
+  (m 0).2 * (m 1).1 = 1 ∧ (m 1).2 * (m 2).1 = 1
+
+/-- The masks of an ordered triple whose parent sits at position `p` with masks `(lp, rp)`,
+the two fresh masks being `f`: the rules force two of the four masks of the children. -/
+def freshMasks (p : Fin 3) (lp rp : G) (f : G × G) : Fin 3 → G × G :=
+  ![![(lp, rp), (rp⁻¹, f.1), (f.1⁻¹, f.2)],
+    ![(f.1, lp⁻¹), (lp, rp), (rp⁻¹, f.2)],
+    ![(f.1, f.2⁻¹), (f.2, lp⁻¹), (lp, rp)]] p
+
+/-- The positions of the two children when the parent sits at position `p`, in order. -/
+def kids (p : Fin 3) : Fin 3 × Fin 3 := ![(1, 2), (0, 2), (0, 1)] p
+
+/-- The letter `λ φ ρ` of a variable with masks `m = (λ, ρ)` and phase `φ` (`φ = g^{e_w}`). -/
+def maskLetter (m : G × G) (φ : G) : G := m.1 * φ * m.2
+
+/-- The letters of the two children, with phases `φ`, as a function of the fresh masks. -/
+def childLetters (p : Fin 3) (lp rp : G) (φ f : G × G) : G × G :=
+  (maskLetter (freshMasks p lp rp f (kids p).1) φ.1,
+    maskLetter (freshMasks p lp rp f (kids p).2) φ.2)
+
+/-- The masks built from the fresh masks obey the rules and give the parent its masks. -/
+theorem freshMasks_rules (p : Fin 3) (lp rp : G) (f : G × G) :
+    MaskRules (freshMasks p lp rp f) ∧ freshMasks p lp rp f p = (lp, rp) := by
+  fin_cases p <;> simp [MaskRules, freshMasks]
+
+/-- Conversely, every assignment of masks that obeys the rules and gives the parent the masks
+`(lp, rp)` comes from fresh masks. -/
+theorem exists_freshMasks_of_rules (p : Fin 3) (lp rp : G) (m : Fin 3 → G × G)
+    (hm : MaskRules m) (hp : m p = (lp, rp)) : ∃ f, freshMasks p lp rp f = m := by
+  obtain ⟨h₁, h₂⟩ := hm
+  fin_cases p
+  · refine ⟨((m 1).2, (m 2).2), funext fun i => ?_⟩
+    simp only [Fin.zero_eta] at hp
+    rw [hp] at h₁
+    fin_cases i
+    · exact hp.symm
+    · exact Prod.ext (eq_inv_of_mul_eq_one_right h₁).symm rfl
+    · exact Prod.ext (eq_inv_of_mul_eq_one_right h₂).symm rfl
+  · refine ⟨((m 0).1, (m 2).2), funext fun i => ?_⟩
+    simp only [Fin.mk_one] at hp
+    rw [hp] at h₁ h₂
+    fin_cases i
+    · exact Prod.ext rfl (eq_inv_of_mul_eq_one_left h₁).symm
+    · exact hp.symm
+    · exact Prod.ext (eq_inv_of_mul_eq_one_right h₂).symm rfl
+  · refine ⟨((m 0).1, (m 1).1), funext fun i => ?_⟩
+    rw [show (⟨2, by decide⟩ : Fin 3) = 2 from rfl] at hp
+    rw [hp] at h₂
+    fin_cases i
+    · exact Prod.ext rfl (eq_inv_of_mul_eq_one_left h₁).symm
+    · exact Prod.ext rfl (eq_inv_of_mul_eq_one_left h₂).symm
+    · exact hp.symm
+
+/-- Distinct fresh masks give distinct assignments. -/
+theorem freshMasks_injective (p : Fin 3) (lp rp : G) :
+    Function.Injective (freshMasks p lp rp) := by
+  intro f f' h
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  have h2 := congrFun h 2
+  fin_cases p <;> simp [freshMasks] at h0 h1 h2 <;> exact Prod.ext (by tauto) (by tauto)
+
+/-- **The fresh masks determine the children's letters bijectively** (§3): for each position
+`p` of the parent, its masks `(lp, rp)` and the phases `φ` of the children (fixed by `x`), the
+map from the two fresh masks to the two children's letters is a bijection `G × G → G × G`. -/
+theorem childLetters_bijective (p : Fin 3) (lp rp : G) (φ : G × G) :
+    Function.Bijective (childLetters p lp rp φ) := by
+  fin_cases p
+  · refine Function.bijective_iff_has_inverse.2
+      ⟨fun z => (φ.1⁻¹ * rp * z.1, φ.2⁻¹ * (φ.1⁻¹ * rp * z.1) * z.2), fun f => ?_, fun z => ?_⟩
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+  · refine Function.bijective_iff_has_inverse.2
+      ⟨fun z => (z.1 * lp * φ.1⁻¹, φ.2⁻¹ * rp * z.2), fun f => ?_, fun z => ?_⟩
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+  · refine Function.bijective_iff_has_inverse.2
+      ⟨fun z => (z.1 * (z.2 * lp * φ.2⁻¹) * φ.1⁻¹, z.2 * lp * φ.2⁻¹), fun f => ?_, fun z => ?_⟩
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+    · simp [childLetters, freshMasks, kids, maskLetter, mul_assoc]
+
+/-- **Composition**: if `c` is a bijection and every `h a` is a bijection, so is
+`(a, x) ↦ (c a, h a x)`. -/
+theorem bijective_dep {A B X Y : Type*} {c : A → B} (hc : Function.Bijective c)
+    {h : A → X → Y} (hh : ∀ a, Function.Bijective (h a)) :
+    Function.Bijective fun z : A × X => (c z.1, h z.1 z.2) := by
+  refine ⟨fun z z' hz => ?_, fun y => ?_⟩
+  · have h₁ : c z.1 = c z'.1 := congrArg Prod.fst hz
+    have h₂ : h z.1 z.2 = h z'.1 z'.2 := congrArg Prod.snd hz
+    have ha : z.1 = z'.1 := hc.1 h₁
+    rw [← ha] at h₂
+    exact Prod.ext ha ((hh z.1).1 h₂)
+  · obtain ⟨a, ha⟩ := hc.2 y.1
+    obtain ⟨x, hx⟩ := (hh a).2 y.2
+    exact ⟨(a, x), Prod.ext ha hx⟩
+
+/-- A bijection has fibres of size one. -/
+theorem natCard_fiber_of_bijective {α β : Type*} {F : α → β} (hF : Function.Bijective F)
+    (y : β) : Nat.card {a // F a = y} = 1 := by
+  rw [Nat.card_eq_one_iff_unique]
+  obtain ⟨a, ha⟩ := hF.2 y
+  exact ⟨⟨fun u v => Subtype.ext (hF.1 (u.2.trans v.2.symm))⟩, ⟨⟨a, ha⟩⟩⟩
+
+/-- **Uniformity for one triple**: for fixed parent masks and phases, every pair of children's
+letters comes from exactly one pair of fresh masks. -/
+theorem natCard_fiber_childLetters (p : Fin 3) (lp rp : G) (φ z : G × G) :
+    Nat.card {f // childLetters p lp rp φ f = z} = 1 :=
+  natCard_fiber_of_bijective (childLetters_bijective p lp rp φ) z
+
+end Fresh
+
+/-- The shape of the planted region below a variable: `stop` (no further child triple), or
+`triple p t₁ t₂ t`, a child triple in which the variable sits at position `p` and whose two
+children carry the shapes `t₁` and `t₂`, followed by the remaining child triples of the same
+variable, of shape `t`. A variable may thus have any finite number of child triples. -/
+inductive Shape where
+  | stop : Shape
+  | triple : Fin 3 → Shape → Shape → Shape → Shape
+
+namespace Shape
+
+universe u
+
+variable {G : Type u} [Group G]
+
+/-- Two group elements per triple of the shape: the fresh masks, the phases of the children
+or the letters of the children. -/
+def Slots (G : Type u) : Shape → Type u
+  | stop => PUnit
+  | triple _ t₁ t₂ t => (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t)
+
+/-- The slots form a finite type when `G` is finite. -/
+instance instFintypeSlots [Fintype G] : (t : Shape) → Fintype (Slots G t)
+  | stop => inferInstanceAs (Fintype PUnit)
+  | triple _ t₁ t₂ t =>
+    letI := instFintypeSlots t₁
+    letI := instFintypeSlots t₂
+    letI := instFintypeSlots t
+    inferInstanceAs (Fintype ((G × G) × (Slots G t₁ × Slots G t₂ × Slots G t)))
+
+/-- The letters below a variable with masks `(lp, rp)`, for the phases `φ` and the fresh masks
+`F`: every child triple takes its masks from `freshMasks`, and the children's subtrees take the
+children's masks. -/
+def letters : (t : Shape) → G → G → Slots G t → Slots G t → Slots G t
+  | stop, _, _, _, _ => PUnit.unit
+  | triple p t₁ t₂ t, lp, rp, φ, F =>
+    ((childLetters p lp rp
+        (φ : (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t)).1
+        (F : (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t)).1,
+      letters t₁ (freshMasks p lp rp F.1 (kids p).1).1 (freshMasks p lp rp F.1 (kids p).1).2
+        φ.2.1 F.2.1,
+      letters t₂ (freshMasks p lp rp F.1 (kids p).2).1 (freshMasks p lp rp F.1 (kids p).2).2
+        φ.2.2.1 F.2.2.1,
+      letters t lp rp φ.2.2.2 F.2.2.2) : (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t))
+
+/-- **The fresh masks determine all the letters below a variable bijectively** (§3), for fixed
+masks of the variable and fixed phases (that is, fixed `x`). -/
+theorem letters_bijective (t : Shape) :
+    ∀ (lp rp : G) (φ : Slots G t), Function.Bijective (letters t lp rp φ) := by
+  induction t with
+  | stop =>
+    intro lp rp φ
+    exact ⟨fun _ _ _ => rfl, fun _ => ⟨PUnit.unit, rfl⟩⟩
+  | triple p t₁ t₂ t ih₁ ih₂ ih =>
+    intro lp rp φ
+    let φ' : (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t) := φ
+    let m₁ : G × G → G × G := fun f => freshMasks p lp rp f (kids p).1
+    let m₂ : G × G → G × G := fun f => freshMasks p lp rp f (kids p).2
+    have e : letters (triple p t₁ t₂ t) lp rp φ =
+        fun z : (G × G) × (Slots G t₁ × Slots G t₂ × Slots G t) =>
+          (childLetters p lp rp φ'.1 z.1,
+            Prod.map (letters t₁ (m₁ z.1).1 (m₁ z.1).2 φ'.2.1)
+              (Prod.map (letters t₂ (m₂ z.1).1 (m₂ z.1).2 φ'.2.2.1) (letters t lp rp φ'.2.2.2))
+              z.2) := rfl
+    rw [e]
+    exact bijective_dep (childLetters_bijective p lp rp φ'.1) fun f =>
+      (ih₁ (m₁ f).1 (m₁ f).2 φ'.2.1).prodMap
+        ((ih₂ (m₂ f).1 (m₂ f).2 φ'.2.2.1).prodMap (ih lp rp φ'.2.2.2))
+
+/-- All the letters of the planted ball, as a function of the masks `(λ, ρ)` of the centre and
+of the fresh masks: the centre letter `λ φ₀ ρ` and the letters below the centre. -/
+def ballLetters (t : Shape) (φ₀ : G) (φ : Slots G t) (M : (G × G) × Slots G t) :
+    G × Slots G t :=
+  (M.1.1 * φ₀ * M.1.2, letters t M.1.1 M.1.2 φ M.2)
+
+/-- The fibre of the second projection over `y` is a copy of the first factor. -/
+def fiberSndEquiv {A B : Type*} (y : B) : {w : A × B // w.2 = y} ≃ A where
+  toFun w := w.1.1
+  invFun a := ⟨(a, y), rfl⟩
+  left_inv w := by
+    obtain ⟨⟨a, b⟩, h⟩ := w
+    subst h
+    rfl
+  right_inv _ := rfl
+
+/-- `(λ, ρ, F) ↦ (λ, all the letters)` is a bijection. -/
+theorem bijective_ballLetters (t : Shape) (φ₀ : G) (φ : Slots G t) :
+    Function.Bijective fun M : (G × G) × Slots G t => (M.1.1, ballLetters t φ₀ φ M) := by
+  have h : Function.Bijective fun z : G × (G × Slots G t) =>
+      (z.1, (z.1 * φ₀ * z.2.1, letters t z.1 z.2.1 φ z.2.2)) :=
+    bijective_dep Function.bijective_id fun a =>
+      bijective_dep (c := fun ρ => a * φ₀ * ρ) (Equiv.mulLeft (a * φ₀)).bijective
+        fun ρ => letters_bijective t a ρ φ
+  exact h.comp (Equiv.prodAssoc G G (Slots G t)).bijective
+
+/-- **Joint uniformity of the letters** (§3), counting form: for fixed phases (fixed `x`),
+every value of all the letters of the planted ball is reached by exactly `|G|` choices of the
+masks of the centre and of the fresh masks. -/
+theorem natCard_fiber_ballLetters (t : Shape) (φ₀ : G) (φ : Slots G t) (y : G × Slots G t) :
+    Nat.card {M : (G × G) × Slots G t // ballLetters t φ₀ φ M = y} = Nat.card G := by
+  rw [← Nat.card_congr (fiberSndEquiv (A := G) y)]
+  exact Nat.card_congr (Equiv.subtypeEquiv
+    (Equiv.ofBijective _ (bijective_ballLetters t φ₀ φ)) fun _ => Iff.rfl)
+
+/-- **Joint uniformity of the letters** (§3), probability form: for a finite group, fixed
+phases (fixed `x`) and uniform masks, all the letters of the planted ball are uniform. -/
+theorem prob_ballLetters [Fintype G] (t : Shape) (φ₀ : G) (φ : Slots G t)
+    (y : G × Slots G t) :
+    prob (unif ((G × G) × Slots G t)) {M | ballLetters t φ₀ φ M = y} =
+      1 / Fintype.card (G × Slots G t) := by
+  rw [prob_unif]
+  have h : Nat.card ↥{M : (G × G) × Slots G t | ballLetters t φ₀ φ M = y} = Nat.card G :=
+    natCard_fiber_ballLetters t φ₀ φ y
+  have hG : (0 : ℝ) < Fintype.card G := by exact_mod_cast Fintype.card_pos
+  rw [h, Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_prod, Fintype.card_prod]
+  push_cast
+  field_simp
+
+end Shape
 
 end PlantedReads
