@@ -2,7 +2,7 @@
 
 11 December 2026. **Draft research notes for arbitration. No claim of P = NP, P ≠ NP or NP ⊄ P/poly.**
 
-This directory preserves the twelve incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The notes appear in chronological order. The English translations preserve the statements, caveats, and reported finite computations of the French originals. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
+This directory preserves the twenty-three incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The notes appear in chronological order. The English translations preserve the statements, caveats, and reported finite computations of the French originals. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
 
 ## Baseline and prerequisites
 
@@ -30,6 +30,17 @@ Three precursor notes:
 | [Review 10](arbitrage-10-isolement-holonomie.md) | Radius-three isolation, correction to the local proof, holonomy filter and syndrome weight | Given merged #56 hypotheses, typical planted old words have no valid distinct neighbor at distance ≤3. No conditional holonomy counting theorem or universal repair algorithm. |
 | [11](Kernel-R-increment-11-cycles-peeling-et-copie.md) | Parallel peeling in cyclic closed regions; fixed-background NC¹ ceiling; copy and holonomy distinctions | Deterministic under the stated expansion and rigidity hypotheses. Exactly two incidence cycles cannot sustain an internal stopping set. A SAT reduction with a different background or macroscopic region remains open; no unconditional lower bound or exclusion of all copy gadgets. |
 | [12](Kernel-R-increment-12-fonds-arbitraires-et-encodage.md) | Arbitrary fixed backgrounds, constant quotient of distant completions, localized NC¹ decoding | Given expansion and joint counting of merged #56: at most K exterior branches, with diameter ≤2s/3 inside each; non-uniform circuits of size O(K(s+1)). Localized randomized projections imply non-uniform NC¹ containment, not an unconditional impossibility of general randomized isolation. Uniformly finding exterior branches remains open. |
+| [13](Kernel-R-increment-13-core-condensation-and-linear-rigidity.md) | Core factorisation and robust relative linear lifts | Typical known witness; finite core timeouts are unknown, not uniqueness. |
+| [14](Kernel-R-increment-14-public-column-and-binary-lists.md) | Exact decoding of vector-image cosets and arbitrary binary lists | Supplied information, not a public extractor. |
+| [15](Kernel-R-increment-15-projective-trajectories-and-sparse-seeds.md) | Sparse projective hints and noisy-hint decoding | Exponential search and conditional polynomial inversion. |
+| [16](Kernel-R-increment-16-public-transport-and-two-track-barrier.md) | Cyclic cosets and public transport | Restricted public solver and exponential rarity of balanced alignments. |
+| [17](Kernel-R-increment-17-public-moment-elimination.md) | Public moment elimination | Small exact examples, quartic gluing obstruction; high-degree compression open. |
+| [18](Kernel-R-increment-18-star-quotients-and-linear-erasures.md) | Star quotient hulls and known erasure decoding | Exact completion of supplied cosets with localized erasures, no public extraction. |
+| [19](Kernel-R-increment-19-dual-synchronization-and-column-extraction.md) | Dual synchronization cuts | Polynomial number of nonlinear master calls, not polynomial total time. |
+| [20](Kernel-R-increment-20-involution-consensus-and-projected-nullity.md) | One-step involution consensus and projected nullity | Exact restricted affine test; independent initialization insufficient. |
+| [21](Kernel-R-increment-21-paired-consensus-and-sylow-flows.md) | Paired initializer and Sylow flows | Public partial models; no guaranteed progress to consensus. |
+| [22](Kernel-R-increment-22-augmentation-circuits-and-release.md) | Exact augmentation obstruction and release-and-merge | Exhaustive small counterexample and nonmonotone escape; bounded release not proved sufficient in general. |
+| [23](Kernel-R-increment-23-exact-paired-counting-and-pin-exchange.md) | Exact quadratic-word counting and pin exchange | Polynomial degree-two count with fixed pins; free-valued degree-four consensus remains open. |
 
 Additional review material: [kernel-r-sc57-mesures.md](kernel-r-sc57-mesures.md) (added in the intervening branch commit; retained unchanged).
 
@@ -57,9 +68,16 @@ python3 A5-diagonale-lift-check.py
 python3 Kernel-R-increment-07-deux-directions-check.py
 python3 Kernel-R-increment-08-repair-check.py
 python3 Kernel-R-increment-10-repair-lifts-check.py
+python3 Kernel-R-increment-14-two-list-check.py
+python3 Kernel-R-increment-14-column-lists-check.py
+python3 Kernel-R-increment-15-projective-seeds-check.py --out Kernel-R-increment-15-projective-seeds-results.json
+python3 Kernel-R-increment-18-projective-quotient-check.py --out Kernel-R-increment-18-projective-quotient-results.json
+python3 Kernel-R-increment-20-involution-consensus-check.py --out Kernel-R-increment-20-involution-consensus-results.json
 ```
 
 The notes describe the finite counts and what each computation checks. These programs are not proofs of the asymptotic host properties, nor a complete verification of every gadget in the existing repository. The checks for increments 07 and 08 verify supplied certificates and constructed witnesses; they do not enumerate all witnesses of the final regularised NO instances.
+
+The standalone reproduction files for 14, 15, 18 and 20 are included here. The other recent notes refer to reproduction bundles archived in the research conversation; those bundles have not yet been imported into this branch. The newer scripts may require NumPy. No complete replay is claimed.
 
 ## Next review tasks
 
