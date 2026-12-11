@@ -816,3 +816,25 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-10: the inversion rung of `HOST-MAP.md` §3.3″ in Lean (`lean/InversionRung.lean`): an
   AC⁰[p] inverter of F_H computes MOD_q through the gauge on a ternary tree, given Proposition P at
   the constraint and a robust approximation bound.
+- 2026-12-10: the word rung of `HOST-MAP.md` §3.3‴ in Lean (`lean/WordRung.lean`): word programs
+  project into Im F_H given a ternary tree, rigidity off its region and killers, with the MOD_q
+  projection and the AC⁰[p] and AC⁰ rungs.
+- 2026-12-10: `HOST-MAP.md` §3.6, the erased bit b(Y_j) (refereed): error 1/2 − o(1) at AC⁰ and
+  AC⁰[p] for every p, product tests, MAJ∘THR and THR∘MAJ, the NC¹-bit lemma and the NC¹ ceiling,
+  rank across a cut, monomials, and the hosts H′ and H″ as design constraints. In Lean: the word
+  gauge and the planted bits (`lean/WordGauge.lean`, `lean/PlantedRectangle.lean`), Lindsey's lemma
+  (`lean/Lindsey.lean`), a wire triangle (`lean/WireTriangle.lean`) and a resolution bound for the
+  erased-bit formula under expansion (`lean/BitResolution.lean`).
+- 2026-12-11: designed hosts and the erased bit (`HOST-MAP.md` §1.12; refereed; repaired): on one
+  designed family of A₅ hosts, the bit on unique completions is equivalent to NP ⊄ P/poly, and so
+  are the existential bit, image and two-value lower bounds. The guarded-clause gadget, the reads,
+  the repaired padding and the greedy self-reduction are in Lean (`lean/ClauseGadget.lean`,
+  `lean/DesignedGadgets.lean`, `lean/SelfReduction.lean`). A reformulation, not a lower bound, and
+  nothing on random hosts.
+- 2026-12-11: `HOST-MAP.md` §3.6: the compilation lemma (refereed; `lean/Compilation.lean`), (J1)
+  under its hypotheses (refereed; `lean/FreeFamily.lean`), with a failure at cyclomatic number 3,
+  and in Lean the two-value and bit rungs (`lean/TwoWorlds.lean`, `lean/UniqueBit.lean`), parity
+  witnesses (`lean/ParityWitness.lean`), the table bound (`lean/TableBound.lean`) and the AND-gate
+  bound of Corollary 3.2′(vi) (`lean/AndFourier.lean`). (J1) excludes decoders that guess one
+  letter and then apply an identity of F(V); it does not exclude A₅-specific words or circuits, and
+  gives no advantage bound.

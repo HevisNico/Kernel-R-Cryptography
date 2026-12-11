@@ -1267,7 +1267,10 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 - **Discrepancy** [paper, refereed; checked]. (DISC₂), small rectangle discrepancy for every balanced partition, is false for every G, A₅ included: if B contains every output that meets a set X of variables, π_A(Im F_H) × G^B has measure 1 under F_H(U) and 2^{−Ω(n)} under U (|A| − |V(A)| = 546 at Δ = 4, n = 30 000). (DISC₂′), for a uniformly random partition, is a conjecture; it would give MAJ∘MAJ bounds and is false for every non-perfect twin.
 - **If F_H is a PRG** [paper, sketch, refereed]. F∘F∘F on three independent hosts has stretch > 2, GGM gives PRFs, and with subexponential security RR rules out P/poly-natural proofs useful against P/poly. These PRFs have size ≥ N^{1+1/c} ≥ N², so this instantiation does not reach bounds N^{1+γ}, γ < 1.
 
-**Scope.** Not in Lean, except the direction ⇒ (`np_not_in_ppoly_image`). Nothing here proves a lower bound: M1 relocates the difficulty into a weak bound for hosts of growing arity, and the known techniques localise below its threshold.
+**Scope.** Not in Lean, except the direction ⇒ (`np_not_in_ppoly_image`) and, for A₅, the explicit
+gadget (`lean/ClauseGadget.lean`; entry "Designed A₅ hosts" below). Nothing here proves a lower
+bound: M1 relocates the difficulty into a weak bound for hosts of growing arity, and the known
+techniques localise below its threshold.
 
 ## The slice degree bound: one-hot degree > k_H/2 for Im F_H at every p, the q^{−3d} density bound, and AC⁰[p] reduced to a threshold statement (paper, refereed: `last-gate/HOST-MAP.md` §3.3′; checked; Lean, `lean/SliceDegree.lean`)
 
@@ -1333,7 +1336,18 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 
 **Scope.** Neither (R-AI_p) nor the threshold statement (THR) is used. Nothing here is specific to A₅: the twins S₃, D₅ and A₄ are covered at every p, and the argument fails only for Z_p at p, where membership is in AC⁰[p]. No AC⁰[p] bound for inverting Goldreich-type local functions was found in the literature; the gauge is Kilian's randomisation in substance. The constants are asymptotic (empty below n ≈ 10⁸–10¹⁰), and AC⁰[p] is a weak class.
 
-## Word programs in Im F_H: MOD_q and the word problem of A₅ project, so membership is NC¹-hard under projections (paper, refereed: `last-gate/HOST-MAP.md` §3.3‴; checked)
+## Word programs project into Im F_H, given the tree, rigidity off its region and killers: the word rung (Lean, `lean/WordRung.lean`)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 13,749 declarations, standard axioms only). `lean/WordRung.lean`, for every group G, every host and every ternary tree at a constraint j (the `TernaryTree` of `lean/ImageRung.lean`, depth d + 1):
+- **The solved equation and the killer.** z₀z₁z₂ = y iff z_r is the proposal at r computed from the two other values, at every position r (`solved_eq`). For g³ = e, a constraint of value h whose two other variables are at g proposes hg, g⁻¹hg⁻¹, gh at the positions 0, 1, 2, and the proposals at two distinct positions agree iff h commutes with g (`proposal_killer`, `proposal_killer_eq_iff`). F_H(h·δ_u) is h on the constraints containing u and e elsewhere (`hostMap_mulSingle`), and F_H(z·g⁻¹) = F_H(z) for g central with g³ = e (`hostMap_mul_central`).
+- **Propagation (Lemma P, uniqueness half).** Two points with the same image on the tree constraints that agree off the tree agree on the tree (`eq_of_hostMap_eq`).
+- **Word gadgets (Lemma W).** A word program P is split between the roots 0 and 1 and recursively along the tree (U⁻¹ = P·Q at each vertex). The explicit point z^P(x) (e off the tree, the word values on the tree, a killer vector on the subtree of the root 2) has F_H(z^P(x))_j = P(x); every daughter proposes the value of the word of its parent, so the consistency checks hold identically (`hostMap_zP_word`, `proposal_word`); for |P| ≤ 2^{d+1}, every output of y^P(x) (F_H(z^P(x)) with the output j reset to e) is constant or decided by one bit (`dependsOnOne_yP`).
+- **Both directions.** P(x) = e gives y^P(x) = F_H(z^P(x)) (`yP_mem_range`). Conversely, under rigidity off the region (`RigidOff`: every z with F_H(z) = e off the region is constant off the tree, with a value g such that g³ = e) and killers for every non-central g with g³ = e (`Kills`: a good candidate, a vertex of the last level at two distinct positions among its child constraints, carries a killer value that does not commute with g), y^P(x) ∈ Im F_H forces P(x) = e: a non-central g meets its killer, a central g is twisted away, and Lemma P gives z·g⁻¹ = z^P(x) (`eval_eq_one_of_mem_range`, `yP_mem_range_iff`). Sufficient conditions for killers: `hasKillers_of_center`, `hasKillers_of_single`, `hasKillers_of_good`.
+- **Projection and rungs.** For |P| ≤ 2^{d+1}, x ↦ oneHot(y^P(x)) is a literal projection of ({P = e}, {P ≠ e}) into the image pair (`projectsInto_yP`, `wordProjects`). With P = a^{x₁}⋯a^{x_N}, orderOf a = q and N ≤ 2^{d+1}, MOD_q projects (`modProjects_yP`, `exists_modProjects_word`). Under `SmolenskyBound`, for primes p ≠ q and every depth h there are ε > 0 and t₀ such that, for 2^{d+1} ≥ t₀, every depth-h AC⁰[p] separator of the image pair with s entries has exp((2^{d+1})^ε) ≤ (q − 1)s + 1 (`rung_AC0p_word`); the AC⁰ version under `HastadBound` (`rung_AC0_word`).
+
+**Scope.** The tree, rigidity off its region and the killers are assumptions. `RigidOff` is Theorem R for U the region when the tree is a closed hypertree (Lemma T(a)). Theorem R, Lemma T and the configuration model, the finite check that one h of order 2 or 5 kills every non-trivial g ∈ Ω₃ for A₅, and the NC¹ corollary through the word problem of A₅ are on paper (`last-gate/HOST-MAP.md` §3.3‴; next entry). Compared with `lean/ImageRung.lean`, the rung needs neither (Rig) nor e_j ∉ C, and the existence half of Lemma P is replaced by the explicit solution.
+
+## Word programs in Im F_H: MOD_q and the word problem of A₅ project, so membership is NC¹-hard under projections (paper, refereed: `last-gate/HOST-MAP.md` §3.3‴; checked; Lean in part, `lean/WordRung.lean`)
 
 **Claim (Theorem 3.3‴).** Let G be finite, 0 < ε < 1/2 and R = ⌊(1/2 − ε)·log₆ n⌋. W.h.p. over random 3-uniform 4-regular hosts, simultaneously for every word program P over G of length L ≤ 2^{R−1} = n^{0.193 − O(ε)}, there is an assignment y^P : {0,1}^L → G^m, each output depending on at most one bit, with y^P(x) ∈ Im F_H iff P(x) = e; its one-hot encoding is a projection, computed in polynomial time from H.
 - **MOD_q.** Im F_H ∉ AC⁰[p] whenever G is not a p-group (size exp(n^{Ω(1/h)}) at depth h): for A₅ at every p, by a second route that needs no condition on normalisers.
@@ -1346,6 +1360,8 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 - **Limits.** The cut design (Proposition C, the `TernaryTree` of `lean/ImageRung.lean`) is optimal up to a factor 2 among disjoint representatives on a tree ball (Proposition O). Any projection of MOD_q with local solutions must read each bit in Ω(log L) constraints at mutual distance ≤ 4w − 1 (Proposition N): bounded fan-out is impossible, which is the exact form, for Im F_H, of the obstruction of `last-gate/CIRCUIT-RUNGS.md` §§4.1–4.3.
 
 **Proved on paper** (refereed), modulo the convergence of the configuration model to simple hosts, the type bounds, Razborov–Smolensky and Barrington. Repairs: the union bound of Theorem R runs over closed regions of size ≤ n^{1−ε}, with an explicit η_s and the transfer to simple hosts written (factor e³); Proposition N needs L ≥ q + 1 for its distance statement.
+
+**Proved in Lean** (`lean/WordRung.lean`, previous entry): the deterministic core (the killer, word gadgets and both directions of y^P(x) ∈ Im F_H iff P(x) = e, given the tree, rigidity off its region and killers), the MOD_q projection and the AC⁰[p] and AC⁰ rungs; Theorem R and Lemma T on random hosts are on paper.
 
 **Checks.** The killer criterion for six groups; propagation against an exact CSP solver; word gadgets and the MOD₂, MOD₃, MOD₅ cuts; end to end on whole hosts for S₃ and D₅ up to n = 12,000; Theorem R for A₅ by exact enumeration up to n = 60; Barrington programs of depth 2 in a planted ball. A₅ end to end on a whole host is not checked numerically.
 
@@ -1380,6 +1396,337 @@ Lemma 3.2‴ is the local input of the robust degree-2 results of §3.2‴: F_H(
 **Checks.** Kernels by exact elimination on 69 hosts with n up to 6000 and their frequency at small n; collisions against brute force and a SAT solver; the layer algorithm against brute force; the reading with an exact oracle on small hosts (success 0.93–0.985 at n = 12–21); Viderman's repair at n = 10⁵; the recursion of the submitted version certified by directed rounding.
 
 **Scope.** These are reductions and structure, not lower bounds. The search-to-decision reduction does not preserve depth, so it transports nothing at AC⁰ or AC⁰[p]. For the twins S₃ and D₅ the one-bit target is false, as it must be. The converse NP ⊄ P/poly ⇒ hardness on random hosts is open. Not in Lean.
+
+## The word gauge with fixed root masks and the planted bit on A₅, and a wire triangle (Lean, `lean/WordGauge.lean`, `lean/WireTriangle.lean`)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 14029 declarations, standard axioms only). `lean/WordGauge.lean`, for every group G, every host and every ternary tree at a constraint j with its margin (the `TernaryTree` of `lean/ImageRung.lean`, capacity 3·2^d), for words whose letters each read one bit:
+- **The cyclic split.** At a tree vertex v in position π, the children in positions π + 1 and π + 2 carry words P, Q with PQ = U_v⁻¹, also for words of length 1, so letters reach the leaves (`eval_gaugeSplit_mul`, `child_eq_gaugeSplit`, `rootVal_rootSplit`).
+- **The word gauge (Lemma J).** With the block parameters of the table of §3.3″ R2 and the root row λ_{u₁} = ρ_{u₃} = e: F_H(z)_j = P(x), internal blocks are constant (the cyclic product from the parent is U·P·Q = 1), and every other output is constant or reads one bit (`hostMap_wordZ_root`, `prod_wordMid_internal`, `hostMap_wordZ_internal`, `dependsOnOne_wordZ`, `wordGauge`).
+- **Proposition U.** For every x, seeds ↦ z is injective, with image the fibre {z : F_H(z)_j = P(x)}: every point of the fibre has exactly one seed (`zW_injective`, `range_zW`, `card_filter_zW`, `card_filter_zMask`).
+- **The planted bit on A₅.** The table b has 30 ones (`card_bitA5`); its zeros are matched to its ones along the A₅-conjugates of α = (0 1 2 3 4), by 30 pairs checked with `decide +kernel` (`matchA5_check`, `exists_matching`); for y ∈ {1, α}, b(g·u·y·u⁻¹) = b(g) ⊕ [y = α] (`bitA5_planted`); with the root word g·u·P(x)·u⁻¹, b(F_H(z)_j) = b(g) ⊕ [P(x) = α], every point of A₅^n is reached by exactly one pair (g, seeds), and every other output reads at most one bit (`bitA5_zPlant_root`, `card_filter_zPlant`, `dependsOnOne_zPlant`).
+- **A wire triangle** (`lean/WireTriangle.lean`). P₁a⁻¹Q₁ = P₂a⁻¹Q₂ iff a(P₂⁻¹P₁)a⁻¹ = Q₂Q₁⁻¹, so a completion exists iff P₂⁻¹P₁ and Q₂Q₁⁻¹ are conjugate, and there are |C(P₂⁻¹P₁)| of them (`completion_iff`, `exists_completion_iff`, `card_completion_eq`). In A₅, with x = (0 1)(2 3), y = (0 2)(1 3), u = (1, x, y) and constraints a·u_i·b = U_i, the triangle U = (1, y, x) has 4 solutions on each pair of constraints and none on all three, since no element of A₅ swaps x and y (`card_tri_01`, `card_tri_02`, `card_tri_12`, `card_tri_global`, `not_exists_swap`); the twin U = (1, y, xy) has 4 on each pair and 4 on all three; in S₅ the triangle has 8 on each pair and 4 on all three, all with a odd (`card_triPerm_global`, `sign_of_mem_triPerm_global`).
+
+**Scope.** The deterministic core of Lemma J, Proposition U and the planting of the NC¹-bit lemma (`last-gate/HOST-MAP.md` §3.6; entry below). Tree balls on random hosts, letters in G, Barrington's theorem, the error identity for a predictor and every circuit bound are on paper. The wire triangle is a finite fact, used by nothing on paper.
+
+## The planted inner-product rectangle on A₅, and Lindsey's lemma (Lean, `lean/PlantedRectangle.lean`, `lean/Lindsey.lean`)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 14130 declarations, standard axioms only). `lean/PlantedRectangle.lean`, for every group, every host and every ternary tree at j (`TernaryTree`), and `lean/Lindsey.lean`, for every k:
+- **The commutator word.** With [s, t] = sts⁻¹t⁻¹, the word ∏_{i<k}[s^{x_i}, t^{y_i}] has 4k letters, each reading one bit of (x, y), and value c^{#{i : x_i = y_i = 1}} with c = [s, t]; for c² = 1 this is c^{⟨x,y⟩ mod 2} (`eval_ipWord`, `prod_comm_eq_pow`, `eval_ipWord_eq`, `length_ipWord`). On A₅, s = (0 1 2), t = (0 1)(2 3) and c = (0 2)(1 3) (`commA5_check`).
+- **The involution matching.** The zeros and ones of b are matched along the class of c (the 15 involutions), by 30 pairs checked with `decide +kernel` (`matchTau_check`, `exists_tauMatching`, `bitA5_plantedTau`).
+- **The planted rectangle.** With the root word g·u·P·u⁻¹ of `lean/WordGauge.lean`, α replaced by c, for k ≥ 1 and every (x, y): b(F_H(z)_j) = b(g) ⊕ ⟨x, y⟩, every point of A₅^n is reached by exactly one pair (g, seeds), and, for 4k ≤ 3·2^d, at fixed (g, seeds) every other output is a function of x alone or of y alone (`bitA5_zRect_root`, `card_filter_zRect`, `dependsOnOne_zRect`, `cut_zRect`, `plantedRectangle`).
+- **Lindsey's lemma.** For h(x, y) = (−1)^{⟨x,y⟩} on {0,1}^k: orthogonality (`h_eq_prod`, `h_mul_h`, `sum_h`, `sum_h_mul_h`); (Σ_{x,y} a_x b_y h(x, y))² ≤ 2^k·Σa_x²·Σb_y² over any ordered commutative ring (`sq_sum_le`, `sq_sum_le_real`); (Σ_{S×T} h)² ≤ 2^k|S||T| (`lindsey`), so the normalised discrepancy is ≤ 2^{−k/2} (`lindsey_cube`); and |Σ_{S×T}(−1)^f| ≤ ⌊√(2^{3k})⌋ + 2e when f differs from ⟨x, y⟩ on at most e pairs (`lindsey_robust`).
+
+**Scope.** The planting and the discrepancy bound of the MAJ∘THR lemma and of the tree cut (`last-gate/HOST-MAP.md` §3.6) are in Lean. On paper: the staircase decomposition of threshold gates (MAJ∘THR), Eckart–Young (the rank bound), the averaging over masks that fixes good masks, tree balls on random hosts, the distributional statement for a predictor and the communication lower bound.
+
+## Resolution lower bounds for the erased-bit formula, under expansion (Lean, `lean/BitResolution.lean`; classical in substance, Ben-Sasson–Wigderson)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 14204 declarations, standard axioms only). `lean/BitResolution.lean`, for every finite group G, every host with injective scopes, every bit table taking both values, every constraint j, visible values y and wrong bit β:
+- **The formula.** Φ asks for F_H(z)_c = y_c for every c ≠ j and b(F_H(z)_j) = β (the 30 group values left free), over the one-hot variables [z_v = g]. An encoding is admissible if each of its clauses is implied, at the one-hot points, by at most one constraint; the one-hot clauses and the canonical width-3 clauses of each constraint are (`imp_of_mem_phiAx`, `card_le_of_mem_phiAx`).
+- **Width.** Under unique-neighbour expansion (s, c) with c > 0 (`DegreeDesign.Expands`: every set I of ≤ s constraints has ≥ c|I| private variables), every resolution refutation of every admissible encoding has a clause of width ≥ c·s/2 (`erased_width_lower_bound`, from the block form `width_lower_bound` of the width argument, with `locallySat_of_expands` and `boundary_card_of_expands`).
+- **Size.** With axioms of width ≤ c·s/4 − 1, every refutation has at least exp((c·s/4 − 1)²/(2n|G|)) distinct clauses of width > ⌈c·s/4⌉ − 1 (`erased_size_exp`, `erased_size_lower_bound`); for the one-hot encoding, `phi_width_lower_bound` and `phi_size_lower_bound`.
+
+**Scope.** Expansion is a hypothesis; for random hosts it is the recalled standard statement of `last-gate/DEGREE-INVARIANTS.md` §1.4 (c = 1 − 2δ, s ≥ εn), which gives exp(Ω(n)) there. Not formalised: expansion of random hosts, the CDCL-to-resolution simulation, the completeness of the encoding. The Z₅ twin satisfies the same bound, yet Gaussian elimination solves it: the bound excludes short resolution refutations, not circuits (`last-gate/HOST-MAP.md` §3.6).
+
+## The erased bit b(Y_j): unpredictable at AC⁰, AC⁰[p], MAJ∘THR and THR∘MAJ, up to the NC¹ ceiling (paper, refereed: `last-gate/HOST-MAP.md` §3.6; checked; Lean in part, `lean/WordGauge.lean`, `lean/PlantedRectangle.lean`, `lean/Lindsey.lean`)
+
+**Claim.** On random 3-uniform 4-regular hosts, with G = A₅, the table b of §1.13, z uniform and Y = F_H(z), a predictor sees j and the one-hot Y_{−j} and guesses b(Y_j). At a tree-like root of depth d (incidence ball of radius 2d a tree; a fraction 1 − o(1) of the roots, N = 3·2^{d−1} = n^{0.1934 − o(1)}):
+- **AC⁰ and product tests.** err ≥ 1/2 − exp(−n^{Ω(1/h)}) against depth-h AC⁰ of size exp(n^{c/h}), by k-wise uniformity (E1). For G perfect, every product of local phases ∏_{i≠j}φ_i(Y_i) has correlation ≤ max(e^{−cn}, 2^{1−k}) with (−1)^{b(Y_j)}, c = 4.65·10⁻⁷κ² for A₅ (Theorem A, through Lemma L∞), so additive summaries of o(n) bits have exponentially small advantage. The Y_i form a free basis when no two constraints share an aligned pair, so no identity of the free group expresses Y_j through the other outputs (over A₅, constant-free words compute Y_j wherever the other outputs generate A₅ and determine Y_j); for non-perfect G the twin criterion gives the exact boundary.
+- **AC⁰[p].** Error 1/2 − O(1/√log n) at every p against depth-h AC⁰[p] predictors of size exp(n^{0.0967/h − ε}) (Theorem E2⁺; the constant-error forms κ₂ = 113/450, κ₃ = 3/16 are E2), through the word gauge (Lemma J, Proposition U), Razborov–Smolensky and, at p = 2, Theorem B: |E(−1)^P ω^{|x|}| ≤ 903(d/√n)^{1/2} for F₂-polynomials of degree d. S₃ calibrates the method: its optimum is 1/3, unconditionally, reached by one MOD₂ gate.
+- **The NC¹-bit lemma and the ceiling.** Every f with an A₅ program of length ≤ N is planted in the bit: random literal projections π_r and bits c_r give Pr_r[D(π_r(x)) ⊕ c_r ≠ f(x)] = err_j(D) for every x and every predictor D (a statistical, perfectly private randomised encoding). Hence MAJ∘THR (correlation η_k = (2k + 2)2^{−k/2} + 2^{−k} per gate, so exp(n^{0.1934 − o(1)}) gates for error e^{−√n}, through the inner product and Lindsey's lemma) and THR∘MAJ (Forster); TC⁰ predictors with advantage 1/poly, or ACC⁰ predictors with advantage 1/polylog, would put NC¹ in TC⁰/poly or ACC⁰/poly; and Theorem W (worst case from average case). Conversely, with the seeds fixed every target is an A₅ program: no argument of the form "C_j∘π_s errs on β_s" reaches a class containing NC¹.
+- **Rank across a cut.** If both sides of (A, B) are peelable (true for a random bisection w.h.p.), the "valid and bit 1" matrix has I(X_A; X_B) ≥ (n/3 − 1)log₂60 − 1 − o(1), so rank ≥ 60^{n/3−1}/2 and D(M) ≥ 1.97n, for every group (deterministic recognition only; for Z₅ the bit has a filling of rank 5). On every cut separating the x- and y-leaf blocks of the tree, a predictor with planted error ε has rank ≥ (1 − 4ε)2^k and discrepancy ≤ 2^{−k/2}, k = n^{0.1934 − o(1)}.
+- **Monomials (Theorem M).** An F₂-polynomial in the outputs with error ε has S_{≥t} ≥ 60^t(E_{<t} − ε) monomials touching ≥ t outputs, with E_{<t} ≥ max(θ(b)2^{−t}, (3/8)τ(L − 1, t − 1)) and θ(b) = 1/2 for this table (a property of the table, not of balance); so multiplicative depth ≥ ⌈log₂ L⌉ at error < 2^{−L−1} (Corollary M′), tight for the toy model W_L and with no consequence for P/poly; E_{<2} ≥ 0.383 by letter transfer (Lemma M″).
+- **Design constraints.** An explicit host H′, equal to H off O(√n) constraints and with the inner tree of j, has a decoder of size O(√n), depth O(log n) and error ≤ 59·12^{−t} (the wiring theorem). The host H″ keeps the whole tree, links its Θ(n) leaves by an open chain of ratio pairs, has a predictor of size O(n), depth O(log n) and error e^{−Ω(n)}, keeps every cut rectangle, and has Stallings rank m: rank m excludes identities of the free group, not circuits. So no property shared with H′ or H″ makes the bit hard for such circuits, and a proof of (VAL) must use a property of H that fails on H″ and a property of G that fails for Z₂, whose twin has an exact linear decoder. The bit is equally hard on the slice where the references of the left pads are e, up to O(n) gates.
+
+**Proved on paper** (refereed). Repairs: the cyclic split, the margin (radius 2d) and fixed root masks in the gauge; the tree constant 21.6·36^d/n; a uniform last randomiser in Theorem W; the NC¹-bit encoding is statistical, not perfect; peelability in place of concavity and concentration for the rank across a cut; "reduce mod 2", not "remove duplicates", in Theorem M; the open chain of H″ has rank m (the closed circle m − 1). The odd-p step of E2⁺ was found in refereeing and re-derived when p = 2 was refereed. Completed in refereeing, not re-refereed: Lemma L∞ and the explicit constant of Theorem A, the free-basis theorem, the twin criterion, Lemma E. Consequence (d) of the NC¹-bit lemma (AC⁰[2] at 1/2 − n^{−0.0019}) is modulo an AC⁰ amplifier whose proof is only sketched; the tree cut is modulo the gauge of the NC¹-bit lemma. Corollary 3.2′(vi) (1 − 2ε_j ≤ 2^s·η for s AND gates) is classical in substance, and so is the slice normalization, as gauge fixing; Theorem E2-cut bounds AC⁰[2] predictors with a few cut wires.
+
+**Proved in Lean** (`lean/WordGauge.lean`, `lean/PlantedRectangle.lean`, `lean/Lindsey.lean`, `lean/BitResolution.lean`, previous entries): the word gauge with fixed root masks, the plantings of the NC¹-bit and inner-product lemmas with exact uniformity, Lindsey's lemma with a robust form, and the resolution bound for the erased-bit formula under expansion. The staircase decomposition, Eckart–Young, the averaging over masks, tree balls on random hosts and every circuit bound are on paper.
+
+**Checks.** κ_q over all 3600 pairs; τ_t by exact second moments; the gauge up to n = 60,000; the NC¹-bit and inner-product constructions end to end (2560 of 2560 readings); the wiring decoder on H′ at n = 1200 and 3000 (500 of 500); H″ on 48 instances, with the Stallings ranks of 24 chains and 24 circles; the free-basis rank on 680 hosts; Lemma L∞ on 21 phases; the constants of Theorem B and of θ(b); the 2-cores of random bisections.
+
+**Scope.** Fixed-root and average-case statements against weak classes, all below the NC¹ ceiling;
+nothing here bears on P/poly. Open (`last-gate/HOST-MAP.md` §8): (Corr_{2,3}) at C·d/√n, NA_d,
+THR∘THR, (VAL) and its design constraint, (P_rel) ((J1) is now proved under its hypotheses, entry
+below), Lemma C, Lemma RO, (W), (D_rand), (D-pel), (D) on all bisections (doubtful) and Lemma O.
+Not in Lean, except the parts listed.
+
+## Two worlds, two values and the bit on unique completions (Lean)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+standard axioms only). `lean/TwoWorlds.lean` and `lean/UniqueBit.lean`, for every group unless A₅
+is named:
+- **Two worlds.** At a root j of scope (a, b, c), with a elsewhere only in first position and b only
+  in last, the draw z_q (gq at a, qg⁻¹ at b, q elsewhere) with q³ = e has every visible output in
+  {e, g, g⁻¹}, independent of q, and the root output gqqg⁻¹q (`hostMap_draw_off`, `visible_draw_eq`,
+  `hostMap_draw_root`). Over A₅, q = g = (0 1 2) and q = h = (0 3 1) give one visible tuple with the
+  root outputs e and (0 1)(2 3), in both product conventions (`two_completions`,
+  `root_word_hA_rev`): every predictor of Y_j from Y_{−j}, of any complexity, errs on one of the two
+  draws, with probability ≥ 60^{−n} (`predictor_floor_a5`, `err_prob_ge_a5`).
+- **Two values.** For e₀ ≠ s₀, on the visible tuples for which exactly one of the completions by
+  e₀ and by s₀ lies in Im F_H, a membership circuit pinned at e₀ decides which, at the same size
+  (`twoValue_of_membership`); so `TwoValueLowerBoundHost` gives `ImageLowerBoundHost`
+  (`TwoValueLowerBoundHost.toImageLowerBoundHost`), and `TwoValueMissingLowerBound` refutes
+  `NativeInPpoly` (`spine_twoValue_a5`). The promise excludes the two-world tuples
+  (`visible_not_mem_promiseSet`).
+- **The bit on unique completions.** On the promise Π of a unique honest completion, the OR over
+  the g with b(g) = 1 of membership circuits pinned at g computes b of the completion in size
+  |G|·s + |G| (`bit_of_membership`); so `BitLowerBoundHost` gives `ImageLowerBoundHost`, with the
+  degree shifted by |G| + 1, and by 7 over A₅ (`BitLowerBoundHost.toImageLowerBoundHost`), and
+  `BitMissingLowerBound` refutes `NativeInPpoly` (`spine_bit_a5`). Off Π the floor of the two
+  worlds holds for every bit that separates the two root outputs (`bit_predictor_floor`,
+  `visible_not_mem_uniquePromise`).
+
+**Scope.** The lower bounds are hypotheses, and are open. Both rungs are sufficient for the image
+bound and are not known to be equivalent to it on a given family; the existential statements are
+equivalent to NP ⊄ P/poly through the designed hosts (`last-gate/HOST-MAP.md` §1.12; entry below).
+The floor 60^{−n} is non-zero, not large.
+
+## Designed A₅ hosts: the guarded clause, the reads, the padding and the greedy rule (Lean)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+standard axioms only). `lean/ClauseGadget.lean`, `lean/DesignedGadgets.lean` and
+`lean/SelfReduction.lean`, for every group unless A₅ is named:
+- **Two gadgets in every group.** The lines (p, q, x) = g and (y, p, q) = h hold for some p, q iff
+  y = hxg⁻¹; the lines (p, A, q) = g and (p, B, q) = h iff BA⁻¹ is conjugate to hg⁻¹
+  (`transLines_iff`, `conjLines_iff`). The seven lines of the guarded clause, with nine
+  auxiliaries, are solvable iff (x₁cx₂c)⁻¹kx₃⁻¹ ∈ cl(w)·cl(a) (`guardedClause_iff`).
+- **The guarded clause on A₅.** With a = (2 3 4), c = (0 1 2), g₀ = (2 3 4) and g₁ = (0 1)(2 3):
+  3A·3A = A₅ and 2A·3A = A₅ ∖ {e} (`inClassProd_zRead`, `inClassProd_gPres_iff`); P(x) = x₁cx₂cx₃
+  is injective on {e, a}³ (`clauseProd_inj_a5`); with k = P(x*) and w ∈ {g₀, g₁}, the seven lines
+  are solvable iff w = g₀ or x ≠ x* (`guardedClause_a5`, `guardedClause_unit_a5`), and in the
+  other product convention with k = x*₃cx*₂cx*₁ (`guardedClause_op`).
+- **Domains and constants.** Six lines cut out {e, a} given a variable forced to e, in both
+  conventions (`domain_a5`, `domGadget_a5`, `domGadget_op_a5`); a four-line gadget defines the
+  centraliser of g in every group (`centGadget_iff`), two of them force e on A₅ (`oneGadget_iff`),
+  and constant and equality gadgets follow (`constGadget_iff`, `eqGadget_iff`); a twelve-line
+  domain with y = (0 1 2), k = (0 2 3) works in Lean's convention only (`domainGadget_a5`,
+  `domainGadget_op_a5`), and with y = (0 3 1 2 4), k = (0 1 2 3 4) in both
+  (`domainGadget_uniform`).
+- **The host H_N.** The projection of a union of gadgets with disjoint auxiliaries is the
+  intersection of their projections (`proj_sysUnion`); the solutions of H_N project onto (X_i)
+  exactly as the satisfying assignments of the formula, 0 ↦ e and 1 ↦ a (`hostSys_iff`,
+  `hostA5_iff`, `hostA5op_iff`, `textHostA5_iff` for the 8·C(N, 3) + 2N guarded clauses of the
+  text), with 7|κ| + 6N + 8 lines and 9|κ| + 8N + 11 variables for |κ| clauses
+  (`card_hostLine`, `card_hostVar`).
+- **The reads.** For y = (0 1 2) and z ∈ {e, a}, the unique solution x of xyz = e gives
+  b(xzy) = [z = a] in Lean's convention (`bitA5_readLetter`), and not in the other
+  (`bitA5_readLetter_op`); the direct read (z, e′, e″) and the commutator read with y = (1 2)(3 4)
+  read z in both (`bitA5_directRead`, `bitA5_readLetter_yComm`, `bitA5_readLetter_yComm_op`).
+- **The padding.** Four copies tied by lines w_kAB = e force the copies of w to agree and keep the
+  completions of w (`pad_forces`, `exists_pad_iff`); copies 1–3 of the erased line (x, z, y) carry
+  (x, y, z) = e, the restrictions to copy 0 are the solutions of the original system and the
+  letters at the port are kept (`image_restrict_padRep`, `letters_padRep`,
+  `image_restrict_padSwap`, `letters_padSwap`).
+- **The greedy rule.** If an oracle is exact on forced decisions (exactly one branch extends), the
+  greedy assignment satisfies φ iff φ is satisfiable, whatever the oracle answers elsewhere
+  (`ext_append_oracle`, `greedy_iff`, `greedy_iff_of_agree`).
+- **The counting bound.** A decoder that sees only t answers and outputs lists of size L recovers
+  v bits only if 2^v ≤ L·2^t (`two_pow_le_of_fibres`, `two_pow_le_of_decoder`).
+
+**Scope.** Not in Lean: non-uniform Cook–Levin, the simplicity and regularity counts of the padded
+hosts, and the circuit envelope of the reduction. The gadget is specific to A₅ (it uses
+2A·3A = A₅ ∖ {e}); for S₃, A₄ and S₄ the statement stays non-constructive. Nothing here is a lower
+bound.
+
+## Designed A₅ hosts: the bit on unique completions ⟺ NP ⊄ P/poly (paper, refereed; Lean in part)
+
+Paper: `last-gate/HOST-MAP.md` §1.12 (refereed; repaired). Lean in part: previous entries.
+
+**Claim.** There is a family (H*_N, j_N) of simple 3-uniform 4-regular A₅ hosts, built from the
+hosts H_N of the guarded clause, such that, with the table b of §1.13, the bit b(Y_j) on unique
+completions ∉ P/poly ⟺ UC_j ∉ P/poly ⟺ NP ⊄ P/poly, UC_j being the map from a visible tuple with
+a unique completion to that completion. Also `BitMissingLowerBound` ⟺ `ImageMissingLowerBound` ⟺
+`TwoValueMissingLowerBound` ⟺ NP ⊄ P/poly, with (e₀, s₀) = (e, [a, y]) for the two-value form.
+
+**How.**
+- **Reading.** A visible line (x, y, z) = e and the erased line j = (x, z, y), with z the
+  designated Boolean variable and y a constant, give Y_j = z⁻¹y⁻¹zy: the visible tuple has a unique
+  completion iff exactly one branch z ∈ {e, a} extends.
+- **Self-reduction.** At round k the variables X₁ and X_k of φ are exchanged (a fixed permutation
+  of the presence bits) and the prefix enters through unit clauses, so each one-hot input bit is a
+  constant, a presence bit, its negation, b_i or ¬b_i. A predictor exact only on the unique
+  completions suffices, and the greedy run ends with a check of φ, in size
+  N·(s + O(|u|)) + O(N³): a reduction to a promise problem, valid for every oracle correct on the
+  promise (Even–Selman–Yacobi [recalled]).
+- **Converse.** IMG ∈ NP: if NP ⊆ P/poly, circuits for IMG with the host wired in and 60 pinned
+  copies give UC_j, then the bit (`bit_of_membership`, `spine_bit_a5`, with ECinNP).
+
+**Proved on paper** (refereed), modulo non-uniform Cook–Levin. Repairs: (i) padding to degree 4
+by four copies of the host, the copies of a variable w tied by lines w_kAB = e; copies 2–4 of the
+erased line carry (x, y, z) = e, since a fixed right-hand side forces z = e and dropping the line
+breaks the degrees; (ii) with y = (0 1 2) the bit separates e from [a, y] only in Lean's product
+convention: read z directly, or take y = (1 2)(3 4), which reads z in both; (iii) simplicity:
+(x, y, z) and (x, z, y) share their support until the occurrences are separated.
+Three reformulations, each equivalent to NP ⊄ P/poly (refereed; parameters recalled):
+- **Parity of a unique witness.** A chain s_i = s_{i−1} ⊕ (r_i ∧ x_i) puts ⟨r, x⟩ at the port with
+  a unique completion on uniquely satisfiable formulas; "for every polynomial-size C and every d,
+  some uniquely satisfiable formula leaves C an advantage below n^{−d} on ⟨r, x⟩, over a uniform
+  r" is equivalent to NP ⊄ P/poly (Goldreich–Levin, Adleman, Valiant–Vazirani [recalled]). The
+  order ∀C ∃formula is needed, and Goldreich–Levin uses majorities, so nothing transfers below
+  TC⁰.
+- **A fixed exam.** With a list-decodable code on a fixed set R_v of parities, a circuit whose
+  agreement lies outside a band 1/2 ± ε yields the witness, with |R_v| parallel copies.
+  Corrections: RS∘Hadamard has length about (v/ε²)², not O(v); O(v/ε⁶) is AG∘Hadamard; the
+  Goldreich–Levin variant needs O(v/ε²) samples but O(v²/ε²) queries. A decoder that sees only t
+  answers needs 2^v ≤ L·2^t (Lean, previous entry); one that reads the formula is not bound by it.
+- **A common batch.** By min-max, NP ⊄ P/poly iff for every k some batch of uniquely satisfiable
+  formulas defeats every circuit of size s = n^k. The batch has O(s log s) formulas; O(s + 1) is
+  open; by the table bound (entry "Parity witnesses, labelled tables and AND gates" below) it has
+  more than s/(6|R_v|) formulas.
+
+**Checks.** The read letters; toy hosts against two SAT solvers, and a regularised host with 1878
+variables; n ≤ 4 exhaustively (65,536 functions, 524,304 leaves); the guarded clause by join and
+projection, with negative controls; H_3 and H_4 on 12 and 19 formulas.
+
+**Scope.** A reformulation, not a lower bound. Nothing on random hosts, where the hardness of the
+bit is open and not reduced to NP ⊄ P/poly. No transfer to AC⁰ or AC⁰[p]: the reduction is
+sequential, of depth N. These hosts are far from random: the padding gives every point 59
+collision partners. The remark of `lean/UniqueBit.lean`, "sufficient, not known to be equivalent",
+stays true family by family; it fails only for the existential statements.
+
+## The compilation lemma: constant-free words for unique completions (paper, refereed; Lean in part)
+
+Paper: `last-gate/HOST-MAP.md` §3.6 (refereed; repaired; checked). Lean: `lean/Compilation.lean`.
+
+**Claim.** Let L(u) be the completion set of a visible tuple u, Π_j the visible tuples that
+generate A₅ and have a unique completion, and UC_j the map from Π_j to that completion; the
+decision version [g = UC_j(u)] is in promise-(NP ∩ coNP). If a circuit of size s is exact on an
+Aut(A₅)-invariant Π of generating tuples on which the target is equivariant, a constant-free group
+straight-line program in the other outputs, of size O(m³(s + m) + m⁶), computes the target on Π;
+the constants depend only on A₅.
+
+**How.** F_H(σz) = σF_H(z) for σ ∈ Aut(A₅), so L(σu) = σL(u), and an exact membership circuit
+gives UC_j in size 60s + O(1). Frames are generating sub-tuples of at most 3 coordinates (O(m³)
+candidates; 3 is needed); a constant g becomes a word c_g in the second derived subgroup of the
+free group on the frame, equal to σ_v(g) on generating frames (Aut(A₅) acts freely there, and the
+evaluation onto A₅^N, N = 19 orbits for pairs, is onto by Goursat) and to e elsewhere (every
+proper subgroup has derived length ≤ 2); the copy of the first generating frame I is selected and
+decoded as σ_I(C(σ_I⁻¹u)).
+
+**Proved on paper** (refereed). Repairs: frames have at most 3 coordinates, not 5; the selection
+gates must lie in the normal closure of the selector bit, or a non-generating frame emits garbage
+instead of e; equivariance is needed on the promise only, and the symmetrisation makes the lemma
+hold for every circuit exact on Π.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+standard axioms only). `lean/Compilation.lean`: equivariance of F_H, of the completion sets and of
+the target (`hostMap_comp`, `completion_comp`, `ncard_completion_comp`, `target_comp`); the free
+action of Aut(G) on generating tuples (`mulAut_eq_of_eq_on`, `mulAut_unique`,
+`lift_sum_elim_mulAut`); the evaluation identity behind the frame words (`evalC_map_mulAut`,
+`lift_substConst`); symmetrisation and decoding (`symmetrize_eq`, `decode`,
+`symmetrize_target`); on A₅, the words of the second derived subgroup vanish off the generating
+tuples (`lift_eq_one_of_mem_derivedSeries`, `closure_eq_top_of_commutator_ne_one`), A₅ is not
+quasi-primal (`not_discriminator_A₅`), and there are 2280 generating pairs
+(`closure_pair_eq_top_iff`, `ncard_generating_pairs`). Not in Lean: the subdirect-product lemma,
+the existence and size of the frame words, the polynomial completeness of A₅, the size bound.
+
+**Checks.** No minimal generating set of A₅ of size 4, the 19 orbits on generating pairs and the
+derived lengths of the 59 subgroups.
+
+**Scope.** Bit target ⇒ (constant-free straight-line programs computing Y_j on Π_j have
+superpolynomial size) ⟺ UC_j ∉ P/poly ⇒ Im F_H ∉ P/poly, with polynomial losses, the first step
+modulo Proposition P and k_H = Θ(n); the converse of the last step is open on random hosts. The
+gain is a normal form, not a weaker target: freeness in F(V), such as the free basis of the
+erased-bit entry or (J1) (next entry), excludes no circuit. Natural proofs apply verbatim to
+constant-free straight-line programs. Read-once words reduce to NA_d for the irreducible
+representations of A₅ of dimension 3, 4 and 5; the Z₃ twin succeeds, so a bound must use
+perfectness, and Lemma RO (`last-gate/HOST-MAP.md` §8) is open.
+
+## (J1) repaired: one guessed letter keeps the outputs free (paper, refereed; Lean in part)
+
+Paper: `last-gate/HOST-MAP.md` §3.6 (refereed; repaired; checked). Lean: `lean/FreeFamily.lean`.
+
+**Claim.** On random simple 3-uniform 4-regular hosts, with probability 1 − O(1/n),
+Y_1, …, Y_m is a free basis of its span and Y_1, …, Y_m, z_v is a free basis for every v outside a
+set E_x of O(1) variables near short cycles (the variables of 2-cycles, and those one of whose
+≤ 10 folding tokens lies in a conflicting pair; 12 to 66 per host). On a linear host the free
+basis holds for every v and every order of the triples.
+
+**How.**
+- **(R1), isolated conflicts.** Before folding, the only conflicts are pairs of constraints sharing
+  the ordered pair at positions (1, 2), or at (2, 3). Under the event I (their tokens disjoint, and
+  no new conflict once a pair is merged) the graph is folded, so def(∅) = 0; each violation of I
+  is a configuration of cyclomatic number 2, so P(not I) = O(1/n), about 1.5/n.
+- **(R2), the cascade.** The loop z_v merges P_v and Q_v, then Q_c with P_b for every line
+  (v, b, c) and P_a with Q_b for every line (a, b, v); if v lies in no 2-cycle and its tokens are
+  singletons of the folded graph, nothing else merges, and def({v}) = def(∅).
+- **(Cyc2).** Lines whose incidence components have cyclomatic number ≤ 2, with one z_v, are free
+  (private letters are eliminated by automorphisms; the only blocked core at c = 2 is free in its
+  216 orders). It is optimal: abc, abd, xyc, xyd satisfy Y₂⁻¹Y₁ = Y₄⁻¹Y₃.
+- **The small lemma.** Positive words of length 2 or 3 are free under (L1) no two long words share
+  the ordered pair at positions (1, 2), nor at (2, 3); (L2) no long word starts or ends with a
+  short word; (L3) no two short words share their first letter, nor their last.
+
+**Proved on paper** (refereed). Repairs: "near" means at most two variable steps, and the
+interaction of {v} with a block was missing. The submitted proof gives (J1) for every v under the
+event E that every connected subgraph of the incidence graph with ≤ 30 edges has cyclomatic number
+≤ 1, with P(not E) = O(1/n); it is purely asymptotic (constant about 10⁵–10⁶): E held on none of
+the hosts tested at n = 3·10³, 3·10⁴ and 3·10⁵ (0 of 20) and on 2 of 4 at n = 3·10⁶, whereas I
+holds on 98 % of the hosts at n = 99 and on all from n = 3000; (R1) and (R2) explain the
+numerics. The return of the erased letter: rank⟨Y, z_S⟩ ≥ rank π_S⟨Y⟩ + |S|, so def(S) is at most
+the deficiency of the family with z_S erased.
+- **Excludes:** decoders that guess one letter z_v with v ∉ E_x (every v under E) and then apply an
+  identity of F(V) to Y_{−j} and z_v; identities of F(V) on the families of (Cyc2) and of the
+  small lemma. **Does not exclude:** A₅-specific words or circuits (the compilation lemma, previous
+  entry, and Theorem H″ show that statements about identities of F(V) cannot exclude circuits),
+  decoders that guess two letters or more ((P_rel), open), the vertices of E_x in general, families
+  of cyclomatic number ≥ 3; and it gives no advantage bound.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+standard axioms only). `lean/FreeFamily.lean`, without folding: private-letter elimination
+(`free_nielsen`, `free_option_private`, `free_option_iff_of_count`); gluing in a free factor
+(`free_sum_inl_map_inr`, `free_sum_elim_of_closure`); Fact 2 in its counting form, if every t′ of
+the lines touch at least 2t′ variables then the lines and one z_v are free
+(`free_lines_of_privateLetters`, `privateLetters_of_card`, `free_lines_of_card`); the small lemma
+under (L1)–(L3) (`free_word23`, `free_lineWord_of_L1`); and the free basis under (L1)
+(`free_hostMap_of_L1`). Not in Lean: folding, (R1), (R2), the events I and E, (Cyc2), the first
+moment, the return of the erased letter (the Hopfian property is not in Mathlib).
+- **Excludes:** identities of F(V) on these families, with one guessed letter for Fact 2.
+  **Does not exclude:** A₅-specific words or circuits; no advantage bound.
+
+**Checks.** No failure of (J1) for every v at n = 60, 90, 150 and 300 (400 hosts each) and 600
+(100 hosts), nor on the 99,990 vertices of 28 hosts with n = 999–9000; failures on 12 of 400 hosts
+at n = 30; 8.8 to 9.4 2-cycles per host (9 predicted); the cascade predicts the merges exactly on
+16,220 vertices; (Cyc2) on 90,334 configurations, and 23 of 51,653 fail at c = 3; the small lemma
+on 85,833 families. A failure at cyclomatic number 3: the lines (a, b, c), (b, c, d), (d, e, f),
+(a, e, f) give Y₂ = z_d⁻¹Y₃Y₄⁻¹Y₁z_d and Y₂ = z_a⁻¹Y₁Y₃Y₄⁻¹z_a, so on a host containing them neither
+z_a nor z_d extends the outputs to a free basis; it occurred on 1 random host of 300 at n = 150,
+in a later sample. Such a pattern has probability O(n⁻²), so (J1) w.h.p. is unaffected (a and d
+lie on a 2-cycle, hence in E_x), but "(J1) for every v from n = 60 on" is false.
+
+**Scope.** Properties of the host alone, in the free group, to be coupled to A₅ afterwards; no
+circuit bound follows. (P_rel), with two guessed letters or more, stays open
+(`last-gate/HOST-MAP.md` §8). The design constraint holds: H″ violates I, its 2-cycles being
+chained.
+
+## Parity witnesses, labelled tables and AND gates: three finite bounds (Lean)
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+standard axioms only). `lean/ParityWitness.lean`, `lean/TableBound.lean` and
+`lean/AndFourier.lean`:
+- **Parity witnesses.** A parity witness against a family F of signals (maps from the rows to F₂)
+  is a set S of rows on which every f ∈ F has even sum and the target odd sum. If F contains the
+  coordinates of r ↦ enc(r)^k in GF(2^L) for every k < w, every witness has more than w rows
+  (`exists_sum_pow_ne_zero_finset`, `lt_card_of_isParityWitness`); these signals cost (w − 1)L²
+  AND gates with free XOR (`repr_pow_eq_sum_andGates`, `card_andGates`). The outputs of a last AND
+  gate with left operand u over a span W form W ⊔ uW, and the target lies outside it iff some dual
+  witness against W is supported on one fibre of u; that witness and that fibre have more than w
+  rows (`gateOutputs_eq`, `notMem_sup_iff_exists_fiber`, `exists_fiber_witness_large`).
+- **The table bound.** Any r distinct inputs, labelled arbitrarily, are labelled correctly by a
+  straight-line program over AND, OR and NOT with 6(r − 1) + 1 entries (`exists_label_circuit`,
+  `circuitSizeLE_mux`); so a table that defeats size s has more than s/6 rows (`Defeats.le`,
+  `Defeats.div_lt`), and for honest rows with unique completions a certificate of
+  `BitLowerBoundHost` at degree e has more than (n_i + m_i + 2)^e/6 rows (`BitDefeats.div_lt`,
+  `BitDefeats.div_lt_a5`).
+- **AND gates (Corollary 3.2′(vi)).** A circuit over binary AND, XOR and 1 with s AND gates is
+  ℓ₀ + G(2s affine forms) (`XorAndCircuit.exists_affine_rep`), so the Fourier ℓ₁-norm of (−1)^C is
+  at most 2^s (`l1_affine_comp_le_two_pow`, `XorAndCircuit.l1_eval_le`); against inner-product
+  parities on F₂^v × F₂^v, the best value of E_x|E_r(−1)^{C(x, r) + x·r}| for t AND gates is
+  exactly min(1, 2^{t−v}) (`XorAndCircuit.score_le`, `score_ipCirc`, `isGreatest_score`).
+
+**Scope.** Finite statements, whatever the host. One polynomial preprocessing defeats every small
+parity witness, so such witnesses certify nothing against it; the table bound says only how large
+a defeating table must be. For Corollary 3.2′(vi) the bias bound η and the count on random hosts
+are on paper (`last-gate/HOST-MAP.md` §3.2′). None of these is a circuit lower bound.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 
