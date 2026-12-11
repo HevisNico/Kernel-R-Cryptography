@@ -894,3 +894,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-11: `HOST-MAP.md` §1.12: the controls in Lean (`lean/DerivedWord.lean`): derived words
   vanish on every solvable group of order 60, the A₅ probes separate uv from vu, masked
   verification holds at the gate level, and the comparator needs 2L − 1 gates.
+- 2026-12-11: `HOST-MAP.md` §3.2⁗: AI_p(4) exactly (refereed): if Hom(G, K) = 0, no non-zero
+  function of degree ≤ 4 vanishes on Im F_H, w.h.p. on random hosts, for A₅ at every p; the claw
+  is handled by varying its centre. Correction: perfectness does not enter exact AI at degree 4.
+  Local cores in Lean (`lean/DegreeFourLocal.lean`). Degree ≥ 5 is open.

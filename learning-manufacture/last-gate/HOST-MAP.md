@@ -9,7 +9,8 @@ reduction of the AC⁰[p] rung to a robust low-degree statement and its exact pa
 Position freedom, the failure of (INJ_gen), the Z₅ instance of the H_ext rung and the analogy with
 the ladder host H_L arose in the refereeing and are not re-refereed. Lemma 3.2′ and its corollary
 (§3.2′: small bias against one-hot F_p-characters, and unions of affine subspaces) are [paper,
-refereed], and Theorem 3.2″ (AI_p(2) on random hosts) is [paper, refereed]. The robust degree-2
+refereed], and so are Theorem 3.2″ (AI_p(2) on random hosts) and Theorem 3.2⁗ (AI_p(4) on random
+hosts, under Hom(G, K) = 0 only). The robust degree-2
 statements of §3.2‴ (matchings, bounded interaction degree, cut rank) are [paper, refereed]. So are
 the solvable twins of §1.11 (membership in P for S₃, D₅ and A₄ on random hosts, with the ranks of
 §1.13) and, in §1.12, NP-completeness on designed hosts (explicit for A₅), the magnification
@@ -39,7 +40,8 @@ membership and inversion are open. The elementary part of §§1.1–1.4 and Lemm
 (`lean/HostMap.lean`), and so are the image bridge of §1.10 (`lean/ImageBridge.lean`) and the local
 and combinatorial steps of §§3.2′–3.2‴ with the consequences of the bias bound
 (`lean/AffineLocal.lean`, `lean/AffineSelect.lean`, `lean/AffineCover.lean`,
-`lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`), and so is the layer
+`lean/DegreeTwoLocal.lean`, `lean/MatchingLocal.lean`, `lean/BergeLocal.lean`), and so are the
+local cores of §3.2⁗ (`lean/DegreeFourLocal.lean`), and so is the layer
 linearisation of §1.11 for dihedral groups (`lean/DihedralTwin.lean`), and so are the algebraic core
 of §3.3′ (`lean/SliceDegree.lean`) and the linear core and the inversion rung of §3.3″
 (`lean/ImageRung.lean`, `lean/InversionRung.lean`), and so is the deterministic core of §3.3‴
@@ -153,15 +155,21 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   k_H outputs, no non-zero function of degree ≤ 2 vanishes on Im F_H. This holds w.h.p. on random
   hosts, for A₅ at every p. A stuck set of 4 constraints must be excluded, for every G.
   Zero-error only: no FOOL, no R-AI, and it holds for Z₃ at p = 2 as well.
+- **Degree ≤ 4, exactly (Theorem 3.2⁗)** [paper, refereed; Lean in part]. If Hom(G, K) = 0 and
+  the outputs near short incidence cycles take every joint value (hypothesis (U)), no non-zero
+  function of degree ≤ 4 vanishes on Im F_H. This holds w.h.p. on random hosts, for A₅ at every
+  p. The claw is handled by keeping its central letters free. Zero-error only, with R-AI only below
+  q⁻¹²; it holds for Z₃/F₂, A₄/F₂ and S₃/F₃ as well, so perfectness is not used. Degree ≥ 5 is open.
 - **Degree 2, robustly (§3.2‴)** [paper, refereed]. If Hom(G, Z_p) = 0, F_H(U) fools every system of
   degree-2 equations on a matching with error η₂ = exp(−Ω(k_H)), w.h.p. on random hosts (only Berge
   cycles of length ≤ 3 are excluded), and degree-2 characters of interaction degree ≤ D′ with error
   exp(−Ω_G(k_H/D′²)). A cut-rank lemma on the uniform side and a qualitative transfer complete it.
-  Again only Hom(G, Z_p) = 0 is used, so it holds for Z₃ at p = 2; a check of the claw shows that
-  perfectness first matters at degree 4. Unbounded interaction degree is covered by Proposition
-  3.2‴D: F_H(U) fools every degree-2 test with error exp(−Ω(n)), the analogue of Applebaum's
-  Question 4.11 for the group predicate; its ingredient 3.2‴C_q, completed in refereeing, passed a
-  second refereeing.
+  Again only Hom(G, Z_p) = 0 is used, so it holds for Z₃ at p = 2. At degree 4 the claw is where the
+  full derivative has a kernel (§3.2‴); exact AI_p(4) avoids it without perfectness (§3.2⁗), and
+  whether the robust quartic analogue needs perfectness is open. Unbounded interaction degree is
+  covered by Proposition 3.2‴D: F_H(U) fools every degree-2 test with error exp(−Ω(n)), the analogue
+  of Applebaum's Question 4.11 for the group predicate; its ingredient 3.2‴C_q, completed in
+  refereeing, passed a second refereeing.
 - **The slice degree bound (§3.3′)** [paper, refereed; Lean in part]. On a cyclic subgroup K of
   prime order q ≠ p, the twin code C = Im_{F_q} M has dual distance > k_H, so an annihilator of
   Im F_H of degree ≤ k_H/2 vanishes on all of K^m; a propagation count puts most of K^m outside
@@ -1431,12 +1439,12 @@ non-zero function of degree ≤ 2 vanishes on Im F_H: AI_p(2) holds.
   and nothing on AC⁰[p] (Lemma 3.1 needs R-AI_p at polylogarithmic degree). It uses only
   Hom(G, F_p) = 0: Z₃/F₂, A₄/F₂ and S₃/F₃ satisfy it too, so degree 2 does not distinguish A₅ from
   Z₃ at p = 2 (no twin among the groups with Hom(G, F_p) = 0).
-- **Degree d ≥ 3** [open; a sketch]. The operator ⊗_j D_{|P_j|} (P_j the private variables of j
-  in the d-tuple, shared variables set to e) isolates the top component when every |P_j| ≥ 1. The
-  first real obstacle is |P_j| = 0, first at d = 4 (a claw: j and three outputs through its three
-  variables), where that operator has a kernel. The method plausibly reaches d = O(log n), limited
-  by cycles of length O(d) [heuristic: no argument yet (§3.2‴)]; o(n) would need a global
-  argument. The claw kernel is checked in §3.2‴: perfectness enters there.
+- **Degree d ≥ 3.** Degree ≤ 4 is proved (Theorem 3.2⁗): the shared letters are kept fixed rather
+  than set to e, the local supports are stabilised in a ball free of short cycles, and the claw
+  (|P_j| = 0, first at d = 4) is handled by varying its centre after differentiating the six leaves.
+  Degree ≥ 5 is [open]: the forest-cover lemma fails at d = 5. Reaching d = O(log n) would need
+  control of cycles of length O(d) [heuristic: no argument yet]; o(n) would need a global
+  argument.
 - **[Lean in part]** (`lean/DegreeTwoLocal.lean`, §5). The local lemmas: ker D₂ = ker D₃ =
   constants under Hom(G, K) = 0, for every abelian group K; the anchored form of a function of two
   variables, which exists and is unique; D₃⊗D₃ and D₂⊗D₂ are injective on anchored functions; the
@@ -1672,14 +1680,19 @@ Remarks on §3.2‴ [paper, refereed].
 - **No twin.** As for Theorem 3.2″, only Hom(G, Z_p) = 0 is used (nothing at all for 3.2‴R):
   everything holds verbatim for Z₃/F₂, A₄/F₂ and S₃/F₃, with 1/i(G) = 1/3, 1/3, 1/2 in place of
   1/5. So degree 2, as reached here, does not separate A₅ from Z₃ at p = 2.
-- **Higher degree** (on the sketch in §3.2″) [open]. Checked here: ⊗D_{|P_j|} isolates h_T up to
-  competitors when every |P_j| ≥ 1, and the claw (d = 4) has a kernel. The pair functions
-  independent of the shared variable form a space of dimension |G| − 1 when the shared variable is
-  first in both outputs, or last in both, and |G^{ab}| − 1 at the seven other pairs of positions:
-  59 and 0 for A₅, 5 and 1 for S₃, 9 and 1 for D₅, 11 and 2 for A₄, 23 and 1 for S₄, 2 and 2 for
-  Z₃ [checked]. So **perfectness enters at d ≥ 4**: there, unlike
-  at degree ≤ 2, the answer depends on G^{ab} and not only on Hom(G, Z_p). The elementary bound
-  decays like N^{−O(d)}, and "d = O(log n)" has no argument.
+- **Higher degree: the kernel of the full derivative** [checked; corrected after §3.2⁗]. Checked
+  here: ⊗D_{|P_j|} isolates h_T up to competitors when every |P_j| ≥ 1, and at the claw (d = 4) the
+  full nine-variable derivative has a kernel. The pair functions independent of the shared
+  variable form a space of dimension |G| − 1 when the shared variable is first in both outputs, or
+  last in both, and |G^{ab}| − 1 at the seven other pairs of positions: 59 and 0 for A₅, 5 and 1
+  for S₃, 9 and 1 for D₅, 11 and 2 for A₄, 23 and 1 for S₄, 2 and 2 for Z₃ [checked]. The kernel
+  is larger than these pair functions: it cannot separate the quartic claw term from the cubic term
+  on the three outer lines, and it loses 14 of the 16 quartic dimensions for C₃/F₂ and about 98 to
+  290 of 625 for S₃/F₃ [checked]. An earlier version of this map concluded that perfectness enters
+  at d ≥ 4. That is false for exact AI: Theorem 3.2⁗ avoids this kernel by keeping the central
+  letters free, and needs only Hom(G, K) = 0. Whether perfectness enters the robust quartic
+  analogue, or exact AI at some degree ≥ 5, is [open]. The elementary bound decays like N^{−O(d)},
+  and "d = O(log n)" has no argument.
 - **What this is not.** Matchings and bounded interaction degree are not the dense polylog-degree
   polynomials of Razborov–Smolensky. Nothing here gives R-AI_p at that degree, AC⁰[p] bounds (those
   of §3.3″ come from coset projections), or anything at P/poly. Unbounded interaction degree, with
@@ -1728,6 +1741,87 @@ Remarks on §3.2‴ [paper, refereed].
     not certified for n ≥ 90. Nothing here contradicts Theorem 3.2″ or Propositions 3.2‴A and
     3.2‴C: every distinguisher found is supported on a small stuck set, the configuration excluded
     in 3.2″ and controlled through k_H in 3.2‴.
+
+### 3.2⁗ Degree ≤ 4, exactly: AI_p(4) [paper, refereed; Lean in part]
+
+Only Hom(G, K) = 0 is used, so everything holds for Z₃/F₂, A₄/F₂ and S₃/F₃ as well: no twin
+separation. Refereed independently, with independent code; in this subsection the marks [checked]
+refer to it.
+
+Notation, in this subsection. K is a field with Hom(G, (K, +)) = 0 (for A₅, every field), and
+q = |G|. Every Q on G^m of block degree ≤ d has a unique anchored decomposition
+Q = Σ_{|S| ≤ d} h_S(y_S), with h_S = 0 as soon as one argument is e (Möbius inversion on resets,
+valid over every ring). Γ is the line graph of H (two lines are adjacent if their scopes meet).
+For a set T of lines, U(T) is its set of variables and P(T) its private variables. E is the set
+of lines within Γ-distance 20 of a line on an incidence cycle of length ≤ 16, and
+(U): F_H(G^n)|_E = G^E, which holds when |E| ≤ k_H (Lemma 2.1).
+
+- **Lemma 3.2⁗a (fixed shared letters)** [paper, refereed; classical in substance; checked;
+  Lean]. The augmentation ideal I of K[G] satisfies I² = I: gh − e = (g − e) + (h − e) +
+  (g − e)(h − e) makes I/I² ≅ K ⊗ G^{ab}, which is 0. With (x − e)a = a(a⁻¹xa − e), the elements
+  a₀(x₁ − e)a₁⋯(x_r − e)a_r span (a₀⋯a_r)I^r = I, whatever the fixed letters a_i. Dually, the
+  r-fold reset difference of f(a₀x₁a₁⋯x_ra_r) in the private x_i kills only the constants
+  (r = 1 needs no hypothesis), and on functions anchored in each output the tensor product of these
+  operators over lines with disjoint private variables is injective. [checked: rank 59 for A₅ at
+  the 720 certificates (60 shared letters, 3 slots, p = 2, 3, 5, 7); the reset rank equals dim I^r
+  in every case; twin ranks A₄/F₃ 10, S₃/F₂ 4, C₃/F₃ 1.]
+- **Lemma 3.2⁗b (small forest cover)** [paper, refereed; elementary; checked exhaustively over
+  embeddings; sharp at d = 5]. Let 1 ≤ d = |T| ≤ 4, |T′| ≤ d, T ∪ T′ acyclic, P(T) ⊆ U(T′) and
+  |U(T′)| ≤ |U(T)|. Then T′ = T, or T is a claw (a central line and three lines through its three
+  variables, with six private leaves) and T′ is its three outer lines. The proof uses
+  3(d − 1) ≤ 2d + 1, true for d ≤ 4. [checked: all 511 labelled T, every embedding of T′, two
+  independent enumerations; at d = 5, 4 of the 19 shapes admit other covers.]
+- **The claw** [paper, refereed; checked]. Fix the three central letters: each outer line has two
+  private leaves and one fixed shared letter, so by Lemma 3.2⁗a the six-leaf difference of
+  h(g, y₁, y₂, y₃) + l(y₁, y₂, y₃) is injective for each value g of the centre. Every g is
+  attainable, so h(g, ·) + l = 0 for all g; g = e gives l = 0, then h = 0. The full nine-variable
+  derivative cannot do this (§3.2‴, "Higher degree"). [checked: kernel 0 at all 27 slot patterns
+  for C₃/F₂, C₃/F₅, S₃/F₃ and S₃/F₅; controls: a frozen centre gives a kernel (q − 1)⁴, and
+  Hom ≠ 0 gives 21 and 366.]
+
+**Theorem 3.2⁗.** Under (U), for every d ≤ 4, no non-zero function of block degree ≤ d vanishes
+on Im F_H. So AI_p(4) holds for every p with Hom(G, F_p) = 0, for A₅ at every p.
+
+*Proof sketch* (induction on d).
+- If every non-zero term lies in E, Q depends on y_E only, and (U) gives Q = 0. Otherwise take a
+  line j ∉ E and the Γ-balls B_r around j.
+- The lexicographic maximum M_r of (|S ∩ B_r|, |U(S ∩ B_r)|) over the non-zero terms is
+  non-decreasing in r and takes at most 10 values, so M_r = M_{r+2} for some even r ≤ 18. Inside
+  B_20 every union of at most eight lines is acyclic, since j ∉ E.
+- Take T = S ∩ B_r for a maximising term. The reset difference on P(T) kills every term whose
+  local support in B_{r+2} is not T, or, for a claw, its outer triple (Lemma 3.2⁗b). Group the
+  surviving terms into K_T(y_T, y_O), where the lines of O, outside B_{r+2}, avoid U(T).
+- Lemma 3.2⁗a and the claw step give K_T(·, F_O(z)) = 0. Its slices in y_O have degree < d, so
+  the induction gives K_T = 0, which contradicts the choice of S. (U) is used only at the terminal
+  step. ∎
+
+- **Random hosts** [paper, refereed; k_H from §2.2; astronomically large constants]. On the random
+  ordered 3-uniform 4-regular hosts, Theorem 3.2⁗ applies w.h.p., simultaneously for every field
+  with Hom(G, K) = 0. E[#incidence cycles of length 2l] → 6^l/(2l), so E|E| ≈ 1.5·10²⁴, and Markov
+  gives |E| ≤ n/3600 only for n ≳ 10²⁹. Radius steps of 1 suffice, which gives distance 10
+  instead of 20 and n ≳ 10²¹ [arose in refereeing]. Neither (U) nor this event can be tested at
+  any feasible size.
+- **Small error** [paper, refereed; elementary]. A non-zero function of block degree ≤ D is
+  non-zero with probability ≥ q^{−D} under the uniform law. The pullback Q∘F_H has degree ≤ 12 in
+  the hidden letters, so R-AI_p(4, ε₀) holds for ε₀ < q^{−12} only (60⁻¹² ≈ 4.6·10⁻²²).
+- **Abelian G** [arose in refereeing; checked]. For abelian G there is a short Fourier proof:
+  AI(d) holds iff F_H(U) is 2d-wise uniform, and the support of a relation is a stuck set. The new
+  content is the non-abelian case. [checked, C₃/F₂: direct F₂ ranks match the formula at n = 6
+  and 9; AI₂(4) holds on 8 of 10 hosts at n = 45, and fails exactly when the dual minimum weight
+  is ≤ 8. Every host tested has short cycles, so (U) is vacuous there: this tests the mechanism,
+  not the theorem.]
+- **What it is, and what it is not.** Exact AI_p(4), zero-error, w.h.p. on random hosts. It gives
+  no FOOL_p(4), no robust quartic statement, nothing on AC⁰[p] (Lemma 3.1 needs R-AI_p at
+  polylogarithmic degree) and nothing at P/poly, and it does not separate A₅ from its twins. The
+  route of Applebaum–Lovett, through the PC degree bound of Alekhnovich–Razborov, gives exact
+  annihilator exclusion for Boolean predicates of high rational degree; it does not apply here
+  (block immunity 2 at arity 3), so Theorem 3.2⁗ is not a corollary of it.
+- **[Lean in part]** (`lean/DegreeFourLocal.lean`, §5). Lemma 3.2⁗a for every r ≥ 1 and arbitrary
+  letters, with the ternary slot form, I² = I and the tensor form for any number of lines; the
+  anchored decomposition for any finite index type; the claw separation; the kernel of the full
+  derivative (the nine-variable reset kills every Φ(y₁⁻¹y₀, y₂, y₃), and the checker's indicator
+  is not of block degree ≤ 3); the q^{−D} bound and the degree-12 pullback, with exact AI as a
+  hypothesis. Not in Lean: Lemma 3.2⁗b, Theorem 3.2⁗ and the random hosts.
 
 ### 3.3 The non-modular case: Theorem 3.3 [paper, refereed; classical in substance]
 
@@ -2126,9 +2220,9 @@ the word problem of A₅, and Proposition C.
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
-  F_p. Degree ≤ 2 is proved exactly (Lemma 3.2; Theorem 3.2″, w.h.p. on random hosts), and degree
-  1 robustly (Lemma 3.2′); degree ≥ 3 is open (the sketch in §3.2″; the check of the claw in
-  §3.2‴: perfectness enters at d ≥ 4). It is the analogue of
+  F_p. Degree ≤ 4 is proved exactly (Lemma 3.2; Theorems 3.2″ and 3.2⁗, w.h.p. on random hosts,
+  under Hom(G, F_p) = 0 only), and degree 1 robustly (Lemma 3.2′); degree ≥ 5 is open (the forest
+  cover of §3.2⁗ fails at d = 5). It is the analogue of
   Conjecture B of `DEGREE-INVARIANTS.md`, cleaner (no curriculum, no cut, one explicit variety),
   with the same sufficient condition (the one-hot NS degree of {F_H(z) = y₀}). §3.3′ proves a
   weaker form at every p: an annihilator of degree ≤ k_H/2 vanishes on L^m for every subgroup L
@@ -3402,6 +3496,14 @@ the repository.
   is the bound 3(Δ − 1)(2Δ − 1); exact equality of the laws for r ≤ k_H and the bias of larger
   tests on tiny Z₃ hosts at p = 2; ρ₂ = 7/9 for Z₃ (exhaustive, ±1 factors); box norms and the
   bounds on ρ_p for A₅.
+- **Theorem 3.2⁗** (§3.2⁗; refereeing code, independent of the original): the local ranks (720
+  A₅ certificates of rank 59 at p = 2, 3, 5, 7; reset ranks equal to dim I^r; twin ranks); Lemma
+  3.2⁗b over every embedding for the 511 labelled forests with d ≤ 4, by two enumerations, and its
+  failure at d = 5 (4 of 19 shapes); the shape counts of the original (1, 4, 25, 211; 10 422
+  cases; 198, 48 and 60 survivors); the claw map with kernel 0 at all 27 slot patterns (C₃/F₂,
+  C₃/F₅, S₃/F₃, S₃/F₅) and its controls; the kernel of the full derivative (C₃/F₂, S₃/F₃) and the
+  pair dimensions of §3.2‴; the abelian formula against direct F₂ ranks (C₃, n = 6 and 9) and
+  AI₂(4) for C₃/F₂ on random hosts up to n = 45.
 - **Theorem 3.2″** (§3.2″; refereeing code): kernels of D₂ and D₃; annihilators of degree ≤ 2 on
   clean, non-linear and planted (stuck 4-set) hosts with n = 30, for Z₃, S₃ and A₄ over F₂ and F₃.
 - **§3.2‴** (independent code, separate from the original computations): ker D₂ (rank N − 1) and the
@@ -3482,7 +3584,7 @@ the repository.
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`, `lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`,
-`lean/RootSampling.lean`, `lean/OneSample.lean`, `lean/ChunkThreshold.lean` and `lean/DerivedWord.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
+`lean/RootSampling.lean`, `lean/OneSample.lean`, `lean/ChunkThreshold.lean`, `lean/DerivedWord.lean` and `lean/DegreeFourLocal.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -3597,6 +3699,17 @@ the repository.
 - In Lean (§3.2″, `lean/DegreeTwoLocal.lean`): `const_of_D2`, `const_of_D3`,
   `existsUnique_decomp` (the anchored form), `D3D3_injective`, `D2D2_injective` and the stuck
   4-set `exists_stuck_annihilator`, `stuck_alternatingGroup_five_zmod`.
+- In Lean (§3.2⁗, `lean/DegreeFourLocal.lean`): `const_of_lineDiff_one`, `const_of_lineDiff`,
+  `lineDiff_injective`, `const_of_tern`, `tern_injective` (Lemma 3.2⁗a on one line, arbitrary
+  letters and slots); `augIdeal_mul_self`, `augIdeal_pow` (I² = I); `tensorOp_eq_zero`,
+  `tensorOp_injective`, `multiDiff_eq_tensorOp`, `multiDiff_eq_zero`, `multiDiff_injective` (the
+  tensor form, any number of lines); `existsUnique_anchoredDecomp`, `blockDegLE_iff` (the anchored
+  decomposition); `separation`, `claw` (the claw); `clawOut_ratio`, `clawOut_ratio_update`,
+  `nine_reset_eq_zero`, `not_blockDegLE_obsPoly`, `obstruction_A5` (the kernel of the full
+  derivative); `exists_completion`, `exists_ne_zero_of_blockDegLE`, `pow_le_card_ne_zero`,
+  `blockDegLE_hostMap`, `pow_le_card_pullback`, `eq_zero_of_rare` (the small-error consequence,
+  with exact AI as a hypothesis); A₅ instances `const_of_lineDiff_A5`, `const_of_tern_A5`,
+  `multiDiff_eq_zero_A5`, `claw_A5`.
 - In Lean (§3.2‴): Lemma 3.2‴(P) `pairUnit_iff`, `pairUnit_nonconst`, `bias_bound`,
   `bias_bound_alternatingGroup_five`, and (K) `sepSet_eq_empty_or`, `stab_inf_lt`,
   `two_mul_ncard_sepSet_le`, `five_le_index`, `five_mul_ncard_top_le` (`lean/MatchingLocal.lean`);
@@ -3695,24 +3808,25 @@ the repository.
   level); `Circuit.card_supp_le`, `card_le_gates_add_one`, `comparator_gates` (the comparator
   count).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
-  P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
-  F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
-  Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13 beyond the
-  deterministic steps of bounded repair sets, Proposition 3.2‴D, the random-host parts of §3.3″ and
-  Proposition P, Theorem R, Lemma T and the A₅ corollaries of §3.3‴, the step from Hom(G, F_p) ≠ 0
-  to p | |G^{ab}|, Corollary 3.2′(vi) beyond A ≤ 2^s, §1.12 beyond the gadgets, the reads, the
-  padding and the greedy logic (non-uniform Cook–Levin, the simplicity and regularity counts, the
-  circuit envelope of the reduction), and §3.6 beyond the word gauge, the two plantings, Lindsey's
-  lemma, the wire triangle, the rungs, the core of the compilation lemma, free families, parity
-  witnesses and the table bound (tree balls on random hosts, letters in G, Barrington's theorem, the
-  error identity for a predictor, the staircase decomposition of threshold gates, Eckart–Young, the
-  averaging over masks, every circuit and communication bound on the erased bit, H′, H″, the
-  Stallings ranks, folding, (R1), (R2), (Cyc2), the frame words, the return of the erased letter and
-  the expansion of random hosts). For §3.7: expansion and the joint count on random hosts,
-  propagation C and C′, hypothesis B, the minimax step, the A₄ control and every circuit size. For
-  §3.8: tree balls and their count on random hosts, ε_H, the configuration model conditioned on
-  simplicity and the type-count asymptotics, Pinsker, the set U and the bound L, the twin tests, the
-  59/30 threshold, the seed concentration, the stopping-set bound and every circuit size.
+  P3 on random hosts), Lemma 3.2⁗b, Theorem 3.2⁗ and its random hosts, the converse that only P1 ∪
+  P3 can leave C(t), the failure of (INJ_gen), full F₂-rank, stopping sets and the first moments, §2
+  (Theorem 2.3), Lemma 3.1, the gluing lemma and Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴
+  listed there, §4 (H_ext), §1.13 beyond the deterministic steps of bounded repair sets, Proposition
+  3.2‴D, the random-host parts of §3.3″ and Proposition P, Theorem R, Lemma T and the A₅ corollaries
+  of §3.3‴, the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|, Corollary 3.2′(vi) beyond A ≤ 2^s, §1.12
+  beyond the gadgets, the reads, the padding and the greedy logic (non-uniform Cook–Levin, the
+  simplicity and regularity counts, the circuit envelope of the reduction), and §3.6 beyond the word
+  gauge, the two plantings, Lindsey's lemma, the wire triangle, the rungs, the core of the
+  compilation lemma, free families, parity witnesses and the table bound (tree balls on random
+  hosts, letters in G, Barrington's theorem, the error identity for a predictor, the staircase
+  decomposition of threshold gates, Eckart–Young, the averaging over masks, every circuit and
+  communication bound on the erased bit, H′, H″, the Stallings ranks, folding, (R1), (R2), (Cyc2),
+  the frame words, the return of the erased letter and the expansion of random hosts). For §3.7:
+  expansion and the joint count on random hosts, propagation C and C′, hypothesis B, the minimax
+  step, the A₄ control and every circuit size. For §3.8: tree balls and their count on random hosts,
+  ε_H, the configuration model conditioned on simplicity and the type-count asymptotics, Pinsker,
+  the set U and the bound L, the twin tests, the 59/30 threshold, the seed concentration, the
+  stopping-set bound and every circuit size.
 
 ## 6. Literature
 
@@ -3730,7 +3844,15 @@ or abstracts), except where marked.
   XOR for sensitivity, which is why collisions need stopping sets (§1.7). Applebaum–Lovett (STOC
   2016; SICOMP 2018): algebraic attacks on random local functions, characterised by the rational
   degree of the predicate [recalled, abstract]; Theorem 3.3 is in that spirit, for latin
-  predicates over groups at linear stretch.
+  predicates over groups at linear stretch. For §3.2⁗: Applebaum–Lovett (ECCC TR15-172), Theorem
+  1.4 and §5.3, Theorem 5.5 and its proof [read in part], which rest on the polynomial-calculus
+  degree bound of Alekhnovich–Razborov [recalled]; for Boolean predicates of high rational degree
+  they give exact annihilator exclusion, but the window is empty for a latin ternary constraint.
+  Courtois–Meier (Eurocrypt 2003) and Meier–Pasalic–Carlet (Eurocrypt 2004), annihilators and
+  algebraic immunity; Ünal (Eurocrypt 2023), annihilators of images of constant-degree generators
+  over Z_q [summary only]; I/I² ≅ K ⊗ G^{ab} (Passi, *Group rings and their augmentation ideals*);
+  the anchored decomposition is the anchored ANOVA of Kuo–Sloan–Wasilkowski–Woźniakowski (2010)
+  [recalled].
 - **Small-bias local generators** (§3.2′). Applebaum–Bogdanov–Rosen, "A dichotomy for local
   small-bias generators" (TCC 2012; J. Cryptology 29, 2016; ECCC TR11-126): the light/heavy split
   "following [MST]", Lemma 3.4 on heavy tests through (ℓ, b)-independent sets, Corollary 3.3, and
@@ -3851,11 +3973,11 @@ or abstracts), except where marked.
 - **Inversion and membership at AC⁰[p].** Both are hard for A₅ at every p on random hosts (§3.3″):
   MOD_q is planted on a tree and projected coset by coset, and (R-AI_p) is not needed. Nothing in
   this is specific to A₅: S₃, D₅ and A₄ are covered, and their membership is in P. The
-  pseudorandomness side is proved up to degree 2 (§§3.2′–3.2‴); (R-AI_p) beyond degree 2 and (AI_p)
-  at degree ≥ 3 are open. For membership, §3.3‴ goes one step further: the word problem of A₅
-  projects, so Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰; this uses non-solvability, and calibration (Z₆:
-  Im F_H ∈ AC⁰[6] although no AC⁰[p] contains it) shows that the group structure alone cannot reach
-  ACC⁰.
+  pseudorandomness side is proved up to degree 2 (§§3.2′–3.2‴), and exactly up to degree 4 (§3.2⁗);
+  (R-AI_p) beyond degree 2 and (AI_p) at degree ≥ 5 are open. For membership, §3.3‴ goes one step
+  further: the word problem of A₅ projects, so Im F_H ∉ ACC⁰ unless NC¹ ⊆ ACC⁰; this uses
+  non-solvability, and calibration (Z₆: Im F_H ∈ AC⁰[6] although no AC⁰[p] contains it) shows that
+  the group structure alone cannot reach ACC⁰.
 - **Toward P/poly** (§1.13). Membership with a witness in a proper subgroup is in P, so a P/poly
   bound must be about outputs whose witnesses generate A₅. A membership oracle inverts F_H with O(n)
   queries, and so does a one-bit predictor with small constant error; so inversion with success
@@ -3893,10 +4015,12 @@ or abstracts), except where marked.
   variables other than P1 ∪ P3 exist. A full first moment over all label profiles (a Bethe-type
   variational problem on G²-labels) would settle the heuristic side.
 - **Injectivity of the variants** (V2) and (V3) (§1.9); the number of partial twists (§1.5).
-- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 3 (§3.4; the sketch in §3.2″, and the check of
-  the claw obstacle in §3.2‴, where perfectness enters).
+- **(AI_p)** for A₅, p ∈ {2, 3, 5}, at degree ≥ 5 (§3.4; the forest cover of §3.2⁗ fails at
+  d = 5), and at any degree on the κ-ary hosts of Theorem M2 (§1.12), outside the ternary
+  setting of §3.2⁗.
 - **Degree ≥ 3 against F_H(U)** (§3.2‴D): a d-level Lemma R and an analogue of Lemma S for the
-  spread partition rank (the claw, at degree 4, is where perfectness enters); and the covering bound
+  spread partition rank (the claw, at degree 4, is where the full derivative has a kernel; whether
+  the robust quartic analogue needs perfectness is open); and the covering bound
   of Corollary 3.2′(ii) for S₃ over F₂ and A₄ over F₃.
 - **(R-AI_p)** for A₅ and every p, and its pinned version with a threshold > 1/2 (§§3.4–3.5); a
   sufficient condition only, since §3.3″.
@@ -4162,3 +4286,14 @@ or abstracts), except where marked.
   sixfold commutator with u); distinct wrapped scope functions on A₅; masked verification at the
   gate level; the comparator count 2L − 1. Not in Lean: the vanishing of D₂ on the solvable groups
   of order 60, the uniformity of the masks, Theorems 4 and 5. Tags and §5 updated.
+- 2026-12-11: §3.2⁗, AI_p(4) exactly (Theorem 3.2⁗; refereed; elementary tools; completed in
+  refereeing: radius steps of 1, the constants, the abelian Fourier proof). If Hom(G, K) = 0 and
+  the outputs near incidence cycles of length ≤ 16 take every joint value, no non-zero function of
+  degree ≤ 4 vanishes on Im F_H; w.h.p. on random hosts, for A₅ at every p. The shared letters
+  stay fixed, the local supports stabilise in a clean ball, and the claw is handled by varying its
+  centre. Correction: "perfectness enters at d ≥ 4" was false for exact AI; the pair dimensions of
+  §3.2‴ describe the kernel of the full derivative, which the proof avoids. Local cores in Lean
+  (`lean/DegreeFourLocal.lean`). Excludes: the claw as an obstacle to exact AI_p(4); a twin
+  separation from exact AI at degree ≤ 4. Does not exclude: (AI_p) at degree ≥ 5; a role for
+  perfectness in the robust quartic analogue. Status, §0, §§3.2″–3.2‴, §3.4, §5, §6 and §8
+  updated.
