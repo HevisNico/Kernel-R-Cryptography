@@ -856,3 +856,15 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   `lean/CosetReading.lean`, `lean/FourLetters.lean`, `lean/BeyondQuadratic.lean`). It excludes
   hardness confined to a ball and image hardness with uniformly polynomial port bits; it does not
   exclude Im F_H ∈ P/poly.
+- 2026-12-11: `HOST-MAP.md` §3.8: planted cubes, direct products and normalised symbols (four notes,
+  refereed). With the gauge of R2 planted on r separated tree balls (repaired: the planting fills
+  the whole ball), polynomial-size AC⁰[2] circuits with a advice bits find all centre letters with
+  probability ≤ (100/99)·2^a·p^r, p = 1/2 + o(1) (classical in substance); at a fixed seed the
+  target is a MOD₃ of literals, so every per-seed or per-cube argument stops below AC⁰[3]; each cube
+  is recognised in AC⁰ and decoded in linear AC⁰[3]; the gauge orbits are free with a unique
+  representative; the normalised symbols cost (59/30)s reads with every other letter given and,
+  cross-normalised on outer motifs, are equivalent to inversion. S₃ and A₄ pass every step.
+  Deterministic cores in Lean (`lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
+  `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`). It excludes per-cube
+  lower bounds and compressions that do not use non-solvability; it does not exclude a polynomial
+  inverter for A₅.
