@@ -58,7 +58,8 @@ deterministic cores of §3.7 (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/BeyondQuadratic.lean`) and of §3.8 (`lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`,
 `lean/RobustRigidity.lean`, `lean/RootSampling.lean`), and so is the one-sample verifier of
-§1.12 (`lean/OneSample.lean`, `lean/ChunkThreshold.lean`); list in §5; the rest is on paper.
+§1.12 (`lean/OneSample.lean`, `lean/ChunkThreshold.lean`, `lean/DerivedWord.lean`); list in §5;
+the rest is on paper.
 Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
@@ -781,11 +782,15 @@ designed rather than random, and for weak bounds.
     ordered count, the sign layer (rank ≥ n − 1) and then the twisted Z/30 system give 4m + o(m)
     for a ≥ 5 [arose in refereeing, not re-refereed; sketch; checked in part].
   - **Derived-word control (public witness)** [paper, refereed; classical in substance:
-    Barrington's commutators and Ore's theorem; checked; non-explicit hosts].
+    Barrington's commutators and Ore's theorem; checked; Lean in part; non-explicit hosts].
     - The construction. With fixed probes, the iterated commutator Φ(x) = D₆(x, p) (63 probes)
       separates uv from vu in A₅, and is ≡ e on every solvable group of order 60. All twelve have
       derived length ≤ 2, so D₂ with 3 probes already works. The probes depend on the convention:
-      they hold for (pq)(x) = p(q(x)), and give Φ ≡ e with the other order.
+      they hold for (pq)(x) = p(q(x)), and give Φ ≡ e with the other order. With the probes found
+      in refereeing, every stage separator equals u = (2 3 4), so Φ is the sixfold commutator with
+      u [Lean: Φ(uv) ≠ Φ(vu), Φ(e) = e, image of size 7; D₆ ≡ e on every finite solvable group of
+      order < 64; the separation by D₂ on A₅, its vanishing on the solvable groups of order 60 on
+      paper].
     - The bounds. Take the predicate y_j = Φ(∏_{s_j} z), with the witness z as input. With
       κ = 3(a − 1), A₅ needs (3 − 3/a − o(1))m native binary gates and has 4m + o(m), while every
       solvable group of order 60 takes m − 1. With κ = ⌊n/2⌋ and m = ⌈exp(n ln ln n)⌉, A₅ needs
@@ -838,14 +843,17 @@ designed rather than random, and for weak bounds.
     ≥ (2 − 3/a − o(1))m by counting (designating L outputs costs L ln m), and the comparator exactly
     2L − 1 (essential dependence on 2L sources). The verifier lies in the class
     (2m + o(m) + 2m − 1), so the gap 3m/a lies in the predictor. A calibration, not a separation:
-    the class contains the C₆₀ verifier.
+    the class contains the C₆₀ verifier. [Lean: the comparator count 2L − 1, through essential
+    dependence on 2L sources.]
   - *Masked verification* [paper, refereed; elementary; checked]. With the packed gates
     (p, y) ↦ ([p = y], χ(y)) for a balanced χ : G → {0, 1}, and (f, b), (g, c) ↦ (f ∧ g, b ⊕ c)
     inside blocks of k leaves, the verifier keeps its gate count, every non-root aggregation wire
     is non-constant on the image, and under k-wise uniformity all but O(m/k) aggregation gates are
     unary in neither input on the image (k = n^β is available at high stretch). So no argument can
     charge linearly many constant or unary aggregation gates. The m comparison gates, fed by p_j
-    and y_j, stay unary on the image. Masking as in Kilian and Ishai–Sahai–Wagner.
+    and y_j, stay unary on the image. Masking as in Kilian and Ishai–Sahai–Wagner. [Lean, gate
+    level: the flag is the conjunction of the leaf flags on all inputs, and the mask table is
+    unary in neither input; the k-wise uniformity and the O(m/k) count on paper.]
 - **Locality** [paper, refereed; the conclusion is a sketch; CHOPRS read in part]. The kernel class
   of M1 is an AND of about m^{1−δ} oracle gates of fan-in f* = Õ(m^δ): with an IMG oracle, Gap is in
   SIZE(m^{1+o(1)}) unconditionally. The kernel class of M2 is smaller: with an EXT oracle,
@@ -3474,7 +3482,7 @@ the repository.
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`, `lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`,
-`lean/RootSampling.lean`, `lean/OneSample.lean` and `lean/ChunkThreshold.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
+`lean/RootSampling.lean`, `lean/OneSample.lean`, `lean/ChunkThreshold.lean` and `lean/DerivedWord.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -3676,6 +3684,16 @@ the repository.
   `decoder_tuples` (the two-chunk decoder, exact on any connected chunk graph); `cut_half`,
   `cut_quarter`, `allowed_cut_tuples`, `crossing_fraction`, `prod_le_exp`, `choose_ratio_le`,
   `no_cross_le` (the cut counts and the inequalities of the distinct-support model).
+- In Lean (§1.12, controls, `lean/DerivedWord.lean`): `commutator_eq`, `D_mem`, `map_D`,
+  `D_eq_one_of_eq_one`, `phiOf_one`, `phiOf_path` (derived words, and Φ as a path of
+  commutators); `two_mul_card_le_of_lt`, `derivedSeries_bot_or`, `derivedSeries_eq_bot_of_card_lt`,
+  `D_eq_one_of_card_lt`, `D_six_eq_one`, `phiOf_solvable` (D₆ ≡ e on solvable groups of order 60);
+  `stage_eq`, `phi_eq`, `u_mul_v_ne`, `phi_ne`, `phi_one`, `phi_uv_vu`, `card_image_phi`, `phi2_ne`
+  (the A₅ probes, through base-5 codes proved equal to the permutations); `eq_of_wrapped`,
+  `wrapped_ne_A5`, `wrapped_solvable` (wrapped scope functions); `Tree.eval_flag`, `accept_iff`,
+  `Tree.eval_mask`, `cmp_self`, `xor_table`, `Tree.node_mask_not_unary` (masked verification, gate
+  level); `Circuit.card_supp_le`, `card_le_gates_add_one`, `comparator_gates` (the comparator
+  count).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
@@ -4138,3 +4156,9 @@ or abstracts), except where marked.
   through the hardwired host, with no search. Excludes: arguments that charge constant or unary
   aggregation gates; separations drawn from the twin test alone. Does not exclude: the target of
   M2 for A₅. §0, §1.11, §3.6 (cross-reference), §5 and §6 updated; §8 unchanged.
+- 2026-12-11: §1.12, the controls in Lean (`lean/DerivedWord.lean`): derived words and their
+  vanishing on every finite solvable group of order < 64, so on the twelve of order 60; the A₅
+  probes found in refereeing, with Φ(uv) ≠ Φ(vu), Φ(e) = e and an image of size 7 (Φ is the
+  sixfold commutator with u); distinct wrapped scope functions on A₅; masked verification at the
+  gate level; the comparator count 2L − 1. Not in Lean: the vanishing of D₂ on the solvable groups
+  of order 60, the uniformity of the masks, Theorems 4 and 5. Tags and §5 updated.

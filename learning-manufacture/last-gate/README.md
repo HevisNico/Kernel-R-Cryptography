@@ -891,3 +891,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   substance): the predict-and-compare class ((4 − 3/a)m, below the verifier), masked verification,
   and a derived-word control showing that the twin test is necessary, not sufficient. The target of
   M2 is unchanged.
+- 2026-12-11: `HOST-MAP.md` §1.12: the controls in Lean (`lean/DerivedWord.lean`): derived words
+  vanish on every solvable group of order 60, the A₅ probes separate uv from vu, masked
+  verification holds at the gate level, and the comparator needs 2L − 1 gates.
