@@ -887,3 +887,7 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   calibrated verifier of 4m + o(m); counting localises, so it cannot close the gap. The two-chunk
   decoder makes exact membership linear for every G when κ = 2r < 2a. Deterministic cores in Lean
   (`lean/ChunkThreshold.lean`).
+- 2026-12-11: `HOST-MAP.md` §1.12: controls for the coefficient target (refereed; classical in
+  substance): the predict-and-compare class ((4 − 3/a)m, below the verifier), masked verification,
+  and a derived-word control showing that the twin test is necessary, not sufficient. The target of
+  M2 is unchanged.

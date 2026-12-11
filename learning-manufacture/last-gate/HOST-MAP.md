@@ -197,7 +197,10 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   Z₂, Z₃ and S₃ meet these targets unconditionally, and they localise too. At high stretch,
   counting distinct image languages gives an unconditional linear bound (3 − 3/a)m against a
   calibrated verifier of 4m + o(m), and counting localises, so it cannot close the gap; for κ even
-  above the refutation threshold, exact membership is linear for every G (two-chunk decoder). (DISC₂) for every balanced partition is false for every G;
+  above the refutation threshold, exact membership is linear for every G (two-chunk decoder).
+  Restricted to a predict-and-compare architecture the bound is (4 − 3/a)m, still below the
+  verifier; a derived-word control separates A₅ from every solvable group of order 60 with no
+  search at all, so the twin test is necessary, not sufficient. (DISC₂) for every balanced partition is false for every G;
   (DISC₂′), for a random partition, is a conjecture.
 - **Kernels, the planted witness, search to decision (§1.13)** [paper, refereed; parts completed in
   refereeing]. W.h.p. (at the rate 1 − Θ(n⁻²) set by pairs of variables sharing their four
@@ -574,7 +577,9 @@ over F₂, modulo §1.3, and checked beyond).
   every p ≠ 2), on non-commutativity, or on Z(G) = 1 (S₃ and A₄ have trivial centre). It must use
   non-solvability, or at least the failure of every layer-by-layer elimination. On designed hosts S₃
   is NP-complete (§1.12): what makes the twins easy is a property of random hosts (full rank, small
-  twisted kernels). At AC⁰[p], by contrast, the twins are hard (§3.3″).
+  twisted kernels). At AC⁰[p], by contrast, the twins are hard (§3.3″). The test is necessary,
+  not sufficient: the derived-word control of §1.12 (M2, "Controls") separates A₅ from every
+  solvable group of order 60 with no search at all.
 - **Two halves of a dichotomy.** Pseudorandomness statements (FOOL, R-AI_p for every p, discrepancy)
   require G perfect: if Hom(G, F_p) ≠ 0, Lemma 3.2(b) gives a linear annihilator, and (§3.4) R-AI_p
   then fails at degree 1 or 2 [paper, refereed]. Hardness of exact membership on random hosts
@@ -775,11 +780,27 @@ designed rather than random, and for weak bounds.
     [paper, refereed; elementary; checked]; for the dihedral group of order 60, which tests the
     ordered count, the sign layer (rank ≥ n − 1) and then the twisted Z/30 system give 4m + o(m)
     for a ≥ 5 [arose in refereeing, not re-refereed; sketch; checked in part].
+  - **Derived-word control (public witness)** [paper, refereed; classical in substance:
+    Barrington's commutators and Ore's theorem; checked; non-explicit hosts].
+    - The construction. With fixed probes, the iterated commutator Φ(x) = D₆(x, p) (63 probes)
+      separates uv from vu in A₅, and is ≡ e on every solvable group of order 60. All twelve have
+      derived length ≤ 2, so D₂ with 3 probes already works. The probes depend on the convention:
+      they hold for (pq)(x) = p(q(x)), and give Φ ≡ e with the other order.
+    - The bounds. Take the predicate y_j = Φ(∏_{s_j} z), with the witness z as input. With
+      κ = 3(a − 1), A₅ needs (3 − 3/a − o(1))m native binary gates and has 4m + o(m), while every
+      solvable group of order 60 takes m − 1. With κ = ⌊n/2⌋ and m = ⌈exp(n ln ln n)⌉, A₅ needs
+      (1 + o(1))Lm with L ~ ln n/(2 ln ln n): superlinear, with no search at all.
+    - The caveats. The superlinear bound comes from the hardwired host, as advice: it is
+      (ln 2/ln m) times the bits of the host. The rate is slow (L = 2.63 at n = 10⁶).
+    - So passing the twin test (§1.11) is necessary, not sufficient: a bound must exceed the
+      verifier and charge the search. Same vanishing principle as the compilation lemma of §3.6.
   - **What it is worth.** M2 replaces the corollary of M1 for general circuits only: its search is
     adaptive and w has a large fan-out, so M1 stays for formulas, TC⁰ and ACC⁰. The targets ω(m)
     and (C_{G,A} + γ)m lie above every known explicit general-circuit lower bound ((3 + 1/86)n,
     Find–Golovnev–Hirsch–Kulikov; about 3.1n [recalled]); by the oracle form below, such a bound
-    forces EXT on ℓ bits to need size ℓ^{1/δ−1−o(1)}. The finite check of the note (κ = 12, two
+    forces EXT on ℓ bits to need size ℓ^{1/δ−1−o(1)}; for the exact form (ℓ ≈ n² log n, n = m^{1/a}),
+    decision EXT needs ℓ^{(a−1)/2−o(1)} and the search core Ω(m) = ℓ^{a/2−o(1)}, since the search
+    makes O(n) adaptive queries [paper, refereed; elementary; arose in review]. The finite check of the note (κ = 12, two
     letters, m = 4096) reproduces [checked], but is weak: distinct image words there are at
     distance ≥ m/2, ten times ηm.
 - **Counting and calibration at high stretch** [paper, refereed; Lean in part]. Random ordered
@@ -810,12 +831,30 @@ designed rather than random, and for weak bounds.
     no count of image languages reaches the target, for any group. The gap is (1 + 3/a)m for binary
     gates, (1/a + 1/(d − 1))m for fan-in d, and at least (1 + κ/(a(a − 1)))m/(d − 1) for any chunk
     verifier.
+  - *Predict-and-compare class* [paper, refereed; classical in substance; a restricted
+    architecture]. Suppose a predictor reads only the prefix and outputs the L = m − t predictions
+    in order, and a separate comparator outputs ∧_j [p_j = y_j] from the 2L symbols and is correct
+    on all of G^L × G^L. Then the size is ≥ (4 − 3/a − o(1))m w.h.p.: the predictor needs
+    ≥ (2 − 3/a − o(1))m by counting (designating L outputs costs L ln m), and the comparator exactly
+    2L − 1 (essential dependence on 2L sources). The verifier lies in the class
+    (2m + o(m) + 2m − 1), so the gap 3m/a lies in the predictor. A calibration, not a separation:
+    the class contains the C₆₀ verifier.
+  - *Masked verification* [paper, refereed; elementary; checked]. With the packed gates
+    (p, y) ↦ ([p = y], χ(y)) for a balanced χ : G → {0, 1}, and (f, b), (g, c) ↦ (f ∧ g, b ⊕ c)
+    inside blocks of k leaves, the verifier keeps its gate count, every non-root aggregation wire
+    is non-constant on the image, and under k-wise uniformity all but O(m/k) aggregation gates are
+    unary in neither input on the image (k = n^β is available at high stretch). So no argument can
+    charge linearly many constant or unary aggregation gates. The m comparison gates, fed by p_j
+    and y_j, stay unary on the image. Masking as in Kilian and Ishai–Sahai–Wagner.
 - **Locality** [paper, refereed; the conclusion is a sketch; CHOPRS read in part]. The kernel class
   of M1 is an AND of about m^{1−δ} oracle gates of fan-in f* = Õ(m^δ): with an IMG oracle, Gap is in
   SIZE(m^{1+o(1)}) unconditionally. The kernel class of M2 is smaller: with an EXT oracle,
   Gap_ε(H) ∈ [O(n), Õ(n), n]–Circuit[O(κm)] in the notation of CHOPRS (Definition 11), that is
   O(κm) gates and O(n) oracle gates of fan-in Õ(n), unconditionally (fan-in O(n² log n) for the
-  exact form). A technique that stays valid with such oracle gates cannot prove the weak bound of
+  exact form). Each of three oracle forms suffices: O(n) adaptive EXT gates; n⌈log₂ q⌉
+  non-adaptive gates of the P^NP language "bit i of the lexicographically first sample witness";
+  one multi-output search gate. One Boolean EXT gate does not: it returns one bit [paper, refereed;
+  elementary]. A technique that stays valid with such oracle gates cannot prove the weak bound of
   M1 or M2. On the techniques here:
   - k-wise uniformity (Lemma 2.1) holds below fan-in k_H ≤ n < f*, and is blind to the twin: the
     Z₃ image is also k_H-wise uniform and is recognised in linear size (MOD₃). At high stretch
@@ -2196,7 +2235,8 @@ refereed], and rank m excludes no circuit either (Theorem H″ below). The rank 
 on all 680 sampled hosts (n = 30–3000), those with such pairs included [checked]. Matrix phases
 φ_i : G → U(d) are open (NA_d, §8): for d ≥ 3 the local kernel contains the c·ρ·c′, ρ irreducible.
 
-**The compilation lemma** [paper, refereed; repaired; checked; Lean in part]. Write L(u) for the
+**The compilation lemma** [paper, refereed; repaired; checked; Lean in part] (its vanishing principle,
+derived words on solvable groups, is reused in the derived-word control of §1.12). Write L(u) for the
 completion set of a visible tuple u (the values Y_j of the points whose other outputs are u),
 Gen_k for the generating k-tuples of A₅, Π_j = {u : ⟨u⟩ = A₅, |L(u)| = 1}, and UC_j for the map
 from u ∈ Π_j to its unique completion; the decision version [g = UC_j(u)] is a promise problem in
@@ -3390,7 +3430,11 @@ the repository.
   one-symbol changes); nine dense hosts connected, 18 of 18 planted words verified and 18 of 18
   corrupted words rejected (outside the range of the union bound, so connectivity there is
   empirical); isolated-edge fractions 0.82–0.93 in the sparse regime; the C₆₀ Smith-form solver
-  against a full-system test.
+  against a full-system test; the comparator bound 2L − 1 exhaustively at L = 2; the masked
+  verifier on 3600 comparator pairs, on all 4⁸ packed assignments of an 8-leaf tree, and end to end
+  (300 planted words accepted, 300 corrupted words rejected); all 13 groups of order 60 built, with
+  derived length ≤ 2 for the 12 solvable ones; probes for Φ found independently, Φ(uv) ≠ Φ(vu),
+  image of size 7, Φ ≡ e on the 12 solvable groups.
 - **Kernels, collisions, search to decision** (§1.13): kernels by exact elimination (69 hosts,
   n = 300–6000) and their frequency at n = 9–90; the collision solver against brute force and a SAT
   solver; the layer algorithm for E_H against brute force; the reading with an exact oracle on small
@@ -3713,7 +3757,11 @@ or abstracts), except where marked.
   Li–Yang (STOC 2022), 3.1n − o(n) [read in summary]; CHOPRS Definition 11 [read]. Counting:
   Shannon, Riordan–Shannon, Lupanov [recalled]. Refutation and the two-chunk folding:
   Allen–O'Donnell–Witmer (AOW15, arXiv 1505.04383) and Kothari–Mori–O'Donnell–Witmer (KMOW17,
-  arXiv 1701.04521) [read: abstracts]; Feige–Kim–Ofek (FKO06), even covers [read in summary]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
+  arXiv 1701.04521) [read: abstracts]; Feige–Kim–Ofek (FKO06), even covers [read in summary].
+  Derived-word control and masking: Barrington (1989) [read in part, through an exposition];
+  Barrington–Straubing–Thérien (1990) [read in summary]; Barrington–Thérien, Ore's theorem on
+  commutators, Kilian's randomisation, Applebaum–Ishai–Kushilevitz and Ishai–Sahai–Wagner
+  [recalled]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
 - **Equations over groups** (§§1.11–1.12). Goldmann–Russell: systems of equations are
   NP-complete over every non-abelian group, a single equation is NP-complete over non-solvable
   groups and in P over nilpotent ones [recalled, through the abstract of Weiß, arXiv 2002.10145].
@@ -4081,3 +4129,12 @@ or abstracts), except where marked.
   added to the controls. Deterministic cores in Lean (`lean/ChunkThreshold.lean`). Excludes:
   counting arguments for the coefficient target; κ even below 2a. Does not exclude: the target for
   A₅ at κ > 2a. Status, §0, §5 and §6 updated.
+- 2026-12-11: §1.12, controls for the coefficient target (refereed; classical in substance;
+  completed in refereeing: the oracle forms, the class made exact, the unmaskable comparison
+  layer, derived length ≤ 2 in order 60). The exact form of M2 forces decision EXT to
+  ℓ^{(a−1)/2−o(1)}. In a predict-and-compare architecture the bound is (4 − 3/a)m, below the
+  verifier; masking keeps the aggregation gates non-constant at no cost; a derived-word predicate
+  with the witness as input separates A₅ from every solvable group of order 60, superlinearly
+  through the hardwired host, with no search. Excludes: arguments that charge constant or unary
+  aggregation gates; separations drawn from the twin test alone. Does not exclude: the target of
+  M2 for A₅. §0, §1.11, §3.6 (cross-reference), §5 and §6 updated; §8 unchanged.
