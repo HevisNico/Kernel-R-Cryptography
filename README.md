@@ -14,7 +14,7 @@ Here, **forging** means producing *some* admissible history that reaches the pub
 
 ### 1. The dichotomy, for every deterministic learning system (Lean)
 
-Without competition between lessons, every admissible order ends at a closed formula of the curriculum: the final state is known before the run, as kernel-R computes it. With competition, composing copies of a system embeds every circuit exactly, and this happens exactly when some lesson moves a reachable state. On one cell the boundary is exact: a curriculum has a single final iff every covered port's clique of lessons is strong, a condition that no polynomial-time test captures for unbounded lessons unless P = NP. kernel-R's *room* condition is a sufficient local test. [`PAPER.md`](PAPER.md)
+Without competition between lessons, every admissible order ends at a closed formula of the curriculum: the final state is known before the run, as kernel-R computes it. With competition, composing copies of a system embeds every circuit exactly, and this happens exactly when some lesson moves a reachable state. On one cell the boundary is exact: a curriculum has a single final iff every covered port's clique of lessons is strong, a condition that no polynomial-time test captures for unbounded lessons unless P = NP. kernel-R's *room* condition is a sufficient local test. [`archive/PAPER-learning-systems.md`](archive/PAPER-learning-systems.md)
 
 ### 2. Forging or recovering a past is NP-complete (Lean reductions)
 
@@ -104,7 +104,8 @@ lake build           # every proof, warnings as errors, then the axiom audit
 
 | Path | Content |
 |---|---|
-| [`PAPER.md`](PAPER.md) | the write-up of the dichotomy and its hard side |
+| [`PAPER.md`](PAPER.md) | research draft: erased-bit prediction for the A₅ host map |
+| [`archive/PAPER-learning-systems.md`](archive/PAPER-learning-systems.md) | the write-up of the dichotomy and its hard side |
 | [`learning-manufacture/OVERVIEW.md`](learning-manufacture/OVERVIEW.md) | every claim with its Lean names; adversaries; native bridges |
 | [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
 | [`learning-manufacture/last-gate/`](learning-manufacture/last-gate/README.md) | host maps, circuit lower bounds and the open P/poly question |
