@@ -58,7 +58,7 @@ deterministic cores of §3.7 (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/BeyondQuadratic.lean`) and of §3.8 (`lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`,
 `lean/RobustRigidity.lean`, `lean/RootSampling.lean`), and so is the one-sample verifier of
-§1.12 (`lean/OneSample.lean`); list in §5; the rest is on paper.
+§1.12 (`lean/OneSample.lean`, `lean/ChunkThreshold.lean`); list in §5; the rest is on paper.
 Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
@@ -194,7 +194,10 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   with n = m^δ, for every δ, into NP ⊄ P/poly; it is vacuous in arity 3, and the techniques of this
   file localise below its threshold. Theorem M2 (one sample, search, then verify; classical in
   substance) lowers the target to ω(m), or (C_{G,A} + γ)m, and has an exact form at high stretch;
-  Z₂, Z₃ and S₃ meet these targets unconditionally, and they localise too. (DISC₂) for every balanced partition is false for every G;
+  Z₂, Z₃ and S₃ meet these targets unconditionally, and they localise too. At high stretch,
+  counting distinct image languages gives an unconditional linear bound (3 − 3/a)m against a
+  calibrated verifier of 4m + o(m), and counting localises, so it cannot close the gap; for κ even
+  above the refutation threshold, exact membership is linear for every G (two-chunk decoder). (DISC₂) for every balanced partition is false for every G;
   (DISC₂′), for a random partition, is a conjecture.
 - **Kernels, the planted witness, search to decision (§1.13)** [paper, refereed; parts completed in
   refereeing]. W.h.p. (at the rate 1 − Θ(n⁻²) set by pairs of variables sharing their four
@@ -715,7 +718,7 @@ designed rather than random, and for weak bounds.
     NP-complete under projections (above) and MAJ ∉ AC⁰[p].
   - **What it is worth.** In arity 3 it is vacuous: distinct scopes give m ≤ n³, so δ ≥ 1/3, and
     M1 only gives IMG ∉ SIZE(ℓ^{1+γ/δ}), still polynomial. It needs κ(δ) → ∞: arity κ > 2/δ, below
-    the refutation threshold n^{κ/2} [recalled]; or L three-local layers with m′ = m^{1.4} each
+    the refutation threshold n^{κ/2} [recalled; for κ even and exact membership, proved below]; or L three-local layers with m′ = m^{1.4} each
     (polynomial stretch, not a constant factor 1.4), L = log_{1.4}(1/δ), κ = 3^L ≈ δ^{−3.27}. A
     composition of product maps is a product map, with repeated variables, which M1 allows. The
     hypothesis of M1 follows from a PRG: a Gap circuit accepts F_H(U) with probability 1 and
@@ -723,6 +726,17 @@ designed rather than random, and for weak bounds.
     Gap(m) ∉ SIZE(m^{1+γ}) ⇒ IMG(ℓ ≈ m^δ) ∉ SIZE(ℓ^{1+γ/δ}): Gap is essentially an AND of m/n
     copies of IMG, and exponent is traded for problem size. No equivalence of the kind CHOPRS
     prove for MCSP (magnification ⟺ no natural proofs ⟺ PRFs ⟺ learning) is known here.
+  - **Above the threshold, exact membership is linear: the two-chunk decoder** [paper, refereed;
+    classical in substance: the folding of an even-arity CSP into a 2-CSP on r-tuples (AOW15,
+    KMOW17) with propagation of bijective constraints; checked; Lean]. For κ = 2r, each scope is an
+    edge (u, v) between its two halves, ordered r-tuples on two sides of N = (n)_r vertices, and a
+    witness satisfies P_u·Q_v = Y_{(u,v)} (chunk products). If this chunk graph is connected, any
+    two solutions differ by one gauge (P′ = P·h, Q′ = h⁻¹·Q), so all predict the same P_u·Q_v; the
+    ratios P_{(i,S)}·P_{(i₀,S)}⁻¹ = z_i·z_{i₀}⁻¹ and |G| reference values give exactly the
+    witnesses. So exact membership costs 3m + O(N + n) native gates (O(m) Boolean), for every
+    finite G. On random hosts with r < a < 2r (m = n^a), the chunk graph is connected w.h.p. (cut
+    counting, also with distinct supports). Not covered: odd κ between n^{κ/2} and
+    n^{⌈κ/2⌉} log n, κ = 2a, and κ > 2a, where all but o(m) edges are isolated for r > a.
 - **Magnification by search and verification: Theorem M2** [paper, refereed; classical in
   substance: the sample of Oliveira–Santhanam (Lemma 16) applied to pairs, and the search and
   compare of McKay–Murray–Williams and Chen–Jin–Williams (Theorem 3.4)]. Setting of M1, q = |G|.
@@ -755,7 +769,12 @@ designed rather than random, and for weak bounds.
     For S₃, the sign layer then the twisted F₃ system give unconditional 2^d·(poly(n) + O(κm))
     circuits, d the dimension of the mod-2 incidence kernel, which is ≤ 1 w.h.p. on the random
     ensemble (first-moment sketch). The targets are false for these groups: a proof must use
-    non-commutativity, and on random hosts non-solvability (§1.11).
+    non-commutativity, and on random hosts non-solvability (§1.11). On the same 60-letter alphabet:
+    for C₆₀, a generating set of ≤ n log₂ 60 rows, the Smith form over Z/4, Z/3 and Z/5 and the CRT
+    give an unconditional O(n²) search core, hence 4m + o(m) in the calibrated template below
+    [paper, refereed; elementary; checked]; for the dihedral group of order 60, which tests the
+    ordered count, the sign layer (rank ≥ n − 1) and then the twisted Z/30 system give 4m + o(m)
+    for a ≥ 5 [arose in refereeing, not re-refereed; sketch; checked in part].
   - **What it is worth.** M2 replaces the corollary of M1 for general circuits only: its search is
     adaptive and w has a large fan-out, so M1 stays for formulas, TC⁰ and ACC⁰. The targets ω(m)
     and (C_{G,A} + γ)m lie above every known explicit general-circuit lower bound ((3 + 1/86)n,
@@ -763,6 +782,34 @@ designed rather than random, and for weak bounds.
     forces EXT on ℓ bits to need size ℓ^{1/δ−1−o(1)}. The finite check of the note (κ = 12, two
     letters, m = 4096) reproduces [checked], but is weak: distinct image words there are at
     distance ≥ m/2, ten times ηm.
+- **Counting and calibration at high stretch** [paper, refereed; Lean in part]. Random ordered
+  hosts with κ > 2a and m = n^a (δ = 1/a). Native circuits: wires take values in G, a gate is any
+  function G^d → G, fan-out is free.
+  - *Distinct image languages* [paper, refereed; elementary; checked; Lean]. For non-abelian G,
+    distinct ordered scopes of distinct indices are distinct functions (supports: a letter in the
+    symmetric difference; order: two non-commuting letters on a reversed pair); for any non-trivial
+    G, distinct supports are. With a separating prefix (M2, exact form), distinct suffix lists give
+    distinct image languages: (n)_κ^{m−t} of them.
+  - *Theorem 1* [paper, refereed; classical in substance: the Shannon / Riordan–Shannon count with
+    the r! relabelling division]. W.h.p. exact membership needs (κ/(a(d−1)) − o(1))m native gates of
+    fan-in d, and (κ/a − o(1))m Boolean gates of fan-in 2; the coefficient is the same for abelian G.
+    Native: above the input-dependence bound (m − 1)/(d − 1) by the factor κ/a > 2. Boolean: above
+    6m − 1 only when κ/a > 6. The rate is slow: the effective coefficient is about
+    (κ/a)/((d − 1) + q^d ln q/ln m), with q^d ln q ≈ 1.5·10⁴ at d = 2, and t < m needs n > 7·10¹⁷ at
+    a = 4. Linear for fixed parameters, and for random, non-explicit hosts: enough for M2, which
+    allows non-uniform hosts, but not comparable with explicit bounds.
+  - *Calibration* [paper, refereed; elementary]. With κ = 3(a − 1) and the products of ≤ a − 1
+    letters precomputed, the verifier costs 4m + o(m) native binary gates (two products, one
+    comparison, one AND per output); with d ≥ 4 and κ = (d − 1)(a − 1), (1 + 1/(d − 1))m + o(m);
+    with d ≥ 5 and κ = (d − 2)(a − 1), m + o(m) (refereeing). Under NP ⊆ P/poly and a > 2c + 1 the
+    search is o(m), so a bound (4 + γ)m for arbitrarily large fixed a gives NP ⊄ P/poly; Theorem 1
+    gives (3 − 3/a − o(1))m. These are explicit values of C_{G,A} in M2.
+  - *Counting cannot close the gap* [paper, refereed; arose in refereeing]. The proof of Theorem 1
+    holds verbatim with oracle gates (Q gates of fan-in ℓ add Qℓ ln m = O(n³ log² n) = o(m ln m)),
+    and exact membership is in [O(n), Õ(n²), O(n)]–Circuit_native[4m + o(m)] unconditionally. So
+    no count of image languages reaches the target, for any group. The gap is (1 + 3/a)m for binary
+    gates, (1/a + 1/(d − 1))m for fan-in d, and at least (1 + κ/(a(a − 1)))m/(d − 1) for any chunk
+    verifier.
 - **Locality** [paper, refereed; the conclusion is a sketch; CHOPRS read in part]. The kernel class
   of M1 is an AND of about m^{1−δ} oracle gates of fan-in f* = Õ(m^δ): with an IMG oracle, Gap is in
   SIZE(m^{1+o(1)}) unconditionally. The kernel class of M2 is smaller: with an EXT oracle,
@@ -771,7 +818,12 @@ designed rather than random, and for weak bounds.
   exact form). A technique that stays valid with such oracle gates cannot prove the weak bound of
   M1 or M2. On the techniques here:
   - k-wise uniformity (Lemma 2.1) holds below fan-in k_H ≤ n < f*, and is blind to the twin: the
-    Z₃ image is also k_H-wise uniform and is recognised in linear size (MOD₃).
+    Z₃ image is also k_H-wise uniform and is recognised in linear size (MOD₃). At high stretch
+    (κ > 2a), every set of ≤ n^β scopes has a private variable for β < (κ/2 − a)/(κ/2 − 1), so
+    F_H(U) is n^β-wise uniform for every G; tight up to n^{o(1)}, the scale of even covers [paper,
+    refereed; classical in substance].
+  - Counting of image languages (the bullet above) localises, with an explicit gap [paper,
+    refereed; arose in refereeing].
   - Small bias (Lemma 3.2′) works up to fan-in about c·k_H/log|G| < f*; it holds for Z₃ at p = 2,
     blind to Z_q for q ≠ p.
   - Degree statements (AI_p, R-AI_p, Lemma 3.1) go through Razborov–Smolensky, which localises
@@ -3329,6 +3381,16 @@ the repository.
   adaptive search exhaustively for n ≤ 4 (65,536 functions, 524,304 leaves); the guarded clause by
   exact join and projection, with negative controls; H_3 and H_4 simple, with projections equal to
   SAT(φ) on 12 and 19 formulas.
+- **High stretch** (§1.12, refereeing code, independent of the original): the single-replacement
+  identity exhaustively for Z₂, Z₃, S₃, A₄, D₅ and A₅ at κ ≤ 12; the one-sample table (3254 classes,
+  t = 348), whose distinct image words are ≥ m/2 apart, so Lemma 1 is not tested near its
+  threshold; the Z₂, Z₃ and S₃ deciders against brute force; 360 of 360 ordered scopes separated by
+  21 probes for A₅ (15 classes, the supports, for C₆₀); the two-chunk decoder against exhaustive
+  membership at n = 3 (216 000 words; 12 decisions, the candidates equal to the fibres, and 1080
+  one-symbol changes); nine dense hosts connected, 18 of 18 planted words verified and 18 of 18
+  corrupted words rejected (outside the range of the union bound, so connectivity there is
+  empirical); isolated-edge fractions 0.82–0.93 in the sparse regime; the C₆₀ Smith-form solver
+  against a full-system test.
 - **Kernels, collisions, search to decision** (§1.13): kernels by exact elimination (69 hosts,
   n = 300–6000) and their frequency at n = 9–90; the collision solver against brute force and a SAT
   solver; the layer algorithm for E_H against brute force; the reading with an exact oracle on small
@@ -3368,7 +3430,7 @@ the repository.
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`, `lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`,
-`lean/RootSampling.lean` and `lean/OneSample.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
+`lean/RootSampling.lean`, `lean/OneSample.lean` and `lean/ChunkThreshold.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -3561,6 +3623,15 @@ the repository.
   `exists_exact_verifier` (exact membership, with the distance as a hypothesis); `exists_chunks`,
   `exists_chunks_regime`, `sum_pow_le`, `card_words_le` (chunks); `exists_frequent`,
   `frac_injective_in` (the finite part of the distance bound).
+- In Lean (§1.12, high stretch, `lean/ChunkThreshold.lean`): `eq_of_prod_eq`,
+  `toFinset_eq_of_prod_eq`, `prod_eq_iff_toFinset_eq`, `scopeFun_injective` (distinct scope
+  functions); `imageLang_injective`, `image_injective`, `image_supports`, `card_images`,
+  `card_images_abelian` (distinct image languages, with the separating prefix as a hypothesis);
+  `log_factorial_ge`, `count_exponent` (the arithmetic of the count); `gauge`, `gauge_prod`,
+  `ratio`, `ratio_gauge`, `cand_eq`, `decoder`, `decoder_cand`, `witnesses_eq`, `decoder_exists`,
+  `decoder_tuples` (the two-chunk decoder, exact on any connected chunk graph); `cut_half`,
+  `cut_quarter`, `allowed_cut_tuples`, `crossing_fraction`, `prod_le_exp`, `choose_ratio_le`,
+  `no_cross_le` (the cut counts and the inequalities of the distinct-support model).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
@@ -3638,8 +3709,11 @@ or abstracts), except where marked.
   Oliveira–Santhanam, "Hardness magnification for natural problems" (FOCS 2018), Lemma 16 and
   Theorem 20 [read]; Oliveira–Pich–Santhanam (CCC 2019), Theorem 4 [read]; Chen–Jin–Williams,
   Theorems 3.4 and 3.6 [read]; McKay–Murray–Williams (STOC 2019), its sparse-language part
-  [recalled]; Find–Golovnev–Hirsch–Kulikov (FOCS 2016), the (3 + 1/86)n bound [read as cited in
-  Chen–Jin–Williams]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
+  [recalled]; Find–Golovnev–Hirsch–Kulikov (FOCS 2016), the (3 + 1/86)n bound [read: abstract];
+  Li–Yang (STOC 2022), 3.1n − o(n) [read in summary]; CHOPRS Definition 11 [read]. Counting:
+  Shannon, Riordan–Shannon, Lupanov [recalled]. Refutation and the two-chunk folding:
+  Allen–O'Donnell–Witmer (AOW15, arXiv 1505.04383) and Kothari–Mori–O'Donnell–Witmer (KMOW17,
+  arXiv 1701.04521) [read: abstracts]; Feige–Kim–Ofek (FKO06), even covers [read in summary]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
 - **Equations over groups** (§§1.11–1.12). Goldmann–Russell: systems of equations are
   NP-complete over every non-abelian group, a single equation is NP-complete over non-solvable
   groups and in P over nilpotent ones [recalled, through the abstract of Weiß, arXiv 2002.10145].
@@ -3997,3 +4071,13 @@ or abstracts), except where marked.
   deterministic cores in Lean (`lean/OneSample.lean`). Excludes: the targets for Z₂, Z₃, and S₃
   on random hosts; proofs that stay valid with EXT oracle gates of fan-in Õ(n). Does not exclude:
   the targets for A₅; anything on the 3-uniform 4-regular host. Status, §0, §5, §6 and §8 updated.
+- 2026-12-11: §1.12, counting and calibration at high stretch, and the two-chunk decoder (refereed;
+  Theorem 1 and the decoder classical in substance; completed in refereeing: counting localises,
+  the gap, the rate, a dihedral control). For non-abelian G, distinct suffix lists give distinct
+  image languages, so exact membership needs (κ/(a(d − 1)) − o(1))m native gates w.h.p., against a
+  verifier of 4m + o(m) (binary gates, κ = 3(a − 1)) under NP ⊆ P/poly; counting holds with oracle
+  gates, so it cannot close the gap. For κ = 2r < 2a, the chunk graph is connected and exact
+  membership is linear for every G, which proves the refutation threshold of M1 for κ even. C₆₀
+  added to the controls. Deterministic cores in Lean (`lean/ChunkThreshold.lean`). Excludes:
+  counting arguments for the coefficient target; κ even below 2a. Does not exclude: the target for
+  A₅ at κ > 2a. Status, §0, §5 and §6 updated.

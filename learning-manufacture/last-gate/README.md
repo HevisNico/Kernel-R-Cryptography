@@ -882,3 +882,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   κ-ary hosts with n = m^δ, with an exact form at high stretch. Z₂, Z₃ and S₃ meet these targets
   unconditionally, and the kernel class localises. Deterministic cores in Lean
   (`lean/OneSample.lean`). It is a sufficient target, not a lower bound.
+- 2026-12-11: `HOST-MAP.md` §1.12: counting and calibration at high stretch (refereed; classical in
+  substance). Distinct image languages give an unconditional linear bound (3 − 3/a)m against a
+  calibrated verifier of 4m + o(m); counting localises, so it cannot close the gap. The two-chunk
+  decoder makes exact membership linear for every G when κ = 2r < 2a. Deterministic cores in Lean
+  (`lean/ChunkThreshold.lean`).
