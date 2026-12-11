@@ -57,7 +57,8 @@ deterministic cores of §3.7 (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`) and of §3.8 (`lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
 `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`,
-`lean/RobustRigidity.lean`, `lean/RootSampling.lean`); list in §5; the rest is on paper.
+`lean/RobustRigidity.lean`, `lean/RootSampling.lean`), and so is the one-sample verifier of
+§1.12 (`lean/OneSample.lean`); list in §5; the rest is on paper.
 Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
@@ -191,7 +192,9 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   repaired designed family the erased bit on unique completions is equivalent to NP ⊄ P/poly: a
   reformulation, with nothing on random hosts. Theorem M1 turns Gap bounds m^{1+γ} for κ-ary hosts
   with n = m^δ, for every δ, into NP ⊄ P/poly; it is vacuous in arity 3, and the techniques of this
-  file localise below its threshold. (DISC₂) for every balanced partition is false for every G;
+  file localise below its threshold. Theorem M2 (one sample, search, then verify; classical in
+  substance) lowers the target to ω(m), or (C_{G,A} + γ)m, and has an exact form at high stretch;
+  Z₂, Z₃ and S₃ meet these targets unconditionally, and they localise too. (DISC₂) for every balanced partition is false for every G;
   (DISC₂′), for a random partition, is a conjecture.
 - **Kernels, the planted witness, search to decision (§1.13)** [paper, refereed; parts completed in
   refereeing]. W.h.p. (at the rate 1 − Θ(n⁻²) set by pairs of variables sharing their four
@@ -720,10 +723,53 @@ designed rather than random, and for weak bounds.
     Gap(m) ∉ SIZE(m^{1+γ}) ⇒ IMG(ℓ ≈ m^δ) ∉ SIZE(ℓ^{1+γ/δ}): Gap is essentially an AND of m/n
     copies of IMG, and exponent is traded for problem size. No equivalence of the kind CHOPRS
     prove for MCSP (magnification ⟺ no natural proofs ⟺ PRFs ⟺ learning) is known here.
+- **Magnification by search and verification: Theorem M2** [paper, refereed; classical in
+  substance: the sample of Oliveira–Santhanam (Lemma 16) applied to pairs, and the search and
+  compare of McKay–Murray–Williams and Chen–Jin–Williams (Theorem 3.4)]. Setting of M1, q = |G|.
+  EXT is the NP language of (n, the sampled scopes, the sampled targets, pins) that extend to a
+  sample witness; it needs a header for t and κ and a padding index for short scopes (refereeing).
+  - **Lemma 1 (one sample)** [Lean]. For t ≥ (2n ln q + 1)/η and m > 0, a fixed multiset T of t
+    outputs separates every pair of image words at distance ≥ ηm:
+    F_H(z)|_T = F_H(w)|_T ⇒ d(F_H(z), F_H(w)) < ηm. The union runs over the ≤ q^{2n} witness pairs,
+    not over the q^m words, so there is no Adleman step.
+  - **Theorem 2** [Lean, the verifier]. If EXT ∈ SIZE(ℓ^c), then Gap_ε(H) has circuits of size
+    O_G(n·ℓ^c) + O_G(κm), ℓ = O(tκ log(n + 1) + n): find a sample witness w letter by letter
+    (≤ 1 + n(q − 1) queries, §1.13), evaluate F_H(w) and accept iff d(F_H(w), y) < ηm, η ≤ ε.
+    The bound is additive, against the multiplicative (m/n)·ℓ^c of M1.
+  - **Corollary 3.** If for some ε > 0 and every δ > 0 there are an arity κ(δ) and hosts with
+    n = m^δ on which Gap_ε(H) needs ω(m) gates, then NP ⊄ P/poly (c from EXT first, then
+    δ < 1/(c + 1)). With all products of ≤ r = ⌊1/(2δ)⌋ letters precomputed (≤ 2n^r entries), the
+    verifier costs C_{G,A}·m + o(m) for κ ≤ A/δ, so (C_{G,A} + γ)m suffices. Arity: distinct
+    scopes give κ ≥ (1 − o(1))/δ, and the corollary needs κ > c + 1, so κ(δ) → ∞; in arity 3 it
+    says nothing unless c < 2, and nothing on the 3-uniform 4-regular host.
+  - **Exact membership at high stretch** [paper, refereed; elementary; Lean in part]. The
+    single-replacement identity: for a subgroup Δ of a group M, if a^κ ∈ Δ and a^p b a^{κ−1−p} ∈ Δ
+    for all b ∈ B and p < κ, every product of κ letters of B lies in Δ [Lean; checked exhaustively
+    for Z₂, Z₃, S₃, A₄, D₅ and A₅ at κ ≤ 12]. Applied to G × G and its diagonal: on random ordered
+    hosts with κ > 2/δ and m/n² → ∞, distinct image words are w.h.p. at distance ≥ σm/(2n),
+    σ = (2q²)^{−κ}. With Lemma 1 at η = σ/(2n), a sample of O_{G,κ}(n²) outputs, search and the
+    exact comparison F_H(w) = y decide y ∈ Im F_H in size O_G(n·ℓ^c) + O_G(κm), ℓ = O(n² log n)
+    [Lean: the verifier, with the distance as a hypothesis].
+  - **Controls** [arose in refereeing, not re-refereed; checked on small hosts]. For Z₂ and Z₃, F_H
+    is linear: Gap_ε and exact membership have unconditional O(n²) + O(κm) circuits on every host.
+    For S₃, the sign layer then the twisted F₃ system give unconditional 2^d·(poly(n) + O(κm))
+    circuits, d the dimension of the mod-2 incidence kernel, which is ≤ 1 w.h.p. on the random
+    ensemble (first-moment sketch). The targets are false for these groups: a proof must use
+    non-commutativity, and on random hosts non-solvability (§1.11).
+  - **What it is worth.** M2 replaces the corollary of M1 for general circuits only: its search is
+    adaptive and w has a large fan-out, so M1 stays for formulas, TC⁰ and ACC⁰. The targets ω(m)
+    and (C_{G,A} + γ)m lie above every known explicit general-circuit lower bound ((3 + 1/86)n,
+    Find–Golovnev–Hirsch–Kulikov; about 3.1n [recalled]); by the oracle form below, such a bound
+    forces EXT on ℓ bits to need size ℓ^{1/δ−1−o(1)}. The finite check of the note (κ = 12, two
+    letters, m = 4096) reproduces [checked], but is weak: distinct image words there are at
+    distance ≥ m/2, ten times ηm.
 - **Locality** [paper, refereed; the conclusion is a sketch; CHOPRS read in part]. The kernel class
   of M1 is an AND of about m^{1−δ} oracle gates of fan-in f* = Õ(m^δ): with an IMG oracle, Gap is in
-  SIZE(m^{1+o(1)}) unconditionally. A technique that stays valid with oracle gates of fan-in f*
-  cannot prove the weak bound of M1. On the techniques here:
+  SIZE(m^{1+o(1)}) unconditionally. The kernel class of M2 is smaller: with an EXT oracle,
+  Gap_ε(H) ∈ [O(n), Õ(n), n]–Circuit[O(κm)] in the notation of CHOPRS (Definition 11), that is
+  O(κm) gates and O(n) oracle gates of fan-in Õ(n), unconditionally (fan-in O(n² log n) for the
+  exact form). A technique that stays valid with such oracle gates cannot prove the weak bound of
+  M1 or M2. On the techniques here:
   - k-wise uniformity (Lemma 2.1) holds below fan-in k_H ≤ n < f*, and is blind to the twin: the
     Z₃ image is also k_H-wise uniform and is recognised in linear size (MOD₃).
   - Small bias (Lemma 3.2′) works up to fan-in about c·k_H/log|G| < f*; it holds for Z₃ at p = 2,
@@ -3321,8 +3367,8 @@ the repository.
 `lean/RepairBound.lean`, `lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`, `lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
-`lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`
-and `lean/RootSampling.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
+`lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`,
+`lean/RootSampling.lean` and `lean/OneSample.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -3507,6 +3553,14 @@ and `lean/RootSampling.lean`; the theorem names and the audit are in their entri
   `expect_hitCount_le`, `expect_greedy_le`, `prob_roots_good`, `double_counting`, `transfer_note`,
   `sqrt_choice`, `kl_one_sub_half`, `kl_one_sub_ge`, `transfer_sqrt`, `transfer_linear`, with robust
   rigidity and the direct-product tail as hypotheses.
+- In Lean (§1.12, Theorem M2, `lean/OneSample.lean`): `list_prod_mem`, `prod_eq_of_probes`,
+  `exists_differing_probe`, `prod_eq_of_map_pair_eq` (the single-replacement identity);
+  `card_bad_le`, `exists_separating`, `mul_pow_lt`, `exists_sample` (Lemma 1); `accepts_of_agreeOn`,
+  `not_accepts_of_far`, `gap_verifier`, `exists_gap_verifier` (Theorem 2, the search abstracted as
+  any function that returns a sample witness when one exists); `eq_of_agreeOn`, `exact_verifier`,
+  `exists_exact_verifier` (exact membership, with the distance as a hypothesis); `exists_chunks`,
+  `exists_chunks_regime`, `sum_pow_le`, `card_words_le` (chunks); `exists_frequent`,
+  `frac_injective_in` (the finite part of the distance bound).
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
@@ -3579,8 +3633,13 @@ or abstracts), except where marked.
   sparse NP languages" (FOCS 2019): abstract, introduction, Theorem 1.1 and §1.2 [read].
   Chen–Hirahara–Oliveira–Pich–Rajgopal–Santhanam (CHOPRS), "Beyond natural proofs: hardness
   magnification and locality" (arXiv 1911.08297): Definition 11, Proposition 39, §5.1.2 and
-  Theorem 1 [read in part]. McKay–Murray–Williams and Oliveira–Pich–Santhanam (2019), through
-  Chen–Jin–Williams [recalled]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
+  Theorem 1 [read in part], and Proposition 63 [read]. McKay–Murray–Williams and
+  Oliveira–Pich–Santhanam (2019), through Chen–Jin–Williams [recalled]. For Theorem M2:
+  Oliveira–Santhanam, "Hardness magnification for natural problems" (FOCS 2018), Lemma 16 and
+  Theorem 20 [read]; Oliveira–Pich–Santhanam (CCC 2019), Theorem 4 [read]; Chen–Jin–Williams,
+  Theorems 3.4 and 3.6 [read]; McKay–Murray–Williams (STOC 2019), its sparse-language part
+  [recalled]; Find–Golovnev–Hirsch–Kulikov (FOCS 2016), the (3 + 1/86)n bound [read as cited in
+  Chen–Jin–Williams]. Adleman's derandomisation; Krull–Remak–Schmidt [classical].
 - **Equations over groups** (§§1.11–1.12). Goldmann–Russell: systems of equations are
   NP-complete over every non-abelian group, a single equation is NP-complete over non-solvable
   groups and in P over nilpotent ones [recalled, through the abstract of Weiß, arXiv 2002.10145].
@@ -3724,8 +3783,9 @@ or abstracts), except where marked.
 - **Solvable twins beyond D_p** (§1.11): max_s dim ker_{F₃} M_s = O(1) w.h.p. (S₄); bounded twisted
   kernels for every fixed solvable G at Δ ≥ 5.
 - **Random versus designed hosts** (§1.12): a projection reduction from 3-SAT to membership in
-  Im F_H on random hosts (NC¹-hardness is proved, §3.3‴); (DISC₂′); the weak bound of Theorem M1 for
-  some κ(δ); explicit gadgets for S₃, A₄ and S₄; a common batch of O(s + 1) formulas.
+  Im F_H on random hosts (NC¹-hardness is proved, §3.3‴); (DISC₂′); the weak bound of Theorem M1, or
+  of Theorem M2 (ω(m), or (C_{G,A} + γ)m), for some κ(δ); explicit gadgets for S₃, A₄ and S₄; a
+  common batch of O(s + 1) formulas.
 - **The erased bit** (§3.6):
   - (Corr_{2,3}) at the rate C·d/√n under the uniform law (Theorem B gives 903(d/√n)^{1/2}), and the
     weak form C_q(d/√n)^{1/2} for all primes p ≠ q; the rate 1 − O(1/√log n) in the host; ACC⁰.
@@ -3928,3 +3988,12 @@ or abstracts), except where marked.
   `lean/RootSampling.lean`). Excludes: far near-solutions on typical seeds; AC⁰[2] decoders with
   a ≤ (1 − ε)r that output words with o(n) violated equations. Does not exclude: decoders beyond
   AC⁰[2]; any separation of A₅ from S₃, A₄ or D₅. Status, §0, §5 and §8 updated.
+- 2026-12-11: §1.12, Theorem M2 (refereed; classical in substance, after Oliveira–Santhanam,
+  McKay–Murray–Williams and Chen–Jin–Williams; completed in refereeing: the oracle-circuit form,
+  the arity constraint, the Z₂, Z₃ and S₃ controls). One fixed sample of O(n log q/ε) outputs, a
+  search for a sample witness and a full verification give Gap_ε(H) circuits of size
+  O(n·ℓ^c) + O(κm) under NP ⊆ P/poly, so ω(m), or (C_{G,A} + γ)m, suffices for κ-ary hosts with
+  n = m^δ; at high stretch, the single-replacement identity gives an exact form. Its
+  deterministic cores in Lean (`lean/OneSample.lean`). Excludes: the targets for Z₂, Z₃, and S₃
+  on random hosts; proofs that stay valid with EXT oracle gates of fan-in Õ(n). Does not exclude:
+  the targets for A₅; anything on the 3-uniform 4-regular host. Status, §0, §5, §6 and §8 updated.
