@@ -838,3 +838,9 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   bound of Corollary 3.2′(vi) (`lean/AndFourier.lean`). (J1) excludes decoders that guess one
   letter and then apply an identity of F(V); it does not exclude A₅-specific words or circuits, and
   gives no advantage bound.
+- 2026-12-11: `HOST-MAP.md` §1.13: bounded repair sets (refereed). W.h.p., for every finite
+  group, every impossible word has at most K repairing vertices, with K independent of n. The
+  patching, one-touch, entropy and pigeonhole steps and the majority over masked predictors are
+  in Lean (`lean/RepairBound.lean`), with the bound as a hypothesis. It excludes a star of Θ(n)
+  repairs around one impossible word; it does not exclude any circuit for the bit, and the Z₂
+  twin has the same bound.

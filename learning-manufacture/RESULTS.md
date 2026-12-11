@@ -1451,7 +1451,7 @@ Not in Lean, except the parts listed.
 
 ## Two worlds, two values and the bit on unique completions (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
 standard axioms only). `lean/TwoWorlds.lean` and `lean/UniqueBit.lean`, for every group unless A₅
 is named:
 - **Two worlds.** At a root j of scope (a, b, c), with a elsewhere only in first position and b only
@@ -1482,7 +1482,7 @@ The floor 60^{−n} is non-zero, not large.
 
 ## Designed A₅ hosts: the guarded clause, the reads, the padding and the greedy rule (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
 standard axioms only). `lean/ClauseGadget.lean`, `lean/DesignedGadgets.lean` and
 `lean/SelfReduction.lean`, for every group unless A₅ is named:
 - **Two gadgets in every group.** The lines (p, q, x) = g and (y, p, q) = h hold for some p, q iff
@@ -1607,7 +1607,7 @@ gates must lie in the normal closure of the selector bit, or a non-generating fr
 instead of e; equivariance is needed on the promise only, and the symmetrisation makes the lemma
 hold for every circuit exact on Π.
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
 standard axioms only). `lean/Compilation.lean`: equivariance of F_H, of the completion sets and of
 the target (`hostMap_comp`, `completion_comp`, `ncard_completion_comp`, `target_comp`); the free
 action of Aut(G) on generating tuples (`mulAut_eq_of_eq_on`, `mulAut_unique`,
@@ -1671,7 +1671,7 @@ the deficiency of the family with z_S erased.
   decoders that guess two letters or more ((P_rel), open), the vertices of E_x in general, families
   of cyclomatic number ≥ 3; and it gives no advantage bound.
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
 standard axioms only). `lean/FreeFamily.lean`, without folding: private-letter elimination
 (`free_nielsen`, `free_option_private`, `free_option_iff_of_count`); gluing in a free factor
 (`free_sum_inl_map_inr`, `free_sum_elim_of_closure`); Fact 2 in its counting form, if every t′ of
@@ -1700,7 +1700,7 @@ chained.
 
 ## Parity witnesses, labelled tables and AND gates: three finite bounds (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15422 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
 standard axioms only). `lean/ParityWitness.lean`, `lean/TableBound.lean` and
 `lean/AndFourier.lean`:
 - **Parity witnesses.** A parity witness against a family F of signals (maps from the rows to F₂)
@@ -1727,6 +1727,54 @@ standard axioms only). `lean/ParityWitness.lean`, `lean/TableBound.lean` and
 parity witness, so such witnesses certify nothing against it; the table bound says only how large
 a defeating table must be. For Corollary 3.2′(vi) the bias bound η and the count on random hosts
 are on paper (`last-gate/HOST-MAP.md` §3.2′). None of these is a circuit lower bound.
+
+## Bounded repair sets for impossible words, and the erased bit (paper, refereed; Lean: `lean/RepairBound.lean`)
+
+**Claim** (paper, refereed). A vertex i *repairs* a word y if erasing the four outputs incident
+to i makes y possible. For every finite group G there is a constant K, independent of n, such
+that, w.h.p. on random 3-uniform 4-regular hosts (failure Θ(1/n)), every y ∉ Im F_H has at most
+K repairing vertices. This holds even for a y chosen after the host is seen. The proof has three
+steps:
+1. Patching two distant repairs forces one disagreement component linking them.
+2. Expansion with eight exceptions makes that component larger than κn, with κ = 1/170.
+3. A first moment over t-tuples of witnesses, with exponent (n/3)(4 log|G| − H(π)), together
+   with a pigeonhole on heavy patterns, bounds the number of separated witnesses.
+
+For A₅, K = 37449·60^{⌊60^{10/κ}⌋}. Details are in `last-gate/HOST-MAP.md` §1.13.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+standard axioms only). The deterministic part holds for any group and any scopes:
+- **Patching.** Suppose y ∉ Im F_H, w is correct off E, w′ is correct off E′, and E and E′ are
+  disjoint. Then some D-vertex of a constraint of E and some D-vertex of a constraint of E′ are
+  connected in the scope graph of the disagreement set D (`exists_reachable`,
+  `exists_reachable_incident`). The patched assignment is a preimage (`hostMap_piecewise`).
+- **One-touch constraints.** If two inputs differ at exactly one position of a constraint, its
+  outputs differ (`hostMap_ne_of_oneTouch`). Hence a constraint meeting a component of D exactly
+  once lies in E ∪ E′, and there are at most 8 such constraints when |E|, |E′| ≤ 4
+  (`mem_union_of_closed`, `card_le_eight_of_componentOf`).
+- **Entropy and pigeonhole.** Points of weight < δ carry mass at most H/log(1/δ)
+  (`sum_light_le`). If t > |G|^M assignments have at most M patterns on a set S, two of them agree
+  on S (`exists_ne_eqOn_of_patterns`). So t far-apart assignments of low pattern entropy number at
+  most |G|^⌊1/δ⌋ (`le_pow_of_far`, `le_pow_of_entropy`).
+- **The erased bit, given the bound.** The bound itself is the explicit hypothesis `StarBound`,
+  never postulated.
+  - If the visible outputs force the root letter g, masking the outputs of a vertex breaks
+    uniqueness for at most (|G| − 1)K vertices (`card_le_of_masked_ne`).
+  - Over any fixed set of more than 2(|G| − 1)K vertices, the majority of exact predictors on
+    the masked instances returns b(g) on every promised input (`majority_eq`,
+    `majority_eq_completion`).
+  - At most (|G| − 1)K single-coordinate moves make a good input ambiguous
+    (`card_directions_le`).
+
+**Scope.**
+- The expansion count and the first moment are on paper.
+- The masked instances live on punctured hosts H ∖ E_i, which are neither regular nor random.
+- With the anchor-connectivity lemma, which is under refereeing, the bound would make the good
+  seeds of every fiber connected.
+- Nothing is specific to A₅: the Z₂ twin has the same bound and keeps its linear decoder.
+- Excludes a star of Θ(n) repairs around an impossible word, even an adversarial one.
+- Does not exclude any circuit for the bit or a separation of A₅ from Z₂.
+- Not a lower bound.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

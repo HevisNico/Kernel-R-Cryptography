@@ -877,6 +877,62 @@ asymptotic, and the statements are empty below n ≈ 10⁸–10¹⁰.
     membership is in P: the target is false for them, as it must be.
   - *Hardness of the bit.* The bounds on predictors of b(y_j) (AC⁰, AC⁰[p], MAJ∘THR, rank across a
     cut, monomials), their NC¹ ceiling and the wiring theorem are in §3.6.
+- **Bounded repair sets** [paper, refereed; Lean in part]. For a vertex i let E_i be the four
+  constraints whose scope contains i; i *repairs* a word y if some z has F_H(z)_c = y_c for every
+  c ∉ E_i. For every finite group G there is a constant K = K(G) such that, w.h.p. (failure
+  Θ(1/n)), every y ∉ Im F_H has at most K repairing vertices. This includes a y chosen after
+  seeing H, so the bound covers the exceptional words that average bounds such as Proposition P
+  leave out.
+  - *Patching* [Lean]. Let w_i be correct off E_i, w_k correct off E_k, E_i ∩ E_k = ∅, and
+    y ∉ Im F_H. Some component of the disagreement set D (two variables are adjacent when a scope
+    contains both) meets a constraint of E_i and a constraint of E_k. Otherwise, w_k on the
+    components meeting E_i and w_i elsewhere give a preimage. Disjointness is necessary: the three
+    vertices of a single corrupted output repair it with the same witness. A constraint that meets
+    the linking component exactly once has exactly one D-position, so by the latin property it lies
+    in E_i ∪ E_k: there are at most 8 such constraints (`exists_reachable_incident`,
+    `hostMap_ne_of_oneTouch`, `mem_union_of_closed`, `card_le_eight_of_componentOf`).
+  - *Expansion with eight exceptions*. W.h.p. no set of 5 ≤ d ≤ n/170 variables is met exactly
+    once by at most 8 constraints. The exploration count gives E_d ≤ C·d⁸·(84d/n)^{d−4}, which is
+    O(1/n) in total and dominated by d = 5. Any κ < 0.4924 works through s(δ) of §1.7. Size 4 is
+    genuinely borderline: cycles through 2, 3 or 4 variables give such 4-sets with probability
+    → 1. So two repairs at vertices at primal distance ≥ 6 have witnesses at Hamming distance
+    > κn. Spacing the vertices A + 5 apart lowers the failure probability to O(n^{−A}).
+  - *Few separated witnesses*. Take t witnesses at pairwise separated vertices, and let π be the
+    law of their t-tuples of letters over the vertices. Off at most 4t outputs all their products
+    agree, and two t-tuples and the common letter fix the third. The first moment over types (as
+    for the kernels above, with H(T) ≤ 2H(π) + log|G|) therefore has exponent at most
+    (n/3)(4 log|G| − H(π)) + o_t(n), uniformly in y. Entropy above 4 log|G| + ε is excluded w.h.p.
+    for each fixed t. Below it:
+    - atoms of mass < δ = |G|^{−10/κ} carry at most κ/2 (`sum_light_le`);
+    - if t > |G|^{⌊1/δ⌋}, two witnesses agree on every heavy vertex, so they are at Hamming
+      distance ≤ κn/2, a contradiction (`le_pow_of_entropy`).
+
+    A greedy sub-star with balls of radius 5 (at most 37449 vertices) gives
+    K = 37449·60^{⌊60^{10/κ}⌋} for A₅, a double exponential. κ, then T, then K are fixed before n.
+  - *The erased bit* [Lean, given the bound]. Suppose the visible outputs u force the root
+    letter g. Each impossible word (u, h), h ≠ g, has at most K repairing vertices, so masking
+    E_i keeps the completion unique for all but at most (|G| − 1)K vertices i
+    (`card_le_of_masked_ne`). Fix any set S of more than 2(|G| − 1)K vertices. On every promised
+    input, the majority over i ∈ S of exact predictors on the masked instances returns b(g),
+    whatever they answer off their promise; the reduction is non-adaptive and S does not depend
+    on the input (`majority_eq`, `majority_eq_completion`). The masked instance lives on the
+    punctured host H ∖ E_i, which is not 4-regular and not random, and the predictors must be
+    exact there.
+  - *Connectivity* [conditional]. A good input with an ambiguous neighbour in direction i makes i
+    a repairing vertex of some impossible (u, h) (`card_directions_le`). So at most (|G| − 1)K + 2
+    directions are ambiguous, the 2 being the free coordinates of scope(j). Together with an
+    anchor-connectivity lemma under refereeing (Ω(n) ambiguous directions if the good seeds of a
+    fiber are disconnected and β_g ≤ 60·e^{−c₂n/2}), this would make the good seeds of every fiber
+    connected.
+  - *Scope*. Nothing here is specific to A₅: the proof uses only the latin property, finiteness and
+    expansion. The Z₂ twin has the same bound and keeps its linear decoder.
+    - Excludes: a star of Θ(n) repairs around one impossible word, even an adversarial one.
+    - Does not exclude: any circuit for the bit, a separation of A₅ from Z₂, or failure on
+      non-random hosts.
+  - [checked] Z₂ twin, exact maximum of the repair set over all impossible y (syndrome spans), on
+    1140 hosts with n = 60–1200: generically 3 (one corrupted output and its three vertices), at
+    most 6, mostly from pairs sharing three constraints (frequency ≈ 6/n). The value is 0 for
+    random y from n = 90 on.
 - [checked] Kernels by exact elimination on 69 hosts with n = 300–6000, (0, 1, 0) throughout;
   non-generic kernels from n = 9 to 90 at a frequency compatible with 0.6–0.75·n⁻², all from shared
   pairs at n = 60 and 90. The collision solver against brute force and a SAT solver; the fraction of
