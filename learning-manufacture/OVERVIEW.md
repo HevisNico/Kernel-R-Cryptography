@@ -1,6 +1,6 @@
 # Kernel-R-Unforgeable-Learning: detailed overview
 
-This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the zero-port check, the threat model of the audit, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`PAPER.md`](../PAPER.md).
+This page holds the detail behind the [README](../README.md): every claim with its Lean names, the guarded learners of machine learning, the lattice link, the real-data regimes, the zero-port check, the threat model of the audit, the native bridges and the adversary model. Protocols and data are in [`RESULTS.md`](RESULTS.md); the write-up of the dichotomy is [`archive/PAPER-learning-systems.md`](../archive/PAPER-learning-systems.md).
 
 ### What is proved, what is checked, what is not done
 
@@ -31,7 +31,7 @@ Lean proves the combinatorial content: the correctness of each reduction (`oneCe
 
 **Hard half, exactly characterised.** Compose copies of a system so that a lesson may depend on a bounded number of other copies. Such compositions carry every Boolean circuit, with histories ↔ preimages and both counting inequalities, **if and only if** some lesson moves some reachable state. This is a combinatorial statement (`CircuitComplete`): the maps are explicit and of linear size, and their polynomial running time, hence the equivalence with one-way functions in the cryptographic sense, is argued on paper, not proved in Lean. It holds verbatim for systems with oracle access (`dichotomy_relativizes`); since no running time is involved, this carries no consequence for separating complexity classes. A race suffices but is not necessary; a frozen system carries nothing hard.
 
-[`General.lean`](lean/General.lean) · [`Universal.lean`](lean/Universal.lean) · [`Headline.lean`](lean/Headline.lean) · [`PAPER.md`](../PAPER.md)
+[`General.lean`](lean/General.lean) · [`Universal.lean`](lean/Universal.lean) · [`Headline.lean`](lean/Headline.lean) · [`archive/PAPER-learning-systems.md`](../archive/PAPER-learning-systems.md)
 
 ### 2. How hard is tracing the past?
 

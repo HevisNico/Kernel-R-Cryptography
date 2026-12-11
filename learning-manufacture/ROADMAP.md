@@ -63,7 +63,7 @@ Each milestone below has a kill test, and a failure stops the line it belongs to
 
 # Second route: the lived commitment
 
-The first route has been written up in `PAPER.md`. The second route targets the following.
+The first route has been written up in `archive/PAPER-learning-systems.md`. The second route targets the following.
 
 ## Target
 - **Committing.** Commit by living: run the guarded learner on a public, unplanted random curriculum and publish the state W. The curriculum must come from the receiver or a common random string, otherwise the committer can plant a switch.
