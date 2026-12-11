@@ -844,3 +844,15 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   in Lean (`lean/RepairBound.lean`), with the bound as a hypothesis. It excludes a star of Θ(n)
   repairs around one impossible word; it does not exclude any circuit for the bit, and the Z₂
   twin has the same bound.
+- 2026-12-11: `HOST-MAP.md` §3.7: balls, anchors, ports and letter tests (six notes, refereed). The
+  anchor lemma (repaired) with bounded repair sets makes the good seeds of every letter connected,
+  given Proposition P; every Hamming ball of radius δn has an exact non-uniform decoder and every
+  fibre has at most K elements, so hardness of the bit must be non-local; given A–C, Im F_H ∈ P/poly
+  iff the bits at the minority ports, or a fixed coset triple of (123), or one bit on four letters,
+  have a common polynomial bound; votes of modular tests in one recoding need exp(Ω(n)) gates
+  (classical in substance); AND directions beyond pairs of outputs give a linear bound, and the A₄
+  control shows that a superpolynomial bound must use non-solvability. Deterministic cores in Lean
+  (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`, `lean/PortInversion.lean`,
+  `lean/CosetReading.lean`, `lean/FourLetters.lean`, `lean/BeyondQuadratic.lean`). It excludes
+  hardness confined to a ball and image hardness with uniformly polynomial port bits; it does not
+  exclude Im F_H ∈ P/poly.

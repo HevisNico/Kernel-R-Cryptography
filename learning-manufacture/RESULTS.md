@@ -1451,7 +1451,7 @@ Not in Lean, except the parts listed.
 
 ## Two worlds, two values and the bit on unique completions (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). `lean/TwoWorlds.lean` and `lean/UniqueBit.lean`, for every group unless A₅
 is named:
 - **Two worlds.** At a root j of scope (a, b, c), with a elsewhere only in first position and b only
@@ -1482,7 +1482,7 @@ The floor 60^{−n} is non-zero, not large.
 
 ## Designed A₅ hosts: the guarded clause, the reads, the padding and the greedy rule (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). `lean/ClauseGadget.lean`, `lean/DesignedGadgets.lean` and
 `lean/SelfReduction.lean`, for every group unless A₅ is named:
 - **Two gadgets in every group.** The lines (p, q, x) = g and (y, p, q) = h hold for some p, q iff
@@ -1607,7 +1607,7 @@ gates must lie in the normal closure of the selector bit, or a non-generating fr
 instead of e; equivariance is needed on the promise only, and the symmetrisation makes the lemma
 hold for every circuit exact on Π.
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). `lean/Compilation.lean`: equivariance of F_H, of the completion sets and of
 the target (`hostMap_comp`, `completion_comp`, `ncard_completion_comp`, `target_comp`); the free
 action of Aut(G) on generating tuples (`mulAut_eq_of_eq_on`, `mulAut_unique`,
@@ -1671,7 +1671,7 @@ the deficiency of the family with z_S erased.
   decoders that guess two letters or more ((P_rel), open), the vertices of E_x in general, families
   of cyclomatic number ≥ 3; and it gives no advantage bound.
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). `lean/FreeFamily.lean`, without folding: private-letter elimination
 (`free_nielsen`, `free_option_private`, `free_option_iff_of_count`); gluing in a free factor
 (`free_sum_inl_map_inr`, `free_sum_elim_of_closure`); Fact 2 in its counting form, if every t′ of
@@ -1700,7 +1700,7 @@ chained.
 
 ## Parity witnesses, labelled tables and AND gates: three finite bounds (Lean)
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). `lean/ParityWitness.lean`, `lean/TableBound.lean` and
 `lean/AndFourier.lean`:
 - **Parity witnesses.** A parity witness against a family F of signals (maps from the rows to F₂)
@@ -1742,7 +1742,7 @@ steps:
 
 For A₅, K = 37449·60^{⌊60^{10/κ}⌋}. Details are in `last-gate/HOST-MAP.md` §1.13.
 
-**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 15499 declarations,
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
 standard axioms only). The deterministic part holds for any group and any scopes:
 - **Patching.** Suppose y ∉ Im F_H, w is correct off E, w′ is correct off E′, and E and E′ are
   disjoint. Then some D-vertex of a constraint of E and some D-vertex of a constraint of E′ are
@@ -1769,12 +1769,194 @@ standard axioms only). The deterministic part holds for any group and any scopes
 **Scope.**
 - The expansion count and the first moment are on paper.
 - The masked instances live on punctured hosts H ∖ E_i, which are neither regular nor random.
-- With the anchor-connectivity lemma, which is under refereeing, the bound would make the good
-  seeds of every fiber connected.
+- With the anchor lemma (refereed; `lean/AnchorCube.lean`), the bound makes the good seeds of
+  every fiber connected, given Proposition P.
 - Nothing is specific to A₅: the Z₂ twin has the same bound and keeps its linear decoder.
 - Excludes a star of Θ(n) repairs around an impossible word, even an adversarial one.
 - Does not exclude any circuit for the bit or a separation of A₅ from Z₂.
 - Not a lower bound.
+
+## The anchor lemma and connected good seeds (paper, refereed; Lean: `lean/AnchorCube.lean`)
+
+**Claim** (paper, refereed; repaired). Fix the erased line j and a letter g. The seeds of letter g
+form a cube G^{n−1}; a seed is good if its visible outputs have a unique completion, and β_g is the
+ambiguous fraction, at most 60·e^{−c₂n/2} by Proposition P. If the graph of good seeds (one free
+coordinate changed) is not connected, some good seed has ambiguous neighbours in at least
+log₆₀(1/((n − 1)β_g)) directions. Bounded repair sets cap these directions at 59K + 2, so the good
+seeds of every letter are connected w.h.p., given Proposition P. A predictor exact on 60 anchors and
+wrong on some good seed therefore changes its answer between two honest rows with the same letter
+that differ on at most 6 outputs. Details are in `last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only). The combinatorial core, for any finite alphabet and any set of ambiguous
+seeds, with no host map:
+- **Han's inequality** in counting form (`han`), from subadditivity (`sum_log_card_le`).
+- **Edge isoperimetry** in K_q^N with the sharp constant: |∂S| ≥ (q − 1)|S|·log_q(q^N/|S|)
+  (`isoperimetry`), with equality on subcubes (`isoperimetry_subcube`).
+- **Hybrids and a giant component**: q^{2N} ≤ Σ_C |C|² + (N + 1)|Bad|q^N (`hybrid_bound`), and at
+  most N|Bad| good seeds lie outside one component (`exists_giant`).
+- **The anchor lemma** (`anchor`) and its contrapositive (`reachable_of_ambDirs_le`,
+  `reachable_of_ambDirs_le_beta`).
+
+**Scope.**
+- The ambiguous fraction, Proposition P and the repair bound are on paper.
+- Excludes a predictor exact on the anchors, wrong somewhere on the promise, that never flips
+  between neighbouring honest rows of one letter.
+- Does not exclude an exact predictor: the Z₂ twin has an exact XOR decoder of size O(n). Not a
+  lower bound.
+
+## Exact decoding in a Hamming ball, and fibres of bounded size (paper, refereed; Lean: `lean/BallDecoder.lean`)
+
+**Claim** (paper, refereed). On random hosts, w.h.p. (failure Θ(1/n)), every set of at most κ₀n
+variables meets more than 11/4 lines per variable (a = 5/2 suffices), and, for every centre y₀ at
+once, a family of seeds pairwise more than ρn apart with images within δn of y₀ has at most K
+members, K independent of n. A closure from the lines a reference gets wrong, followed by peeling,
+then recovers every witness near the reference. So every Hamming ball of radius δn has an exact
+non-uniform decoder from at most K references, and every fibre has at most K elements. This holds
+for every finite group. Details are in `last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only). Expansion and the joint count are the explicit hypotheses `NbhdExp`,
+`OneTouchExp` and `SepBound`:
+- **Closure**: it is empty or has 3|T| < 4|D| (`card_markClosure_lt`), and it contains every error
+  of a witness within reach (`diffSet_subset_of_markClosed`).
+- **Peeling**: two assignments that agree off T and have the same image are equal (`eq_of_peelExp`).
+- **Fibres and Theorem 1**: every fibre has at most K elements (`card_fibre_le`), and for every
+  centre at most K references make up the fibre of every word of the ball (`ballDecoder`).
+- **The erased letter**: in a ball, the letters with an output are exactly the completion
+  (`exists_decodeSet_iff`, `exists_trial_bit_iff`).
+- **Threshold averaging**: some threshold has flip mass at most c/T (`exists_flipMass_le`,
+  `exists_threshold`).
+- **Lists through a summary**: |P| ≤ 2^r·L·|Ball(τ)| (`card_visible_le`).
+
+**Scope.**
+- Expansion, the joint count and the minimax step are on paper; the constants are double
+  exponential.
+- Excludes unbounded fibres and hardness of inversion or of the bit confined to one ball of radius
+  δn.
+- Does not exclude superpolynomial lower bounds, hard edge laws of risk Θ(1/n), or hardness of
+  locating a reference. Not a lower bound.
+
+## From port bits to exact inversion on the same host (paper, refereed, given A; Lean: `lean/PortInversion.lean`)
+
+**Claim** (paper, refereed). Assume the expansion and joint count above (A), few variables sharing
+two lines (B), and propagation from the three-to-one sites (C and its robust form). At a site lying
+three times first and once last, multiplying z_i by h turns the minority output d into d·z_i⁻¹hz_i.
+Since Z(A₅) = 1 and the conjugation code of the bit b is injective, exact predictors of the bit at
+the minority ports read z_i and split the fibre. A deterministic, non-adaptive reduction then
+enumerates every witness of every word with polynomially many queries on the same host. So
+Im F_H ∈ P/poly iff these predictors have a common polynomial bound. Details are in
+`last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only). The used parts of A and B are explicit hypotheses:
+- **Star deletion**: off a site outside B, a near assignment correct off its star is a witness
+  changed at the site only (`eq_update_of_correctOff`, `exists_witness_of_patch`).
+- **The operation**: the new witnesses are exactly the mutated ones (`witnesses_mutL`,
+  `witnesses_mutR`), and some operation strictly splits the fibre (`exists_opWord_split`,
+  `exists_settling_path`).
+- **A₅**: the centre is trivial (`center_A5`), and the 60 bits at a port determine the hidden value
+  (`bitA5_letterL_injective`, `bitA5_letterR_injective`).
+- **Propagation**: the 95 rounded rounds of the recursion (`roundStep_iterate_95`,
+  `realStep_iterate_95`).
+- **Ports**: a line is the minority line of at most two sites (`card_minority_le`).
+
+**Scope.**
+- A, B, C and its robust form, and every circuit size, are on paper. C is near-critical: full
+  propagation succeeds on 2/3 of simulated hosts at n = 3·10⁵.
+- With letter-valued predictors the argument works for every centreless group, S₃ and D₅ included,
+  so the equivalence carries no A₅-specific hardness by itself.
+- Excludes image hardness while the minority-port bits are uniformly polynomial.
+- Does not exclude Im F_H ∈ P/poly or an easy fixed port. Not a lower bound.
+
+## Three letters on a coset of a 3-cycle (paper, refereed, given A; Lean: `lean/CosetReading.lean`)
+
+**Claim** (paper, refereed). Let t = (123). A weak oracle that says 1 at the true letter v and 0 at
+vt reads v with three calls, at u, ut and ut². Five probes give, for every nonzero difference of
+candidate letters, a commutator of order 3, and four do not suffice. Since conjugation preserves the
+host map, its image and unique completions, the port reduction runs on weak oracles. So, given A–C,
+Im F_H ∉ P/poly iff some fixed coset triple of ⟨t⟩ (one of 5 up to symmetry) and a port per size
+make the choice of the letter not polynomially bounded. Details are in `last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only):
+- **The three-bit identity** (`transition_iff`, `decode_eq`) and the reading of a triplet
+  (`readTriplet_eq`).
+- **Conjugation equivariance**: F_H(k⁻¹zk) = k⁻¹F_H(z)k (`hostMap_conj`), with the image and unique
+  completions (`conjW_mem_range_iff`, `uniqueCompletion_conj_iff`).
+- **A₅**: the five probes cover every c ≠ e (`probe_cover`), no four probes do (`no_four_cover`),
+  every element of order 3 is conjugate to t (`conj_tShift`), and A₅/⟨t⟩ has 20 cosets
+  (`card_cosets`).
+- **Reading**: from weak oracles, the accepted hypotheses are exactly the true letter, in both
+  orientations (`reading_left`, `reading_right`, `reading_host_left`, `reading_host_right`).
+
+**Scope.**
+- Hosts, the star lemma and propagation are on paper; the unique completion after the probe
+  operation is a hypothesis.
+- The S₃ control: the scheme works in S₃ with two probes, where the question is in P; hardness must
+  use non-solvability.
+- Excludes image hardness while the coset questions at the minority ports have a common polynomial
+  bound.
+- Does not exclude Im F_H ∈ P/poly. Not a lower bound.
+
+## A bit on four letters, and votes of modular tests (paper, refereed; classical in substance; Lean: `lean/FourLetters.lean`)
+
+**Claim** (paper, refereed). Let a = (234) and b = (123). On promised inputs whose completion lies
+in {a, a⁻¹, b, b⁻¹}, the bit "is it a?" suffices for the port reduction: conjugation by S₅, odd
+permutations included, separates every pair of candidates (3540 cases per orientation).
+Independently, a threshold with real weights of q arbitrary functions of Z/60-linear forms, in
+bijective recodings A₅ → Z/60 common to all gates, needs q ≥ (1/(2ε) − 1)/60 to be exact on the
+promise, with ε = e^{−Ω(n)} on good hosts. This is Bruck's spectral bound with the small bias of
+§3.2′ moved to Z/60. The inner product shows that one intermediate layer escapes it. Details are in
+`last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only):
+- **The finite check**: for every d and t ≠ e some k gives an edge of the S₅-conjugation graph, in
+  both orientations (`left_check`, `right_check`); the graph has 260 edges and is the same for the
+  triple variant (`card_edge`, `edgeT_iff_edge`).
+- **The site algebra**: the true letters (`leftLetter_eq`, `rightLetter_eq`, with t = x s⁻¹ on the
+  right), conjugation by S₅ commutes with the host map (`hostMap_conjA`), and the hypothesis test
+  accepts exactly the hidden value (`accepted_left`, `accepted_right`).
+- **Votes**: a vote of q tests uses at most 60q + 1 characters (`vote_repr`), so
+  (60q + 1)(2ε + 2δ) ≥ 1 and δ ≥ 1/(120q + 2) − ε (`vote_bound_sixty`, `err_ge_sixty`).
+- **Modulo 60**: every homomorphism A₅ → Z/60 is zero (`hom_a5_zmod60_eq_zero`), and the local step
+  follows (`const_of_split_a5`).
+- **The inner product**: its Walsh coefficients are ±2^{−r} (`walsh_coeff_ip`), so a same-sign sum
+  of s characters has s ≥ 2^r (`two_pow_le_card`).
+
+**Scope.**
+- The small bias on random hosts, Proposition P and the host hypotheses are on paper.
+- Excludes such votes with q = e^{o(n)} that are exact on the promise.
+- Does not exclude gates with different recodings, general MOD₆₀ gates, or any intermediate layer.
+  Not a lower bound beyond this class.
+
+## Rank beyond quadratics, and the A₄ control (paper, refereed; classical in substance; Lean: `lean/BeyondQuadratic.lean`)
+
+**Claim** (paper, refereed). By Proposition 3.2‴D, functions of at most two outputs correlate with
+the erased bit at most η = e^{−Ω(n)}. The four-phase identity
+(−1)^{LR} = ½(1 + (−1)^L + (−1)^R − (−1)^{L+R}) shows that each new AND direction at most doubles
+the best correlation, so a predictor with error ε needs log₂(1/η) + log₂(1 − 2ε) = Ω(n) such
+directions; the route is capped near 2.95n. A decoder of k accessible bits has advantage at most
+½√(2^k − 1)·M. A₄ has every ingredient of this argument and a polynomial predictor, so a
+superpolynomial bound must use non-solvability. Details are in `last-gate/HOST-MAP.md` §3.7.
+
+**Proved in Lean** (no `sorry`, no `native_decide`; the audit checks 16605 declarations,
+standard axioms only):
+- **The four-phase identity** (`sgn_mul_eq`) and its correlation form (`phaseCorr_add_mul`).
+- **Doubling and the rank bound**: M ≤ 2^d·M₀ along a run of gates (`GateRun.maxCorr_le_two_pow`),
+  hence d ≥ log₂(1/η) + log₂(1 − 2ε) (`GateRun.logb_le`).
+- **Joint observation**: the best decoder's advantage is exactly half the ℓ¹ mass
+  (`exists_successProb_eq`), at most ½√(2^k − 1)·η for a balanced bit (`successProb_le_of_mem`).
+- **Union bound** over a Hamming ball at every port (`one_sub_volume_le_good`).
+- **Decoder with one erased line**, reusing the ball decoder (`exists_erasedDecoder`).
+
+**Scope.**
+- 3.2‴D is the hypothesis M₀ ≤ η; the translation from circuits to runs of gates, the A₄ control and
+  the magnification question are on paper.
+- Excludes such circuits with fewer than Ω(n) new AND directions; it bites only for n ≳ 10⁴¹.
+- Does not exclude bounds beyond about 2.95n by this route, or polynomial circuits with many deep
+  AND gates. Not a lower bound beyond linear.
 
 ## Tree-like Res(⊕): an exponential lower bound for almost all wirings, for 3-forcing predicates (Lean: `lean/TreeResLin*.lean`)
 

@@ -27,7 +27,10 @@ one-bit reductions); the parts completed in the refereeing are marked there as n
 So are the bounds of §3.6 on the erased bit b(Y_j) (AC⁰ and product tests, error 1/2 − o(1) at
 AC⁰[p] for every p, MAJ∘THR and THR∘MAJ, the NC¹-bit lemma and the NC¹ ceiling, the wiring theorem
 and the host H″, rank across a cut, monomials, the compilation lemma, and (J1) under its
-hypotheses), with the parts completed in refereeing marked.
+hypotheses), with the parts completed in refereeing marked. So are bounded repair sets (§1.13) and
+§3.7 (the anchor lemma, exact decoding in a Hamming ball, port bits to inversion, the coset and
+four-letter reductions, modular votes, rank beyond quadratics), the port reductions given the
+expansion (1) and the joint count.
 Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond
 degree 2, (R-AI_p) beyond degree 2, (THR), and every unconditional bound beyond AC⁰[p] for
 membership and inversion are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean
@@ -46,8 +49,11 @@ the reading, the repaired padding and the greedy self-reduction of §1.12 (`lean
 and unique-completion rungs (`lean/TwoWorlds.lean`, `lean/UniqueBit.lean`), the deterministic core
 of the compilation lemma (`lean/Compilation.lean`), free families without folding
 (`lean/FreeFamily.lean`), parity witnesses (`lean/ParityWitness.lean`), the table bound
-(`lean/TableBound.lean`) and the AND-gate bound of Corollary 3.2′(vi) (`lean/AndFourier.lean`);
-list in §5; the rest is on paper.
+(`lean/TableBound.lean`) and the AND-gate bound of Corollary 3.2′(vi) (`lean/AndFourier.lean`),
+and so are the deterministic steps of bounded repair sets (`lean/RepairBound.lean`) and the
+deterministic cores of §3.7 (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
+`lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
+`lean/BeyondQuadratic.lean`); list in §5; the rest is on paper.
 Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
@@ -202,6 +208,15 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   The compilation lemma turns a circuit for the unique completion into a constant-free word of
   polynomial size, so freeness in F(V), as in the free basis or in (J1) (proved under its
   hypotheses), excludes no circuit.
+- **Balls, anchors, ports and letter tests (§3.7)** [paper, refereed; checked; Lean in part]. W.h.p.
+  every fibre has at most a constant number K of elements and every Hamming ball of radius δn has an
+  exact non-uniform decoder, so hardness of the bit must be non-local; the good seeds of each letter
+  are connected (given Proposition P). On hosts with expansion, the joint count and propagation,
+  Im F_H ∈ P/poly iff exact predictors of the bit at the minority ports have a common polynomial
+  bound, and the same holds for a fixed coset triple of a 3-cycle and for one explicit bit on four
+  letters. Votes of modular tests in one common recoding need exp(Ω(n)) gates; AND directions beyond
+  pairs of outputs give only a linear bound, and the A₄ control shows that a superpolynomial bound
+  must use non-solvability.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -918,11 +933,11 @@ asymptotic, and the statements are empty below n ≈ 10⁸–10¹⁰.
     on the input (`majority_eq`, `majority_eq_completion`). The masked instance lives on the
     punctured host H ∖ E_i, which is not 4-regular and not random, and the predictors must be
     exact there.
-  - *Connectivity* [conditional]. A good input with an ambiguous neighbour in direction i makes i
-    a repairing vertex of some impossible (u, h) (`card_directions_le`). So at most (|G| − 1)K + 2
-    directions are ambiguous, the 2 being the free coordinates of scope(j). Together with an
-    anchor-connectivity lemma under refereeing (Ω(n) ambiguous directions if the good seeds of a
-    fiber are disconnected and β_g ≤ 60·e^{−c₂n/2}), this would make the good seeds of every fiber
+  - *Connectivity* [paper, refereed, given Proposition P]. A good input with an ambiguous neighbour
+    in direction i makes i a repairing vertex of some impossible (u, h) (`card_directions_le`). So
+    at most (|G| − 1)K + 2 directions are ambiguous, the 2 being the free coordinates of scope(j).
+    The anchor lemma of §3.7 (refereed) gives Ω(n) ambiguous directions if the good seeds of a fiber
+    are disconnected and β_g ≤ 60·e^{−c₂n/2}; so, w.h.p., the good seeds of every fiber are
     connected.
   - *Scope*. Nothing here is specific to A₅: the proof uses only the latin property, finiteness and
     expansion. The Z₂ twin has the same bound and keeps its linear decoder.
@@ -2529,6 +2544,220 @@ expansion of random hosts, Barrington's theorem, the error identity for a predic
 words of the compilation lemma, Stallings folding and the random-host parts of (J1), the return of
 the erased letter, and every circuit bound on the erased bit.
 
+### 3.7 Balls, anchors, ports and letter tests [paper, refereed; checked; Lean in part]
+
+Six refereed notes on the erased bit and on inversion, on the random hosts of §1.13 (3-uniform,
+4-regular, ordered positions, conditioned on simplicity); G = A₅ and b the table of §1.13 unless
+said otherwise. All statements are asymptotic and hold w.h.p. over the host, mostly with failure
+Θ(1/n); the constants are double exponential (K below), so nothing bites at a size that can be
+computed, and the numerics test the mechanisms, not the constants. The first two notes hold for
+every finite group; the port reductions use Z(A₅) = 1 and a property of the table b. Parts that
+arose in the refereeing are marked.
+
+**The anchor lemma** [paper, refereed; repaired; checked; Lean in part]. Let j = (a, b, c) be the
+erased line. The seeds of letter g form the cube C_g ≅ G^{V∖{c}} (z_c = (z_a z_b)⁻¹g); a seed is
+good if its visible outputs have a unique completion, β_g is the ambiguous fraction, and Γ_g is the
+graph of good seeds, adjacent when they differ in one free coordinate. Y_j is uniform, so
+β_g ≤ 60·δ_H(j) ≤ 60·e^{−c₂n/2} by Proposition P.
+- *Lemma* [repaired]. If Γ_g is not connected, some good seed has ambiguous neighbours in at least
+  log₆₀(1/((n − 1)β_g)) directions. Proof: the n hybrids of two uniform seeds give Σ_C
+  μ(C)² ≥ 1 − nβ_g; so a giant component exists and the others weigh at most (n − 1)β_g; edge
+  isoperimetry in K_q^N, |∂S| ≥ (q − 1)|S|·log_q(q^N/|S|) with the sharp constant q − 1 (Han's
+  inequality; subcubes are extremal), bounds the boundary of a small component, and every edge
+  leaving it ends at an ambiguous seed, at most 59 per direction. The repairs: the directions a and
+  b also move z_c, so an edge changes at most 6 outputs, not 4; the threshold is
+  log₆₀(1/((n − 1)β_g)); the witnesses are linear by the t = 1 quasi-stopping lemma of §1.13
+  (|D′_i| > n/91), not by Lemma E.
+- *Connectivity* [paper, refereed, given Proposition P]. An ambiguous direction i ∉ j makes i a
+  repairing vertex of an impossible word (wiring factor 1/531: 59 for the letter, 9 for the conflict
+  degree). Bounded repair sets (§1.13) cap the ambiguous directions at 59K + 2, a constant, while
+  the lemma needs Ω(n) of them. So, w.h.p., Γ_g is connected for all 60 letters. The step the review
+  asked for (no o(n) pairwise distant witnesses of one word) is exactly the repair bound.
+- *Consequence* [paper, refereed]. A predictor exact on 60 anchors (one good seed per letter) and
+  wrong on some good seed of letter g changes its answer along an edge of Γ_g: two honest rows with
+  the same true letter that differ on at most 4 outputs (6 in the directions a, b). Without
+  connectivity: an error of mass α_g on C_g has at least 59·60^{n−1}(α_g·log₆₀(1/α_g) − (n − 1)β_g)
+  flip edges, so an average error e^{−√n} already forces them.
+- [checked] Holonomy designs the configuration: two loops of ℓ lines through the erased line make
+  every loop variable an ambiguous direction (15, 23, 31 = 4ℓ − 1 for ℓ = 4, 6, 8; 13 of 13
+  predictions right). So an exclusion proof must use a property of random hosts that fails on hosts
+  with loops. On random hosts: 0 ambiguous directions for the 65 random good seeds (n = 12–27);
+  adversarial search found at most 6, with no growth in n.
+- Excludes: a predictor exact on the anchors, wrong somewhere on the promise, that never flips
+  between neighbouring honest rows of one letter; in particular decoders whose errors are unions of
+  components of Γ_g (phase or gauge errors invisible locally).
+- Does not exclude: an exact predictor (the Z₂ twin has Γ_g = the whole cube and an exact XOR
+  decoder of size O(n)); predictors that flip; any bound on size or average error.
+
+**Exact decoding in a Hamming ball** [paper, refereed; checked; Lean in part]. Write N(S) for the
+lines meeting a set S of variables and ∂₁S for those meeting it exactly once.
+- *Expansion* (1). W.h.p. every S with s ≤ κ₀n variables has |N(S)| > a·s, a = 11/4,
+  κ₀ = (2C)^{−4} ≈ 5·10⁻¹⁰; double counting gives |∂₁S| ≥ 2|N(S)| − 4|S| > |S|. The failure is λ/n
+  with λ ≈ 2–3·10³ (bicyclic configurations of 3 or 4 variables), so at n ≲ 10⁴ (1) fails on most
+  hosts [checked]. Every use needs only a > 2 and 2a − 4 ≥ 1: a = 5/2 suffices, with κ₀ ≈ 3.5·10⁻⁵,
+  and only pairs sharing three lines (≈ 6/n) remain at order 1/n.
+- *Joint count*. W.h.p., for every centre y₀ at once, a family of seeds pairwise more than ρn apart
+  whose images lie within δn of y₀ has at most K members, K = 60^{⌈60^{40/κ₀}⌉} (ρ = κ₀/4). It is
+  the first moment over types of §1.13, with exponent (4 log q − H)/3 + (log q)/6. It subsumes the
+  "few separated witnesses" step of bounded repair sets, not patching or the expansion with eight
+  exceptions.
+- *Decoder* (Theorem 1). From a reference w, mark the lines where F_H(w) ≠ y, close (add a variable
+  lying on two marked lines or lines of N(T)), then peel. The closure stays below 4|D|/3, contains
+  every error of a witness within ρn, and peeling is forced, so one reference yields at most one
+  witness. Hence, for every centre, at most K references whose outputs make up the fibre of every
+  word within δn, and every fibre has at most K elements; the Z₃-twist fibres (21 constants at
+  y = e^m) are consistent.
+- *Corollaries*. Membership and the erased letter are exact in each ball (Corollary 2). Threshold
+  averaging gives a rule correct at two anchors whose flip risk on pairs at distance ≤ 6 is at most
+  6/⌊δn⌋ (Corollary 3). Minimax [repaired wording]: if every path to an anchor has length ≤ L and
+  every edge law admits a circuit of size s and risk < 1/(3L), an exact circuit of size O(ns + n)
+  exists; the path hypothesis L = O(n) serves this direction, and "laws of positive risk exclude
+  exact polynomial predictors" is trivial. τn-approximate witness lists on the promise give the bit
+  for τ < 3κ₀/32 (Proposition 4), so hardness of the bit implies hardness of τn-approximate
+  inversion.
+- [checked] On A₅ at n = 1000 and 3000 (100 hosts each) the decoder recovered every witness up to
+  τ = 0.02 (random errors) and 0.03 (clustered), against the proved τ ≈ 10⁻¹¹; a wrong letter was
+  never accepted.
+- Excludes: unbounded fibres, even at adversarial words; hardness of inversion or of the bit
+  confined to one Hamming ball of radius δn, for any centre; edge laws on same-bit pairs at
+  distance ≤ 6 with flip risk ω(1/n) against size O(Kn²). Hardness of the bit must be non-local.
+- Does not exclude: superpolynomial bounds; hard edge laws of risk Θ(1/n); hardness of locating a
+  reference among exponentially many balls; an A₅/Z₂ separation; failure on non-expanding hosts.
+
+**From port bits to exact inversion** [paper, refereed, given A; checked; Lean in part]. Host
+hypotheses: A, the expansion (1) and the joint count above (fibres ≤ K, distinct witnesses > κn
+apart); B, the variables sharing two lines with another one, O_P(1) of them (mean → 9); C,
+propagation from the three-to-one sites; and its robust form C′, stated as a host hypothesis. A
+*left site* i lies in position 0 of three lines and in position 2 of its *minority line* c₀ (a right
+site is the mirror); c₀ is its port.
+- *Star deletion* [repaired]. If i ∉ B, every w correct off the star N(i) and near a witness is a
+  witness changed at i only; two repairs at distance ≥ 9 have a disagreement set of at most 7
+  variables, whose components cannot touch both stars. The lemma holds for every word, honest or
+  not.
+- *The operation*. z_i ← h·z_i multiplies the three majority outputs by h and turns the minority
+  output d into d·z_i⁻¹hz_i (mirror: z_ihz_i⁻¹·d). The witnesses of the new word are the mutations
+  of the old ones. Z(A₅) = 1 and the conjugation code h ↦ b(d x⁻¹hx) is injective in x (minimum
+  distance 18, both orientations, both product conventions) [checked], so 60 answers of an exact
+  predictor at the port read z_i, and some h splits the fibre.
+- *Enumeration*. At most K − 1 splits, (1 + 60²n)^K nodes, the defective sites guessed, propagation
+  C, and verification against y: a deterministic, non-adaptive reduction that enumerates F_H⁻¹(y)
+  for every y with poly(n) queries on H itself. Exponent n^{K + B₀}, B₀ ≈ 1.85·10¹⁰·K.
+- *Propagation C* [checked]. The rounded message recursion settles after 95 rounds at 999999791 and
+  999999751 (×10⁻⁹), and round 92 matches a₉₂, b₉₂. The density is near-critical (8/81 = 0.098765
+  against the threshold 0.098147): simulated full propagation succeeds on 6/20 hosts at n = 3000,
+  7/20 at 3·10⁴ and 2/3 at 3·10⁵.
+- *Robust form*. A port is the minority line of at most 2 sites, so ε* = 3κ/(32·D_R), with D_R the
+  size of a primal ball of radius R ≈ 96.
+- *Result*. On hosts with A, B, C and C′ (uniform constants), Im F_H ∈ P/poly iff the predictors of
+  the bit at the minority ports have a common polynomial bound. If not, for each k at least ε*m
+  minority ports need more than n^k gates at infinitely many sizes; the hard port is chosen per
+  size.
+- *What is A₅-specific*: Z(G) = 1 and an injective conjugation code. No bit has one for S₃ (0 of 64)
+  or D₅ (0 of 1024); with letter-valued predictors the argument works for every centreless group, S₃
+  and D₅ included, where Im is in P. So the equivalence carries no A₅-specific hardness by itself.
+- Excludes: Im F_H ∉ P/poly while the minority-port bits are uniformly polynomial; image hardness
+  confined, for some k, to fewer than ε*m ports at all large sizes.
+- Does not exclude: Im F_H ∈ P/poly; a fixed port easy at all sizes; hardness at sparse sizes only;
+  predictors that are not exact on the whole promise; hosts violating A–C.
+
+**Three letters on a coset** [paper, refereed, given A; checked; Lean in part]. Fix t = (123). A
+*weak oracle* at u answers 1 at the true letter v and 0 at vt; elsewhere it may answer anything.
+- *Three-bit identity*. Queried at u, ut, ut², the answers form a cyclic binary word of length 3
+  with exactly one 1→0 transition, at v: three parallel calls read v, exactly and in the worst case.
+- *Hypothesis test*. At a site, the letters of two candidates differ by x⁻¹[h, sx⁻¹]x (d cancels).
+  The five probes (354), (23)(45), (15432), (14532), (14253) give, for every c ≠ e, some h with [h,
+  c] of order 3, and no four probes do [checked]. Every element of order 3 is conjugate to t, and
+  conjugating all outputs by k preserves the host, the image and unique completions
+  (F_H(k⁻¹zk) = k⁻¹F_H(z)k). So 60 hypotheses over 100 instances per site (6000 weak calls, 1420
+  distinct) accept exactly the true letter, in both orientations.
+- *Target*. With the port reduction: if Im F_H ∉ P/poly, some fixed coset triple T of ⟨t⟩ and a port
+  per size make the choice of the letter in T, on promised inputs, not polynomially bounded
+  (infinitely often), robustly at ≥ (ε*/20)m ports. There are 20 triples, and 5 up to the normaliser
+  of ⟨t⟩ in S₅ (orbits 1, 1, 6, 6, 6). Conversely, three membership calls answer it.
+- *The two-value rung*. A weak call at u is the two-value problem (u, ut²) on a sub-promise. So on
+  hosts with A–C, Im hard ⇒ some coset question hard ⇒ a fixed two-value pair with a 3-cycle
+  quotient hard: the converse that the two-value rung leaves open, here non-uniformly and given A.
+- *S₃ control*. In S₃ two probes suffice and Z(S₃) = 1, yet the coset question is in P on S₃ hosts
+  of full F₂-rank (§§1.11, 1.13). So hardness must use non-solvability. A₄ and D₅ are not controls:
+  no commutator there has order 3.
+- Excludes: Im F_H ∉ P/poly while the 20 (equivalently 5) coset questions at the minority ports have
+  a common polynomial bound; hardness confined to fewer than (ε*/20)m ports at all large sizes.
+- Does not exclude: Im F_H ∈ P/poly; an easy fixed port or (port, triple) pair; hardness at sparse
+  sizes only; predictors not exact on the promise; easy twins (on S₃ both sides are in P).
+
+**Four letters and modular votes** [paper, refereed; §2 classical in substance; checked; Lean in
+part]. Let a = (234) and b = (123); on promised inputs whose completion lies in {a, a⁻¹, b, b⁻¹}
+(four 3-cycles fixing 0), the bit asks "is it a?".
+- *Reduction*. At a good site the candidate s proposes a letter k; conjugating by π ∈ S₅ (Aut
+  A₅ = S₅, and F_H commutes with it), the query is promised when π·k·π⁻¹ lies in the four letters.
+  For every d and t ≠ e some (k, π) gives the two letters opposite colours: 260 coloured edges, 3540
+  cases per orientation, 0 misses [checked]. Odd π are needed: with even π only, 60 cases fail per
+  orientation. With the port reduction, circuits for this one bit with a common polynomial bound
+  give exact inversion (60·120 queries per site and node); conversely one membership call at (234)
+  answers it. The triple {(123), (234), (243)} works the same way and is not a coset.
+- *Modular votes*. Let φ_i : A₅ → Z/60 be bijections common to all gates. A threshold, with real
+  weights, of q arbitrary functions of Z/60-linear forms in the φ_i(y_i) needs q ≥ (1/(2ε) − 1)/60
+  to be exact on the promise, and errs with probability ≥ 1/(120q + 2) − ε on the planted pair law,
+  where ε = (60η + β)/(1 − β), β = 60e^{−c₂n/2} + 58·5^{−(k_H−1)}, and η is the small bias of §3.2′
+  moved to Z/60 (Hom(A₅, A) = 0 for every abelian A). With Lemma L∞ (not re-refereed),
+  η ≤ e^{−n/1.4·10⁶}. This is Bruck's spectral bound under ε-orthogonality; the common recoding is
+  essential (gate-dependent maps break orthogonality).
+- *Barrier*. The inner product IP_r has a depth-2 Boolean circuit of size O(r), yet needs 2^r
+  characters in every Z/60 recoding: a bound on spectral sparsity says nothing once one intermediate
+  layer is allowed.
+- Excludes, on simple hosts with k_H = Ω(n) and quasi-collision mass e^{−Ω(n)}, at every port: such
+  votes with q = e^{o(n)} exact on the promise; such votes with error < 1/(120q + 2) − ε.
+- Does not exclude: general MOD₆₀ gates on the one-hot encoding; gates with different recodings;
+  THR∘XOR; any intermediate layer (AND-then-XOR, THR∘THR, AC⁰[2], P/poly); votes with error
+  1/2 − 1/poly; the hosts H′, H″.
+
+**Rank beyond quadratics** [paper, refereed; Proposition 1 classical in substance, given 3.2‴D;
+checked; Lean in part]. Let Q₂ be the span of the functions of at most two outputs, and M(V) the
+largest correlation |E[B·(−1)^f]| over f ∈ V, B = (−1)^{b(Y_j)}.
+- *Proposition 1*. By 3.2‴D, M(Q₂) ≤ η = 5e^{−ck} when 64|B*_H| ≤ k/2 (c = 1.26·10⁻³⁷ at p = 2). The
+  four-phase identity (−1)^{LR} = ½(1 + (−1)^L + (−1)^R − (−1)^{L+R}) shows that adding a product of
+  two available functions at most doubles M, and only when the dimension grows. So a circuit over
+  {∧, ⊕, 1} with free fan-out and free functions of pairs of outputs that predicts the bit at a port
+  with error ε has d ≥ log₂(1/η) + log₂(1 − 2ε) new directions, at most its ∧-gates of
+  multiplicative depth ≥ 2. This is Corollary 3.2′(vi) with Q₂ as the base; it bites only for n ≳
+  10⁴¹, and the route is capped at about 2.95n directions (a Hadamard basis), the doubling being
+  tight.
+- *Joint observation*. The best decoder of k accessible bits has advantage exactly
+  ½‖q‖₁ ≤ ½√(2^k − 1)·M, q the signed joint law.
+- *Proposition 2*. A predictor of risk ε errs somewhere in the r-ball around at most an m·V(n, r)·ε
+  fraction of centres (a union bound; vacuous below n ≈ 10⁷ for ε = e^{−√n}).
+- *Proposition 3*. The decoder of the previous paragraph with the erased line marked: from z₀ within
+  τn of a witness, the visible outputs determine it (τ = δ/64). Starting the closure from ∅ gives
+  |T| ≤ 4q/3 and is more robust [checked: 0.02–0.03 against 0.003–0.005].
+- *The A₄ control* [repaired]. A₄ has Hom(A₄, F₂) = 0, 3.2‴D, the four-phase identity, the latin
+  property, expansion and Proposition P, and its bit is predictable in polynomial size with
+  error ≤ 11e^{−c₂n/2} (the shortcut of §1.13). So no argument built only from these ingredients
+  gives a superpolynomial bound, or one beyond about 2.95n.
+- *Magnification* [open]. "Every circuit of risk e^{−√n} yields an AC⁰[2] predictor of constant
+  advantage" is, as a bare implication, equivalent to the e^{−√n} target; it is false for A₄ (E2⁺
+  applies with K = C₃), so a proof must use non-solvability.
+- Excludes: such circuits with fewer than log₂(1/η) − O(1) = Ω(n) new AND directions; decoders of
+  k ≤ 2log₂(1/M) − ω(1) accessible bits; any superpolynomial bound built only from the ingredients
+  the A₄ control has.
+- Does not exclude: bounds beyond about 2.95n by this route; polynomial circuits with polynomially
+  many deep AND gates; an A₅/A₄ separation; the magnification statement itself.
+
+**[Lean in part]** (§5: `lean/AnchorCube.lean`, `lean/BallDecoder.lean`, `lean/PortInversion.lean`,
+`lean/CosetReading.lean`, `lean/FourLetters.lean`, `lean/BeyondQuadratic.lean`). In Lean: hybrids,
+the giant component, Han's inequality and edge isoperimetry in K_q^N with the sharp constant, and
+the anchor lemma, for any set of ambiguous seeds; the closure, its size, containment, peeling, the
+fibre bound and Theorem 1 given expansion and the joint count, threshold averaging, Corollary 2 and
+the list bound; star deletion, the operation and the fibre split, the settling path, Z(A₅) = 1, the
+injective conjugation codes, the 95 rounded rounds and the two sites per port; the three-bit
+identity, conjugation equivariance, the five probes and the absence of four, the 20 cosets and the
+reading of the true letter; the finite check of the four-letter test, conjugation by S₅, the
+hypothesis test, the conversion of a vote into at most 60q + 1 characters, Hom(A₅, Z/60) = 0 with
+the local step, and the Walsh coefficients of the inner product with the 2^r bound; the four-phase
+identity, the doubling and rank bound, the joint observation, the union bound and the erased-line
+decoder. Not in Lean: expansion and the joint count on random hosts, Proposition P, 3.2‴D,
+propagation on random hosts, hypotheses B, C and C′, the minimax step, every circuit size and the A₄
+control.
+
 ## 4. Inversion through the universal lemma, and the doubled host H_ext
 
 ### 4.1 Proposition 4.1 (abstract) [paper, refereed, given the universal lemma]
@@ -2869,8 +3098,10 @@ the repository.
 `lean/WordGauge.lean`, `lean/PlantedRectangle.lean`, `lean/Lindsey.lean`, `lean/WireTriangle.lean`,
 `lean/BitResolution.lean`, `lean/TwoWorlds.lean`, `lean/ParityWitness.lean`, `lean/UniqueBit.lean`,
 `lean/Compilation.lean`, `lean/SelfReduction.lean`, `lean/FreeFamily.lean`, `lean/TableBound.lean`,
-`lean/AndFourier.lean`, `lean/DesignedGadgets.lean` and `lean/ClauseGadget.lean`; the theorem names
-and the audit are in their entries in `RESULTS.md`).
+`lean/AndFourier.lean`, `lean/DesignedGadgets.lean`, `lean/ClauseGadget.lean`,
+`lean/RepairBound.lean`, `lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
+`lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean` and
+`lean/BeyondQuadratic.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -2990,20 +3221,52 @@ and the audit are in their entries in `RESULTS.md`).
   `two_mul_ncard_sepSet_le`, `five_le_index`, `five_mul_ncard_top_le` (`lean/MatchingLocal.lean`);
   (G) `exists_triple`, `exists_select_triples`, `twoCycleHost_sharp`,
   `triangleHost_sharp` (`lean/BergeLocal.lean`).
+- In Lean (§1.13, `lean/RepairBound.lean`): patching (`exists_reachable_incident`,
+  `hostMap_piecewise`), one-touch constraints (`hostMap_ne_of_oneTouch`,
+  `card_le_eight_of_componentOf`), entropy and pigeonhole (`sum_light_le`, `le_pow_of_entropy`),
+  and, with the bound as the hypothesis `StarBound`, the erased bit (`card_le_of_masked_ne`,
+  `majority_eq`, `majority_eq_completion`) and the count of ambiguous directions
+  (`card_directions_le`).
+- In Lean (§3.7, `lean/AnchorCube.lean`): `han`, `isoperimetry`, `isoperimetry_subcube`,
+  `hybrid_bound`, `exists_giant`, `anchor`, `reachable_of_ambDirs_le_beta`, for any set of ambiguous
+  seeds.
+- In Lean (§3.7, `lean/BallDecoder.lean`): `card_markClosure_lt`, `diffSet_subset_of_markClosed`,
+  `eq_of_peelExp`, `card_fibre_le`, `ballDecoder`, `exists_decodeSet_iff`, `exists_trial_bit_iff`,
+  `exists_flipMass_le`, `exists_threshold`, `card_visible_le`, with expansion and the joint count as
+  hypotheses (`NbhdExp`, `OneTouchExp`, `SepBound`).
+- In Lean (§3.7, `lean/PortInversion.lean`): `eq_update_of_correctOff`, `exists_witness_of_patch`,
+  `witnesses_mutL`, `exists_opWord_split`, `exists_settling_path`, `center_A5`,
+  `bitA5_letterL_injective`, `bitA5_letterR_injective`, `roundStep_iterate_95`,
+  `realStep_iterate_95`, `card_minority_le`.
+- In Lean (§3.7, `lean/CosetReading.lean`): `decode_eq`, `readTriplet_eq`, `hostMap_conj`,
+  `probe_cover`, `no_four_cover`, `conj_tShift`, `card_cosets`, `reading_left`, `reading_right`,
+  `reading_host_left`, `reading_host_right`, with the unique completion after the probe operation as
+  a hypothesis.
+- In Lean (§3.7, `lean/FourLetters.lean`): `left_check`, `right_check`, `card_edge`,
+  `edgeT_iff_edge`, `leftLetter_eq`, `rightLetter_eq`, `hostMap_conjA`, `accepted_left`,
+  `accepted_right`, `vote_repr`, `vote_bound_sixty`, `err_ge_sixty`, `hom_a5_zmod60_eq_zero`,
+  `const_of_split_a5`, `walsh_coeff_ip`, `two_pow_le_card`; the small bias and the restriction to
+  promised words stay on paper.
+- In Lean (§3.7, `lean/BeyondQuadratic.lean`): `sgn_mul_eq`, `phaseCorr_add_mul`,
+  `GateRun.maxCorr_le_two_pow`, `GateRun.logb_le`, `exists_successProb_eq`, `successProb_le_of_mem`,
+  `one_sub_volume_le_good`, `exists_erasedDecoder`, with the base bound M(Q₂) ≤ η and expansion as
+  hypotheses.
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
-  Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13, Proposition
-  3.2‴D, the random-host parts of §3.3″ and Proposition P, Theorem R, Lemma T and the A₅ corollaries
-  of §3.3‴, the step from Hom(G, F_p) ≠ 0 to p | |G^{ab}|, Corollary 3.2′(vi) beyond A ≤ 2^s,
-  §1.12 beyond the gadgets, the reads, the padding and the greedy logic (non-uniform Cook–Levin,
-  the simplicity and regularity counts, the circuit envelope of the reduction), and §3.6 beyond the
-  word gauge, the two plantings, Lindsey's lemma, the wire triangle, the rungs, the core of the
-  compilation lemma, free families, parity witnesses and the table bound (tree balls on random
-  hosts, letters in G, Barrington's theorem, the error identity for a predictor, the staircase
-  decomposition of threshold gates, Eckart–Young, the averaging over masks, every circuit and
-  communication bound on the erased bit, H′, H″, the Stallings ranks, folding, (R1), (R2), (Cyc2),
-  the frame words, the return of the erased letter and the expansion of random hosts).
+  Theorem 3.3, the parts of §§3.2′, 3.2″ and 3.2‴ listed there, §4 (H_ext), §1.13 beyond the
+  deterministic steps of bounded repair sets, Proposition 3.2‴D, the random-host parts of §3.3″ and
+  Proposition P, Theorem R, Lemma T and the A₅ corollaries of §3.3‴, the step from Hom(G, F_p) ≠ 0
+  to p | |G^{ab}|, Corollary 3.2′(vi) beyond A ≤ 2^s, §1.12 beyond the gadgets, the reads, the
+  padding and the greedy logic (non-uniform Cook–Levin, the simplicity and regularity counts, the
+  circuit envelope of the reduction), and §3.6 beyond the word gauge, the two plantings, Lindsey's
+  lemma, the wire triangle, the rungs, the core of the compilation lemma, free families, parity
+  witnesses and the table bound (tree balls on random hosts, letters in G, Barrington's theorem, the
+  error identity for a predictor, the staircase decomposition of threshold gates, Eckart–Young, the
+  averaging over masks, every circuit and communication bound on the erased bit, H′, H″, the
+  Stallings ranks, folding, (R1), (R2), (Cyc2), the frame words, the return of the erased letter and
+  the expansion of random hosts). For §3.7: expansion and the joint count on random hosts,
+  propagation C and C′, hypothesis B, the minimax step, the A₄ control and every circuit size.
 
 ## 6. Literature
 
@@ -3252,6 +3515,16 @@ or abstracts), except where marked.
     for the abelian twins), and A₅ is open. An accessible next step, Lemma O: for W = V ∖ X, X
     random of density ≈ 0.126 (excess 0.016n, sides ≥ m/3), show that Y_{E(W)} determines
     z_{vars(j)} with constant probability; this would refute (D) for cuts with sides ≥ m/3.
+- **Balls, ports and letter tests** (§3.7):
+  - the path lemma: every good seed reaches an anchor along Γ_g in O(n) steps; with the minimax of
+    §3.7 it would turn edge laws hard at risk Ω(1/n) into hardness of exact prediction;
+  - hard edge laws of risk Θ(1/n) on same-bit pairs at distance ≤ 6, the only scale that local tests
+    leave open;
+  - a fixed coset triple of ⟨(123)⟩ (one of 5 up to symmetry), or the bit on four letters, and a
+    port per size at which exact prediction on the promise is not polynomially bounded; on hosts
+    with A–C this is equivalent to Im F_H ∉ P/poly;
+  - a lower bound against a reused intermediate layer above modular votes or quadratic phases; such
+    a proof, like the magnification statement of §3.7, must use non-solvability (the A₄ control).
 
 ## Changelog
 
@@ -3358,3 +3631,13 @@ or abstracts), except where marked.
   (`lean/TableBound.lean`); a sketch, not refereed, that H″ also blocks the worst case. For
   Corollary 3.2′(vi), its structural step in Lean (`lean/AndFourier.lean`). Status, §0, §1.13,
   §3.2′, §§5, 7 and 8 updated.
+- 2026-12-11: §1.13, bounded repair sets (refereed; the deterministic steps in
+  `lean/RepairBound.lean`). §3.7, six refereed notes: the anchor lemma (repaired), with connectivity
+  of the good seeds given Proposition P; exact decoding in a Hamming ball and fibres of bounded
+  size; port bits to exact inversion, given A; the coset of a 3-cycle with five probes; the bit on
+  four letters and modular votes (classical in substance); rank beyond quadratics with the A₄
+  control. Their deterministic cores in Lean (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
+  `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
+  `lean/BeyondQuadratic.lean`). Excludes: hardness confined to a ball; image hardness with uniformly
+  polynomial port bits; modular votes in one recoding of size e^{o(n)}. Does not exclude:
+  Im F_H ∈ P/poly; hard edge laws of risk Θ(1/n). Status, §0, §1.13, §5 and §8 updated.
