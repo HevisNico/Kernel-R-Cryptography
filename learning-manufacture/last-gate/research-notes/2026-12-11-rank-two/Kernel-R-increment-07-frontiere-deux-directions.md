@@ -1,141 +1,141 @@
-# Kernel-R — incrément 07 : frontière exacte à deux directions, projection et régularisation
+# Kernel-R — increment 07: the exact two-direction boundary, projection, and regularization
 
-11 décembre 2026. **Note pour arbitrage ; aucune résolution de P contre NP.** Cet incrément répond à l'indication de Nicolas sur la NP-complétude à diagonale identité avec deux directions nilpotentes. Il reprend les résultats des incréments 05 et 06, vérifie indépendamment la réduction au moyen de gadgets explicites, et donne deux améliorations algorithmiques déterministes. Les arguments généraux sont sur papier. Le vérificateur joint a été exécuté. Aucun commit ni compilation Lean.
+11 December 2026. **Note for review; no resolution of P versus NP.** This increment addresses Nicolas's observation about NP-completeness with the identity diagonal and two nilpotent directions. It builds on increments 05 and 06, independently checks the reduction using explicit gadgets, and gives two deterministic algorithmic improvements. The general arguments are on paper. The accompanying checker was run. No commit or Lean build.
 
-## 0. Cadre précis et distinction des problèmes
+## 0. Precise setting and distinction between the problems
 
-K=F₄, G=SL₂(K)≅A₅ ; H est un hôte de triples ordonnés sur des sommets distincts, et le mot Y prescrit le produit de chaque triple. On considère le système des quinze identités locales des incréments 02–05 : trois déterminants et les douze coordonnées de
+K=F₄, G=SL₂(K)≅A₅; H is a host of ordered triples on distinct vertices, and the word Y prescribes the product of each triple. Consider the system of fifteen local identities from increments 02–05: three determinants and the twelve coordinates of
 
     A_a A_b + B_a B_b = Y_j adj(A_c),
     A_b A_c + B_b B_c = adj(A_a) Y_j,
     A_c Y_j⁻¹ A_a + B_c Y_j⁻¹ B_a = adj(A_b),
     det(A_i) + det(B_i) = 1.
 
-Pour une matrice normalisée X=aaᵀ+bbᵀ, avec a₀=1 et b₀=0, les blocs de a,b sont A_i,B_i. La diagonale identité signifie que d=a+b a pour bloc I à chaque sommet, et d₀=1. Dans ce cas B_i=C_i et A_i=I+C_i. La faisabilité impose tr(C_i)=0. L'incrément 05, §2, donne exactement les conditions suivantes pour les cibles considérées ici :
+For a normalized matrix X=aaᵀ+bbᵀ with a₀=1 and b₀=0, the blocks of a,b are A_i,B_i. The identity diagonal means that d=a+b has block I at every vertex, and d₀=1. In this case B_i=C_i and A_i=I+C_i. Feasibility imposes tr(C_i)=0. Increment 05, §2, gives exactly the following conditions for the targets considered here:
 
-- Y_j=I : C_a+C_b+C_c=0.
-- Y_j=I+N avec N²=0, N≠0 : C_a,C_b,C_c appartiennent à K N et leur somme est N.
+- Y_j=I: C_a+C_b+C_c=0.
+- Y_j=I+N with N²=0, N≠0: C_a,C_b,C_c lie in K N and their sum is N.
 
-Un « bon certificat à diagonale identité » désigne une matrice faisable de rang ≤2 dont les listes {A_i+λ B_i : λ∈K, det=1} contiennent un témoin global. L'incrément 05, théorèmes 2–3, établit l'équivalence avec l'existence de corrections C_i satisfaisant les relations ci-dessus et toutes nilpotentes, zéro compris. En effet, si trois nilpotents de trace nulle ont somme nulle, les non nuls ont la même direction ; les produits croisés sont alors nuls. Une ligne à cible involutive impose déjà cette direction. Ainsi U_i=I+C_i est un témoin et est dans la liste du certificat correspondant. Dans le sens réciproque, tout témoin des listes donne des corrections nilpotentes ; sur une ligne à cible I les trois involutions ou identités ont produit I, donc commutent et ont même direction quand elles sont non triviales. Sur une ligne involutive, les corrections du certificat initial sont déjà dans la direction du résidu, et le produit impose leur somme.
+A “good certificate with the identity diagonal” means a feasible matrix of rank ≤2 whose lists {A_i+λ B_i : λ∈K, det=1} contain a global witness. Increment 05, Theorems 2–3, establishes equivalence with the existence of corrections C_i satisfying the above relations, all of them nilpotent, including zero. Indeed, if three trace-zero nilpotents sum to zero, the nonzero ones have the same direction, so the cross products vanish. A row with an involutory target already imposes this direction. Thus U_i=I+C_i is a witness and belongs to the list of the corresponding certificate. Conversely, any witness from the lists gives nilpotent corrections. On a row with target I the three involutions or identities have product I, so they commute and have the same direction when nontrivial. On an involutory row, the corrections of the initial certificate already lie in the direction of the residual, and the product determines their sum.
 
-Nous fixons **la diagonale de tous les certificats recherchés**, pas la première colonne ni l'espace des colonnes de X₀ fourni. Un rejet de la diagonale identité ne rejette pas en général la satisfaisabilité de l'instance de groupe sans cette restriction. Les résultats d'ici ne doivent donc pas être présentés comme une nouvelle réduction SAT à la seule appartenance à Im F_H, ni comme une preuve de P≠NP.
+We fix **the diagonal of all the certificates sought**, not the first column or the column space of the supplied X₀. Rejecting the identity diagonal does not in general rule out satisfiability of the unrestricted group instance. The results here should therefore not be presented as a new reduction from SAT to membership in Im F_H alone, or as a proof of P≠NP.
 
-Posons les deux directions fixes
+Fix the two directions
 
     R = E₁₂,    B = E₂₁.
 
-Toutes les cibles utilisées dans la réduction sont I, I+R ou I+B, avec le coefficient 1. Les matrices et le certificat fourni seront même définis sur F₂⊂F₄.
+All targets used in the reduction are I, I+R or I+B, with coefficient 1. The matrices and the supplied certificate will even be defined over F₂⊂F₄.
 
-## 1. Réduction exacte à deux espaces affines binaires
+## 1. Exact reduction to two binary affine spaces
 
-Une correction nilpotente non nulle appartient à une direction unique de P¹(K). Pour un bon certificat, encoder les corrections par le relèvement sur cinq directions de l'incrément 05. À diagonale identité, tous les transports sont l'identité. Dans une ligne de cible I, les encodages ont somme zéro ; dans une ligne de cible I+R (respectivement I+B), ils sont portés sur R (respectivement B) et leur somme vaut le vecteur de cette direction.
+A nonzero nilpotent correction belongs to a unique direction of P¹(K). For a good certificate, encode the corrections using the five-direction lift of increment 05. With the identity diagonal, all transports are the identity. In a row with target I, the encodings sum to zero. In a row with target I+R (respectively I+B), they are supported on R (respectively B) and sum to the vector of that direction.
 
-La projection sur les deux coordonnées R,B préserve exactement ces équations et la contrainte de support ≤1. En particulier, même si les cinq directions sont autorisées dans la définition du bon certificat, les trois autres directions ne sont jamais nécessaires pour les cibles de ce sous-problème. Cette projection ne doit pas être confondue avec une projection arbitraire des matrices nilpotentes dans sl₂ : elle est effectuée sur les encodages à cinq coordonnées, où elle supprime des coordonnées entières.
+Projection onto the two coordinates R,B preserves these equations and the support constraint ≤1 exactly. In particular, even though the definition of a good certificate allows all five directions, the other three are never needed for the targets in this subproblem. This projection should not be confused with an arbitrary projection of the nilpotent matrices in sl₂: it acts on the five-coordinate encodings, where it deletes entire coordinates.
 
-Dans les deux directions, une correction s'écrit C_v=r_v R+b_v B et det C_v=r_v b_v. Les équations sont donc deux systèmes linéaires indépendants
+In the two directions, a correction has the form C_v=r_v R+b_v B and det C_v=r_v b_v. Thus the equations are two independent linear systems
 
     M_R r = u,      M_B b = v,
-    r_i b_i = 0 pour chaque i.                         (1)
+    r_i b_i = 0 for each i.                              (1)
 
-Les matrices M_R et M_B comprennent les sommes d'incidence des triples, et les restrictions de coordonnées nulles aux lignes imposant l'autre direction. Par exemple une ligne de cible I+R impose r_a+r_b+r_c=1 et b_a=b_b=b_c=0 ; le cas bleu est symétrique. Une ligne de cible I impose la somme nulle dans les deux couleurs.
+The matrices M_R and M_B include the incidence sums of the triples and the zero-coordinate restrictions for rows that impose the other direction. For example, a row with target I+R imposes r_a+r_b+r_c=1 and b_a=b_b=b_c=0. The blue case is symmetric. A row with target I imposes zero sum in both colors.
 
-Pour les seconds membres binaires, l'existence d'une solution de (1) sur F₄ équivaut exactement à son existence sur F₂. En effet, choisir l'application F₂-linéaire p:F₄→F₂ définie par p(1)=1, p(ω)=0. Appliquer p à chaque coordonnée des deux vecteurs préserve les équations (tous les coefficients et seconds membres sont binaires) et n'agrandit pas les supports. Elle ne crée donc aucun conflit. Réciproquement, F₂⊂F₄. Il ne faut pas utiliser la trace F₄→F₂, qui envoie 1 sur 0.
+For binary right-hand sides, (1) has a solution over F₄ if and only if it has one over F₂. Indeed, choose the F₂-linear map p:F₄→F₂ defined by p(1)=1, p(ω)=0. Applying p to each coordinate of the two vectors preserves the equations (all coefficients and right-hand sides are binary) and does not enlarge the supports. It therefore introduces no conflict. Conversely, F₂⊂F₄. One must not use the trace F₄→F₂, which sends 1 to 0.
 
-L'argument vaut sur tout corps fini de caractéristique 2 en choisissant une forme F₂-linéaire fixant 1. En particulier, la dureté démontrée ci-dessous n'utilise pas la non-résolubilité d'A₅ : le même problème de certificat à diagonale identité est difficile sur SL₂(F₂)≅S₃. Cela ne contredit pas les algorithmes pour les hôtes aléatoires de S₃ du dépôt.
+The argument works over any finite field of characteristic 2 by choosing an F₂-linear form fixing 1. In particular, the hardness proved below does not depend on the nonsolvability of A₅: the same identity-diagonal certificate problem is hard over SL₂(F₂)≅S₃. This is consistent with the repository's algorithms for random S₃ hosts.
 
-## 2. Un seul axe : la matrice fournie donne directement un témoin
+## 2. A single axis: the supplied matrix directly yields a witness
 
-**Théorème.** À diagonale identité, si toutes les cibles sont I ou I+tN pour une direction nilpotente fixe N≠0, t∈K, toute matrice de rang ≤2 faisable X₀ suffit à reconstruire un vrai témoin dans les listes d'un bon certificat de même diagonale, sans élimination de Gauss.
+**Theorem.** With the identity diagonal, if all targets are I or I+tN for a fixed nilpotent direction N≠0, t∈K, any supplied feasible matrix X₀ of rank ≤2 suffices to reconstruct a genuine witness in the lists of a good certificate with the same diagonal, without Gaussian elimination.
 
-Preuve. Lire les corrections C_v à partir de la première colonne de X₀ : b=X₀e₀+d. Elles sont de trace nulle. Choisir une projection K-linéaire P:sl₂(K)→K N qui fixe K N (une forme linéaire f avec f(N)=1 donne P(C)=f(C)N). Remplacer C_v par P(C_v). Sur les lignes de cible I, la somme nulle est préservée. Sur les autres lignes, les corrections initiales sont déjà dans K N et leur somme est tN ; elles ne changent donc pas. Les corrections projetées sont nilpotentes, et leurs produits deux à deux sont nuls. Les lettres U_v=I+P(C_v) sont dans G et vérifient exactement toutes les équations publiques. Elles donnent un bon certificat par la construction de Newton.
+Proof. Read the corrections C_v from the first column of X₀: b=X₀e₀+d. They have trace zero. Choose a K-linear projection P:sl₂(K)→K N fixing K N (a linear form f with f(N)=1 gives P(C)=f(C)N). Replace C_v by P(C_v). On rows with target I, the zero sum is preserved. On the other rows, the original corrections already lie in K N and sum to tN, so they do not change. The projected corrections are nilpotent, and their pairwise products vanish. The letters U_v=I+P(C_v) belong to G and satisfy all public equations exactly. They give a good certificate by the Newton construction.
 
-Si une cible n'est pas I, au moins une correction est non nulle, donc le nouveau certificat a rang exactement deux. Si toutes les cibles sont I, le témoin constant I convient. La projection peut alors donner un certificat de rang un ; l'existence d'un bon certificat de rang exactement deux à cette même diagonale n'est pas revendiquée dans ce cas. Pour la reconstruction, le rang un est accepté. ∎
+If a target differs from I, at least one correction is nonzero, so the new certificate has rank exactly two. If all targets are I, the constant witness I works. The projection may then yield a rank-one certificate; we do not claim that a good certificate of rank exactly two exists with this same diagonal in that case. Rank one suffices for reconstruction. ∎
 
-Le calcul est linéaire en n+m à partir de la première colonne et du mot public, avec une représentation factorisée ou accès direct aux coefficients ; lire une matrice dense explicite et vérifier son format peut coûter O(n²). En l'absence de X₀, Gauss suffit pour trouver une solution du système à un axe s'il en existe une. Cette amélioration complète l'indication de Nicolas : aucune petite nullité n'est requise.
+Starting from the first column and the public word, the computation takes linear time in n+m with a factored representation or direct access to the entries. Reading an explicit dense matrix and checking its format can cost O(n²). Without X₀, Gaussian elimination suffices to find a solution of the one-axis system if one exists. This improvement complements Nicolas's observation: no small-nullity assumption is needed.
 
-## 3. Deux axes : réduction 3-SAT indépendante
+## 3. Two axes: an independent reduction from 3-SAT
 
-**Théorème.** Le problème suivant est NP-complet : sur un hôte simple, 3-uniforme, 4-régulier, avec toutes les cibles parmi I,I+R,I+B, et une matrice X₀ normalisée faisable de rang exactement deux à diagonale identité fournie, décider s'il existe un bon certificat à cette même diagonale. On peut exiger que le nouveau certificat soit de rang exactement deux. Les entrées de X₀ peuvent être toutes binaires.
+**Theorem.** The following problem is NP-complete: given a simple, 3-uniform, 4-regular host, all targets among I,I+R,I+B, and a supplied normalized feasible matrix X₀ of rank exactly two with the identity diagonal, decide whether a good certificate exists with that same diagonal. The new certificate can be required to have rank exactly two. All entries of X₀ can be binary.
 
-Nous donnons une réduction explicite, sans utiliser le dossier de régularisation non joint par Nicolas. Chaque variable de l'instance est une correction codée rouge, bleu, zéro (et pour la relaxation linéaire seulement, rouge+bleu). Les trois types de triples sont ceux de §1. Toutes les valeurs de la construction sont binaires, ce qui signifie coefficients 0 ou 1 devant R et B, pas que les matrices correctives sont toutes inversibles.
+We give an explicit reduction without using Nicolas's regularization material, which was not supplied. Each variable of the instance is a correction encoded as red, blue, zero (or, for the linear relaxation only, red+blue). The three types of triples are those of §1. All values in the construction are binary, meaning coefficients 0 or 1 on R and B, not that the correction matrices are all invertible.
 
-### 3.1. Gadgets élémentaires
+### 3.1. Elementary gadgets
 
-**Zéro forcé.** Introduire un sommet o et quatre sommets frais r₁,r₂,b₁,b₂. Poser les deux triples
+**Forced zero.** Introduce a vertex o and four fresh vertices r₁,r₂,b₁,b₂. Add the two triples
 
     (o,r₁,r₂) : I+R,
     (o,b₁,b₂) : I+B.
 
-Le premier force o à être rouge ou nul, le second bleu ou nul. Donc o=0 même dans la relaxation. Il existe une extension explicite : r₁=R,r₂=0,b₁=B,b₂=0.
+The first forces o to be red or zero, the second blue or zero. Hence o=0 even in the relaxation. There is an explicit extension: r₁=R,r₂=0,b₁=B,b₂=0.
 
-**Variable booléenne.** Pour chaque x_i, deux sommets p_i,q_i. Avec le zéro forcé o, poser
+**Boolean variable.** For each x_i, take two vertices p_i,q_i. With the forced zero o, add
 
     (p_i,q_i,o) : I+R.
 
-Les deux sommets sont rouges ou nuls et leurs coefficients ont somme 1. Sur F₂ ils encodent exactement les indicateurs de fausseté des deux littéraux : p_i=(1-x_i)R, q_i=x_i R.
+The two vertices are red or zero and their coefficients sum to 1. Over F₂ they encode exactly the indicators that the two literals are false: p_i=(1-x_i)R, q_i=x_i R.
 
-**Clause.** Pour une clause de trois littéraux ℓ₁,ℓ₂,ℓ₃, introduire trois sommets de choix b₁,b₂,b₃ et trois sommets frais h₁,h₂,h₃. Soit r_{ℓ_i} le sommet p_k ou q_k associé au littéral. Ajouter
+**Clause.** For a clause with three literals ℓ₁,ℓ₂,ℓ₃, introduce three choice vertices b₁,b₂,b₃ and three fresh vertices h₁,h₂,h₃. Let r_{ℓ_i} be the vertex p_k or q_k associated with the literal. Add
 
     (b₁,b₂,b₃) : I+B,
-    (r_{ℓ_i},b_i,h_i) : I,  pour i=1,2,3.
+    (r_{ℓ_i},b_i,h_i) : I,  for i=1,2,3.
 
-La première ligne force au moins un choix bleu (parité impaire). Les trois autres imposent h_i=r_{ℓ_i}+b_i. La condition de nilpotence à h_i interdit exactement le conflit r_{ℓ_i}=R et b_i=B. Par conséquent, chaque choix bleu est associé à un littéral vrai. La projection binaire de §1 justifie aussi ce raisonnement si une solution initiale utilise ω et ω² ou les autres directions.
+The first row forces at least one blue choice (odd parity). The other three impose h_i=r_{ℓ_i}+b_i. The nilpotence condition at h_i forbids exactly the conflict r_{ℓ_i}=R and b_i=B. Consequently, every blue choice is associated with a true literal. The binary projection of §1 also justifies this reasoning if an initial solution uses ω and ω² or the other directions.
 
-### 3.2. Correction et certificat fourni
+### 3.2. Correctness and supplied certificate
 
-Si la formule est satisfaisable, choisir les p_i,q_i selon une affectation satisfaisante. Dans chaque clause choisir un seul littéral vrai, mettre son sommet b_i à B et les deux autres à zéro, et prendre h_i=r_{ℓ_i}+b_i. Chaque correction est nilpotente, tous les triples vérifiés. Inversement, toute solution à support ≤1 donne, après les projections de §1, une affectation booléenne satisfaisante : au moins un littéral de chaque clause est choisi et vrai.
+If the formula is satisfiable, choose p_i,q_i according to a satisfying assignment. In each clause choose a single true literal, set its vertex b_i to B and the other two to zero, and take h_i=r_{ℓ_i}+b_i. Every correction is nilpotent, and all triples are satisfied. Conversely, any solution with support ≤1 yields, after the projections of §1, a satisfying Boolean assignment: at least one literal of every clause is chosen and true.
 
-**Sans connaître la satisfaisabilité**, choisir x_i=0 pour tous i, choisir le premier littéral de chaque clause, et calculer h_i par la somme rouge+bleu. Ce calcul satisfait toutes les équations linéaires ; il est permis que certains h_i valent R+B, qui a trace nulle mais n'est pas nilpotent. C'est une relaxation, pas un vrai témoin. Les affectations des gadgets de zéro sont explicites. Définir d=(1,I,...,I), b=(0,C₁,...,C_n) en vectorisant les blocs, et
+**Without knowing whether the formula is satisfiable**, set x_i=0 for all i, choose the first literal of every clause, and compute h_i by the red+blue sum. This satisfies all the linear equations; some h_i may equal R+B, which has trace zero but is not nilpotent. This is a relaxation, not a genuine witness. Assignments for the zero gadgets are explicit. Define d=(1,I,...,I), b=(0,C₁,...,C_n) by vectorizing the blocks, and set
 
     X₀ = ddᵀ + dbᵀ + bdᵀ.
 
-On retrouve X₀=(d+b)(d+b)ᵀ+bbᵀ. Il est symétrique, X₀₀=1, sa diagonale est d_i², et il a rang exactement deux car b≠0 (il existe une ligne de cible I+R ou I+B dans le gadget de zéro) et b₀=0,d₀=1. Les relations linéaires vérifiées impliquent les quinze identités de faisabilité par le théorème 1 de l'incrément 05 (ou par substitution directe A_i=I+C_i, B_i=C_i). Tout ceci se calcule en temps polynomial, y compris l'écriture explicite de la matrice dense. Le certificat peut être fourni sur les instances NON également.
+This gives X₀=(d+b)(d+b)ᵀ+bbᵀ. It is symmetric, X₀₀=1, its diagonal is d_i², and it has rank exactly two because b≠0 (the zero gadget has a row with target I+R or I+B) and b₀=0,d₀=1. The linear relations just verified imply the fifteen feasibility identities by Theorem 1 of increment 05 (or by direct substitution of A_i=I+C_i, B_i=C_i). All of this is computable in polynomial time, including explicitly writing the dense matrix. The certificate can also be supplied on NO instances.
 
-La réduction reste correcte si des littéraux répétés apparaissent dans une clause : les sommets de choix et h sont frais et distincts. On peut de toute façon partir de 3-SAT à trois variables distinctes par clause. Tous les triples ont trois sommets distincts.
+The reduction remains correct if a clause contains repeated literals: the choice and h vertices are fresh and distinct. In any case one can start from 3-SAT with three distinct variables per clause. Every triple has three distinct vertices.
 
-### 3.3. Réduction du degré, préservant les deux types de solutions
+### 3.3. Degree reduction preserving both types of solution
 
-Le gadget initial peut avoir des sommets de degré élevé (notamment o). Pour chaque sommet v, remplacer chacune de ses occurrences par un sommet frais v₁,...,v_d. Imposer les égalités successives v_i=v_{i+1} au moyen de triples (v_i,v_{i+1},o_i) de cible I, avec un o_i forcé à zéro par le gadget du §3.1, et des auxiliaires frais pour chaque i.
+The initial gadget may have high-degree vertices (notably o). For each vertex v, replace its occurrences by fresh vertices v₁,...,v_d. Impose successive equalities v_i=v_{i+1} using triples (v_i,v_{i+1},o_i) with target I, where the gadget of §3.1 forces o_i to zero, with fresh auxiliaries for each i.
 
-Ces égalités sont nécessaires dans la relaxation linéaire autant que pour les solutions nilpotentes. Une solution initiale se prolonge en copiant chaque correction et en prenant les extensions explicites des zéros. Réciproquement, les copies sont égales et redonnent une solution initiale. Chaque copie d'occurrence a degré au plus trois (une occurrence originale, deux égalités) ; chaque nouveau zéro a degré trois ; les quatre auxiliaires de chaque zéro ont degré un. Le nombre de sommets et triples reste linéaire dans la taille du gadget initial. Les supports de triples sont distincts : occurrences et zéros/auxiliaires des chaînes sont frais.
+These equalities are necessary both in the linear relaxation and for nilpotent solutions. An initial solution extends by copying each correction and taking the explicit extensions for the zeros. Conversely, the copies are equal and recover an initial solution. Each occurrence copy has degree at most three (one original occurrence and two equalities); each new zero has degree three; the four auxiliaries of each zero have degree one. The number of vertices and triples remains linear in the size of the initial gadget. The triples have distinct supports because the occurrences, zeros and auxiliaries in the chains are fresh.
 
-### 3.4. Régularisation à degré quatre
+### 3.4. Regularization to degree four
 
-Soit J le nouvel hôte de degré au plus trois, sur N sommets. Faire quatre copies disjointes J^(1),...,J^(4). Pour chaque sommet v de J de degré d_v, et pour chacune de ses 4-d_v places manquantes, introduire une paire fraîche p,q et les quatre triples
+Let J be the new host of maximum degree three, on N vertices. Make four disjoint copies J^(1),...,J^(4). For each vertex v of J of degree d_v, and for each of its 4-d_v missing slots, introduce a fresh pair p,q and the four triples
 
     (v^(k),p,q) : I,  k=1,2,3,4.
 
-Chaque copie de v atteint le degré quatre et chaque sommet p,q a degré quatre. Les supports sont distincts ; les paires fraîches ne sont partagées qu'entre ces quatre triples. Chaque triple a trois variables distinctes. Si J admet une solution (nilpotente ou relaxée), donner la même correction aux quatre copies et choisir p=C_v, q=0. Les quatre nouvelles lignes ont somme nulle et, dans le cas nilpotent, toutes les corrections restent nilpotentes. Inversement, restreindre à une copie de J donne une solution du problème correspondant avant la régularisation. Les quatre copies de v sont d'ailleurs contraintes égales, puisque v^(k)+p+q=0. Les cibles nouvelles sont toutes I. Le certificat fourni se prolonge explicitement par la même procédure ; son rang deux est conservé.
+Each copy of v reaches degree four and each vertex p,q has degree four. The supports are distinct; a fresh pair is shared only by its four triples. Each triple has three distinct variables. If J has a solution (nilpotent or relaxed), give the four copies the same correction and choose p=C_v, q=0. The four new rows sum to zero and, in the nilpotent case, all corrections remain nilpotent. Conversely, restriction to one copy of J gives a solution of the corresponding problem before regularization. In fact the four copies of v are forced to be equal, since v^(k)+p+q=0. The new targets are all I. The supplied certificate extends explicitly by the same procedure and retains rank two.
 
-Le nombre de sommets et de triples est linéaire dans celui de J. Ceci achève la réduction générale, avec simplicité et 4-régularité. Le problème est dans NP : la correction nilpotente globale est un témoin de taille O(n), et les identités de faisabilité ainsi que le rang de X₀ fourni sont vérifiables en temps polynomial. Puisqu'une cible non triviale est toujours présente, une solution nilpotente produit nécessairement un certificat de rang exactement deux. ∎
+The number of vertices and triples is linear in that of J. This completes the general reduction, with simplicity and 4-regularity. The problem is in NP: the global nilpotent correction is a witness of size O(n), and the feasibility identities and rank of the supplied X₀ can be checked in polynomial time. Since a nontrivial target is always present, a nilpotent solution necessarily produces a certificate of rank exactly two. ∎
 
-**Précision.** Le problème NP-complet ici est l'existence d'un bon certificat *à la diagonale imposée*. Nous ne démontrons pas que, sur une instance issue d'une formule insatisfaisable, il n'existe aucun témoin de groupe hors des listes de cette diagonale. La réduction n'est pas utilisée pour affirmer une nouvelle dureté de Im F_H sans la condition de diagonale.
+**Clarification.** The NP-complete problem here is the existence of a good certificate *with the prescribed diagonal*. We do not show that an instance obtained from an unsatisfiable formula has no group witness outside the lists of this diagonal. The reduction is not used to claim a new hardness result for Im F_H without the diagonal condition.
 
-## 4. Algorithme à deux axes : seule la petite nullité d'une couleur est nécessaire
+## 4. Two-axis algorithm: small nullity in one color suffices
 
-À diagonale identité, résoudre séparément les deux systèmes de (1). S'ils sont inconsistants, rejeter. Sinon soient A_R,A_B leurs espaces affines, de dimensions k_R,k_B sur le corps de calcul. Énumérer tous les éléments de l'espace de plus petite dimension. Pour chaque r∈A_R (si k_R≤k_B), imposer b_i=0 pour i∈supp(r), puis résoudre par Gauss le système bleu augmenté. En cas de succès, r,b ont supports disjoints et donnent un vrai témoin. Si aucun r ne convient, rejeter. L'algorithme est exact : toute solution globale contient nécessairement un des r énumérés. Symétriquement si k_B<k_R.
+With the identity diagonal, solve the two systems in (1) separately. If they are inconsistent, reject. Otherwise let A_R,A_B be their affine spaces, with dimensions k_R,k_B over the field of computation. Enumerate all elements of the lower-dimensional space. For each r∈A_R (if k_R≤k_B), impose b_i=0 for i∈supp(r), then solve the augmented blue system by Gaussian elimination. If this succeeds, r,b have disjoint supports and yield a genuine witness. If no r works, reject. The algorithm is exact: any global solution necessarily contains one of the enumerated r. Proceed symmetrically if k_B<k_R.
 
-Coût : O(q^{min(k_R,k_B)} poly(n+m)), q=|K|. Pour les cibles binaires, §1 permet de travailler sur F₂, donc O(2^{min(k_R,k_B)} poly(n+m)), avec les dimensions calculées sur F₂. Une nullité logarithmique d'une seule couleur suffit, même si l'autre a une nullité linéaire. Plus généralement, on peut fixer les valeurs d'une couleur candidate et tester sa compatibilité par une seule élimination, sans énumérer les solutions de la seconde couleur. Ce résultat ne traite pas la recherche d'une diagonale générale ni les transports qui mélangent les couleurs.
+Cost: O(q^{min(k_R,k_B)} poly(n+m)), q=|K|. For binary targets, §1 allows computation over F₂, hence O(2^{min(k_R,k_B)} poly(n+m)), with dimensions computed over F₂. Logarithmic nullity in just one color suffices, even if the other's nullity is linear. More generally, one may fix the values of one candidate color and test compatibility by a single elimination, without enumerating the solutions for the second color. This result does not address searching for a general diagonal or transports that mix the colors.
 
-## 5. Pont quantitatif avec l'incrément 06 : pourquoi les hôtes construits échappent au théorème aléatoire
+## 5. Quantitative link with increment 06: why the constructed hosts fall outside the random-host theorem
 
-Dans la régularisation de §3.4, chaque paire p,q a exactement la même colonne dans la matrice d'incidence M de l'hôte final. Par conséquent e_p+e_q∈ker M sur tout corps de caractéristique deux. Les vecteurs ainsi obtenus pour les paires distinctes sont indépendants (supports disjoints).
+In the regularization of §3.4, each pair p,q has exactly the same column in the incidence matrix M of the final host. Hence e_p+e_q∈ker M over every field of characteristic two. The vectors obtained from distinct pairs are independent (disjoint supports).
 
-Soit P le nombre de paires de régularisation. Comme le degré de J est au plus trois, P=Σ_v(4-d_v)≥N. Le nouvel hôte possède n=4N+2P sommets, donc P≥n/6. Ainsi
+Let P be the number of regularization pairs. Since J has maximum degree three, P=Σ_v(4-d_v)≥N. The new host has n=4N+2P vertices, so P≥n/6. Thus
 
     dim ker M ≥ P ≥ n/6.
 
-À diagonale identité, le relèvement homogène sur cinq directions de l'incrément 06 est constitué de cinq copies de M. Sa nullité est au moins 5P≥5n/6. De plus, les sommets p,q ne rencontrent que des lignes de cible I, donc les restrictions des lignes involutives ne détruisent aucun de ces vecteurs. Pour chacun des systèmes rouge et bleu, la nullité est elle-même au moins P. Ce sont des degrés de liberté artificiels, dus aux paires partagées ; leur présence n'est pas en elle-même une preuve de dureté de calcul. En particulier les supprimer par une autre régularisation pourrait modifier les paramètres algorithmiques.
+With the identity diagonal, the homogeneous five-direction lift of increment 06 consists of five copies of M. Its nullity is at least 5P≥5n/6. Moreover, vertices p,q meet only rows with target I, so the restrictions of the involutory rows do not eliminate any of these vectors. For each of the red and blue systems, the nullity itself is at least P. These are artificial degrees of freedom caused by the shared pairs; their presence alone does not prove computational hardness. In particular, removing them by a different regularization could change the algorithmic parameters.
 
-Les paires {p,q} sont aussi de petits stopping sets : chaque ligne qui en rencontre un rencontre l'autre. Elles violent donc l'hypothèse de distance de l'incrément 06. La preuve de nullité uniformément bornée sur les bons hôtes aléatoires et la NP-complétude sur les hôtes construits ne se contredisent aucunement. Cette explication est déterministe et ne dépend pas d'une hypothèse P≠NP.
+The pairs {p,q} are also small stopping sets: every row that meets one vertex meets the other. They therefore violate the distance hypothesis of increment 06. The uniformly bounded nullity proof for good random hosts and NP-completeness on constructed hosts are entirely consistent. This explanation is deterministic and does not assume P≠NP.
 
-## 6. Contrôles effectués
+## 6. Checks performed
 
-Le script autonome `Kernel-R-increment-07-deux-directions-check.py` a été exécuté. Il contient les gadgets de §3, l'égalité d'occurrences et la régularisation, ainsi qu'un solveur binaire exact par énumération de l'espace affine de plus petite dimension et élimination de Gauss dans l'autre.
+The standalone script `Kernel-R-increment-07-deux-directions-check.py` was run. It contains the gadgets of §3, occurrence equality and regularization, and an exact binary solver that enumerates the lower-dimensional affine space and uses Gaussian elimination in the other.
 
-Il teste les 256 sous-ensembles des huit clauses de signe sur trois variables distinctes (255 satisfaisables et un insatisfaisable). Il compare le solveur sur le gadget initial à la recherche exhaustive des huit affectations de la formule. Pour **chaque** formule, il construit ensuite l'hôte régularisé, vérifie simplicité/degré et toutes les quinze identités locales du certificat fourni, y compris sur l'instance NON. Pour les 255 cas OUI, il construit séparément le témoin nilpotent, le prolonge sur le même hôte régularisé, et vérifie tous ses produits publics et identités. La correction de la réduction des cas NON après régularisation repose sur la preuve de restriction de §3, non sur une recherche exhaustive dans les grands hôtes.
+It tests the 256 subsets of the eight signed clauses on three distinct variables (255 satisfiable and one unsatisfiable). It compares the solver on the initial gadget against exhaustive search over the formula's eight assignments. For **each** formula, it then constructs the regularized host and checks simplicity, degrees and all fifteen local identities of the supplied certificate, including on the NO instance. For the 255 YES cases, it separately constructs the nilpotent witness, extends it to the same regularized host, and checks all its public products and identities. Correctness of the reduction for NO cases after regularization rests on the restriction proof of §3, not on exhaustive search in the large hosts.
 
-Sortie réellement obtenue :
+Actual output:
 
     256 formulas: 255 SAT, 1 UNSAT; disjoint binary solver agrees on all.
     All 256 supplied relaxations checked after regularization; 616448 total triples.
@@ -143,13 +143,13 @@ Sortie réellement obtenue :
     All SAT witnesses checked after regularization, including 15 local identities.
     Every regularized host simple, 4-regular; padding-pair count >= n/6.
 
-Les matrices de rang deux sont vérifiées par leur factorisation et les identités locales, et non matérialisées en matrices denses pour chaque essai. Leur rang découle de b₀=0,d₀=1,b≠0. Les produits matriciels binaires sont calculés exactement ; ils coïncident avec ceux de F₄ sur le sous-corps F₂. Il s'agit de contrôles finis, distincts de la preuve générale. Pas de revendication d'originalité bibliographique ni de vérification Lean.
+The rank-two matrices are checked through their factorization and the local identities, without materializing dense matrices for each test. Their rank follows from b₀=0,d₀=1,b≠0. The binary matrix products are computed exactly; they agree with those over F₄ on the subfield F₂. These are finite checks, separate from the general proof. No claim of originality in the literature or of Lean verification.
 
-## 7. Conclusion et statut P contre NP
+## 7. Conclusion and status of P versus NP
 
-- L'indication de Nicolas est confirmée par une réduction indépendante complète au niveau des gadgets et de leur régularisation, sous les équivalences déterministes du cadre de l'incrément 05 (réexpliquées au §0).
-- Avec un seul axe, la projection d'une matrice fournie donne directement un vrai vécu ; deux axes suffisent à la NP-complétude du choix de corrections nilpotentes à diagonale identité, même avec toutes les données dans F₂. Cette dureté n'est donc pas propre à A₅.
-- Le bit ou le vécu demandé est calculable dès qu'une solution à supports disjoints est trouvée. Nous ne savons pas produire cette solution en temps polynomial général. La petite nullité d'une couleur suffit, et le théorème aléatoire de l'incrément 06 demeure applicable à son propre domaine. Rien ne permet d'étendre ce domaine aux hôtes de la réduction ici.
-- Un algorithme polynomial résolvant le problème à deux directions de §3 sur toutes ses entrées donnerait P=NP. Une preuve qu'aucun algorithme polynomial ne le résout donnerait P≠NP. Nous ne possédons ni cet algorithme ni une telle borne. En particulier, un contre-exemple à l'arrondi d'une matrice donnée ne démontre pas une borne pour tous les algorithmes, et l'existence d'une bonne matrice ne donne pas sa construction.
+- Nicolas's observation is confirmed by an independent reduction covering the gadgets and their regularization, under the deterministic equivalences of the framework in increment 05 (explained again in §0).
+- With one axis, projecting a supplied matrix directly yields a genuine witness. Two axes suffice for NP-completeness of choosing nilpotent corrections with the identity diagonal, even with all data in F₂. This hardness is therefore not specific to A₅.
+- The requested bit or witness is computable once a disjoint-support solution is found. We do not know how to produce such a solution in polynomial time in general. Small nullity in one color suffices, and the random-host theorem of increment 06 remains applicable within its own domain. Nothing justifies extending that domain to the hosts in this reduction.
+- A polynomial-time algorithm solving the two-direction problem of §3 on all its inputs would give P=NP. A proof that no polynomial-time algorithm solves it would give P≠NP. We have neither such an algorithm nor such a lower bound. In particular, a counterexample to rounding a given matrix does not prove a lower bound for all algorithms, and the existence of a good matrix does not give a construction.
 
-**Références internes :** `Kernel-R-increment-05-diagonale-newton-et-cinq-directions.md`, §§1–5 ; `Kernel-R-increment-06-nullite-uniforme.md`, §§1–3 ; indication rouge/bleu fournie par Nicolas le 11 décembre 2026. Pas de nouvelle recherche bibliographique.
+**Internal references:** `Kernel-R-increment-05-diagonale-newton-et-cinq-directions.md`, §§1–5; `Kernel-R-increment-06-nullite-uniforme.md`, §§1–3; red/blue observation supplied by Nicolas on 11 December 2026. No new literature search.

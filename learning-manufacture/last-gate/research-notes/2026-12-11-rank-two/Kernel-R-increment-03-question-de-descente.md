@@ -1,54 +1,55 @@
-# Kernel-R — incrément 03 : la question de descente constructive
+# Kernel-R — increment 03: the constructive descent question
 
-11 décembre 2026 — clarification de la cible, et pont déterministe avec l'incrément 02. Aucun résultat de séparation ni d'égalité de P et NP n'est revendiqué.
+11 December 2026 — clarification of the target and a deterministic connection to increment 02. No separation or equality result for P and NP is claimed.
 
-## 1. Entrée et promesse
+## 1. Input and promise
 
-K = F₄, L = F₁₆, G = SL₂(K). Une instance est (H,Y,X₀), où H est un hôte simple à triples ordonnés de variables distinctes, Y un mot de G^m, et X₀ une matrice symétrique normalisée (X₀₀ = 1) de rang exactement deux qui satisfait les quinze identités quadratiques locales de l'incrément 02. Ces propriétés de X₀ se vérifient en temps polynomial. Elles ne constituent pas une preuve de l'existence d'un témoin de base.
+K = F₄, L = F₁₆, G = SL₂(K). An instance is (H,Y,X₀), where H is a simple host with ordered triples of distinct variables, Y is a word in G^m, and X₀ is a normalized symmetric matrix (X₀₀ = 1) of rank exactly two that satisfies the fifteen local quadratic identities of increment 02. These properties of X₀ can be checked in polynomial time. They do not prove the existence of a witness over the base field.
 
-On note L⁺(H,Y) l'espace affine des matrices satisfaisant ces identités, et F_H(z)_j = z_a z_b z_c. Les témoins de base sont les z ∈ G^n tels que F_H(z)=Y. La question est uniforme : H fait partie de l'entrée ; un même algorithme doit fonctionner sur toute la famille annoncée, avec un exposant de temps fixé indépendamment de l'instance.
+Write L⁺(H,Y) for the affine space of matrices satisfying these identities, and F_H(z)_j = z_a z_b z_c. The base-field witnesses are the z ∈ G^n such that F_H(z)=Y. The question is uniform: H is part of the input, and a single algorithm must work on the entire stated family, with a running-time exponent independent of the instance.
 
-La réduction SAT vers cette famille, avec X₀ de rang deux fourni même dans le cas NO, est celle annoncée par Nicolas dans son message de 14:04. Elle reste à arbitrer intégralement (y compris les gadgets et la régularisation). Les implications vers P=NP ci-dessous sont conditionnelles à cette réduction.
+The reduction from SAT to this family, with a rank-two X₀ supplied even in the NO case, is the one Nicolas announced in his 14:04 message. The entire reduction (including the gadgets and regularization) still awaits review. The implications for P=NP below are conditional on this reduction.
 
-## 2. Porte constructive
+## 2. Constructive question
 
-Pour X de rang deux normalisé, l'incrément 02 donne la décomposition X=aaᵀ+bbᵀ et les listes D_v(X) = {A_v + λ B_v : λ ∈ K} ∩ G, A_v et B_v désignant les blocs matriciels de a et b.
+For normalized X of rank two, increment 02 gives the decomposition X=aaᵀ+bbᵀ and the lists D_v(X) = {A_v + λ B_v : λ ∈ K} ∩ G, where A_v and B_v are the matrix blocks of a and b.
 
-Notons X *utile* si X ∈ L⁺(H,Y), X₀₀=1, son rang est un ou deux, et il permet de récupérer un témoin :
-- rang un : sa première colonne fournit le témoin ;
-- rang deux : le produit des listes contient au moins un témoin de F_H(z)=Y.
+Call X *useful* if X ∈ L⁺(H,Y), X₀₀=1, its rank is one or two, and it allows a witness to be recovered:
 
-Sous le théorème local d'affinité de l'incrément 02 (preuve sur papier et vérification finie), l'utilité se décide en temps polynomial, par construction des relations et élimination de Gauss. Un témoin est produit en cas de réussite. L'échec pour une matrice donnée ne signifie pas que Y est impossible.
+- rank one: its first column gives the witness;
+- rank two: the product of the lists contains at least one witness to F_H(z)=Y.
 
-**Question D.** Existe-t-il un algorithme déterministe uniforme, de temps polynomial sur toutes les entrées promises (H,Y,X₀), qui renvoie une matrice utile dès qu'un témoin de base existe ? Il peut échouer ou renvoyer une matrice non utile sur les instances NO. On vérifie systématiquement sa sortie.
+Under the local affineness theorem of increment 02 (paper proof and finite check), usefulness can be decided in polynomial time by constructing the relations and applying Gaussian elimination. This produces a witness on success. Failure for a given matrix does not imply that Y is infeasible.
 
-Si D est résolue positivement, tester la sortie par l'algorithme précédent décide exactement l'appartenance de Y à Im F_H. Si la réduction de la section 1 est valide, cela donne P=NP. Inversement, P=NP permet de décider et de reconstruire un témoin par autoréduction, puis de renvoyer sa matrice de rang un. Donc D est équivalente à P=NP sur cette famille, sous ces hypothèses. Cette équivalence n'est pas une avancée de complexité par elle-même.
+**Question D.** Is there a uniform deterministic algorithm, running in polynomial time on every promised input (H,Y,X₀), that returns a useful matrix whenever a base-field witness exists? It may fail or return a matrix that is not useful on NO instances. Its output is always checked.
 
-## 3. Fait élémentaire : le rang deux utile existe dans chaque instance YES
+If D has a positive answer, checking the output with the preceding algorithm decides exactly whether Y belongs to Im F_H. If the reduction in section 1 is valid, this gives P=NP. Conversely, P=NP allows one to decide feasibility, reconstruct a witness by self-reduction, and return its rank-one matrix. Thus, under these hypotheses, D on this family is equivalent to P=NP. This equivalence is not in itself an advance in complexity theory.
 
-Même si l'on impose un rang exactement deux à la sortie, l'existence ne constitue pas un obstacle supplémentaire.
+## 3. Elementary fact: every YES instance has a useful rank-two matrix
 
-Soit z un témoin, a=(1,vec(z)). Choisir un vecteur b non nul, b₀=0, porté par une seule entrée matricielle d'une seule variable. Poser X=aaᵀ+bbᵀ. Les vecteurs a,b sont indépendants, et X a rang deux. Sa normalisation est conservée. Le bloc non nul de b est de rang un, donc son déterminant est nul. Dans chaque relation quadratique locale, les contributions quadratiques de b sont nulles : les termes bilinéaires entre deux blocs distincts sont nuls, et les termes de déterminant sont nuls. Les termes linéaires sont ceux de a. Ainsi X ∈ L⁺(H,Y). Toutes ses listes contiennent le témoin z, avec λ=0 partout.
+Even if the output must have rank exactly two, existence presents no additional obstacle.
 
-Réciproquement, une matrice utile contient par définition un témoin. Donc « existe-t-il une matrice utile ? » est exactement la question de faisabilité initiale, même en rang exactement deux. Il faut exploiter X₀ fourni, et non invoquer seulement l'existence de X.
+Let z be a witness and a=(1,vec(z)). Choose a nonzero vector b with b₀=0 supported on a single matrix entry of a single variable. Set X=aaᵀ+bbᵀ. The vectors a,b are independent, and X has rank two. It remains normalized. The nonzero block of b has rank one, so its determinant vanishes. In each local quadratic relation the quadratic contributions from b vanish: the bilinear terms between distinct blocks are zero, as are the determinant terms. The linear terms are those of a. Thus X ∈ L⁺(H,Y). All its lists contain the witness z, with λ=0 everywhere.
 
-Cette construction ne prétend pas produire X à partir de X₀ sans connaître z.
+Conversely, a useful matrix contains a witness by definition. Thus “does a useful matrix exist?” is exactly the original feasibility question, even at rank exactly two. One must exploit the supplied X₀, rather than merely invoke the existence of X.
 
-## 4. Le bit et le vécu : une cible plus économique en sortie
+This construction does not claim to produce X from X₀ without knowing z.
 
-Sur les hôtes construits de HOST-MAP §1.12, la complétion d'un port peut indiquer la valeur forcée d'un bit. L'autoréduction `SelfReduction.lean` permet de choisir successivement les bits d'un témoin SAT : lorsque seule une branche possède une extension, il faut choisir cette branche ; lorsque les deux en possèdent, n'importe laquelle convient ; lorsque aucune n'en possède, la vérification finale rejette. Un oracle exact sur les complétions uniques suffit donc (avec le bon encodage du bit, une construction uniforme et une borne polynomiale commune).
+## 4. The bit and the witness: a smaller output target
 
-Cela donne une variante de D : produire le bit forcé en temps polynomial à partir des instances de port, sans nécessairement produire une matrice utile pour toutes les instances satisfaisables. Il faut toutefois pouvoir obtenir les données auxiliaires promises sur ces instances de l'autoréduction. Le fait, annoncé par Nicolas, que les 60 valeurs candidates possèdent des matrices de rang deux montre que la seule faisabilité de rang deux ne fournit pas cet oracle.
+On the constructed hosts of HOST-MAP §1.12, a port completion can indicate the forced value of a bit. The self-reduction `SelfReduction.lean` allows the bits of a SAT witness to be chosen successively: when only one branch has an extension, that branch must be chosen; when both do, either suffices; when neither does, final verification rejects. An oracle that is exact on unique completions therefore suffices (with the correct bit encoding, a uniform construction, and a common polynomial bound).
 
-Il ne faut pas confondre complétion unique d'une lettre et unicité de l'ensemble du témoin.
+This gives a variant of D: produce the forced bit in polynomial time from the port instances, without necessarily producing a useful matrix for all satisfiable instances. The promised auxiliary data must nevertheless be obtainable for these instances of the self-reduction. The fact announced by Nicolas that all 60 candidate values have rank-two matrices shows that rank-two feasibility alone does not provide this oracle.
 
-## 5. Deux régimes distincts
+Unique completion of a letter must be distinguished from uniqueness of the entire witness.
 
-- Sur les hôtes construits NP-complets : D, ou un oracle uniforme de bit forcé avec les données auxiliaires requises, pourrait donner P=NP. Une réponse négative générale à D, sous les équivalences et la réduction annoncées, donnerait P≠NP.
-- Sur les hôtes aléatoires plantés : produire un témoin approché dans la fenêtre de rigidité robuste déclenche la réparation ; mais une réussite polynomialement calculable sur cette seule distribution ne donne pas P=NP. Une preuve excluant tout inverseur polynomial sur cette distribution suffirait à P≠NP, avec les quantificateurs appropriés.
+## 5. Two distinct regimes
 
-## 6. Bilan et statut
+- On the constructed NP-complete hosts: D, or a uniform forced-bit oracle with the requisite auxiliary data, could give P=NP. A negative answer to D in general, under the stated equivalences and reduction, would give P≠NP.
+- On planted random hosts: producing an approximate witness within the robust rigidity window triggers repair, but success by a polynomial-time algorithm on this distribution alone does not give P=NP. A proof excluding every polynomial-time inverter on this distribution would suffice for P≠NP, with the appropriate quantifiers.
 
-Les incréments 01 et 02 apportent des tests extensionnels, des conditions de descente et un arrondi affine. La question D isole la sélection d'une matrice utile à partir d'une matrice déjà faisable, ou, sur les ports, la sélection de la valeur forcée. La connexité ou l'existence d'une suite de transformations ne suffit pas : il faut une procédure uniforme de temps polynomial, ou une obstruction démontrée pour toute telle procédure.
+## 6. Summary and status
 
-La construction de la section 3 est une preuve élémentaire sur papier, sous l'hypothèse de triples à variables distinctes. Pas de nouveau calcul fini, de compilation Lean ni de modification de GitHub. Les résultats des incréments précédents ne sont pas déclarés nouvellement arbitrés. La réduction de rang deux fournie par Nicolas n'a pas été vérifiée intégralement dans cette passe.
+Increments 01 and 02 provide tests for points over the extension field, descent conditions, and affine rounding. Question D isolates the task of selecting a useful matrix given an already feasible matrix or, for ports, selecting the forced value. Connectivity or the existence of a sequence of transformations does not suffice: one needs a uniform polynomial-time procedure or a proved obstruction to every such procedure.
+
+The construction in section 3 is an elementary paper proof under the assumption that triples have distinct variables. No new finite computation, Lean compilation, or GitHub modification. The results of the previous increments are not claimed to have undergone fresh review. The rank-two reduction supplied by Nicolas was not checked in full in this pass.

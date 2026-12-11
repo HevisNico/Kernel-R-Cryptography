@@ -1,78 +1,78 @@
-# Kernel-R — arbitrage de l'incrément 10 : isolement, holonomie et domaine de réparation
+# Kernel-R — review of increment 10: isolation, holonomy, and the domain of repair
 
-11 décembre 2026. Suite à l'arbitrage transmis par Nicolas. Ce texte préserve la distinction entre faits démontrés, contrôles et conjectures. Il complète les [incréments 09](Kernel-R-increment-09-commutateur-conflit-unique.md) et [10](Kernel-R-increment-10-reparation-sylow.md). Aucun résultat de résolution de P contre NP.
+11 December 2026. Follow-up to the review forwarded by Nicolas. This text maintains the distinction between proved facts, checks, and conjectures. It supplements increments [09](Kernel-R-increment-09-commutateur-conflit-unique.md) and [10](Kernel-R-increment-10-reparation-sylow.md). No resolution of P versus NP.
 
-## 1. Isolement à rayon trois — démonstration corrigée
+## 1. Isolation at radius three — corrected proof
 
-Source : [HOST-MAP, §§1.13, 3.7–3.8, PR #56 fusionnée](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/62b52ae225b561595b601615ef25e30f9273440e/learning-manufacture/last-gate/HOST-MAP.md). Fixer un hôte simple 3-uniforme 4-régulier tel que
+Source: [HOST-MAP, §§1.13, 3.7–3.8, merged PR #56](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/62b52ae225b561595b601615ef25e30f9273440e/learning-manufacture/last-gate/HOST-MAP.md). Fix a simple 3-uniform, 4-regular host such that
 
-    |N(D)| >= (11/4)|D| pour |D| <= κn.
+    |N(D)| >= (11/4)|D| for |D| <= κn.
 
-Par double comptage, |∂₁D| >= 2|N(D)| - 4|D| >= (3/2)|D|. Toute ligne qui rencontre exactement une variable modifiée change nécessairement de produit, car la loi du groupe est latine.
+By double counting, |∂₁D| >= 2|N(D)| - 4|D| >= (3/2)|D|. The product necessarily changes on every row that meets exactly one modified variable, since the group operation is Latin.
 
-**Lemme déterministe.** Supposons κn >= 2. Pour tous W,Z, si 0 < d_H(F_H(W),F_H(Z)) <= 3, alors d_H(W,Z) > κn.
+**Deterministic lemma.** Suppose κn >= 2. For all W,Z, if 0 < d_H(F_H(W),F_H(Z)) <= 3, then d_H(W,Z) > κn.
 
-Preuve. Si d=|D|=1, quatre lignes changent exactement. Si d=2, |N(D)| est entier et au moins 6 ; donc |∂₁D| >= 2·6 - 8 = 4. Si 3 <= d <= κn, alors |∂₁D| >= 3d/2 >= 9/2 > 3. Les trois cas excluent la petite distance. ∎
+Proof. If d=|D|=1, exactly four rows change. If d=2, |N(D)| is an integer at least 6, so |∂₁D| >= 2·6 - 8 = 4. If 3 <= d <= κn, then |∂₁D| >= 3d/2 >= 9/2 > 3. The three cases rule out small distance. ∎
 
-Correction de la formulation initiale : deux lettres peuvent partager deux lignes même sur un hôte simple satisfaisant l'expansion, et il n'est pas nécessaire de prétendre que six lignes changent. Quatre suffisent. En particulier, une réparation d'une seule ligne est globale pour tout ancien vécu W, indépendamment de la loi plantée.
+Correction to the initial formulation: two letters can share two rows even on a simple host satisfying expansion, and there is no need to claim that six rows change. Four suffice. In particular, repairing a single row requires a global change for every original witness W, independently of the planted distribution.
 
-**Corollaire planté.** Supposons en outre les hypothèses du théorème de rigidité robuste de §3.8, et αm >= 3. Sur un bon hôte, pour W dans l'ensemble G_H de masse au moins 1-exp(-γn/2), tout Z tel que t=d_H(F_H(W),F_H(Z)) <= 3 vérifie
+**Planted corollary.** Assume in addition the hypotheses of the robust rigidity theorem of §3.8, and αm >= 3. On a good host, for W in the set G_H of mass at least 1-exp(-γn/2), every Z such that t=d_H(F_H(W),F_H(Z)) <= 3 satisfies
 
     d_H(W,Z) <= 2t/3 <= 2.
 
-C'est la version **non poncturée** de la rigidité, plus forte ici que d<=2t. Par le lemme déterministe, t ne peut pas valoir 1, 2 ou 3. Pour t=0, la rigidité impose Z=W. Ainsi, sur G_H,
+This is the **unpunctured** version of rigidity, stronger here than d<=2t. By the deterministic lemma, t cannot be 1, 2, or 3. For t=0, rigidity forces Z=W. Thus, on G_H,
 
     B_H(F_H(W),3) ∩ Im F_H = {F_H(W)}.
 
-Cette conséquence est sur papier, donnée la rigidité arbitrée de #56. Elle n'est pas une nouvelle preuve du comptage sur les hôtes aléatoires. Le résultat est asymptotique : κ <= κ₀ ≈ 5·10⁻¹⁰ dans l'expansion utilisée, α=κ³/100, γ=κ²/100 ; conserver explicitement αm>=3. En particulier, ne pas annoncer une garantie pratique aux petites tailles.
+This is a deduction on paper from the reviewed rigidity result in #56. It is not a new proof of the counting argument for random hosts. The result is asymptotic: κ <= κ₀ ≈ 5·10⁻¹⁰ in the expansion used, α=κ³/100, γ=κ²/100; retain the explicit requirement αm>=3. In particular, it does not warrant a practical guarantee at small sizes.
 
-**Conséquence de portée.** Pour un W planté typique, toutes les véritables modifications d'une, deux ou trois lignes sont NON. L'algorithme de l'incrément 10 n'est donc pas un mécanisme d'inversion plantée par voisins valides. Son domaine non trivial est celui des anciens vécus atypiques sur bons hôtes, et des hôtes construits ; la rigidité en moyenne ne tranche pas ces entrées adversariales. Par exemple, le mot tout-identité possède les 21 témoins constants d'ordre divisant trois (il peut aussi en posséder d'autres).
+**Scope.** For a typical planted W, every genuine modification of one, two, or three rows is a NO instance. The algorithm of increment 10 therefore does not achieve planted inversion by means of valid neighbors. Its nontrivial domain consists of atypical original witnesses on good hosts, and of constructed hosts; average-case rigidity does not settle these adversarial inputs. For example, the all-identity word has the 21 constant witnesses of order dividing three (and may have others).
 
-## 2. Arbitrage des relèvements de Sylow
+## 2. Review of the Sylow lifts
 
-Les faits locaux signalés par Nicolas sont corrects :
+The local facts noted by Nicolas are correct:
 
-- L'équation relative exacte est F_H(hW)_j F_H(W)_j⁻¹ = h_a Ad(W_a)(h_b) Ad(W_aW_b)(h_c).
-- Les centralisateurs des éléments non triviaux d'A5 sont V4, C3 et C5, et sont précisément leurs Sylow uniques. Leurs nombres sont 5, 10 et 6, donnant les dimensions 10 sur F2, 10 sur F3 et 6 sur F5.
-- Le module d'ordre deux s'identifie au module des cinq directions nilpotentes de l'incrément 05 : chaque Sylow 2 est le groupe additif d'une droite de matrices nilpotentes sur F4. La conjugaison SL2(F4) permute ces droites par isomorphismes F4-linéaires. Il s'agit de F4^5 vu comme espace F2^10, pas d'une identification de corps.
-- Pour trois facteurs transportés, les trois sommes sont nulles si et seulement si leur produit vaut e et qu'ils commutent deux à deux. La condition d'au plus un summand de Sylow actif par sommet reste indispensable.
+- The exact relative equation is F_H(hW)_j F_H(W)_j⁻¹ = h_a Ad(W_a)(h_b) Ad(W_aW_b)(h_c).
+- The centralizers of nonidentity elements of A5 are V4, C3, and C5, precisely the unique corresponding Sylow subgroups containing those elements. Their counts are 5, 10, and 6, giving dimensions 10 over F2, 10 over F3, and 6 over F5.
+- The order-two module identifies with the module of the five nilpotent directions of increment 05: each Sylow 2-subgroup is the additive group of a line of nilpotent matrices over F4. Conjugation by SL2(F4) permutes these lines by F4-linear isomorphisms. This is F4^5 viewed as the space F2^10, not an identification of fields.
+- For three transported factors, all three sums vanish if and only if their product is e and they commute pairwise. The condition of at most one active Sylow summand per vertex remains essential.
 
-Le filtrage par support est une contrainte à 21 étiquettes, pas une simple élimination linéaire. Les deux couleurs des incréments 07–09 en sont une obstruction dans les familles construites à grande nullité. La NP-complétude du sous-problème à support imposé ne doit pas être présentée comme celle de tout solveur de réparation sans vérifier une réduction distincte. La nouvelle réduction à un seul port sur des hôtes simples 4-réguliers, proposée par Nicolas via le commutateur, reste à arbitrer séparément (détails complets non fournis).
+Filtering by support is a constraint on 21 labels, not just linear elimination. The two colors of increments 07–09 give an obstruction to such elimination on the constructed families of high nullity. NP-completeness of the subproblem with prescribed support must not be stated as NP-completeness for an unrestricted repair solver without checking a separate reduction. The new single-port reduction on simple 4-regular hosts, proposed by Nicolas via the commutator, still requires separate review (full details were not supplied).
 
-**Contrôle du théorème de nullité uniforme.** Pour W=e^n, L₃(W) est dix copies de la matrice d'incidence M sur F3. Tout x_v=c constant, c dans V₃, satisfait L₃(W)x=3c=0. Donc dim ker L₃(e^n)>=10 et nécessairement K₃>=10. Sur les hôtes où ker_F3 M est exactement l'espace des constantes (§1.13), cette nullité est exactement 10. Les vecteurs constants encodant des éléments d'ordre 3 donnent les twists de groupe ; les autres vecteurs constants restent des solutions linéaires mais ne passent pas nécessairement le filtre de support. La borne uniforme de l'incrément 10 n'est pas une borne de nullité zéro.
+**Check on the uniform nullity theorem.** For W=e^n, L₃(W) is ten copies of the incidence matrix M over F3. Every constant x_v=c, with c in V₃, satisfies L₃(W)x=3c=0. Thus dim ker L₃(e^n)>=10 and necessarily K₃>=10. On hosts where ker_F3 M is exactly the space of constants (§1.13), this nullity is exactly 10. The constant vectors encoding elements of order 3 give the group twists; the other constant vectors are still linear solutions but need not pass the support filter. The uniform bound of increment 10 is not a zero-nullity bound.
 
-## 3. Holonomie : condition exacte à support et exceptions fixés
+## 3. Holonomy: exact condition for fixed support and exceptions
 
-Nicolas propose d'étudier si toute réparation non triviale exige b=Θ(n) lignes visibles non commutatives, en dehors des anciens vécus à holonomie dégénérée. Voici la partie déterministe de cette idée.
+Nicolas proposes examining whether every nontrivial repair requires b=Θ(n) noncommuting visible rows, excluding original witnesses with degenerate holonomy. The deterministic part of this idea is as follows.
 
-Fixer W, un support D non vide des corrections, et un ensemble T de lignes visibles autorisées non commutatives. Omettre T et le port modifié j*. Sur les lignes restantes, une ligne qui rencontre D exactement une fois rend le support impossible. Pour chaque ligne qui rencontre D au moins deux fois, les facteurs transportés non triviaux doivent appartenir au même Sylow. Pour le sommet v dans la ligne j, noter p_{j,v} le préfixe de W devant v (e, W_a, W_aW_b selon la position). Si P_v désigne le Sylow de la correction en v, la relation exacte sur les étiquettes est
+Fix W, a nonempty support D for the corrections, and a set T of visible rows allowed to be noncommuting. Omit T and the modified port j*. Among the remaining rows, a row that meets D exactly once makes the support impossible. For each row meeting D at least twice, the nonidentity transported factors must belong to the same Sylow subgroup. For vertex v in row j, let p_{j,v} denote the prefix of W before v (e, W_a, W_aW_b according to position). If P_v denotes the Sylow subgroup of the correction at v, the exact relation on the labels is
 
     Ad(p_{j,v})(P_v) = Ad(p_{j,w})(P_w),
     P_w = Ad(p_{j,w}⁻¹ p_{j,v})(P_v).
 
-Construire un multigraphe sur D en reliant les variables actives de chaque ligne conservée par une étoile (deux arêtes si trois variables sont actives). L'arête v→w porte le transport g=p_{j,w}⁻¹ p_{j,v}, l'arête inverse g⁻¹. Un chemin composé transporte le Sylow par conjugaison du produit ordonné des transports.
+Construct a multigraph on D by joining the active variables of each retained row in a star (two edges if three variables are active). Edge v→w carries the transport g=p_{j,w}⁻¹ p_{j,v}, and the reverse edge carries g⁻¹. A path transports the Sylow subgroup by conjugation by the ordered product of the transports.
 
-Dans chaque composante, choisir une racine v₀ et un arbre couvrant. Les étiquettes de tout le monde sont déterminées par P_{v₀}. Chaque arête hors arbre impose que P_{v₀} soit normalisé par l'holonomie du cycle fondamental correspondant. Par conséquent les étiquettes cohérentes existent si et seulement si, dans chaque composante, il existe un Sylow P parmi les 21 qui est normalisé par toutes les holonomies de base.
+In each component, choose a root v₀ and a spanning tree. The labels of all vertices are determined by P_{v₀}. Each nontree edge requires P_{v₀} to be normalized by the holonomy of the corresponding fundamental cycle. Consequently, consistent labels exist if and only if in each component there is a Sylow subgroup P among the 21 that is normalized by all the fundamental cycle holonomies.
 
-Preuve : nécessité par transport sur les cycles. Pour la suffisance au niveau des étiquettes, transporter P sur les chemins de l'arbre ; la normalisation sur chaque cycle fondamental garantit précisément les arêtes restantes. Cela ne garantit pas encore des corrections non nulles dont les sommes s'annulent, ni le produit sur T et j*. Les coefficients et la vérification des produits restent nécessaires.
+Proof: necessity follows by transport around cycles. For sufficiency at the level of labels, transport P along the tree paths; normalization on each fundamental cycle guarantees precisely the remaining edge conditions. This does not yet guarantee nonzero corrections whose sums vanish, or the prescribed product on T and j*. The coefficients and the product checks are still required.
 
-Le filtre d'étiquettes se calcule en O(n+m) opérations de groupe pour D,T fixés : parcours de l'arbre, test des 21 Sylow pour les holonomies. Il peut aussi retourner la liste des choix de Sylow pour la racine de chaque composante. Ce n'est pas une recherche polynomiale sur D,T inconnus.
+For fixed D,T, the label filter can be computed in O(n+m) group operations: traverse the tree and test the 21 Sylow subgroups against the holonomies. It can also return the list of Sylow choices at the root of each component. This does not give a polynomial search over unknown D,T.
 
-Les normalisateurs ont respectivement les types A4, S3, D5, et les indices 5, 10, 6. **Ne pas multiplier les indices sur les cycles sans preuve de la loi jointe des holonomies.** Les cycles partagent des lettres de W, et le support D et l'ensemble T peuvent dépendre de W et du nouveau vécu. De plus, conditionner un W uniforme sur l'existence d'une réparation à rayon 1–3 sélectionne précisément un événement rare (cf. §1). On ne peut pas invoquer une indépendance de W après ce conditionnement. Pour W=e^n, tous les transports sont l'identité, et ce filtre d'étiquettes ne crée aucune perte par cycle.
+The normalizers have types A4, S3, D5, respectively, and indices 5, 10, 6. **Do not multiply the indices over cycles without a proof of the joint distribution of the holonomies.** The cycles share letters of W, and the support D and set T may depend on W and the new witness. Moreover, conditioning a uniform W on the existence of a repair at radius 1–3 selects precisely a rare event (see §1). Independence of the letters of W cannot be invoked after this conditioning. For W=e^n, all transports are the identity, and this label filter incurs no loss per cycle.
 
-## 4. Un paramètre exact de non-commutation
+## 4. An exact parameter for noncommutation
 
-Pour une réparation Z=hW, encoder x_p=E_p(h). Définir le syndrome groupé S={j : il existe p avec (L_p(W)x_p)_j≠0}. Sur une ligne visible, le produit est e ; le lemme local dit donc j∈S si et seulement si cette ligne est non commutative. Sur le port réellement modifié, j*∈S car une somme nulle dans les trois modules impliquerait le produit e. Ainsi
+For a repair Z=hW, encode x_p=E_p(h). Define the grouped syndrome S={j : there exists p with (L_p(W)x_p)_j≠0}. On a visible row, the product is e; the local lemma therefore says that j∈S if and only if the row is noncommuting. On the genuinely modified port, j*∈S because vanishing sums in all three modules would imply product e. Thus
 
     b = |S|-1.
 
-Le prochain objectif peut s'énoncer en termes de poids des syndromes des réparations exactes, mais il faut toujours imposer les vrais produits sur les lignes de S. Cette identité seule n'est pas un algorithme de recherche de syndrome.
+The next goal can be stated in terms of syndrome weights of exact repairs, but the actual products on the rows of S must still be enforced. This identity alone is not a syndrome search algorithm.
 
-## 5. Questions encore ouvertes et statuts
+## 5. Open questions and status
 
-- **Établi sur papier, sous l'expansion et la rigidité de #56 :** isolement à rayon 3 pour les W typiques ; distance globale de toute réparation d'au plus trois lignes, même pour W adversarial.
-- **Établi localement :** transports, classification des Sylow, relèvements et condition d'holonomie à support/exceptions fixés ; K₃>=10.
-- **À arbitrer :** comptage de nullité uniforme de l'incrément 10, sa réalisation générale, et le gadget de réparation à un seul port annoncé par Nicolas. Les contrôles finis sont archivés dans le script de l'incrément 10, pas reproduits intégralement lors de ce commit.
-- **Ouvert :** formuler une loi de holonomies adaptée aux W réparables atypiques et montrer, ou réfuter, une borne b linéaire sur une classe précisément quantifiée. L'absence typique de réparations ne prouve pas une telle borne conditionnelle. Si b est borné et les nullités sont bornées, l'algorithme de l'incrément 10 est complet pour cette classe ; si b est linéaire, sa borne de coût ne devient pas une borne pour tous les algorithmes.
+- **Established on paper under the expansion and rigidity of #56:** isolation at radius 3 for typical W; global distance for every repair of at most three rows, even for adversarial W.
+- **Established locally:** transports, classification of the Sylow subgroups, lifts, and the holonomy condition for fixed support and exceptions; K₃>=10.
+- **Awaiting review:** the uniform nullity count of increment 10, its general realization, and the single-port repair gadget announced by Nicolas. The finite checks are archived in the script for increment 10 and were not reproduced in full in this commit.
+- **Open:** formulate a holonomy law appropriate for atypical repairable W and prove or refute a linear lower bound on b for a precisely quantified class. The typical absence of repairs does not prove such a conditional bound. If b and the nullities are bounded, the algorithm of increment 10 is complete for this class; if b is linear, its cost bound does not become a bound for all algorithms.
 
-L'objectif constructif universel (réparer un port quand une solution existe) reste ouvert. Rien ici ne prouve P=NP, P≠NP ou NP⊄P/poly.
+The universal constructive goal (repair a port whenever a solution exists) remains open. Nothing here proves P=NP, P≠NP, or NP⊄P/poly.

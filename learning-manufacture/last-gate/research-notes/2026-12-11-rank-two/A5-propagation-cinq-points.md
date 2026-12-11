@@ -1,106 +1,106 @@
-# Kernel R — Propagation de permutations à partir d'une image sur cinq
+# Kernel R — Propagating permutations from the image of one of five points
 
-Note sur papier, 11 décembre 2026. **Résultat algorithmique, pas une borne inférieure de circuits.** On inverse le sens de l'attaque pour examiner la structure de l'inverseur de l'hôte A5. Le calcul fini est reproductible par `A5-point-propagation-check.py`, exécuté avec des fractions exactes et des arrondis supérieurs rationnels. Aucun résultat de nouveauté bibliographique n'est revendiqué.
+Paper note, 11 December 2026. **An algorithmic result, not a circuit lower bound.** We reverse the direction of the attack to examine the structure of the inverter for the A5 host. The finite computation is reproducible with `A5-point-propagation-check.py`, run with exact fractions and upward rational rounding. We make no claim of bibliographic novelty.
 
-## 1. Énoncé
+## 1. Statement
 
-Soit G=A5, vu comme le groupe des permutations paires de cinq points. H est un hôte simple, ordonné, 3-uniforme 4-régulier. On utilise deux propriétés déjà visées dans HOST-MAP.md du dépôt (section 1.7 et propriété locale des hôtes aléatoires) :
+Let G=A5, viewed as the even permutations of five points. H is a simple, ordered, 3-uniform, 4-regular host. We use two properties already considered in the repository's HOST-MAP.md (section 1.7 and the local property of random hosts):
 
-1. Toutes sauf o(n) variables possèdent un voisinage d'incidence arborescent jusqu'à distance 8 (quatre étages de contraintes).
-2. Il n'existe aucun stopping set non vide de taille <=0.45n. Un stopping set est un ensemble de variables qu'aucune contrainte ne rencontre exactement une fois.
+1. All but o(n) variables have a tree incidence neighborhood out to distance 8 (four constraint layers).
+2. There is no nonempty stopping set of size <=0.45n. A stopping set is a set of variables that no constraint meets exactly once.
 
-Fixer **n'importe quel** témoin z, et y=F_H(z). Indépendamment pour chaque variable v, effacer son observation avec probabilité 1/100 ; sinon choisir P_v uniforme dans {1,...,5} et fournir S_v=z_v(P_v). Les effacements et les points sont indépendants du témoin. Une observation présente laisse exactement 12 candidats au lieu de 60. L'algorithme ci-dessous ne reçoit aucune autre information cachée.
+Fix **any** witness z and let y=F_H(z). Independently for each variable v, erase its observation with probability 1/100; otherwise choose P_v uniformly in {1,...,5} and provide S_v=z_v(P_v). The erasures and the points are independent of the witness. A present observation leaves exactly 12 candidates out of 60. The algorithm below receives no other hidden information.
 
-**Théorème.** Pour chaque z fixé, quatre tours de messages de faisabilité locale puis un peeling reconstruisent z avec probabilité >=1-exp(-c n) sur ces observations, pour n assez grand et c>0 indépendant de z et n. Les opérations sur les alphabets constants coûtent O(n) au modèle RAM avec listes d'adjacence et file de peeling. L'algorithme se simule donc par un circuit de taille polynomiale (on ne revendique pas un circuit de taille linéaire pour le peeling).
+**Theorem.** For each fixed z, four rounds of local feasibility messages followed by peeling reconstruct z with probability >=1-exp(-c n) over the observations, for sufficiently large n and c>0 independent of z and n. Operations on the constant-size alphabets cost O(n) in the RAM model with adjacency lists and a peeling queue. The algorithm can therefore be simulated by a polynomial-size circuit (we do not claim a linear-size circuit for peeling).
 
-La conclusion ne suppose pas Proposition P, ni quasi-unicité. Elle peut reconstruire un témoin particulier même lorsque le mot public admet plusieurs témoins, grâce aux observations.
+The conclusion requires neither Proposition P nor near-uniqueness. The observations let the algorithm reconstruct a particular witness even when the public word has several witnesses.
 
-## 2. Algorithme : domaines et messages
+## 2. Algorithm: domains and messages
 
-D_v={g∈A5:g(P_v)=S_v} si la lecture est présente, D_v=A5 sinon. Initialiser le message d'une variable vers une de ses contraintes à D_v. Un message de contrainte vers variable conserve exactement les valeurs pour lesquelles il existe deux valeurs des messages des deux autres variables satisfaisant le produit public. Un nouveau message variable vers contrainte est l'intersection du domaine initial et des trois messages des autres contraintes. Pour une variable racine, intersecter son domaine initial avec les quatre messages des contraintes. Un tour signifie un passage des contraintes puis des variables. Le domaine racine après r tours utilise les messages variable-vers-contrainte après r-1 tours.
+Set D_v={g∈A5:g(P_v)=S_v} if the observation is present and D_v=A5 otherwise. Initialize each variable-to-constraint message to D_v. A constraint-to-variable message retains exactly those values for which the other two variable messages contain values satisfying the public product. A new variable-to-constraint message intersects the initial domain with the three messages from the other constraints. At a root variable, intersect the initial domain with all four constraint messages. One round consists of a constraint pass followed by a variable pass. The root domain after r rounds uses the variable-to-constraint messages after r-1 rounds.
 
-Tous les domaines et messages contiennent la lettre vraie, par induction. Après quatre tours, fixer les lettres dont le domaine est un singleton. Tant qu'une contrainte ne contient qu'une inconnue, la déterminer par latinité. Si le résidu est <=0.45n, l'hypothèse 2 force la terminaison.
+By induction, all domains and messages contain the true letter. After four rounds, fix each letter whose domain is a singleton. While some constraint contains only one unknown, determine it by the Latin property. If the residual size is <=0.45n, hypothesis 2 forces the process to finish.
 
-## 3. Recentrage exact sur la lettre vraie
+## 3. Exact recentering at the true letter
 
-Pour l'analyse (pas pour le calcul), écrire tout candidat z'_v=z_v h_v. La lecture présente impose h_v(P_v)=P_v. Dans la contrainte (a,b,c), l'équation z'_a z'_b z'_c=z_a z_b z_c devient
+For the analysis (not for the computation), write each candidate as z'_v=z_v h_v. A present observation imposes h_v(P_v)=P_v. At constraint (a,b,c), the equation z'_a z'_b z'_c=z_a z_b z_c becomes
 
     ((z_b z_c)^(-1) h_a (z_b z_c)) (z_c^(-1) h_b z_c) h_c = 1.
 
-Les trois inconnues résiduelles sont donc conjuguées par des constantes dépendant de z. On fixe z tout au long de la preuve. La conjugaison préserve le nombre de points déplacés. Sur une boule arborescente, les messages entrants proviennent de sous-arbres disjoints et dépendent de tirages de points et d'effacements indépendants. Cette indépendance est conditionnelle à z fixé : aucune hypothèse de témoin aléatoire n'est utilisée.
+The three residual unknowns are thus conjugated by constants depending on z. Fix z throughout the proof. Conjugation preserves the number of points moved. In a tree neighborhood, the incoming messages come from disjoint subtrees and depend on independent draws of points and erasures. This independence is conditional on fixed z: no random-witness assumption is used.
 
-Pour g∈A5, notons t(g) le nombre de points déplacés. Les types t=0,3,4,5 ont respectivement 1,20,15,24 éléments. Pour un élément de type t, la probabilité d'être admis par le domaine initial vaut
+For g∈A5, let t(g) be the number of points moved. The types t=0,3,4,5 have respectively 1,20,15,24 elements. For an element of type t, the probability of admission by the initial domain is
 
     p_t = eps + (1-eps)(5-t)/5, eps=1/100.
 
-Cette formule est uniforme pour tous les choix de z.
+This formula is uniform over all choices of z.
 
-## 4. Premier passage : calcul sans approximation
+## 4. First pass: exact computation
 
-Pour un point x, écrire A_x=Stab_G(x). Si x=y, A_x A_y=A_x. Si x≠y, A_x A_y est exactement l'ensemble des g tels que g(y)≠x : A_y fixe y et A_x agit transitivement sur les quatre points autres que x. Réciproquement, si g(y)≠x, choisir a∈A_x tel que a(y)=g(y), puis a^{-1}g∈A_y.
+For a point x, write A_x=Stab_G(x). If x=y, then A_x A_y=A_x. If x≠y, then A_x A_y is exactly the set of g such that g(y)≠x: A_y fixes y and A_x acts transitively on the four points other than x. Conversely, if g(y)≠x, choose a∈A_x such that a(y)=g(y), and then a^{-1}g∈A_y.
 
-Pour un élément fixé h qui déplace t points, il existe exactement 2t paires (x,y) de points pour lesquelles h n'appartient pas à A_x A_y : t paires égales sur un point déplacé et t paires distinctes x=h(y) sur un point déplacé. Le résultat est identique pour h^{-1}. Si l'une des deux lectures est effacée, un domaine est G et le produit est G. Le premier message de contrainte admet donc h avec probabilité
+For a fixed element h moving t points, there are exactly 2t point pairs (x,y) for which h does not belong to A_x A_y: t equal pairs at a moved point and t distinct pairs x=h(y) at a moved point. The result is the same for h^{-1}. If either observation is erased, one domain is G and the product is G. Thus the first constraint message admits h with probability
 
     q_0(t)=1-(1-eps)^2*2t/25.
 
-En particulier un message variable-vers-contrainte après le premier tour admet h avec probabilité au plus
+In particular, a variable-to-constraint message after the first round admits h with probability at most
 
     a_1(t)=p_t q_0(t)^3.
 
-Les trois facteurs sont indépendants sur l'arbre conditionnellement à z ; les conjugaisons ne modifient pas le type de h.
+The three factors are independent on the tree conditional on z; the conjugations do not change the type of h.
 
-## 5. Récurrence des tours suivants
+## 5. Recurrence for subsequent rounds
 
-Si a_l(t) majore uniformément la probabilité qu'un élément de type t survive dans un message variable-vers-contrainte, poser
+If a_l(t) uniformly bounds the probability that a type-t element survives in a variable-to-constraint message, set
 
     q_l(t(h)) = min(1, sum_{g∈G} a_l(t(g)) a_l(t(g^{-1}h^{-1}))).
     a_{l+1}(t)=p_t q_l(t)^3.
 
-Preuve : mettre par permutation cyclique la variable de destination en tête du produit égal à 1. Pour une valeur g du premier enfant, la valeur du second est forcée ; faire l'union sur les 60 valeurs de g. Les deux messages des enfants sont indépendants, et leur conjugaison préserve les types. La racine a quatre contraintes au lieu de trois. Par linéarité de l'espérance, le nombre moyen de mauvaises lettres encore présentes à la racine après l+1 tours est au plus
+Proof: cyclically permute the product equal to 1 to put the destination variable first. For each value g of the first child, the second child's value is forced; take the union over the 60 values of g. The two child messages are independent, and conjugation preserves their types. The root has four constraints instead of three. By linearity of expectation, the expected number of incorrect letters remaining at the root after l+1 rounds is at most
 
     R_{l+1}= sum_{t!=0} N_t p_t q_l(t)^4,
 
-avec N_3=20,N_4=15,N_5=24. En particulier la probabilité d'un domaine non singleton est <=R_{l+1}. Le calcul utilise une union pour chaque message de contrainte, pas une hypothèse d'indépendance entre les valeurs candidates d'un message.
+where N_3=20,N_4=15,N_5=24. In particular, the probability of a nonsingleton domain is <=R_{l+1}. The calculation takes a union for each constraint message; it does not assume independence among candidate values within a message.
 
-Voici les matrices de convolution C_t(u,v)=#{g:t(g)=u,t(g^{-1}h^{-1})=v} pour un h de type t, dans l'ordre (0,3,4,5) :
+Here are the convolution matrices C_t(u,v)=#{g:t(g)=u,t(g^{-1}h^{-1})=v} for h of type t, in the order (0,3,4,5):
 
     C_3 = [[0,1,0,0],[1,7,6,6],[0,6,3,6],[0,6,6,12]]
     C_4 = [[0,0,1,0],[0,8,4,8],[1,4,2,8],[0,8,8,8]]
     C_5 = [[0,0,0,1],[0,5,5,10],[0,5,5,5],[1,10,5,8]]
 
-Elles sont indépendantes du choix de h de même type : ceci se vérifie aussi par conjugaison dans S5, qui préserve A5. Chaque matrice somme à 60.
+They are independent of the choice of h within its type: this also follows by conjugation in S5, which preserves A5. The entries of each matrix sum to 60.
 
-Avec eps=0.01, voici les majorants calculés en arrondissant chaque valeur de la récurrence vers le haut à 10^(-9) :
+For eps=0.01, the following upper bounds were computed by rounding each recurrence value upwards to 10^(-9):
 
-| Messages après l tours | a_l(3) | a_l(4) | a_l(5) | Borne R_{l+1} |
+| Messages after l rounds | a_l(3) | a_l(4) | a_l(5) | Bound R_{l+1} |
 |---|---:|---:|---:|---:|
 | 1 | .181605412 | .067256524 | .002247114 | 2.943685835 |
 | 2 | .178918724 | .028263079 | .000339710 | 1.463289857 |
 | 3 | .109373061 | .009368773 | .000101639 | .080857544 |
 | 4 | .012712615 | .000387094 | .000003570 | .000004076 |
 
-Les majorants R>1 sont inutiles comme probabilités mais légitimes comme espérances de cardinal. Le programme vérifie les matrices pour chacun des 60 éléments et q_0 sans effacement par énumération, puis certifie R_4<81/1000 avec des rationnels. Donc après quatre tours une racine dont le voisinage est arborescent est déterminée avec probabilité >0.919.
+Bounds R>1 are uninformative as probabilities but valid as bounds on expected cardinalities. The program checks the matrices for each of the 60 elements, verifies q_0 without erasure by enumeration, and certifies R_4<81/1000 using rationals. Thus after four rounds a root with a tree neighborhood is determined with probability >0.919.
 
-## 6. Concentration et peeling
+## 6. Concentration and peeling
 
-Pour z fixé, soit U le nombre de variables non déterminées après quatre tours. Même sur les boules non arborescentes la procédure est sûre, mais on leur attribue une probabilité d'échec de 1. On a donc E U <=.081n+o(n). Modifier un tirage (effacement,point) affecte seulement les racines à distance primale au plus quatre, car leur domaine est une fonction locale à quatre étages. Le degré primal est au plus huit. Le nombre de racines affectées est donc <=D=1+8+8²+8³+8⁴, constante. Les n tirages sont indépendants. Par différences bornées,
+For fixed z, let U count the variables still undetermined after four rounds. The procedure is sound even on neighborhoods that are not trees, but we assign them failure probability 1. Thus E U <=.081n+o(n). Changing one draw (erasure,point) affects only roots at primal distance at most four, since their domain is a local function of four layers. The primal degree is at most eight. Hence the number of affected roots is <=D=1+8+8²+8³+8⁴, a constant. The n draws are independent. By bounded differences,
 
     Pr[U>0.45n] <= exp(-2(0.45n-E U)^2/(n D²)) <= exp(-c n).
 
-Par exemple E U<=0.1n pour n assez grand, donnant c=2*.35²/D². Cette borne est uniforme en z fixé. Les domaines singleton sont toujours exacts ; le résidu de peeling est un stopping set inclus dans les <=0.45n inconnues. L'hypothèse 2 exclut un résidu non vide. Cela démontre le théorème.
+For example, E U<=0.1n for sufficiently large n, giving c=2*.35²/D². This bound is uniform in fixed z. Singleton domains are always exact; the peeling residue is a stopping set contained in the <=0.45n unknowns. Hypothesis 2 rules out a nonempty residue. This proves the theorem.
 
-## 7. Conséquence algorithmique : énumération sur cinq valeurs au lieu de 60
+## 7. Algorithmic consequence: enumerating five values instead of 60
 
-On ne reçoit plus aucune observation S_v ; on choisit le masque et les points soi-même. Pour chaque possibilité des réponses à ces lectures (cinq valeurs par lecture), on lance l'algorithme et vérifie le témoin proposé. Une bonne branche, celle des réponses vraies, réussit avec probabilité 1-exp(-c n) pour tout témoin fixé. Par Chernoff, le nombre de lectures est <=.995n sauf avec probabilité exp(-c' n). Écarter les masques trop grands.
+We now receive no observations S_v and instead choose the mask and points ourselves. For each possible set of answers to these queries (five values per query), run the algorithm and verify its proposed witness. A good branch, the one with the true answers, succeeds with probability 1-exp(-c n) for each fixed witness. By Chernoff, the number of queries is <=.995n except with probability exp(-c' n). Discard masks that are too large.
 
-Pour chaque H satisfaisant les deux hypothèses, on peut fixer L masques indépendants (points compris), où L est une constante assez grande pour que L min(c,c')>ln 60 après absorption des facteurs constants. L'union sur les 60^n témoins garantit l'existence d'une telle collection pour laquelle **chaque témoin** est reconstruit dans au moins une branche. C'est une fixation non uniforme ; elle ne fournit pas un algorithme polynomial pour trouver la collection. La version randomisée est uniforme à partir de H.
+For each H satisfying the two hypotheses, one can fix L independently sampled masks (including the points), where L is a sufficiently large constant that L min(c,c')>ln 60 after absorbing constant factors. A union bound over the 60^n witnesses guarantees the existence of such a collection for which **every witness** is reconstructed in at least one branch. This is a nonuniform fixing argument; it provides no polynomial-time algorithm for finding the collection. The randomized version is uniform given H.
 
-Coût : O(poly(n) * 5^(.995n)) pour la version non uniforme, avec vérification exacte sur tous les mots publics. Sur un mot impossible, aucun témoin n'est accepté. En collectant toutes les affectations vérifiées, on peut même énumérer la fibre. La borne améliore le coût de l'énumération de lettres entières de la section 1.8 de HOST-MAP sur ces hôtes, mais reste exponentielle. Aucun gain polynomial ni séparation de classes n'est impliqué.
+Cost: O(poly(n) * 5^(.995n)) for the nonuniform version, with exact verification on all public words. No witness is accepted on an infeasible word. Collecting all verified assignments even enumerates the fiber. On these hosts the bound improves on the full-letter enumeration cost in section 1.8 of HOST-MAP, but remains exponential. It implies no polynomial-time speedup or separation of classes.
 
-## 8. Lien avec l'attaque sur A5 et statut
+## 8. Connection to the A5 attack and status
 
-Le groupe A5 n'est pas seulement un groupe parfait. Il agit sur cinq points ; un stabilisateur de point est A4, et l'intersection de deux stabilisateurs distincts a ordre 3. Les contraintes entre ces sous-groupes rendent la partie restante du calcul rapidement soluble dès que les images de points appropriées sont connues. Le résultat est une attaque constructive sur le véritable inverseur, utilisant la latinité, le voisinage arborescent et le seuil de stopping sets. La recherche d'images de points depuis Y seul reste non résolue. Sans aucune lecture initiale, les messages valent G et restent G indéfiniment.
+Beyond being perfect, A5 acts on five points; a point stabilizer is A4, and the intersection of two distinct stabilizers has order 3. Constraints between these subgroups make the remainder of the computation quickly solvable once the appropriate point images are known. This is a constructive attack on the actual inverter, using the Latin property, the tree neighborhood, and the stopping-set threshold. Finding point images from Y alone remains open. Without any initial observations, the messages equal G and remain G indefinitely.
 
-Ce résultat ne constitue pas une preuve que les images de points sont difficiles, et ne suffit pas à démontrer NP ⊄ P/poly. Il ne faut pas transformer le nombre de branches de cette énumération en borne inférieure pour des circuits arbitraires. Il peut aider à examiner les vraies possibilités de décodage au lieu de supposer d'emblée qu'elles sont impossibles.
+This does not prove that the point images are hard to find and is insufficient to demonstrate NP ⊄ P/poly. The number of branches in this enumeration must not be interpreted as a lower bound for arbitrary circuits. The result can help investigate actual decoding possibilities instead of assuming from the outset that they are impossible.
 
-Aucune littérature supplémentaire consultée ; hypothèses d'hôte reprises de la section 1.7 et des résultats sur les boules de `HOST-MAP.md`, et de la PR #56 pour le cadre de plantation. Aucun dépôt modifié ni recompilation Lean. Calcul fini exécuté en Python ; preuve sur papier à arbitrer.
+No further literature was consulted; the host assumptions are taken from section 1.7 and the results on neighborhoods in `HOST-MAP.md`, and the planting framework from PR #56. No repository changes or Lean rebuild. The finite computation was run in Python; the paper proof awaits review.

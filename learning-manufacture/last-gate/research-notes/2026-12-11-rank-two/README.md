@@ -2,7 +2,7 @@
 
 11 December 2026. **Draft research notes for arbitration. No claim of P = NP, P ≠ NP or NP ⊄ P/poly.**
 
-This directory preserves the twelve incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The original notes are in French, in chronological order; their statements, caveats, and reported finite computations are preserved. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
+This directory preserves the twelve incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The notes appear in chronological order. The English translations preserve the statements, caveats, and reported finite computations of the French originals. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
 
 ## Baseline and prerequisites
 

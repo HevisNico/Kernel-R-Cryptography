@@ -1,133 +1,133 @@
-# Kernel-R — incrément 05 : diagonale, Newton exact et relèvement sur cinq directions
+# Kernel-R — increment 05: the diagonal, exact Newton linearization and a lift to five directions
 
-11 décembre 2026. Note pour arbitrage. **Aucune résolution de P contre NP.** Ce document poursuit les incréments 02–04 et le retour de Nicolas : l'existence d'un bon certificat de rang deux ne fournit pas son calcul, et une diagonale fixée peut exclure le témoin. Nous isolons une nouvelle sous-tâche calculable, avec un critère exact, et non une garantie de construction de la bonne diagonale.
+11 December 2026. Note for review. **No resolution of P versus NP.** This document continues increments 02–04 and follows up on Nicolas's feedback: the existence of a good rank-two certificate does not provide a way to compute it, and fixing a diagonal can exclude the witness. We identify a new computable subproblem with an exact criterion. Constructing the right diagonal remains open.
 
-## 0. Cadre et conventions
+## 0. Setting and conventions
 
-K=F₄, G=SL₂(K)≅A₅. H est un hôte de triples ordonnés (distincts dans chaque contrainte), Y_j∈G. Une affectation U doit vérifier U₁U₂U₃=Y_j à chaque triple. Pour les matrices de moments X symétriques normalisées X₀₀=1, les quinze identités locales sont celles de l'incrément 02 : les trois déterminants et les douze coordonnées de
+K=F₄, G=SL₂(K)≅A₅. H is a host of ordered triples (with distinct variables in each constraint), and Y_j∈G. An assignment U must satisfy U₁U₂U₃=Y_j at each triple. For symmetric moment matrices X normalized by X₀₀=1, the fifteen local identities are those of increment 02: the three determinant identities and the twelve coordinates of the matrix identities below,
 
     A₁A₂+B₁B₂ = Y adj(A₃),
     A₂A₃+B₂B₃ = adj(A₁) Y,
     A₃ Y⁻¹ A₁+B₃ Y⁻¹ B₁ = adj(A₂),
     det(A_i)+det(B_i)=1,
 
-lorsque X=aaᵀ+bbᵀ, a₀=1, b₀=0. Les blocs de a,b sont A_v,B_v. On accepte rang au plus deux : si le rang est un, le témoin est déjà disponible. La condition « rang exactement deux à diagonale fixée » est plus restrictive ; notre objectif est la reconstruction d'un témoin et non la production d'un rang exactement deux inutile. Toutes les preuves ci-dessous portent sur les quinze identités explicites, sans supposer que ce sont toutes les identités locales de degré deux, ni que l'hôte est aléatoire ou expansif.
+when X=aaᵀ+bbᵀ, a₀=1, b₀=0. The blocks of a,b are A_v,B_v. We allow rank at most two: at rank one, the witness is already available. The condition “rank exactly two at a fixed diagonal” is more restrictive. Our objective is to reconstruct a witness, for which there is no need to produce a certificate of rank exactly two. All proofs below concern the fifteen explicit identities. They assume neither that these exhaust the local degree-two identities nor that the host is random or expanding.
 
-Références internes : `Kernel-R-increment-02-arrondi-affine-rang2.md` (ROUND), `Kernel-R-increment-03-question-de-descente.md` (existence de bons certificats), `Kernel-R-increment-04-types-locaux-et-descente.md` (types locaux). Le résultat annoncé par Nicolas sur les hôtes construits avec rang deux fourni demeure soumis à son arbitrage ; il n'est pas nécessaire à nos théorèmes déterministes.
+Internal references: `Kernel-R-increment-02-arrondi-affine-rang2.md` (ROUND), `Kernel-R-increment-03-question-de-descente.md` (existence of good certificates), `Kernel-R-increment-04-types-locaux-et-descente.md` (local types). Nicolas's announced result on constructed hosts with a supplied rank-two certificate remains subject to his review. Our deterministic theorems do not require it.
 
-## 1. La diagonale encode exactement une linéarisation de Newton
+## 1. The diagonal encodes a Newton linearization exactly
 
-Pour tout i, poser d_i=√X_ii (racine carrée unique dans K). Donc d₀=1. Pour toute X faisable de rang ≤2, sa décomposition canonique (complément de Schur) donne d=a+b. En caractéristique deux :
+For every i, set d_i=√X_ii (the unique square root in K). Thus d₀=1. For every feasible X of rank ≤2, its canonical decomposition (Schur complement) gives d=a+b. In characteristic two:
 
     X = ddᵀ + dbᵀ + bdᵀ,   b₀=0.                 (1)
 
-Réciproquement, pour chaque b de première coordonnée nulle, (1) a la diagonale prescrite d_i² et est de rang ≤2, puisque X=(d+b)(d+b)ᵀ+bbᵀ. Son rang est deux si et seulement si b≠0, car d₀=1 et b₀=0 assurent l'indépendance dans ce cas. b est récupérable comme X_{:0}+d.
+Conversely, for each b with first coordinate zero, (1) has the prescribed diagonal d_i² and rank ≤2, since X=(d+b)(d+b)ᵀ+bbᵀ. Its rank is two if and only if b≠0, since d₀=1 and b₀=0 ensure independence in this case. One can recover b as X_{:0}+d.
 
-Pour tout polynôme F de degré ≤2 en les coordonnées hors 0, l'évaluation de sa linéarisation matricielle en X vaut exactement
+For any polynomial F of degree ≤2 in the coordinates other than 0, evaluating its matrix linearization at X gives exactly
 
     F(d) + dF_d(b),                              (2)
 
-avec dF_d la différentielle formelle, la coordonnée 0 restant fixée. Preuve sur les monômes : un produit x_i x_j donne d_i d_j+d_i b_j+b_i d_j, une coordonnée x_i donne d_i+b_i, une constante ne change pas. Pour un carré la différentielle est nulle. Cela démontre aussi que l'ensemble des b compatibles avec une diagonale fixée est affine et calculable par Gauss. La diagonalisation n'est donc pas une solution du système : c'est un point à partir duquel son premier développement est consistant.
+where dF_d is the formal differential and coordinate 0 remains fixed. To prove this, consider the monomials: a product x_i x_j gives d_i d_j+d_i b_j+b_i d_j, a coordinate x_i gives d_i+b_i, and a constant stays unchanged. The differential of a square vanishes. This also proves that the set of b compatible with a fixed diagonal is affine and computable by Gaussian elimination. The diagonal therefore gives a point at which the first-order expansion of the system is consistent. It need not solve the system itself.
 
-Pour la suite, hypothèse nouvelle **D_v∈G à chaque sommet**, où D_v est le bloc de d. C'est une restriction sur la diagonale, pas une conséquence générale de la faisabilité de rang deux. Poser C_v=B_v D_v⁻¹. La linéarisation du déterminant impose tr(C_v)=0. L'espace L=sl₂(K) des matrices de trace nulle est de dimension 3 sur K.
+From here on, we impose the new hypothesis **D_v∈G at every vertex**, where D_v is the block of d. This restricts the diagonal and does not follow in general from rank-two feasibility. Set C_v=B_v D_v⁻¹. Linearizing the determinant imposes tr(C_v)=0. The space L=sl₂(K) of trace-zero matrices has dimension 3 over K.
 
-## 2. Classification exacte d'une équation à diagonale dans G
+## 2. Exact classification of one equation with diagonal in G
 
-Pour une contrainte j=(v₁,v₂,v₃), écrire D_i=D_{v_i}, P₀=I, P_i=D₁⋯D_i et T=Y_j P₃⁻¹. Normaliser par M_i↦P_{i−1} M_i P_i⁻¹. Les blocs diagonaux deviennent I, la cible devient T, et les blocs correctifs deviennent
+For a constraint j=(v₁,v₂,v₃), write D_i=D_{v_i}, P₀=I, P_i=D₁⋯D_i and T=Y_j P₃⁻¹. Normalize by M_i↦P_{i−1} M_i P_i⁻¹. The diagonal blocks become I, the target becomes T, and the correction blocks become
 
     C_i' = P_{i−1} C_{v_i} P_{i−1}⁻¹.
 
-Les quinze identités, avec A_i'=I+C_i' et B_i'=C_i', deviennent tr(C_i')=0 et, en omettant les primes,
+With A_i'=I+C_i' and B_i'=C_i', the fifteen identities become tr(C_i')=0 and, dropping primes,
 
     I+C₁+C₂ = T(I+C₃),
     I+C₂+C₃ = (I+C₁)T,
     T⁻¹+C₃T⁻¹+T⁻¹C₁ = I+C₂.                    (3)
 
-L'adjointe d'une matrice de trace nulle est elle-même en caractéristique deux. Le transport des identités est celui de l'incrément 02, §1.3, ici avec une diagonale pas nécessairement solution. Il ne faut pas substituer Y=I avant la normalisation.
+In characteristic two, the adjugate of a trace-zero matrix is the matrix itself. The identities transform as in increment 02, §1.3, here with a diagonal that need not be a solution. Substituting Y=I before normalization would be incorrect.
 
-**Théorème 1.** Les solutions de (3) dans L³ sont exactement :
+**Theorem 1.** The solutions of (3) in L³ are exactly the following:
 
-- T=I : C₁+C₂+C₃=0, sans autre restriction.
-- T≠I, T²=I : écrire N=T+I. Alors C_i=c_i N, c_i∈K, avec c₁+c₂+c₃=1.
-- Toute autre valeur de T : aucune solution.
+- T=I: C₁+C₂+C₃=0, with no further restriction.
+- T≠I, T²=I: write N=T+I. Then C_i=c_i N, c_i∈K, with c₁+c₂+c₃=1.
+- For every other T there is no solution.
 
-Preuve. Premier cas immédiat. Dans le deuxième, N²=0 et N≠0. De (3) on obtient
+Proof. The first case is immediate. In the second, N²=0 and N≠0. Equation (3) gives
 
     N C₃ = C₁ N = C₃ N + N C₁,
     C₁+C₂+C₃=N+NC₃.
 
-Conjuguer simultanément pour mettre N=E₁₂. Écrire C_i=[[a_i,b_i],[c_i,a_i]]. L'égalité NC₃=C₁N impose c₁=c₃=0 et a₁=a₃. Donc C₃N+NC₁=0 et NC₃=0, ce qui donne a₁=a₃=0. La seconde équation donne C₂=N+C₁+C₃. C'est exactement le cas annoncé, et la réciproque se vérifie dans (3).
+Conjugate all matrices simultaneously to put N=E₁₂. Write C_i=[[a_i,b_i],[c_i,a_i]]. The equality NC₃=C₁N forces c₁=c₃=0 and a₁=a₃. Hence C₃N+NC₁=0 and NC₃=0, which gives a₁=a₃=0. The second equation gives C₂=N+C₁+C₃. This yields exactly the stated form, and substitution into (3) proves the converse.
 
-Dans le dernier cas, tr(T)≠0, donc T a deux valeurs propres distinctes λ,λ⁻¹ dans une extension de K. On peut le diagonaliser simultanément avec le transport des C_i, en préservant leur trace. La première équation de (3), sur les deux diagonales, impose 1+a₃=0 puis a₁+a₂=1. La deuxième impose a₁=1, a₂+a₃=1, d'où a₂=0. La troisième exige alors T⁻¹=I en comparant les diagonales, contradiction. ∎
+In the last case, tr(T)≠0, so T has two distinct eigenvalues λ,λ⁻¹ in an extension of K. Diagonalize T and apply the same change of basis to the C_i, preserving their traces. Comparing the two diagonal entries in the first equation of (3) forces 1+a₃=0 and then a₁+a₂=1. The second equation forces a₁=1, a₂+a₃=1, hence a₂=0. Comparing diagonal entries in the third equation now gives T⁻¹=I, a contradiction. ∎
 
-En particulier, **une diagonale dans G compatible avec un certificat de rang deux ne peut violer une contrainte que par un résidu involutif**. C'est nécessaire, et non suffisant globalement : les C_v doivent encore satisfaire toutes les équations transportées de (3). Cela se teste en temps polynomial par élimination sur 3n inconnues sur K.
+In particular, **a diagonal in G compatible with a rank-two certificate can violate a constraint only with an involutive residual**. This condition is necessary. For global feasibility, the C_v must also satisfy all transported equations of (3). Elimination on 3n unknowns over K tests this in polynomial time.
 
-Contrôle indépendant : le script `A5-diagonale-lift-check.py` énumère 60·64²=245 760 choix de T,C₁,C₃. La première équation fixe C₂ ; la trace et les deux autres équations sont vérifiées. 4 096 configurations faisables pour T=I, 240 au total pour les 15 involutions, zéro pour les autres cibles. Toutes correspondent exactement au théorème 1.
+Independent check: the script `A5-diagonale-lift-check.py` enumerates 60·64²=245 760 choices of T,C₁,C₃. The first equation fixes C₂, and the script checks the trace and the other two equations. It finds 4 096 feasible configurations for T=I, 240 in total for the 15 involutions, and zero for the other targets. All agree exactly with Theorem 1.
 
-## 3. Bon certificat à diagonale fixée : équivalence avec corrections nilpotentes
+## 3. Good certificates at a fixed diagonal and their equivalence to nilpotent corrections
 
-Appelons « bon » un certificat de rang ≤2 si ses listes {A_v+λ B_v: λ∈K, det=1} contiennent un témoin global. Pour une diagonale D dans G, ces listes sont aussi {D_v+t B_v: t∈K, det=1}, avec t=λ+1. Comme tr(C_v)=0,
+Call a certificate of rank ≤2 “good” if its lists {A_v+λ B_v: λ∈K, det=1} contain a global witness. For a diagonal D in G, these lists are also {D_v+t B_v: t∈K, det=1}, with t=λ+1. Since tr(C_v)=0,
 
     det(D_v+t B_v)=1+t² det(C_v).
 
-Donc une correction non nulle permettant une lettre du groupe est nilpotente. Plus précisément, si U_v est une lettre de la liste, E_v=U_v D_v⁻¹+I=t_v C_v vérifie E_v²=0 (Cayley–Hamilton), et tr E_v=det E_v=0. Cette observation est locale ; elle ne permet pas de choisir arbitrairement un U parmi les unions de listes obtenues en faisant varier b.
+Thus a nonzero correction that yields a group element must be nilpotent. More precisely, if U_v is an element of the list, E_v=U_v D_v⁻¹+I=t_v C_v satisfies E_v²=0 (Cayley–Hamilton), and tr E_v=det E_v=0. This observation is local. It does not allow an arbitrary choice of U from the unions of lists obtained by varying b.
 
-**Théorème 2.** Pour une diagonale D dans G, les conditions suivantes sont équivalentes :
+**Theorem 2.** For a diagonal D in G, the following conditions are equivalent:
 
-(a) Il existe un bon certificat de rang ≤2 de diagonale d_i².
+(a) There exists a good certificate of rank ≤2 with diagonal d_i².
 
-(b) Il existe une solution des équations linéaires du théorème 1 (après transport sur chaque triple) dont chaque C_v est nilpotent, zéro compris.
+(b) There exists a solution of the linear equations of Theorem 1 (after transport on each triple) in which every C_v is nilpotent, including zero.
 
-Preuve (a)⇒(b). Partir d'un bon certificat et d'un témoin U dans ses listes, et remplacer chaque C_v par E_v=t_v C_v. Dans les coordonnées normalisées de chaque triple, E_i'=P_{i−1} E_{v_i}P_{i−1}⁻¹ est nilpotent et le produit (I+E₁')(I+E₂')(I+E₃')=T. Si T≠I, le théorème 1 impose que les C_i' et donc les E_i' soient multiples de N. Leur produit donne exactement la somme N. Si T=I, les trois facteurs I+E_i' sont des involutions ou I. Le produit des deux premiers est l'inverse du troisième, qui est son propre inverse ; les deux premiers commutent. Deux nilpotents non nuls 2×2 qui commutent sont proportionnels (mettre le premier sous forme E₁₂ et calculer son centralisateur). Les trois E_i' sont donc alignés, zéros permis, et leur somme est nulle. Les corrections E satisfont ainsi les conditions linéaires du théorème 1 et sont toutes nilpotentes.
+Proof of (a)⇒(b). Start with a good certificate and a witness U in its lists, and replace each C_v by E_v=t_v C_v. In the normalized coordinates of each triple, E_i'=P_{i−1} E_{v_i}P_{i−1}⁻¹ is nilpotent and the product (I+E₁')(I+E₂')(I+E₃')=T. If T≠I, Theorem 1 forces the C_i', and therefore the E_i', to be multiples of N. Their factors multiply to T exactly when their sum is N. If T=I, the three factors I+E_i' are involutions or I. The product of the first two is the inverse of the third, which is its own inverse, so the first two commute. Two commuting nonzero 2×2 nilpotents are proportional (put the first in the form E₁₂ and compute its centralizer). Thus the three E_i' lie on a common line, with zeros allowed, and their sum vanishes. The corrections E therefore satisfy the linear conditions of Theorem 1 and are all nilpotent.
 
-Preuve (b)⇒(a). Construire B_v=C_v D_v, puis le certificat (1). Il est faisable par le théorème 1. Pour un triple correct T=I, trois nilpotents dont la somme est nulle sont alignés : si C₁,C₂ sont non nuls non proportionnels, mettre C₁ sous forme E₁₂ ; le coefficient inférieur gauche de C₂ est non nul, donc det(C₁+C₂)=tr(C₁C₂)≠0, contredisant la nilpotence de C₃. Pour un triple incorrect, l'alignement est imposé par (3). Les produits croisés des trois nilpotents sont donc tous nuls, et le produit des I+C_i' est I+ΣC_i'=T. L'affectation U_v=(I+C_v)D_v=D_v+B_v est un vrai témoin, elle appartient aux listes. ∎
+Proof of (b)⇒(a). Construct B_v=C_v D_v, then construct the certificate (1). Theorem 1 gives feasibility. For a satisfied triple T=I, three nilpotents whose sum is zero lie on a common line: if C₁,C₂ are nonzero and nonproportional, put C₁ in the form E₁₂. The lower-left entry of C₂ is then nonzero, so det(C₁+C₂)=tr(C₁C₂)≠0, contradicting nilpotence of C₃. For a violated triple, (3) forces the common direction. All cross-products of the three nilpotents therefore vanish, and the product of the I+C_i' is I+ΣC_i'=T. The assignment U_v=(I+C_v)D_v=D_v+B_v is a genuine witness and belongs to the lists. ∎
 
-La preuve donne un moyen de sélectionner b parmi tous les b linéairement compatibles, **si** on sait choisir une solution avec les blocs nilpotents. Ce dernier problème, pris sans restriction, n'est pas de l'algèbre linéaire ordinaire.
+The proof provides a way to select b from all linearly compatible b **if** one can choose a solution with nilpotent blocks. Without restrictions, this last problem goes beyond ordinary linear algebra.
 
-## 4. Relèvement linéaire exact sur les cinq directions nilpotentes
+## 4. Exact linear lift to the five nilpotent directions
 
-Dans L=sl₂(K), il y a 64 éléments, dont exactement 16 nilpotents, zéro compris. Chaque nonzero nilpotent a im=ker une droite de K², et pour chacune des |P¹(K)|=5 droites il existe exactement 3 nilpotents non nuls associés (les multiples non nuls d'un représentant). Ainsi, choisir une correction nilpotente revient à choisir au plus une direction parmi cinq et un scalaire de K.
+L=sl₂(K) has 64 elements, exactly 16 of them nilpotent, including zero. For each nonzero nilpotent, im=ker is a line in K². For each of the |P¹(K)|=5 lines, exactly 3 nonzero nilpotents have this line as their image and kernel (the nonzero multiples of a representative). Thus choosing a nilpotent correction amounts to choosing at most one of five directions and a scalar in K.
 
-Soit W=K⁵, base e_ℓ indexée par les cinq droites, et pour chacune choisir N_ℓ≠0 de carré nul. Définir π:W→L par π(e_ℓ)=N_ℓ. La conjugaison par g∈G envoie N_ℓ sur c(g,ℓ)N_{gℓ} avec c(g,ℓ)∈K* unique. Il existe donc une représentation monomiale exacte
+Let W=K⁵ have basis e_ℓ indexed by the five lines, and choose a square-zero representative N_ℓ≠0 for each line. Define π:W→L by π(e_ℓ)=N_ℓ. Conjugation by g∈G sends N_ℓ to c(g,ℓ)N_{gℓ} for a unique c(g,ℓ)∈K*. This gives an exact monomial representation
 
     R(g)e_ℓ=c(g,ℓ)e_{gℓ},   π R(g)=Ad(g)π.
 
-On introduit ξ_v∈W pour chaque sommet. Une correction nilpotente a un unique encodage ξ_v de support ≤1 (zéro inclus). Pour chaque triple j, ajouter les cinq équations linéaires
+Introduce ξ_v∈W for each vertex. A nilpotent correction has a unique encoding ξ_v of support ≤1 (including zero). For each triple j, add the five linear equations
 
     Σ_{i=1}^3 R(P_{i−1}) ξ_{v_i}=s_j,           (4)
 
-avec s_j=0 si T_j=I, et s_j l'encodage unique de N_j=T_j+I si T_j est une involution non triviale. Dans ce dernier cas, ajouter des équations linéaires imposant que chacun des trois R(P_{i−1}) ξ_{v_i} n'ait de support que sur la direction de N_j. Si T_j n'est ni I ni une involution, rejeter immédiatement la diagonale.
+where s_j=0 if T_j=I, and s_j is the unique encoding of N_j=T_j+I if T_j is a nontrivial involution. In the latter case, add linear equations restricting the support of each of the three R(P_{i−1}) ξ_{v_i} to the direction of N_j. If T_j is neither I nor an involution, reject the diagonal immediately.
 
-**Théorème 3.** Le système linéaire relevé (4), avec les restrictions linéaires ci-dessus, admet une solution dont chaque bloc ξ_v possède au plus une coordonnée non nulle si et seulement si la diagonale D admet un bon certificat de rang ≤2.
+**Theorem 3.** The lifted linear system (4), with the linear restrictions above, has a solution with at most one nonzero coordinate in each block ξ_v if and only if the diagonal D admits a good certificate of rank ≤2.
 
-Preuve. Du théorème 2, sur chaque triple correct les nilpotents transportés s'alignent, et sur chaque triple incorrect ils s'alignent avec N_j. Leurs encodages vérifient (4). Réciproquement, une solution à support ≤1 par bloc se projette par π vers des corrections nilpotentes satisfaisant toutes les conditions du théorème 1 (pour T≠I les restrictions de direction sont incluses). Appliquer le théorème 2. ∎
+Proof. By Theorem 2, the transported nilpotents lie on a common line on each satisfied triple, and on the line of N_j on each violated triple. Their encodings satisfy (4). Conversely, π projects any solution with support ≤1 per block to nilpotent corrections satisfying all conditions of Theorem 1 (for T≠I the direction restrictions are included). Apply Theorem 2. ∎
 
-Attention : dans W, la contrainte de support ≤1 n'est pas linéaire. Elle est la seule condition supplémentaire de ce relèvement ; supprimer cette condition donnerait une relaxation, pas un algorithme SAT général.
+In W, the support constraint ≤1 is nonlinear. It is the only additional condition in this lift. Dropping it would give a relaxation rather than a general SAT algorithm.
 
-## 5. Algorithme exact à diagonale fixée et petite nullité
+## 5. Exact algorithm for a fixed diagonal and small nullity
 
-Construire (4), vérifier sa consistance par Gauss et calculer sa nullité k, après ajout des restrictions linéaires des triples incorrects. Si le système est inconsistant, la diagonale ne peut supporter aucun bon certificat. Sinon, énumérer les 4^k points de l'espace affine des solutions et tester le support de chaque bloc. Pour chaque point passant le test, calculer C_v=πξ_v et U_v=(I+C_v)D_v, puis vérifier U. Si aucun ne passe, la diagonale n'admet aucun bon certificat de rang ≤2. Le théorème 3 justifie les deux réponses. Si k=0, un unique point doit être testé ; si k=O(log n), le temps total est polynomial. Pour des hôtes de degré borné m=O(n), le coût dense naïf est O(n³+4^k n²) opérations dans K (le calcul d'une solution particulière et d'une base du noyau est inclus). En général remplacer n³ par un polynôme en n+m.
+Construct (4), check consistency by Gaussian elimination, and compute its nullity k after imposing the linear restrictions from the violated triples. If the system is inconsistent, the diagonal cannot support a good certificate. Otherwise, enumerate the 4^k points of the affine solution space and test the support of each block. For each point that passes, compute C_v=πξ_v and U_v=(I+C_v)D_v, then verify U. If no point passes, the diagonal admits no good certificate of rank ≤2. Theorem 3 justifies both answers. If k=0, only one point needs testing. If k=O(log n), the total running time is polynomial. For bounded-degree hosts with m=O(n), the naive dense cost is O(n³+4^k n²) operations in K (including computation of a particular solution and a kernel basis). In general, replace n³ by a polynomial in n+m.
 
-Ce test résout donc le choix parmi **tous** les certificats à diagonale fixée dans ce régime, et non uniquement ROUND sur le certificat initial. Il peut aussi être appliqué à une diagonale D candidate directement proposée, sans X₀. Il ne choisit pas D.
+In this regime, the test selects among **all** certificates at the fixed diagonal, extending beyond ROUND on the initial certificate. One can also apply it directly to a proposed candidate diagonal D, without X₀. It does not choose D.
 
-Le système homogène sous-jacent à (4) est une matrice à 5m lignes et 5n colonnes, constituée de blocs monomiaux dans les positions d'incidence. Si cette matrice a rang colonne plein, le système complet a nullité zéro quel que soit Y (pour ce H et ce D). Cas simple : D=I partout, R(P)=I, et la matrice est cinq copies de la matrice d'incidence ; si cette dernière est de rang colonne plein sur K, le test est polynomial. Ce cas ne signifie pas que D=I soit un bon choix pour des cibles arbitraires. En particulier, une cible d'ordre 3 ou 5 fait rejeter la diagonale immédiatement.
+The homogeneous system underlying (4) has a matrix with 5m rows and 5n columns, with monomial blocks at the incidence positions. If this matrix has full column rank, the complete system has nullity zero for every Y (for this H and D). For example, take D=I everywhere. Then R(P)=I and the matrix consists of five copies of the incidence matrix. If the latter has full column rank over K, the test is polynomial. This does not imply that D=I is a good choice for arbitrary targets. In particular, a target of order 3 or 5 causes immediate rejection of the diagonal.
 
-## 6. Contrôles de rang et portée exacte
+## 6. Rank checks and exact scope
 
-Le script joint vérifie les 18 000 égalités de composition de R(g) sur les cinq directions pour g,h∈G. Il échantillonne également des hôtes simples 3-uniformes 4-réguliers par modèle de configuration avec rejet, et D indépendamment uniformes dans G^n (pas des diagonales fournies par une instance YES, ni des diagonales choisies après observation de Y). Le générateur pseudo-aléatoire est initialisé à 20261211. Résultats effectivement obtenus par élimination exacte sur K, sans les contraintes additionnelles des résidus involutifs :
+The accompanying script verifies the 18 000 composition equalities of R(g) on the five directions for g,h∈G. It also samples simple 3-uniform, 4-regular hosts using the configuration model with rejection, and samples D independently and uniformly from G^n (these are neither diagonals supplied by a YES instance nor diagonals chosen after observing Y). The pseudorandom generator is seeded with 20261211. Exact elimination over K gave the following results, without the additional constraints from involutive residuals:
 
-| n | nombre de tirages (H,D) | nullités |
+| n | number of draws (H,D) | nullities |
 |---:|---:|---|
 | 30 | 6 | 0,0,0,0,0,0 |
 | 60 | 6 | 0,0,0,0,0,0 |
 
-Ces 12 essais ne constituent **aucune** preuve probabiliste de rang plein, encore moins une preuve uniforme pour D choisi en fonction de Y. Ils testent la possibilité concrète d'un régime à petite nullité. La taille des exemples n'établit rien concernant les constantes d'expansion asymptotiques.
+These 12 trials provide **no** probabilistic proof of full rank, much less a uniform proof for D chosen as a function of Y. They test whether a small-nullity regime can occur in practice. The example sizes establish nothing about asymptotic expansion constants.
 
-## 7. Ponts et limites
+## 7. Connections and limitations
 
-- L'existence du bon certificat par ajout d'un bbᵀ à un témoin, signalée par Nicolas et dans l'incrément 03, ne fournit pas la diagonale. Notre test permet de traiter une diagonale dans G une fois proposée, y compris si plusieurs certificats incompatibles avec un témoin sont connus pour cette même diagonale.
-- Si le relèvement rend un témoin, le bit effacé et les transports de R se lisent par calcul direct. Si une recherche de diagonale produit seulement un témoin approché, il faudrait mesurer les violations et appliquer séparément la rigidité robuste et la réparation de R, sur leurs propres hypothèses. Aucun théorème d'approximation supplémentaire n'est revendiqué ici.
-- Les diagonales générales (blocs de déterminant différent de 1) ne sont pas couvertes par les théorèmes 1–3. Le choix polynomial d'une bonne diagonale, même dans G^n, et une borne sur la nullité pour les diagonales calculées à partir de Y restent ouverts. La condition de support ≤1 pourrait elle-même être difficile lorsque la nullité est grande.
-- L'équivalence avec P=NP de la construction générale sur les hôtes NP-complets à rang deux fourni dépend de la validation de la réduction annoncée par Nicolas. Rien ici ne fournit cette construction ou une borne inférieure. Ce résultat à diagonale fixée doit être utilisé comme un test et une réduction algorithmique, non comme une preuve de P=NP ou P≠NP.
+- The existence of a good certificate obtained by adding bbᵀ to a witness, noted by Nicolas and in increment 03, does not supply the diagonal. Our test handles a proposed diagonal in G even when several certificates incompatible with a witness are known for that same diagonal.
+- If the lift returns a witness, direct computation gives the erased bit and the transports of R. If a diagonal search produces only an approximate witness, one would have to measure the violations and separately apply the robust rigidity and repair results for R under their own hypotheses. We claim no additional approximation theorem here.
+- Theorems 1–3 do not cover general diagonals (blocks of determinant different from 1). Choosing a good diagonal in polynomial time, even in G^n, and bounding the nullity for diagonals computed from Y remain open. The support constraint ≤1 may itself be difficult when the nullity is large.
+- The equivalence between P=NP and the general construction on NP-complete hosts with a supplied rank-two certificate depends on validation of the reduction Nicolas announced. This note provides neither that construction nor a lower bound. The fixed-diagonal result gives a test and an algorithmic reduction. It does not prove P=NP or P≠NP.
 
-Preuves algébriques sur papier, contrôle fini Python exécuté, aucun commit ni compilation Lean. Pas de nouvelle recherche bibliographique.
+Algebraic proofs on paper, finite Python check executed, no commit or Lean build. No new literature search.

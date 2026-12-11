@@ -1,164 +1,164 @@
-# Kernel-R — incrément 01 : rang deux, descente de corps et rigidité mixte
+# Kernel-R — increment 01: rank two, field descent and mixed rigidity
 
-11 décembre 2026. **Note pour arbitrage ; aucune solution de P versus NP.**
+11 December 2026. **Note for independent review; no solution to P versus NP.**
 
-Objet : relier les trois dernières passes (rang matriciel, rigidité robuste et recherche d'une première approximation) à l'indication de Nicolas sur une réduction SAT avec solution de rang 2 fournie. Ce fichier ajoute des résultats, sans remplacer les notes antérieures. Les preuves générales sont sur papier. Le calcul fini joint est effectivement exécuté. Aucun commit ni compilation Lean.
+Purpose: to connect the three most recent investigations (matrix rank, robust rigidity and the search for an initial approximation) with Nicolas's suggestion of a SAT reduction with a supplied rank-2 solution. This file adds results without replacing the earlier notes. The general proofs are on paper. The accompanying finite computation was run. No commit or Lean build.
 
-## 0. Dépendances et corrections de portée
+## 0. Dependencies and scope corrections
 
-- `A5-rang-un-F4-P-versus-NP.md`, §§1–3 : SL₂(F₄) ≅ A₅, équivalence entre témoin et matrice symétrique de rang 1 normalisée, 15 identités quadratiques locales. Pour la relaxation locale, la borne de rang 10 a ensuite été améliorée à 3 dans la conversation : X=e₀e₀ᵀ+uvᵀ+vuᵀ, avec u,v portant respectivement E₁₁,E₂₂ à chaque variable et coordonnée 0 nulle. Les déterminants linéarisés valent 1, les produits bilinéaires et membres droits linéaires sont nuls. Cela concerne la relaxation locale, pas les contraintes globales de rang 1.
-- `A5-PR56-rigidite-robuste-poncturation.md`, §§1–4, arbitré par l'équipe (verdict fourni par Nicolas) : expansion, comptage des types et rigidité robuste. Employer κ dans la fenêtre réelle d'expansion du dépôt (la valeur conservatrice κ≤5·10⁻¹⁰ est citée dans le verdict) ; α=κ³/100, γ=κ²/100. Le résultat est sur les témoins plantés non exceptionnels et simultané en les propositions ; ce n'est pas une borne pour tous les mots adverses. Une poncturation utilisée par un décodeur doit être fixée, ou son codage doit être payé. La présente note ne sélectionne aucun S en fonction de l'entrée pour un décodeur.
-- `A5-inversion-approchee-contraction.md` : obstruction à une initialisation locale faiblement biaisée ; elle ne concerne pas un algorithme général. La présente passe teste une source globale de propositions, la solution d'un système dans un corps plus grand.
-- Indication nouvelle de Nicolas : une réduction sur hôtes construits, simples et 4-réguliers, fournissant une matrice faisable de rang 2 obtenue d'une solution dans SL₂(F₁₆). Le dossier complet de la réduction et de la régularisation n'a pas été fourni dans ce tour. Les faits de groupe et la projection de rang 2 sont contrôlés ici indépendamment ; la NP-complétude de cette famille précise reste conditionnée à l'arbitrage de la réduction complète.
+- `A5-rang-un-F4-P-versus-NP.md`, §§1–3: SL₂(F₄) ≅ A₅, the equivalence between a witness and a normalized symmetric matrix of rank 1, and 15 local quadratic identities. For the local relaxation, the rank bound of 10 was subsequently improved to 3 in the discussion: X=e₀e₀ᵀ+uvᵀ+vuᵀ, where u,v carry E₁₁,E₂₂ respectively at each variable and both have zero in coordinate 0. The linearized determinants equal 1, and the bilinear products and linear right-hand sides vanish. This concerns the local relaxation, not the global rank-1 constraints.
+- `A5-PR56-rigidite-robuste-poncturation.md`, §§1–4, reviewed by the team (verdict supplied by Nicolas): expansion, counting types and robust rigidity. Use κ within the repository's actual expansion range (the verdict cites the conservative value κ≤5·10⁻¹⁰); α=κ³/100, γ=κ²/100. The result holds for nonexceptional planted witnesses, simultaneously over all candidates; it is not a bound for all adversarial words. A puncturing used by a decoder must be fixed, or its encoding cost must be counted. This note does not choose any S as a function of the input for a decoder.
+- `A5-inversion-approchee-contraction.md`: an obstruction to weakly biased local initialization; it does not apply to a general algorithm. The present investigation tests a global source of candidates: a solution of a system over a larger field.
+- Nicolas's new suggestion: a reduction on designed, simple, 4-regular hosts that supplies a feasible rank-2 matrix obtained from a solution in SL₂(F₁₆). The full details of the reduction and regularization were not supplied in this round. The group facts and the rank-2 projection are checked independently here; NP-completeness of this particular family remains conditional on review of the full reduction.
 
-Notations : K=F₄, L=F₁₆, G=SL₂(K) (ordre 60), J=SL₂(L) (ordre 4080). Le groupe G est inclus dans J. F_H utilise les mêmes triples ordonnés et le même produit dans les deux groupes. Le système polynomial de base comprend les déterminants égaux à 1 et les identités AB=Y adj(C), BC=adj(A)Y, CY⁻¹A=adj(B) pour chaque triple. Ces identités sont valables sur toute extension lorsque les déterminants valent 1. La linéarisation symétrique impose X₀₀=1. Les logarithmes sont naturels.
+Notation: K=F₄, L=F₁₆, G=SL₂(K) (order 60), J=SL₂(L) (order 4080). The group G is contained in J. F_H uses the same ordered triples and the same product in both groups. The base polynomial system requires the determinants to equal 1 and imposes the identities AB=Y adj(C), BC=adj(A)Y, CY⁻¹A=adj(B) for each triple. These identities hold over every extension when the determinants equal 1. The symmetric linearization imposes X₀₀=1. Logarithms are natural.
 
-## 1. Contrôle du mécanisme de Nicolas
+## 1. Checking Nicolas's mechanism
 
-L'algorithme `A5-descente-F16-check.py` représente F₁₆ par F₂[T]/(T⁴+T+1), et son sous-corps F₄ par les racines de x⁴=x. Il énumère les deux groupes, les éléments d'ordre 17 et les décompositions ordonnées Y=P Q, P,Q d'ordre 17.
+The algorithm `A5-descente-F16-check.py` represents F₁₆ as F₂[T]/(T⁴+T+1), and its subfield F₄ by the roots of x⁴=x. It enumerates both groups, the elements of order 17 and the ordered decompositions Y=P Q with P,Q of order 17.
 
-Résultats effectivement obtenus :
+Observed results:
 
-- |G|=60, |J|=4080 ; 1920 éléments de J ont ordre 17.
-- Parmi les 60 cibles de G, 15 ont 896 décompositions ordonnées, 44 en ont 960, et l'identité en a 1920. Chaque cible est donc un produit de deux éléments d'ordre 17.
-- gcd(119,60)=1 : P^119=I impose P=I dans G. Les éléments d'ordre 17 de J satisfont P^119=I puisque 17 divise 119.
+- |G|=60, |J|=4080; 1920 elements of J have order 17.
+- Of the 60 targets in G, 15 have 896 ordered decompositions, 44 have 960, and the identity has 1920. Every target is therefore a product of two elements of order 17.
+- gcd(119,60)=1: P^119=I forces P=I in G. The elements of order 17 in J satisfy P^119=I since 17 divides 119.
 
-Ces faits confirment l'algèbre de la relaxation proposée. Ils ne constituent pas une vérification des gadgets d'occurrences, de la simplicité, de la régularisation, de la taille ni du port effacé de la réduction complète. Une solution dans l'extension ne prouve en général pas qu'il existe une solution dans le corps de base.
+These facts confirm the algebra of the proposed relaxation. They do not verify the occurrence gadgets, simplicity, regularization, size or erased port of the full reduction. In general, a solution in the extension does not prove that a solution exists over the base field.
 
-## 2. Décomposition canonique d'une matrice de rang deux
+## 2. Canonical decomposition of a rank-two matrix
 
-**Lemme 1.** Soit X une matrice symétrique sur K, de rang exactement 2, avec X₀₀=1. Il existe deux vecteurs uniques a,b tels que
+**Lemma 1.** Let X be a symmetric matrix over K of rank exactly 2 with X₀₀=1. There are unique vectors a,b such that
 
     X = aaᵀ + bbᵀ,   a₀=1, b₀=0, b≠0.
 
-Preuve. La première colonne donne nécessairement a=Xe₀. En éliminant la première ligne et colonne (pivot 1), le complément de Schur S=X+aaᵀ a rang 1, avec première ligne et colonne nulles. Toute matrice symétrique non nulle de rang 1 s'écrit c uuᵀ, c≠0. Dans K la racine carrée est unique, donc S=bbᵀ avec b unique. On peut calculer b à partir d'une diagonale non nulle de S. Cela coûte un nombre polynomial d'opérations, O(N²) pour une matrice N×N explicite. ∎
+Proof. The first column necessarily gives a=Xe₀. Eliminating the first row and column (pivot 1) gives the rank-1 Schur complement S=X+aaᵀ, with zero first row and column. Every nonzero symmetric matrix of rank 1 can be written as c uuᵀ, c≠0. Square roots in K are unique, so S=bbᵀ with b unique. One can compute b from a nonzero diagonal entry of S. This takes polynomially many operations, O(N²) for an explicit N×N matrix. ∎
 
-Pour chaque équation polynomiale F sur les N−1 coordonnées autres que 0, écrire F=q+ℓ+c avec q homogène de degré deux, ℓ linéaire et c constant. Désignons aussi par a,b leurs vecteurs de coordonnées non normalisées. La linéarisation évaluée sur X vaut exactement F(a)+q(b). Par conséquent la faisabilité de X signifie
+For each polynomial equation F in the N−1 coordinates other than 0, write F=q+ℓ+c with q homogeneous of degree two, ℓ linear and c constant. Also write a,b for their vectors of non-normalizing coordinates. The linearization evaluated on X is exactly F(a)+q(b). Thus feasibility of X means
 
-    F(a) = q(b)         (pour toutes les équations F).
+    F(a) = q(b)         (for all equations F).
 
-La droite affine des vecteurs de première coordonnée 1 dans l'espace des colonnes de X est exactement {a+λb : λ∈K}. La question de rang un **dans cet espace de colonnes** est donc facile : tester quatre valeurs de λ. Elle n'est pas équivalente à la recherche globale d'un rang un dans l'espace affine initial.
+The affine line of vectors with first coordinate 1 in the column space of X is exactly {a+λb : λ∈K}. The rank-one question **in this column space** is therefore easy: test the four values of λ. It is not equivalent to the global search for rank one in the original affine space.
 
-## 3. Critère exact d'origine dans l'extension quadratique
+## 3. Exact criterion for origin in the quadratic extension
 
-**Lemme 2.** Pour une matrice X comme au lemme 1, faisable pour le système de base, définir pour chaque équation
+**Lemma 2.** For a matrix X as in Lemma 1, feasible for the base system, define for each equation
 
     d_F = q(a+b)+q(a)+q(b)+ℓ(b),
     c_F = q(b).
 
-Alors X est le moment projeté d'une solution dans L, pour une projection K-linéaire π:L→K telle que π(1)=1, **si et seulement si** il existe s∈{ω,ω²}, où ω²+ω+1=0, vérifiant
+Then X is the projected moment of a solution in L, for a K-linear projection π:L→K with π(1)=1, **if and only if** there is an s∈{ω,ω²}, where ω²+ω+1=0, satisfying
 
-    d_F = s c_F         pour toutes les équations F.
+    d_F = s c_F         for all equations F.
 
-Dans le sens direct, « moment projeté » signifie Xᵢⱼ=π(xᵢ xⱼ) pour un vecteur solution x∈Lᴺ, x₀=1, et pour une même projection π sur toutes les entrées. Le critère ne suppose pas que toute matrice de rang deux soit de cette forme.
+In the forward direction, “projected moment” means Xᵢⱼ=π(xᵢ xⱼ) for a solution vector x∈Lᴺ, x₀=1, using the same projection π for all entries. The criterion does not assume that every rank-two matrix has this form.
 
-Preuve. Si X est un tel moment, choisir un générateur θ de ker π. Comme π(1)=1, θ∉K, et son polynôme minimal est θ²+sθ+t=0 avec s,t∈K*, donc π(θ²)=t. Multiplier θ par t^{-1/2} (racine carrée dans K) pour normaliser π(θ²)=1. Le polynôme minimal devient θ²+s'θ+1. Sur K, X²+X+1 a ses deux racines ω,ω² ; les deux autres valeurs s'=ω,ω² donnent les deux polynômes irréductibles de cette forme. La valeur s'=0 donne (X+1)², donc n'est pas possible. Le programme joint vérifie ces faits et la conjugaison θ⁴=θ+s'.
+Proof. If X is such a moment, choose a generator θ of ker π. Since π(1)=1, θ∉K, and its minimal polynomial is θ²+sθ+t=0 with s,t∈K*, hence π(θ²)=t. Multiply θ by t^{-1/2} (square root in K) to normalize π(θ²)=1. The minimal polynomial becomes θ²+s'θ+1. Over K, X²+X+1 has the two roots ω,ω²; the other two nonzero values s'=ω,ω² give the two irreducible polynomials of this form. The value s'=0 gives (X+1)², so it is impossible. The accompanying program checks these facts and the conjugation θ⁴=θ+s'.
 
-Décomposer x=a'+θb'. Alors π(xᵢ xⱼ)=a'ᵢa'ⱼ+b'ᵢb'ⱼ, a'₀=1, b'₀=0. Le lemme 1 identifie a'=a, b'=b. Pour chaque F, en caractéristique 2,
+Decompose x=a'+θb'. Then π(xᵢ xⱼ)=a'ᵢa'ⱼ+b'ᵢb'ⱼ, a'₀=1, b'₀=0. Lemma 1 identifies a'=a, b'=b. For each F, in characteristic 2,
 
     F(a+λb)=F(a)+λ d_F+λ² c_F
              =(1+λ²)c_F+λ d_F.
 
-En λ=θ, on a 1+θ²=s'θ, donc F(a+θb)=θ(d_F+s'c_F). L'annulation simultanée équivaut au critère. Réciproquement, si le critère tient, prendre une racine θ∈L\K du polynôme X²+sX+1 et π(a+θb)=a. Alors x=a+θb est une solution, et son moment projeté est X. ∎
+At λ=θ we have 1+θ²=s'θ, so F(a+θb)=θ(d_F+s'c_F). Simultaneous vanishing is equivalent to the criterion. Conversely, if the criterion holds, take a root θ∈L\K of the polynomial X²+sX+1 and let π(a+θb)=a. Then x=a+θb is a solution, and its projected moment is X. ∎
 
-Le test coûte O(nombre de termes des équations) après la décomposition de X : seules deux valeurs globales de s sont à essayer. En cas de succès, la solution dans L est explicitement reconstruite. Si s est admissible et c_F≠0 pour au moins une équation, alors
+After decomposing X, the test takes O(number of terms in the equations): only two global values of s need to be tried. On success it explicitly reconstructs the solution in L. If s is admissible and c_F≠0 for at least one equation, then
 
     F(a+λb)=(λ²+sλ+1)c_F
 
-et **aucun** λ∈K ne donne une solution dans la droite affine du lemme 1. Il peut exister une solution ailleurs. Si tous les c_F sont nuls, la faisabilité implique déjà F(a)=0 pour toutes les équations, et a donne un rang 1 (sans devoir tester s). Le cas particulier où le critère tient aussi donne d_F=0 pour tout F et toutes les valeurs λ sont alors des solutions.
+and **no** λ∈K gives a solution on the affine line of Lemma 1. A solution may exist elsewhere. If all c_F vanish, feasibility already implies F(a)=0 for all equations, and a gives rank 1 (without having to test s). In the special case where the criterion also holds, d_F=0 for every F and all values of λ then give solutions.
 
-Le contrôle des produits projetés est global : une relation d_F=s c_F vérifiée avec un s différent d'une équation à l'autre ne suffit pas. De même, la connaissance d'un seul moment de rang deux n'autorise pas à chercher la solution uniquement dans son espace de colonnes. Ce point est important pour interpréter la réduction annoncée par Nicolas.
+The projected products must be checked globally: satisfying d_F=s c_F with a different s from one equation to another does not suffice. Likewise, knowing one rank-two moment does not justify restricting the solution search to its column space. This matters when interpreting the reduction Nicolas announced.
 
-## 4. Descente et poncturation : obstruction déterministe de Frobenius
+## 4. Descent and puncturing: a deterministic Frobenius obstruction
 
-Soit y∈G^m (pas nécessairement honnête) et w∈J^n une proposition. Poser σ(x)=x⁴ sur chaque coefficient, et S={v:w_v∉G}. La différence entre w et σ(w) est exactement S. En effet, w_v est fixé par σ si et seulement si tous ses coefficients sont dans K. Comme y est dans K et le produit est polynomial,
+Let y∈G^m (not necessarily honest) and let w∈J^n be a candidate. Put σ(x)=x⁴ on each coefficient, and S={v:w_v∉G}. The disagreement set between w and σ(w) is exactly S. Indeed, w_v is fixed by σ if and only if all its coefficients belong to K. Since y is over K and the product is polynomial,
 
     F_H(σ(w)) = σ(F_H(w)).
 
-Une ligne satisfaite par w est également satisfaite par σ(w). Toute ligne qui rencontre S exactement une fois doit être violée, par la latinité du produit dans J. Ainsi si w viole t lignes,
+A row satisfied by w is also satisfied by σ(w). Every row meeting S exactly once must be violated, by the Latin property of the product in J. Thus, if w violates t rows,
 
     |∂₁S| ≤ t.
 
-Sous l'expansion |N(S)|≥11|S|/4 pour |S|≤κn, ceci donne |S|≤2t/3 tant que |S|≤κn. En particulier, pour t=0, S est un stopping set. Si le host ne possède aucun stopping set non vide de taille ≤0.45n (hypothèse du dépôt), une solution exacte dans l'extension est soit entièrement dans G, soit extérieure à G sur plus de 0.45n variables. Ceci vaut pour chaque mot y, y compris impossible sur G, et ne nécessite pas Proposition P.
+Under expansion |N(S)|≥11|S|/4 for |S|≤κn, this gives |S|≤2t/3 whenever |S|≤κn. In particular, if t=0 then S is a stopping set. If the host has no nonempty stopping set of size ≤0.45n (the repository's hypothesis), an exact solution in the extension either lies entirely in G or lies outside G on more than 0.45n variables. This holds for every word y, including words impossible over G, and does not require Proposition P.
 
-Si w est déjà proche du corps de base, on peut arrondir en conservant toutes ses lettres de G et en remplaçant les autres par l'identité. Le nombre de lignes supplémentaires violées est ≤4|S|. Cette proposition de base peut être vérifiée et éventuellement réparée. Il faut une borne sur |S| pour que cette opération soit utile ; le lemme de Frobenius ne fournit pas cette borne en général.
+If w is already close to the base field, one can round it by retaining every letter in G and replacing the others by the identity. The number of additional violated rows is ≤4|S|. This base-field candidate can be checked and possibly repaired. For this operation to be useful one needs an upper bound on |S|; the Frobenius lemma does not generally provide one.
 
-## 5. Théorème nouveau : rigidité mixte G ⊂ J
+## 5. New theorem: mixed rigidity for G ⊂ J
 
-**Énoncé.** Prendre 0<κ≤0.01 assez petit pour que l'expansion à 11/4 sur les ensembles de taille ≤κn tienne avec haute probabilité dans le modèle de configuration (3,4), conditionné à la simplicité. Poser α=κ³/100, γ=κ²/100. Avec haute probabilité sur H, il existe un ensemble E_H⊆G^n de masse au plus exp(-γn/2) tel que
+**Statement.** Take 0<κ≤0.01 small enough that expansion by 11/4 on sets of size ≤κn holds with high probability in the (3,4) configuration model conditioned on simplicity. Put α=κ³/100, γ=κ²/100. With high probability over H, there is a set E_H⊆G^n of mass at most exp(-γn/2) such that
 
-    pour tout z∈G^n\E_H, pour tout w∈J^n,
+    for every z∈G^n\E_H and every w∈J^n,
     t=d_Ham(F_H(z),F_H(w))≤αm
-       implique d_Ham(z,w)≤2t/3.
+       implies d_Ham(z,w)≤2t/3.
 
-En particulier, le témoin z est l'unique témoin dans J^n quand son mot est donné. Il ne s'agit pas d'une affirmation pour tous les mots, ni de l'injectivité de F_H sur J^n. L'échelle asymptotique est au moins aussi grande que celle du théorème robuste précédent (degré polynomial des facteurs de types beaucoup plus élevé ici).
+In particular, z is the unique witness in J^n for its word. This is neither a claim about all words nor a claim that F_H is injective on J^n. The asymptotic scale is at least as large as for the previous robust theorem (the polynomial factors from counting types have much higher degree here).
 
-**Preuve, moitié globale.** Dans le calcul entropique de la note robuste, remplacer G² par K₀=G×J et garder la diagonale Δ={(g,g):g∈G}. |K₀|=244800, |Δ|=60. Pour une paire (z,w) de type de sommets ν sur K₀ et de type ordonné de triples Q, la moyenne des trois marginales de Q est ν. La violation est l'événement que le produit des trois lettres de K₀ n'appartient pas à Δ. Supposer ν(K₀\Δ)≥κ, et e=Q[violation]≤α.
+**Proof, global part.** In the entropy calculation of the robust rigidity note, replace G² by K₀=G×J and retain the diagonal Δ={(g,g):g∈G}. |K₀|=244800, |Δ|=60. For a pair (z,w) with vertex type ν on K₀ and ordered triple type Q, the mean of the three marginals of Q is ν. A violation is the event that the product of the three K₀ letters does not belong to Δ. Assume ν(K₀\Δ)≥κ, and e=Q[violation]≤α.
 
-L'entropie vérifie
+Entropy satisfies
 
     H(Q) ≤ 3H(ν),
     H(Q) ≤ 2H(ν)+ln60+f(α),
     f(α)=h(α)+α ln(4079).
 
-En effet, fixer deux lettres laisse exactement 60 possibilités pour la troisième si le produit est dans Δ, et 244740=60·4079 sinon, quelle que soit sa position. Appliquer la règle de chaîne, puis moyenner les trois majorants. h est l'entropie binaire. f croît dans la fenêtre considérée.
+Indeed, fixing two letters leaves exactly 60 possibilities for the third if the product is in Δ, and 244740=60·4079 otherwise, regardless of its position. Apply the chain rule, then average the three upper bounds. Here h is binary entropy. The function f is increasing over the range in question.
 
-Poser Ψ=(4/3)H(Q)−3H(ν). Si Ψ≥ln60−γ, alors comme précédemment
+Put Ψ=(4/3)H(Q)−3H(ν). If Ψ≥ln60−γ, then as before
 
     ln60−γ ≤ H(ν) ≤ ln60+3γ+4f(α),
     D_KL(Q || ν^⊗3) ≤ 3(γ+f(α)).
 
-Pour des lettres indépendantes A,B,C de loi ν, Pinsker donne
+For independent letters A,B,C of law ν, Pinsker's inequality gives
 
     Pr[ABC∉Δ] ≤ η=α+sqrt(3(γ+f(α))/2) < κ/2.
 
-Les mêmes constantes conviennent : h(x)≤x(1+ln(1/x)), donc f(α)≤γ sur 0<κ≤0.01, puisque κ(1+ln4079+ln100+3ln(1/κ)) est croissant sur cet intervalle et vaut moins de 0.28 à son extrémité. Alors η≤κ³/100+sqrt(3)κ/10<κ/2.
+The same constants work: h(x)≤x(1+ln(1/x)), so f(α)≤γ for 0<κ≤0.01, since κ(1+ln4079+ln100+3ln(1/κ)) is increasing on this interval and is less than 0.28 at its upper endpoint. Thus η≤κ³/100+sqrt(3)κ/10<κ/2.
 
-Fixer A,B, puis B,C, par moyennage produit deux classes C_l=aΔ et C_r=Δa de masse ≥1−η chacune (choisir a dans leur intersection, non vide). Leur intersection a masse >1−κ et cardinal |Δ∩a⁻¹Δa|. Si ce sous-groupe est propre, son ordre est au plus 30, simplement par Lagrange. Dès lors
+Fixing A,B and then B,C by averaging gives two cosets C_l=aΔ and C_r=Δa, each of mass ≥1−η (choose a in their nonempty intersection). Their intersection has mass >1−κ and cardinality |Δ∩a⁻¹Δa|. If this subgroup is proper, its order is at most 30 by Lagrange's theorem alone. Hence
 
     H(ν) ≤ ln30+h(κ)+κ ln244800 < ln60−γ,
 
-contradiction. Pour la dernière inégalité, majorer le membre de gauche à κ=0.01 : il est inférieur à 3.582, alors que ln60−γ>4.094−0.000001.
+a contradiction. For the last inequality, bound the left-hand side at κ=0.01: it is less than 3.582, whereas ln60−γ>4.094−0.000001.
 
-Reste le cas où a=(g,h) normalise Δ. Il implique que h⁻¹g centralise G dans J. Or le centralisateur de G dans J est trivial : une matrice commutant avec les deux unipotentes [[1,1],[0,1]] et [[1,0],[1,1]] doit être scalaire, puis son déterminant 1 impose le scalaire 1 en caractéristique 2. Les deux unipotentes appartiennent à G. Le programme joint confirme ce centralisateur par énumération. Ainsi N_{K₀}(Δ)=Δ. Les deux classes sont donc Δ, qui a masse ≥1−η, contradictoire avec ν(K₀\Δ)≥κ. Finalement Ψ<ln60−γ pour tous les types éloignés admissibles.
+It remains to consider the case where a=(g,h) normalizes Δ. This implies that h⁻¹g centralizes G in J. The centralizer of G in J is trivial: a matrix commuting with both unipotent matrices [[1,1],[0,1]] and [[1,0],[1,1]] must be scalar, and determinant 1 then forces the scalar to equal 1 in characteristic 2. Both unipotent matrices belong to G. The accompanying program confirms this centralizer by enumeration. Thus N_{K₀}(Δ)=Δ. Both cosets are therefore Δ, whose mass is ≥1−η, contradicting ν(K₀\Δ)≥κ. In conclusion Ψ<ln60−γ for all admissible distant types.
 
-**Comptage.** Exactement comme dans la note arbitréе, le nombre espéré de paires de types ν,Q dans le modèle de configuration est
+**Counting.** Exactly as in the reviewed note, the expected number of pairs of types ν,Q in the configuration model is
 
     multinomial(n;nν) · multinomial(m;mQ) / multinomial(4n;4nν).
 
-L'alphabet K₀ est fixe. Le nombre de types est polynomial en n, de même que les préfacteurs du calcul multinomial. Le nombre espéré de paires éloignées et quasi-satisfaisantes est donc au plus poly(n) exp(n(ln60−γ)). Pour n suffisamment grand, Markov assure avec probabilité ≥1−exp(-γn/4) que leur nombre est ≤60^n exp(-γn/2). Le conditionnement à la simplicité coûte un facteur borné. Le nombre de z ayant un tel partenaire est au plus le nombre de paires. C'est l'ensemble exceptionnel E_H. Intersecter avec l'événement d'expansion.
+The alphabet K₀ is fixed. The number of types is polynomial in n, as are the prefactors in the multinomial calculation. The expected number of distant, nearly satisfying pairs is therefore at most poly(n) exp(n(ln60−γ)). For sufficiently large n, Markov's inequality guarantees with probability ≥1−exp(-γn/4) that their number is ≤60^n exp(-γn/2). Conditioning on simplicity costs a bounded factor. The number of z with such a partner is at most the number of pairs. These z form the exceptional set E_H. Intersect with the expansion event.
 
-**Moitié locale.** Pour z hors E_H et t≤αm, la distance d=|D| est <κn. Le produit est latin dans J, donc chaque ligne de ∂₁D est violée. Par expansion, |∂₁D|≥2|N(D)|−4|D|≥3d/2. Donc d≤2t/3. ∎
+**Local part.** For z outside E_H and t≤αm, the distance d=|D| is <κn. The product is Latin in J, so every row in ∂₁D is violated. By expansion, |∂₁D|≥2|N(D)|−4|D|≥3d/2. Hence d≤2t/3. ∎
 
-Le même mécanisme marche pour SL₂(F_{4^d}) pour tout d fixé, avec constantes adaptées au cardinal de l'extension ; le centralisateur des deux unipotentes reste trivial. Il ne donne pas une borne uniforme si d croît avec n. Plus généralement, la condition déterminante dans la preuve entropique est N_{G×J}(Δ)=Δ, équivalente ici à C_J(G)=1, pas la seule non-solvabilité. Il ne faut donc pas en déduire une distinction générale entre groupes résolubles et non résolubles.
+The same mechanism works for SL₂(F_{4^d}) for every fixed d, with constants adjusted to the cardinality of the extension; the centralizer of the two unipotent matrices remains trivial. It does not give a uniform bound when d grows with n. More generally, the decisive condition in the entropy proof is N_{G×J}(Δ)=Δ, equivalent here to C_J(G)=1, not nonsolvability alone. One should therefore not infer a general distinction between solvable and nonsolvable groups.
 
-## 6. Pont algorithmique avec l'inversion approchée
+## 6. Algorithmic connection to approximate inversion
 
-Soit z hors E_H, y=F_H(z). Supposons qu'un calcul fournisse une proposition w dans J^n avec t≤αm violations. La rigidité mixte donne d(w,z)≤2t/3. Produire w'∈G^n en conservant les lettres de w dans G et en remplaçant les autres par l'identité. Toute coordonnée correcte de w est conservée, d(w',z)≤2t/3. Le décodage par référence proche de la PR #55 (`BallDecoder.lean`, sous l'expansion et dans la fenêtre de correction) termine alors si cette distance est dans son rayon. On peut réduire α davantage au besoin. Cela fournit un transfert effectif, pas une simple comparaison de distances.
+Let z lie outside E_H, with y=F_H(z). Suppose a computation supplies a candidate w in J^n with t≤αm violations. Mixed rigidity gives d(w,z)≤2t/3. Produce w'∈G^n by retaining the letters of w in G and replacing the others by the identity. Every correct coordinate of w is retained, so d(w',z)≤2t/3. The near-reference decoder of PR #55 (`BallDecoder.lean`, under expansion and within the correction range) then finishes the reconstruction if this distance is within its radius. One may reduce α further if necessary. This gives an effective transfer, not just a distance comparison.
 
-Pour une matrice de rang 2 X, le test du §3 donne une procédure polynomiale d'extraction **lorsque** son origine dans l'extension est certifiée. Plus généralement, si le même s satisfait les relations pour les déterminants et pour toutes les identités nécessaires hors t contraintes, on obtient une proposition w∈J^n à au plus t violations, et le transfert précédent s'applique. Les déterminants doivent être satisfaits pour toutes les variables afin que w soit une proposition dans J ; autrement les compter séparément dans le budget de réparation.
+For a rank-2 matrix X, the test in §3 gives a polynomial-time extraction procedure **when** its origin in the extension is certified. More generally, if the same s satisfies the relations for the determinants and all necessary identities outside t constraints, one obtains a candidate w∈J^n with at most t violations, and the preceding transfer applies. The determinants must be satisfied at every variable for w to be a candidate in J; otherwise count them separately in the repair budget.
 
-Sur un bon mot planté, une matrice de rang 2 exacte ne peut pas passer le test du §3 : b≠0 ferait qu'une coordonnée de a+θb est extérieure à K, alors que la rigidité mixte impose w=z∈G^n. Ceci n'exclut pas les matrices de rang 2 non issues de l'extension. Par exemple, à partir d'un témoin de base x, ajouter bbᵀ à xxᵀ, avec b₀=0 et un unique bloc non nul de rang matriciel 1, conserve toutes les identités quadratiques locales : les déterminants de ce bloc sont nuls et aucun produit croisé ne reçoit de contribution. Le rang devient 2, et la première colonne est déjà le témoin. Une matrice de rang 2 arbitraire n'a donc pas de comportement universel.
+On a good planted word, an exact rank-2 matrix cannot pass the test in §3: b≠0 would force a coordinate of a+θb outside K, whereas mixed rigidity forces w=z∈G^n. This does not exclude rank-2 matrices that do not arise from the extension. For example, starting from a base witness x, adding bbᵀ to xxᵀ, with b₀=0 and a single nonzero block of matrix rank 1, preserves all the local quadratic identities: the determinant of that block vanishes and no cross product receives a contribution. The rank becomes 2, and the first column is already the witness. There is therefore no universal behavior for an arbitrary rank-2 matrix.
 
-Une solution extensionnelle exacte non-base sur un mot public y certifie que y ne provient d'aucun témoin de base non exceptionnel au sens du §5. Elle ne certifie pas y∉Im_G(F_H) : des témoins de base exceptionnels peuvent coexister avec elle. Sur les hôtes construits de la réduction, de tels témoins extensionnels sont précisément fournis ; il n'y a pas de contradiction avec la rigidité aléatoire.
+An exact non-base extension solution for a public word y certifies that y does not come from any nonexceptional base witness in the sense of §5. It does not certify y∉Im_G(F_H): exceptional base witnesses can coexist with it. On the designed hosts of the reduction, such extension solutions are precisely what is supplied; this does not contradict rigidity on random hosts.
 
-## 7. Ce qui est nouveau, et ce qui reste à faire
+## 7. What is new and what remains
 
-| Pont | Résultat et statut |
+| Connection | Result and status |
 |---|---|
-| rang 2 ↔ solution extensionnelle | Critère exact pour les moments projetés, après un complément de Schur ; preuve sur papier, contrôle fini du corps |
-| extension → base (hôtes aléatoires, loi plantée) | rigidité mixte robuste ; preuve sur papier par le même comptage entropique, avec centralisateur dans un groupe différent |
-| extension approchée → réparation | arrondi sans perte sur les positions correctes ; décodeur du dépôt sous ses hypothèses |
-| extension sur hôtes construits → SAT | indication de Nicolas ; faits finis vérifiés ici, réduction complète non auditée dans cette passe |
-| temps polynomial général pour trouver un rang 1 | ouvert |
+| rank 2 ↔ extension solution | Exact criterion for projected moments after taking a Schur complement; paper proof, finite field check |
+| extension → base (random hosts, planted law) | robust mixed rigidity; paper proof by the same entropy count, with the centralizer taken in a different group |
+| approximate extension solution → repair | rounding with no loss at correct positions; repository decoder under its hypotheses |
+| extension on designed hosts → SAT | Nicolas's suggestion; finite facts verified here, full reduction not audited in this round |
+| general polynomial time to find rank 1 | open |
 
-Le calcul de rang deux dans l'extension fourni sur les hôtes construits est un objet instructif : si la réduction complète est correcte, il existe une famille NP-complète dont le rang un ne se décide pas simplement par l'existence d'une solution dans L. Notre théorème mixte montre que, sur les hôtes aléatoires, un algorithme qui résout exactement les instances plantées dans J résout déjà le problème d'inversion dans G avec probabilité 1−exp(-Ω(n)). Il reste à trouver un tel algorithme (ou à exclure tout algorithme uniforme polynomial) ; le théorème ne fait ni l'un ni l'autre. Pour P=NP, la réussite sur des hôtes aléatoires ne suffit pas : il faut une solution uniforme du problème NP-complet sur hôtes construits ou une autre réduction complète. Pour P≠NP, une impossibilité d'inversion même sur cette loi plantée suffirait si elle était établie contre tout algorithme polynomial.
+The rank-two computation in the extension supplied on the designed hosts is instructive: if the full reduction is correct, there exists an NP-complete family for which rank one cannot be decided simply by the existence of a solution in L. Our mixed theorem shows that on random hosts, an algorithm that solves planted instances exactly in J already solves the inversion problem in G with probability 1−exp(-Ω(n)). Finding such an algorithm (or excluding every uniform polynomial-time algorithm) remains open; the theorem does neither. Success on random hosts does not suffice for P=NP: a uniform solution to the NP-complete problem on designed hosts or another complete reduction is needed. For P≠NP, impossibility of inversion even on this planted law would suffice if established against every polynomial-time algorithm.
 
-### Vérifications et sources internes
+### Checks and internal sources
 
-- `A5-descente-F16-check.py` : énumération des deux groupes, décompositions d'ordre 17, puissance 119, centralisateur, polynômes minimaux et produit projeté. Exécuté avec succès.
-- PR #55 : https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/55 (décodage par référence proche, sous hypothèses).
-- PR #56 : https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/56 (plantations, produit direct, hôtes et masques).
-- Verdict de Nicolas sur la rigidité robuste communiqué dans la conversation ; il n'arbitre pas automatiquement le nouveau théorème mixte.
+- `A5-descente-F16-check.py`: enumeration of both groups, order-17 decompositions, the power 119, the centralizer, minimal polynomials and the projected product. Ran successfully.
+- PR #55: https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/55 (near-reference decoding, under its hypotheses).
+- PR #56: https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/56 (plantings, direct product, hosts and masks).
+- Nicolas's verdict on robust rigidity was communicated in the discussion; it does not automatically settle the new mixed theorem.
 
-Aucune recherche bibliographique nouvelle, aucun fichier Lean modifié ni recompilé. Cette note est incrémentale : pour la prochaine passe, distinguer la recherche d'une solution dans l'extension (déjà aussi informative que l'inversion sur bons hôtes plantés) de l'exploitation d'une matrice de rang deux quelconque (dont le caractère extensionnel est désormais testable).
+No new literature search; no Lean file modified or rebuilt. This note is incremental: in the next investigation, distinguish finding an extension solution (already as informative as inversion on good planted hosts) from using an arbitrary rank-two matrix (whose origin in the extension can now be tested).
