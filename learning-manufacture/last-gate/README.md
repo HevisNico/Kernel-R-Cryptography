@@ -868,3 +868,11 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   `lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`). It excludes per-cube
   lower bounds and compressions that do not use non-solvability; it does not exclude a polynomial
   inverter for A₅.
+- 2026-12-11: `HOST-MAP.md` §3.8: robust rigidity and random roots (two notes, refereed). Outside
+  e^{−γn/2} of the seeds, every word with t ≤ αm violated equations is within 2t/3 of the witness,
+  by an entropy gap on pair types (classical in substance, re-proving Proposition P on expanding
+  hosts with a weaker constant); simultaneous puncturing keeps d ≤ 2t; drawing the roots at random,
+  the direct product then bounds AC⁰[2] decoders that output words with o(n) violated equations, and
+  a Hamming form needs no rigidity. Deterministic cores in Lean (`lean/RobustRigidity.lean`,
+  `lean/RootSampling.lean`). It closes the transfer of the direct product; it does not separate A₅
+  from S₃, A₄ or D₅.

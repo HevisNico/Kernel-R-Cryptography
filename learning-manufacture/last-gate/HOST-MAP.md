@@ -30,9 +30,9 @@ and the host H″, rank across a cut, monomials, the compilation lemma, and (J1)
 hypotheses), with the parts completed in refereeing marked. So are bounded repair sets (§1.13) and
 §3.7 (the anchor lemma, exact decoding in a Hamming ball, port bits to inversion, the coset and
 four-letter reductions, modular votes, rank beyond quadratics), the port reductions given the
-expansion (1) and the joint count. So are the four notes of §3.8 (the planting on r balls, the
-direct product, cubes and masks, orbits and the cost of reads, cross normalisation), with the
-transfer to robust rigidity open.
+expansion (1) and the joint count. So are the six notes of §3.8 (the planting on r balls, the
+direct product, cubes and masks, orbits and the cost of reads, cross normalisation, robust
+rigidity with puncturing and random roots), which close the transfer of the direct product.
 Exact injectivity of every proposed variant of F_H, (NC_5′), (AI_p) for A₅ at p ∈ {2, 3, 5} beyond
 degree 2, (R-AI_p) beyond degree 2, (THR), and every unconditional bound beyond AC⁰[p] for
 membership and inversion are open. The elementary part of §§1.1–1.4 and Lemma 3.2 is in Lean
@@ -56,8 +56,8 @@ and so are the deterministic steps of bounded repair sets (`lean/RepairBound.lea
 deterministic cores of §3.7 (`lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`) and of §3.8 (`lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
-`lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`); list in §5; the rest is
-on paper.
+`lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`,
+`lean/RobustRigidity.lean`, `lean/RootSampling.lean`); list in §5; the rest is on paper.
 Nothing here uses Theorem A of `CIRCUIT-RUNGS.md` §5.5, which has been
 found false (erratum there).** Written up on
 2026-12-10.
@@ -228,7 +228,9 @@ of satisfiable right-hand sides. Main case: G = A₅, Δ = 4, random hosts.
   argument stops below AC⁰[3]. A failure bound per mask is the average bound up to 2^K. The gauge
   orbits are free and normalise the word to a unique representative; the normalised symbols cost
   (59/30)s reads in a free-letter model and, cross-normalised on outer motifs, are equivalent to
-  inversion. S₃ and A₄ pass every step, so hardness must use non-solvability.
+  inversion. Outside e^{−γn/2} of the seeds, a word with t ≤ αm violated equations is within 2t/3
+  of the witness (robust rigidity), so with random roots the direct product also bounds words with
+  o(n) violated equations. S₃ and A₄ pass every step, so hardness must use non-solvability.
 - **The doubled host H_ext** [paper, refereed]. The bit pair "z_{v*} = g versus z_{v*} = g′ on
   Im F_H" is exactly the fixed-cut pinned-split pair of an A₅ gadget curriculum on a doubled host
   with arities 3 and 4 and boundary degree 2. Theorem 2.1 of `CIRCUIT-RUNGS.md` holds for mixed
@@ -2772,10 +2774,11 @@ control.
 
 ### 3.8 Planted cubes, direct products, normalised symbols [paper, refereed; checked; Lean in part]
 
-Four refereed notes on inverting the whole word when the planting of R2 (Theorem 3.3″B) is placed on
-many balls at once, on the random hosts of §1.13; G = A₅ and g a 3-cycle unless said otherwise. None
-of them proves a bound beyond AC⁰[p], and nothing in them is specific to A₅: S₃ and A₄ pass every
-step, and D₅ every step where it was tested. They map where hardness of inversion cannot sit.
+Six refereed notes on inverting the whole word when the planting of R2 (Theorem 3.3″B) is placed on
+many balls at once, and on the robustness of inversion to violated equations, on the random hosts of
+§1.13; G = A₅ and g a 3-cycle unless said otherwise. None of them proves a bound beyond AC⁰[p], and
+nothing in them is specific to A₅: S₃ and A₄ pass every step, and D₅ every step where it was tested.
+They map where hardness of inversion cannot sit.
 
 **The planting on r balls** [paper, refereed; repaired; checked; Lean in part]. Take r centres whose
 balls of radius 2b + 1 are trees and pairwise more than 2(2b + 2) apart, and B = 2^b bits per
@@ -2810,16 +2813,20 @@ strong induction on the degree; p = N/2^B = 1/2 + O((d + 1)/√B).
   reads and a advice bits, finds all r centre letters with probability ≤ (100/99)·2^a·p^r;
   recovering a fraction q > 1/2 needs a ≥ (1 − H₂(q) − o(1))r. This needs d² = o(B), so B is
   polylogarithmic. Exact inversion needs only the unique witness of §1.13.
+- *Hamming form* [paper, refereed]. With the roots drawn at random (see *Random roots* below) and no
+  rigidity, on any host with separated tree balls, Pr[d(w,
+  Z) ≤ s] ≤ (100/99)·2^a·e^{−rD(1−δ‖p)}/(1 − β/δ) with β = s/(|U| − rL). So words within o(n) of Z
+  need a ≥ (1 − o(1))r, and (1/2 + ε)n right letters already need linear advice; this holds for Z₃
+  too.
 - *Ceiling*. The target at a fixed seed is a MOD₃ of literals, in depth-2 AC⁰[3], so no per-seed
   argument reaches AC⁰[3], AC⁰[6] or ACC⁰; this is below the NC¹ ceiling of §3.6. The bound holds
   for every group with an element of odd prime order (Z₃, S₃, A₄, D₅) and, with an involution and
   ω = −1, for every odd p; on every host with r separated tree balls.
-- *Transfer* [conditional, open]. Words with few violated equations need robust rigidity: T ≤ αm
-  violated equations imply distance ≤ ⌊2T/3⌋, except on e^{−cn} of the witnesses. Its local half is
-  expansion (1) of §3.7 (|∂₁D| > 1.5|D|); its global half needs Proposition P extended from t ≤ 3 to
-  αm differing outputs, which is open.
+- *Transfer* [paper, refereed]. Words with few violated equations reduce to right centre letters
+  through robust rigidity (below).
 - Excludes: such circuits that find r − o(r) centre letters with probability e^{−o(r)} and
-  a ≤ (1 − ε)r, or a fraction q > 1/2 with a ≤ (1 − H₂(q) − ε)r.
+  a ≤ (1 − ε)r, or a fraction q > 1/2 with a ≤ (1 − H₂(q) − ε)r, or a word within Hamming distance
+  o(n) of Z with a ≤ (1 − ε)r.
 - Does not exclude: AC⁰[3], ACC⁰, TC⁰, NC¹ or P/poly decoders; a ≥ r advice bits; any separation of
   A₅ from S₃, A₄ or Z₃.
 
@@ -2899,22 +2906,76 @@ search-to-decision reading of §1.13, with the public probes y_p⁻¹ and y_q⁻
 - Does not exclude: NP ⊆ P/poly or any circuit bound; hardness confined to middle motifs, B ≥ 2 or
   z⁰; an A₅/solvable separation; failure on hosts without expansion (1).
 
+**Robust rigidity and puncturing** [paper, refereed; checked; classical in substance; Lean in part].
+On the hosts of §1.13 with expansion (1): w.h.p. there is a set G_H of seeds of mass ≥ 1 − e^{−γn/2}
+such that, for every z ∈ G_H and *every* word w, d(F_H(z), F_H(w)) = t ≤ αm implies d(z, w) ≤ 2t/3,
+with γ = κ²/100 and α = κ³/100.
+- *Entropy gap*. A pair (z, w) has a vertex type ν on K = G² and a line type Q on K³ whose marginals
+  average to ν; a line agrees iff the product of its three letters lies in the diagonal Δ. The
+  expected number of pairs of a type is exactly
+  multinomial(n; nν)·multinomial(m; mQ)/multinomial(4n; 4nν) [checked: exhaustive enumeration], so
+  the exponent is Ψ = (4/3)H(Q) − 3H(ν). Subadditivity, the averaged chain rule and
+  D(Q‖ν⊗3) = 3H(ν) − H(Q) show that a far type (ν(K∖Δ) ≥ κ) with violation ≤ α and Ψ ≥ ln 60 − γ
+  would put mass > 1 − κ on aΔ ∩ Δa, of size |C(gh⁻¹)| ≤ 5 unless a ∈ Δ; both cases are impossible
+  since Z(A₅) = 1. So Ψ < ln 60 − γ, and Markov over the host gives G_H; one first moment covers
+  every w.
+- *Local half*. For d < κn, expansion gives |∂₁D| ≥ 2|N(D)| − 4|D| ≥ 3|D|/2, and every line meeting
+  D once is violated, so t ≥ 3d/2.
+- *Scale* [repaired]. The local half needs κ ≤ κ₀ ≈ 5·10⁻¹⁰, so α ≤ 1.3·10⁻³⁰; the host failure is
+  Θ(1/n) through expansion (1), and the type count bites only for n ≳ 10³⁴. The true gap on
+  structured families is about κ ln(1/κ) [checked], so the constants are conservative.
+- *Relation to §§1.13 and 3.7* [repaired]. On expanding hosts this re-proves Proposition P for every
+  1 ≤ t ≤ αm, with a weaker constant, and the unique witness with host failure O(1/n) instead of
+  Θ(n⁻²). It says nothing at adversarial words, where the fibre bound K of §3.7 is needed (e^m has
+  21 far-apart witnesses): the quantifier is "all seeds outside an exceptional set", not "every
+  centre".
+- *Puncturing*. If every variable outside a set S of centres touches at most one line of E(S), then
+  for z ∈ G_H and every w on V∖S with t exterior violations and t + 4|S| ≤ αm, d(w, z) ≤ 2t on V∖S,
+  simultaneously for all such S. An S given to the decoder costs log₂ C(n, |S|) bits of advice, and
+  roots inside S are unconstrained [repaired].
+- *Transfer* [paper, refereed, given the direct product]. With fixed roots, a word with
+  t ≤ (3/4 − ε)r violated equations has ≥ r − ⌊2t/3⌋ right centre letters, so the direct product
+  gives Pr ≤ e^{−γn/2} + (100/99)·2^a·e^{−rD(q‖p)} with q ≥ 1/2 + 2ε/3; punctured, t ≤ (1/4 − ε)r
+  and q ≥ 1/2 + 2ε. This closes the transfer of the direct product.
+  - *Random roots* [paper, refereed; classical in substance; checked]. Draw the r roots greedily and
+    uniformly among non-conflicting tree-ball centres, independently of Z. For every fixed set D,
+    E|R ∩ D| ≤ r|D|/(|U| − rL), so Markov and double counting over (Z, R) give
+    Pr[≤ t violated] ≤ e^{−γn/2} + (100/99)·2^a·e^{−rD(1−δ‖p)}/(1 − β/δ), β = (2t/3)/(|U| − rL).
+    Hence t = o(n) needs a ≥ (1 − o(1))r, and t ≤ τn needs a ≥ (1 − H₂(δ) − o(1))r for δ ∈ (2τ/3,
+    1/2): the tolerance grows from 3r/4 to the whole window αm. This supersedes the fixed-root
+    arithmetic, kept for the punctured case. Repairs: the host failure is O(polylog/n);
+    r = ⌊|U|/(2L)⌋ avoids a ln n loss; C and A may depend on anything independent of Z, and A may be
+    any a-bit function of Z.
+- *Twin test*. S₃, A₄ and D₅ satisfy every step with the same constants [checked], and for groups
+  with Z(G) ≠ 1 one more step is needed (a central s with s³ ≠ e) [repaired]. So it is a robustness
+  bridge, not a separator.
+- Excludes: far near-solutions outside e^{−γn/2} of the seeds; the AC⁰[2] decoders of the direct
+  product that output words with o(n) violated equations when a ≤ (1 − ε)r, or with ≤ τn violated
+  equations (τ ≤ 4α/3) when a ≤ (1 − H₂(δ) − ε)r for some δ ∈ (2τ/3, 1/2).
+- Does not exclude: AC⁰[3], ACC⁰, NC¹ or P/poly decoders; a ≥ r advice bits; t > αm; adversarial
+  words and exceptional seeds; non-expanding hosts; any separation of A₅ from S₃, A₄, D₅ or Z₂.
+
 **[Lean in part]** (§5: `lean/DirectProduct.lean`, `lean/PlantedReads.lean`, `lean/MaskCubes.lean`,
-`lean/OrbitPivots.lean`, `lean/CrossNormal.lean`). In Lean: the direct-product lemma over any field
-with ω ≠ 0, 1, its density and total-degree forms, F₄ and the two-block check; the exponents,
-internal products and leaf letters of the full-ball gauge, and the leak of a binary sub-tree; fresh
-masks and the uniformity of the ball's letters for each x; moments, tails, the advice union and the
-100/99 averaging, decision trees of depth L as polynomials of degree ≤ L, and Razborov–Smolensky;
-the quantifiers over masks, the bad-mask bound, the AC⁰ recogniser of a cube, the one-hot decoder
-and first-positive selection; the normalised symbol and its four deterministic position pairs, the
-bound k(G)/|G| with the values for A₅, A₄ and commutative groups, canonical masks, the free action,
-pivots and the unique representative, and the read bound for adaptive strategies; the motif
-identities and solution sets, the A₅ count 3300 of 3600, the seed density 275/486, propagation given
-no small stopping set, greedy colouring and simultaneous normalisation, the 9^R spread and the
-reading from an exact decider. Not in Lean: tree balls, separation and the greedy count on random
-hosts, ε_H, the transfer and robust rigidity, the twin tests and every control beyond the class
-counts, the binomial count and the 59/30 threshold, the seed concentration and the stopping-set
-bound, expansion, Proposition P and every circuit size.
+`lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`,
+`lean/RootSampling.lean`). In Lean: the direct-product lemma over any field with ω ≠ 0, 1, its
+density and total-degree forms, F₄ and the two-block check; the exponents, internal products and
+leaf letters of the full-ball gauge, and the leak of a binary sub-tree; fresh masks and the
+uniformity of the ball's letters for each x; moments, tails, the advice union and the 100/99
+averaging, decision trees of depth L as polynomials of degree ≤ L, and Razborov–Smolensky; the
+quantifiers over masks, the bad-mask bound, the AC⁰ recogniser of a cube, the one-hot decoder and
+first-positive selection; the normalised symbol and its four deterministic position pairs, the bound
+k(G)/|G| with the values for A₅, A₄ and commutative groups, canonical masks, the free action, pivots
+and the unique representative, and the read bound for adaptive strategies; the motif identities and
+solution sets, the A₅ count 3300 of 3600, the seed density 275/486, propagation given no small
+stopping set, greedy colouring and simultaneous normalisation, the 9^R spread and the reading from
+an exact decider; the coset and centraliser core, the entropy gap with D(Q‖ν⊗3) = 3H(ν) − H(Q) and a
+mass bound in place of Pinsker, the exact first-moment count, rigidity and puncturing given
+expansion and no far partner, and the fixed-root transfer; the greedy sampler as an explicit law,
+its step and expectation bounds, Markov, the double counting and the consequences. Not in Lean: tree
+balls, separation and the greedy count on random hosts, ε_H, the configuration model conditioned on
+simplicity and the type-count asymptotics, Pinsker, the set U and the bound L, the twin tests and
+every control beyond the class counts, the binomial count and the 59/30 threshold, the seed
+concentration and the stopping-set bound, expansion, Proposition P and every circuit size.
 
 ## 4. Inversion through the universal lemma, and the doubled host H_ext
 
@@ -3260,8 +3321,8 @@ the repository.
 `lean/RepairBound.lean`, `lean/AnchorCube.lean`, `lean/BallDecoder.lean`,
 `lean/PortInversion.lean`, `lean/CosetReading.lean`, `lean/FourLetters.lean`,
 `lean/BeyondQuadratic.lean`, `lean/DirectProduct.lean`, `lean/PlantedReads.lean`,
-`lean/MaskCubes.lean`, `lean/OrbitPivots.lean` and `lean/CrossNormal.lean`; the theorem names and
-the audit are in their entries in `RESULTS.md`).
+`lean/MaskCubes.lean`, `lean/OrbitPivots.lean`, `lean/CrossNormal.lean`, `lean/RobustRigidity.lean`
+and `lean/RootSampling.lean`; the theorem names and the audit are in their entries in `RESULTS.md`).
 - In Lean: satisfiability of C_b as membership of b in Im F_H (§1.1); the Z₃-twist with its
   position form and the non-injectivity of F_H when 3 | |G|, so for A₅ (§1.2); the
   host-independent twists, for n ≥ 3 and hosts with injective scopes, and the abelian criterion for
@@ -3437,6 +3498,15 @@ the audit are in their entries in `RESULTS.md`).
   `colorable_of_degree_le`, `colorable_primal`, `hostMap_normaliseAll_colour`, `union_bound_two_n`,
   `card_diffSet_run_le_nine`, `decider_reading`, with the stopping-set bound and the absence of
   quasi-collisions as hypotheses.
+- In Lean (§3.8, `lean/RobustRigidity.lean`): `cosets_of_meet`, `card_inter`,
+  `mem_normalizer_diag_iff`, `card_centralizer_le_five`, `coset_alternative`, `ent_le_three_ent`,
+  `kld_eq`, `ent_le_chain_A5`, `mul_mass_le_kld`, `entropy_gap`, `first_moment`, `robust_rigidity`,
+  `punctured_rigidity`, `card_rightRoots_ge`, `transfer_bound`, `transfer_bound_punct`, `q_ge`, with
+  expansion, the absence of far partners and the local incidence condition as hypotheses.
+- In Lean (§3.8, `lean/RootSampling.lean`): `card_avail_ge`, `stepProb_greedy_le`,
+  `expect_hitCount_le`, `expect_greedy_le`, `prob_roots_good`, `double_counting`, `transfer_note`,
+  `sqrt_choice`, `kl_one_sub_half`, `kl_one_sub_ge`, `transfer_sqrt`, `transfer_linear`, with robust
+  rigidity and the direct-product tail as hypotheses.
 - Not in Lean: the counts (the fraction of §1.2, the A₄ and kernel families, the frequency of P1 ∪
   P3 on random hosts), the converse that only P1 ∪ P3 can leave C(t), the failure of (INJ_gen), full
   F₂-rank, stopping sets and the first moments, §2 (Theorem 2.3), Lemma 3.1, the gluing lemma and
@@ -3453,7 +3523,8 @@ the audit are in their entries in `RESULTS.md`).
   Stallings ranks, folding, (R1), (R2), (Cyc2), the frame words, the return of the erased letter and
   the expansion of random hosts). For §3.7: expansion and the joint count on random hosts,
   propagation C and C′, hypothesis B, the minimax step, the A₄ control and every circuit size. For
-  §3.8: tree balls and their count on random hosts, ε_H, robust rigidity, the twin tests, the
+  §3.8: tree balls and their count on random hosts, ε_H, the configuration model conditioned on
+  simplicity and the type-count asymptotics, Pinsker, the set U and the bound L, the twin tests, the
   59/30 threshold, the seed concentration, the stopping-set bound and every circuit size.
 
 ## 6. Literature
@@ -3714,8 +3785,9 @@ or abstracts), except where marked.
   - a lower bound against a reused intermediate layer above modular votes or quadratic phases; such
     a proof, like the magnification statement of §3.7, must use non-solvability (the A₄ control).
 - **Planted cubes and normalised symbols** (§3.8):
-  - robust rigidity: no word far from the witness violates at most αm equations; its global half is
-    Proposition P extended from t ≤ 3 to αm differing outputs;
+  - the bridge to exact inversion: robust rigidity followed by the ball decoder of §3.7 (radius ρn ≫
+    (2/3)αm) should turn words with ≤ αm violated equations into the witness, on typical seeds; not
+    yet written or refereed;
   - the converse for middle motifs, B ≥ 2 or the single representative z⁰: computing the normalised
     symbols from all of Y is as hard as inversion;
   - an ingredient specific to A₅: every step of §3.8 holds for S₃ and A₄, where inversion is in P,
@@ -3846,3 +3918,13 @@ or abstracts), except where marked.
   `lean/CrossNormal.lean`). Excludes: per-seed or per-cube bounds beyond AC⁰[3]; compressions that
   do not use non-solvability. Does not exclude: a polynomial inverter for A₅; any separation of A₅
   from S₃, A₄ or D₅. Status, §0, §5 and §8 updated.
+- 2026-12-11: §3.8, two more refereed notes. Robust rigidity (classical in substance; repaired: the
+  scale, the relation to §§1.13 and 3.7, the cost of a punctured set, groups with a centre): outside
+  e^{−γn/2} of the seeds, every word with t ≤ αm violated equations is within 2t/3 of the witness,
+  by an entropy gap on pair types; with simultaneous puncturing, this closes the transfer of the
+  direct product. Random roots (classical in substance; repaired: host failure, parameters, the role
+  of R): the tolerance grows from 3r/4 to o(n) and to the whole window αm, and a Hamming form needs
+  no rigidity. Their deterministic cores in Lean (`lean/RobustRigidity.lean`,
+  `lean/RootSampling.lean`). Excludes: far near-solutions on typical seeds; AC⁰[2] decoders with
+  a ≤ (1 − ε)r that output words with o(n) violated equations. Does not exclude: decoders beyond
+  AC⁰[2]; any separation of A₅ from S₃, A₄ or D₅. Status, §0, §5 and §8 updated.
