@@ -2,7 +2,7 @@
 
 11 December 2026. **Draft research notes for arbitration. No claim of P = NP, P ≠ NP or NP ⊄ P/poly.**
 
-This directory preserves the eleven incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The original notes are in French, in chronological order; their statements, caveats, and reported finite computations are preserved. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
+This directory preserves the twelve incremental notes and their finite checkers from the discussion following PR #56. It is a standalone checkpoint, not a change to the established theorem statements in [HOST-MAP.md](../../HOST-MAP.md) or to the Lean audit. The original notes are in French, in chronological order; their statements, caveats, and reported finite computations are preserved. The checkers and paper arguments still need independent review. This archival commit does not claim a new Lean build or a fresh complete replay of the checks.
 
 ## Baseline and prerequisites
 
@@ -29,6 +29,7 @@ Three precursor notes:
 | [10](Kernel-R-increment-10-reparation-sylow.md) | Repair from a known old witness using three Sylow lifts | Exact for locally commuting repairs, or a bounded number of specified exceptions; uniform nullity paper proof on typical hosts. |
 | [Review 10](arbitrage-10-isolement-holonomie.md) | Radius-three isolation, correction to the local proof, holonomy filter and syndrome weight | Given merged #56 hypotheses, typical planted old words have no valid distinct neighbor at distance ≤3. No conditional holonomy counting theorem or universal repair algorithm. |
 | [11](Kernel-R-increment-11-cycles-peeling-et-copie.md) | Parallel peeling in cyclic closed regions; fixed-background NC¹ ceiling; copy and holonomy distinctions | Deterministic under the stated expansion and rigidity hypotheses. Exactly two incidence cycles cannot sustain an internal stopping set. A SAT reduction with a different background or macroscopic region remains open; no unconditional lower bound or exclusion of all copy gadgets. |
+| [12](Kernel-R-increment-12-fonds-arbitraires-et-encodage.md) | Arbitrary fixed backgrounds, constant quotient of distant completions, localized NC¹ decoding | Given expansion and joint counting of merged #56: at most K exterior branches, with diameter ≤2s/3 inside each; non-uniform circuits of size O(K(s+1)). Localized randomized projections imply non-uniform NC¹ containment, not an unconditional impossibility of general randomized isolation. Uniformly finding exterior branches remains open. |
 
 Additional review material: [kernel-r-sc57-mesures.md](kernel-r-sc57-mesures.md) (added in the intervening branch commit; retained unchanged).
 
@@ -67,6 +68,7 @@ The notes describe the finite counts and what each computation checks. These pro
 - Audit the fixed-diagonal two-direction reductions separately from the unrestricted four-violation reduction; test the quotient of padding variables.
 - Check the radius-three corollary under #56's hypotheses, and the holonomy filter at fixed support and exception set; do not assume independence of cycle holonomies after conditioning on repairability.
 - Arbitrate increment 11's parallel peeling and cycle-count arguments; distinguish free internal completions from deterministic fan-out and from open-port copy relations. Study macroscopic regions or alternative backgrounds separately, without transferring planted guarantees to worst-case reductions.
+- Arbitrate increment 12's closure and quotient argument, with the fixed-background quantifiers and the joint-count radius explicit. Study uniform discovery of the exterior branches or genuinely global randomized reductions separately; isolation alone does not give a planted distribution.
 - Keep the uniform certificate-selection / repair algorithm and a lower bound for **all** polynomial-time algorithms explicitly open. Do not infer either from finite experiments, NP-completeness or a lower bound on one solver.
 
 No changes to Lean files, the main paper, or the existing status table are proposed at this checkpoint.
