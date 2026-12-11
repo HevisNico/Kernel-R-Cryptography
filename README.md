@@ -6,7 +6,7 @@
 
 A learning system whose final state can be computed before the run cannot hide its past. A system that can hide its past has no such formula. This repository proves where that boundary lies and how hard the hidden side is. It then follows the hardness as far as it goes: from one analog cell of kernel-R, through the perceptron and hinge-loss SGD, to a single open question about circuits for a product map over $A_5$. Answering that question would give $\mathrm{NP}\not\subseteq\mathrm{P/poly}$.
 
-Here, **forging** means producing *some* admissible history that reaches the public state exactly. "Lean" means machine-checked against the standard axioms; "paper" means a written proof, refereed where stated. **Nothing here proves $\mathrm{NP}\not\subseteq\mathrm{P/poly}$.**
+Here, **forging** means producing *some* admissible history that reaches the public state exactly. "Lean" means machine-checked against the standard axioms; "paper" means a written proof, refereed where stated. 
 
 ## Main results at a glance
 
