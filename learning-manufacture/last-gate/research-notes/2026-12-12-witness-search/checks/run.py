@@ -124,6 +124,18 @@ CONTROLS = {
         "Parity tree 1225 leaves 2048 monomials, degree-four witness 35",
         "Signature minima [2, 4, 8, 16]", "Switch products 13, nonzero monomials 16384",
     ],
+    "check_adaptive_queries.py": [
+        "Omission tests 11264 nontrivial repairs 242 restored tests 45056",
+        "Adaptive paths 27 cell assignments 23328",
+        "Shared corner samples 9216", "Budget and sampling margins passed",
+    ],
+    "check_relabeled_pin.py": [
+        "Final readout cases 1024 fiber sizes and ranks [(136, 37), (120, 37)]",
+        "Triple differences at -1, 0, 1 [4, 56, 4]",
+        "Exact reweighting, projected masses 735",
+        "Successful pairs 480, free orbits 8 fallback orbit 60",
+        "Conjugated mask evaluations 216000",
+    ],
 }
 
 

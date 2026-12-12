@@ -66,6 +66,15 @@ The two programs from the four-entry archive ran before and after translation of
 
 The original program `check_kernel_r_sparsity.py` was unavailable. The [independent implementation](checks/check_sparsity.py) uses its own seeded family sample. It records 3,522 reduction steps on 1,500 families. The 5,558 steps in the source refer to the original sample. The 1,225-leaf enumeration also tests a degree-four monomial beyond the interpolation range.
 
+## Adaptive batch queries and 60 labels
+
+Both English manuscripts retain their section and equation numbering. Neither original companion program was included. The [run record](checks/README.md) reports independent examples.
+
+| Manuscript | Editorial scope | Checks |
+|---|---|---|
+| [Adaptive queries to whole batches](adaptive-batch-queries.md) | Section 3 describes the omission argument without conditioning on rejection. Section 6.1 makes the growth condition $\ln B=o(n)$ explicit for distinct samples. The simultaneous test requires control of all terminal quadratic readouts. | [Greedy omission, repairs, product fibers and corners](checks/check_adaptive_queries.py) |
+| [A 60-way control on the original host](relabeled-pin.md) | Sections 2–3 concern the explicit trace for $L$. Section 6 separates the orbit count for $L_*$, the reweighted cell laws and the conditional compiler assertion. The exact counts within each side of the true binary test are stated explicitly. | [Readout, signatures of the triple difference, weights and conjugation](checks/check_relabeled_pin.py) |
+
 ## Dossier references
 
 | English material | Source sections |
@@ -130,3 +139,5 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | check_kernel_r_deux_listes.py | 7511f28c81a0d2c1cade21aa73a3bcce7e57aced256987b066e8f1ef155f1ba6 |
 | check_kernel_r_une_perte.py | 32403691ee75cf4c1665e6d947b2ba2bbc89b93bbca9dbeb73771aa0d3c88202 |
 | Kernel-R-Exponential-Sparsity(1).md | 15826695c4d996943414faf588655f5377f3c79802a2ce75dca254e6481f6cd1 |
+| Kernel-R-Adaptive-Batch-Queries(1).md | 64cf7465ed5f7a73d07c5ed780a8f3fd21f7c098865b6c85a6e09aaee6566959 |
+| Kernel-R-Relabeled-Pin(1).md | 9aa4df538eadea85ba63fc4224fde398bff3e311bf16aeaafcf46309ce2aefcf |

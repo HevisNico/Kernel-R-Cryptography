@@ -8,6 +8,14 @@ The [one-gate game](one-gate.md) makes the question precise. [Eight or nine diff
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
 
+## Adaptive queries and a 60-way control
+
+[Adaptive queries to whole batches](adaptive-batch-queries.md) studies the true pivot. A procedure can choose its next batch from earlier replies, reading up to $\lfloor\kappa n^{0.27}\rfloor$ batches of at most $\lfloor n^{0.73}\rfloor$ rows and $\lfloor n^{0.46}\rfloor$ extra rows. At the end it can inspect the whole array through a restricted test. For a terminal test of row degree $b$, the proposed comparison factor between pin laws is $(60!)^{C'b}$, independent of the number of replies. Section 6.1 constructs two lists for traces whose terminal readouts all satisfy (11).
+
+[A 60-way control on the original host](relabeled-pin.md) shows why the choice of label still matters. For the label $L$, one trace eliminates every relabeled positive at the final gate and preserves every true positive. The 60 classes have equal probabilities under the cell laws. The variant $L_*$ has exactly equal counts over all balanced words, with a fallback that can read the entire array. The explicit final-gate proof applies to $L$. A corresponding total loss for $L_*$ remains conditional on the compiler hypothesis.
+
+Both arguments use a partition into cells of 60 hidden positions. A cell law fixes the permutation of the pin cell and chooses the others independently. It covers a subset of the balanced words. The [finite checks](checks/README.md) include adaptive transcripts, conditional sampling, rational weights and group actions.
+
 ## How many conjunctions does the true pivot need?
 
 [Exponential sparsity for the true pivot](exponential-sparsity.md) studies $n=60K$ with $K$ a growing power of two. Take any fixed host. On the two balanced slices with pivot letters $e$ and $(1\,2\,3)$, an exact XOR of conjunctions of row tests accepting at most two letters requires $\exp(\Omega(n))$ terms. A pair of hidden reference words produces the same public input, while parity interpolation forces opposite values for any sufficiently sparse representation.
@@ -143,4 +151,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-three programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-five programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.

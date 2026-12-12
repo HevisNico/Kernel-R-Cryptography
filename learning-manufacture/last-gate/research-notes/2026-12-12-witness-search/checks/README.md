@@ -37,12 +37,23 @@ python3 checks/run.py
 | [Two finite lists](check_finite_lists.py) | Exact rational inequalities, 23,841 budget and threshold pairs, 896 duality cases, hash collisions, layers, routing and eight synchronized traces. |
 | [Batch interactions](check_batches.py) | Three ranks of 59, eight systems of 99 columns, 59,049 rectangles, two ranks of 37, five majority sizes and all 16,384 points of a relabeled cube. |
 | [Exponential sparsity](check_sparsity.py) | 19,683 collisions, 200 translates, 1,500 intersecting families, 2,047 packet multiplicities, 126 balanced paths, 1,225 tree leaves, 2,048 anchored monomials, four signature minima and a 14-switch expansion. |
+| [Adaptive queries](check_adaptive_queries.py) | 11,264 omissions, 242 nontrivial repairs, 45,056 expansion tests after repair, 27 transcripts on 23,328 cell assignments and 9,216 samples with shared corners. |
+| [Relabeled pin](check_relabeled_pin.py) | 1,024 final readouts, two ranks of 37, 735 projected masses, 480 successful anchor pairs in eight free orbits, a fallback orbit and 216,000 mask evaluations. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 33 programs and 7 JSON comparisons.
+Passed 35 programs and 7 JSON comparisons.
 ~~~
+
+## Reproducing the adaptive and relabeling tests
+
+~~~sh
+python3 -B checks/check_adaptive_queries.py
+python3 -B checks/check_relabeled_pin.py
+~~~
+
+Both programs use the standard library. The [adaptive example](../adaptive-batch-queries.md) tests the two repairs on eight nine-slot rows. Separate three-letter models enumerate an adaptive transcript and sample both states of each difference block with shared choices across corners. The [relabeling example](../relabeled-pin.md) checks the conditional readout, exact rational reweighting and the conjugation action of $A_5$. These independent examples test finite identities. They leave the asymptotic host estimates and the conditional phase comparison to mathematical review.
 
 ## Reproducing the sparsity tests
 
