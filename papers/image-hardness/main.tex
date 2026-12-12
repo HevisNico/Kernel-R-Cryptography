@@ -158,7 +158,7 @@ Let $G=A_5$ and let $p$ be a prime. W.h.p.\ over a random host $H$:
   uniform $z$, outputs a preimage with probability $\beta$ satisfies
   \[
   \beta\le\max\bigl(e^{-c_2n/3},\;S\exp(-n^{0.0967/(k+4)-o(1)})\bigr),
-  \qquad c_2=7.87\cdot10^{-5}.
+  \qquad c_2=7.876\cdot10^{-5}.
   \]
 \end{enumerate}
 \end{mainthm}
@@ -176,12 +176,14 @@ some host with this property has an $\ACC$ circuit of polynomial size for
 membership in $\Img F_H$, then $\NCone\subseteq\ACC$ (non-uniformly).
 \end{mainthm}
 
-Theorem~\ref{thm:B} is Theorem~\ref{thm:NC1}. Both theorems follow from one
-statement for every finite group: w.h.p., every word program of length
+Theorem~\ref{thm:B} is Theorem~\ref{thm:NC1}. Theorem~\ref{thm:A}(i) and
+Theorem~\ref{thm:B} follow from one statement for every finite group: w.h.p., every word program of length
 $n^{0.193-o(1)}$ projects into $\Img F_H$ (Theorem~\ref{thm:words}). Its proof
 uses a rigidity theorem for the solutions of $F_H(z)=e$ off a sublinear closed
 region (Theorem~\ref{thm:R}), and local gadgets on a tree around one
-constraint.
+constraint. Theorem~\ref{thm:A}(ii) uses in addition the quasi-collision bound
+(Proposition~\ref{prop:P}) and a gauge on the same tree
+(Section~\ref{subsec:gauge}).
 
 The next results concern one erased output. For a constraint $j$ (the
 \emph{root}) write $Y=F_H(z)$ for a uniform $z$, and $Y_{-j}$ for the
@@ -544,11 +546,14 @@ Let $X$ be a finite set.
 \item (I5) Let $\xi\sim\pi$ and $B=\ind{\xi\in S}$. Then $H(\pi)=H(B)+
   H(\xi\mid B)\le h(t)+t\ln|S|+(1-t)\ln|X\setminus S|$.
 \item (I6) $H(\pi)\ge\sum_x\pi(x)\ln(1/\max\pi)=\ln(1/\max\pi)\ge1-\max\pi$.
-\item (I7) Take a coupling $(\xi,\xi')$ with $\Pr[\xi\ne\xi']=\TV(\pi,\pi')$.
-  By Fano's inequality~\cite[Theorem~2.10.1]{CT06},
-  $H(\xi\mid\xi')\le h(\delta)+\delta\ln|X|$ when $\delta\le1/2$, so
-  $H(\pi)\le H(\xi,\xi')\le H(\pi')+h(\delta)+\delta\ln|X|$, and symmetrically.
-  For $\delta>1/2$ the bound exceeds $\ln|X|$ and is trivial.
+\item (I7) Take a coupling $(\xi,\xi')$ with $t:=\Pr[\xi\ne\xi']=
+  \TV(\pi,\pi')\le\delta$. By Fano's inequality~\cite[Theorem~2.10.1]{CT06},
+  $H(\xi\mid\xi')\le h(t)+t\ln|X|$, so $H(\pi)\le H(\xi,\xi')\le
+  H(\pi')+h(t)+t\ln|X|$, and symmetrically.
+\item The function $t\mapsto h(t)+t\ln|X|$ increases on
+  $[0,|X|/(|X|+1)]$ and is at least $\ln|X|$ beyond. If $\delta\le
+  |X|/(|X|+1)$, we may replace $t$ by $\delta$. Otherwise the bound is at least
+  $\ln|X|\ge|H(\pi)-H(\pi')|$ and is trivial.
 \end{itemize}
 \end{proof}
 
@@ -810,6 +815,12 @@ constraints of $H'$ only involve variables of $V'$, so $F_{H'}(z)$ is defined
 for $z\in G^{V'}$.
 \end{definition}
 
+In the configuration model a variable may have two points in one constraint.
+There we count \emph{points} instead of constraints: $U$ is closed if every
+variable with a point in a slot of $U$ has exactly one or exactly four of its
+points in slots of $U$, and $I(U)$ and $B(U)$ are the variables with four and
+with one such point. On a simple host this is the definition above.
+
 By Lemma~\ref{lem:structure}(c), the set $U_j$ of a tree-like constraint is
 closed, with interior $I_j$ and boundary $\Lambda_j$.
 
@@ -935,7 +946,8 @@ So $z$ is constant equal to $g^*\in\Om$. For $U=\emptyset$, $V'=[n]$. \qed
 %======================================================================
 
 Throughout this section $H$ is simple and $4$-regular, $j$ is tree-like of
-depth $d\ge2$, and we use the notation of Lemma~\ref{lem:structure}: the root
+depth $d\ge1$ (the killers of Lemma~\ref{lem:killers} and
+Theorem~\ref{thm:words} need $d\ge2$), and we use the notation of Lemma~\ref{lem:structure}: the root
 variables $u_1,u_2,u_3$, the region $U=U_j$, the tree variables $I=I_j$ and
 the leaves $\Lambda=\Lambda_j$. If a tree variable $v$ is at position $\pi$ in
 a child constraint $c$, its \emph{first} and \emph{second} children in $c$ are
@@ -1169,7 +1181,8 @@ Let $G=A_5$ and let $H$ satisfy the hypotheses of Theorem~\ref{thm:words}
   $4^\delta\le2^d$ there is a literal projection $\pi_\phi$ with
   $\phi(x)=1-\ind{\pi_\phi(x)\text{ encodes a point of }\Img F_H}$.
 \item Suppose that for some constants $a,k_0$ and all large $n$ some host $H_n$
-  with the property (a) has an $\ACC$ circuit of depth $k_0$ and size $n^a$
+  with the property (a), for $d=d(n)$ as in Corollary~\ref{cor:words}, has an
+  $\ACC$ circuit of depth $k_0$ and size $n^a$
   deciding membership in $\Img F_{H_n}$. Then every function in $\NCone$ has
   $\ACC$ circuits of polynomial size.
 \end{enumerate}
@@ -1182,9 +1195,10 @@ Let $G=A_5$ and let $H$ satisfy the hypotheses of Theorem~\ref{thm:words}
   otherwise. Theorem~\ref{thm:words} gives $\pi_\phi=\onehot\circ y^P$.
 \item (b) Let $f\in\NCone$ on $k$ bits, computed by formulas of depth
   $\delta\le c\log_2k$. Take $n$ with $2^{d(n)}\ge4^\delta$; since
-  $2^{d(n)}=n^{0.1934-o(1)}$, $n=k^{11c}$ suffices for large $k$. The circuit
+  $2^{d(n)}=n^{0.1934-o(1)}$, the least multiple of $3$ that is at least
+  $k^{11c}$ suffices for large $k$. The circuit
   for $\Img F_{H_n}$, composed with $\pi_\phi$ and a negation, computes $f$ in
-  depth $k_0$ and size $n^a=k^{11ac}$.
+  depth $k_0+1$ and size $O(k^{11ac})$.
 \end{itemize}
 \end{proof}
 
@@ -1262,7 +1276,7 @@ For every law $Q$ on $\cG$ with $\nu=\bar m(Q)$:
 \item if $\nu(\Gamma\setminus\Delta)\ge\delta_0$, then $\Psi(Q)\le\ln|G|-
   c(\delta_0)$.
 \end{enumerate}
-For $G=A_5$, $\eta_2=0.01352\ldots$ and $c(1/92)=1/(1.5\cdot92^2)=7.87\cdot
+For $G=A_5$, $\eta_2=0.01352\ldots$ and $c(1/92)=1/(1.5\cdot92^2)=7.876\cdot
 10^{-5}$.
 \end{lemma}
 
@@ -1323,7 +1337,7 @@ $F_H(z)$ and $F_H(z')$ differ in at most one coordinate satisfies
 N_H\le|G|^ne^{-c_2n/2}.
 \]
 So the inputs that have a collision or quasi-collision partner form a fraction
-at most $e^{-c_2n/2}$. For $A_5$, $c_2=7.87\cdot10^{-5}$.
+at most $e^{-c_2n/2}$. For $A_5$, $c_2=7.876\cdot10^{-5}$.
 \end{proposition}
 
 \begin{proof}
@@ -1375,7 +1389,8 @@ for every $z$, so the hypothesis cannot be dropped.
 
 \subsection{The word gauge}\label{subsec:gauge}
 
-Let $H$, $j$ and $d$ be as in Section~\ref{sec:words}, and let $A$ be a word
+Let $H$ be as in Section~\ref{sec:words}, let $j$ be tree-like of depth
+$d\ge1$, and let $A$ be a word
 assignment from root words $U_1,U_2,U_3$ of length at most $2^{d-1}$
 (Definition~\ref{def:words}). Each tree variable $v$ receives two
 \emph{masks} $\lambda_v,\rho_v\in G$, defined from the top, some of them
@@ -1407,8 +1422,8 @@ z(\varsigma,x)_w=\varsigma_w\ (w\notin I).
 For every seed $\varsigma$ and every $x$:
 \begin{enumerate}[label=(\alph*)]
 \item $F_H(z(\varsigma,x))_j=\lambda_{u_1}U_1(x)U_2(x)U_3(x)\rho_{u_3}$;
-\item for a child constraint $(a,b,c)$ of a variable of level $<d$,
-  $F_H(z(\varsigma,x))=\lambda_a\rho_c$, independent of $x$;
+\item for a child constraint $c'=(a,b,c'')$ of a variable of level $<d$,
+  $F_H(z(\varsigma,x))_{c'}=\lambda_a\rho_{c''}$, independent of $x$;
 \item every other coordinate of $F_H(z(\varsigma,x))$ is independent of $x$
   or depends on $x$ through one letter;
 \item for every $x$, $\varsigma\mapsto z(\varsigma,x)$ is $|G|$-to-one onto
@@ -1642,9 +1657,9 @@ when $k<c_2n/2$.
 
 \begin{definition}
 A root $j$ of a simple host is a \emph{frame} if, with $v_1=W(j,1)$ and
-$v_2=W(j,2)$: no constraint other than $j$ contains both $v_1$ and $v_2$; $v_1$
-is at position $1$ in each of its three other constraints; and $v_2$ is at
-position $3$ in each of its three other constraints.
+$v_2=W(j,2)$: $v_1$ is at position $1$ in each of its three other
+constraints, and $v_2$ is at position $3$ in each of its three other
+constraints.
 \end{definition}
 
 \begin{proposition}[Two worlds]\label{prop:twoworlds}
@@ -2202,15 +2217,20 @@ the opposite group. The correspondence is as follows.
     Theorem~\ref{thm:RS}(b) as a hypothesis: \texttt{rung\_AC0p\_word}.
   \end{itemize}
 \item The gauge and Proposition~\ref{prop:U}: \texttt{wordGauge},
-  \texttt{card\_seed\_eq\_card\_fibre} (\texttt{WordGauge.lean}); the
-  deduction of Theorem~\ref{thm:R2}, with Theorem~\ref{thm:RS}(a) and the
-  conclusion of Proposition~\ref{prop:P} as hypotheses:
-  \texttt{rung\_inversion} (\texttt{InversionRung.lean}).
+  \texttt{card\_seed\_eq\_card\_fibre} (\texttt{WordGauge.lean}). The
+  deduction of Theorem~\ref{thm:R2} is formalised in a special case, in
+  \texttt{InversionRung.lean}. There \texttt{rung\_inversion} uses a tree gauge for
+  an embedding $\iota\colon\Z_q\to G$ on $3\cdot2^d$ bits, takes as hypotheses
+  the conclusion of Proposition~\ref{prop:P} at $j$ and
+  \texttt{SmolenskyApprox} (an approximation bound for $\mathrm{MOD}_q$ to
+  error $1/(4q)$, which combines Theorem~\ref{thm:RS}(a) with
+  Lemma~\ref{lem:cube}), and ends with $(1-\beta)^t+t\theta\le1/(4q)$ in place
+  of the constants $0.1+0.1$ used here.
 \item Lemma~\ref{lem:matching}: \texttt{exists\_matching}; the identity
   $b(W_s(x))=b(s)\oplus f(x)$ of Lemma~\ref{lem:plant}:
   \texttt{bitA5\_planted} (\texttt{WordGauge.lean}).
 \item Proposition~\ref{prop:shortcut}: \texttt{bit\_of\_membership}
-  (\texttt{UniqueBit.lean}).
+  (\texttt{UniqueBit.lean}), with the weaker size bound $|G|s+|G|$.
 \item Proposition~\ref{prop:twoworlds} for the target $Y_j$:
   \texttt{two\_completions}, \texttt{predictor\_floor\_a5},
   \texttt{err\_prob\_ge\_a5} (\texttt{TwoWorlds.lean}). The Lean pair of
@@ -2246,7 +2266,7 @@ All of these depend only on the axioms \texttt{propext},
 \emph{Not formalised:} Section~\ref{sec:random}; Theorem~\ref{thm:R};
 Proposition~\ref{prop:P} and Lemma~\ref{lem:pair}; the configuration model and
 all probabilistic statements; the circuit lower bounds of
-Theorem~\ref{thm:RS}; Theorem~\ref{thm:Barrington}; Construction~\ref{con:Hstar}
+Theorem~\ref{thm:RS}; Lemma~\ref{lem:cube}; Theorem~\ref{thm:Barrington}; Construction~\ref{con:Hstar}
 and Lemma~\ref{lem:Hstar}; the circuit envelope of the self-reduction; and
 Fact~\ref{fact:CL}.
 
