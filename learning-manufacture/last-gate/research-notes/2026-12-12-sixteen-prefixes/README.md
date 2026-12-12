@@ -8,7 +8,18 @@ A fixed two-gate trace can expose all 16 indices by destroying every dependence.
 
 **Status.** The reduction, finite trace classification and degree bounds below do not prove either equality or separation of P and NP. The Boolean argument is self-contained apart from standard SAT completeness. Its interpretation as an erased group bit uses the designed-host construction of PR #62. No random-host hypothesis, slot compiler, or reduction from random hosts is used.
 
-**Follow-up.** [Choosing a dependence from public clauses](public-choice.md) constructs the rank-14 trace of §3 directly from an ordered family of 3-CNFs. The extractor reads no live mask. On a second family with the same projected solutions as the input formulas, the local rules can leave all 16 indices. The [companion program](kernel_r_public_choice.py) reproduces both outcomes.
+## From a formula to a safe deletion
+
+The question is whether one can choose a useful trace from the input alone. The following notes study increasingly general input formats and give examples where the proposed rules stop.
+
+| Note | What the procedure recovers | Limitation |
+|---|---|---|
+| [Choosing a dependence from public clauses](public-choice.md) | Two prime eliminations expose a shared weight and determine the prefix. | The original method uses a variable order. Its local rules miss the 5,272-clause example. |
+| [Recovering the two counters](recovering-the-two-counters.md) | A signed permutation can hide the internal variable names. The decoder recovers the moduli and feasible weights from the adder tables. Bounded projection solves the 5,272-clause example. | A [155-clause instance](projective31.cnf) retains all 16 indices although only index 15 is live. |
+| [Recovering a formula from a scrambled graph](projection-and-rounding.md) | Boolean projection reconstructs a source formula up to signed renaming. On the worked graph it gives four unit clauses, while the specified rounding tests keep all 16 indices. | The recovered formula can be an arbitrary SAT instance. |
+| [What one marked bit costs at modulus three](zero-three.md) | One simultaneous projection requires exactly $L$ additional coordinates per false index on a family with $52L+66$ left vertices. Sharing deductions recovers all four bits in polynomial time there. | A connected 396-column example defeats repeated propagation. The exponent in the exact search bound can be linear. |
+
+The tests use only the standard library. The [counter tests](check_choice63.py) reuse the [original generator](kernel_r_public_choice.py). The [signed-interface decoder](kernel_r_order_free.py) also supports multiple possible lifts of a congruence. A surviving candidate alone does not certify satisfiability.
 
 ## 1. Which two results can be combined?
 
@@ -199,3 +210,20 @@ The [original program](check_kernel_r_sixteen.py) checks the clause criterion an
 The [independent row-elimination check](check_all_first_gates.py) allows the first gate to vary in the original selector coordinates. It enumerates 172 distinct first product tables, including 140 nonlinear ones. For each nonlinear first table, counting ordered second factors with multiplicity reproduces the table in Section 4. Across both affine and nonlinear first gates it checks 77,184 distinct ordered pairs of product tables. In the 16,800 cases of rank 14 with four exposed points it also verifies the plane and polarization identities of Section 5.
 
 These finite checks leave the full host construction and the general mathematical arguments to independent review.
+
+### Reproducing the follow-up experiments
+
+Run these commands from the same directory with assertions enabled. The large arithmetic run constructs over a million clauses. The projective instance is expected to return all 16 candidates. Its unique solution is verified separately in the stress run.
+
+~~~sh
+python3 -B kernel_r_public_choice.py
+python3 -B kernel_r_public_choice.py --extended
+python3 -B check_choice63.py --stress
+python3 -B choice63.py projective31.cnf
+python3 -B kernel_r_order_free.py
+python3 -B kernel_r_order_free.py --large
+python3 -B kernel_r_degree_three.py
+python3 -B zero_three.py
+~~~
+
+The [graph checks](kernel_r_degree_three.py) include the 159,936-edge example. The [modulus-three checks](zero_three.py) compare exact search with exhaustive enumeration on 575 small systems. The search theorem assumes a polynomial-time rational linear programming routine. The implementation uses exact simplex arithmetic and certifies its decisions without a polynomial pivot bound.
