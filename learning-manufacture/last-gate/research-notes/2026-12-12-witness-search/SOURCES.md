@@ -35,6 +35,18 @@ The three manuscripts use the same nine-letter host. Their [independent programs
 
 The condition ruled out is a uniform upper bound on the minimum weight of a sound nonnegative cover for each loss. A bound that permits exceptional mass remains open. The counterexample does not refute the earlier [prediction reduction](section-7.md).
 
+## Short traces, exceptional addresses and a constant cover
+
+These three editions preserve the numbered equations and distinguish two ways of using independent slots. The manuscript *Concentrating the loss at one AND gate*, cited as [F] in the constant-cover note, was unavailable for this collection. The [earlier one-gate paper](one-gate.md) is a different manuscript. Both cover arguments state their common 28-slot premise in §2. Its proof remains outside the scope of the checks.
+
+| Manuscript | Editorial scope | Independent checks |
+|---|---|---|
+| [Eight or nine differences](differences.md) | English translation of the $5/7$ proposal. The [supplement](proofs/differences.md) reviews the two pivot procedures, then proposes fixed-row and prediction-list extensions. | [Layouts, pivots, compensation and fibers](checks/check_differences.py) |
+| [Exceptional addresses](exceptional-addresses.md) | English edition of the long-address argument. Section 7 now conditions the balanced atom count on injectivity from §8.1. Section 9 retains the finite-list criterion with all negatives. | [Interpolation, mixed differences, packing and counting](checks/check_exceptional_addresses.py) |
+| [Does a constant number of losses suffice?](constant-cover.md) | English translation of the repeated-table argument and the separate degree theorem. Theorem A is conditional. Theorem B uses neither [F] nor a phase comparison. | [Repeated lists, closure, reverse assignment and two-loss families](checks/check_constant_cover.py) |
+
+The companion programs cited in these three inputs were unavailable. The [run record](checks/README.md) reports independent implementations and their actual sample sizes. The two cover papers give alternative derivations with different parameters. Their equation numbers and constants are local to each paper.
+
 ## Dossier references
 
 | English material | Source sections |
@@ -87,3 +99,6 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-One-Gate(1).md | 0adca739f81d16659872196caa8c001982207bc32b457517e0f652420e790aed |
 | Kernel-R-Loss-and-Masking(1).md | b19ff73d05e8e8e4a6a691e536bf29e1da5dd11cd952a4fc8f010877ce4f40aa |
 | Kernel-R-Section-7-Counterexample(2).md | 34ddeb912dc527f286b12a034c4215ab5006e08cc64d155841e26cd92122d5b8 |
+| Kernel-R-Huit-ou-neuf-differences(1).md | bd02a79a17dd2379dbccd0167be3bf85e9d85d422296a6b9e948c3de8db2b3e9 |
+| Kernel-R-Exceptional-Addresses(1).md | 5c9ac050c6badc14b771851247637151a8a64260ed45893d0a24d3b6bd402700 |
+| Kernel-R-Couverture-constante(1).md | 7f9590372dc82730e1a69ec79dc24c9e965566864282bec383296e54c7ba798b |

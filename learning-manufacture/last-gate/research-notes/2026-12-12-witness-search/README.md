@@ -1,12 +1,27 @@
-# Kernel R · Witness search, one-gate losses and the cost of covering them
+# Kernel R · Witness search, one-gate losses and constant covers
 
 **Research notes for review · 12 December 2026**
 
 How many positive inputs can one AND gate eliminate from a parity argument for hidden-bit recovery? A positive input survives while every quadratic readout that vanishes on the negatives also vanishes there. Each gate can shrink this set. The aim is to find a single distribution on positives under which each loss has small mass, even when the circuit knows the host and the distribution.
 
-The [one-gate game](one-gate.md) makes that question precise. [Loss and masking](loss-and-masking.md) gives exact survival for short traces. The [cover counterexample](cover-counterexample.md) shows why even a very rare loss can be expensive to cover. The proposed bound on all covers fails. The minimax question for polynomial budgets and the separation of complexity classes remain open.
+The [one-gate game](one-gate.md) makes the question precise. [Eight or nine differences](differences.md) proposes complete survival through $\lfloor c n^{5/7}\rfloor$ gates on typical hosts. [Does a constant number of losses suffice?](constant-cover.md) studies what a polynomial-size solver would imply far beyond this range. Its constant-cover argument assumes a specified construction with 28 independent slots. Its row-degree argument is independent of that assumption.
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
+
+## What a polynomial solver would imply
+
+Start with [§§1–2 of the constant-cover note](constant-cover.md). A loss is a set of positives leaving the survivor set at one gate. A cover in these two papers takes a union of such losses from possibly different traces. The full negative set is used for every loss.
+
+| Argument | Conclusion proposed for review | Dependency |
+|---|---|---|
+| [Eight or nine differences](differences.md) | No positive is lost through $\lfloor c n^{5/7}\rfloor$ gates. Small consistent quadratic systems have balanced solutions at each prescribed pin. | The [supplement](proofs/differences.md) examines rank extraction and proposes extensions to fixed products and prediction lists. |
+| [Exceptional addresses](exceptional-addresses.md) | For every selected positive set, one loss misses at most a polynomial remainder plus a $2^{-\Omega(n^{5/7})}$ fraction under a polynomial solver. Section 9 gives a finite-list criterion. | The long addresses use the quadratic-system estimate and the independent-slot premise S. |
+| [Constant cover, Theorem A](constant-cover.md) | Repeated tables give a proposed equivalence between a polynomial solver and a cover by an absolute constant $J$ of losses of polynomial-size traces on typical hosts. | The 28-slot premise in §2, called S in the other paper, is unverified here. The small-slice argument uses Theorem B. |
+| [Constant cover, Theorem B](constant-cover.md) | A trace of arbitrary length preserves every positive if each produced bit on balanced negatives has row degree at most $\lfloor D/2\rfloor$ for $D=\lfloor c'\sqrt n/\log n\rfloor$. | Section 8 uses balanced blocks, closure and private differences independently of S and phase comparison. |
+
+The outstanding condition in (13) of the last note asks whether for each fixed $d\ge1$ there are infinitely many sizes at which **every** choice of $J$ losses within $n^d$ gates misses a common positive. The point can depend on all the traces. A result for the uniform balanced law alone would have different quantifiers. No separation of complexity classes is claimed.
+
+The [earlier counterexample](cover-counterexample.md) addresses a different cost. It makes a single rare loss expensive to dominate by a sound nonnegative function measured in quadratic-phase weight. That result is compatible with the new conditional arguments about unions of losses.
 
 ## Following one positive through a trace
 
@@ -109,4 +124,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-four programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-seven programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
