@@ -51,6 +51,29 @@ CONTROLS = {
         "block 4 supports detected 65535", "Thinning estimates 992",
         "Residual dimension counts 10", "masked affine functions 2048 minimum 511",
     ],
+    "check_one_gate.py": [
+        "Corners 8, transitions 1800", "lost points [976, 315, 924]",
+        "Balancing coefficients [2047, 1280] six slices, monomials 16462",
+        "Synthetic loss families 8", "Ranks of augmentation powers [59, 59, 59, 59, 59, 59, 59, 59, 59]",
+        "Balanced triple cubes 16, corners 524288 nonzero sums 10",
+    ],
+    "check_loss_and_masking.py": [
+        "A5 binary ranks [59, 59, 59, 59, 59] compensations 4320",
+        "Contracted pair patterns by defect [(0, 1), (1, 5), (2, 11), (3, 16), (4, 4)]",
+        "Four-position pair configurations 93 third-row hit splits 993",
+        "Label strings 1092 19-column mean 262143/262144",
+        "Pin 0 words 6435 moments 11", "Pin 1 words 6435 moments 11",
+        "Original traces 128", "('replays', 512)", "Paired-block hit profiles 46",
+        "Invertible binary 3 by 3 matrices 168 restriction pairs 10752",
+    ],
+    "check_cover_counterexample.py": [
+        "A5 multiplier triples 216000", "Nonzero code frequencies 127 weights 4 12",
+        "Code inputs 16384 tag and guess equality pairs 16384",
+        "Six-bit quadratics up to sign 2097152 peak gap 9/16",
+        "loss sizes [0, 0, 0, 0, 0, 64]", "loss sizes [0, 0, 0, 0, 0, 448]",
+        "Seven-bit class ranks [29, 29] nonconstant slices 126 exact cost 7/6",
+        "Hypergraphs 1024 satisfying the interval condition 378",
+    ],
 }
 
 

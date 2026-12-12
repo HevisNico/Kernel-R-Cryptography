@@ -25,16 +25,31 @@ python3 checks/run.py
 | [Quadratic certificates](check_quadratic_certificates.py) | 87,480 matrix evaluations, 300 graph cases, 409,600 affine trace tests and 120 tenfold differences over 122,880 cube corners. |
 | [State production](check_state_production.py) | Exhaustive binary subspace tests through three triples, 2,097,152 quadratics up to sign, 12,800 producer/input pairs, a two-factor code and a one-gate relaxation with best success 56/64. |
 | [Parity repair](check_parity_repair.py) | All 1,536 pattern selections and 19,683 baseline pairs, 88,560 interpolation cases, 3,000 one-gate trials, 11,520 prefix inequalities, 4,096 overlapping-row assignments, plus tree, field, support and list controls. |
+| [One gate](check_one_gate.py) | Eight missing corners, 1,800 binary transitions, six balanced slices and 524,288 corners of balanced switch cubes for the cubic calculation. |
+| [Loss and masking](check_loss_and_masking.py) | 4,320 compensations, 37 contracted pairs, two exact rational corrections on 6,435 words each, 512 masked replays and 993 third-row hit splits for the four-position argument. |
+| [Cover counterexample](check_cover_counterexample.py) | 216,000 multiplier triples, 127 code frequencies, 2,097,152 six-bit quadratics, the two ten-bit traces, the $7/6$ cover expansion and all 1,024 three-uniform hypergraphs on five vertices. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 21 programs and 7 JSON comparisons.
+Passed 24 programs and 7 JSON comparisons.
 ~~~
+
+## Running just the one-gate and cover checks
+
+From the same research directory, run the three programs individually with assertions enabled. Only the first needs NumPy.
+
+~~~sh
+python3 -B checks/check_one_gate.py
+python3 -B checks/check_loss_and_masking.py
+python3 -B checks/check_cover_counterexample.py
+~~~
+
+These programs use fresh instances. The one-gate program compares survivors by direct negative spans and by annihilating quadratics. The masking program solves the small Gram systems over the rationals. The cover program checks the expansion and the class ranks used in the dual proof. The asymptotic host arguments require separate review.
 
 ## Running just the prediction and circuit checks
 
-From the same research directory, each of the four new checks runs independently. The first three require NumPy. The parity program uses only the Python standard library.
+From the same research directory, each of the following four checks runs independently. The first three require NumPy. The parity program uses only the Python standard library.
 
 ~~~sh
 python3 -B checks/check_prediction.py
