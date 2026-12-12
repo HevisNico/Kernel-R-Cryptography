@@ -1386,7 +1386,7 @@ techniques localise below its threshold.
 - **Kernels.** W.h.p. (at the rate 1 − Θ(n⁻²), set by pairs of variables sharing their four constraints), ker_{F_q} M = {a·1 : 3a = 0} for every fixed prime q: the constants over F₃, zero over F₂ and F₅. By an exact first moment (H(T) ≤ 2H(π), exponent −H(π)/3), the threshold n/3, and a direct count of small stopping sets that replaces the recalled expansion. Over F₂ and F₅ this is classical for (3, 4)-regular LDPC matrices; over F₃ no reference was found.
 - **Membership in proper subgroups is in P.** With the host as advice, the outputs having a witness in a proper subgroup (all of which lie in a maximal S₃, D₅ or A₄) are recognised by layer elimination, exactly and in polynomial time. So Im F_H ∈ P/poly iff Im F_H ∖ E_H ∈ P/poly: a P/poly bound must be about outputs all of whose witnesses generate A₅.
 - **The planted witness is unique,** with probability 1 − Θ(n⁻²) over (H, z); off a set of hosts of probability O(n⁻²), the inputs with a collision partner form a fraction ≤ e^{−cn}.
-- **Rare quasi-collisions (Proposition P).** If Z(G) has no element of order 3, the inputs having a partner whose image differs in at most one output form a fraction ≤ e^{−c₂n/2} w.h.p. (c₂ = 8.05·10⁻⁵ for A₅); the same with up to three outputs.
+- **Rare quasi-collisions (Proposition P).** If Z(G) has no element of order 3, the inputs having a partner whose image differs in at most one output form a fraction ≤ e^{−c₂n/2} w.h.p. (c₂ = 7.876·10⁻⁵ for A₅, corrected from 8.05·10⁻⁵ and proved in full in [`papers/image-hardness`](../papers/image-hardness/main.pdf)); the same with up to three outputs.
 - **Search to decision.** With probability 1 − O(1/n) over H, a membership oracle inverts F_H with success ≥ 1 − 2n·e^{−c₂n/2}, deterministically, with about 6·10³·n queries: each variable with a first and a last position is read by multiplying it by elements of orders 3 and 5 and testing the candidate outputs (wrong candidates differ in 1 to 3 outputs and are rejected by quasi-rigidity), then propagation closes, since no stopping set of size ≤ 0.45n exists.
 - **One bit.** For the table b of 30 ones on A₅ given there, the conjugation code b(y s⁻¹hs) has minimum distance 18; a predictor of b(y_j) with small constant error inverts F_H (Viderman's decoding repairs the errors), and an exact membership circuit gives a predictor with error ≤ 59·e^{−c₂n/2}.
 - **Consequence at P/poly.** Inversion with success 1 − 2n·e^{−c₂n/2}, or one-bit prediction with error e^{−√n}, is a sufficient target: failing it against polynomial-size circuits on good hosts gives `ImageLowerBoundHost`, hence NP ⊄ P/poly (`np_not_in_ppoly_image` with ECinNP).
@@ -1460,7 +1460,10 @@ is named:
   `hostMap_draw_root`). Over A₅, q = g = (0 1 2) and q = h = (0 3 1) give one visible tuple with the
   root outputs e and (0 1)(2 3), in both product conventions (`two_completions`,
   `root_word_hA_rev`): every predictor of Y_j from Y_{−j}, of any complexity, errs on one of the two
-  draws, with probability ≥ 60^{−n} (`predictor_floor_a5`, `err_prob_ge_a5`).
+  draws, with probability ≥ 60^{−n} (`predictor_floor_a5`, `err_prob_ge_a5`). Both root outputs
+  have b = 0, so for the bit b(Y_j) the floor needs another pair: q = e and q = (2 3 4) give the
+  roots e and (0 4 2) ((1 2 3) in the opposite convention), with bits 0 and 1 in both conventions (paper [`papers/image-hardness`](../papers/image-hardness/main.pdf); checked by
+  computer, not in Lean).
 - **Two values.** For e₀ ≠ s₀, on the visible tuples for which exactly one of the completions by
   e₀ and by s₀ lies in Im F_H, a membership circuit pinned at e₀ decides which, at the same size
   (`twoValue_of_membership`); so `TwoValueLowerBoundHost` gives `ImageLowerBoundHost`

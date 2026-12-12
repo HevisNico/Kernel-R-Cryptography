@@ -901,3 +901,8 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
 - 2026-12-12: `HOST-MAP.md` §3.2‴D written up as a paper with full proofs,
   [`papers/quadratic-tests`](../../papers/quadratic-tests/main.pdf), refereed again; the constant at
   p = 2 improves to 7.3·10⁻³⁶.
+- 2026-12-12: `HOST-MAP.md` §§1.12–1.13, 3.3″–3.3‴ and 3.6 written up as a paper with full proofs,
+  [`papers/image-hardness`](../../papers/image-hardness/main.pdf), refereed again. It covers
+  AC⁰[p] at every prime for A₅, NC¹-hardness under projections, the erased bit, and the
+  equivalence on designed hosts. It also brings corrections: c₂ = 7.876·10⁻⁵, the two-world pair
+  for the bit, and the padding of the designed hosts.

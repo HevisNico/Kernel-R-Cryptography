@@ -672,6 +672,10 @@ designed rather than random, and for weak bounds.
     the convention (στ)(i) = σ(τ(i)) of Lean; read z directly, by (z, e′, e″) with e′, e″ forced
     to e, or take y = (1 2)(3 4), which reads z in both. (iii) Simplicity: (x, y, z) and (x, z, y)
     share their support until the occurrences are separated.
+    - *Padding, made explicit* [paper [`papers/image-hardness`](../../papers/image-hardness/main.pdf), refereed; checked for N = 3, 4, 5]. The ties
+      w_kAB = e above do not give degree 4 in general. The paper's construction: four copies,
+      separation of the occurrences, then three cyclic partitions of each class into blocks of four.
+      Lean covers the earlier model only.
   - *Existential statements.* The same family gives `TwoValueLowerBoundHost` with
     (e₀, s₀) = (e, [a, y]), so `BitMissingLowerBound` ⟺ `ImageMissingLowerBound` ⟺
     `TwoValueMissingLowerBound` ⟺ NP ⊄ P/poly: ⇒ in Lean (§3.6, with ECinNP), ⇐ on paper, modulo
@@ -992,6 +996,11 @@ asymptotic, and the statements are empty below n ≈ 10⁸–10¹⁰.
     then give ln|G| − Ψ ≥ c₂ = min(δ₀²/1.5, 1/24, η₂), δ₀ = 1/91, where η₂ solves
     ln|G| − η = h(2ε) + (1 − 2ε) ln c_G + 2ε ln(|G|² − c_G), ε = √(1.5η). For A₅: c_G = 5,
     η₂ = 0.0135, c₂ = 8.05·10⁻⁵. ∎
+  - **Correction** [paper [`papers/image-hardness`](../../papers/image-hardness/main.pdf), refereed]. The mass condition bears on the law of z, while
+    the Pinsker–Fano step is applied to the mean marginal m̄(Q), which the free constraint moves by
+    at most 1/n in total variation. So δ₀ = 1/92 (for n ≥ 8372), and c₂ = 1/(1.5·92²) = 7.876·10⁻⁵
+    for A₅, instead of 8.05·10⁻⁵. The paper proves the one-output case in full; the case of 2 or 3
+    outputs is not used there.
   - With t ≤ 3 free constraints, the same bound holds for the pairs whose images differ in 1 to 3
     outputs [completed in refereeing, not re-refereed]. Both are consistent with the known families
     (§§1.2–1.5), which are exponentially rare, and with "never injective". The hypothesis on Z(G)
@@ -2224,6 +2233,18 @@ its entropy, expansion and stopping-set arguments, Lemma T and the configuration
 check that one h of order 2 or 5 kills every non-trivial g ∈ Ω₃ for A₅, the NC¹ corollary through
 the word problem of A₅, and Proposition C.
 
+- **Paper.** A self-contained write-up with full proofs, refereed again as a paper: [`papers/image-hardness`](../../papers/image-hardness/main.pdf).
+  It covers Theorem R, the projection of word programs, the AC⁰[p] and NC¹ corollaries, the gauge
+  and average-case inversion of §3.3″ (R2), the erased bit of §3.6 and the designed hosts of §1.12.
+  Repairs made there:
+  - Lemma T is rooted at a constraint, with failure ≤ 20·36^d/n.
+  - The deviation step of Theorem R uses an explicit expansion 7t/4 for t ≤ 10⁻⁸n.
+  - Corollary R′ goes through Proposition P.
+  - In R2 the test has size S + poly(n).
+  - c₂ = 7.876·10⁻⁵ (§1.13).
+  - The two-world pair for the bit (§3.6).
+  - The padding of the designed hosts (§1.12).
+
 ### 3.4 The open statements [open]
 
 - **(AI_p) for A₅ at p ∈ {2, 3, 5}**: Im F_H has no annihilator of degree o(n), or n^{Ω(1)}, over
@@ -2756,6 +2777,11 @@ the image bound; the lower bounds themselves are hypotheses, and are open.
   q = g = (0 1 2) and q = h = (0 3 1) give one visible tuple with the root outputs e and (0 1)(2 3),
   in both product conventions: every predictor of Y_j from Y_{−j}, of any complexity, errs on one of
   the two draws, with probability ≥ 60^{−n}, a non-zero floor, not a large one.
+  - *Correction for the bit* [paper [`papers/image-hardness`](../../papers/image-hardness/main.pdf), refereed; checked]. Both root outputs above have
+    b = 0 for the table of §1.13, so this pair gives no floor for b(Y_j). The pair q = e and
+    q = (2 3 4) gives the root outputs e and (0 4 2) ((1 2 3) in the opposite convention), with bits
+    0 and 1 in both conventions. This was checked by computer, not in Lean. `bit_predictor_floor`
+    applies to it.
 - *Two values.* For e₀ ≠ s₀, on the visible tuples for which exactly one of the completions by e₀
   and by s₀ lies in Im F_H, a membership circuit pinned at e₀ decides which, at the same size; so
   `TwoValueLowerBoundHost` gives `ImageLowerBoundHost`, and `TwoValueMissingLowerBound` refutes
@@ -4307,3 +4333,12 @@ or abstracts), except where marked.
 - 2026-12-12: §3.2‴D as a self-contained paper (`papers/quadratic-tests/`), refereed again: no
   error; one count of 3.2‴S tightened at p = 2 (c = 7.3·10⁻³⁶ instead of 1.26·10⁻³⁷); the linear
   attack stated for every host with m > n. No change to the Lean files.
+- 2026-12-12: §§1.12, 1.13, 3.3″, 3.3‴ and 3.6 written up as a second paper with full proofs
+  (`papers/image-hardness/`), refereed again: no blocking or important error. Corrections recorded
+  in place:
+  - c₂ = 7.876·10⁻⁵ for A₅ (δ₀ = 1/92);
+  - the two-world pair for the bit (the Lean pair gives two bits 0);
+  - an explicit padding for the designed hosts;
+  - the constant of Lemma T;
+  - the expansion step of Theorem R.
+  No change to the Lean files.

@@ -1,0 +1,2416 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathop{\mathbb{E}}}
+\DeclareMathOperator{\vars}{vars}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Sol}{Sol}
+\DeclareMathOperator{\enc}{enc}
+\DeclareMathOperator{\onehot}{oh}
+\DeclareMathOperator{\err}{err}
+\DeclareMathOperator{\UC}{UC}
+\DeclareMathOperator{\MOD}{MOD}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega_3}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\ACp}{\mathrm{AC}^0[p]}
+\newcommand{\ACz}{\mathrm{AC}^0}
+\newcommand{\ACC}{\mathrm{ACC}^0}
+\newcommand{\NCone}{\mathrm{NC}^1}
+\newcommand{\Ppoly}{\mathrm{P}/\mathrm{poly}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\ind}[1]{[\,#1\,]}
+
+\title{The image of a random group-product map:\\ modular lower bounds,
+$\mathrm{NC}^1$-hardness and an erased bit}
+\author{Nicolas Breuillaud}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite group and let $H$ be a $3$-uniform host on $n$ variables
+whose $m$ constraints are ordered triples $(a,b,c)$. The map
+$F_H\colon G^n\to G^m$ sends $z$ to the tuple of products $z_az_bz_c$. We
+study membership in its image $\Img F_H$, on random simple $4$-regular hosts
+($m=4n/3$), as a target for circuit lower bounds.
+\begin{itemize}[leftmargin=*]
+\item For every finite $G$, with high probability, every word program over $G$
+  of length $n^{0.193-o(1)}$ projects into $\Img F_H$: each input bit is sent
+  to output coordinates, and the output tuple lies in the image if and only if
+  the program evaluates to the identity.
+\item For $G=A_5$ and every prime $p$, deciding membership in $\Img F_H$ needs
+  depth-$k$ $\mathrm{AC}^0[p]$ circuits of size $\exp(n^{0.0967/k-o(1)})$, and
+  depth-$k$ $\mathrm{AC}^0[p]$ circuits of size $S$ invert $F_H$ on average
+  with success at most $\max(e^{-cn},S\exp(-n^{0.0967/(k+4)-o(1)}))$.
+\item For $G=A_5$, membership is $\mathrm{NC}^1$-hard under non-uniform
+  projections; polynomial-size $\mathrm{ACC}^0$ circuits for it would give
+  $\mathrm{NC}^1\subseteq\mathrm{ACC}^0$.
+\end{itemize}
+The proofs rest on a rigidity theorem for the solutions of $F_H(z)=e$ off a
+sublinear region, and on a bound on quasi-collisions: with high probability,
+the inputs whose image agrees with another image in all but one coordinate
+form a fraction $e^{-\Omega(n)}$. We then erase one output $y_j$ and ask for a
+fixed balanced bit of it. An exact membership circuit of size $s$ gives a
+predictor of size $O(s)$ whose error is at most that fraction, and a predictor
+with error below $2^{-k}$ computes every function on $k$ bits that has a short
+$A_5$ program. On explicit, designed, simple $4$-regular hosts, the bit on
+unique completions has polynomial-size circuits if and only if
+$\mathrm{NP}\subseteq\mathrm{P}/\mathrm{poly}$. Solvable controls ($S_3$,
+dihedral groups, $A_4$), whose membership is in polynomial time on random
+hosts, satisfy the same modular bounds. No lower bound against
+$\mathrm{NC}^1$, $\mathrm{TC}^0$ or $\mathrm{P}/\mathrm{poly}$ is claimed.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The map and the question}
+
+Let $G$ be a finite group. A \emph{host} $H$ on the variables $[n]$ is a
+sequence of $m$ \emph{constraints}; constraint $j$ is an ordered triple
+$W(j)=(W(j,1),W(j,2),W(j,3))$ of variables. The host defines
+\[
+F_H\colon G^n\to G^m,\qquad F_H(z)_j:=z_{W(j,1)}\,z_{W(j,2)}\,z_{W(j,3)}.
+\]
+This is a regular-host, linear-stretch variant of the block-local candidate
+$x_ix_jx_k$ over a group such as $A_5$ proposed by Barak, Brakerski,
+Komargodski and Kothari~\cite{BBKK18}, in the line of Goldreich's local
+functions~\cite{Gol00,App16}.
+
+The \emph{image problem} asks, for $y\in G^m$, whether $y\in\Img F_H$. For
+every host it is in $\NP$: a preimage is a certificate. We ask how hard it is
+when $H$ is a random simple $4$-regular host, so $m=4n/3$, and $G=A_5$. The
+input is the one-hot encoding of $y$, and circuits are non-uniform; the host
+is fixed for each $n$.
+
+\subsection{Motivation: two halves of a dichotomy}
+
+The companion paper~\cite{Bre26} studies the pseudorandom side. On random
+$\Delta$-regular hosts with $\Delta\ge4$, if a prime $p$ does not divide the
+order of the abelianisation of $G$, the image distribution $F_H(U(G^n))$ fools
+every test of degree at most two over $\F_p$ with error $e^{-\Omega(n)}$; if
+$p$ divides it, a linear test vanishes on the image. So pseudorandomness
+against low-degree tests needs $G$ to be perfect.
+
+This paper studies the hardness side, and the dividing line is different.
+\begin{itemize}[leftmargin=*]
+\item For the solvable groups $S_3$, $D_q$ ($q$ an odd prime) and $A_4$,
+  membership in $\Img F_H$ is decidable in polynomial time on random hosts,
+  by elimination one abelian layer at a time
+  (Theorem~\ref{thm:twins}).
+\item So a proof that membership is hard for $\Ppoly$ on random hosts must use
+  a property that these groups lack. Non-solvability is the natural
+  candidate.
+\end{itemize}
+The group $A_5$ is perfect and non-solvable, so it lies on the far side of
+both lines. We prove what current methods give for it: lower bounds against
+$\ACp$ at every prime $p$, hardness for $\NCone$, and reductions that locate
+the remaining difficulty in one bit of one erased output.
+
+\subsection{Results}
+
+Throughout, a \emph{random host} is a random simple $4$-regular host on $n$
+variables (Section~\ref{subsec:random}), and ``with high probability''
+(w.h.p.) means with probability $1-o(1)$ as $n\to\infty$. Depth and size
+conventions are in Section~\ref{subsec:circuits}.
+
+\begin{mainthm}[Modular lower bounds, $G=A_5$]\label{thm:A}
+Let $G=A_5$ and let $p$ be a prime. W.h.p.\ over a random host $H$:
+\begin{enumerate}[label=(\roman*)]
+\item every depth-$k$ $\ACp$ circuit that decides membership in $\Img F_H$ has
+  size at least $\exp(n^{0.0967/k-o(1)})$;
+\item every depth-$k$ $\ACp$ circuit of size $S$ that, on input $F_H(z)$ for a
+  uniform $z$, outputs a preimage with probability $\beta$ satisfies
+  \[
+  \beta\le\max\bigl(e^{-c_2n/3},\;S\exp(-n^{0.0967/(k+4)-o(1)})\bigr),
+  \qquad c_2=7.876\cdot10^{-5}.
+  \]
+\end{enumerate}
+\end{mainthm}
+
+Part~(i) holds for every finite group that is not a $p$-group
+(Theorem~\ref{thm:ACp}). Part~(ii) holds for every finite group with an
+element of prime order $q\ne p$ and no central element of order~$3$
+(Theorem~\ref{thm:R2}). The exponent $0.0967$ is $\tfrac14\log_62$.
+
+\begin{mainthm}[$\NCone$-hardness, $G=A_5$]\label{thm:B}
+W.h.p.\ over a random host $H$, every function computed by a fan-in-two formula
+of depth $\delta$ with $4^\delta\le n^{0.193-o(1)}$ is a literal projection of
+the complement of membership in $\Img F_H$. Consequently, if for all large $n$
+some host with this property has an $\ACC$ circuit of polynomial size for
+membership in $\Img F_H$, then $\NCone\subseteq\ACC$ (non-uniformly).
+\end{mainthm}
+
+Theorem~\ref{thm:B} is Theorem~\ref{thm:NC1}. Theorem~\ref{thm:A}(i) and
+Theorem~\ref{thm:B} follow from one statement for every finite group: w.h.p., every word program of length
+$n^{0.193-o(1)}$ projects into $\Img F_H$ (Theorem~\ref{thm:words}). Its proof
+uses a rigidity theorem for the solutions of $F_H(z)=e$ off a sublinear closed
+region (Theorem~\ref{thm:R}), and local gadgets on a tree around one
+constraint. Theorem~\ref{thm:A}(ii) uses in addition the quasi-collision bound
+(Proposition~\ref{prop:P}) and a gauge on the same tree
+(Section~\ref{subsec:gauge}).
+
+The next results concern one erased output. For a constraint $j$ (the
+\emph{root}) write $Y=F_H(z)$ for a uniform $z$, and $Y_{-j}$ for the
+\emph{visible tuple} of the other outputs. Fix the balanced bit
+$b\colon A_5\to\{0,1\}$ of Section~\ref{subsec:A5}. Let $\delta_H(j)$ be the
+probability that $Y_{-j}$ has two or more completions in $\Img F_H$, and
+$\err_j(D)=\Pr[D(Y_{-j})\ne b(Y_j)]$ for a predictor $D$.
+
+\begin{mainthm}[The erased bit]\label{thm:C}
+Let $G=A_5$.
+\begin{enumerate}[label=(\roman*)]
+\item On every host, a circuit of size $s$ that decides membership in
+  $\Img F_H$ gives, for every root $j$, a predictor $D$ of size $30s+1$ with
+  $\err_j(D)\le\delta_H(j)$ (Proposition~\ref{prop:shortcut}).
+\item W.h.p.\ over a random host, $\delta_H(j)\le e^{-c_2n/2}$ for every $j$
+  (Proposition~\ref{prop:P}).
+\item On every simple $4$-regular host, if the root $j$ is tree-like of depth
+  $d$ and $f\colon\{0,1\}^k\to\{0,1\}$ has a Barrington program of length at
+  most $3\cdot2^{d-1}$, then every predictor $D$ with $\err_j(D)<2^{-k}$ gives a
+  circuit for $f$ of the same size, up to one negation
+  (Lemma~\ref{lem:plant}). A fixed root is tree-like of depth
+  $(\frac12-o(1))\log_6n$ w.h.p.
+\item If $j$ is a frame, every predictor of $Y_j$, or of $b(Y_j)$, of any
+  complexity, errs with probability at least $60^{-n}$
+  (Proposition~\ref{prop:twoworlds}). W.h.p.\ a random host has at least
+  $m/10^5$ frames (Lemma~\ref{lem:frames}).
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Designed hosts]\label{thm:D}
+There are explicit simple $3$-uniform $4$-regular hosts $H^*_N$, with
+$1680\binom N3+600N+360$ variables, and roots $j_N$, such that the following are
+equivalent:
+\begin{itemize}[leftmargin=*,noitemsep]
+\item there are circuits of size polynomial in $N$ that compute $b(Y_{j_N})$
+  on every visible tuple of $H^*_N$ with a unique completion;
+\item $\NP\subseteq\Ppoly$.
+\end{itemize}
+\end{mainthm}
+
+Theorem~\ref{thm:D} is Theorem~\ref{thm:equiv}, modulo the Cook--Levin
+theorem in the form of Fact~\ref{fact:CL}, which we cite. Its hosts are built from an explicit
+$A_5$ gadget that compiles a guarded $3$-SAT clause into seven product
+equations.
+
+\subsection{What is not claimed}
+
+\begin{itemize}[leftmargin=*]
+\item No lower bound against $\NCone$, $\mathrm{TC}^0$ or $\Ppoly$ is proved.
+  Theorem~\ref{thm:B} is a hardness statement, not a lower bound.
+\item Theorem~\ref{thm:D} is about designed hosts, which are far from random.
+  Nothing here reduces the hardness of the bit on \emph{random} hosts to
+  $\NP\not\subseteq\Ppoly$.
+\item The modular bounds of Theorem~\ref{thm:A} hold for solvable groups whose
+  membership problem is in polynomial time (Section~\ref{sec:limits}). They
+  say nothing about $\Ppoly$.
+\item Only Theorem~\ref{thm:B} and Theorem~\ref{thm:C}(iii) use that $A_5$ is
+  not solvable, through Barrington's theorem. Theorem~\ref{thm:D} uses
+  explicit facts about $A_5$.
+\item The projections depend on the host. They are computable in polynomial
+  time from it, but they are non-uniform.
+\item The constants are explicit and very small, and the statements are
+  asymptotic.
+\item Several restricted bounds on the erased bit, recorded in the companion
+  notes~\cite{Repo}, are listed in Remark~\ref{rem:restricted}; they are not
+  proved here and nothing below depends on them.
+\end{itemize}
+
+\subsection{Related work}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Local functions.} Goldreich proposed one-way functions computed
+  by random local predicates~\cite{Gol00}; Applebaum surveys their
+  cryptographic hardness~\cite{App16}, and Applebaum and Lovett study
+  algebraic attacks~\cite{AL16}. Barak, Brakerski, Komargodski and Kothari
+  propose the group-product predicate over groups such as
+  $A_5$~\cite{BBKK18}. The companion paper proves that the map fools quadratic
+  tests~\cite{Bre26}.
+\item \emph{Search and decision.} Tan and Vasudevan give an improved
+  search-to-decision reduction for random local functions~\cite{TV25}. Their
+  decision task is distinguishing from uniform; ours is exact membership in the
+  image of a fixed host, and our self-reduction (Section~\ref{sec:designed})
+  is for designed hosts only.
+\item \emph{Equations over groups.} Goldmann and Russell~\cite{GR02} study the
+  complexity of solving equations over a fixed finite group; deciding
+  solvability of systems of equations is $\NP$-complete for every non-abelian
+  group. Section~\ref{sec:designed} gives an explicit instance over $A_5$ in
+  which every equation is a product of three distinct variables and the
+  system is a simple $4$-regular host.
+\item \emph{Circuit tools.} We use the lower bounds of Razborov and
+  Smolensky~\cite{Raz87,Smo87} for $\ACp$, Barrington's
+  theorem~\cite{Bar89}, and the fact that word problems over solvable groups
+  lie in $\ACC$~\cite{BT88}.
+\item \emph{Randomisation.} The gauge of Section~\ref{subsec:gauge} is
+  Kilian's randomisation of group products~\cite{Kil88} in substance. The
+  encoding of Lemma~\ref{lem:plant} is a statistical relative of the
+  randomised encodings of Applebaum, Ishai and Kushilevitz~\cite{AIK06}; it is
+  not perfectly correct, since the root output is erased.
+\item \emph{Promise problems.} The self-reduction of
+  Section~\ref{subsec:selfred} reduces to a promise problem, in the sense of
+  Even, Selman and Yacobi~\cite{ESY84}.
+\end{itemize}
+
+\subsection{Organisation}
+
+Section~\ref{sec:prelim} fixes conventions and collects tools.
+Section~\ref{sec:random} proves three properties of random hosts: tree-like
+constraints, expansion, and the absence of small quasi-stopping sets.
+Section~\ref{sec:R} proves the rigidity theorem. Section~\ref{sec:words}
+projects word programs into the image, and Section~\ref{sec:consequences}
+derives Theorems~\ref{thm:A}(i) and~\ref{thm:B}. Section~\ref{sec:P} bounds
+quasi-collisions and proves Theorem~\ref{thm:A}(ii). Section~\ref{sec:bit}
+treats the erased bit, and Section~\ref{sec:designed} the designed hosts.
+Section~\ref{sec:limits} gives the solvable controls and explains why the
+methods stop at $\NCone$. Section~\ref{sec:remarks} discusses constants,
+numerical checks and formal verification.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Groups and the product convention}\label{subsec:groups}
+
+For a group $G$ we write $e$ for its identity, $Z(G)$ for its centre,
+$C_G(u)$ for the centraliser of $u$, $\cl(u)$ for the conjugacy class of $u$,
+and $u\sim v$ when $u$ and $v$ are conjugate. Put
+\[
+\Om:=\{g\in G: g^3=e\},\qquad
+c_G:=\max_{u\notin Z(G)}|C_G(u)|\quad(\text{for non-abelian }G).
+\]
+
+\paragraph{Convention.} Permutations act on $\{0,1,2,3,4\}$. The cycle
+$(a\;b\;c)$ is the permutation $a\mapsto b\mapsto c\mapsto a$. The product is
+composition, with the right factor applied first:
+\[
+(\sigma\tau)(i):=\sigma(\tau(i)).
+\]
+$A_5$ is the group of even permutations with this product. This is the
+convention of Mathlib, used in the formal verification. The opposite
+convention, with $\sigma$ applied first, defines the opposite group
+$A_5^{\mathrm{op}}$, which has the same elements. Every lemma below that is
+stated for an arbitrary group applies to $A_5^{\mathrm{op}}$ as well. For each
+explicit computation in $A_5$ we say whether it also holds in
+$A_5^{\mathrm{op}}$; all those that we use do, sometimes with different
+explicit values.
+
+\begin{lemma}[Facts about $A_5$]\label{lem:A5}
+\begin{enumerate}[label=(\alph*)]
+\item $A_5$ has five conjugacy classes: $\{e\}$, the $15$ involutions (class
+  $2A$), the $20$ three-cycles ($3A$), and two classes of $12$ five-cycles,
+  represented by $\alpha:=(0\;1\;2\;3\;4)$ and $\alpha^2=(0\;2\;4\;1\;3)$. Every
+  element is conjugate to its inverse.
+\item The centraliser of an involution has order $4$, that of a three-cycle
+  $g$ is $\langle g\rangle$, and that of a five-cycle $g$ is $\langle g\rangle$.
+  Hence $Z(A_5)=\{e\}$, $c_{A_5}=5$ and $|\Om|=21$.
+\item No element of order $2$ or $5$ commutes with an element of order $3$.
+\item $3A\cdot3A=A_5$ and $2A\cdot3A=A_5\setminus\{e\}$, in both conventions.
+\item $C_{A_5}((0\;1\;2))\cap C_{A_5}(\alpha)=\{e\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(a), (b).} These are classical. The centraliser orders are
+  $60/|\cl(u)|=4,3,5$. A three-cycle and a five-cycle generate cyclic groups of
+  orders $3$ and $5$ inside their centralisers, so they are equal to them. The
+  inverse of a $k$-cycle is a $k$-cycle; for $k=5$, $\alpha^{-1}=\alpha^4$ is
+  conjugate to $\alpha$ by $(1\;4)(2\;3)$.
+\item \emph{(c).} By (b), the centraliser of an element of order $3$ has
+  order $3$.
+\item \emph{(d).} A product of two classes is a union of classes, so it
+  suffices to write one representative of each class as a product. In our
+  convention:
+  \begin{itemize}
+  \item $e=(2\;3\;4)(2\;4\;3)$, $(0\;1)(2\;3)=(1\;2\;3)(0\;3\;1)$,
+    $(0\;1\;2)=(1\;2\;3)(0\;3\;2)$, $\alpha=(2\;3\;4)(0\;1\;4)$ and
+    $\alpha^2=(1\;2\;4)(0\;1\;3)$, all factors in $3A$;
+  \item $(0\;1)(2\;3)=(1\;4)(2\;3)\cdot(0\;4\;1)$,
+    $(0\;1\;2)=(0\;1)(2\;3)\cdot(1\;3\;2)$, $\alpha=(1\;2)(3\;4)\cdot(0\;2\;4)$
+    and $\alpha^2=(1\;3)(2\;4)\cdot(0\;4\;3)$, with an involution times a
+    three-cycle.
+  \end{itemize}
+  The identity is not a product of an involution and a three-cycle, since the
+  inverse of an involution is an involution. In $A_5^{\mathrm{op}}$ the product
+  $X\star Y$ of two classes is the set $YX$ of the usual products. Since every
+  class is closed under inversion, $YX=(X^{-1}Y^{-1})^{-1}=(XY)^{-1}$, so the
+  two statements hold there too.
+\item \emph{(e).} By (b) the two centralisers have orders $3$ and $5$.
+\end{itemize}
+\end{proof}
+
+\subsection{Hosts and the map}
+
+We use the definitions of~\cite{Bre26}.
+\begin{itemize}[leftmargin=*]
+\item A host $H$ on the variables $[n]$ is a sequence of $m$ constraints;
+  constraint $j$ is an ordered triple $W(j)\in[n]^3$, and $\vars(j)$ is the
+  set of its entries. If $v=W(j,i)$, then $v$ is at \emph{position} $i$ in $j$.
+\item $H$ is \emph{simple} if $|\vars(j)|=3$ for every $j$ and
+  $\vars(j)\ne\vars(\ell)$ for $j\ne\ell$. It is \emph{$\Delta$-regular} if
+  every variable lies in exactly $\Delta$ constraints. We take $\Delta=4$, so
+  $m=4n/3$ and $3\mid n$.
+\item The \emph{incidence graph} $B(H)$ is the bipartite multigraph on
+  variables and constraints with one edge for each position.
+\item For a set $J$ of constraints, $F_J(z)$ is the restriction of $F_H(z)$ to
+  $J$, and $\vars(J)=\bigcup_{j\in J}\vars(j)$.
+\end{itemize}
+
+\begin{lemma}[Latin property]\label{lem:latin}
+Let $j$ be a constraint of a simple host and $i\in\{1,2,3\}$. For fixed values
+of the two other variables of $j$, the map $z_{W(j,i)}\mapsto F_H(z)_j$ is a
+bijection of $G$.
+\end{lemma}
+
+\begin{proof}
+It is a left or right translation, or a composition of both.
+\end{proof}
+
+Positions are taken modulo $3$ in $\{1,2,3\}$. If $v$ is at position $\pi$ in
+$j$ and $w_1,w_2$ are the values at positions $\pi+1,\pi+2$, then, because
+$xyz=e$ if and only if $yzx=e$,
+\begin{equation}\label{eq:cyclic}
+F_H(z)_j=e\iff z_v\,w_1\,w_2=e.
+\end{equation}
+For $y\in G$, the \emph{proposal} $\operatorname{pr}_\pi(y;w_1,w_2)$ is the
+unique value of $z_v$ with $F_H(z)_j=y$. Explicitly it is $y(w_1w_2)^{-1}$,
+$w_2^{-1}yw_1^{-1}$ or $(w_1w_2)^{-1}y$ for $\pi=1,2,3$.
+
+\begin{lemma}[Killer arithmetic]\label{lem:killer}
+Let $g^3=e$ and $h\in G$. The proposals $\operatorname{pr}_\pi(h;g,g)$ are
+$hg$, $g^{-1}hg^{-1}$ and $gh$ for $\pi=1,2,3$. Any two of them are equal if and
+only if $gh=hg$. If $g=e$, all three equal $h$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Since $g^3=e$, $g^{-2}=g$; the formulas follow.
+\item $hg=gh$ is the commutation itself.
+\item $hg=g^{-1}hg^{-1}$ iff $ghg^2=h$ iff $ghg^{-1}=h$.
+\item $g^{-1}hg^{-1}=gh$ iff $hg^{-1}=g^2h=g^{-1}h$ iff $gh=hg$.
+\end{itemize}
+\end{proof}
+
+\subsection{Random hosts}\label{subsec:random}
+
+\paragraph{The configuration model.} Each variable has $4$ \emph{points}, and
+each of the $m=4n/3$ constraints has $3$ \emph{slots}. A uniformly random
+bijection $\beta$ from slots to points defines $W(j,i)$ as the variable owning
+$\beta(j,i)$. A \emph{random host} is this model conditioned on simplicity.
+The probability of simplicity tends to $e^{-3}$~\cite{CFMR96,DFRS13}; we only
+use that it is at least a constant $c_4>0$ for large $n$. Hence an event of
+probability $\eta$ in the configuration model has probability at most
+$\eta/c_4$ for a random host.
+
+The \emph{unordered structure} of $\beta$ is the family of sets
+$\{\beta(j,1),\beta(j,2),\beta(j,3)\}$, $j\in[m]$. Simplicity, the incidence
+graph without positions, and all the events of Section~\ref{sec:random} are
+functions of it.
+
+\begin{lemma}[Positions]\label{lem:positions}
+Conditionally on the unordered structure, and also conditionally on
+simplicity, the orders in which the three points of the constraints occupy the
+slots are independent and uniform over the $3!$ orders.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_j$ be independent uniform permutations of $\{1,2,3\}$, independent
+of $\beta$. Then $(j,i)\mapsto\beta(j,\sigma_j(i))$ is again a uniform
+bijection, and it has the same unordered structure as $\beta$. Conditioning on
+an event of the unordered structure keeps this invariance.
+\end{proof}
+
+\subsection{Encodings, projections, programs and circuits}\label{subsec:circuits}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{One-hot encoding.} For $y\in G^m$, $\onehot(y)\in\{0,1\}^{m|G|}$
+  has the bits $X_{j,g}=\ind{y_j=g}$. A circuit $C$ \emph{decides membership in
+  $\Img F_H$} if $C(\onehot(y))=\ind{y\in\Img F_H}$ for every $y\in G^m$.
+  Nothing is required on other inputs.
+\item \emph{Literal projections.} A map $\pi\colon\{0,1\}^k\to\{0,1\}^M$ is a
+  literal projection if each output bit is a constant, some $x_i$ or some
+  $\neg x_i$. If $y\colon\{0,1\}^k\to G^m$ has each coordinate depending on at
+  most one bit of $x$, then $x\mapsto\onehot(y(x))$ is a literal projection.
+\item \emph{Word programs.} A letter on $k$ bits is a triple
+  $\ell=(i,g^0,g^1)$ with $i\in[k]$ and $g^0,g^1\in G$; its value is
+  $\ell(x)=g^{x_i}$, meaning $g^0$ if $x_i=0$ and $g^1$ if $x_i=1$. A word is a
+  finite sequence of letters, with value the product of the values, and $e$
+  for the empty word. The inverse of $\ell_1\cdots\ell_L$ is
+  $\ell_L^{-1}\cdots\ell_1^{-1}$, with $(i,g^0,g^1)^{-1}=(i,(g^0)^{-1},
+  (g^1)^{-1})$. A word program of length $L$ is a word with $L$ letters.
+  Multiplying a letter on the left or right by a constant gives a letter, so
+  constants can be absorbed without increasing the length.
+\item \emph{Circuits.} Circuits have unbounded fan-in AND and OR gates and, in
+  $\ACp$, unbounded fan-in $\MOD_p$ gates, which output $1$ if and only if the
+  number of their inputs equal to $1$ is not divisible by $p$. NOT gates are
+  free: they count neither in size nor in depth. Size is the number of other
+  gates, and depth the largest number of them on a path. $\ACC$ allows
+  $\MOD_r$ gates for one fixed $r$. $\NCone$ is computed by fan-in-two
+  formulas of logarithmic depth. All classes are non-uniform.
+\item $\MOD_q(x):=\ind{x_1+\dots+x_L\equiv0\pmod q}$.
+\end{itemize}
+
+If $f(x)=C(\pi(x))$ for a literal projection $\pi$, then $f$ has a circuit of
+the size and depth of $C$. We cite three classical results.
+
+\begin{theorem}[Razborov, Smolensky~\cite{Raz87,Smo87}]\label{thm:RS}
+Let $p$ be a prime.
+\begin{enumerate}[label=(\alph*)]
+\item Let $C$ be an $\ACp$ circuit of depth $k$ and size $S$ on $N$ inputs, let
+  $\mu$ be a distribution on $\{0,1\}^N$ and $\delta\in(0,1)$. There is a
+  polynomial $R\in\F_p[x_1,\dots,x_N]$ of degree at most
+  $((p-1)\lceil\log_2(S/\delta)\rceil)^k$ with $\Pr_{x\sim\mu}[R(x)\ne
+  C(x)]\le\delta$.
+\item For every prime $q\ne p$ there is $c_{p,q}>0$ such that every depth-$k$
+  $\ACp$ circuit computing $\MOD_q$ on $L$ bits has size at least
+  $\exp(c_{p,q}L^{1/(2k)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Barrington~\cite{Bar89}]\label{thm:Barrington}
+Let $\alpha\in A_5$ be a five-cycle. Every $f\colon\{0,1\}^k\to\{0,1\}$
+computed by a fan-in-two formula of depth $\delta$ over AND, OR and NOT has a
+word program over $A_5$ of length at most $4^\delta$ whose value is $\alpha$
+if $f(x)=1$ and $e$ if $f(x)=0$.
+\end{theorem}
+
+The non-uniform Cook--Levin theorem is stated where it is used
+(Fact~\ref{fact:CL}).
+
+\subsection{Information-theoretic tools}\label{subsec:info}
+
+Entropies are in nats. For a law $\pi$ on a finite set $X$, $H(\pi)=
+-\sum_x\pi(x)\ln\pi(x)$, and $h(t)=-t\ln t-(1-t)\ln(1-t)$. The type of a
+sequence in $X^N$ is its empirical law. $\TV$ is the total variation distance
+and $\KL$ the relative entropy.
+
+\begin{lemma}\label{lem:info}
+Let $X$ be a finite set.
+\begin{enumerate}[label=(I\arabic*)]
+\item There are at most $(N+1)^{|X|}$ types with denominator $N$. At most
+  $e^{NH(\pi)}$ sequences in $X^N$ have type $\pi$, and the number of
+  arrangements of a multiset of size $K$ with type $\pi$ is at least
+  $(K+1)^{-|X|}e^{KH(\pi)}$~\cite[Lemmas~2.2 and~2.3]{CK11}.
+\item $H(X_1,\dots,X_k)\le\sum_iH(X_i)$, and $H(X_1,X_2)\le H(X_1)+\ln s$ if
+  $X_2$ takes at most $s$ values for each value of $X_1$.
+\item $H$ is concave: $\sum_i\lambda_iH(\pi_i)\le H(\sum_i\lambda_i\pi_i)$.
+\item (Pinsker) $\TV(P,Q)\le\sqrt{\KL(P\|Q)/2}$~\cite[Lemma~11.6.1]{CT06}.
+\item If $S\subseteq X$ and $\pi(S)=t$, then $H(\pi)\le h(t)+t\ln|S|+(1-t)\ln
+  |X\setminus S|$.
+\item $1-\max_x\pi(x)\le H(\pi)$.
+\item If $\TV(\pi,\pi')\le\delta$, then $|H(\pi)-H(\pi')|\le h(\delta)+\delta
+  \ln|X|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item (I1)--(I4) are standard; see~\cite[Chapter~2]{CK11}
+  and~\cite[Chapters~2 and~11]{CT06}.
+\item (I5) Let $\xi\sim\pi$ and $B=\ind{\xi\in S}$. Then $H(\pi)=H(B)+
+  H(\xi\mid B)\le h(t)+t\ln|S|+(1-t)\ln|X\setminus S|$.
+\item (I6) $H(\pi)\ge\sum_x\pi(x)\ln(1/\max\pi)=\ln(1/\max\pi)\ge1-\max\pi$.
+\item (I7) Take a coupling $(\xi,\xi')$ with $t:=\Pr[\xi\ne\xi']=
+  \TV(\pi,\pi')\le\delta$. By Fano's inequality~\cite[Theorem~2.10.1]{CT06},
+  $H(\xi\mid\xi')\le h(t)+t\ln|X|$, so $H(\pi)\le H(\xi,\xi')\le
+  H(\pi')+h(t)+t\ln|X|$, and symmetrically.
+\item The function $t\mapsto h(t)+t\ln|X|$ increases on
+  $[0,|X|/(|X|+1)]$ and is at least $\ln|X|$ beyond. If $\delta\le
+  |X|/(|X|+1)$, we may replace $t$ by $\delta$. Otherwise the bound is at least
+  $\ln|X|\ge|H(\pi)-H(\pi')|$ and is trivial.
+\end{itemize}
+\end{proof}
+
+\subsection{The cube lemma}
+
+\begin{lemma}\label{lem:binom}
+For every $N\ge1$, $\binom{N}{\lfloor N/2\rfloor}\le2^N/\sqrt N$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Even $N$.} We show $\binom{2k}{k}\le4^k/\sqrt{3k+1}$ by induction.
+  It holds at $k=0$. Since $\binom{2k+2}{k+1}=\binom{2k}{k}\cdot
+  2(2k+1)/(k+1)$, the step needs $(2k+1)^2(3k+4)\le4(k+1)^2(3k+1)$, that is
+  $12k^3+28k^2+19k+4\le12k^3+28k^2+20k+4$. Then $\sqrt{3k+1}\ge\sqrt{2k}$.
+\item \emph{Odd $N=2k+1$.} $\binom{2k+1}{k}=\binom{2k}{k}\frac{2k+1}{k+1}
+  \le2^N\frac{2k+1}{2(k+1)\sqrt{3k+1}}$, and this is at most
+  $2^N/\sqrt{2k+1}$ because $(2k+1)^3\le4(k+1)^2(3k+1)$, that is
+  $8k^3+12k^2+6k+1\le12k^3+28k^2+20k+4$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Cube lemma]\label{lem:cube}
+Let $p\ne q$ be primes, $\F$ a field of characteristic $p$ that contains a
+primitive $q$-th root of unity $\omega$, and $Q\in\F[x_1,\dots,x_N]$ of degree
+at most $D$. Let $A=\{x\in\{0,1\}^N: Q(x)=\omega^{x_1+\dots+x_N}\}$. Then
+\[
+|A|\le2^N\Bigl(\frac12+\frac{D+1/2}{\sqrt N}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Put $u_i=1+(\omega-1)x_i$ and $\bar u_i=1+(\omega^{-1}-1)x_i$. On
+  $\{0,1\}^N$, $u_i=\omega^{x_i}$ and $\bar u_i=u_i^{-1}$.
+\item Every function $\{0,1\}^N\to\F$ is a linear combination of the
+  monomials $\prod_{i\in S}x_i$. Since $x_i=(u_i-1)/(\omega-1)$, it is also a
+  linear combination of the products $u_T=\prod_{i\in T}u_i$.
+\item If $|T|\le N/2$, then $u_T$ has degree at most $\lfloor N/2\rfloor$. If
+  $|T|>N/2$, then on $A$
+  \[
+  u_T=\Bigl(\prod_{i=1}^Nu_i\Bigr)\prod_{i\notin T}\bar u_i
+  =Q\cdot\prod_{i\notin T}\bar u_i,
+  \]
+  of degree at most $D+N-|T|<D+N/2$.
+\item So every function $A\to\F$ agrees on $A$ with a polynomial of degree at
+  most $\lfloor N/2\rfloor+D$, and, after multilinearisation, with a linear
+  combination of at most $\sum_{k\le\lfloor N/2\rfloor+D}\binom Nk$ monomials.
+  The space of functions $A\to\F$ has dimension $|A|$, so $|A|$ is at most
+  this sum.
+\item $\sum_{k\le\lfloor N/2\rfloor}\binom Nk\le2^{N-1}+\frac12\binom
+  N{\lfloor N/2\rfloor}$, and each further term is at most $\binom
+  N{\lfloor N/2\rfloor}$. Lemma~\ref{lem:binom} concludes.
+\end{itemize}
+\end{proof}
+
+\subsection{The bit \texorpdfstring{$b$}{b}}\label{subsec:A5}
+
+List the even permutations of $\{0,\dots,4\}$ in the lexicographic order of
+their one-line notations $(g(0),\dots,g(4))$, starting with $01234$. The bit
+$b(g)$ is the entry of
+\[
+\texttt{010111011111000101100111000010011010010011101011011100001000}
+\]
+at the rank of $g$ in this list. It has $30$ ones, and $b(e)=0$. The table
+refers to permutations as functions, so it is the same in both conventions.
+
+\begin{lemma}[Matching]\label{lem:matching}
+There is a bijection $\mu\colon b^{-1}(0)\to b^{-1}(1)$ with
+$s^{-1}\mu(s)\in\cl(\alpha)$ for every $s$, where $\alpha=(0\;1\;2\;3\;4)$.
+The condition is the same in both conventions.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item The existence is a finite fact about a bipartite graph with $30+30$
+  vertices. A maximum matching of size $30$ was found by computer, and the
+  matching is formally verified in our convention (Section~\ref{subsec:lean}).
+\item In $A_5^{\mathrm{op}}$ the condition reads $ts^{-1}\in\cl(\alpha)$ for
+  the usual product, where $t=\mu(s)$; and $ts^{-1}=s(s^{-1}t)s^{-1}$ is
+  conjugate to $s^{-1}t$. Conjugacy classes are the same sets in both
+  conventions.
+\end{itemize}
+\end{proof}
+
+We extend $\mu$ to an involution of $A_5$ by $\mu(\mu(s))=s$. For every $s$,
+$b(\mu(s))=1-b(s)$, and $s^{-1}\mu(s)\in\cl(\alpha)$: for $s\in b^{-1}(1)$
+this element is the inverse of one in $\cl(\alpha)$, and $\alpha\sim
+\alpha^{-1}$ by Lemma~\ref{lem:A5}(a).
+
+%======================================================================
+\section{Random hosts: trees, expansion, quasi-stopping sets}\label{sec:random}
+%======================================================================
+
+\subsection{Tree-like constraints}
+
+\begin{definition}\label{def:tree}
+Let $d\ge1$. A constraint $j$ is \emph{tree-like of depth $d$} if the
+subgraph of $B(H)$ induced by the vertices at distance at most $2d+1$ from $j$
+is a tree.
+\end{definition}
+
+\begin{lemma}[Structure]\label{lem:structure}
+Let $H$ be simple and $4$-regular, and let $j$ be tree-like of depth $d$.
+Call the variables at distance $2k-1$ from $j$ the variables of \emph{level}
+$k$, for $1\le k\le d+1$.
+\begin{enumerate}[label=(\alph*)]
+\item Level $k$ has $3\cdot6^{k-1}$ variables. Level $1$ is $\vars(j)=
+  \{u_1,u_2,u_3\}$, with $u_i=W(j,i)$.
+\item Each variable $v$ of level $k\le d$ lies in one constraint at distance
+  $2k-2$ (its \emph{parent constraint}) and in three constraints at distance
+  $2k$ (its \emph{child constraints}). Each child constraint of $v$ contains
+  $v$ and two variables of level $k+1$, its \emph{children in} that
+  constraint.
+\item Let $U_j$ be the set of constraints at distance at most $2d$ from $j$,
+  $I_j$ the variables of levels $1,\dots,d$ (the \emph{tree variables}) and
+  $\Lambda_j$ those of level $d+1$ (the \emph{leaves}). Then
+  \[
+  |U_j|=1+\tfrac95(6^d-1),\qquad|I_j|=\tfrac35(6^d-1),\qquad
+  |\Lambda_j|=3\cdot6^d.
+  \]
+  Every tree variable has its four constraints in $U_j$, and every leaf has
+  exactly one.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item In the induced tree, a vertex at distance $r\ge1$ from $j$ has exactly
+  one neighbour at distance $r-1$, and its other neighbours in $B(H)$ at
+  distance at most $2d+1$ are at distance $r+1$.
+\item A variable of level $k\le d$ is at distance $2k-1\le2d-1$, so all its
+  four neighbours are within distance $2d$, hence in the induced tree: one
+  parent and three children. Simplicity rules out a double edge.
+\item A constraint at distance $2k\le2d$ has its three neighbours within
+  distance $2d+1$: one parent variable and two variables at distance $2k+1$.
+\item The counts follow by induction: level $k+1$ has $3\cdot2=6$ variables for
+  each variable of level $k$, and $|U_j|=1+3|I_j|$.
+\item A leaf is at distance $2d+1$; a second neighbour at distance at most
+  $2d$ would close a cycle in the induced subgraph.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Tree-like constraints]\label{lem:T}
+Let $d\ge1$, $6^d\le\sqrt n$ and $n\ge2400$. For every fixed $j$, in the
+configuration model,
+\[
+\Pr[\,j\text{ is not tree-like of depth }d\,]\le20\cdot36^d/n.
+\]
+For a random host the bound is $20\cdot36^d/(c_4n)$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Exploration.} Reveal the matching around $j$ one partner at a time:
+  the three slots of $j$; then, for each newly found variable $v$ of level
+  $k\le d$, its three unrevealed points, and for each constraint found this
+  way its two unrevealed slots. When a slot is revealed its partner is uniform
+  among the unmatched points, and conversely.
+\item \emph{Counting.} There are $3+9|I_j|=3+\frac{27}5(6^d-1)<5.4\cdot6^d$
+  revelations. At most $|I_j|+|\Lambda_j|<3.6\cdot6^d$ variables and
+  $|U_j|<1.8\cdot6^d+1$ constraints are ever found, with fewer than
+  $14.4\cdot6^d$ points and $5.4\cdot6^d+3$ slots.
+\item A revelation is \emph{bad} if its partner belongs to a variable or
+  constraint already found. If no revelation is bad, the revealed graph is a
+  tree, and it is the induced subgraph of Definition~\ref{def:tree}: all edges
+  at a vertex at distance at most $2d$ are revealed.
+\item At each step at least $4n-5.4\cdot6^d$ partners are available, so a
+  revelation is bad with probability at most $14.4\cdot6^d/(4n-5.4\cdot6^d)$.
+  The union bound gives at most
+  \[
+  \frac{77.76\cdot36^d}{4n-5.4\cdot6^d}\le\frac{20\cdot36^d}{n},
+  \]
+  where the last step uses $6^d\le\sqrt n$ and $\sqrt n\ge48.2$.
+\end{itemize}
+\end{proof}
+
+\subsection{Expansion}
+
+\begin{lemma}[Expansion]\label{lem:X}
+Let $\eps_0=10^{-8}$. With probability $1-O(1/n)$, every set $J$ of
+$t\le\eps_0n$ constraints of a random host satisfies $|\vars(J)|\ge7t/4$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Small $t$.} In a simple host one constraint has $3$ variables and
+  two constraints have at least $4$.
+\item \emph{First moment.} Let $v_t=\lceil7t/4\rceil-1$. If $|\vars(J)|<7t/4$,
+  some set $V$ of exactly $v_t$ variables contains $\vars(J)$. In the
+  configuration model the $3t$ slots of $J$ land on points of $V$ with
+  probability at most $(v_t/n)^{3t}$. So the expected number of bad sets of
+  size $t$ is at most
+  \[
+  E_t:=\binom mt\binom n{v_t}\Bigl(\frac{v_t}n\Bigr)^{3t}.
+  \]
+\item \emph{$3\le t\le8$.} Then $E_t=O(n^{v_t-2t})$ and $v_t-2t\le-1$
+  ($v_t=5,6,8,10,12,13$).
+\item \emph{$t\ge9$.} With $\binom mt\le(em/t)^t$, $\binom n{v}\le(en/v)^v$,
+  $v_t<7t/4$, $3t-v_t>5t/4$ and $v_t/n<1$,
+  \[
+  E_t\le\Bigl(\frac{4en}{3t}\Bigr)^te^{7t/4}\Bigl(\frac{7t}{4n}\Bigr)^{5t/4}
+  \le\Bigl[42\,(t/n)^{1/4}\Bigr]^t,
+  \]
+  since $\frac{4e}3e^{7/4}(7/4)^{5/4}=41.98$. For $9\le t\le\sqrt n$ the base is
+  at most $42n^{-1/8}$, so these terms sum to $O(n^{-9/8})$. For
+  $\sqrt n<t\le\eps_0n$ the base is at most $42\cdot10^{-2}$, and these terms
+  sum to $O(0.42^{\sqrt n})$.
+\item Conditioning on simplicity multiplies by at most $1/c_4$.
+\end{itemize}
+\end{proof}
+
+\subsection{Quasi-stopping sets}
+
+\begin{definition}
+A set $D$ of variables is \emph{quasi-stopping} if at most one constraint
+contains exactly one variable of $D$.
+\end{definition}
+
+\begin{lemma}[Quasi-stopping sets]\label{lem:Q}
+With probability $1-O(n^{-2})$, every non-empty quasi-stopping set of a random
+host has more than $n/91$ variables.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Few constraints.} Let $D$ be quasi-stopping with $|D|=d$ and let
+  $k$ be the number of constraints meeting $D$. They receive the $4d$ points of
+  $D$, at least two each except one, so $4d\ge2(k-1)+1$ and $k\le2d$.
+\item \emph{$d=1$.} In a simple host a single variable is met exactly once by
+  each of its four constraints, so it is not quasi-stopping.
+\item \emph{First moment.} The $4d$ points of $D$ land in the $6d$ slots of
+  some set of $2d$ constraints. In the configuration model,
+  \[
+  E_d:=\binom nd\binom m{2d}\Bigl(\frac{2d}m\Bigr)^{4d}
+  \le\Bigl(\frac{en}d\Bigr)^de^{2d}\Bigl(\frac{2d}m\Bigr)^{2d}
+  =\Bigl(\frac{9e^3}4\cdot\frac dn\Bigr)^d,
+  \]
+  using $m=4n/3$; and $9e^3/4=45.19$.
+\item \emph{Summation.} The terms $d=2,3,4$ are $O(n^{-2})$. For $5\le
+  d\le\sqrt n$ the base is at most $45.19/\sqrt n$, so these terms sum to
+  $O(n^{-5/2})$. For $\sqrt n<d\le n/91$ the base is at most
+  $45.19/91<0.497$, and these terms sum to $O(0.497^{\sqrt n})$.
+\item Conditioning on simplicity multiplies by at most $1/c_4$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Rigidity off a closed region}\label{sec:R}
+%======================================================================
+
+\begin{definition}
+A set $U$ of constraints is \emph{closed} if every variable of $\vars(U)$
+lies in exactly one or exactly four constraints of $U$. Its \emph{interior}
+$I(U)$ is the set of variables with all four constraints in $U$, and its
+\emph{boundary} $B(U)$ the set of variables with exactly one. Put
+$H'=H\setminus U$ (the other constraints) and $V'=[n]\setminus I(U)$. The
+constraints of $H'$ only involve variables of $V'$, so $F_{H'}(z)$ is defined
+for $z\in G^{V'}$.
+\end{definition}
+
+In the configuration model a variable may have two points in one constraint.
+There we count \emph{points} instead of constraints: $U$ is closed if every
+variable with a point in a slot of $U$ has exactly one or exactly four of its
+points in slots of $U$, and $I(U)$ and $B(U)$ are the variables with four and
+with one such point. On a simple host this is the definition above.
+
+By Lemma~\ref{lem:structure}(c), the set $U_j$ of a tree-like constraint is
+closed, with interior $I_j$ and boundary $\Lambda_j$.
+
+\begin{theorem}[Rigidity]\label{thm:R}
+Let $G$ be a finite group and $0<\eps<1$. With probability $1-O(1/n)$ over a
+random host, the following holds for every closed set $U$ with $|U|\le
+n^{1-\eps}$: every $z\in G^{V'}$ with $F_{H'}(z)=(e,\dots,e)$ is constant, and
+its value lies in $\Om$. In particular, $F_H^{-1}(e,\dots,e)$ is the set of the
+constant tuples with value in $\Om$.
+\end{theorem}
+
+Conversely, every constant $z$ with value $g\in\Om$ satisfies $F_{H'}(z)=
+(g^3,\dots)=(e,\dots,e)$.
+
+\subsection{An entropy lemma}
+
+\begin{lemma}\label{lem:entropy}
+Let $m'\ge1$, let $\nu$ be a law on $G$, and let $\cA$ be the set of
+sequences $T\in\Omega_e^{m'}$, where $\Omega_e=\{(a,b,c)\in G^3:abc=e\}$, whose
+$3m'$ entries have type $\nu$. Then $|\cA|\le\exp(2m'H(\nu))$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Let $T$ be uniform on $\cA$ (if $\cA$ is empty there is nothing to
+  prove), so $\ln|\cA|=H(T)\le\sum_kH(T_k)$ by (I2).
+\item In each triple $T_k=(T_{k,1},T_{k,2},T_{k,3})$ any two entries determine
+  the third. So $H(T_k)\le H(T_{k,i})+H(T_{k,i'})$ for every pair $i\ne i'$,
+  and averaging over the three pairs, $H(T_k)\le\frac23\sum_iH(T_{k,i})$.
+\item Every sequence in $\cA$ has entries of type $\nu$, so the average of the
+  laws of the $3m'$ entries is $\nu$. By concavity (I3),
+  $\sum_{k,i}H(T_{k,i})\le3m'H(\nu)$. Hence $H(T)\le2m'H(\nu)$.
+\end{itemize}
+\end{proof}
+
+\subsection{A first moment}
+
+For a closed $U$ let $V''=[n]\setminus\vars(U)$, the variables with no point
+in $U$, and $n''=|V''|\ge n-3|U|$. For $z\in G^{V'}$ let $\pi''_z$ be the type
+of $z$ on $V''$. Put, for $0\le s<n/3$,
+\[
+\eta_s:=\frac{3\bigl[s\ln m+|G|\ln\bigl((n+1)^2(3m+1)\bigr)+2\ln n\bigr]}
+{n-3s}.
+\]
+
+\begin{lemma}\label{lem:firstmoment}
+In the configuration model, for $0\le s\le n^{1-\eps}$, the probability that
+some closed $U$ with $|U|=s$ and some $z\in G^{V'}$ satisfy $F_{H'}(z)=e$ and
+$H(\pi''_z)\ge\eta_s$ is at most $n^{-2}$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Conditioning.} Fix a set $U$ of $s$ constraint indices and
+  condition on the partners of its $3s$ slots. This determines $\vars(U)$,
+  whether $U$ is closed, $I=I(U)$, $B=B(U)$ and $V''$. Assume $U$ is closed.
+  The remaining matching is a uniform bijection between the $3m'$ slots of
+  $H'$, where $m'=m-s$, and the remaining points: four for each variable of
+  $V''$ and three for each variable of $B$. So $3m'=4n''+3|B|$.
+\item \emph{One $z$.} Label each remaining point by the value of $z$ at its
+  variable. The labels read along the slots of $H'$ form a uniform arrangement
+  of a multiset of type $\nu=(4n''\pi''_z+3|B|\pi_B)/(3m')$, where $\pi_B$ is
+  the type of $z$ on $B$. The event $F_{H'}(z)=e$ says that the arrangement
+  lies in the set $\cA$ of Lemma~\ref{lem:entropy}. By that lemma and (I1),
+  \[
+  \Pr[F_{H'}(z)=e]\le(3m'+1)^{|G|}e^{2m'H(\nu)-3m'H(\nu)}
+  =(3m'+1)^{|G|}e^{-m'H(\nu)}.
+  \]
+\item \emph{All $z$ of given types.} At most $e^{n''H(\pi'')+|B|H(\pi_B)}$
+  tuples $z$ have types $(\pi'',\pi_B)$. By concavity, $3m'H(\nu)\ge
+  4n''H(\pi'')+3|B|H(\pi_B)$. So the expected number of such $z$ with
+  $F_{H'}(z)=e$ is at most
+  \[
+  (3m+1)^{|G|}\exp\Bigl(n''H(\pi'')+|B|H(\pi_B)-\tfrac43n''H(\pi'')-
+  |B|H(\pi_B)\Bigr)=(3m+1)^{|G|}e^{-n''H(\pi'')/3}.
+  \]
+\item \emph{Union.} There are at most $\binom ms\le m^s$ sets $U$ and at most
+  $(n+1)^{2|G|}$ pairs of types. With $H(\pi'')\ge\eta_s$ and $n''\ge n-3s$,
+  the total is at most
+  \[
+  m^s(n+1)^{2|G|}(3m+1)^{|G|}e^{-(n-3s)\eta_s/3}=n^{-2}.
+  \]
+\end{itemize}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:R}}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{The good event.} Summing Lemma~\ref{lem:firstmoment} over $0\le
+  s\le n^{1-\eps}$ gives probability at most $2n^{-1-\eps}$ in the
+  configuration model. Together with Lemma~\ref{lem:X} and the cost $1/c_4$ of
+  conditioning, with probability $1-O(1/n)$ a random host is simple, has the
+  expansion of Lemma~\ref{lem:X}, and has $H(\pi''_z)<\eta_s$ for every closed
+  $U$ with $|U|=s\le n^{1-\eps}$ and every $z\in G^{V'}$ with $F_{H'}(z)=e$. We
+  fix such a host, $U$ and $z$.
+\item \emph{A mode.} Let $g^*$ be a most frequent value of $z$ on $V''$, and
+  $D=\{v\in V':z_v\ne g^*\}$. By (I6), at most $n''\eta_s\le n\eta_s$
+  variables of $V''$ are in $D$; the others lie in $B$, with $|B|\le3s$. Since
+  $\eta_s=O(n^{-\eps}\log n)$, $|D|\le n\eta_s+3s=O(n^{1-\eps}\log n)$.
+\item \emph{$g^*\in\Om$.} At most $4|D|<m-s$ constraints of $H'$ meet $D$, so
+  some constraint of $H'$ has its three variables at $g^*$, and $g^{*3}=e$.
+\item \emph{No single deviation.} If a constraint of $H'$ met $D$ in exactly one
+  variable $v$, its other two variables would be at $g^*$. By
+  Lemma~\ref{lem:killer} with $h=e$, its three possible proposals for $z_v$ are
+  $g^*$, $g^{*-2}=g^*$ and $g^*$, so $z_v=g^*$, a contradiction. So every
+  constraint of $H'$ meets $D$ in $0$, $2$ or $3$ variables.
+\item \emph{Expansion.} Let $J'$ be the constraints of $H'$ meeting $D$, with
+  $a_2$ of them meeting $D$ twice and $a_3$ three times. Every $v\in D\subseteq
+  V'$ lies in at least three constraints of $H'$ (four if $v\in V''$, three if
+  $v\in B$, since $U$ is closed). Counting incidences,
+  \[
+  3|D|\le2a_2+3a_3\le4|D|.
+  \]
+  Moreover $|\vars(J')|\le|D|+a_2$. Since $|J'|\le2|D|\le\eps_0n$,
+  Lemma~\ref{lem:X} gives $|D|+a_2\ge\frac74(a_2+a_3)$. With $|D|\le\frac23a_2
+  +a_3$ this yields $\frac1{12}a_2+\frac34a_3\le0$, so $a_2=a_3=0$ and $D=
+  \emptyset$.
+\end{itemize}
+So $z$ is constant equal to $g^*\in\Om$. For $U=\emptyset$, $V'=[n]$. \qed
+
+%======================================================================
+\section{Word programs in the image}\label{sec:words}
+%======================================================================
+
+Throughout this section $H$ is simple and $4$-regular, $j$ is tree-like of
+depth $d\ge1$ (the killers of Lemma~\ref{lem:killers} and
+Theorem~\ref{thm:words} need $d\ge2$), and we use the notation of Lemma~\ref{lem:structure}: the root
+variables $u_1,u_2,u_3$, the region $U=U_j$, the tree variables $I=I_j$ and
+the leaves $\Lambda=\Lambda_j$. If a tree variable $v$ is at position $\pi$ in
+a child constraint $c$, its \emph{first} and \emph{second} children in $c$ are
+the variables at positions $\pi+1$ and $\pi+2$.
+
+\subsection{Propagation}
+
+Each constraint of $U\setminus\{j\}$ is a child constraint of exactly one tree
+variable, its parent, and its two other variables are of the next level.
+
+\begin{lemma}[Propagation]\label{lem:P}
+Let $y\in G^{U}$ and $\lambda\in G^{\Lambda}$. Define values $w_v$ for tree
+variables, from level $d$ up to level $1$: $w_v$ is defined if the three child
+constraints $c$ of $v$ propose the same value for $z_v$, given $y_c$ and the
+values ($\lambda$ or $w$) of the children of $v$ in $c$; then $w_v$ is that
+value. A point $z\in G^{I\cup\Lambda}$ with $z|_\Lambda=\lambda$ satisfies
+$F_c(z)=y_c$ for every $c\in U\setminus\{j\}$ if and only if every $w_v$ is
+defined and $z|_I=w$. In particular there is at most one such $z$.
+\end{lemma}
+
+\begin{proof}
+By downward induction on the level. If the children of $v$ have their values
+forced, each child constraint $c$ forces $z_v$ to its proposal, by
+Lemma~\ref{lem:latin}. The three constraints are satisfied if and only if the
+three proposals agree and $z_v$ is their common value.
+\end{proof}
+
+\subsection{Word gadgets}
+
+\begin{definition}[Word assignment]\label{def:words}
+Let $U_1,U_2,U_3$ be words on $k$ bits of length at most $2^{d-1}$. Assign a
+word $A(v)$ to every tree variable, from the top:
+\begin{itemize}[leftmargin=*]
+\item $A(u_i)=U_i$;
+\item if $v$ has level $<d$ and $c$ is a child constraint of $v$, write the
+  inverse word $A(v)^{-1}=P\cdot Q$, where $P$ consists of its first
+  $\lceil|A(v)|/2\rceil$ letters, and give $P$ to the first child of $v$ in $c$
+  and $Q$ to the second.
+\end{itemize}
+A variable of level $k$ receives a word of length at most $2^{d-k}$, so a
+variable of level $d$ receives a letter or the empty word. For
+$x\in\{0,1\}^k$ define the point $z^A(x)$ and the tuple $y^A(x)$:
+\begin{itemize}[leftmargin=*]
+\item $z^A(x)_v=A(v)(x)$ for $v\in I$, and $z^A(x)_v=e$ otherwise;
+\item $y^A(x)_c=e$ for $c\notin U$ and for the child constraints of variables
+  of level $<d$; $y^A(x)_c=A(v)(x)$ for each child constraint $c$ of a variable
+  $v$ of level $d$; and $y^A(x)_j=U_1(x)U_2(x)U_3(x)$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Word gadgets]\label{lem:W}
+For every $x$, $F_H(z^A(x))=y^A(x)$. Every coordinate of $y^A(x)$ other than
+$j$ is constant or depends on one bit of $x$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item A constraint outside $U$ contains no tree variable
+  (Lemma~\ref{lem:structure}(c)), so its value is $e$.
+\item Let $c$ be a child constraint of $v$ of level $<d$, with $v$ at position
+  $\pi$. Its children carry $P(x)$ and $Q(x)$, with $P(x)Q(x)=A(v)(x)^{-1}$. By
+  \eqref{eq:cyclic}, $F_c=e$.
+\item Let $c$ be a child constraint of $v$ of level $d$. Its two other
+  variables are leaves, with value $e$, so $F_c=A(v)(x)$ whatever the position.
+\item At the root, $F_j=U_1(x)U_2(x)U_3(x)$.
+\item The values $A(v)(x)$ at level $d$ are letters or $e$.
+\end{itemize}
+\end{proof}
+
+All three child constraints of $v$ propose $A(v)(x)$ identically in $x$: they
+are disjoint copies of the same computation.
+
+\subsection{Killers}
+
+\begin{definition}
+A variable $v$ of level $d$ is a \emph{good candidate} if it occupies at least
+two distinct positions in its three child constraints. A \emph{killer set} is
+a family $(v_g,h_g)_{g\in\Om\setminus Z(G)}$ of good candidates $v_g$ in the
+subtree of $u_3$ and elements $h_g\notin C_G(g)$, where the $v_g$ have
+pairwise distinct parent constraints. (Several $g$ may share one pair
+$(v_g,h_g)$.)
+\end{definition}
+
+For $G=A_5$ one good candidate $v$ in the subtree of $u_3$ with any $h$ of
+order $2$ or $5$ is a killer set, by Lemma~\ref{lem:A5}(c). If every $g\in\Om$
+is central, for instance if $G$ is abelian, the empty family is a killer set.
+
+\begin{lemma}[Killers exist]\label{lem:killers}
+Let $K\ge1$ and $M=3\cdot6^{d-2}$. In a random host, conditionally on $j$
+being tree-like of depth $d$, the probability that the subtree of $u_3$ has
+fewer than $K$ good candidates with pairwise distinct parent constraints is at
+most $K\,M^K9^{-(M-K)}$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item The subtree of $u_3$ has $6^{d-2}$ variables of level $d-1$, hence $M$
+  child constraints of those, each with two variables of level $d$. Pick one
+  of the two in each: $M$ candidates with distinct parent constraints and
+  pairwise disjoint sets of child constraints.
+\item Tree-likeness is a function of the unordered structure. By
+  Lemma~\ref{lem:positions}, given it, the positions of a candidate in its three
+  child constraints are independent and uniform, and independent across
+  candidates. A candidate is bad with probability $3\cdot3^{-3}=1/9$.
+\item So the number of good candidates is binomial with parameters $M$ and
+  $8/9$. Fewer than $K$ of them are good only if some $M-K+1$ candidates are
+  bad, so the probability is at most $\binom M{K-1}9^{-(M-K+1)}\le
+  M^K9^{-(M-K)}$.
+\end{itemize}
+\end{proof}
+
+\subsection{The projection theorem}
+
+\begin{theorem}[Word programs project]\label{thm:words}
+Let $G$ be finite. Let $H$ be a simple $4$-regular host and $j$ a constraint
+such that:
+\begin{enumerate}[label=(\alph*)]
+\item $j$ is tree-like of depth $d\ge2$;
+\item every $z\in G^{V'}$ with $F_{H\setminus U_j}(z)=e$ is constant with
+  value in $\Om$, where $V'=[n]\setminus I_j$;
+\item the subtree of $u_3$ carries a killer set.
+\end{enumerate}
+Then for every word program $P$ over $G$ on $k$ bits of length $L\le2^d$
+there is $y^P\colon\{0,1\}^k\to G^m$, computable in time polynomial in $m+L$
+from $H$, $P$ and the killer set, such that every coordinate of $y^P(x)$ is
+constant or depends on one bit, and
+\[
+y^P(x)\in\Img F_H\iff P(x)=e.
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Construction.} Let $U_1$ be the first $\lceil L/2\rceil$ letters of
+  $P$, $U_2$ the others and $U_3$ empty, and let $A$ be the word assignment of
+  Definition~\ref{def:words}. Set $y^P(x):=y^A(x)$, except $y^P(x)_j:=e$ and
+  $y^P(x)_c:=h_g$ for the four constraints $c$ of each killer $v_g$ (its parent
+  constraint and its three child constraints). In the subtree of $u_3$ all
+  words are empty, so $y^A$ is $e$ there before the killers are added. Each
+  coordinate is constant or depends on one bit.
+\item \emph{The planted point.} Let $z^P(x)$ be $z^A(x)$ with $z_{v_g}:=h_g$
+  for every killer. It satisfies every constraint $c\ne j$ with target
+  $y^P(x)_c$. Indeed, outside the four constraints of the killers this is
+  Lemma~\ref{lem:W}. The parent constraint of $v_g$ contains $v_g$, a sibling
+  and a parent, both at $e$ (parents of killers are distinct, and all words in
+  the subtree of $u_3$ are empty), so its value is $h_g$. The child constraints
+  of $v_g$ contain two leaves at $e$, so their value is $h_g$. Finally
+  $F_j(z^P(x))=U_1(x)U_2(x)e=P(x)$.
+\item \emph{($\Leftarrow$).} If $P(x)=e$, then $F_H(z^P(x))=y^P(x)$.
+\item \emph{($\Rightarrow$), rigidity.} Let $F_H(z)=y^P(x)$. Outside $U_j$,
+  $y^P(x)$ is $e$, so by (b) $z|_{V'}$ is constant with value $g\in\Om$. In
+  particular every leaf is at $g$.
+\item \emph{Killers.} If $g\notin Z(G)$, look at $v=v_g$. Its three child
+  constraints have target $h=h_g$ and two leaves at $g$, so $z_v$ equals each of
+  the proposals $\operatorname{pr}_\pi(h;g,g)$. Two of them come from distinct
+  positions, so by Lemma~\ref{lem:killer} $h$ commutes with $g$, a
+  contradiction. Hence $g\in Z(G)\cap\Om$.
+\item \emph{Central twist.} Let $z'_v=z_vg^{-1}$ for all $v$. Since $g$ is
+  central and $g^3=e$, $F_H(z')=F_H(z)$, and $z'$ is $e$ on $V'$.
+\item \emph{Propagation.} The points $z'$ and $z^P(x)$ are both $e$ on the
+  leaves and satisfy every constraint of $U_j\setminus\{j\}$ with target
+  $y^P(x)$. By Lemma~\ref{lem:P}, they agree on $I_j$. So
+  $e=y^P(x)_j=F_j(z')=F_j(z^P(x))=P(x)$.
+\end{itemize}
+\end{proof}
+
+\begin{corollary}\label{cor:words}
+Let $G$ be finite, $\eps(n)=1/\log\log n$ and $d=\lfloor(\frac12-\eps)
+\log_6n\rfloor$. W.h.p.\ a random host satisfies the hypotheses of
+Theorem~\ref{thm:words} at $j=1$. Then $2^d\ge\frac12n^{(\frac12-\eps)\log_62}
+=n^{0.1934-o(1)}$.
+\end{corollary}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item (a) fails with probability at most $20\cdot36^d/(c_4n)\le20n^{-2\eps}/c_4
+  =o(1)$, by Lemma~\ref{lem:T}.
+\item (b) $|U_j|<1.8\cdot6^d+1\le n^{2/3}$ for large $n$, and $U_j$ is closed,
+  so Theorem~\ref{thm:R} with exponent $1/3$ gives (b) with probability
+  $1-O(1/n)$.
+\item (c) A killer set needs at most $K=|\Om|\le|G|$ good candidates with
+  distinct parents. By Lemma~\ref{lem:killers}, (c) fails with probability at
+  most $K\,M^K9^{-(M-K)}=o(1)$, since $M=3\cdot6^{d-2}\to\infty$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Modular lower bounds and \texorpdfstring{$\mathrm{NC}^1$}{NC1}-hardness}\label{sec:consequences}
+%======================================================================
+
+\begin{corollary}[$\MOD_q$ projects]\label{cor:MOD}
+Under the hypotheses of Theorem~\ref{thm:words}, let $a\in G$ have order $q$
+and $L\le2^d$. For the program $P=a^{x_1}\cdots a^{x_L}$, with letters
+$(i,e,a)$, the map $x\mapsto\onehot(y^P(x))$ is a literal projection and
+$\ind{y^P(x)\in\Img F_H}=\MOD_q(x)$.
+\end{corollary}
+
+\begin{proof}
+$P(x)=a^{x_1+\dots+x_L}$, which is $e$ if and only if $q$ divides the sum.
+\end{proof}
+
+\begin{theorem}\label{thm:ACp}
+Let $G$ be a finite group and $p$ a prime such that $G$ is not a $p$-group.
+W.h.p.\ over a random host, every depth-$k$ $\ACp$ circuit that decides
+membership in $\Img F_H$ has size at least
+\[
+\exp\bigl(n^{(\log_62)/(4k)-o(1)}\bigr)=\exp\bigl(n^{0.0967/k-o(1)}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Some prime $q\ne p$ divides $|G|$, and $G$ has an element $a$ of order
+  $q$ (Cauchy).
+\item Take the host and $d$ of Corollary~\ref{cor:words}, and $L=2^d$. If $C$
+  decides membership, then $C(\onehot(y^P(x)))=\MOD_q(x)$ by
+  Corollary~\ref{cor:MOD}, a circuit for $\MOD_q$ on $L$ bits of the same size
+  and depth.
+\item By Theorem~\ref{thm:RS}(b), the size is at least $\exp(c_{p,q}
+  L^{1/(2k)})$, and $L^{1/(2k)}=n^{(0.1934-o(1))/(2k)}$.
+\end{itemize}
+\end{proof}
+
+For $G=A_5$ every prime qualifies, which proves Theorem~\ref{thm:A}(i).
+
+\begin{theorem}[$\NCone$-hardness]\label{thm:NC1}
+Let $G=A_5$ and let $H$ satisfy the hypotheses of Theorem~\ref{thm:words}
+(w.h.p.\ with $2^d=n^{0.1934-o(1)}$).
+\begin{enumerate}[label=(\alph*)]
+\item For every fan-in-two formula $\phi$ of depth $\delta$ on $k$ bits with
+  $4^\delta\le2^d$ there is a literal projection $\pi_\phi$ with
+  $\phi(x)=1-\ind{\pi_\phi(x)\text{ encodes a point of }\Img F_H}$.
+\item Suppose that for some constants $a,k_0$ and all large $n$ some host $H_n$
+  with the property (a), for $d=d(n)$ as in Corollary~\ref{cor:words}, has an
+  $\ACC$ circuit of depth $k_0$ and size $n^a$
+  deciding membership in $\Img F_{H_n}$. Then every function in $\NCone$ has
+  $\ACC$ circuits of polynomial size.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item (a) By Theorem~\ref{thm:Barrington}, $\phi$ has a program $P$ of length
+  $\le4^\delta\le2^d$ with value $\alpha\ne e$ if $\phi(x)=1$ and $e$
+  otherwise. Theorem~\ref{thm:words} gives $\pi_\phi=\onehot\circ y^P$.
+\item (b) Let $f\in\NCone$ on $k$ bits, computed by formulas of depth
+  $\delta\le c\log_2k$. Take $n$ with $2^{d(n)}\ge4^\delta$; since
+  $2^{d(n)}=n^{0.1934-o(1)}$, the least multiple of $3$ that is at least
+  $k^{11c}$ suffices for large $k$. The circuit
+  for $\Img F_{H_n}$, composed with $\pi_\phi$ and a negation, computes $f$ in
+  depth $k_0+1$ and size $O(k^{11ac})$.
+\end{itemize}
+\end{proof}
+
+This is Theorem~\ref{thm:B}. In this section only Theorem~\ref{thm:NC1}
+uses that $A_5$ is not solvable. For solvable groups the analogue would say
+little: their word problems are in $\ACC$~\cite{BT88}.
+
+\subsection{Calibration}
+
+\begin{proposition}\label{prop:calib}
+\begin{enumerate}[label=(\alph*)]
+\item For $G=\Z_3$ and every host, membership in $\Img F_H$ has $\mathrm{AC}^0
+  [3]$ circuits of depth $2$ and size $O(m)$.
+\item For $G=\Z_6$, w.h.p.\ membership is not in $\ACp$ for any prime $p$, at
+  the size of Theorem~\ref{thm:ACp}; but for every host it has
+  $\mathrm{AC}^0[6]$ circuits of depth $2$ and size $O(m)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item For abelian $G=\Z_r$, written additively, $F_H(z)=Mz$ with $M$ the
+  $m\times n$ incidence matrix. For a prime $q\mid r$, the image of $M$ over
+  $\F_q$ is the kernel of a matrix $A_q$, and by the Chinese remainder theorem
+  $y\in\Img F_H$ iff $A_q(y\bmod q)=0$ for every prime $q\mid r$ (for $r=3,6$).
+\item Each row reads $\sum_j\sum_{g}a_{ij}(g\bmod q)\ind{y_j=g}\equiv0\pmod
+  q$, a negated $\MOD_q$ gate on the one-hot bits, with each input repeated
+  $a_{ij}(g\bmod q)$ times. A $\MOD_6$ gate whose inputs are repeated $6/q$
+  times computes $\MOD_q$. An AND of these gates decides membership.
+\item $\Z_6$ is not a $p$-group for any $p$, so Theorem~\ref{thm:ACp} applies.
+\end{itemize}
+\end{proof}
+
+So the argument of Theorem~\ref{thm:ACp} cannot give lower bounds against
+$\ACC$ by itself. For $A_5$, polynomial-size $\ACC$ circuits for membership
+would give $\NCone\subseteq\ACC$, by Theorem~\ref{thm:NC1}.
+
+\begin{remark}[Another route]\label{rem:coset}
+The companion notes~\cite{Repo} give a second proof of the $\MOD_q$ projection,
+which places $\Z_q$-valued labels on a ternary tree and fixes a random shift by
+a rigidity count for cosets of the image of the twin code; it needs a
+condition on the normaliser of $\langle a\rangle$. We do not use it. The
+route above has no such condition, and gives the word problem, not only
+$\MOD_q$.
+\end{remark}
+
+%======================================================================
+\section{Rare quasi-collisions and average-case inversion}\label{sec:P}
+%======================================================================
+
+\subsection{Pair rigidity}
+
+Let $\Gamma=G^2$, $\Delta=\{(h,h):h\in G\}$ its diagonal, and
+\[
+\cG=\{t\in\Gamma^3:t_1t_2t_3\in\Delta\}.
+\]
+For a law $Q$ on $\cG$ let $\bar m(Q)=\frac13(Q_1+Q_2+Q_3)$ be the mean of its
+three marginals, and
+\[
+\Psi(Q):=\tfrac43H(Q)-3H(\bar m(Q)).
+\]
+Let $\eta_2(G)=1/24$ if $G$ is abelian. Otherwise let
+$f(\eta)=h(2\eps)+(1-2\eps)\ln c_G+4\eps\ln|G|+\eta-\ln|G|$ with
+$\eps=\sqrt{1.5\eta}$, and let $\eta_2(G)$ be the least $\eta\in(0,1/24]$ with
+$f(\eta)\ge0$, or $1/24$ if there is none. On $[0,1/24]$, $2\eps\le1/2$, so $f$
+is continuous and increasing, and $f(0)=\ln c_G-\ln|G|<0$; hence $f<0$ on
+$(0,\eta_2)$.
+
+\begin{lemma}[Pair rigidity]\label{lem:pair}
+Let $G$ be a finite group with no element of order $3$ in $Z(G)$, let
+$0<\delta_0\le1/4$, and put $c(\delta_0)=\min(\delta_0^2/1.5,1/24,\eta_2(G))$.
+For every law $Q$ on $\cG$ with $\nu=\bar m(Q)$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Psi(Q)\le\ln|G|$;
+\item if $\nu(\Gamma\setminus\Delta)\ge\delta_0$, then $\Psi(Q)\le\ln|G|-
+  c(\delta_0)$.
+\end{enumerate}
+For $G=A_5$, $\eta_2=0.01352\ldots$ and $c(1/92)=1/(1.5\cdot92^2)=7.876\cdot
+10^{-5}$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Two upper bounds.} Since the marginals of $Q$ average to $\nu$,
+  $\KL(Q\|\nu^{\otimes3})=3H(\nu)-H(Q)$, so
+  \[
+  \Psi(Q)=H(\nu)-\tfrac43\KL(Q\|\nu^{\otimes3})\le H(\nu).
+  \]
+  On $\cG$ any two coordinates determine the third up to a coset of $\Delta$:
+  $t_3\in(t_1t_2)^{-1}\Delta$, $t_1\in\Delta(t_2t_3)^{-1}$ and $t_2\in
+  t_1^{-1}\Delta t_3^{-1}$, each a set of $|G|$ elements. By (I2) and
+  concavity, averaging over the three pairs, $H(Q)\le\frac23\sum_iH(Q_i)+
+  \ln|G|\le2H(\nu)+\ln|G|$. So $\Psi(Q)\le\frac43\ln|G|-\frac13H(\nu)$.
+\item \emph{(a).} The minimum of $H(\nu)$ and $\frac43\ln|G|-\frac13H(\nu)$ is at
+  most $\ln|G|$.
+\item \emph{Near the maximum.} Let $\eta:=\ln|G|-\Psi(Q)\ge0$; we show
+  $\eta\ge c(\delta_0)$. We may assume $\eta<1/24$. The two bounds give
+  $H(\nu)\ge\ln|G|-\eta$ and $H(\nu)\le\ln|G|+3\eta$, so $\frac43\KL=H(\nu)-
+  \Psi\le4\eta$ and $\KL(Q\|\nu^{\otimes3})\le3\eta$. By Pinsker, $\TV\le
+  \eps:=\sqrt{1.5\eta}<1/4$. Since $Q(\cG)=1$, $\nu^{\otimes3}(\cG)\ge1-\eps$.
+\item \emph{Heavy cosets.} $\nu^{\otimes3}(\cG)=\sum_{t_1,t_2}\nu(t_1)\nu(t_2)
+  \nu((t_1t_2)^{-1}\Delta)$ is at most the largest mass of a left coset of
+  $\Delta$. Similarly, conditioning on $(t_2,t_3)$, it is at most the largest
+  mass of a right coset. So there are cosets $L^*=x\Delta$ and $R^*=\Delta x'$
+  of mass at least $1-\eps$ each, and $\nu(L^*\cap R^*)\ge1-2\eps>0$. Take
+  $u=(a,b)\in L^*\cap R^*$; then $L^*=u\Delta$ and $R^*=\Delta u$.
+\item \emph{The intersection.} $(ah,bh)=(h'a,h'b)$ forces $h'=aha^{-1}=
+  bhb^{-1}$, that is $h\in C_G(a^{-1}b)$. So $|u\Delta\cap\Delta u|=
+  |C_G(a^{-1}b)|$. Put $s=ab^{-1}$; it is conjugate to $b^{-1}a$, the inverse
+  of $a^{-1}b$, so it is central if and only if $a^{-1}b$ is.
+\item \emph{Case 1: $s\notin Z(G)$.} Then $\nu$ puts mass at least $1-2\eps$ on
+  a set of at most $c_G$ points of $\Gamma$. By (I5), and since
+  $t\mapsto h(t)+t\ln c_G+(1-t)\ln|\Gamma|$ decreases on $[1/2,1]$,
+  $H(\nu)\le h(2\eps)+(1-2\eps)\ln c_G+4\eps\ln|G|$. With $H(\nu)\ge\ln|G|-\eta$
+  this is $f(\eta)\ge0$, so $\eta\ge\eta_2$.
+\item \emph{Case 2: $s\in Z(G)$, $s\ne e$.} Then $\sigma=(s,e)$ is central in
+  $\Gamma$ and $u\Delta=\Delta u=\sigma\Delta$. If $t_1,t_2,t_3\in\sigma\Delta$,
+  then $t_1t_2t_3\in\sigma^3\Delta$, and $\sigma^3\notin\Delta$ since $s^3\ne e$
+  (no central element of order $3$). So $\nu^{\otimes3}(\cG)\le1-(1-\eps)^3\le
+  3\eps$. With $\nu^{\otimes3}(\cG)\ge1-\eps$, $\eps\ge1/4$, a contradiction.
+\item \emph{Case 3: $s=e$.} Then $u\in\Delta$, $L^*=\Delta$, and $\delta_0\le
+  \nu(\Gamma\setminus\Delta)\le\eps$, so $\eta\ge\delta_0^2/1.5$.
+\item \emph{$A_5$.} $c_G=5$ by Lemma~\ref{lem:A5}(b). Numerically $f$ changes
+  sign at $\eta=0.013520\ldots$, and $\delta_0^2/1.5$ is the minimum.
+\end{itemize}
+\end{proof}
+
+\subsection{Proposition P}
+
+\begin{proposition}[Rare quasi-collisions]\label{prop:P}
+Let $G$ be a finite group with no element of order $3$ in $Z(G)$, and
+$c_2=c(1/92)$. With probability $1-o(1)$ over a random host,
+the number $N_H$ of pairs $(z,z')\in G^n\times G^n$ with $z\ne z'$ such that
+$F_H(z)$ and $F_H(z')$ differ in at most one coordinate satisfies
+\[
+N_H\le|G|^ne^{-c_2n/2}.
+\]
+So the inputs that have a collision or quasi-collision partner form a fraction
+at most $e^{-c_2n/2}$. For $A_5$, $c_2=7.876\cdot10^{-5}$.
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Pairs as labels.} Read a pair as $\omega=(z,z')\in\Gamma^n$. Then
+  $F_H(z)_c=F_H(z')_c$ if and only if $\omega_{W(c,1)}\omega_{W(c,2)}
+  \omega_{W(c,3)}\in\Delta$. Let $D=\{v:z_v\ne z'_v\}=\{v:\omega_v\notin
+  \Delta\}$, and let $j_0$ be a constraint outside which the images agree.
+\item \emph{$D$ is large.} A constraint $c\ne j_0$ meeting $D$ in exactly one
+  variable would have two equal entries and a different third one, and equal
+  products, contradicting Lemma~\ref{lem:latin}. So $D$ is a non-empty
+  quasi-stopping set, and by Lemma~\ref{lem:Q}, with probability
+  $1-O(n^{-2})$, $|D|>n/91$ for every such pair. It remains to count the pairs
+  with $|D|>n/91$.
+\item \emph{First moment.} Work in the configuration model and fix $j_0$ and a
+  type $\pi$ on $\Gamma$ with $\pi(\Gamma\setminus\Delta)>1/91$. Label every
+  point by $\omega$ at its variable. The labels read along the slots form a
+  uniform arrangement of a multiset of type $\pi$ and size $4n$, and the event
+  is that every triple $c\ne j_0$ lies in $\cG$. Let $\cA$ be the set of good
+  arrangements, $T$ uniform on $\cA$, and $\bar Q$ the average of the laws of
+  the triples $T_c$, $c\ne j_0$, a law on $\cG$.
+\item By (I2) and (I3), $\ln|\cA|\le H(T_{j_0})+\sum_{c\ne j_0}H(T_c)\le
+  6\ln|G|+(m-1)H(\bar Q)$. By (I1), the probability of the event is at most
+  $(4n+1)^{|\Gamma|}|G|^6e^{(m-1)H(\bar Q)-4nH(\pi)}$, and at most $e^{nH(\pi)}$
+  tuples $\omega$ have type $\pi$.
+\item \emph{The mean marginal.} In every arrangement the $4n$ labels have type
+  $\pi$, so $\nu':=\bar m(\bar Q)=(4n\pi-\tau)/(4n-3)$ for a measure $\tau$ of
+  mass $3$ (the labels at $j_0$). Hence $\TV(\nu',\pi)\le3/(4n-3)\le1/n$ and
+  $\nu'(\Gamma\setminus\Delta)\ge1/91-1/n\ge1/92$ for $n\ge8372$. By (I7),
+  $3n|H(\nu')-H(\pi)|\le3\ln n+3+3\ln|\Gamma|$.
+\item \emph{The exponent.} $(m-1)H(\bar Q)-3nH(\pi)\le n\Psi(\bar Q)+3n|H(\nu')-
+  H(\pi)|$, since $m=4n/3$. By Lemma~\ref{lem:pair}(b),
+  $n\Psi(\bar Q)\le n\ln|G|-c_2n$.
+\item \emph{Summation.} Over at most $m$ constraints $j_0$ and $(n+1)^{|\Gamma|}$
+  types, the expected number of pairs with $|D|>n/91$ is at most
+  $\mathrm{poly}(n)|G|^ne^{-c_2n}$. By Markov's inequality it exceeds
+  $|G|^ne^{-c_2n/2}$ with probability at most $\mathrm{poly}(n)e^{-c_2n/2}$.
+  Conditioning on simplicity costs a factor $1/c_4$.
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Planted uniqueness]\label{cor:unique}
+Under the hypothesis of Proposition~\ref{prop:P}, w.h.p.\ over $H$,
+$\Pr_z[F_H^{-1}(F_H(z))\ne\{z\}]\le e^{-c_2n/2}$.
+\end{corollary}
+
+If $Z(G)$ has an element $s$ of order $3$, then $F_H(z_1s,\dots,z_ns)=F_H(z)$
+for every $z$, so the hypothesis cannot be dropped.
+
+\subsection{The word gauge}\label{subsec:gauge}
+
+Let $H$ be as in Section~\ref{sec:words}, let $j$ be tree-like of depth
+$d\ge1$, and let $A$ be a word
+assignment from root words $U_1,U_2,U_3$ of length at most $2^{d-1}$
+(Definition~\ref{def:words}). Each tree variable $v$ receives two
+\emph{masks} $\lambda_v,\rho_v\in G$, defined from the top, some of them
+\emph{fresh} (free parameters) and the others determined:
+\begin{itemize}[leftmargin=*]
+\item at the root: $\lambda_{u_1},\rho_{u_1},\rho_{u_2},\rho_{u_3}$ fresh,
+  $\lambda_{u_2}=\rho_{u_1}^{-1}$, $\lambda_{u_3}=\rho_{u_2}^{-1}$;
+\item for a child constraint $(a,b,c)$ (in position order) of a variable $v$ of
+  level $<d$:
+  \begin{itemize}
+  \item if $v=a$: $\lambda_b=\rho_v^{-1}$, $\lambda_c=\rho_b^{-1}$, with
+    $\rho_b,\rho_c$ fresh;
+  \item if $v=b$: $\rho_a=\lambda_v^{-1}$, $\lambda_c=\rho_v^{-1}$, with
+    $\lambda_a,\rho_c$ fresh;
+  \item if $v=c$: $\rho_b=\lambda_v^{-1}$, $\rho_a=\lambda_b^{-1}$, with
+    $\lambda_b,\lambda_a$ fresh.
+  \end{itemize}
+\end{itemize}
+In every case $\rho_a\lambda_b=\rho_b\lambda_c=e$, and also $\rho_{u_1}
+\lambda_{u_2}=\rho_{u_2}\lambda_{u_3}=e$. A \emph{seed} $\varsigma$ consists of
+the $|I|+1$ fresh masks and of values $\varsigma_w\in G$ for $w\notin I$. For
+$x\in\{0,1\}^k$ put
+\[
+z(\varsigma,x)_v=\lambda_v\,A(v)(x)\,\rho_v\ (v\in I),\qquad
+z(\varsigma,x)_w=\varsigma_w\ (w\notin I).
+\]
+
+\begin{lemma}[Gauge]\label{lem:J}
+For every seed $\varsigma$ and every $x$:
+\begin{enumerate}[label=(\alph*)]
+\item $F_H(z(\varsigma,x))_j=\lambda_{u_1}U_1(x)U_2(x)U_3(x)\rho_{u_3}$;
+\item for a child constraint $c'=(a,b,c'')$ of a variable of level $<d$,
+  $F_H(z(\varsigma,x))_{c'}=\lambda_a\rho_{c''}$, independent of $x$;
+\item every other coordinate of $F_H(z(\varsigma,x))$ is independent of $x$
+  or depends on $x$ through one letter;
+\item for every $x$, $\varsigma\mapsto z(\varsigma,x)$ is $|G|$-to-one onto
+  $G^n$. So if $\varsigma$ is uniform, $z(\varsigma,x)$ is uniform on $G^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(a), (b).} For $(a,b,c)$ with $\rho_a\lambda_b=\rho_b\lambda_c=e$,
+  the product $z_az_bz_c$ telescopes to $\lambda_aA(a)A(b)A(c)\rho_c$. At the
+  root this is (a). For a child constraint of $v$, the cyclic product
+  $A(v)PQ$ starting at $v$ is $e$, hence so is the product in position order,
+  which is a cyclic rotation of it.
+\item \emph{(c).} A child constraint of a variable $v$ of level $d$ contains
+  $v$, whose value depends on $x$ through the letter $A(v)$, and two leaves,
+  which are not in $I$. A constraint outside $U_j$ contains no tree variable.
+\item \emph{(d).} Fix $x$ and $\lambda_{u_1}$. Going down the tree, every tree
+  variable has exactly one fresh mask that is not yet fixed ($\rho_{u_1}$ for
+  $u_1$), and its value $z_v=\lambda_vA(v)(x)\rho_v$ is a bijective function
+  of that mask once the other one is known. So the remaining seed is in
+  bijection with $G^n$, and each point has $|G|$ seeds, one per value of
+  $\lambda_{u_1}$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Fixed root masks]\label{prop:U}
+Fix $\lambda_{u_1}=\rho_{u_3}=e$ and keep the other fresh masks and the values
+off $I$ free. For every $x$, the map $\varsigma'\mapsto z(\varsigma',x)$ is a
+bijection onto the fibre $\{z\in G^n:F_H(z)_j=U_1(x)U_2(x)U_3(x)\}$.
+\end{proposition}
+
+\begin{proof}
+It maps into the fibre by Lemma~\ref{lem:J}(a). It is injective by the
+triangular structure of the proof of Lemma~\ref{lem:J}(d): $z_{u_1}$ determines
+$\rho_{u_1}$, $z_{u_2}$ determines $\rho_{u_2}$, and every other tree variable
+determines its fresh mask. Both sets have $|G|^{n-1}$ elements.
+\end{proof}
+
+\subsection{Average-case inversion}
+
+An \emph{inverter} is a circuit $I$ with $m|G|$ inputs and $n|G|$ outputs. It
+succeeds on $y$ if $I(\onehot(y))=\onehot(z')$ for some $z'$ with
+$F_H(z')=y$. Its success is $\beta=\Pr_z[I\text{ succeeds on }F_H(z)]$.
+
+\begin{theorem}\label{thm:R2}
+Let $p\ne q$ be primes and let $G$ be a finite group with an element of order
+$q$ and no element of order $3$ in $Z(G)$. W.h.p.\ over a random host, every
+depth-$k$ $\ACp$ inverter of size $S$ with success $\beta$ satisfies
+\[
+\beta\le\max\bigl(e^{-c_2n/3},\;S\exp(-n^{0.0967/(k+4)-o(1)})\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{The host.} W.h.p.\ the bound of Proposition~\ref{prop:P} holds,
+  and $j=1$ is tree-like of depth $d=\lfloor(\frac12-\eps)\log_6n\rfloor$ with
+  $\eps=1/\log\log n$ (Lemma~\ref{lem:T}). Let $\theta\le e^{-c_2n/2}$ be the
+  fraction of inputs with a quasi-collision partner, $g$ of order $q$, and
+  $N=2^d=n^{0.1934-o(1)}$.
+\item \emph{The test.} Let $T(y)=1$ if $I(\onehot(y))$ is the one-hot encoding
+  of a preimage of $y$. It is the AND of the gates $\bigvee_{h}I_{v,h}$ and
+  $\neg I_{v,h}\vee\neg I_{v,h'}$ ($h\ne h'$), and of the gates
+  $\bigvee_{h_1,h_2,h_3}(I_{W(c,1),h_1}\wedge I_{W(c,2),h_2}\wedge
+  I_{W(c,3),h_3}\wedge X_{c,h_1h_2h_3})$. So $T$ has depth $k+3$ and size
+  $S+\mathrm{poly}(n)$. If $T(y)=1$ then $y\in\Img F_H$, and
+  $\Pr_z[T(F_H(z))=1]=\beta$.
+\item \emph{The projections.} Use the gauge with $U_1=g^{-x_1}\cdots
+  g^{-x_{N/2}}$, $U_2=g^{-x_{N/2+1}}\cdots g^{-x_N}$ and $U_3$ empty (letters
+  $(i,e,g^{-1})$), so the root value is
+  $\lambda_{u_1}g^{-\Sigma(x)}\rho_{u_3}$, where $\Sigma(x)=x_1+\dots+x_N$. For
+  $r\in\Z_q$ let $y_r(\varsigma,x)$ be $F_H(z(\varsigma,x))$ with the root
+  coordinate replaced by $\lambda_{u_1}g^r\rho_{u_3}$. For a fixed seed,
+  $x\mapsto\onehot(y_r(\varsigma,x))$ is a literal projection
+  (Lemma~\ref{lem:J}).
+\item \emph{Two cases.} If $r\equiv-\Sigma(x)$, then $y_r=F_H(z(\varsigma,x))$
+  with $z$ uniform, so $\Pr_\varsigma[T(y_r)=1]=\beta$. Otherwise $y_r$ differs
+  from $F_H(z(\varsigma,x))$ exactly at the root, so $T(y_r)=1$ implies that
+  $z(\varsigma,x)$ has a quasi-collision partner, and $\Pr_\varsigma[T(y_r)=1]
+  \le\theta$.
+\item \emph{Amplification.} Assume $\beta\ge e^{-c_2n/3}$. Let $t=\lceil\ln10/
+  \beta\rceil\le3.31/\beta$, draw independent seeds $\varsigma_1,\dots,
+  \varsigma_t$, and let $A_r(x)=\bigvee_iT(y_r(\varsigma_i,x))$. For every $x$,
+  the vector $(A_r(x))_r$ differs from the indicator of $r\equiv-\Sigma(x)$ with
+  probability at most $(1-\beta)^t+(q-1)t\theta\le0.1+0.1$ for large $n$.
+  Fix seeds for which this holds for a fraction at least $0.8$ of the $x$.
+  Each $A_r$ is a depth-$(k+4)$ $\ACp$ circuit on $x$ of size $S'\le
+  t(S+\mathrm{poly}(n))+1$.
+\item \emph{Polynomials.} Let $\F\supseteq\F_p$ contain a primitive $q$-th root
+  of unity $\omega$. By Theorem~\ref{thm:RS}(a) with $\delta=0.1/q$ and the
+  uniform law, there are polynomials $R_r$ of degree $D\le((p-1)\lceil\log_2
+  (10qS')\rceil)^{k+4}$ that agree with $A_r$ on a fraction $1-0.1/q$ of the
+  cube. Then $\sum_r\omega^{-r}R_r$ equals $\omega^{\Sigma(x)}$ on a fraction at
+  least $0.7$, and Lemma~\ref{lem:cube} gives $D\ge0.2\sqrt N-1/2$.
+\item \emph{Conclusion.} So $\ln S'\ge\Omega(N^{1/(2(k+4))})=n^{0.0967/(k+4)-
+  o(1)}$, and $\beta\le3.31(S+\mathrm{poly}(n))/(S'-1)\le
+  S\exp(-n^{0.0967/(k+4)-o(1)})$.
+\end{itemize}
+\end{proof}
+
+For $A_5$ this is Theorem~\ref{thm:A}(ii). Since $\ACz\subseteq\ACp$, the
+same bound holds for $\ACz$ inverters. The gauge is Kilian's
+randomisation~\cite{Kil88} carried by the word gadgets.
+
+%======================================================================
+\section{The erased bit}\label{sec:bit}
+%======================================================================
+
+\subsection{Definitions}
+
+Fix a host $H$ and a constraint $j$, the \emph{root}. A \emph{visible tuple}
+is an element $u\in G^{[m]\setminus\{j\}}$, and $(u,g)\in G^m$ is the tuple
+with $u$ off $j$ and $g$ at $j$. The set of \emph{completions} of $u$ is
+\[
+L_j(u):=\{g\in G:(u,g)\in\Img F_H\},
+\]
+and $\UC_j:=\{u:|L_j(u)|=1\}$ is the set of visible tuples with a unique
+completion. Let $z$ be uniform on $G^n$, $Y=F_H(z)$, and $Y_{-j}$ the visible
+tuple of $Y$; then $Y_j\in L_j(Y_{-j})$. Put
+\[
+\delta_H(j):=\Pr[\,|L_j(Y_{-j})|\ge2\,].
+\]
+A \emph{predictor} is a circuit, or any function, $D$ on the one-hot encodings
+of visible tuples. For $G=A_5$ its error is $\err_j(D):=\Pr[D(\onehot(Y_{-j}))
+\ne b(Y_j)]$, with the bit $b$ of Section~\ref{subsec:A5}.
+
+If $|L_j(Y_{-j})|\ge2$, then $Y=F_H(z)$ and some $F_H(z')=(Y_{-j},g)$ with
+$g\ne Y_j$ differ only at $j$, so $z$ has a quasi-collision partner. Hence
+$\delta_H(j)$ is at most the fraction $\theta_H$ of inputs with a collision or
+quasi-collision partner, and Proposition~\ref{prop:P} gives, w.h.p.,
+$\delta_H(j)\le\theta_H\le e^{-c_2n/2}$ for every $j$.
+
+\subsection{From membership to the bit}
+
+\begin{proposition}[Membership gives the bit]\label{prop:shortcut}
+Let $G=A_5$, let $H$ be any host and $j$ a root. If a circuit $C$ of size $s$
+and depth $k$ decides membership in $\Img F_H$, then
+\[
+D(u):=\bigvee_{g:\,b(g)=1}C\bigl(\onehot(u,g)\bigr)
+\]
+is a predictor of size at most $30s+1$ and depth $k+1$ with $D(u)=b(g)$ for
+every $u\in\UC_j$ with $L_j(u)=\{g\}$. In particular $\err_j(D)\le\delta_H(j)$.
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item For each $g$, $C(\onehot(u,g))$ is $C$ with the $60$ root inputs fixed to
+  the constants $X_{j,h}=\ind{h=g}$; it has size at most $s$. Exactly $30$
+  elements have $b(g)=1$.
+\item $D(u)=1$ if and only if $L_j(u)$ contains an element with bit $1$. If
+  $L_j(u)=\{g\}$, this is $b(g)$.
+\item If $|L_j(Y_{-j})|=1$, then $L_j(Y_{-j})=\{Y_j\}$ and $D$ is correct.
+\end{itemize}
+\end{proof}
+
+\subsection{Planting a function in the bit}
+
+\begin{lemma}[Planting]\label{lem:plant}
+Let $G=A_5$, let $H$ be a simple $4$-regular host and $j$ a root that is
+tree-like of depth $d\ge1$. Let $f\colon\{0,1\}^k\to\{0,1\}$ and let $P$ be a
+word program of length $L$ with $1\le L\le3\cdot2^{d-1}$ whose value is
+$\alpha=(0\;1\;2\;3\;4)$ if $f(x)=1$ and $e$ if $f(x)=0$. If a predictor $D$
+satisfies $\err_j(D)<2^{-k}$, then there are a literal projection $\pi$ and a
+constant $c\in\{0,1\}$ with
+\[
+f(x)=D(\pi(x))\oplus c\qquad\text{for every }x\in\{0,1\}^k.
+\]
+So $f$ has a circuit of the size and depth of $D$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{An encoding.} For $s\in A_5$ let $t=\mu(s)$, with the involution
+  $\mu$ of Section~\ref{subsec:A5}. Since $s^{-1}t\in\cl(\alpha)$, there is
+  $u_s$ with $u_s\alpha u_s^{-1}=s^{-1}t$. Let $W_s$ be the word
+  $s\,u_s\,P\,u_s^{-1}$, with the constants absorbed into its first and last
+  letters; it has length $L$. Then $W_s(x)=s$ if $f(x)=0$, and $W_s(x)=
+  su_s\alpha u_s^{-1}=t=\mu(s)$ if $f(x)=1$. Hence
+  \[
+  b(W_s(x))=b(s)\oplus f(x).
+  \]
+\item \emph{The gauge.} Cut $W_s$ into consecutive words $U_1,U_2,U_3$ of
+  length at most $2^{d-1}$. Take the word assignment of these root words and
+  the gauge of Section~\ref{subsec:gauge} with $\lambda_{u_1}=\rho_{u_3}=e$.
+  For a seed $\varsigma'$ as in Proposition~\ref{prop:U}, let
+  $V(s,\varsigma',x)$ be the visible tuple of $F_H(z(\varsigma',x))$. The root
+  output is $W_s(x)$ (Lemma~\ref{lem:J}(a)).
+\item \emph{The law.} Fix $x$ and draw $s$ and $\varsigma'$ uniformly. Since
+  $\mu$ is a bijection, $W_s(x)$ is uniform on $A_5$. Given $s$, the point
+  $z(\varsigma',x)$ is uniform on the fibre of $W_s(x)$ (Proposition~\ref{prop:U}),
+  which has $60^{n-1}$ elements. So $z(\varsigma',x)$ is uniform on $A_5^n$,
+  and the pair $(V,b(W_s(x)))$ has the law of $(Y_{-j},b(Y_j))$. Therefore
+  \[
+  \Pr_{s,\varsigma'}\bigl[D(\onehot(V(s,\varsigma',x)))\ne b(s)\oplus f(x)\bigr]
+  =\err_j(D).
+  \]
+\item \emph{Averaging.} Summing over the $2^k$ inputs, the expected number of
+  inputs $x$ with an error is $2^k\err_j(D)<1$. So for some $(s,\varsigma')$
+  there is no error.
+\item \emph{The projection.} For fixed $(s,\varsigma')$, every coordinate of
+  $V(s,\varsigma',x)$ is constant or depends on one bit of $x$
+  (Lemma~\ref{lem:J}(b), (c)). So $\pi(x):=\onehot(V(s,\varsigma',x))$ is a
+  literal projection, and $f(x)=D(\pi(x))\oplus b(s)$.
+\end{itemize}
+\end{proof}
+
+The lemma uses neither rigidity nor killers: only a tree around the root. With
+Proposition~\ref{prop:shortcut} it gives a second route to $\NCone$-hardness,
+for circuits rather than projections.
+
+\begin{corollary}\label{cor:bitNC1}
+Let $G=A_5$, let $H$ be simple and $4$-regular, and let $j$ be tree-like of
+depth $d$ with $\delta_H(j)<2^{-k}$. If membership in $\Img F_H$ has a circuit
+of size $s$ and depth $k_0$, then every $f$ on $k$ bits computed by a fan-in-two
+formula of depth $\delta$ with $4^\delta\le3\cdot2^{d-1}$ has a circuit of size
+$30s+1$ and depth $k_0+1$. W.h.p.\ a random host satisfies the hypotheses with
+$j=1$, $d=\lfloor(\frac12-\eps)\log_6n\rfloor$, $\eps=1/\log\log n$, and every
+$k<c_2n/2$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:Barrington} gives a program of length $4^\delta$ for $f$.
+Proposition~\ref{prop:shortcut} gives a predictor of size $30s+1$ with error at
+most $\delta_H(j)<2^{-k}$, and Lemma~\ref{lem:plant} concludes. For random
+hosts use Lemma~\ref{lem:T} and Proposition~\ref{prop:P}: $e^{-c_2n/2}<2^{-k}$
+when $k<c_2n/2$.
+\end{proof}
+
+\subsection{An error floor}
+
+\begin{definition}
+A root $j$ of a simple host is a \emph{frame} if, with $v_1=W(j,1)$ and
+$v_2=W(j,2)$: $v_1$ is at position $1$ in each of its three other
+constraints, and $v_2$ is at position $3$ in each of its three other
+constraints.
+\end{definition}
+
+\begin{proposition}[Two worlds]\label{prop:twoworlds}
+Let $G=A_5$ and let $j$ be a frame of a simple $4$-regular host. Every
+function $D$ of the visible tuple satisfies
+\[
+\Pr[D(Y_{-j})\ne Y_j]\ge60^{-n}\qquad\text{and}\qquad
+\Pr[D(Y_{-j})\ne b(Y_j)]\ge60^{-n}.
+\]
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{A family of points.} Let $g=(0\;1\;2)$. For $q\in\Om$ let $z^q$
+  be the point with $z^q_{v_1}=gq$, $z^q_{v_2}=qg^{-1}$ and $z^q_v=q$ for every
+  other $v$.
+\item \emph{The same visible tuple.} Let $\ell\ne j$ be a constraint. If
+  $\ell$ contains neither $v_1$ nor $v_2$, its value is $q^3=e$. If it contains
+  $v_1$, then $v_1$ is at position $1$ and $v_2\notin\ell$, so its value is
+  $gq\cdot q\cdot q=g$. If it contains $v_2$, its value is $q\cdot q\cdot
+  qg^{-1}=g^{-1}$. None of these depends on $q$.
+\item \emph{Different roots.} The root value is $gq\cdot qg^{-1}\cdot q$. For
+  $q=e$ it is $e$, with $b(e)=0$. For $q'=(2\;3\;4)$ it is $(0\;4\;2)$ in our
+  convention and $(1\;2\;3)$ in $A_5^{\mathrm{op}}$; both have bit $1$ (checked
+  by computer from the table).
+\item \emph{The floor.} The points $z^e$ and $z^{q'}$ each have probability
+  $60^{-n}$, and they give the same visible tuple with root values that differ,
+  and whose bits differ. A function of the visible tuple is wrong on at least
+  one of them, for both targets.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Frames are frequent]\label{lem:frames}
+W.h.p.\ at least $m/10^5$ constraints of a random host are frames.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Tree-like constraints.} By Lemma~\ref{lem:T} with $d=1$, the
+  expected number of constraints that are not tree-like of depth $1$ is at most
+  $m\cdot720/(c_4n)=960/c_4$. By Markov's inequality, w.h.p.\ at most $\ln n$
+  of them are not. If $j$ is tree-like of depth $1$, its variables $W(j,1)$
+  and $W(j,2)$ share no other constraint, and their six other constraints are
+  distinct.
+\item \emph{Far apart.} At most $1+9+54=64$ constraints are at distance at most
+  $4$ from a given constraint in $B(H)$. Choose greedily a set $J^*$ of
+  tree-like constraints of depth $1$ at pairwise distance at least $6$; then
+  $|J^*|\ge(m-\ln n)/64$, and the sets formed by $j\in J^*$ and its six
+  neighbouring constraints are pairwise disjoint.
+\item \emph{Independence.} $J^*$ is a function of the unordered structure.
+  Given it, the event ``$j$ is a frame'' depends only on the orders of the
+  points in $j$ and in its six neighbouring constraints. Given the order in
+  $j$, which determines $v_1$ and $v_2$, it requires one given point to be at a given
+  position in each of six constraints. By Lemma~\ref{lem:positions} these
+  events are independent across $J^*$, each of probability $3^{-6}$.
+\item \emph{Concentration.} The number $X$ of frames in $J^*$ is binomial with
+  mean $\mu_X=|J^*|3^{-6}$. By Chebyshev's inequality, $\Pr[X<\mu_X/2]\le
+  4/\mu_X=o(1)$, and $\mu_X/2\ge(m-\ln n)/93312\ge m/10^5$ for large $n$.
+\end{itemize}
+\end{proof}
+
+So on random hosts the error of the best predictor of $b(Y_j)$ at a frame lies
+between $60^{-n}$ and $e^{-c_2n/2}$, and the upper end is reached by circuits
+of size $30s+1$ if membership has circuits of size $s$.
+
+\begin{remark}[Restricted bounds, not proved here]\label{rem:restricted}
+The companion notes~\cite{Repo} record further statements about predictors of
+$b(Y_j)$ on random hosts: error $\frac12-o(1)$ against $\ACz$, and against
+$\ACp$ at size $\exp(n^{0.0967/k-\eps})$; correlation at most $e^{-cn}$ with
+products of local phases; a lower bound $\exp(n^{0.1934-o(1)})$ on the size of
+$\mathrm{MAJ}\circ\mathrm{THR}$ circuits with error $e^{-\sqrt n}$; and a rank
+bound across peelable cuts. We do not prove them, and nothing in this paper
+depends on them.
+\end{remark}
+
+%======================================================================
+\section{Designed hosts}\label{sec:designed}
+%======================================================================
+
+In this section a \emph{line} is an equation $uvw=g$ between three variables
+$u,v,w$ and a constant $g$, written $(u,v,w)=g$. A \emph{system} is a finite set
+of lines, and its variables are split into \emph{main} variables and
+\emph{auxiliaries}. The \emph{projection} of a system is the set of assignments
+of the main variables that extend to a solution.
+
+\subsection{Gadgets in every group}
+
+\begin{lemma}\label{lem:gadgets}
+Let $G$ be a group. All variables and constants below are in $G$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Transfer.)} $\exists p,q:\ (p,q,x)=g\wedge(y,p,q)=h$ if and only
+  if $y=hxg^{-1}$.
+\item \emph{(Conjugation.)} $\exists p,q:\ (p,A,q)=g\wedge(p,B,q)=h$ if and only
+  if $BA^{-1}\sim hg^{-1}$.
+\item \emph{(Centraliser.)} The four lines $(v,y_1,w_1)=e$, $(v',y_1,w_1)=g$,
+  $(y_2,w_2,v)=e$, $(y_2,w_2,v')=g$ have a solution in $v',y_1,w_1,y_2,w_2$ if
+  and only if $v\in C_G(g)$.
+\item \emph{(Constant.)} If $E=e$, then $\exists p,q:\ (E,p,q)=e\wedge(v,p,q)=
+  c$ if and only if $v=c$.
+\item \emph{(Guard.)} The four lines $(p_2,x_3,q_2)=e$, $(p_2,B,q_2)=a$,
+  $(p_3,B,q_3)=e$, $(p_3,s,q_3)=w$ have a solution in $p_2,q_2,B,p_3,q_3$ if
+  and only if $sx_3^{-1}\in\cl(w)\cl(a)$.
+\item \emph{(Guarded clause.)} Let $a,c,k,w\in G$. The seven lines
+  \[
+  \begin{gathered}
+  (p_1,q_1,x_2)=c^{-1},\quad(y_2,p_1,q_1)=c,\quad(x_1,y_2,s)=k,\\
+  (p_2,x_3,q_2)=e,\quad(p_2,B,q_2)=a,\quad(p_3,B,q_3)=e,\quad(p_3,s,q_3)=w
+  \end{gathered}
+  \]
+  have a solution in their nine auxiliaries $p_1,q_1,y_2,s,p_2,q_2,B,p_3,
+  q_3$ if and only if
+  \[
+  (x_1cx_2c)^{-1}kx_3^{-1}\in\cl(w)\cl(a).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(a).} The first line gives $pq=gx^{-1}$, so the second reads
+  $y=h(pq)^{-1}=hxg^{-1}$. Conversely take $p=gx^{-1}$ and $q=e$.
+\item \emph{(b).} The first line gives $q=A^{-1}p^{-1}g$, and the second
+  becomes $p(BA^{-1})p^{-1}=hg^{-1}$. Conversely, if $hg^{-1}=t^{-1}(BA^{-1})t$,
+  take $p=t^{-1}$ and $q=A^{-1}tg$.
+\item \emph{(c).} The lines give $y_1w_1=v^{-1}=y_2w_2$, then $v'v^{-1}=g$ and
+  $v^{-1}v'=g$. So $v'=gv=vg$, and $v$ commutes with $g$. Conversely take
+  $v'=vg$, $y_1=y_2=v^{-1}$ and $w_1=w_2=e$.
+\item \emph{(d).} The first line gives $pq=e$, so the second reads $v=c$.
+  Conversely take $p=q=e$.
+\item \emph{(e).} By (b), the first two lines say $Bx_3^{-1}\sim a$ and the
+  last two $sB^{-1}\sim w$. Then $sx_3^{-1}=(sB^{-1})(Bx_3^{-1})\in\cl(w)\cl(a)$.
+  Conversely, if $sx_3^{-1}=\mu\nu$ with $\mu\sim w$ and $\nu\sim a$, put
+  $B=\nu x_3$; then $Bx_3^{-1}=\nu$ and $sB^{-1}=\mu$, and (b) gives the other
+  auxiliaries.
+\item \emph{(f).} By (a), the first two lines say $y_2=cx_2c$. The third then
+  determines $s=(x_1cx_2c)^{-1}k$. Apply (e).
+\end{itemize}
+\end{proof}
+
+\subsection{Gadgets over \texorpdfstring{$A_5$}{A5}}
+
+Put $a=(2\;3\;4)$, $c=(0\;1\;2)$, $g_0=(2\;3\;4)$, $g_1=(0\;1)(2\;3)$,
+$y^\circ=(1\;2)(3\;4)$, and $\operatorname{enc}(0)=e$, $\operatorname{enc}(1)=a$.
+For $x\in\{e,a\}^3$ let $P(x)=x_1cx_2cx_3$.
+
+\begin{lemma}\label{lem:A5gadgets}
+In $A_5$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(One.)} The eight lines of Lemma~\ref{lem:gadgets}(c) for
+  $g=(0\;1\;2)$ and for $g=\alpha$, on the same $v=E$ with disjoint
+  auxiliaries, are solvable if and only if $E=e$.
+\item \emph{(Domain.)} The six lines formed by the four lines of
+  Lemma~\ref{lem:gadgets}(c) for $g=a$ and the lines $(p,E,q)=e$, $(p,v',q)=a$
+  have a solution in their seven auxiliaries, for $E=e$, if and only if
+  $v\in\{e,a\}$.
+\item \emph{(Clause.)} $P$ is injective on $\{e,a\}^3$. For $x,x^*\in\{e,a\}^3$,
+  $k=P(x^*)$ and $w\in\{g_0,g_1\}$, the seven lines of
+  Lemma~\ref{lem:gadgets}(f) are solvable if and only if $w=g_0$ or $x\ne x^*$.
+\item \emph{(Reading.)} Let $Y=y^\circ$, $z\in\{e,a\}$, and $R$ with $RYz=e$.
+  Then $RzY=z^{-1}(y^\circ)^{-1}zy^\circ$, which is $e$ for $z=e$ and
+  $(1\;3)(2\;4)$ for $z=a$. Their bits are $0$ and $1$.
+\end{enumerate}
+In $A_5^{\mathrm{op}}$, (a), (b) and (d) hold as stated, except that the
+reading of $a$ is $(1\;4)(2\;3)$, also of bit $1$; and (c) holds with
+$k=x^*_3cx^*_2cx^*_1$ (usual product) in place of $P(x^*)$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(a).} By Lemma~\ref{lem:gadgets}(c), the lines say $E\in
+  C((0\;1\;2))\cap C(\alpha)=\{e\}$ (Lemma~\ref{lem:A5}(e)).
+\item \emph{(b).} The first four lines say $v\in C(a)$ and force $v'=av$. The
+  last two say $v'E^{-1}=av\sim a$, by Lemma~\ref{lem:gadgets}(b). Now
+  $C(a)=\{e,a,a^2\}$ (Lemma~\ref{lem:A5}(b)), and $ae=a$ and $aa=a^2$ are
+  three-cycles while $aa^2=e$ is not.
+\item \emph{(c).} The eight values of $P$ are
+  \[
+  \begin{gathered}
+  P(eee)=(0\;2\;1),\ P(eea)=(0\;2\;3\;4\;1),\ P(eae)=(0\;2\;1\;3\;4),\
+  P(eaa)=(0\;2\;4\;1\;3),\\
+  P(aee)=(0\;3\;4\;2\;1),\ P(aea)=(0\;3\;2\;4\;1),\ P(aae)=(0\;3\;2\;1\;4),\
+  P(aaa)=(0\;3)(1\;4),
+  \end{gathered}
+  \]
+  pairwise distinct. The element $\Delta=(x_1cx_2c)^{-1}kx_3^{-1}$ is $e$ if
+  and only if $k=P(x)$, that is $x=x^*$. If $w=g_0$, then $\cl(w)\cl(a)=
+  3A\cdot3A=A_5$. If $w=g_1$, then $\cl(w)\cl(a)=2A\cdot3A=A_5\setminus\{e\}$
+  (Lemma~\ref{lem:A5}(d)). Lemma~\ref{lem:gadgets}(f) concludes.
+\item \emph{(d).} $R=(Yz)^{-1}=z^{-1}(y^\circ)^{-1}$, so $RzY=z^{-1}
+  (y^\circ)^{-1}zy^\circ$. The values and bits were computed from the
+  definitions and the table.
+\item \emph{The opposite convention.} Lemma~\ref{lem:gadgets} holds in every
+  group, hence in $A_5^{\mathrm{op}}$. Centralisers, conjugacy classes, and the
+  class products of Lemma~\ref{lem:A5}(d), are the same sets there. In (b),
+  $v$ commutes with $a$, so $av$ is the same element. In (c), the clause
+  product computed in $A_5^{\mathrm{op}}$ is the usual product
+  $x_3cx_2cx_1$, injective on $\{e,a\}^3$ since $P$ is. In (d) the value
+  $z^{-1}\star(y^\circ)^{-1}\star z\star y^\circ$ is the usual product
+  $y^\circ z(y^\circ)^{-1}z^{-1}$, which we computed.
+\end{itemize}
+\end{proof}
+
+\subsection{Formulas}
+
+A \emph{formula in normal form} on $N$ variables $X_1,\dots,X_N$ is a set of
+clauses of two kinds:
+\begin{itemize}[leftmargin=*]
+\item a \emph{three-variable clause}: an OR of three literals on three distinct
+  variables; with its variables $X_{i_1},X_{i_2},X_{i_3}$, $i_1<i_2<i_3$, it is
+  determined by its unique falsifying pattern in $\{0,1\}^3$;
+\item a \emph{unit clause} $X_i$ or $\neg X_i$, falsified by $0$ or by $1$.
+\end{itemize}
+There are $|\Sigma_N|=8\binom N3+2N$ possible clauses, the \emph{slots}, and a
+formula is a presence vector $\mathbf c\in\{0,1\}^{\Sigma_N}$. We write
+$\varphi_{\mathbf c}$ for it.
+
+\begin{fact}[Cook--Levin~\cite{Coo71,Lev73}]\label{fact:CL}
+For every language $\mathcal L\in\NP$ there is a polynomial $N(\ell)$ such
+that, for every $\ell$, there is a map $x\mapsto\mathbf c(x)$ from
+$\{0,1\}^\ell$ to presence vectors on $\Sigma_{N(\ell)}$ such that each bit of
+$\mathbf c(x)$ is a constant, some $x_i$ or some $\neg x_i$; no unit slot is
+present; and $x\in\mathcal L$ if and only if $\varphi_{\mathbf c(x)}$ is
+satisfiable.
+\end{fact}
+
+This is the tableau reduction of Cook and Levin, in which the input enters
+through unit clauses on the cells of the first row and all other clauses are
+fixed, followed by the usual conversion to clauses of width at most three. A
+clause $C$ with fewer than three distinct variables is then replaced by the
+clauses $C\vee T^{\pm}$ (if $C$ has two) or $C\vee T^{\pm}\vee T'^{\pm}$ (if
+it has one), over all sign patterns, with two new variables $T,T'$ and the
+presence bit of $C$. We cite the result in this form.
+
+\subsection{The hosts}
+
+\begin{construction}[$H_N$]\label{con:HN}
+The main variables are $X_1,\dots,X_N$, and there is one more variable $E$.
+\begin{itemize}[leftmargin=*]
+\item \emph{One:} the eight lines of Lemma~\ref{lem:A5gadgets}(a) on $E$, with
+  ten auxiliaries.
+\item \emph{Domains:} for each $i$, the six lines of
+  Lemma~\ref{lem:A5gadgets}(b) on $(E,X_i)$, with seven auxiliaries.
+\item \emph{Clauses:} for each slot $\kappa$, the seven lines of
+  Lemma~\ref{lem:gadgets}(f), with nine auxiliaries, on $(x_1,x_2,x_3)=
+  (X_{i_1},X_{i_2},X_{i_3})$ for a three-variable slot and $(X_i,X_i,X_i)$ for
+  a unit slot; $k_\kappa=P(\operatorname{enc}(x^*_\kappa))$ for the falsifying
+  pattern $x^*_\kappa$ (read as $(0,0,0)$ or $(1,1,1)$ for unit slots); and the
+  \emph{presence line} $(p_3,s,q_3)=w_\kappa$, where $w_\kappa=g_1$ if
+  $\kappa$ is present and $g_0$ otherwise.
+\end{itemize}
+It has $7|\Sigma_N|+6N+8=56\binom N3+20N+8$ lines and $9|\Sigma_N|+8N+11=
+72\binom N3+26N+11$ variables. Every line has three distinct variables.
+\end{construction}
+
+\begin{construction}[$H'_N$]\label{con:HpN}
+Add to $H_N$ the variables $Y,p_Y,q_Y,R$ and the lines $(E,p_Y,q_Y)=e$,
+$(Y,p_Y,q_Y)=y^\circ$, the \emph{visible line} $\mathrm V=(R,Y,X_1)$ with
+right-hand side $e$, and the \emph{erased line} $\mathrm J=(R,X_1,Y)$. It has
+$L':=56\binom N3+20N+12$ lines.
+\end{construction}
+
+\begin{lemma}\label{lem:HpN}
+For every presence vector $\mathbf c$, with the right-hand sides above:
+\begin{enumerate}[label=(\alph*)]
+\item the projections of the solutions of $H_N$ on $(X_1,\dots,X_N)$ are
+  exactly the tuples $\operatorname{enc}(\beta)$ for $\beta$ satisfying
+  $\varphi_{\mathbf c}$;
+\item on the solutions of $H'_N\setminus\{\mathrm J\}$, the value of
+  $\mathrm J$ takes exactly the values $\rho(\operatorname{enc}(\beta_1))$, for
+  $\beta$ satisfying $\varphi_{\mathbf c}$, where $\rho(z)=z^{-1}(y^\circ)^{-1}
+  zy^\circ$.
+\end{enumerate}
+The same holds in $A_5^{\mathrm{op}}$, with the clause constants of
+Lemma~\ref{lem:A5gadgets}.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Necessity.} On a solution, $E=e$ by Lemma~\ref{lem:A5gadgets}(a),
+  then $X_i\in\{e,a\}$ by (b), so $X=\operatorname{enc}(\beta)$. For a present
+  slot, $w_\kappa=g_1$, so $\beta$ does not take the falsifying pattern, by (c).
+\item \emph{Sufficiency.} Let $\beta$ satisfy $\varphi_{\mathbf c}$, and set
+  $E=e$ and $X=\operatorname{enc}(\beta)$. Each gadget then has a solution in
+  its own auxiliaries, by Lemmas~\ref{lem:gadgets} and~\ref{lem:A5gadgets}.
+  The auxiliaries of distinct gadgets are distinct, so these solutions combine.
+\item \emph{(b).} By Lemma~\ref{lem:gadgets}(d), the two new lines force
+  $Y=y^\circ$ and are solvable. The visible line determines $R$. By
+  Lemma~\ref{lem:A5gadgets}(d), the value of $\mathrm J$ is $\rho(X_1)$, and
+  $X_1$ ranges over $\operatorname{enc}(\beta_1)$ by (a).
+\end{itemize}
+\end{proof}
+
+Now we make the host simple and $4$-regular, without changing the value of the
+erased line on solutions.
+
+\begin{construction}[$H^*_N$]\label{con:Hstar}
+\begin{itemize}[leftmargin=*]
+\item \emph{Four copies.} Take four copies $0,1,2,3$ of the lines of
+  $H'_N$. Copy $0$ keeps $\mathrm J$. Copies $1,2,3$ carry, in place of
+  $\mathrm J$, the line $(R,Y,X_1)$ with right-hand side $e$. Every variable
+  $w$ of $H'_N$ now has $4d_w$ occurrences, where $d_w$ is its degree in
+  $H'_N$ (counting $\mathrm J$).
+\item \emph{Separation.} Give every occurrence its own new variable. The
+  occurrences of $w$ form its \emph{class}, of size $4d_w$, numbered
+  $o_1,\dots,o_{4d_w}$.
+\item \emph{Ties.} For $r=0,1,2$, cut the class cyclically into the $d_w$
+  blocks $\{o_{4i+r+1},\dots,o_{4i+r+4}\}$ (indices modulo $4d_w$). For each
+  of these $3d_w$ blocks $\tau$, add two new variables $A_\tau,B_\tau$ and the
+  four lines $(o,A_\tau,B_\tau)=e$, $o\in\tau$.
+\end{itemize}
+The root $j_N$ is the copy of $\mathrm J$ in copy $0$.
+\end{construction}
+
+\begin{lemma}\label{lem:Hstar}
+\begin{enumerate}[label=(\alph*)]
+\item $H^*_N$ is simple, $3$-uniform and $4$-regular, with $40L'=2240\binom N3+
+  800N+480$ lines and $30L'=1680\binom N3+600N+360$ variables.
+\item On every solution of $H^*_N\setminus\{j_N\}$ all the variables of a
+  class are equal. Reading each class as the variable $w$ gives a map onto the
+  solutions of $H'_N\setminus\{\mathrm J\}$, and the value of $j_N$ is the value
+  of $\mathrm J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Counts.} $H'_N$ has $3L'$ occurrences, so $\sum_wd_w=3L'$. There are
+  $4L'$ copied lines on $12L'$ occurrence variables, and $3\sum_wd_w=9L'$
+  blocks, with two variables and four lines each.
+\item \emph{Degrees.} An occurrence variable lies in its copied line and in one
+  block of each of the three partitions: degree $4$. Each $A_\tau$ and
+  $B_\tau$ lies in the four lines of its block.
+\item \emph{Simplicity.} A class has at least $4$ elements, so a block has four
+  distinct elements, and every line has three distinct variables. Copied lines
+  have pairwise disjoint supports, and contain no $A_\tau,B_\tau$. A tie line
+  determines its block through $\{A_\tau,B_\tau\}$, and then its occurrence.
+\item \emph{(b), equality.} The lines of a block give $o=(A_\tau B_\tau)^{-1}$
+  for its four elements. The blocks of the partitions $r=0$ and $r=1$ link
+  $o_{4i+4}$ with $o_{4i+5}$, so they connect the class.
+\item \emph{(b), the copies.} Copy $0$ without $\mathrm J$ is a copy of
+  $H'_N\setminus\{\mathrm J\}$. Copies $1,2,3$ carry the same lines plus a
+  second copy of $\mathrm V$. So the class values solve $H'_N\setminus\{\mathrm
+  J\}$. Conversely, a solution of $H'_N\setminus\{\mathrm J\}$ extends: give
+  every occurrence the value of its variable, and take $A_\tau=e$ and
+  $B_\tau=o^{-1}$.
+\end{itemize}
+\end{proof}
+
+For a presence vector $\mathbf c$, let $u_{\mathbf c}$ be the visible tuple of
+$H^*_N$ at $j_N$ made of all right-hand sides: those of $H'_N$ in each copy
+(with $w_\kappa$ given by $\mathbf c$), $e$ on the extra copies of $\mathrm V$,
+and $e$ on the ties. Each bit of $\onehot(u_{\mathbf c})$ is a constant, some
+$\mathbf c_\kappa$ or some $\neg\mathbf c_\kappa$.
+
+\begin{proposition}[Reading a forced variable]\label{prop:reading}
+$L_{j_N}(u_{\mathbf c})=\{\rho(\operatorname{enc}(\beta_1)):\beta\text{
+satisfies }\varphi_{\mathbf c}\}$, with $\rho(e)=e$ and $\rho(a)\ne e$ of bits
+$0$ and $1$. So $u_{\mathbf c}\in\UC_{j_N}$ if and only if
+$\varphi_{\mathbf c}$ is satisfiable and all its satisfying assignments have
+the same $\beta_1$; then the bit of the unique completion is that $\beta_1$.
+The same holds in $A_5^{\mathrm{op}}$.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{lem:Hstar}(b) and~\ref{lem:HpN}(b), and
+Lemma~\ref{lem:A5gadgets}(d).
+\end{proof}
+
+\subsection{The self-reduction and the equivalence}\label{subsec:selfred}
+
+\begin{theorem}\label{thm:equiv}
+For the hosts $H^*_N$ and roots $j_N$ above, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item there are circuits $D_N$ of size polynomial in $N$ with
+  $D_N(\onehot(u))=b(g)$ for every $u\in\UC_{j_N}$ with $L_{j_N}(u)=\{g\}$;
+\item $\NP\subseteq\Ppoly$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(ii) $\Rightarrow$ (i).} $H^*_N$ is computable from $N$ in
+  polynomial time, so the language of pairs $(1^N,\onehot(y))$ with
+  $y\in\Img F_{H^*_N}$ is in $\NP$: a preimage is a certificate. If
+  $\NP\subseteq\Ppoly$, it has circuits of polynomial size; fixing $N$ gives
+  circuits $C_N$ that decide membership in $\Img F_{H^*_N}$.
+  Proposition~\ref{prop:shortcut} turns them into $D_N$, of size $30|C_N|+1$.
+\item \emph{(i) $\Rightarrow$ (ii): the rounds.} Let $\varphi=\varphi_{\mathbf
+  c}$ have no unit clause. Let $\sigma_k$ be the transposition of $X_1$ and
+  $X_k$ ($\sigma_1=\mathrm{id}$). For $k=1,\dots,N$, given bits $b_1,\dots,
+  b_{k-1}$, let $\psi_k$ be the formula $\varphi\wedge\bigwedge_{i<k}\ell_i$
+  with the variables renamed by $\sigma_k$, where $\ell_i=X_i$ if $b_i=1$ and
+  $\neg X_i$ if $b_i=0$. Set $b_k=D_N(\onehot(u_{\psi_k}))$. Finally output
+  $\varphi(b_1,\dots,b_N)$.
+\item \emph{Projections.} Renaming permutes the slots, and the unit slots of
+  $\psi_k$ have presence bits $b_i$, $\neg b_i$ or $0$. So
+  $\onehot(u_{\psi_k})$ is a literal projection of $(\mathbf c,b_1,\dots,
+  b_{k-1})$, and the whole procedure is a circuit of size $N\,|D_N|+O(N^3)$.
+\item \emph{Correctness.} If $\varphi$ is unsatisfiable, the output is $0$.
+  Otherwise we show by induction that $(b_1,\dots,b_k)$ extends to a
+  satisfying assignment. The satisfying assignments of $\psi_k$ are, after
+  renaming, those of $\varphi$ that extend $(b_1,\dots,b_{k-1})$, and $X_1$ of
+  $\psi_k$ is $X_k$ of $\varphi$. By Proposition~\ref{prop:reading}, if all of
+  them have the same $\beta_k$, then $u_{\psi_k}\in\UC_{j_N}$ and $b_k$ is that
+  value. Otherwise both values of $\beta_k$ extend. In both cases the induction
+  goes on, and at the end $\varphi(b)=1$.
+\item \emph{Conclusion.} Let $\mathcal L\in\NP$. Compose the projection of
+  Fact~\ref{fact:CL} with this circuit: $\mathcal L$ has circuits of size
+  $N\,|D_N|+O(N^3)$ with $N=N(\ell)$, polynomial in $\ell$.
+\end{itemize}
+\end{proof}
+
+The procedure is a reduction to a promise problem in the sense of Even, Selman
+and Yacobi~\cite{ESY84}: $D_N$ is queried on tuples outside $\UC_{j_N}$, and
+any answer is then harmless. Theorem~\ref{thm:D} is
+Theorem~\ref{thm:equiv}.
+
+\subsection{What this does not give}
+
+\begin{itemize}[leftmargin=*]
+\item No lower bound: the theorem is an equivalence.
+\item Nothing on random hosts. The hosts $H^*_N$ are far from random. For
+  instance, in each tie block, replacing $(A_\tau,B_\tau)$ by $(A_\tau h,
+  h^{-1}B_\tau)$ changes no output, so every input has at least $59$ collision
+  partners, whereas Proposition~\ref{prop:P} makes collisions rare on random
+  hosts.
+\item No transfer to small depth: the self-reduction is sequential, with $N$
+  rounds.
+\end{itemize}
+
+%======================================================================
+\section{Solvable controls and the limits of the method}\label{sec:limits}
+%======================================================================
+
+\subsection{Solvable twins}
+
+For an odd prime $q$, let $D_q=\langle\gamma,\tau:\gamma^q=\tau^2=e,\ \tau\gamma
+\tau^{-1}=\gamma^{-1}\rangle$ be the dihedral group of order $2q$; $D_3=S_3$. Let
+$A_4=V\rtimes\langle r\rangle$, with $V$ the Klein group, $r$ of order $3$, and
+$\theta(v)=rvr^{-1}$, an $\F_2$-linear map of $V\cong\F_2^2$.
+
+\begin{theorem}\label{thm:twins}
+Let $G$ be $D_q$ for an odd prime $q$, or $A_4$. W.h.p.\ over a random host,
+membership in $\Img F_H$ is decidable in time polynomial in $n$, given $H$.
+Since $G$ is not a $p$-group for any $p$, Theorem~\ref{thm:ACp} applies to it,
+and so does Theorem~\ref{thm:R2}, since $Z(G)=\{e\}$.
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{Abelian kernels.} Let $M$ be the $m\times n$ incidence matrix of
+  $H$. For $G=\Z_2$ and $G=\Z_3$, $F_H(z)=Mz$. By Theorem~\ref{thm:R} with
+  $U=\emptyset$, w.h.p.\ the kernel of $M$ consists of the constant vectors $z$
+  with $3z_1=0$: $\ker_{\F_2}M=0$ and $\ker_{\F_3}M=\F_3\cdot\mathbf 1$.
+\item \emph{$D_q$.} Write the elements as $\gamma^t\tau^s$ with $t\in\Z_q$,
+  $s\in\Z_2$. Since $\tau^s\gamma^{t}=\gamma^{(-1)^st}\tau^s$,
+  \[
+  \gamma^{t_a}\tau^{s_a}\gamma^{t_b}\tau^{s_b}\gamma^{t_c}\tau^{s_c}
+  =\gamma^{t_a+(-1)^{s_a}t_b+(-1)^{s_a+s_b}t_c}\tau^{s_a+s_b+s_c}.
+  \]
+  Given $y$, first solve $Ms=s(y)$ over $\F_2$, where $s(y)_j$ is the
+  $\tau$-exponent of $y_j$. There is at most one solution, and if there is none,
+  $y\notin\Img F_H$. With $s$ fixed, the equations on $t$ are linear over
+  $\F_q$. Solve them by Gaussian elimination.
+\item \emph{$A_4$.} Write the elements as $vr^i$ with $v\in V$ and
+  $i\in\Z_3$. Then
+  \[
+  v_ar^{i_a}v_br^{i_b}v_cr^{i_c}=\bigl(v_a+\theta^{i_a}v_b+\theta^{i_a+i_b}v_c
+  \bigr)r^{i_a+i_b+i_c}.
+  \]
+  Solve $Mi=i(y)$ over $\F_3$; the solutions form the empty set or a coset of
+  $\F_3\cdot\mathbf1$, so there are at most three. For each, the equations on
+  $v$ are linear over $\F_2$ in $2n$ unknowns.
+\end{itemize}
+\end{proof}
+
+So the modular lower bounds of Theorem~\ref{thm:A} hold for groups whose
+membership problem is in polynomial time on random hosts. They are lower
+bounds for $\ACp$, not evidence of hardness for $\Ppoly$. By the result of
+Barrington and Th\'erien~\cite{BT88}, word problems over these solvable groups
+are in $\ACC$, which is consistent with Theorem~\ref{thm:words} for them.
+
+\subsection{Why the method stops at \texorpdfstring{$\mathrm{NC}^1$}{NC1}}
+
+\begin{itemize}[leftmargin=*]
+\item The hardness results above come from word programs over $A_5$ of
+  polynomial length (Theorems~\ref{thm:words} and~\ref{thm:NC1},
+  Lemma~\ref{lem:plant}). The value of such a program is computable in
+  $\NCone$ by a balanced tree of products. So reductions of this kind cannot show
+  hardness beyond $\NCone$.
+\item The designed hosts of Section~\ref{sec:designed} go beyond $\NCone$, but
+  through a sequential self-reduction and on hosts that are far from random.
+\item The companion notes~\cite{Repo} also describe designed hosts that share
+  the local properties of random hosts used by such arguments, and on which the
+  bit has decoders of small size and depth $O(\log n)$. We neither state them
+  precisely nor use them. They suggest that the local properties used here
+  cannot, by themselves, give more than $\NCone$-hardness.
+\end{itemize}
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\subsection{Constants}
+
+\begin{itemize}[leftmargin=*]
+\item $\log_62=0.38685$, so $2^d=n^{0.1934-o(1)}$ and the exponents of
+  Theorem~\ref{thm:A} are $0.0967/k$ and $0.0967/(k+4)$.
+\item $c_2=1/(1.5\cdot92^2)=7.876\cdot10^{-5}$ for every group without
+  central elements of order $3$ for which $\eta_2(G)\ge c_2$; for $A_5$,
+  $\eta_2=0.01352$.
+\item The constant $1/91$ of Lemma~\ref{lem:Q} comes from $9e^3/4=45.19$; the
+  constant $10^{-8}$ of Lemma~\ref{lem:X} from $41.98$.
+\item No effort was made to optimise them.
+\end{itemize}
+
+\subsection{Numerical checks}
+
+\begin{itemize}[leftmargin=*]
+\item We checked by computer, in both conventions: the facts of
+  Lemma~\ref{lem:A5}; the eight values of $P$ and their injectivity; the domain
+  $\{e,a\}$; the readings of Lemma~\ref{lem:A5gadgets}(d); the two worlds of
+  Proposition~\ref{prop:twoworlds} (for $g=(0\;1\;2)$, the root values over
+  $q\in\Om$ have both bits, and $q=e$, $q'=(2\;3\;4)$ separate them); a
+  matching of size $30$ for Lemma~\ref{lem:matching}; and the numerical
+  constants above.
+\item The companion notes~\cite{Repo} report further checks: rigidity for $A_5$
+  by exact enumeration on small hosts (up to $n=60$, with only the $21$
+  constants from $n=33$ on); the killer criterion for six groups; the
+  propagation lemma against an exact constraint solver; word projections end to
+  end for $S_3$ and $D_5$ up to $n=12{,}000$; the frequency $0.86$--$0.88$ of
+  good candidates (the prediction is $8/9$); Barrington programs in a planted
+  ball at $n=16{,}002$; and the gauge on hosts up to $n=60{,}000$. End-to-end
+  checks for $A_5$ on whole hosts were not done.
+\end{itemize}
+
+\subsection{Formal verification}\label{subsec:lean}
+
+Local lemmas are formalised in Lean~4 (toolchain v4.35.0, with Mathlib) in the
+companion repository~\cite{Repo}, in the directory
+\texttt{learning-manufacture/lean}. The product is that of Mathlib,
+$(\sigma\tau)(i)=\sigma(\tau(i))$; the opposite convention is treated through
+the opposite group. The correspondence is as follows.
+\begin{itemize}[leftmargin=*]
+\item Lemma~\ref{lem:killer}: \texttt{proposal\_killer\_eq\_iff}
+  (\texttt{WordRung.lean}); killer sets from good candidates,
+  \texttt{hasKillers\_of\_good}.
+\item In \texttt{WordRung.lean}:
+  \begin{itemize}
+  \item Theorem~\ref{thm:words}, with the rigidity of Theorem~\ref{thm:R} and
+    the killers as hypotheses: \texttt{yP\_mem\_range\_iff} and
+    \texttt{wordProjects};
+  \item Corollary~\ref{cor:MOD}: \texttt{exists\_modProjects\_word};
+  \item the deduction of Theorem~\ref{thm:ACp}, with the bound of
+    Theorem~\ref{thm:RS}(b) as a hypothesis: \texttt{rung\_AC0p\_word}.
+  \end{itemize}
+\item The gauge and Proposition~\ref{prop:U}: \texttt{wordGauge},
+  \texttt{card\_seed\_eq\_card\_fibre} (\texttt{WordGauge.lean}). The
+  deduction of Theorem~\ref{thm:R2} is formalised in a special case, in
+  \texttt{InversionRung.lean}. There \texttt{rung\_inversion} uses a tree gauge for
+  an embedding $\iota\colon\Z_q\to G$ on $3\cdot2^d$ bits, takes as hypotheses
+  the conclusion of Proposition~\ref{prop:P} at $j$ and
+  \texttt{SmolenskyApprox} (an approximation bound for $\mathrm{MOD}_q$ to
+  error $1/(4q)$, which combines Theorem~\ref{thm:RS}(a) with
+  Lemma~\ref{lem:cube}), and ends with $(1-\beta)^t+t\theta\le1/(4q)$ in place
+  of the constants $0.1+0.1$ used here.
+\item Lemma~\ref{lem:matching}: \texttt{exists\_matching}; the identity
+  $b(W_s(x))=b(s)\oplus f(x)$ of Lemma~\ref{lem:plant}:
+  \texttt{bitA5\_planted} (\texttt{WordGauge.lean}).
+\item Proposition~\ref{prop:shortcut}: \texttt{bit\_of\_membership}
+  (\texttt{UniqueBit.lean}), with the weaker size bound $|G|s+|G|$.
+\item Proposition~\ref{prop:twoworlds} for the target $Y_j$:
+  \texttt{two\_completions}, \texttt{predictor\_floor\_a5},
+  \texttt{err\_prob\_ge\_a5} (\texttt{TwoWorlds.lean}). The Lean pair of
+  points does not separate the bit; the pair $(e,(2\;3\;4))$ used here for
+  $b(Y_j)$ was checked by computer only.
+\item Lemma~\ref{lem:gadgets}: \texttt{transLines\_iff}, \texttt{conjLines\_iff}
+  (\texttt{ClauseGadget.lean}), \texttt{centGadget\_iff},
+  \texttt{constGadget\_iff} (\texttt{DesignedGadgets.lean}).
+\item Lemma~\ref{lem:A5gadgets}:
+  \begin{itemize}
+  \item (a) \texttt{oneGadget\_iff};
+  \item (b) \texttt{domGadget\_a5} and \texttt{domGadget\_op\_a5};
+  \item (c) \texttt{clauseProd\_inj\_a5}, \texttt{guardedClause\_a5} and
+    \texttt{guardedClause\_op};
+  \item (d) \texttt{bitA5\_readLetter\_yComm} and
+    \texttt{bitA5\_readLetter\_yComm\_op}.
+  \end{itemize}
+\item Lemma~\ref{lem:HpN}(a) and the line and variable counts of $H_N$:
+  \texttt{hostA5\_iff}, \texttt{hostA5op\_iff}, \texttt{textHostA5\_iff},
+  \texttt{card\_hostLine}, \texttt{card\_hostVar}.
+\item A four-copy padding with a repaired erased line, in a model without
+  separation of occurrences: \texttt{padRep\_forces},
+  \texttt{image\_restrict\_padRep}, \texttt{letters\_padSwap}.
+\item The greedy step of Theorem~\ref{thm:equiv}: \texttt{greedy\_iff}
+  (\texttt{SelfReduction.lean}).
+\item The solvable twins, membership through the layers:
+  \texttt{mem\_range\_iff\_S3}, \texttt{mem\_range\_iff\_D5}
+  (\texttt{DihedralTwin.lean}).
+\end{itemize}
+All of these depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\emph{Not formalised:} Section~\ref{sec:random}; Theorem~\ref{thm:R};
+Proposition~\ref{prop:P} and Lemma~\ref{lem:pair}; the configuration model and
+all probabilistic statements; the circuit lower bounds of
+Theorem~\ref{thm:RS}; Lemma~\ref{lem:cube}; Theorem~\ref{thm:Barrington}; Construction~\ref{con:Hstar}
+and Lemma~\ref{lem:Hstar}; the circuit envelope of the self-reduction; and
+Fact~\ref{fact:CL}.
+
+\subsection{Open problems}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Random hosts.} Is the bit of Theorem~\ref{thm:C} hard for $\Ppoly$
+  on random hosts, under a standard assumption? Nothing here reduces it to
+  $\NP\not\subseteq\Ppoly$.
+\item \emph{Beyond $\NCone$.} Find a property of random hosts, not shared by
+  the designed hosts of the companion notes, that gives hardness above
+  $\NCone$.
+\item \emph{$\ACC$.} Is membership for $A_5$ outside $\ACC$ on random hosts?
+  By Theorem~\ref{thm:NC1} it would follow from $\NCone\not\subseteq\ACC$,
+  which is open.
+\item \emph{Constants.} Improve $c_2$ and the exponent $0.0967$.
+\end{itemize}
+
+\section*{AI assistance}
+
+Nicolas Breuillaud directs the work with assistance from \textbf{Claude}
+(Anthropic) and \textbf{ChatGPT} (OpenAI) on models, code, proofs and
+documentation. Lean checks the local lemmas against their definitions and
+hypotheses; the host-level arguments, which are not formalised, remain subject
+to independent review.
+
+\begin{thebibliography}{99}
+
+\bibitem{AIK06}
+B.~Applebaum, Y.~Ishai and E.~Kushilevitz.
+\newblock Cryptography in $\mathrm{NC}^0$.
+\newblock \emph{SIAM J.\ Comput.} 36(4):845--888, 2006.
+
+\bibitem{AL16}
+B.~Applebaum and S.~Lovett.
+\newblock Algebraic attacks against random local functions and their
+  countermeasures.
+\newblock In \emph{Proc.\ 48th STOC}, 2016.
+\newblock Journal version in \emph{SIAM J.\ Comput.} 47(1):52--79, 2018.
+
+\bibitem{App16}
+B.~Applebaum.
+\newblock The cryptographic hardness of random local functions (survey).
+\newblock \emph{Computational Complexity} 25(3):667--722, 2016.
+\newblock ECCC TR15-027.
+
+\bibitem{Bar89}
+D.~A.~Barrington.
+\newblock Bounded-width polynomial-size branching programs recognize exactly
+  those languages in $\mathrm{NC}^1$.
+\newblock \emph{J.\ Comput.\ System Sci.} 38(1):150--164, 1989.
+
+\bibitem{BBKK18}
+B.~Barak, Z.~Brakerski, I.~Komargodski and P.~Kothari.
+\newblock Limits on low-degree pseudorandom generators (or: sum-of-squares
+  meets program obfuscation).
+\newblock In \emph{Proc.\ EUROCRYPT}, 2018.
+\newblock ECCC TR17-060.
+
+\bibitem{Bre26}
+N.~Breuillaud.
+\newblock Random group-product local functions fool quadratic tests.
+\newblock 2026. \texttt{papers/quadratic-tests} in~\cite{Repo}.
+
+\bibitem{BT88}
+D.~A.~M.~Barrington and D.~Th\'erien.
+\newblock Finite monoids and the fine structure of $\mathrm{NC}^1$.
+\newblock \emph{J.\ ACM} 35(4):941--952, 1988.
+
+\bibitem{CFMR96}
+C.~Cooper, A.~Frieze, M.~Molloy and B.~Reed.
+\newblock Perfect matchings in random $r$-regular, $s$-uniform hypergraphs.
+\newblock \emph{Combin.\ Probab.\ Comput.} 5(1):1--14, 1996.
+
+\bibitem{CK11}
+I.~Csisz\'ar and J.~K\"orner.
+\newblock \emph{Information Theory: Coding Theorems for Discrete Memoryless
+  Systems}.
+\newblock Second edition, Cambridge University Press, 2011.
+
+\bibitem{Coo71}
+S.~A.~Cook.
+\newblock The complexity of theorem-proving procedures.
+\newblock In \emph{Proc.\ 3rd STOC}, pages 151--158, 1971.
+
+\bibitem{CT06}
+T.~M.~Cover and J.~A.~Thomas.
+\newblock \emph{Elements of Information Theory}.
+\newblock Second edition, Wiley, 2006.
+
+\bibitem{DFRS13}
+A.~Dudek, A.~Frieze, A.~Ruci\'nski and M.~\v{S}ileikis.
+\newblock Approximate counting of regular hypergraphs.
+\newblock \emph{Inform.\ Process.\ Lett.} 113:785--788, 2013.
+\newblock arXiv:1303.0400.
+
+\bibitem{ESY84}
+S.~Even, A.~L.~Selman and Y.~Yacobi.
+\newblock The complexity of promise problems with applications to public-key
+  cryptography.
+\newblock \emph{Inform.\ and Control} 61(2):159--173, 1984.
+
+\bibitem{Gol00}
+O.~Goldreich.
+\newblock Candidate one-way functions based on expander graphs.
+\newblock ECCC TR00-090, 2000.
+
+\bibitem{GR02}
+M.~Goldmann and A.~Russell.
+\newblock The complexity of solving equations over finite groups.
+\newblock \emph{Inform.\ and Comput.} 178(1):253--262, 2002.
+
+\bibitem{Kil88}
+J.~Kilian.
+\newblock Founding cryptography on oblivious transfer.
+\newblock In \emph{Proc.\ 20th STOC}, pages 20--31, 1988.
+
+\bibitem{Lev73}
+L.~A.~Levin.
+\newblock Universal sequential search problems.
+\newblock \emph{Problems Inform.\ Transmission} 9(3):265--266, 1973.
+
+\bibitem{Raz87}
+A.~A.~Razborov.
+\newblock Lower bounds on the size of bounded depth circuits over a complete
+  basis with logical addition.
+\newblock \emph{Math.\ Notes} 41(4):333--338, 1987.
+
+\bibitem{Repo}
+N.~Breuillaud.
+\newblock Kernel-R-Unforgeable-Learning (repository).
+\newblock \url{https://github.com/HevisNico/Kernel-R-Unforgeable-Learning}.
+
+\bibitem{Smo87}
+R.~Smolensky.
+\newblock Algebraic methods in the theory of lower bounds for Boolean circuit
+  complexity.
+\newblock In \emph{Proc.\ 19th STOC}, pages 77--82, 1987.
+
+\bibitem{TV25}
+K.~Z.~Tan and P.~N.~Vasudevan.
+\newblock Improved search-to-decision reduction for random local functions.
+\newblock arXiv:2510.02944, 2025. ECCC TR25-139.
+
+\end{thebibliography}
+
+\end{document}
