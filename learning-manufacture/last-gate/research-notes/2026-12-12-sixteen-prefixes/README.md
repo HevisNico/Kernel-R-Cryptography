@@ -8,6 +8,8 @@ A fixed two-gate trace can expose all 16 indices by destroying every dependence.
 
 **Status.** The reduction, finite trace classification and degree bounds below do not prove either equality or separation of P and NP. The Boolean argument is self-contained apart from standard SAT completeness. Its interpretation as an erased group bit uses the designed-host construction of PR #62. No random-host hypothesis, slot compiler, or reduction from random hosts is used.
 
+**Follow-up.** [Choosing a dependence from public clauses](public-choice.md) constructs the rank-14 trace of §3 directly from an ordered family of 3-CNFs. The extractor reads no live mask. On a second family with the same projected solutions as the input formulas, the local rules can leave all 16 indices. The [companion program](kernel_r_public_choice.py) reproduces both outcomes.
+
 ## 1. Which two results can be combined?
 
 [PR #62, forced variable and self-reduction](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/f7f46c42878e977c355097709777649298e2fba7/papers/image-hardness/main.tex#L2017-L2078) associates a visible input $u_\psi$ on a designed $A_5$ host to a formula $\psi$. The possible erased values are in bijection with the values of its first variable among all satisfying assignments. Many assignments may give just one erased value. The paper's Theorem D concerns polynomial-size circuits and $\mathrm{NP}\subseteq\mathrm{P/poly}$.
