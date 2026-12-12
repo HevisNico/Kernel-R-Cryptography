@@ -876,3 +876,25 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   a Hamming form needs no rigidity. Deterministic cores in Lean (`lean/RobustRigidity.lean`,
   `lean/RootSampling.lean`). It closes the transfer of the direct product; it does not separate A₅
   from S₃, A₄ or D₅.
+- 2026-12-11: `HOST-MAP.md` §1.12: Theorem M2, one-sample magnification (refereed; classical in
+  substance). A fixed sample of outputs, a search for a sample witness and a full verification give
+  Gap circuits of size O(n·ℓ^c) + O(κm) under NP ⊆ P/poly, so ω(m), or (C_{G,A} + γ)m, suffices for
+  κ-ary hosts with n = m^δ, with an exact form at high stretch. Z₂, Z₃ and S₃ meet these targets
+  unconditionally, and the kernel class localises. Deterministic cores in Lean
+  (`lean/OneSample.lean`). It is a sufficient target, not a lower bound.
+- 2026-12-11: `HOST-MAP.md` §1.12: counting and calibration at high stretch (refereed; classical in
+  substance). Distinct image languages give an unconditional linear bound (3 − 3/a)m against a
+  calibrated verifier of 4m + o(m); counting localises, so it cannot close the gap. The two-chunk
+  decoder makes exact membership linear for every G when κ = 2r < 2a. Deterministic cores in Lean
+  (`lean/ChunkThreshold.lean`).
+- 2026-12-11: `HOST-MAP.md` §1.12: controls for the coefficient target (refereed; classical in
+  substance): the predict-and-compare class ((4 − 3/a)m, below the verifier), masked verification,
+  and a derived-word control showing that the twin test is necessary, not sufficient. The target of
+  M2 is unchanged.
+- 2026-12-11: `HOST-MAP.md` §1.12: the controls in Lean (`lean/DerivedWord.lean`): derived words
+  vanish on every solvable group of order 60, the A₅ probes separate uv from vu, masked
+  verification holds at the gate level, and the comparator needs 2L − 1 gates.
+- 2026-12-11: `HOST-MAP.md` §3.2⁗: AI_p(4) exactly (refereed): if Hom(G, K) = 0, no non-zero
+  function of degree ≤ 4 vanishes on Im F_H, w.h.p. on random hosts, for A₅ at every p; the claw
+  is handled by varying its centre. Correction: perfectness does not enter exact AI at degree 4.
+  Local cores in Lean (`lean/DegreeFourLocal.lean`). Degree ≥ 5 is open.
