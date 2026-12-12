@@ -84,7 +84,7 @@ All statements hold with high probability over random 3-uniform, 4-regular hosts
 - **Local uniformity.** Every set of at most n/3600 outputs is jointly uniform, so AC⁰ circuits cannot invert the map. This is folklore in substance.
 - **AC⁰[p] for every prime p.** By coset projection, deciding membership needs depth-d size exp(n^{0.0967/d − o(1)}) with mod-$p$ gates, for each fixed prime $p$. Lean checks the deterministic projection (`ImageRung.lean`), with the host properties and the circuit bound as hypotheses.
 - **NC¹-hardness.** The word problem of $A_5$ projects into the image, so membership is NC¹-hard under non-uniform projections. Polynomial-size ACC⁰ circuits for it would give NC¹ ⊆ ACC⁰.
-- **Low-degree tests.** Every degree-two test over $\mathbb F_p$ on the one-hot encoding has exponentially small distinguishing advantage.
+- **Low-degree tests.** Every degree-two test over $\mathbb F_p$ on the one-hot encoding has exponentially small distinguishing advantage. A self-contained paper with full proofs: [`papers/quadratic-tests`](papers/quadratic-tests/main.pdf).
 - **Constant fibres and local decoders.** Every fibre has at most a constant number K of elements. Every Hamming ball of radius δn has an exact non-uniform decoder, so hardness of the erased bit must be non-local.
 - **One bit suffices.** Given expansion and the joint count, the image is in P/poly iff exact predictors of one bit at the minority ports have a common polynomial bound.
 - **Robust rigidity.** Outside a fraction $e^{-\gamma n/2}$ of the seeds, a labelling that violates t ≤ αm equations is within 2t/3 of the witness. With random roots, the direct-product bound then extends to labellings with o(n) violated equations.
@@ -95,7 +95,7 @@ All statements hold with high probability over random 3-uniform, 4-regular hosts
   - MAJ∘THR circuits need exp(n^{0.1934 − o(1)}) gates for error $e^{-\sqrt n}$.
   - Resolution refutations of its wrong value need width Ω(n) and size exp(Ω(n)).
 
-[Host map](learning-manufacture/last-gate/HOST-MAP.md) (§0 summarises every statement with its tag) · [`PAPER.md`](PAPER.md)
+[Host map](learning-manufacture/last-gate/HOST-MAP.md) (§0 summarises every statement with its tag) · [`PAPER.md`](PAPER.md) · [quadratic tests paper](papers/quadratic-tests/main.pdf)
 
 ## The open question
 
@@ -172,6 +172,7 @@ lake build           # every proof, warnings as errors, then the axiom audit
 | Path | Content |
 |---|---|
 | [`PAPER.md`](PAPER.md) | research draft: erased-bit prediction for the A₅ host map |
+| [`papers/quadratic-tests/`](papers/quadratic-tests/README.md) | paper: random group-product local functions fool quadratic tests (LaTeX and PDF) |
 | [`archive/PAPER-learning-systems.md`](archive/PAPER-learning-systems.md) | the write-up of the dichotomy and its hard side |
 | [`learning-manufacture/OVERVIEW.md`](learning-manufacture/OVERVIEW.md) | every claim with its Lean names; adversaries; native bridges |
 | [`learning-manufacture/RESULTS.md`](learning-manufacture/RESULTS.md) | every result, with its protocol |
