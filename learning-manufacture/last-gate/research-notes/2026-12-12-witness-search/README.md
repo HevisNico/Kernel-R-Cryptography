@@ -1,0 +1,176 @@
+# Kernel R · Witness search, exact losses and finite lists
+
+**Research notes for review · 12 December 2026**
+
+How many positive inputs can one AND gate eliminate from a parity argument for hidden-bit recovery? A positive input survives while every quadratic readout that vanishes on the negatives also vanishes there. Each gate can shrink this set. The aim is to find a single distribution on positives under which each loss has small mass, even when the circuit knows the host and the distribution.
+
+The [one-gate game](one-gate.md) makes the question precise. [Eight or nine differences](differences.md) proposes complete survival through $\lfloor c n^{5/7}\rfloor$ gates on typical hosts. [Does a constant number of losses suffice?](constant-cover.md) studies what a polynomial-size solver would imply far beyond this range. Its constant-cover argument assumes a specified construction with 28 independent slots. Its row-degree argument is independent of that assumption.
+
+These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
+
+## Which wires change when the hidden letters switch?
+
+[Switching the hidden letters](switching-the-hidden-letters.md) interchanges the identity and a three-cycle throughout a balanced word. The true answer changes on every positive. Under the cell law, the two values of the [multiscale label](multiscale-relabeling.md) before and after this switch are jointly close to two independent uniform labels. The experiment requires the hidden word.
+
+| Question | Proposed bound | Scope |
+|---|---|---|
+| Can an affine output recover the true bit? | An exact solver needs at least $n/1080-3/2$ independent wire differences modulo hidden degree nine. | Any host with $n=60K$ and $K$ a power of two. A free quadratic readout introduces an extra term for common wire values. |
+| Can a single gate lose even one positive? | [Paired products](paired-products.md) requires $100b(k+3)>\lfloor n^{0.49}\rfloor$ for the pre-gate rank $k$ modulo free-cell degree $b$. | Typical random hosts, ordinary acyclic traces and free quadratic readouts. Both runs may have the same negative pin. |
+
+The [finite calculation](checks/check_switch.py) checks all 1,770 unordered pairs of distinct group elements. Section 6 of the second paper allows the two runs to agree on specified public answers. Section 7 gives a trace with quadratically many independent changes and zero loss for the stated degree range. High rank alone does not force a loss.
+
+## How many batches can interact in one test?
+
+[Polynomially many interacting batches](polynomial-batch-interaction.md) raises the proposed limit from $\lfloor 0.001\ln n\rfloor$ to $\lfloor n^{0.01}\rfloor$ batches **per summand** of the final test. Each batch has at most $\lfloor n^{0.73}\rfloor$ rows. A summand can also use $\lfloor n^{0.49}\rfloor$ individual rows. The procedure can first query whole batches and individual rows adaptively under a separate budget. If the output vanishes under one pin's cell law, the proposed theorem forces it to vanish on the entire formal input space.
+
+- Sections 4–6 bound how many prescribed row values enter a coefficient through the inverse matrix. The count uses disjoint slots for first visits and repeated hits. One degree cutoff then suffices for the argument.
+- Section 7 gives necessary conditions for even one positive to be lost. It also allows different small query trees for different wires after a shared adaptive stage.
+
+[A multiscale counterexample](multiscale-relabeling.md) starts with a fixed family of tests and constructs a new label **after** that choice, before the host is sampled. Six sums of majorities at different scales preserve the probability comparison even for a terminal test of low row degree. A single trace then eliminates all positives for the new bit at its last gate and none for the true bit. Each label has probability $1/60$ under each cell law. The estimate for the uniform balanced population is $1/60+o(1)$.
+
+For an unrestricted target, see [Two finite lists, §§5.4–5.5](finite-lists.md). For each fixed integer $d\ge1$ and infinitely many sizes, set $k=r=n^d$. Condition (F) asks for lists chosen before the trace such that **every** trace of budget $r$ leaves a fraction strictly greater than $1-1/r$ of the listed positives in the span test. This would give $\delta_{n^d}<n^{-d}$. The results above cover restricted tests. The [five companion checks](checks/README.md) exercise finite examples.
+
+## Adaptive queries and a 60-way control
+
+[Adaptive queries to whole batches](adaptive-batch-queries.md) studies the true pivot. A procedure can choose its next batch from earlier replies, reading up to $\lfloor\kappa n^{0.27}\rfloor$ batches of at most $\lfloor n^{0.73}\rfloor$ rows and $\lfloor n^{0.46}\rfloor$ extra rows. At the end it can inspect the whole array through a restricted test. For a terminal test of row degree $b$, the proposed comparison factor between pin laws is $(60!)^{C'b}$, independent of the number of replies. Section 6.1 constructs two lists for traces whose terminal readouts all satisfy (11).
+
+[A 60-way control on the original host](relabeled-pin.md) shows why the choice of label still matters. For the label $L$, one trace eliminates every relabeled positive at the final gate and preserves every true positive. The 60 classes have equal probabilities under the cell laws. The variant $L_*$ has exactly equal counts over all balanced words, with a fallback that can read the entire array. The explicit final-gate proof applies to $L$. A corresponding total loss for $L_*$ remains conditional on the compiler hypothesis.
+
+Both arguments use a partition into cells of 60 hidden positions. A cell law fixes the permutation of the pin cell and chooses the others independently. It covers a subset of the balanced words. The [finite checks](checks/README.md) include adaptive transcripts, conditional sampling, rational weights and group actions.
+
+## How many conjunctions does the true pivot need?
+
+[Exponential sparsity for the true pivot](exponential-sparsity.md) studies $n=60K$ with $K$ a growing power of two. Take any fixed host. On the two balanced slices with pivot letters $e$ and $(1\,2\,3)$, an exact XOR of conjunctions of row tests accepting at most two letters requires $\exp(\Omega(n))$ terms. A pair of hidden reference words produces the same public input, while parity interpolation forces opposite values for any sufficiently sparse representation.
+
+The count distinguishes the true pivot from the relabeled function in [Batch interactions, §11](batch-interactions.md). Section 5 of the sparsity note also gives a necessary rank bound for general traces. In particular an exact trace needs a wire of hidden degree at least $n/240$ on one slice for sufficiently large sizes in the sequence. Section 7 explains the limit of both tests. On typical hosts a linear-size prefix can generate exponential sparsity and many independent directions while losing no positives. The [finite checks](checks/check_sparsity.py) include a failure of interpolation at the degree boundary in a three-letter example.
+
+## Two ways to test general traces
+
+The [finite-list criterion](finite-lists.md) asks for two lists, one per class, fixed before the trace. A positive survives if its vector of quadratic moments lies in the span of the listed negative vectors. The [exact-loss criterion](one-exact-loss.md) keeps the entire promise and asks whether the first nonempty loss can eliminate every positive.
+
+| Manuscript | Main point | What remains to check |
+|---|---|---|
+| [Two losses](two-losses.md) | Under the row-degree, identification and enlarged transfer hypotheses, a solver yields one loss missing only polynomially many positives, followed by a cleanup loss. | The [proof supplement](proofs/two-losses.md) separates ordinary and enlarged transfer on 16 points and gives a local test for affine compression. |
+| [One exact loss](one-exact-loss.md) | Binary averages over decoder fibers and gluing across disjoint row blocks remove the cleanup step under A and S. | The same prefix must support extra raw observations on a restriction that removes extra negatives while keeping all positives in the reference region. The external compiler argument is unverified. |
+| [Two finite lists](finite-lists.md) | For $m$ input bits and budget $r$, seek $4(m+r+1)^2$ distinct points per side with over a third of the positives surviving every whole trace. Theorem 1 and its converse bound use no slot compiler. | Existence of the lists for general polynomial budgets is open. Failure at a fixed polynomial budget for all large sizes gives a nonuniform upper bound on this promise. |
+| [Batch interactions](batch-interactions.md) | On the ordered-product host, bounded interactions and covers by sound rectangles face separate obstructions. Section 11 compares two labels on the same balanced words. | The trace has a first total loss for the new label and zero loss for the pivot. Neither restricted bound settles unrestricted traces. |
+
+For a lower bound via [equation (3)](finite-lists.md), one needs the two lists for every fixed exponent $d$ at infinitely many sizes for that $d$, with $r=n^d$. Even the unrestricted linear budget $r=n$ remains open. Under A and S, [equation (2)](one-exact-loss.md) gives a different target with the same asymptotic quantifiers. Each single loss must miss at least one positive, which can depend on the trace and gate.
+
+## What a polynomial solver would imply
+
+Start with [§§1–2 of the constant-cover note](constant-cover.md). A loss is a set of positives leaving the survivor set at one gate. A cover in these two papers takes a union of such losses from possibly different traces. The full negative set is used for every loss.
+
+| Argument | Conclusion proposed for review | Dependency |
+|---|---|---|
+| [Eight or nine differences](differences.md) | No positive is lost through $\lfloor c n^{5/7}\rfloor$ gates. Small consistent quadratic systems have balanced solutions at each prescribed pin. | The [supplement](proofs/differences.md) examines rank extraction and proposes extensions to fixed products and prediction lists. |
+| [Exceptional addresses](exceptional-addresses.md) | For every selected positive set, one loss misses at most a polynomial remainder plus a $2^{-\Omega(n^{5/7})}$ fraction under a polynomial solver. Section 9 gives a finite-list criterion. | The long addresses use the quadratic-system estimate and the independent-slot premise S. |
+| [Constant cover, Theorem A](constant-cover.md) | Repeated tables give a proposed equivalence between a polynomial solver and a cover by an absolute constant $J$ of losses of polynomial-size traces on typical hosts. | The 28-slot premise in §2, called S in the other paper, is unverified here. The small-slice argument uses Theorem B. |
+| [Constant cover, Theorem B](constant-cover.md) | A trace of arbitrary length preserves every positive if each produced bit on balanced negatives has row degree at most $\lfloor D/2\rfloor$ for $D=\lfloor c'\sqrt n/\log n\rfloor$. | Section 8 uses balanced blocks, closure and private differences independently of S and phase comparison. |
+
+The outstanding condition in (13) of the last note asks whether for each fixed $d\ge1$ there are infinitely many sizes at which **every** choice of $J$ losses within $n^d$ gates misses a common positive. The point can depend on all the traces. A result for the uniform balanced law alone would have different quantifiers. No separation of complexity classes is claimed.
+
+The [earlier counterexample](cover-counterexample.md) addresses a different cost. It makes a single rare loss expensive to dominate by a sound nonnegative function measured in quadratic-phase weight. That result is compatible with the new conditional arguments about unions of losses.
+
+## Following one positive through a trace
+
+For a fixed pin, a positive word has the identity letter there. In the following notes $\delta_r$ minimizes the largest probability lost in any one normalized step through $r$ gates. The distribution is chosen first. Changing it from one trace to the next would change the problem.
+
+| Manuscript | Main argument | Supplement for review |
+|---|---|---|
+| [How much can one gate eliminate?](one-gate.md) | Relates exact recovery to the one-step loss inequality and gives a detector for at least half the lost mass. | [Cubic isolation, sharp detection and balancing](proofs/one-gate.md) |
+| [Loss and masking](loss-and-masking.md) | Corrects the balanced law at a fixed pin and proves survival through $\lfloor c n^{4/7}\rfloor$ gates on typical hosts. | [A proposed extension to $\lfloor b n^{2/3}\rfloor$ gates](proofs/loss-and-masking.md) |
+| [The cover counterexample](cover-counterexample.md) | A trace of $O(n^{8/9}\log n)$ gates has a loss violating the proposed phase-weight threshold even when a sound cover may accept extra positives. | [An $O(n^{7/8})$ construction, exceptions and exact cost $7/6$ in the ten-bit model](proofs/cover-counterexample.md) |
+
+The two uses of **Section 7** are distinct. The counterexample concerns §7 of [Loss and masking](loss-and-masking.md). The [earlier shortcut](section-7.md) concerns weak prediction in §7 of [Checking the last implication](last-implication.md).
+
+The relevant thresholds measure different events. Losing a positive at one gate can happen before a circuit recovers the answer on every word. Even a nonzero minimax loss can be far smaller than $1/r$. The lower bound for exact recovery below is compatible with both phenomena.
+
+## From weak prediction to exact recovery
+
+For a fixed hidden position, the target bit records whether its letter is the identity of $A_5$. Production cost counts each AND feeding a later AND once. XOR, fan-out and the terminal quadratic readout are free. The first three manuscripts below develop the prediction bounds. The last two study the cost of computing and sharing intermediate values.
+
+| Manuscript | Main point | Further arguments under review |
+|---|---|---|
+| [A shortcut in Section 7](section-7.md) | A polynomial list with a constant correlation guarantee suffices for inversion when one algorithm works for every eligible word on typical hosts. | [Shared samples and reconstruction](proofs/prediction.md) |
+| [Global prediction](global-prediction.md) | Per-sign bounds for adaptive modular sums, exact counts and threshold queries. The cyclic group gives a control on the same host. | [Answer domains and covariance](proofs/prediction.md) |
+| [Quadratic certificates](quadratic-certificates.md) | Comparison with independent public rows gives a worst-case certificate length bound and limits affine guesses for internal values. | [A separate extraction scale of order $n^{4/7}$](proofs/quadratic-certificates.md) |
+| [State production](state-production.md) | A quadratic decoder characterizes production cost. On a fixed class a shared producer can be optimal, and the label cost differs from full recovery by at most $m$ gates. | [Linear outputs, unions of classes and the fair-prior $7/8$ bound](proofs/state-production.md) |
+| [Parity repair](parity-repair.md) | A collision outside the promise yields an eligible parity witness, a deterministic bound for exact recovery and an adaptive preprocessing tradeoff. | [Disjoint certificates, residual costs and lists fixed in advance](proofs/parity-repair.md) |
+
+Each manuscript defines its own label. The residual label in Section 7, the cubic construction in State production and the two parity classes use different functions of the public rows. In particular, the fair-prior approximation guarantee belongs to the cubic construction.
+
+For the shortest route to the exact result, read §§1–3 of [Parity repair](parity-repair.md). With $a=\lceil n/120\rceil$ and $k=\lceil n/54000\rceil$, the proposed bound for all sufficiently large $n$ and every host of ordered nine-letter products is
+
+$$
+\Pi(f)\ge\left\lceil\frac{n-a-2k+1}{9}\right\rceil-2.
+$$
+
+Sections 4–5 explain how one gate can eliminate all witnesses on either fixed class while a certificate survives on the full promise. The [additional counting argument](proofs/parity-repair.md) shows that even exponentially many disjoint certificates can disappear together. Section 6 allows adaptive raw reads before the circuit starts. The exact bounds use interpolation directly. Only the optional comparison of the two classes uses the earlier distributional estimate.
+
+## Earlier work on the nine-letter host
+
+For $100n^2$ independent ordered rows of nine distinct indices, each public value is a product of hidden $A_5$ letters. In [Choosing the initial letters](choosing-initial-letters.md), the schedule uses the row indices alone. Rows with seven known and two unknown letters give edges of a graph. Guessing one letter per selected component allows recovery along its spanning tree. A fresh scan completes the word, and all products are checked.
+
+| When the seed positions are chosen | Proposed order of the number of seed letters |
+|---|---:|
+| A prescribed set independent of the host draw | $\Theta(n^{6/7})$ |
+| After seeing the host indices | $\Theta(n^{6/7}/\log n)$ |
+
+The upper bounds use single-row propagation. The lower bounds allow any deduction of a single letter from the known letters and at most $c n^{5/7}$ raw rows per step, for sufficiently small absolute $c$. These are paper arguments on a typical host. The improved enumeration gives time $60^{O(n^{6/7}/\log n)}\operatorname{poly}(n)$ on every valid input there. A bound on the number of seeds does **not** bound the running time of an unrestricted solver from below.
+
+[Checking the last implication](last-implication.md) explains the problem with extending local lower bounds. A class of hidden words can have the same local laws as the uniform cube and still admit uniform polynomial-time inversion. The class has vanishing mass. On the full cube, finding a polynomial list guaranteed to contain the residual label would suffice for polynomial-time recovery on the eligible promise. Whether such a procedure exists is open.
+
+## Keep the observation models separate
+
+| Manuscript | What the decoder receives | Result under review |
+|---|---|---|
+| [What row order costs a binary inverter](swap-price.md) | Rounded block sums from independent rows and tables, with one fair order bit per row | Bounds on description bits and native gates for decision, search and equality at two input indices. Once the signs are public the description argument has reached its limit. |
+| [One fixed bit](one-fixed-bit.md) §§1–7 | An explicitly designed system of balanced tables and repeated product rows | A verifier encoded into one ratio bit under global separation. Variable descriptions lead to the zero-or-one-solution SAT promise. The universal claim about efficiently generated separating families is equivalent to P = UP. |
+| [One fixed bit](one-fixed-bit.md) §8 | The independent swap experiment with a separate circuit for each ordered pair | Conditional on the swap estimates, a positive density of pairs need large circuits. A prescribed pair gets a constant-probability guarantee. |
+| [Checking the last implication](last-implication.md) and [Choosing the initial letters](choosing-initial-letters.md) | All raw products on the iid nine-letter host | An obstruction to extending local reasoning, and a search upper bound with a matching seed count in the specified deduction model. |
+
+The constructed verifier does not give a hardness reduction to a typical iid host. Conversely, an information bound on a list prepared before the swaps leaves open computation with known order.
+
+## Background and proof dependencies
+
+The [repository host map](../../HOST-MAP.md) is the reference for results already incorporated on the main branch. The following notes collect the subsequent paper arguments and their controls.
+
+| Note | Role in the argument |
+|---|---|
+| [01 · M2 calibration](notes/01-m2-calibration.md) | Sample a separating core, search with extension queries, verify the full word. |
+| [02 · Algebraic immunity and transport](notes/02-algebraic-immunity-and-transport.md) | Separate low-degree functions on a product fiber and locate a nonlocal return. |
+| [03 · Restricted circuit bounds](notes/03-restricted-circuit-lower-bounds.md) | Identify where read restrictions or the cost of communication enter. |
+| [04 · Completion and four gates](notes/04-completion-and-four-gate-threshold.md) | Account for shared predictions and state the extra private-region hypothesis. |
+| [05 · Isolating witness search](notes/05-isolating-witness-search.md) | Compare minimum completion costs with and without a compatible witness. |
+| [06 · Order-sensitive counting](notes/06-order-sensitive-counting.md) | Control probes conditional on success and compare $A_5$ with $C_{60}$. |
+| [07 · Compressed oracle calls](notes/07-eliminating-compressed-oracle-calls.md) | Simulate narrow questions to the same host, including on rejected inputs. |
+| [08 · Local extraction](notes/08-obstruction-to-local-extraction.md) | Hide inversion from short fixed lists of wire observations using rounded sums. |
+| [09 · Research status](notes/09-research-status-and-next-steps.md) | Record sufficient targets, counterexamples and the proposed time–space direction. |
+| [Additional proof details](notes/proof-details.md) | Expand the closure, dependence, counting and joint approximation arguments. |
+
+## Increments 24–32 and overlap with earlier work
+
+[PR #57](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/57) tracks the earlier rank-two manuscripts. [PR #59](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/pull/59) incorporated selected results into HOST-MAP and Lean. The links below preserve the manuscript-level derivations, experiments and caveats. Where the sources overlap, use the reviewed repository statement for its exact scope.
+
+| Increment | Material in this collection | Earlier coverage |
+|---|---|---|
+| [24](increments/Kernel-R-increment-24-symbolic-boundaries-and-free-consensus.md) | Symbolic paired counts and free-valued consensus | Continues the paired model of #57. |
+| [25](increments/Kernel-R-increment-25-one-sample-verification-magnification.md) | Sample magnification and verification experiments | #59, §1.12 and [OneSample](../../../lean/OneSample.lean) for selected lemmas. |
+| [26](increments/Kernel-R-increment-26-circuit-counting-and-chunk-threshold.md) | Circuit counting, calibration, two-chunk decoder | #59, §1.12 and [ChunkThreshold](../../../lean/ChunkThreshold.lean). |
+| [27](increments/Kernel-R-increment-27-derived-word-and-masked-verification.md) | Solvable controls and masking | #59, §1.12 and [DerivedWord](../../../lean/DerivedWord.lean). |
+| [28](increments/Kernel-R-increment-28-linear-core-and-puncture.md) | Linear core, punctures and star reading | Additional manuscript and checks. |
+| [29](increments/Kernel-R-increment-29-degree-four-annihilators-and-claw.md) | Degree four, exceptional cycles and the claw | #59, §3.2⁗ and [DegreeFourLocal](../../../lean/DegreeFourLocal.lean). The exact result uses $\operatorname{Hom}(G,K^+)=0$. Perfectness is sufficient but unnecessary. |
+| [30](increments/Kernel-R-increment-30-high-stretch-immunity-and-easy-core-control.md) | High-stretch immunity and an easy decoding core | Additional manuscript and checks. |
+| [31](increments/Kernel-R-increment-31-robust-transport-and-conditional-wires.md) | Robust transport and conditional approximations | Uses the hypotheses of Note 02. |
+| [32](increments/Kernel-R-increment-32-exact-swap-norms-and-random-chain-contraction.md) | Exact swap norms and chain contraction | Local operator argument for Note 03. |
+
+## Verification
+
+Run the [finite checks](checks/README.md) from this directory with Python and NumPy.
+
+~~~sh
+python3 checks/run.py
+~~~
+
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-nine programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
