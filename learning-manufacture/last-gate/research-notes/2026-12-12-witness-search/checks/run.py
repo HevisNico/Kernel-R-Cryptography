@@ -27,6 +27,30 @@ CONTROLS = {
         "comparisons 216000", "Two-base cases 18, ambiguous 8",
     ],
     "check_local_claims.py": ["2047", "1/3", "length 66", "3360"],
+    "check_prediction.py": [
+        "GCD 1", "Ranks modulo 2, 3 and 5 [49, 48, 49]", "Requested letters matched 35000",
+        "All letters matched 245000 on 5000 words", "Centered identities 144",
+        "Nonidentity elements with full normal closure 59", "balanced off-curve points 240",
+    ],
+    "check_quadratic_certificates.py": [
+        "Matrix checks 87480", "Graphs 300", "Affine trace tests 409600",
+        "Pair capacity patterns 763", "Tenfold differences 120 cube corners 122880",
+        "Exponent arithmetic passed",
+    ],
+    "check_state_production.py": [
+        "dimension 7 subspaces 43435 isotropic 0", "dimension 6 subspaces 788035 isotropic 343",
+        "Quadratics 2097152 max correlation 36/64", "Producer/input pairs 12800",
+        "Code distances 16/64 256/4096", "126 affine halves, best 56/64",
+        "Projection and class-union examples 60",
+    ],
+    "check_parity_repair.py": [
+        "Pattern selections 1536 baseline pairs 19683", "Interpolation cases 88560",
+        "strict-boundary failures as expected 3240", "One-gate tests 3000",
+        "Prefix inequalities 11520", "Overlapping-row assignments 4096", "Tree counts 2401",
+        "Affine isolation distributions 255", "independent 8-subsets 12870",
+        "block 4 supports detected 65535", "Thinning estimates 992",
+        "Residual dimension counts 10", "masked affine functions 2048 minimum 511",
+    ],
 }
 
 

@@ -21,11 +21,26 @@ python3 checks/run.py
 | [Initial letters](check_initial_letters.py) | 14,880 modular erasure checks, 1,500 $A_5$ recoveries, 600 scalar tables, geometric means and three sampled useful-edge schedules. |
 | [Dossier cross-checks](check_dossier.py) | $A_5$ and $S_3$ modular ranks, 1,327,104 word/order pairs, 27 block projections, 216,000 masked comparisons and 18 two-base decoding cases including 8 ambiguous cases in these draws. |
 | [Local lemmas](check_local_claims.py) | 2,047 nonzero degree-at-most-two functions on four binary slots, the exact mixed-swap norm, the chain length bound and 3,360 reverse-peeling assignments. |
+| [Section 7 and global prediction](check_prediction.py) | Six integer determinants with gcd one, cyclic ranks 49, 48 and 49 modulo 2, 3 and 5, all 245,000 letters of 5,000 words recovered given the anchor, and 144 centered multiplication identities. |
+| [Quadratic certificates](check_quadratic_certificates.py) | 87,480 matrix evaluations, 300 graph cases, 409,600 affine trace tests and 120 tenfold differences over 122,880 cube corners. |
+| [State production](check_state_production.py) | Exhaustive binary subspace tests through three triples, 2,097,152 quadratics up to sign, 12,800 producer/input pairs, a two-factor code and a one-gate relaxation with best success 56/64. |
+| [Parity repair](check_parity_repair.py) | All 1,536 pattern selections and 19,683 baseline pairs, 88,560 interpolation cases, 3,000 one-gate trials, 11,520 prefix inequalities, 4,096 overlapping-row assignments, plus tree, field, support and list controls. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 17 programs and 7 JSON comparisons.
+Passed 21 programs and 7 JSON comparisons.
+~~~
+
+## Running just the prediction and circuit checks
+
+From the same research directory, each of the four new checks runs independently. The first three require NumPy. The parity program uses only the Python standard library.
+
+~~~sh
+python3 -B checks/check_prediction.py
+python3 -B checks/check_quadratic_certificates.py
+python3 -B checks/check_state_production.py
+python3 -B checks/check_parity_repair.py
 ~~~
 
 ## What these results mean
@@ -34,3 +49,4 @@ Passed 17 programs and 7 JSON comparisons.
 - The swap checker uses floating-point tolerances for characteristic functions. The independent $A_5$ mixed-swap check uses integer coefficients in the group algebra. Its polynomial identity is explained in the [proof details](../notes/proof-details.md).
 - The fixed-bit program evaluates repeated rows by exact multiplicities. The seed program samples the useful graph through its binomial count and conditional endpoint law. It does not materialize $100n^2$ physical rows. The displayed seed counts are three draws, without a claim about their rate of convergence.
 - Several source papers describe programs absent from the source package. [The source map](../SOURCES.md) separates their historical results from the independent checks above. No finite run proves a typical-host asymptotic, a lower bound against all algorithms, or a class separation.
+- The four prediction and circuit programs are independent implementations. The prediction check uses the specified stream for the determinants and cyclic example. For the other three checks the samples may differ from those in the manuscripts. The code exercises small instances of the proposed extensions as well.
