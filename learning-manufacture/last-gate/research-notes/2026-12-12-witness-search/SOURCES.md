@@ -88,6 +88,12 @@ The two source texts on adaptive queries and the single-scale relabeling match t
 
 The English editions of [One exact loss](one-exact-loss.md) and [Two finite lists](finite-lists.md) cover the same results as the translations already here. The repository retains those translations, including the scope of the compiler assumption and the nonuniform implication of failing the list criterion. The programs `check_kernel_r_one_loss.py` and `check_kernel_r_two_lists.py` have the same computations as [the decoder tests](checks/check_exact_loss.py) and [the list tests](checks/check_finite_lists.py) after accounting for function names and messages. All five programs from the archive also ran separately.
 
+## Switching and paired products
+
+[Switching the hidden letters](switching-the-hidden-letters.md) measures differences on the balanced positive slice by degree in hidden positions. Its first theorem is for affine outputs. The second keeps the interaction term for free quadratic readouts. [Paired products](paired-products.md) instead measures degree in free cells or paired blocks. Its extension to batches uses the [contact estimate](polynomial-batch-interaction.md). The edition makes the closure size argument explicit before inclusion and states the degree range of the zero-loss example at the start of §7.
+
+The companion script named in both manuscripts was unavailable. The [independent program](checks/check_switch.py) enumerates the group and performs binary elimination with both identity coordinates retained. It also checks the product set sizes and small slice and readout examples. The [run record](checks/README.md) separates the exhaustive finite lemma from the examples.
+
 ## Dossier references
 
 | English material | Source sections |
@@ -174,3 +180,10 @@ The first row identifies the archive. The other rows identify its contents befor
 | check_kernel_r_one_loss.py | b74eb89b9a095974c98f5139e5d4428477c695ea605ee6b1f80d56cfd88b8057 |
 | check_kernel_r_relabeling.py | 4370b692a07ca4a037ab672aa397fe389a9201cf659006dad3cf400dce3f875c |
 | check_kernel_r_two_lists.py | aa0a5eb88fbb3dccd4a2e6f6bb9abadad5d641c638fa3da92647481cc73806db |
+
+### Switching and paired-product inputs
+
+| Source | SHA-256 |
+|---|---|
+| Kernel-R-Switching-the-Hidden-Letters(1).md | ad7fc4f29480f2005eb0f271d77ee935e2a1a36c4a648452ee9c6d687099df8a |
+| Kernel-R-Paired-Products(1).md | ad42d1e82193fe4efb48d55980921c21fd139499a72425edd220474e34682f21 |

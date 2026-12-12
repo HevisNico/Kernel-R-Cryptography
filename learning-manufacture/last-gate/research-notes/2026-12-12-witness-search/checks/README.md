@@ -42,12 +42,23 @@ python3 checks/run.py
 | [Polynomial batches and multiscale labels](check_batch_extension.py) | Three exact exponent margins, 24,494 coarsenings, 63,103 joint charges, 27 distinct inverses of order 19, 14,336 scale checks, 30 majority balls, 3,025 changes of parity coordinates and 6,144 restrictions. |
 | [Adaptive queries, companion program](check_adaptive.py) | 13,328 omissions, 109 repairs, 10,104 conditional probabilities, 5,440 coupled cubes and 64 transcripts per pin. |
 | [Relabeling, companion program](check_relabeling.py) | 1,024 readouts, two ranks of 37, ten majority halves, 60 translations, conditioning through six frame units and 480 pairs with trivial stabilizer. |
+| [Hidden-letter switch and paired products](check_switch.py) | All 1,770 unordered pairs have rank 118. Five factors give 3,600 pairs. The small examples check interpolation through degree three, 512 affine functions and 131,072 polarization identities. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 38 programs and 7 JSON comparisons.
+Passed 39 programs and 7 JSON comparisons.
 ~~~
+
+## Reproducing the paired-product calculation
+
+~~~sh
+python3 -B checks/check_switch.py
+~~~
+
+This independent implementation of [the finite lemma](../paired-products.md) keeps both identity coordinates in the two binary vectors. Even parity in each channel gives an upper bound of 118, so elimination can stop there. A separate exact count of product pairs gives 60, 284, 1,404, 2,916 and 3,600 reachable pairs at lengths one through five. At length nine every pair occurs at least 31,888,514,484 times.
+
+The [switching argument](../switching-the-hidden-letters.md) also uses interpolation and a minimum-mass estimate. A three-letter model checks 1,563 monomials on 1,225 interpolation leaves at multiplicity four. At multiplicity two, the smallest nonzero affine support contains 6 of 30 words. The selector and polarization checks use binary examples. The asymptotic host and rank arguments require separate review.
 
 ## Reproducing the five checks from the batch extension
 

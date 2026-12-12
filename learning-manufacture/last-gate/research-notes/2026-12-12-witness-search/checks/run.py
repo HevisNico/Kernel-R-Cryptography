@@ -155,6 +155,15 @@ CONTROLS = {
         "60 translations and every partial conditioning through six frame units",
         "480 trivial pair stabilizers and two regular conjugation orbits",
     ],
+    "check_switch.py": [
+        "A5 pairs 1770 all ranks 118",
+        "Paired product sizes [60, 284, 1404, 2916, 3600] minimum ninth multiplicity 31888514484",
+        "Three-letter affine words 512 minimum weight 6",
+        "Interpolation K 1 leaves 1 monomials 1",
+        "Interpolation K 2 leaves 9 monomials 11",
+        "Interpolation K 4 leaves 1225 monomials 1563",
+        "Selector states 4 off-selector failures 2 polarization cases 131072",
+    ],
 }
 
 

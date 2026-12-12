@@ -8,6 +8,17 @@ The [one-gate game](one-gate.md) makes the question precise. [Eight or nine diff
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
 
+## Which wires change when the hidden letters switch?
+
+[Switching the hidden letters](switching-the-hidden-letters.md) interchanges the identity and a three-cycle throughout a balanced word. The true answer changes on every positive. Under the cell law, the two values of the [multiscale label](multiscale-relabeling.md) before and after this switch are jointly close to two independent uniform labels. The experiment requires the hidden word.
+
+| Question | Proposed bound | Scope |
+|---|---|---|
+| Can an affine output recover the true bit? | An exact solver needs at least $n/1080-3/2$ independent wire differences modulo hidden degree nine. | Any host with $n=60K$ and $K$ a power of two. A free quadratic readout introduces an extra term for common wire values. |
+| Can a single gate lose even one positive? | [Paired products](paired-products.md) requires $100b(k+3)>\lfloor n^{0.49}\rfloor$ for the pre-gate rank $k$ modulo free-cell degree $b$. | Typical random hosts, ordinary acyclic traces and free quadratic readouts. Both runs may have the same negative pin. |
+
+The [finite calculation](checks/check_switch.py) checks all 1,770 unordered pairs of distinct group elements. Section 6 of the second paper allows the two runs to agree on specified public answers. Section 7 gives a trace with quadratically many independent changes and zero loss for the stated degree range. High rank alone does not force a loss.
+
 ## How many batches can interact in one test?
 
 [Polynomially many interacting batches](polynomial-batch-interaction.md) raises the proposed limit from $\lfloor 0.001\ln n\rfloor$ to $\lfloor n^{0.01}\rfloor$ batches **per summand** of the final test. Each batch has at most $\lfloor n^{0.73}\rfloor$ rows. A summand can also use $\lfloor n^{0.49}\rfloor$ individual rows. The procedure can first query whole batches and individual rows adaptively under a separate budget. If the output vanishes under one pin's cell law, the proposed theorem forces it to vanish on the entire formal input space.
@@ -162,4 +173,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-eight programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-nine programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
