@@ -25,10 +25,11 @@ twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its
 
 [Witness search, exact losses and finite lists](research-notes/2026-12-12-witness-search/README.md)
 connects M2, row order and weak prediction to recovery of the hidden pivot bit.
-The latest notes give a rank criterion with two finite lists, a conditional reduction to
-one exact loss and bounds for restricted interactions between batches of public rows.
-On the same host, the same trace can eliminate every positive for a different label
-while preserving every positive for the true pivot. The unrestricted lower bound remains open.
+The notes give a two-list rank criterion, a conditional reduction to one exact loss and
+bounds for interactions between batches. The true pivot requires exponentially many
+conjunctions of row tests accepting at most two letters on the specified balanced slices.
+A linear-size trace can generate that many terms while losing no positives.
+The unrestricted lower bound remains open.
 
 ## 0. Where this starts
 

@@ -60,6 +60,12 @@ The four editions retain the source equation numbers. The extra observations req
 
 The two programs from the four-entry archive ran before and after translation of names, comments and messages. The computed counts agreed. The two-loss program is unchanged apart from its filename. The separate batch program named in the manuscript was unavailable. The original enumeration of 32,833 support families and 1,116 mixed differences is a source report only. The new seven-row example tests 16 closure classes and eight systems with 99 columns each. See the [run record](checks/README.md) for all finite tests.
 
+## Exponential sparsity on two balanced slices
+
+[Exponential sparsity for the true pivot](exponential-sparsity.md) preserves the 13 numbered equations of the English manuscript. The edition specifies the asymptotic size restriction, explains why the empty dictionary allows a zero cutoff and makes the $n/240$ consequence of (10) explicit. The deterministic bound concerns the number of conjunctions. The zero-loss example with a linear number of products in §7.2 uses a random host.
+
+The original program `check_kernel_r_sparsity.py` was unavailable. The [independent implementation](checks/check_sparsity.py) uses its own seeded family sample. It records 3,522 reduction steps on 1,500 families. The 5,558 steps in the source refer to the original sample. The 1,225-leaf enumeration also tests a degree-four monomial beyond the interpolation range.
+
 ## Dossier references
 
 | English material | Source sections |
@@ -123,3 +129,4 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-Une-perte-sans-exception.md | 748aab2f6c4e5368cb17a63c841090b90c914ffafc4ae150670c2699368805c8 |
 | check_kernel_r_deux_listes.py | 7511f28c81a0d2c1cade21aa73a3bcce7e57aced256987b066e8f1ef155f1ba6 |
 | check_kernel_r_une_perte.py | 32403691ee75cf4c1665e6d947b2ba2bbc89b93bbca9dbeb73771aa0d3c88202 |
+| Kernel-R-Exponential-Sparsity(1).md | 15826695c4d996943414faf588655f5377f3c79802a2ce75dca254e6481f6cd1 |

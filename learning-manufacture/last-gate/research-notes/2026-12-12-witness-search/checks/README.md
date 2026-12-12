@@ -36,12 +36,21 @@ python3 checks/run.py
 | [One exact loss](check_exact_loss.py) | 32 fiber lifts, 1,568 nonzero corrections in 4,096 mixed terms, 23,808 gluing evaluations, address differences, anchored reconstruction and the cubic control. |
 | [Two finite lists](check_finite_lists.py) | Exact rational inequalities, 23,841 budget and threshold pairs, 896 duality cases, hash collisions, layers, routing and eight synchronized traces. |
 | [Batch interactions](check_batches.py) | Three ranks of 59, eight systems of 99 columns, 59,049 rectangles, two ranks of 37, five majority sizes and all 16,384 points of a relabeled cube. |
+| [Exponential sparsity](check_sparsity.py) | 19,683 collisions, 200 translates, 1,500 intersecting families, 2,047 packet multiplicities, 126 balanced paths, 1,225 tree leaves, 2,048 anchored monomials, four signature minima and a 14-switch expansion. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 32 programs and 7 JSON comparisons.
+Passed 33 programs and 7 JSON comparisons.
 ~~~
+
+## Reproducing the sparsity tests
+
+~~~sh
+python3 -B checks/check_sparsity.py
+~~~
+
+This independent implementation of the [sparsity checks](../exponential-sparsity.md) needs only the standard library. The three-letter example checks every nonconstant anchored monomial through degree three and exhibits a failure at degree four. Its 35 contributing leaves have odd parity. The seeded family experiment makes 3,522 reductions on its own sample. The original sample and script were unavailable.
 
 ## Reproducing the loss, list and batch tests
 

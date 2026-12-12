@@ -117,6 +117,13 @@ CONTROLS = {
         "Majority 5 ranks [1024, 1024]", "[(118, 118), (129, 129), (143, 143), (158, 157)]",
         "Cumulative losses [0, 0, 0, 8192]",
     ],
+    "check_sparsity.py": [
+        "Cyclic collisions 19683 distinct translates 200",
+        "Intersecting families 1500, reduction steps 3522",
+        "Packet parities 2047 balanced paths 126",
+        "Parity tree 1225 leaves 2048 monomials, degree-four witness 35",
+        "Signature minima [2, 4, 8, 16]", "Switch products 13, nonzero monomials 16384",
+    ],
 }
 
 
