@@ -47,6 +47,19 @@ These three editions preserve the numbered equations and distinguish two ways of
 
 The companion programs cited in these three inputs were unavailable. The [run record](checks/README.md) reports independent implementations and their actual sample sizes. The two cover papers give alternative derivations with different parameters. Their equation numbers and constants are local to each paper.
 
+## Exact loss, finite lists and batch interactions
+
+The four editions retain the source equation numbers. The extra observations required for the two conditional reductions must work for one fixed prefix. The referenced manuscript [F] remains unavailable, and the [supplement](proofs/two-losses.md) shows why the ordinary transfer premise alone does not establish this strengthening.
+
+| Manuscript | Treatment in this edition | Programs |
+|---|---|---|
+| [Two losses](two-losses.md) | The proposed extension of [F] in §2.2 is labeled as an assumption. The supplement gives a smaller sufficient premise, a finite separation and a local rank argument. | [Original program](checks/check_two_losses.py) and [independent transfer test](checks/check_transfer.py) |
+| [One exact loss](one-exact-loss.md) | English translation of the decoder and gluing argument. Section 3.2 counts a basis of unary functions, one indicator per symbol. Its span permits arbitrary unary functions while the list length stays polynomial. | [Decoder, gluing and cubic tests](checks/check_exact_loss.py) |
+| [Two finite lists](finite-lists.md) | English translation of the minimax and sampling proofs, strict variant and synchronized list construction. Section 5.1 specifies the nonuniform scope of the reverse implication. | [Rank, thresholds and routing](checks/check_finite_lists.py) |
+| [One host, one trace and two different outcomes](batch-interactions.md) | The synthetic population in §9 and the relabeling on the actual host in §11 are distinct. Section 12 reports independent checks on the augmented group algebra, closure systems, rectangles and Boolean examples. | [Independent batch tests](checks/check_batches.py) |
+
+The two programs from the four-entry archive ran before and after translation of names, comments and messages. The computed counts agreed. The two-loss program is unchanged apart from its filename. The separate batch program named in the manuscript was unavailable. The original enumeration of 32,833 support families and 1,116 mixed differences is a source report only. The new seven-row example tests 16 closure classes and eight systems with 99 columns each. See the [run record](checks/README.md) for all finite tests.
+
 ## Dossier references
 
 | English material | Source sections |
@@ -102,3 +115,11 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-Huit-ou-neuf-differences(1).md | bd02a79a17dd2379dbccd0167be3bf85e9d85d422296a6b9e948c3de8db2b3e9 |
 | Kernel-R-Exceptional-Addresses(1).md | 5c9ac050c6badc14b771851247637151a8a64260ed45893d0a24d3b6bd402700 |
 | Kernel-R-Couverture-constante(1).md | 7f9590372dc82730e1a69ec79dc24c9e965566864282bec383296e54c7ba798b |
+| Kernel-R-Two-Losses(1).md | 23227f97ba3fea28be02deb762186258f81c484b23afdbe4a6f4804494dc1ec9 |
+| check_kernel_r_two_losses(1).py | 5891adbbf9b36c6a8d659fbc9fedf2934bb2f32de808f565359fe0f601b44eb5 |
+| Kernel-R-notes-et-tests(1).zip | 641188693aff7079f309d8e22ba45ec400ed211624d0fa7563ad15014372e1b8 |
+| Kernel-R-Interaction-Between-Batches(1).md | 15718512ec659efdb4d64f25f0832ce42a605292d9c9c2054a79f5f1fd8bd6b7 |
+| Kernel-R-Deux-listes-finies.md | 6b53b60f27705a56efc1a02297e41217a7e1f4a2c61066a74f9fbc30ed6e1453 |
+| Kernel-R-Une-perte-sans-exception.md | 748aab2f6c4e5368cb17a63c841090b90c914ffafc4ae150670c2699368805c8 |
+| check_kernel_r_deux_listes.py | 7511f28c81a0d2c1cade21aa73a3bcce7e57aced256987b066e8f1ef155f1ba6 |
+| check_kernel_r_une_perte.py | 32403691ee75cf4c1665e6d947b2ba2bbc89b93bbca9dbeb73771aa0d3c88202 |

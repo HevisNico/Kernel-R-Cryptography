@@ -1,4 +1,4 @@
-# Kernel R · Witness search, one-gate losses and constant covers
+# Kernel R · Witness search, exact losses and finite lists
 
 **Research notes for review · 12 December 2026**
 
@@ -7,6 +7,19 @@ How many positive inputs can one AND gate eliminate from a parity argument for h
 The [one-gate game](one-gate.md) makes the question precise. [Eight or nine differences](differences.md) proposes complete survival through $\lfloor c n^{5/7}\rfloor$ gates on typical hosts. [Does a constant number of losses suffice?](constant-cover.md) studies what a polynomial-size solver would imply far beyond this range. Its constant-cover argument assumes a specified construction with 28 independent slots. Its row-degree argument is independent of that assumption.
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
+
+## Two ways to test general traces
+
+The [finite-list criterion](finite-lists.md) asks for two lists, one per class, fixed before the trace. A positive survives if its vector of quadratic moments lies in the span of the listed negative vectors. The [exact-loss criterion](one-exact-loss.md) keeps the entire promise and asks whether the first nonempty loss can eliminate every positive.
+
+| Manuscript | Main point | What remains to check |
+|---|---|---|
+| [Two losses](two-losses.md) | Under the row-degree, identification and enlarged transfer hypotheses, a solver yields one loss missing only polynomially many positives, followed by a cleanup loss. | The [proof supplement](proofs/two-losses.md) separates ordinary and enlarged transfer on 16 points and gives a local test for affine compression. |
+| [One exact loss](one-exact-loss.md) | Binary averages over decoder fibers and gluing across disjoint row blocks remove the cleanup step under A and S. | The same prefix must support extra raw observations on a restriction that removes extra negatives while keeping all positives in the reference region. The external compiler argument is unverified. |
+| [Two finite lists](finite-lists.md) | For $m$ input bits and budget $r$, seek $4(m+r+1)^2$ distinct points per side with over a third of the positives surviving every whole trace. Theorem 1 and its converse bound use no slot compiler. | Existence of the lists for general polynomial budgets is open. Failure at a fixed polynomial budget for all large sizes gives a nonuniform upper bound on this promise. |
+| [Batch interactions](batch-interactions.md) | On the ordered-product host, bounded interactions and covers by sound rectangles face separate obstructions. Section 11 compares two labels on the same balanced words. | The trace has a first total loss for the new label and zero loss for the pivot. Neither restricted bound settles unrestricted traces. |
+
+For a lower bound via [equation (3)](finite-lists.md), one needs the two lists for every fixed exponent $d$ at infinitely many sizes for that $d$, with $r=n^d$. Even the unrestricted linear budget $r=n$ remains open. Under A and S, [equation (2)](one-exact-loss.md) gives a different target with the same asymptotic quantifiers. Each single loss must miss at least one positive, which can depend on the trace and gate.
 
 ## What a polynomial solver would imply
 
@@ -124,4 +137,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-seven programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-two programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
