@@ -26,9 +26,10 @@ twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its
 [Witness search, exact losses and finite lists](research-notes/2026-12-12-witness-search/README.md)
 connects M2, row order and weak prediction to recovery of the hidden pivot bit.
 The notes develop a two-list rank criterion, a conditional reduction to one exact loss
-and an exponential sparsity bound. The latest papers study adaptive queries to whole
-batches and a 60-way relabeling on the same host. A trace can eliminate every positive
-for the new label while preserving every positive for the true pivot.
+and an exponential sparsity bound. The latest papers study terminal tests that combine
+polynomially many batches per summand after adaptive queries. For a fixed test family,
+a multiscale relabeling passes the proposed comparisons while a single trace eliminates
+every relabeled positive and preserves every true positive.
 The unrestricted lower bound remains open.
 
 ## 0. Where this starts

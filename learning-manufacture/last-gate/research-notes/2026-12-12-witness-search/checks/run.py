@@ -136,6 +136,25 @@ CONTROLS = {
         "Successful pairs 480, free orbits 8 fallback orbit 60",
         "Conjugated mask evaluations 216000",
     ],
+    "check_batch_extension.py": [
+        "-99/20000 -47/5000 -2/125",
+        "24494 coarsenings, 14537 with first visits also coarse defects, 63103 nonempty joint charges",
+        "27 distinct binary inverses of size 19 and 450 nonzero entries between different closures",
+        "14336 dyadic scale and frozen group checks",
+        "30 majority balls after partial fixing, all full rank",
+        "3025 invertible changes to a group parity under partial fixing",
+        "6144 anchored cylinder restrictions",
+    ],
+    "check_adaptive.py": [
+        "13328 greedy omission tests and 109 nontrivial repairs",
+        "10104 exact conditional cylinder probabilities", "5440 coupled difference cubes",
+        "64 equiprobable adaptive transcripts for both pins",
+    ],
+    "check_relabeling.py": [
+        "1024 readout checks and both quadratic ranks 37", "10 full-rank majority halves",
+        "60 translations and every partial conditioning through six frame units",
+        "480 trivial pair stabilizers and two regular conjugation orbits",
+    ],
 }
 
 

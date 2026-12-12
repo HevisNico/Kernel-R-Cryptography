@@ -68,12 +68,25 @@ The original program `check_kernel_r_sparsity.py` was unavailable. The [independ
 
 ## Adaptive batch queries and 60 labels
 
-Both English manuscripts retain their section and equation numbering. Neither original companion program was included. The [run record](checks/README.md) reports independent examples.
+Both English manuscripts retain their section and equation numbering. The first editions were checked with independent programs. The batch extension supplies both original companion programs. The [run record](checks/README.md) lists both sets of results.
 
 | Manuscript | Editorial scope | Checks |
 |---|---|---|
 | [Adaptive queries to whole batches](adaptive-batch-queries.md) | Section 3 describes the omission argument without conditioning on rejection. Section 6.1 makes the growth condition $\ln B=o(n)$ explicit for distinct samples. The simultaneous test requires control of all terminal quadratic readouts. | [Greedy omission, repairs, product fibers and corners](checks/check_adaptive_queries.py) |
 | [A 60-way control on the original host](relabeled-pin.md) | Sections 2–3 concern the explicit trace for $L$. Section 6 separates the orbit count for $L_*$, the reweighted cell laws and the conditional compiler assertion. The exact counts within each side of the true binary test are stated explicitly. | [Readout, signatures of the triple difference, weights and conjugation](checks/check_relabeled_pin.py) |
+
+## Polynomial batch interaction and the multiscale example
+
+The English batch extension contains six manuscripts, five programs and a reading guide. The [research index](README.md) incorporates the guide and the strict finite-list target. The two new manuscripts keep the original numbered equations.
+
+| Manuscript | Scope and references | Program |
+|---|---|---|
+| [Polynomially many interacting batches](polynomial-batch-interaction.md) | The terminal budget applies to each summand. Sections 4–6 distinguish first visits from the disjoint defect slots and track which prescribed values enter the inverse. Section 7 applies to one detector at one positive. | [Counting, inversion and restrictions](checks/check_batch_extension.py) |
+| [A multiscale counterexample](multiscale-relabeling.md) | The test family precedes the choice of label. The original, enlarged and bank families are fixed before sampling. The cell laws give exact label probabilities. The phase estimate requires the additional hypothesis of §6. | [Scale sizes, majority balls and parity coordinates](checks/check_batch_extension.py) |
+
+The two source texts on adaptive queries and the single-scale relabeling match the earlier inputs byte for byte. Their original [adaptive](checks/check_adaptive.py) and [relabeling](checks/check_relabeling.py) programs now run alongside the independent checks above.
+
+The English editions of [One exact loss](one-exact-loss.md) and [Two finite lists](finite-lists.md) cover the same results as the translations already here. The repository retains those translations, including the scope of the compiler assumption and the nonuniform implication of failing the list criterion. The programs `check_kernel_r_one_loss.py` and `check_kernel_r_two_lists.py` have the same computations as [the decoder tests](checks/check_exact_loss.py) and [the list tests](checks/check_finite_lists.py) after accounting for function names and messages. All five programs from the archive also ran separately.
 
 ## Dossier references
 
@@ -141,3 +154,23 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-Exponential-Sparsity(1).md | 15826695c4d996943414faf588655f5377f3c79802a2ce75dca254e6481f6cd1 |
 | Kernel-R-Adaptive-Batch-Queries(1).md | 64cf7465ed5f7a73d07c5ed780a8f3fd21f7c098865b6c85a6e09aaee6566959 |
 | Kernel-R-Relabeled-Pin(1).md | 9aa4df538eadea85ba63fc4224fde398bff3e311bf16aeaafcf46309ce2aefcf |
+
+### Batch extension inputs
+
+The first row identifies the archive. The other rows identify its contents before editing.
+
+| Source | SHA-256 |
+|---|---|
+| Kernel-R-Batch-Extension-EN(1).zip | 2a3bacbb13843c1bbc6615f6ec09e5bd2adc688a41f5b91e2219926e9f8181ba |
+| Kernel-R-Adaptive-Batch-Queries.md | 64cf7465ed5f7a73d07c5ed780a8f3fd21f7c098865b6c85a6e09aaee6566959 |
+| Kernel-R-Multiscale-Relabeling.md | a39f02ad052261c9a1eb9222270b576fcfd0e32864124c14a678c2a26b5f3241 |
+| Kernel-R-One-Loss-No-Exceptions.md | 98d389abc629a15796e3a3fd7e9a9ae90997130006e6fc8ae7ca5ff97158b2ec |
+| Kernel-R-Polynomial-Batch-Interaction.md | 1704b8790d18c53bfac5c12b018d92cafcbaa934d2f415e9822cca25505b86e1 |
+| Kernel-R-Relabeled-Pin.md | 9aa4df538eadea85ba63fc4224fde398bff3e311bf16aeaafcf46309ce2aefcf |
+| Kernel-R-Two-Finite-Lists.md | 8099053a5bd4ff91533f7da6eb734a75f7c551466ac719071fcebb540ff3c34e |
+| README.md | e5062c0c54cb43c74c267c3fe34518ddd9aca23d3444b33b0ca616b4700aa027 |
+| check_kernel_r_adaptive.py | 778237b9e1bc67a4ee92e735847973cbfaa0b4350dd731de54cfc497faf5e4e0 |
+| check_kernel_r_batch_extension.py | 81440759eccac0053ce422f4abf413d119717a07a162b2b1c1230972d24b5d7b |
+| check_kernel_r_one_loss.py | b74eb89b9a095974c98f5139e5d4428477c695ea605ee6b1f80d56cfd88b8057 |
+| check_kernel_r_relabeling.py | 4370b692a07ca4a037ab672aa397fe389a9201cf659006dad3cf400dce3f875c |
+| check_kernel_r_two_lists.py | aa0a5eb88fbb3dccd4a2e6f6bb9abadad5d641c638fa3da92647481cc73806db |

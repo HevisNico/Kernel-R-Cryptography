@@ -39,14 +39,31 @@ python3 checks/run.py
 | [Exponential sparsity](check_sparsity.py) | 19,683 collisions, 200 translates, 1,500 intersecting families, 2,047 packet multiplicities, 126 balanced paths, 1,225 tree leaves, 2,048 anchored monomials, four signature minima and a 14-switch expansion. |
 | [Adaptive queries](check_adaptive_queries.py) | 11,264 omissions, 242 nontrivial repairs, 45,056 expansion tests after repair, 27 transcripts on 23,328 cell assignments and 9,216 samples with shared corners. |
 | [Relabeled pin](check_relabeled_pin.py) | 1,024 final readouts, two ranks of 37, 735 projected masses, 480 successful anchor pairs in eight free orbits, a fallback orbit and 216,000 mask evaluations. |
+| [Polynomial batches and multiscale labels](check_batch_extension.py) | Three exact exponent margins, 24,494 coarsenings, 63,103 joint charges, 27 distinct inverses of order 19, 14,336 scale checks, 30 majority balls, 3,025 changes of parity coordinates and 6,144 restrictions. |
+| [Adaptive queries, companion program](check_adaptive.py) | 13,328 omissions, 109 repairs, 10,104 conditional probabilities, 5,440 coupled cubes and 64 transcripts per pin. |
+| [Relabeling, companion program](check_relabeling.py) | 1,024 readouts, two ranks of 37, ten majority halves, 60 translations, conditioning through six frame units and 480 pairs with trivial stabilizer. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 35 programs and 7 JSON comparisons.
+Passed 38 programs and 7 JSON comparisons.
 ~~~
 
-## Reproducing the adaptive and relabeling tests
+## Reproducing the five checks from the batch extension
+
+Run these from the research directory with Python 3.10 or later and assertions enabled. These programs use the standard library.
+
+~~~sh
+python3 -B checks/check_batch_extension.py
+python3 -B checks/check_adaptive.py
+python3 -B checks/check_relabeling.py
+python3 -B checks/check_exact_loss.py
+python3 -B checks/check_finite_lists.py
+~~~
+
+The [batch extension check](check_batch_extension.py) uses a five-slot model for coarsening and a three-letter model for inversion. It includes cases where a first visit is also a defect in the coarser partition. The two charges in the [counting argument](../polynomial-batch-interaction.md) must use distinct slots. The [multiscale argument](../multiscale-relabeling.md) uses the majority and parity tests. The last two commands run the existing English versions of the decoder and finite-list checks.
+
+## Independent adaptive and relabeling tests
 
 ~~~sh
 python3 -B checks/check_adaptive_queries.py

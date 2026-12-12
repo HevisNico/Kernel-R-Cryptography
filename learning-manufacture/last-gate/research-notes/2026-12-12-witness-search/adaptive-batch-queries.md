@@ -282,6 +282,8 @@ The conclusion concerns a restricted trace class. Choosing $k=r$ gives the stric
 - [C] [Does a constant number of losses suffice?](constant-cover.md), §8, private differences and the closure argument.
 - [G] [How much can one gate eliminate?](one-gate.md), §§1–4, for the one-gate functional.
 
-Run `python3 -B checks/check_adaptive_queries.py` with assertions enabled. The original companion program was unavailable. The [independent tests](checks/check_adaptive_queries.py) use eight nine-slot rows for the omission and repair steps. They check 11,264 omissions, 242 nontrivial repairs and 45,056 post-repair expansion cases. Separate three-letter examples enumerate 23,328 assignments over three pins, giving the same 27 adaptive transcripts at each pin, and test 9,216 samples with shared corner choices.
+Run the [companion program](checks/check_adaptive.py) with `python3 -B checks/check_adaptive.py` and assertions enabled. It tests 13,328 omissions, 109 repairs, 10,104 conditional probabilities and 5,440 coupled difference cubes. Both pins give 64 equiprobable adaptive transcripts.
 
-These finite examples exercise the conditioning and counting steps. The uniform estimates, inversion argument and application to arbitrary permitted procedures require independent mathematical review.
+Run `python3 -B checks/check_adaptive_queries.py` for a separate implementation. The [independent tests](checks/check_adaptive_queries.py) use eight nine-slot rows for the omission and repair steps. They check 11,264 omissions, 242 nontrivial repairs and 45,056 post-repair expansion cases. Separate three-letter examples enumerate 23,328 assignments over three pins, giving the same 27 adaptive transcripts at each pin, and test 9,216 samples with shared corner choices.
+
+These finite examples exercise the conditioning and counting steps. The uniform estimates, inversion argument and application to arbitrary permitted procedures require independent mathematical review. [Polynomially many interacting batches](polynomial-batch-interaction.md) proposes a larger interaction budget using one degree cutoff.

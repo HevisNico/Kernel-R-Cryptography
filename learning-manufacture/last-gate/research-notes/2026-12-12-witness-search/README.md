@@ -8,6 +8,17 @@ The [one-gate game](one-gate.md) makes the question precise. [Eight or nine diff
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
 
+## How many batches can interact in one test?
+
+[Polynomially many interacting batches](polynomial-batch-interaction.md) raises the proposed limit from $\lfloor 0.001\ln n\rfloor$ to $\lfloor n^{0.01}\rfloor$ batches **per summand** of the final test. Each batch has at most $\lfloor n^{0.73}\rfloor$ rows. A summand can also use $\lfloor n^{0.49}\rfloor$ individual rows. The procedure can first query whole batches and individual rows adaptively under a separate budget. If the output vanishes under one pin's cell law, the proposed theorem forces it to vanish on the entire formal input space.
+
+- Sections 4–6 bound how many prescribed row values enter a coefficient through the inverse matrix. The count uses disjoint slots for first visits and repeated hits. One degree cutoff then suffices for the argument.
+- Section 7 gives necessary conditions for even one positive to be lost. It also allows different small query trees for different wires after a shared adaptive stage.
+
+[A multiscale counterexample](multiscale-relabeling.md) starts with a fixed family of tests and constructs a new label **after** that choice, before the host is sampled. Six sums of majorities at different scales preserve the probability comparison even for a terminal test of low row degree. A single trace then eliminates all positives for the new bit at its last gate and none for the true bit. Each label has probability $1/60$ under each cell law. The estimate for the uniform balanced population is $1/60+o(1)$.
+
+For an unrestricted target, see [Two finite lists, §§5.4–5.5](finite-lists.md). For each fixed integer $d\ge1$ and infinitely many sizes, set $k=r=n^d$. Condition (F) asks for lists chosen before the trace such that **every** trace of budget $r$ leaves a fraction strictly greater than $1-1/r$ of the listed positives in the span test. This would give $\delta_{n^d}<n^{-d}$. The results above cover restricted tests. The [five companion checks](checks/README.md) exercise finite examples.
+
 ## Adaptive queries and a 60-way control
 
 [Adaptive queries to whole batches](adaptive-batch-queries.md) studies the true pivot. A procedure can choose its next batch from earlier replies, reading up to $\lfloor\kappa n^{0.27}\rfloor$ batches of at most $\lfloor n^{0.73}\rfloor$ rows and $\lfloor n^{0.46}\rfloor$ extra rows. At the end it can inspect the whole array through a restricted test. For a terminal test of row degree $b$, the proposed comparison factor between pin laws is $(60!)^{C'b}$, independent of the number of replies. Section 6.1 constructs two lists for traces whose terminal readouts all satisfy (11).
@@ -151,4 +162,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-five programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-eight programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
