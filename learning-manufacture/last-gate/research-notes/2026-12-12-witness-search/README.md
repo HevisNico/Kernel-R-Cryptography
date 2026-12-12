@@ -1,10 +1,26 @@
-# Kernel R · Witness search, hidden identity prediction and parity repair
+# Kernel R · Witness search, one-gate losses and the cost of covering them
 
 **Research notes for review · 12 December 2026**
 
-How much computation does it take to recover one bit of a hidden word when the circuit already knows the public host? The latest [parity argument](parity-repair.md) gives a linear lower bound on the number of intermediate AND gates for **exact** recovery. The [prediction reduction](section-7.md) asks what a uniform algorithm can do with a short list of weak predictions. The two questions impose different error guarantees.
+How many positive inputs can one AND gate eliminate from a parity argument for hidden-bit recovery? A positive input survives while every quadratic readout that vanishes on the negatives also vanishes there. Each gate can shrink this set. The aim is to find a single distribution on positives under which each loss has small mass, even when the circuit knows the host and the distribution.
 
-These are paper arguments and finite checks for review. Unrestricted polynomial-time prediction and the existence of parity certificates for every polynomial-size computation remain open. No separation of complexity classes follows here.
+The [one-gate game](one-gate.md) makes that question precise. [Loss and masking](loss-and-masking.md) gives exact survival for short traces. The [cover counterexample](cover-counterexample.md) shows why even a very rare loss can be expensive to cover. The proposed bound on all covers fails. The minimax question for polynomial budgets and the separation of complexity classes remain open.
+
+These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
+
+## Following one positive through a trace
+
+For a fixed pin, a positive word has the identity letter there. In the following notes $\delta_r$ minimizes the largest probability lost in any one normalized step through $r$ gates. The distribution is chosen first. Changing it from one trace to the next would change the problem.
+
+| Manuscript | Main argument | Supplement for review |
+|---|---|---|
+| [How much can one gate eliminate?](one-gate.md) | Relates exact recovery to the one-step loss inequality and gives a detector for at least half the lost mass. | [Cubic isolation, sharp detection and balancing](proofs/one-gate.md) |
+| [Loss and masking](loss-and-masking.md) | Corrects the balanced law at a fixed pin and proves survival through $\lfloor c n^{4/7}\rfloor$ gates on typical hosts. | [A proposed extension to $\lfloor b n^{2/3}\rfloor$ gates](proofs/loss-and-masking.md) |
+| [The cover counterexample](cover-counterexample.md) | A trace of $O(n^{8/9}\log n)$ gates has a loss violating the proposed phase-weight threshold even when a sound cover may accept extra positives. | [An $O(n^{7/8})$ construction, exceptions and exact cost $7/6$ in the ten-bit model](proofs/cover-counterexample.md) |
+
+The two uses of **Section 7** are distinct. The counterexample concerns §7 of [Loss and masking](loss-and-masking.md). The [earlier shortcut](section-7.md) concerns weak prediction in §7 of [Checking the last implication](last-implication.md).
+
+The relevant thresholds measure different events. Losing a positive at one gate can happen before a circuit recovers the answer on every word. Even a nonzero minimax loss can be far smaller than $1/r$. The lower bound for exact recovery below is compatible with both phenomena.
 
 ## From weak prediction to exact recovery
 
@@ -93,4 +109,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-one programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-four programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.

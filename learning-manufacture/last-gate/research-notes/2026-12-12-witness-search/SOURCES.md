@@ -23,6 +23,18 @@ The five English manuscripts below continue the investigation on the nine-letter
 
 The prediction program uses the random streams specified in the global prediction manuscript. The companion scripts mentioned in the quadratic, production and repair manuscripts were absent from the source material. Their [independent implementations](checks/README.md) use fresh cases. The finite results in these editions refer to the included programs. The proof notes point to these same scripts to avoid duplicate executable appendices.
 
+## One-gate losses, masking and covers
+
+The three manuscripts use the same nine-letter host. Their [independent programs](checks/README.md) test finite consequences. The original companion scripts were unavailable. Each supplement separates the verification of the manuscript's argument from proposed extensions. The input hashes below precede the editorial changes.
+
+| Manuscript | Scope of this edition | Checks and extensions |
+|---|---|---|
+| [One gate](one-gate.md) | Clarifies the host sampling convention and restricts the old decoder in §6 to eligible inputs. The source reported 73 deletions and 510 nonempty losses in 1,800 transitions. The fresh sample has 976 deletions and 315 nonempty losses. | [Binary transitions and balanced cubes](checks/check_one_gate.py) and [proof notes](proofs/one-gate.md) |
+| [Loss and masking](loss-and-masking.md) | Specifies consistency on the public row alphabet and marks the later refutation of the sufficient condition in §7. The original exponent is $4/7$. The $2/3$ extension is separate. | [Gram correction, replays and selection](checks/check_loss_and_masking.py) and [proof notes](proofs/loss-and-masking.md) |
+| [Cover counterexample](cover-counterexample.md) | The title identifies the affected manuscript. The finite comparison uses an explicit seven-output code and a fair target bit for the two-cubic example. The original $64/63$ lower bound and the proposed exact optimum $7/6$ are distinguished. | [Conditioning and finite covers](checks/check_cover_counterexample.py) and [proof notes](proofs/cover-counterexample.md) |
+
+The condition ruled out is a uniform upper bound on the minimum weight of a sound nonnegative cover for each loss. A bound that permits exceptional mass remains open. The counterexample does not refute the earlier [prediction reduction](section-7.md).
+
 ## Dossier references
 
 | English material | Source sections |
@@ -72,3 +84,6 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-Quadratic-Certificates(1).md | 38224c95e7fc663d64f2ee7976c30008bd6da686dbb4258bf03213e250c73221 |
 | Kernel-R-State-Production(1).md | 761714037f61ca53638b0ab20124f8939278a8576c7c376cd2fcfa776e66e7da |
 | Kernel-R-Parity-Repair(1).md | 092df3656cbae5899bbdc5ecffd35c755feb80495cdbe13d12d194138e7985de |
+| Kernel-R-One-Gate(1).md | 0adca739f81d16659872196caa8c001982207bc32b457517e0f652420e790aed |
+| Kernel-R-Loss-and-Masking(1).md | b19ff73d05e8e8e4a6a691e536bf29e1da5dd11cd952a4fc8f010877ce4f40aa |
+| Kernel-R-Section-7-Counterexample(2).md | 34ddeb912dc527f286b12a034c4215ab5006e08cc64d155841e26cd92122d5b8 |

@@ -23,10 +23,11 @@ the A₅ host and its prior work, the obstructions met so far, the barriers, Lem
 twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its Lean modules
 (`lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
 
-[Witness search, hidden identity prediction and parity repair](research-notes/2026-12-12-witness-search/README.md)
-collects paper arguments and finite checks following M2. It separates the swap experiment,
-a designed verifier and propagation on a typical nine-letter host. The later notes study
-weak prediction, shared circuit states and a linear lower bound for exact recovery of one bit.
+[Witness search, one-gate losses and the cost of covering them](research-notes/2026-12-12-witness-search/README.md)
+connects M2, row order and weak prediction to a linear AND lower bound for exact recovery.
+The later notes study how many positives can lose their parity certificates at one gate.
+A counterexample rules out a proposed bound on the cost of covering every such loss.
+The minimax inequality for polynomial gate budgets remains open.
 
 ## 0. Where this starts
 
