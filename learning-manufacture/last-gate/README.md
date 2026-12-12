@@ -23,6 +23,10 @@ the A₅ host and its prior work, the obstructions met so far, the barriers, Lem
 twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its Lean modules
 (`lean/SliceBand.lean`, `lean/SliceCircuit.lean`, `lean/ForcingSwitch.lean`, `lean/LatinHost.lean`) are audited (9,424 declarations, standard axioms only).
 
+[Witness search and the cost of row order](research-notes/2026-12-12-witness-search/README.md)
+collects paper arguments and finite checks following M2. It separates the swap experiment,
+a designed verifier and propagation on a typical nine-letter host.
+
 ## 0. Where this starts
 
 `lean/FischPoly.lean` proves an exponential lower bound for an explicit NP function at Fisch(n) − 2

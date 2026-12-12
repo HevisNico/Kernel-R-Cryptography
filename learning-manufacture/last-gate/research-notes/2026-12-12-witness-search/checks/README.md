@@ -1,0 +1,36 @@
+# Reproducing the finite checks
+
+From the parent research directory, use Python 3.12 with NumPy. The recorded run used Python 3.12.16 and NumPy 2.3.5 on Linux. Matching these versions is useful for comparisons involving seeded sampling.
+
+~~~sh
+python3 checks/run.py
+~~~
+
+[The runner](run.py) rejects optimized mode, uses one thread for the numerical libraries and runs in a temporary directory. It copies scripts and only the two input fixtures for the symbolic checker. It does not copy the seven expected results into that directory. A failed subprocess, missing output marker or unequal JSON value stops the run. The scripts need no network access. The historical increment programs, if run directly, write results beside the script or in the current directory.
+
+## Results of the validation run
+
+| Program or range | What passed |
+|---|---|
+| Increment 20, 21 and 23 programs | Standalone runs of the three support modules also imported by increment 24. |
+| Increments 24–30 | Seven regenerated results agreed with the [reference JSON](expected/). A separate byte comparison of the source programs' output also matched all seven files. |
+| [Compressed calls](check_compressed_oracle_calls.py) | 37,800 $S_3$ query inputs with 900 accepted and 2,624 $C_2$ inputs with 644 accepted. Two thousand paired paths per group, plus 180,060 $A_5$ and 288,100 $C_{60}$ phase identities. |
+| [Rounded observations](check_rounded_prefix_observations.py) | 278,040 windows, 149,520 residue vectors, 61,600 decision inputs with 6,160 accepted, and 16,016 normalization points. |
+| [Swap price](check_swap_price.py) | 30,720 eight-position differences, 40,960 sign configurations, 89,376 frequencies and a positive log margin of about 0.09014. |
+| [One fixed bit](check_one_fixed_bit.py) | Conjugation distance 18 and decision depth 6, 22,140 paired-offset cases, 2,336 Hankel inputs, right-translation distance 12, target multiplicities 1, 2, 0, 1 and 20 off-format inputs. |
+| [Initial letters](check_initial_letters.py) | 14,880 modular erasure checks, 1,500 $A_5$ recoveries, 600 scalar tables, geometric means and three sampled useful-edge schedules. |
+| [Dossier cross-checks](check_dossier.py) | $A_5$ and $S_3$ modular ranks, 1,327,104 word/order pairs, 27 block projections, 216,000 masked comparisons and 18 two-base decoding cases including 8 ambiguous cases in these draws. |
+| [Local lemmas](check_local_claims.py) | 2,047 nonzero degree-at-most-two functions on four binary slots, the exact mixed-swap norm, the chain length bound and 3,360 reverse-peeling assignments. |
+
+The final line of a successful run is
+
+~~~text
+Passed 17 programs and 7 JSON comparisons.
+~~~
+
+## What these results mean
+
+- The increment 21 exact-control and increment 22 all-moves files are **input fixtures**. The seven files under [expected](expected/) are outputs. The runner compares parsed JSON so indentation is immaterial.
+- The swap checker uses floating-point tolerances for characteristic functions. The independent $A_5$ mixed-swap check uses integer coefficients in the group algebra. Its polynomial identity is explained in the [proof details](../notes/proof-details.md).
+- The fixed-bit program evaluates repeated rows by exact multiplicities. The seed program samples the useful graph through its binomial count and conditional endpoint law. It does not materialize $100n^2$ physical rows. The displayed seed counts are three draws, without a claim about their rate of convergence.
+- Several source papers describe programs absent from the source package. [The source map](../SOURCES.md) separates their historical results from the independent checks above. No finite run proves a typical-host asymptotic, a lower bound against all algorithms, or a class separation.
