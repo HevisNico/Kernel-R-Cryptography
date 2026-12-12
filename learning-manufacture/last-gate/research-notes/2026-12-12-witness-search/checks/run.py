@@ -93,6 +93,30 @@ CONTROLS = {
         "Maximal classes 2461 ties 774 excluded supports 30362",
         "Translated triple differences 512 rank 59", "Two-loss families 32768",
     ],
+    "check_two_losses.py": [
+        "rank 54 -> 81", "32 paired squares", "8 exact extension checks on 8192 inputs",
+        "2048 values checked", "123 post-gate comparisons", "2046 affine slice/degree pairs",
+    ],
+    "check_transfer.py": [
+        "[(15, 15), (15, 15), (15, 15), (15, 16)]", "Negative linear ranks [6, 7, 8]",
+        "Negative subsets per layout 32768", "Exact final readout checked on all 16 points",
+    ],
+    "check_exact_loss.py": [
+        "32 decoder fiber lifts", "4096 mixed terms including 1568 nonzero unary corrections",
+        "23808 gluing evaluations", "Negative control at degree q passed", "kernel dimension 47",
+        "4096 background adjustments and 8192 anchored reconstructions", "168 invertible matrices",
+    ],
+    "check_finite_lists.py": [
+        "6480 description size checks", "23841 budget and threshold pairs", "2048 bin indicators",
+        "896 duality cases", "256 affine hashes", "512 quantifier checks",
+        "100 routing tests, 5050 unique assignments", "8 synchronized traces on 8192 binary evaluations",
+    ],
+    "check_batches.py": [
+        "Augmentation ranks [59, 59, 59]", "16 closures, 8 full systems of 99 columns",
+        "59049 sound for even parity 512", "[(136, 37), (120, 37)]",
+        "Majority 5 ranks [1024, 1024]", "[(118, 118), (129, 129), (143, 143), (158, 157)]",
+        "Cumulative losses [0, 0, 0, 8192]",
+    ],
 }
 
 

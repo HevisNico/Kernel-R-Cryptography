@@ -31,12 +31,31 @@ python3 checks/run.py
 | [Eight or nine differences](check_differences.py) | 68 local types, 81,152 pivot histories, 432,000 ordered compensations, 64 difference cubes, local ranks, polynomial approximations and affine predictions. |
 | [Exceptional addresses](check_exceptional_addresses.py) | Cubic interpolation, 32,768 selector identities, 1,024 mixed differences, 873 maximal collections, 512 layer patterns and the weighted and counting inequalities. |
 | [Constant cover](check_constant_cover.py) | Blocked polynomial evaluation, repeated lists, 4,096 closure pairs, 729 reverse assignments, 2,461 maximal classes, rank 59 for triple differences and 32,768 two-loss families. |
+| [Two losses](check_two_losses.py) | Address ranks 54 and 81, eight formal slices of rank 292, blocked hashes, 123 local rank comparisons and 2,046 tests of a loss-free prefix. |
+| [Mixed transfer](check_transfer.py) | All 32,768 negative subsets for each of four observation lists on 16 points. The rank gap appears only for the joint list. |
+| [One exact loss](check_exact_loss.py) | 32 fiber lifts, 1,568 nonzero corrections in 4,096 mixed terms, 23,808 gluing evaluations, address differences, anchored reconstruction and the cubic control. |
+| [Two finite lists](check_finite_lists.py) | Exact rational inequalities, 23,841 budget and threshold pairs, 896 duality cases, hash collisions, layers, routing and eight synchronized traces. |
+| [Batch interactions](check_batches.py) | Three ranks of 59, eight systems of 99 columns, 59,049 rectangles, two ranks of 37, five majority sizes and all 16,384 points of a relabeled cube. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 27 programs and 7 JSON comparisons.
+Passed 32 programs and 7 JSON comparisons.
 ~~~
+
+## Reproducing the loss, list and batch tests
+
+These five programs use only the standard library. Run them with assertions enabled.
+
+~~~sh
+python3 -B checks/check_two_losses.py
+python3 -B checks/check_transfer.py
+python3 -B checks/check_exact_loss.py
+python3 -B checks/check_finite_lists.py
+python3 -B checks/check_batches.py
+~~~
+
+The [transfer example](../proofs/two-losses.md) separates two abstract premises. The [batch tests](../batch-interactions.md) use an independent closure example and a Boolean version of the relabeled trace. Neither program tests the proposed compiler on an asymptotic host.
 
 ## Checking the address and degree arguments
 
