@@ -6,7 +6,7 @@ From the parent research directory, use Python 3.12 with NumPy. The recorded run
 python3 checks/run.py
 ~~~
 
-[The runner](run.py) rejects optimized mode, uses one thread for the numerical libraries and runs in a temporary directory. It copies scripts and only the two input fixtures for the symbolic checker. It does not copy the seven expected results into that directory. A failed subprocess, missing output marker or unequal JSON value stops the run. The scripts need no network access. The historical increment programs, if run directly, write results beside the script or in the current directory.
+[The runner](run.py) rejects optimized mode, uses one thread for the numerical libraries and runs in a temporary directory. It copies scripts and the two symbolic input fixtures and both certificates. It does not copy the seven expected results into that directory. A failed subprocess, missing output marker or unequal JSON value stops the run. The scripts need no network access. The historical increment programs, if run directly, write results beside the script or in the current directory.
 
 ## Results of the validation run
 
@@ -43,12 +43,24 @@ python3 checks/run.py
 | [Adaptive queries, companion program](check_adaptive.py) | 13,328 omissions, 109 repairs, 10,104 conditional probabilities, 5,440 coupled cubes and 64 transcripts per pin. |
 | [Relabeling, companion program](check_relabeling.py) | 1,024 readouts, two ranks of 37, ten majority halves, 60 translations, conditioning through six frame units and 480 pairs with trivial stabilizer. |
 | [Hidden-letter switch and paired products](check_switch.py) | All 1,770 unordered pairs have rank 118. Five factors give 3,600 pairs. The small examples check interpolation through degree three, 512 affine functions and 131,072 polarization identities. |
+| [Cubic search](check_cubic63.py) and [independent verification](verify_cubic63.py) | 77,184 distinct pairs, 16,800 usable pairs, four cubics with 2,743 terms in total and 16 odd lists certifying the degree-two obstruction. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 39 programs and 7 JSON comparisons.
+Passed 41 programs and 9 JSON comparisons.
 ~~~
+
+## Reproducing the cubic identity
+
+The [cubic identity](../choice-and-the-true-pin.md) uses [four polynomials](cubic63.json) and a [dual certificate](quadratic_dual63.json). The runner regenerates both in its temporary directory and compares them with the checked-in JSON. To verify the supplied coefficients directly from the research directory, run
+
+~~~sh
+python3 -B checks/verify_cubic63.py
+python3 -B checks/check_cubic63.py --check checks/cubic63.json
+~~~
+
+The first program uses row dependencies and direct substitution. The second uses column elimination. Without arguments the second program repeats the search. Adding `--write PATH --dual OTHER_PATH` saves both certificates to the two specified paths. The obstruction applies to the normalized identity in §4.
 
 ## Reproducing the paired-product calculation
 

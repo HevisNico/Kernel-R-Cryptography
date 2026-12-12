@@ -8,6 +8,16 @@ The [one-gate game](one-gate.md) makes the question precise. [Eight or nine diff
 
 These are paper arguments and finite checks for review. The supplements present their proposed extensions separately.
 
+## What does choosing a trace reveal about the true pivot?
+
+[A cubic identity for the choice and the true pin](choice-and-the-true-pin.md) takes four public inputs. A chooser returns two product tables on a four-bit selector. When at most one input is negative, the correct four-bit answer must be exposed and the moment rank must stay below 16. The note studies what any such chooser must compute.
+
+- **Detection.** Fixing three positives as anchors gives sound quadratic tests covering at least half the positive mass for a suitable position and anchors. If no positive is visible initially, a common chooser using $s\ge1$ products with affine table outputs implies $\delta_s\ge1/(2s)$.
+- **Reconstruction.** Four fixed cubics sum to one on the usable table pairs and vanish individually when their own point is exposed. In at least two positions the true bit can be reconstructed by XOR over positive anchors. The number of anchors can be large.
+- **Cost.** On the two balanced slices with $K=n/60$ a power of two, §7 gives a rank requirement even if each anchor triple uses its own trace. Section 6 uses [exponential sparsity](exponential-sparsity.md) for conjunction dictionaries.
+
+The [certificate checks](checks/README.md) cover all 16,800 usable pairs. Degree two fails for the normalized identity in §4. The quadratic detectors in §3 remain valid. The general cost of constructing the tables is open.
+
 ## Which wires change when the hidden letters switch?
 
 [Switching the hidden letters](switching-the-hidden-letters.md) interchanges the identity and a three-cycle throughout a balanced word. The true answer changes on every positive. Under the cell law, the two values of the [multiscale label](multiscale-relabeling.md) before and after this switch are jointly close to two independent uniform labels. The experiment requires the hidden word.
@@ -173,4 +183,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Thirty-nine programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Forty-one programs and nine regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.

@@ -94,6 +94,10 @@ The English editions of [One exact loss](one-exact-loss.md) and [Two finite list
 
 The companion script named in both manuscripts was unavailable. The [independent program](checks/check_switch.py) enumerates the group and performs binary elimination with both identity coordinates retained. It also checks the product set sizes and small slice and readout examples. The [run record](checks/README.md) separates the exhaustive finite lemma from the examples.
 
+## The choice and the true pin
+
+[The cubic identity](choice-and-the-true-pin.md) applies the two-product model from [Sixteen prefixes](https://github.com/HevisNico/Kernel-R-Unforgeable-Learning/blob/fefa5520f45de52e813e7aaa93bd3a5a25689816/learning-manufacture/last-gate/research-notes/2026-12-12-sixteen-prefixes/README.md) to four instances of the actual pivot problem. The [search](checks/check_cubic63.py) regenerated the [four polynomials](checks/cubic63.json) and [degree-two obstruction](checks/quadratic_dual63.json) byte for byte. The [independent verifier](checks/verify_cubic63.py) uses row dependencies and direct substitution. The ranks in §7 concern wire values on each slice, with different low-degree representatives allowed on the two slices.
+
 ## Dossier references
 
 | English material | Source sections |
@@ -187,3 +191,13 @@ The first row identifies the archive. The other rows identify its contents befor
 |---|---|
 | Kernel-R-Switching-the-Hidden-Letters(1).md | ad7fc4f29480f2005eb0f271d77ee935e2a1a36c4a648452ee9c6d687099df8a |
 | Kernel-R-Paired-Products(1).md | ad42d1e82193fe4efb48d55980921c21fd139499a72425edd220474e34682f21 |
+
+### Cubic identity inputs
+
+| Source | SHA-256 |
+|---|---|
+| Kernel-R-Choice-and-the-True-Pin(1).md | 3699c61869ccd57aed9985b3cef129c266961909eb0568bd71e57f26f87d8895 |
+| check_cubic63.py | 48bb5849edd3ced2146593c70665346f59265360fa01597107bcbd3eeedbf9a9 |
+| verify_cubic63.py | c1364d368d4e78f1a45a906d1a4be7b7a3d1e8b8daa182af5d52b3b4bcf8d6b0 |
+| cubic63.json | 6e5aa6c4db4bf55bf7e10d77c379cd36d9e29f3e3ac5a3e4a2baeda35f7e10fa |
+| quadratic_dual63.json | 9dadfa0c4895148a75358acfc581446abc0378b17f23e5815717cb0649f6e8e4 |

@@ -174,11 +174,11 @@ def one_file(directory, pattern):
     return matches[0]
 
 
-def run(directory, script, markers=()):
+def run(directory, script, markers=(), args=()):
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                PYTHONHASHSEED="0", PYTHONUTF8="1")
     print(f"Running {script}", flush=True)
-    job = subprocess.run([sys.executable, "-B", script], cwd=directory, env=env,
+    job = subprocess.run([sys.executable, "-B", script, *args], cwd=directory, env=env,
                          text=True, encoding="utf-8", stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT)
     if job.returncode or any(marker not in job.stdout for marker in markers):
@@ -212,7 +212,24 @@ def main():
                 print(f"Matched {ref.name}")
         for script, markers in CONTROLS.items():
             run(temp, script, markers)
-    print(f"Passed {len(INCREMENTS) + len(CONTROLS)} programs and 7 JSON comparisons.")
+        certificates = ("cubic63.json", "quadratic_dual63.json")
+        for filename in certificates:
+            shutil.copyfile(HERE / filename, temp / filename)
+        run(temp, "verify_cubic63.py", [
+            "77184 pairs, 16800 usable", "Dual verified on 16 odd lists and all 49 x 49 entries",
+            "Packet multiplicities checked at 1023 parameter pairs",
+        ])
+        run(temp, "check_cubic63.py", [
+            "basis 345 restricted 324 sum of kernels 45 contains 1 False",
+            "basis 740 restricted 695 sum of kernels 190 contains 1 False",
+            "basis 2465 restricted 1666 sum of kernels 1650 contains 1 True",
+            "Monomial counts [965, 957, 568, 253]",
+        ], args=("--write", "rebuilt.json", "--dual", "dual.json"))
+        for name, output in zip(certificates, ("rebuilt.json", "dual.json")):
+            if json.loads((temp / output).read_bytes()) != json.loads((HERE / name).read_bytes()):
+                raise RuntimeError(f"Regenerated certificate differs in {name}")
+            print(f"Matched {name}")
+    print(f"Passed {len(INCREMENTS) + len(CONTROLS) + 2} programs and 9 JSON comparisons.")
 
 
 if __name__ == "__main__":

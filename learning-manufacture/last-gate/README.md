@@ -26,10 +26,9 @@ twin, and the requirements (E1)–(E10) that an escaping argument must meet. Its
 [Witness search, exact losses and finite lists](research-notes/2026-12-12-witness-search/README.md)
 connects M2, row order and weak prediction to recovery of the hidden pivot bit.
 The notes develop a two-list rank criterion, a conditional reduction to one exact loss
-and an exponential sparsity bound. The latest papers switch two hidden letters
-and measure how many independent wire values change. They give a necessary rank
-condition before a single gate can eliminate a positive, even with a free quadratic
-readout. A trace can also have high rank and preserve every positive.
+and an exponential sparsity bound. They study wire changes under a hidden-letter
+switch. A cubic identity now connects the choice of two product tables to exact
+reconstruction of the true bit using positive anchors. The reconstruction may require many anchors.
 The unrestricted lower bound remains open.
 
 ## 0. Where this starts
