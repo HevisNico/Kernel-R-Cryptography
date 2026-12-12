@@ -1,0 +1,4328 @@
+{
+  "certificates": {
+    "vertex_0.48_round_16_lower": "38050577241201432614089030379636310639/40000000000000000000000000000000000000",
+    "line_0.14_round_29_lower": "953578120524662795780090831165541932589/1000000000000000000000000000000000000000"
+  },
+  "runs": [
+    {
+      "n": 30,
+      "trial": 0,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 9,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 28,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 1,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 2,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 4,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 3,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 4,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 20,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 5,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 6,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 7,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 8,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 16,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 9,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 2,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 10,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 11,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 12,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 4,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 13,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 14,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 14,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 15,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 2,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 16,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 11,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 17,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 20,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 18,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 24,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 19,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 20,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 21,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 22,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 15,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 12,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 23,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 18,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 16,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 24,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 10,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 25,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 19,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 0,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 12,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 26,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 15,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 14,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 26,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 27,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 14,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 20,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 20,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 6,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 28,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 17,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 8,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 22,
+      "full": 30,
+      "success": true
+    },
+    {
+      "n": 30,
+      "trial": 29,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 13,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 4,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 10,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 30,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 12,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 0,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 58,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 38,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 64,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 1,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 63,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 34,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 28,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 48,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 2,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 59,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 50,
+      "full": 8,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 40,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 72,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 3,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 64,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 46,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 42,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 44,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 4,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 66,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 44,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 3,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 68,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 5,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 34,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 3,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 66,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 6,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 51,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 36,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 2,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 44,
+      "full": 5,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 7,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 53,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 48,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 8,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 48,
+      "full": 4,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 40,
+      "full": 8,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 9,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 59,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 46,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 4,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 68,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 10,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 57,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 34,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 50,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 60,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 11,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 55,
+      "full": 2,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 46,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 48,
+      "full": 8,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 12,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 61,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 38,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 62,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 13,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 55,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 38,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 32,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 14,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 61,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 38,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 62,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 60,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 15,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 51,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 30,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 16,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 46,
+      "full": 9,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 17,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 53,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 50,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 32,
+      "full": 10,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 58,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 18,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 59,
+      "full": 2,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 44,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 38,
+      "full": 3,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 44,
+      "full": 2,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 19,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 64,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 40,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 82,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 20,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 50,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 42,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 60,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 21,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 55,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 42,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 44,
+      "full": 3,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 82,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 22,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 58,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 36,
+      "full": 2,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 48,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 23,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 59,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 58,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 30,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 24,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 52,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 46,
+      "full": 1,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 56,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 72,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 25,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 60,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 48,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 30,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 26,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 55,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 42,
+      "full": 7,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 62,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 62,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 27,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 63,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 28,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 58,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 54,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 28,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 50,
+      "full": 0,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 64,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 50,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 60,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 29,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 68,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 28,
+      "full": 5,
+      "success": false
+    },
+    {
+      "n": 120,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 50,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 120,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 50,
+      "full": 120,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 0,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 294,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 236,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 208,
+      "full": 22,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 274,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 1,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 304,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 246,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 254,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 268,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 2,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 290,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 244,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 284,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 358,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 3,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 268,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 234,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 254,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 254,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 4,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 265,
+      "full": 5,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 230,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 208,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 306,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 5,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 283,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 204,
+      "full": 37,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 238,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 332,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 6,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 260,
+      "full": 14,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 220,
+      "full": 20,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 246,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 250,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 7,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 280,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 210,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 238,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 282,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 8,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 275,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 206,
+      "full": 18,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 242,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 328,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 9,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 313,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 236,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 226,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 252,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 10,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 288,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 240,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 274,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 304,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 11,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 280,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 234,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 200,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 246,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 12,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 300,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 228,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 228,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 306,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 13,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 286,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 262,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 242,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 286,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 14,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 290,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 238,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 252,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 278,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 15,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 282,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 226,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 256,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 310,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 16,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 275,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 234,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 206,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 302,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 17,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 289,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 232,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 242,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 284,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 18,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 292,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 260,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 226,
+      "full": 11,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 294,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 19,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 282,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 240,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 240,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 304,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 20,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 287,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 196,
+      "full": 8,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 254,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 290,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 21,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 271,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 266,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 256,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 248,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 22,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 290,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 232,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 218,
+      "full": 34,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 270,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 23,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 296,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 206,
+      "full": 7,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 268,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 270,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 24,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 264,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 218,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 280,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 302,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 25,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 286,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 242,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 264,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 288,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 26,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 307,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 254,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 244,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 290,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 27,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 304,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 156,
+      "full": 4,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 248,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 304,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 28,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 308,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 202,
+      "full": 18,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 236,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 270,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 29,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 297,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 228,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 600,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 196,
+      "full": 13,
+      "success": false
+    },
+    {
+      "n": 600,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 300,
+      "full": 600,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 0,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1433,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1118,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1198,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 0,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1426,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 1,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1457,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1184,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1266,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 1,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1456,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 2,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1419,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1142,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1126,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 2,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1504,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 3,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1466,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1128,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1210,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 3,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1520,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 4,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1422,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1066,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1132,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 4,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1392,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 5,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1461,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1078,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1194,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 5,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1406,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 6,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1450,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1110,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1132,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 6,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1440,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 7,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1450,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1114,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1272,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 7,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1358,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 8,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1432,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1042,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1126,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 8,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1482,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 9,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1428,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1060,
+      "full": 115,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1244,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 9,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1414,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 10,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1433,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1112,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1162,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 10,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1420,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 11,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1460,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1032,
+      "full": 67,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1202,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 11,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1338,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 12,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1381,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1120,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1108,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 12,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1492,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 13,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1436,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1092,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1280,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 13,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1462,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 14,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1429,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1112,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1176,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 14,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1508,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 15,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1419,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1084,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1234,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 15,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1392,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 16,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1384,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1138,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1212,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 16,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1428,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 17,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1380,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1122,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1254,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 17,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1510,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 18,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1399,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1124,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1210,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 18,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1432,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 19,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1421,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1062,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1224,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 19,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1436,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 20,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1451,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1074,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1102,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 20,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1408,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 21,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1419,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1066,
+      "full": 86,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1236,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 21,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1452,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 22,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1437,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1066,
+      "full": 83,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1168,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 22,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1466,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 23,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1430,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1054,
+      "full": 77,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1264,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 23,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1414,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 24,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1479,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1094,
+      "full": 104,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1154,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 24,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1438,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 25,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1391,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1130,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1188,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 25,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1454,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 26,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1444,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1170,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1232,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 26,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1452,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 27,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1442,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1082,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1220,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 27,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1452,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 28,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1481,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1148,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1134,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 28,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1400,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 29,
+      "mode": "vertex",
+      "rate": 0.48,
+      "guesses": 1428,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.14,
+      "guesses": 1020,
+      "full": 55,
+      "success": false
+    },
+    {
+      "n": 3000,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.15,
+      "guesses": 1164,
+      "full": 3000,
+      "success": true
+    },
+    {
+      "n": 3000,
+      "trial": 29,
+      "mode": "line",
+      "rate": 0.18,
+      "guesses": 1444,
+      "full": 3000,
+      "success": true
+    }
+  ]
+}
