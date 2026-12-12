@@ -1513,8 +1513,9 @@ w.h.p. on random hosts, for A₅ at every p.
   one-hot F_p-tests of degree 2 in the outputs (stronger than degree 2 in bits), regular hosts,
   error exp(−Ω(n)). It is not the question itself, which asks for Boolean predicates and seeds over
   F₂; no group of order 2^k has Hom(G, Z₂) = 0.
-- **Constants.** For A₅, Δ = 4, D = 63, the advantage is ≤ 5·exp(−c·k) with c = 1.26·10⁻³⁷ (p = 2),
-  3.3·10⁻³⁴ (p = 3) and 4.8·10⁻³⁵ (p = 5); nothing bites before n ≈ 10⁴¹. The limiting parameters
+- **Constants.** For A₅, Δ = 4, D = 63, the advantage is ≤ 5·exp(−c·k) with c = 1.26·10⁻³⁷ (p = 2;
+  7.3·10⁻³⁶ with the count of the paper, below), 3.3·10⁻³⁴ (p = 3) and 4.8·10⁻³⁵ (p = 5); nothing
+  bites before n ≈ 10⁴¹ (about 10³⁷–10³⁹ with the count of the paper). The limiting parameters
   are the alphabet G³ of Lemma D and the factor (D + 1)² of 3.2‴C.
 - [checked] Lemma D for Z₃/F₂, S₃/F₃, D₅/F₅ and A₄/F₂ at n = 120 and 300, with the identity
   (Π ⊗ Π)W̃ = D̂HD̂ᵀ exact and rank D̂ = N − 1 exactly where Hom(G, Z_p) = 0. Lemma S on real hosts
@@ -1522,6 +1523,12 @@ w.h.p. on random hosts, for A₅ at every p.
   including a constructed case where the symmetric part is non-zero (26 and 32 rows). The Z/4
   identities exhaustively (262,144 cases) and by sampling. Biases exactly on small Z₃ and S₃ hosts,
   and by Monte Carlo for A₅ (n ≤ 48, |advantage| ≤ 7·10⁻⁴, compatible with 0).
+- **Paper.** A self-contained write-up with full proofs, refereed again as a paper:
+  [`papers/quadratic-tests`](../../papers/quadratic-tests/main.pdf). No error was found. One count
+  of 3.2‴S at p = 2 is tighter: the non-zero rows of the symmetric defect lie in at most 2r₀(D² + 1)
+  blocks, not 2r₀(D² + 1)(N − 1) rows, so (N − 1)² becomes N − 1 in C₂, R₂/r₀ drops from 5.5·10⁷ to
+  9.5·10⁵ and c rises to 7.3·10⁻³⁶. The linear attack holds for every host with m > n, repeated
+  variables included (multiplicities mod p replace the incidence matrix).
 
 Remarks on §3.2‴ [paper, refereed].
 - **No twin.** As for Theorem 3.2″, only Hom(G, Z_p) = 0 is used (nothing at all for 3.2‴R):
@@ -3928,3 +3935,6 @@ or abstracts), except where marked.
   `lean/RootSampling.lean`). Excludes: far near-solutions on typical seeds; AC⁰[2] decoders with
   a ≤ (1 − ε)r that output words with o(n) violated equations. Does not exclude: decoders beyond
   AC⁰[2]; any separation of A₅ from S₃, A₄ or D₅. Status, §0, §5 and §8 updated.
+- 2026-12-12: §3.2‴D as a self-contained paper (`papers/quadratic-tests/`), refereed again: no
+  error; one count of 3.2‴S tightened at p = 2 (c = 7.3·10⁻³⁶ instead of 1.26·10⁻³⁷); the linear
+  attack stated for every host with m > n. No change to the Lean files.

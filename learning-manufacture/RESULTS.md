@@ -1378,7 +1378,7 @@ techniques localise below its threshold.
 
 **Checks.** Lemma D with exact rank identities for Z₃/F₂, S₃/F₃, D₅/F₅ and A₄/F₂, and its failure for Hom ≠ 0; Lemma S on real hosts with exact reconstruction; the Z/4 identities exhaustively; biases exactly on small hosts and by Monte Carlo for A₅.
 
-**Scope.** Only Hom(G, Z_p) = 0 is used: the statement holds for Z₃/F₂ and fails for Z₃/F₃, so degree 2 is not where non-solvability enters. It is the analogue, for the group-product predicate, of Applebaum's Question 4.11 (fooling degree-2 polynomials by local generators); the question itself, for Boolean predicates over F₂, stays open. Degree ≥ 3 is open. The constants bite only beyond n ≈ 10⁴¹. Not in Lean, except the local facts.
+**Scope.** Only Hom(G, Z_p) = 0 is used: the statement holds for Z₃/F₂ and fails for Z₃/F₃, so degree 2 is not where non-solvability enters. It is the analogue, for the group-product predicate, of Applebaum's Question 4.11 (fooling degree-2 polynomials by local generators); the question itself, for Boolean predicates over F₂, stays open. Degree ≥ 3 is open. The constants bite only beyond n ≈ 10⁴¹ (about 10³⁷–10³⁹ with the tighter count of the paper [`papers/quadratic-tests`](../papers/quadratic-tests/main.pdf), which writes the proof out in full). Not in Lean, except the local facts.
 
 ## Kernels over every F_q, membership in proper subgroups in P, the unique planted witness, and search to decision for Im F_H (paper, refereed: `last-gate/HOST-MAP.md` §1.13; checked)
 

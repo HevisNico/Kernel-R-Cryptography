@@ -59,12 +59,13 @@ distribution $F_H(U)$ fools every test $Q\colon G^m\to\F_p$ of degree at most
 two in the outputs with error $\exp(-\Omega(n))$. Such a test is any sum of
 functions of two output coordinates, and nothing is assumed about its
 interaction graph. If $p$ divides $|\Gab|$ and $m>n$, a linear test
-distinguishes with advantage $1-1/p$. For $G=A_5$ the first case holds at
+vanishes on the image, while it vanishes with probability only $1/p$ on
+uniform inputs. For $G=A_5$ the first case holds at
 every prime. This is an analogue, for group-product predicates, of
 Applebaum's question of which random local functions fool degree-two
-polynomials. It concerns the block-local generator $x_ix_jx_k$ over a
-non-abelian simple group proposed by Barak, Brakerski, Komargodski and
-Kothari, here at linear stretch.
+polynomials. It concerns a regular-host, linear-stretch variant of the
+block-local generator $x_ix_jx_k$ over a group such as $A_5$, proposed by
+Barak, Brakerski, Komargodski and Kothari.
 
 The proof has three steps.
 \begin{enumerate}[leftmargin=*,label=(\arabic*)]
@@ -77,8 +78,8 @@ The proof has three steps.
 \item A bound for tests of bounded interaction degree. It rests on local
   non-degeneracy lemmas and a randomisation over the remaining variables.
 \end{enumerate}
-The constants are explicit and astronomically small. The local algebraic
-lemmas are machine-checked in Lean.
+The constants are explicit and astronomically small. Most local algebraic
+lemmas, and all of them for $G=A_5$, are machine-checked in Lean.
 \end{abstract}
 
 \tableofcontents
@@ -125,8 +126,14 @@ the following candidate block-local generator. Let $G$ be a finite group with
 no abelian normal subgroup, for instance a non-abelian simple group such as
 $A_5$. Each output is $x_i x_j x_k$ for random indices $i,j,k$, with the group
 operation. They write that ``a more extensive study of algebraic attacks
-against this predicate is needed''. They also note that an abelian quotient
-opens the way to Gaussian elimination.
+against this predicate is needed''. They explain the condition on normal
+subgroups as follows: if $G=A\times G'$ with $A$ abelian, projecting
+the equations onto $A$ gives linear equations over $A$, open to
+Gaussian elimination. The obstruction that matters
+at degree one is in fact an abelian \emph{quotient}
+(Proposition~\ref{prop:necessity}). For instance, $S_5$ has no abelian normal
+subgroup, but its sign character gives a linear attack over $\F_2$ as soon as
+$m>n$.
 
 We study this map at linear stretch, on regular hosts.
 
@@ -166,11 +173,12 @@ uniform element of $G^m$, and
 
 \begin{theorem}[Main theorem]\label{thm:main}
 Let $G$ be a non-trivial finite group, $p$ a prime and $\Delta\ge 4$. Let $H$
-be a random simple $\Delta$-regular host on $n$ variables, with
-$m=\Delta n/3$.
+be a random simple $\Delta$-regular host on $n$ variables, where $3\mid\Delta
+n$, with $m=\Delta n/3$.
 \begin{enumerate}[label=(\roman*)]
 \item If $p\nmid|\Gab|$, there is $c=c(G,p,\Delta)>0$ with the following
-  property. For $n\ge 450\Delta^2$, with probability $1-O(1/n)$ over $H$,
+  property. For all sufficiently large $n$, with probability $1-O_\Delta(1/n)$ over
+  $H$,
   every $Q\colon G^m\to\F_p$ of degree at most two and every $a\in\F_p$
   satisfy
   \[
@@ -188,7 +196,8 @@ hypotheses on $H$ are:
 \item $H$ is simple, with maximum degree $\Delta$;
 \item every set of at most $k$ constraints has a variable that lies in
   exactly one of them;
-\item few constraints lie on short Berge cycles: $(D+1)|\Bs|\le k/2$, with
+\item few constraints lie on, or touch a variable shared by, a short Berge
+  cycle: $(D+1)|\Bs|\le k/2$, with
   $D=3(\Delta-1)(2\Delta-1)$.
 \end{itemize}
 Its conclusion is $\operatorname{adv}(Q)\le 5e^{-c_0k}$ for every test of
@@ -202,7 +211,7 @@ For $G=A_5$, part~(i) of Theorem~\ref{thm:main} holds for every prime $p$.
 For $\Delta=4$, the advantage is at most $5\exp(-c_0k)$ with $k=\lfloor
 n/3600\rfloor$ and
 \[
-c_0=1.26\cdot10^{-37}\ (p=2),\qquad 3.28\cdot10^{-34}\ (p=3),\qquad
+c_0=7.34\cdot10^{-36}\ (p=2),\qquad 3.28\cdot10^{-34}\ (p=3),\qquad
 4.76\cdot10^{-35}\ (p=5).
 \]
 \end{corollary}
@@ -233,10 +242,12 @@ c_0=1.26\cdot10^{-37}\ (p=2),\qquad 3.28\cdot10^{-34}\ (p=3),\qquad
   Boolean predicates on Boolean seeds, with tests over $\F_2$. No group of
   order $2^k$ has $\Hom(G,\Z_2)=0$, so Theorem~\ref{thm:main} says nothing
   literal about that case. It answers the analogous question for the
-  group-product predicate over the alphabet $G$, on regular hosts.
+  group-product predicate over the alphabet $G$, at linear stretch
+  $m=\Delta n/3$, for random $\Delta$-regular hosts.
 \item \emph{What is not done.}
   \begin{itemize}
-  \item The constants only bite beyond $n\approx10^{41}$.
+  \item The constants only bite beyond $n\approx10^{37}$--$10^{39}$,
+    according to $p$.
   \item Robust statements at degree $\ge3$ are open.
   \item The result gives no bound against $\mathrm{AC}^0[p]$, which would
     need polylogarithmic degree via Razborov--Smolensky~\cite{Raz87,Smo87}.
@@ -298,7 +309,8 @@ output.
   $D$ and values in $\Z/q$, with $q=p$, or $q=4$ when $p=2$.
 \item For such $\psi$, we select $\Omega(k)$ far-apart \emph{units} around
   constraints that avoid short Berge cycles. Conditioning on everything
-  else, each unit contributes a factor at most $\theta_q<1$.
+  except the sources $R_\sigma$ of the units and averaging over them, each
+  unit contributes a factor at most $\theta_q<1$.
 \item The local facts behind this reduce, through Pexider's equation, to
   $\Hom(G,\Z/q)=0$:
   \begin{itemize}
@@ -760,8 +772,9 @@ satisfies:
 \item Since $j\notin B^{(2)}_H$, every $\kappa\neq j$ meets $\vars(j)$ in at
   most one variable.
 \item Let $\kappa,\kappa'\neq j$ contain $d$ and meet $j$, at $x$ and $x'$
-  respectively. If $x\neq x'$, then $(j,x,\kappa,d,\kappa',x')$ is a Berge
-  $3$-cycle through $j$. So all constraints through $d$ that meet $j$ meet
+  respectively. If $\kappa=\kappa'$, then $x=x'$ by the first bullet. If
+  $\kappa\neq\kappa'$ and $x\neq x'$, then $(j,x,\kappa,d,\kappa',x')$ is a
+  Berge $3$-cycle through $j$. So all constraints through $d$ that meet $j$ meet
   it in one variable $w$. If there is none, take $w\in\vars(j)$ arbitrary.
 \item \emph{(i)} $|F|=3$ because $d\notin\vars(j)$. If $\ell$ meets $j$, it
   does so at $w$, so $\vars(\ell)\cap F=\{d\}$.
@@ -907,13 +920,9 @@ Let $j$ be a pivot of type 1, with $F_j=\{b,c,d\}$.
 \end{itemize}
 
 \begin{lemma}\label{lem:localform}
-Fix all variables outside $F_j$. Then the terms of $\psi\circ F_H$ that depend
-on all three variables of $F_j$ are exactly:
-\begin{itemize}[leftmargin=*]
-\item $u_j(F_H(z)_j)$;
-\item the terms $h_{j\kappa}(F_H(z)_j,F_H(z)_\kappa)$ with $\kappa\in\NEd(j)$
-  and $\kappa\ni d$.
-\end{itemize}
+Fix all variables outside $F_j$. Then every term of $\psi\circ F_H$ depends
+on at most two of the three variables of $F_j$, except possibly the terms
+$h_{j\kappa}(F_H(z)_j,F_H(z)_\kappa)$ with $\kappa\in\NEd(j)$ and $\kappa\ni d$.
 Consequently, as a function of $(b,c,d)$,
 \begin{equation}\label{eq:localform}
 \psi(F_H(z))=\Phi_j(\lambda b\mu c\nu,d)+U(b,c)+V(b,d)+W(c,d)+\mathrm{const},
@@ -924,6 +933,9 @@ with
 =X_0+T_{(\alpha_{\ell},\beta_{\ell})}h_{j\ell},\qquad \ell=\ell_j,
 \]
 where $X_0(s,t):=u_j(s)+\sum_{\kappa\neq\ell}h_{j\kappa}(s,\alpha_\kappa t\beta_\kappa)$.
+The term $u_j(F_H(z)_j)$ depends only on $(b,c)$; we keep it in $\Phi_j$,
+where it is separable in $(s,t)$ and is absorbed by $X_0$, which is arbitrary
+in Lemma~\ref{lem:K}.
 Moreover:
 \begin{itemize}[leftmargin=*]
 \item $X_0$ depends only on $z_{V_j}$;
@@ -937,6 +949,7 @@ Moreover:
 \begin{proof}
 \emph{Unary terms.} A unary term $u_\kappa$ depends on
 $\vars(\kappa)\cap F_j$. For $\kappa\neq j$, this has at most one element.
+For $\kappa=j$, it is $\{b,c\}$, because $d\notin\vars(j)$.
 
 \emph{Pair terms.} A pair term $h_{\kappa\kappa'}$ with
 $\kappa,\kappa'\neq j$ depends on at most two variables of $F_j$. A pair term
@@ -1108,6 +1121,11 @@ disjoint (Lemma~\ref{lem:disjoint}(i)). Hence
 \item Given $z_\cW$, Lemma~\ref{lem:localform} gives
   $\Phi_\sigma=X_0+T_xh_{\sigma\ell_\sigma}$, with $X_0$ fixed and $x$
   uniform on $\Lambda$.
+\item The variable $w_\sigma$ may lie in $R_\sigma$, or in some $R_\tau$ or
+  $V_\tau$. This is harmless. The bound by $g_\sigma$ holds for every value
+  of $z_o$, because Lemma~\ref{lem:P} is uniform in $\lambda,\mu,\nu$;
+  $g_\sigma$ depends only on $z_{R_\sigma\cup V_\sigma}$; and, given $z_\cW$,
+  $x$ is still uniform on $\Lambda$.
 \item By Lemma~\ref{lem:K}(c), $\Pr_{z_{R_\sigma}}[\Phi_\sigma\text{
   separable}]\le1/i(G)$. Hence $\E_{z_{R_\sigma}}g_\sigma\le\theta_q$.
 \item The same bound holds for type 2, since $\rho_q\le\theta_q$.
@@ -1141,7 +1159,7 @@ This proves the first bound in~(b).
 \end{itemize}
 This completes the proof of Proposition~\ref{prop:Cq}.\qed
 
-\begin{remark}
+\begin{remark}\label{rem:Cq}
 \begin{itemize}[leftmargin=*]
 \item The averaging over the sources $R_\sigma$ is necessary.
   \begin{itemize}
@@ -1260,7 +1278,7 @@ follows from $\ln(1-1/N')\le-1/N'$.
 $c(N',p)$ is non-increasing in $N'$. Indeed, both terms of the minimum
 decrease in $N'$ for fixed $\eps$, and the range of $\eps$ shrinks. We have
 \[
-c(60,2)=8.19\cdot10^{-7},\quad c(60^3,2)=6.86\cdot10^{-18},\quad
+c(60,2)=8.20\cdot10^{-7},\quad c(60^3,2)=6.86\cdot10^{-18},\quad
 c(60^3,3)=5.14\cdot10^{-18},\quad c(60^3,5)=2.37\cdot10^{-18}.
 \]
 \end{remark}
@@ -1514,7 +1532,7 @@ where:
   $I(\psi)\subseteq\Gamma$;
 \item the $\ell_i$ are $\F_2$-linear forms;
 \item $\Psi\colon\F_2^{R_2}\to\C$ satisfies $|\Psi|=1$;
-\item $R_2\le\bigl[4(N-1)(D+1)+4(N-1)^2(D^2+1)+1\bigr]r_0$.
+\item $R_2\le\bigl[4(N-1)(D+1)+4(N-1)(D^2+1)+1\bigr]r_0$.
 \end{itemize}
 \end{proposition}
 
@@ -1529,12 +1547,13 @@ where:
 
 \emph{Few non-zero rows.} Pick non-zero rows of $L$ greedily.
 \begin{itemize}[leftmargin=*]
-\item After each pick, discard all rows in blocks at $\Gamma$-distance at
-  most $2$ from the picked block: at most $(1+D+D(D-1))(N-1)=(D^2+1)(N-1)$
-  rows.
+\item After each pick, discard all rows in the blocks at $\Gamma$-distance
+  at most $2$ from the picked block: at most $1+D+D(D-1)=D^2+1$ blocks.
+\item Every non-zero row is picked or discarded, so its block is one of
+  these blocks for some pick.
 \item The picked rows have pairwise disjoint supports, hence are linearly
   independent, so there are at most $2r_0$ picks.
-\item Hence at most $2r_0(D^2+1)(N-1)$ rows of $L$ are non-zero.
+\item Hence the non-zero rows of $L$ lie in at most $2r_0(D^2+1)$ blocks.
 \end{itemize}
 
 \emph{Removing them.} Let $Y$ be the set of their blocks, $W':=W\cup Y$ and
@@ -1592,7 +1611,7 @@ $P'=\sum_{i\le t}(a_ib_i^{\top}+b_ia_i^{\top})+\sum_{i\le u}c_ic_i^{\top}$
 \item $\Psi$ is the product of the remaining factors.
 \item The number of linear forms is
   \[
-  R_2\le2(N-1)|W'|+r_0\le2(N-1)\bigl[2r_0(D+1)+2r_0(D^2+1)(N-1)\bigr]+r_0 .
+  R_2\le2(N-1)|W'|+r_0\le2(N-1)\bigl[2r_0(D+1)+2r_0(D^2+1)\bigr]+r_0 .
   \]
 \end{itemize}
 \end{proof}
@@ -1611,7 +1630,7 @@ Assume the following.
 Put
 \[
 C_p(r):=p^{(2(N-1)(D+1)+1)r}\ \ (p\text{ odd}),\qquad
-C_2(r):=2^{[4(N-1)(D+1)+4(N-1)^2(D^2+1)+1]r/2}.
+C_2(r):=2^{[4(N-1)(D+1)+4(N-1)(D^2+1)+1]r/2}.
 \]
 Let $\eps_q(k)$ be as in Proposition~\ref{prop:Cq} with $D'=D$. Then, for
 every $Q\colon G^m\to\F_p$ of degree at most two and every integer $r\ge1$,
@@ -1653,7 +1672,8 @@ $\rank M[A,B]=\rho^*(Q)$.
 \item These identities hold pointwise on $G^m$, so they apply both to
   $y=F_H(z)$ and to uniform $y$.
 \item Proposition~\ref{prop:Cq} with $D'=D$ bounds each difference by
-  $\eps_q(k)$.
+  $\eps_q(k)$. For $p=2$ it is applied with $q=4$, which is allowed because
+  $\Hom(G,\Z/4)=0$ (Remark~\ref{rem:Cq}).
 \end{itemize}
 \end{proof}
 
@@ -1719,8 +1739,8 @@ $N^{-2}\le(1-1/p)5e^{-c_0k}$.
 \end{proof}
 
 \begin{proposition}[Necessity]\label{prop:necessity}
-Let $\Hom(G,\Z_p)\neq0$, and let $H$ be any host with three distinct
-variables per constraint and $m>n$. Then there is a linear form $L$ with
+Let $\Hom(G,\Z_p)\neq0$, and let $H$ be any host with $m>n$. Then there is a
+linear form $L$ with
 \[
 L(F_H(z))=0\ \text{for all }z,\qquad \Pr_y[L(y)=0]=1/p.
 \]
@@ -1729,11 +1749,15 @@ L(F_H(z))=0\ \text{for all }z,\qquad \Pr_y[L(y)=0]=1/p.
 \begin{proof}
 \begin{itemize}[leftmargin=*]
 \item Let $0\neq\varphi\in\Hom(G,\F_p)$.
-\item The incidence matrix of $H$ over $\F_p$ is $m\times n$ with $m>n$, so
-  it has a non-zero left-kernel vector $\lambda$: $\sum_{j\ni v}\lambda_j=0$
-  for every variable $v$.
+\item Let $\operatorname{mult}(v,j)\in\{0,1,2,3\}$ be the number of
+  occurrences of the variable $v$ in $W(j)$.
+\item The matrix $(\operatorname{mult}(v,j)\bmod p)_{j,v}$ over $\F_p$ is
+  $m\times n$ with $m>n$, so it has a non-zero left-kernel vector $\lambda$:
+  $\sum_j\lambda_j\operatorname{mult}(v,j)=0$ in $\F_p$ for every variable
+  $v$.
 \item Put $L(y):=\sum_j\lambda_j\varphi(y_j)$.
-\item Then $L(F_H(z))=\sum_v\varphi(z_v)\sum_{j\ni v}\lambda_j=0$.
+\item Since $\varphi(z_az_bz_c)=\varphi(z_a)+\varphi(z_b)+\varphi(z_c)$, we
+  get $L(F_H(z))=\sum_v\varphi(z_v)\sum_j\lambda_j\operatorname{mult}(v,j)=0$.
 \item Under the uniform distribution, the $\varphi(y_j)$ are independent and
   uniform on $\F_p$, because $\varphi$ is onto.
 \item So $L(y)$ is uniform on $\F_p$.
@@ -1826,7 +1850,12 @@ Hence
 \item By (b) and Markov's inequality, $(D+1)|\Bs|\le k/2$ with probability
   $1-O(1/n)$.
 \item On these events, Corollary~\ref{cor:fool}(a) gives the bound
-  $5e^{-c_0k}\le5e^{-c_0n/(450\Delta^2)}$ for $n\ge450\Delta^2$.
+  \[
+  5e^{-c_0k}\le5e^{-c_0n/(450\Delta^2)},
+  \]
+  since $k\ge n/(450\Delta^2)$ for $n\ge450\Delta^2$.
+\item The constant in $O_\Delta(1/n)$ depends on $\Delta$ and on $c_\Delta$,
+  which is an asymptotic bound; hence ``sufficiently large $n$''.
 \item So (i) holds with $c=c_0/(450\Delta^2)$.
 \end{itemize}
 
@@ -1849,8 +1878,10 @@ gives $m>n$.
 
 \subsection{Twins: what degree two does not see}
 
-Only $\Hom(G,\Z_p)=0$ is used, in Lemmas~\ref{lem:D3}--\ref{lem:K} and in
-Lemma~\ref{lem:Dhat}.
+The only hypothesis on $G$ is $\Hom(G,\Z_p)=0$. It is used in
+Lemmas~\ref{lem:pexider}--\ref{lem:K} and in Lemma~\ref{lem:Dhat}. For $p=2$
+we also use $\Hom(G,\Z/4)=0$, which follows from it
+(Remark~\ref{rem:Cq}).
 \begin{itemize}[leftmargin=*]
 \item \emph{Holds:} $\Z_3$ over $\F_2$, $S_3$ over $\F_3$, $D_5$ over
   $\F_5$, $A_4$ over $\F_2$, with $1/i(G)=1/3,1/2,1/2,1/3$.
@@ -1873,14 +1904,15 @@ over a single prime field can see, and that is exactly $\Hom(G,\Z_p)$.
 \toprule
 $p$ & $q$ & $c(60^3,p)$ & $a$ & $\ln C_p(1)/\ln p$ or $R_2/r_0$ & $c_0$ (per $k$)\\
 \midrule
-$2$ & $4$ & $6.86\cdot10^{-18}$ & $1.41\cdot10^{-12}$ & $5.53\cdot10^{7}$ & $1.26\cdot10^{-37}$\\
+$2$ & $4$ & $6.86\cdot10^{-18}$ & $1.41\cdot10^{-12}$ & $9.52\cdot10^{5}$ & $7.34\cdot10^{-36}$\\
 $3$ & $3$ & $5.14\cdot10^{-18}$ & $2.12\cdot10^{-12}$ & $7553$ & $3.28\cdot10^{-34}$\\
 $5$ & $5$ & $2.37\cdot10^{-18}$ & $9.76\cdot10^{-13}$ & $7553$ & $4.76\cdot10^{-35}$\\
 \bottomrule
 \end{tabular}
 \caption{Constants for $G=A_5$, $\Delta=4$, $D=63$ (Corollary~\ref{cor:explicit}).
 On random hosts $k=\lfloor n/3600\rfloor$, so the bounds bite only beyond
-$n\approx10^{41}$.}
+$n\approx7.9\cdot10^{38}$ ($p=2$), $1.8\cdot10^{37}$ ($p=3$) and
+$1.2\cdot10^{38}$ ($p=5$).}
 \label{tab:const}
 \end{table}
 
@@ -1917,8 +1949,10 @@ checks, not part of the proofs.
   exhaustively on $262{,}144$ small cases, and by sampling.
 \item \emph{Proposition~\ref{prop:Cq}.}
   \begin{itemize}
-  \item The host conditions held in $45$ cases ($\Delta=3,4,5$, $n\le3000$,
-    including $I(\psi)=\Gamma$).
+  \item The combinatorial facts of Lemmas~\ref{lem:pivots}--\ref{lem:disjoint}
+    held in $45$ cases ($\Delta=3,4,5$, $n\le3000$, including
+    $I(\psi)=\Gamma$). The hypotheses of Theorem~\ref{thm:det} cannot hold
+    at this size.
   \item The factorisation was verified exactly by enumerating $G^n$ on small
     instances.
   \end{itemize}
@@ -1940,6 +1974,7 @@ in the companion repository~\cite{Repo}. The files are in the directory
 The statements are for an arbitrary abelian group of values $K$ under
 $\Hom(G,K)=0$, or for every $\Z/q$. The correspondence is as follows.
 \begin{itemize}[leftmargin=*]
+\item Lemma~\ref{lem:pexider}: \texttt{const\_of\_pexider}.
 \item Lemma~\ref{lem:D3}: \texttt{const\_of\_D3}.
 \item Lemma~\ref{lem:L}: \texttt{local\_nonconst}.
 \item Lemma~\ref{lem:P}: \texttt{sep\_of\_pairUnit}.

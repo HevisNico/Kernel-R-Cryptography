@@ -876,3 +876,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   a Hamming form needs no rigidity. Deterministic cores in Lean (`lean/RobustRigidity.lean`,
   `lean/RootSampling.lean`). It closes the transfer of the direct product; it does not separate A₅
   from S₃, A₄ or D₅.
+- 2026-12-12: `HOST-MAP.md` §3.2‴D written up as a paper with full proofs,
+  [`papers/quadratic-tests`](../../papers/quadratic-tests/main.pdf), refereed again; the constant at
+  p = 2 improves to 7.3·10⁻³⁶.
