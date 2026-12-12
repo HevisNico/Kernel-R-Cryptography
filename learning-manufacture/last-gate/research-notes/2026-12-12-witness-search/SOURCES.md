@@ -7,7 +7,21 @@ The comparison baseline is [main at 64e7f2b](https://github.com/HevisNico/Kernel
 - The English dossier supplies the nine notes and the manuscripts for increments 24–32. The notes synthesize seven French papers. The [additional proof details](notes/proof-details.md) expand selected arguments in English. The paper names below are source identifiers, not paths in this checkout. The English synthesis does not reproduce every paragraph of the French originals.
 - [What row order costs a binary inverter](swap-price.md) is the English treatment of the separate swap manuscript. It retains all nine sections, the 31 displayed formulas and the equation numbering used by [One fixed bit](one-fixed-bit.md).
 - [Checking the last implication](last-implication.md) presents the content of the eight-page audit in English Markdown, organized by the original pages. Its reported sample averages are distinguished from the independent geometric calculation. [Choosing the initial letters](choosing-initial-letters.md) extends the audit with a host-dependent schedule and a local deduction lower bound.
-- The two later research notes have their executable appendices in [checks](checks/README.md). Historical increment manuscripts have local links, normalized formatting and updated reproduction pointers. The raw archives, duplicate French copies, PDF container and packaging logs are omitted. No claim of priority or transfer of authorship is intended.
+- The fixed-bit and initial-letter notes have their executable appendices in [checks](checks/README.md). Historical increment manuscripts have local links, normalized formatting and updated reproduction pointers. The raw archives, duplicate French copies, PDF container and packaging logs are omitted. No claim of priority or transfer of authorship is intended.
+
+## Five subsequent manuscripts
+
+The five English manuscripts below continue the investigation on the nine-letter host. The repository editions preserve the argument and equation numbering, clarify assumptions in the statements and link to runnable checks. The accompanying proof notes record the mathematical review and identify extensions separately. All remain open to independent review.
+
+| Manuscript | Editorial scope and proof notes |
+|---|---|
+| [Section 7](section-7.md) | Continues §7 of [Checking the last implication](last-implication.md). The [joint supplement](proofs/prediction.md) follows the uniform quantifiers and the conversion to a global score. |
+| [Global prediction](global-prediction.md) | Specifies finite residue answers and total response rules for each frozen message. The [joint supplement](proofs/prediction.md) explains why exact real remainders would change the problem. |
+| [Quadratic certificates](quadratic-certificates.md) | Fixes the prime, the verifier after choosing a certificate, the extension off the promise and the binary field for XOR circuits. The [supplement](proofs/quadratic-certificates.md) derives the proposed $4/7$ exponent. |
+| [State production](state-production.md) | Makes the actual producer budget, fixed message length and binary message basis explicit. The [supplement](proofs/state-production.md) adds results on linear outputs and approximation with one fewer gate. |
+| [Parity repair](parity-repair.md) | Gives a deterministic argument for exact recovery. Parts II–III of the [supplement](proofs/parity-repair.md) propose error counts, sharper bounds for specified supplied functions and lower bounds on witness lists. |
+
+The prediction program uses the random streams specified in the global prediction manuscript. The companion scripts mentioned in the quadratic, production and repair manuscripts were absent from the source material. Their [independent implementations](checks/README.md) use fresh cases. The finite results in these editions refer to the included programs. The proof notes point to these same scripts to avoid duplicate executable appendices.
 
 ## Dossier references
 
@@ -53,3 +67,8 @@ SHA-256 hashes identify the source versions before extraction or editing.
 | Kernel-R-increment-24-reproducible.zip | e6418693438f226c8696a764c4bc9058e98e9c564ad83a41bd5b43ea020d0910 |
 | Kernel-R-prix-des-echanges(2).md | 050271277cd7f0a7001ff2525e873d592833f4fbec3d2be103165c23abf7bdad |
 | Kernel-R-Checking-the-Last-Implication(1).pdf | 42438111c092c48e5e89f4ce079d20865409095bfc89d8f369f84a25d5bfbd1f |
+| Kernel-R-Section-7(1).md | 0fcc87f899d13212e7ba841f59a794acd67d718fb1d32ba6550ef89be2b88ab0 |
+| Kernel-R-Global-Prediction(1).md | b5a3fa43ccaccbd7f76bf38a4977f6297dc804c6a93ab0b74477cb19904f00a0 |
+| Kernel-R-Quadratic-Certificates(1).md | 38224c95e7fc663d64f2ee7976c30008bd6da686dbb4258bf03213e250c73221 |
+| Kernel-R-State-Production(1).md | 761714037f61ca53638b0ab20124f8939278a8576c7c376cd2fcfa776e66e7da |
+| Kernel-R-Parity-Repair(1).md | 092df3656cbae5899bbdc5ecffd35c755feb80495cdbe13d12d194138e7985de |

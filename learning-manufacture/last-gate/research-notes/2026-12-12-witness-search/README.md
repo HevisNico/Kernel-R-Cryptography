@@ -1,10 +1,34 @@
-# Kernel R · Witness search and the cost of row order
+# Kernel R · Witness search, hidden identity prediction and parity repair
 
 **Research notes for review · 12 December 2026**
 
-How much work remains when a circuit knows the host and has to recover something about a hidden word? These notes follow that question from the M2 verifier to a single bit, then test the inference from local prediction to general computation. They give no separation of P from NP or of NP from P/poly.
+How much computation does it take to recover one bit of a hidden word when the circuit already knows the public host? The latest [parity argument](parity-repair.md) gives a linear lower bound on the number of intermediate AND gates for **exact** recovery. The [prediction reduction](section-7.md) asks what a uniform algorithm can do with a short list of weak predictions. The two questions impose different error guarantees.
 
-## Start with the nine-letter host
+These are paper arguments and finite checks for review. Unrestricted polynomial-time prediction and the existence of parity certificates for every polynomial-size computation remain open. No separation of complexity classes follows here.
+
+## From weak prediction to exact recovery
+
+For a fixed hidden position, the target bit records whether its letter is the identity of $A_5$. Production cost counts each AND feeding a later AND once. XOR, fan-out and the terminal quadratic readout are free. The first three manuscripts below develop the prediction bounds. The last two study the cost of computing and sharing intermediate values.
+
+| Manuscript | Main point | Further arguments under review |
+|---|---|---|
+| [A shortcut in Section 7](section-7.md) | A polynomial list with a constant correlation guarantee suffices for inversion when one algorithm works for every eligible word on typical hosts. | [Shared samples and reconstruction](proofs/prediction.md) |
+| [Global prediction](global-prediction.md) | Per-sign bounds for adaptive modular sums, exact counts and threshold queries. The cyclic group gives a control on the same host. | [Answer domains and covariance](proofs/prediction.md) |
+| [Quadratic certificates](quadratic-certificates.md) | Comparison with independent public rows gives a worst-case certificate length bound and limits affine guesses for internal values. | [A separate extraction scale of order $n^{4/7}$](proofs/quadratic-certificates.md) |
+| [State production](state-production.md) | A quadratic decoder characterizes production cost. On a fixed class a shared producer can be optimal, and the label cost differs from full recovery by at most $m$ gates. | [Linear outputs, unions of classes and the fair-prior $7/8$ bound](proofs/state-production.md) |
+| [Parity repair](parity-repair.md) | A collision outside the promise yields an eligible parity witness, a deterministic bound for exact recovery and an adaptive preprocessing tradeoff. | [Disjoint certificates, residual costs and lists fixed in advance](proofs/parity-repair.md) |
+
+Each manuscript defines its own label. The residual label in Section 7, the cubic construction in State production and the two parity classes use different functions of the public rows. In particular, the fair-prior approximation guarantee belongs to the cubic construction.
+
+For the shortest route to the exact result, read §§1–3 of [Parity repair](parity-repair.md). With $a=\lceil n/120\rceil$ and $k=\lceil n/54000\rceil$, the proposed bound for all sufficiently large $n$ and every host of ordered nine-letter products is
+
+$$
+\Pi(f)\ge\left\lceil\frac{n-a-2k+1}{9}\right\rceil-2.
+$$
+
+Sections 4–5 explain how one gate can eliminate all witnesses on either fixed class while a certificate survives on the full promise. The [additional counting argument](proofs/parity-repair.md) shows that even exponentially many disjoint certificates can disappear together. Section 6 allows adaptive raw reads before the circuit starts. The exact bounds use interpolation directly. Only the optional comparison of the two classes uses the earlier distributional estimate.
+
+## Earlier work on the nine-letter host
 
 For $100n^2$ independent ordered rows of nine distinct indices, each public value is a product of hidden $A_5$ letters. In [Choosing the initial letters](choosing-initial-letters.md), the schedule uses the row indices alone. Rows with seven known and two unknown letters give edges of a graph. Guessing one letter per selected component allows recovery along its spanning tree. A fresh scan completes the word, and all products are checked.
 
@@ -69,4 +93,4 @@ Run the [finite checks](checks/README.md) from this directory with Python and Nu
 python3 checks/run.py
 ~~~
 
-The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Seventeen programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
+The [source map](SOURCES.md) identifies the original sections, translations, missing companion programs and independent replacements. Twenty-one programs and seven regenerated JSON comparisons exercise finite claims. The notes have no new Lean certification. In particular, the host probabilities, asymptotic lower bounds, complexity reductions and uniformity arguments require mathematical review.
