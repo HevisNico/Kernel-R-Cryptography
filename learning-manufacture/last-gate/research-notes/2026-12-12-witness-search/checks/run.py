@@ -74,6 +74,25 @@ CONTROLS = {
         "Seven-bit class ranks [29, 29] nonconstant slices 126 exact cost 7/6",
         "Hypergraphs 1024 satisfying the interval condition 378",
     ],
+    "check_differences.py": [
+        "Local types 68", "rectangles [37, 1]", "pivot histories 81152 terminal 64657",
+        "Bilinear Fourier identities 1365", "Ordered compensations 432000",
+        "64 cubes, corners", "Local rank cases 1200 protected by rank 625 sharp cost 3",
+        "Chebyshev grid tests 1920", "Fixed block, pin and character cases 64",
+        "individual predictions 1024 best mass 9/16 substitution checks 4096",
+    ],
+    "check_exceptional_addresses.py": [
+        "Cubic evaluation subsets of sizes 4 and 5 [70, 56]", "Selected bits with fixed offsets 32768",
+        "Mixed differences at the original corner 1024", "Toy list systems 1296 peak 2",
+        "Maximal collections 873 hits needing capacity 448", "Layer quantifiers 512",
+        "Weighted collision cases 46656", "Five-block choices 301", "Encoding and sampling bounds 1200",
+    ],
+    "check_constant_cover.py": [
+        "Blocked Horner 32768 offset vectors 256", "Repeated list tests 65536",
+        "Closure pairs 4096 distinct closures 24", "Reverse assignments 729",
+        "Maximal classes 2461 ties 774 excluded supports 30362",
+        "Translated triple differences 512 rank 59", "Two-loss families 32768",
+    ],
 }
 
 

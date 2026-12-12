@@ -28,12 +28,27 @@ python3 checks/run.py
 | [One gate](check_one_gate.py) | Eight missing corners, 1,800 binary transitions, six balanced slices and 524,288 corners of balanced switch cubes for the cubic calculation. |
 | [Loss and masking](check_loss_and_masking.py) | 4,320 compensations, 37 contracted pairs, two exact rational corrections on 6,435 words each, 512 masked replays and 993 third-row hit splits for the four-position argument. |
 | [Cover counterexample](check_cover_counterexample.py) | 216,000 multiplier triples, 127 code frequencies, 2,097,152 six-bit quadratics, the two ten-bit traces, the $7/6$ cover expansion and all 1,024 three-uniform hypergraphs on five vertices. |
+| [Eight or nine differences](check_differences.py) | 68 local types, 81,152 pivot histories, 432,000 ordered compensations, 64 difference cubes, local ranks, polynomial approximations and affine predictions. |
+| [Exceptional addresses](check_exceptional_addresses.py) | Cubic interpolation, 32,768 selector identities, 1,024 mixed differences, 873 maximal collections, 512 layer patterns and the weighted and counting inequalities. |
+| [Constant cover](check_constant_cover.py) | Blocked polynomial evaluation, repeated lists, 4,096 closure pairs, 729 reverse assignments, 2,461 maximal classes, rank 59 for triple differences and 32,768 two-loss families. |
 
 The final line of a successful run is
 
 ~~~text
-Passed 24 programs and 7 JSON comparisons.
+Passed 27 programs and 7 JSON comparisons.
 ~~~
+
+## Checking the address and degree arguments
+
+These three programs use the standard library. Run them with assertions enabled in the same checkout. The last program imports binary field and rank operations from the address program.
+
+~~~sh
+python3 -B checks/check_differences.py
+python3 -B checks/check_exceptional_addresses.py
+python3 -B checks/check_constant_cover.py
+~~~
+
+The [proof supplement](../proofs/differences.md) describes the first set of experiments. The address and cover programs use independent examples, including a six-row closure test where one row initially has no private block. They test finite parts of the proofs. The 28-slot premise in both cover arguments and the random-host estimates require independent mathematical review.
 
 ## Running just the one-gate and cover checks
 
