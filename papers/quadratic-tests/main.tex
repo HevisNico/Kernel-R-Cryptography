@@ -1,0 +1,2108 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathop{\mathbb{E}}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\vars}{vars}
+\DeclareMathOperator{\blocks}{blocks}
+\newcommand{\Gab}{G^{\mathrm{ab}}}
+\newcommand{\Bs}{B^{*}_H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\NGa}{N_\Gamma}
+\newcommand{\NEd}{N_E}
+\newcommand{\Sep}{\mathrm{Sep}}
+\newcommand{\pos}[1]{\left(#1\right)^{+}}
+
+\title{Random group-product local functions fool quadratic tests}
+\author{Nicolas Breuillaud}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finite group and let $H$ be a $3$-uniform hypergraph on $n$
+vertices whose $m$ hyperedges are ordered triples $(a,b,c)$. The map
+$F_H\colon G^n\to G^m$ sends $z$ to the tuple of products $z_az_bz_c$. We
+prove a dichotomy for degree-two tests on random $\Delta$-regular hosts
+($m=\Delta n/3$). If $p$ is a prime that does not divide the order of the
+abelianisation $\Gab$, then, with high probability over $H$, the
+distribution $F_H(U)$ fools every test $Q\colon G^m\to\F_p$ of degree at most
+two in the outputs with error $\exp(-\Omega(n))$. Such a test is any sum of
+functions of two output coordinates, and nothing is assumed about its
+interaction graph. If $p$ divides $|\Gab|$ and $m>n$, a linear test
+vanishes on the image, while it vanishes with probability only $1/p$ on
+uniform inputs. For $G=A_5$ the first case holds at
+every prime. This is an analogue, for group-product predicates, of
+Applebaum's question of which random local functions fool degree-two
+polynomials. It concerns a regular-host, linear-stretch variant of the
+block-local generator $x_ix_jx_k$ over a group such as $A_5$, proposed by
+Barak, Brakerski, Komargodski and Kothari.
+
+The proof has three steps.
+\begin{enumerate}[leftmargin=*,label=(\arabic*)]
+\item A transfer lemma. The cut rank of the test, spread over hyperedges that
+  are far apart, passes to the image distribution, because a third-order
+  difference operator is injective when $\Hom(G,\Z_p)=0$.
+\item A structure lemma. A test of small spread rank is a few products of
+  linear forms plus a part supported on a bounded-degree graph; when $p=2$
+  this needs a lift to $\Z/4$.
+\item A bound for tests of bounded interaction degree. It rests on local
+  non-degeneracy lemmas and a randomisation over the remaining variables.
+\end{enumerate}
+The constants are explicit and astronomically small. Most local algebraic
+lemmas, and all of them for $G=A_5$, are machine-checked in Lean.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Local functions and low-degree tests}
+
+A map $F\colon\Sigma^n\to\Sigma^m$ is \emph{local} if each output depends on a
+constant number of input coordinates. In a \emph{random local function},
+every output applies a fixed predicate to a random tuple of inputs. Goldreich
+proposed such functions as candidate one-way functions~\cite{Gol00}. They have
+since been studied as pseudorandom generators of constant locality; see
+Applebaum's survey~\cite{App16} for an overview.
+
+The weakest pseudorandomness requirement is to fool linear tests (small bias).
+\begin{itemize}[leftmargin=*]
+\item Mossel, Shpilka and Trevisan constructed local small-bias
+  generators~\cite{MST03}.
+\item Applebaum, Bogdanov and Rosen~\cite{ABR12} proved a dichotomy for linear
+  tests. For most graphs, every non-degenerate predicate gives a small-bias
+  generator, and every degenerate one fails already at linear stretch.
+\end{itemize}
+
+The next requirement is to fool polynomials of degree two.
+\begin{itemize}[leftmargin=*]
+\item Applebaum asks~\cite[Question~4.11]{App16}: ``For which predicates $P$
+  and output lengths $m$, the collection $\mathcal{F}_{P,n,m}$
+  $o(1)$-fools degree-2 polynomials over $\F_2$?''
+\item He notes that local generators fooling constant degree exist by Viola's
+  theorem~\cite{Vio09}, which XORs several small-bias generators, and
+  conjectures that a random local function is likely to fool low-degree
+  polynomials.
+\item Algebraic attacks on random local functions are studied by Applebaum
+  and Lovett~\cite{AL16}.
+\end{itemize}
+
+\subsection{Group products}
+
+Barak, Brakerski, Komargodski and Kothari~\cite[Section~6]{BBKK18} proposed
+the following candidate block-local generator. Let $G$ be a finite group with
+no abelian normal subgroup, for instance a non-abelian simple group such as
+$A_5$. Each output is $x_i x_j x_k$ for random indices $i,j,k$, with the group
+operation. They write that ``a more extensive study of algebraic attacks
+against this predicate is needed''. They explain the condition on normal
+subgroups as follows: if $G=A\times G'$ with $A$ abelian, projecting
+the equations onto $A$ gives linear equations over $A$, open to
+Gaussian elimination. The obstruction that matters
+at degree one is in fact an abelian \emph{quotient}
+(Proposition~\ref{prop:necessity}). For instance, $S_5$ has no abelian normal
+subgroup, but its sign character gives a linear attack over $\F_2$ as soon as
+$m>n$.
+
+We study this map at linear stretch, on regular hosts.
+
+\paragraph{Hosts.}
+\begin{itemize}[leftmargin=*]
+\item A \emph{host} $H$ on the variables $[n]$ is a sequence of $m$
+  \emph{constraints}. Constraint $j$ is an ordered triple
+  $W(j)=(W(j,1),W(j,2),W(j,3))\in[n]^3$; $\vars(j)$ is its set of entries.
+\item $H$ is \emph{simple} if $|\vars(j)|=3$ for every $j$ and
+  $\vars(j)\neq\vars(\ell)$ for $j\neq\ell$.
+\item $H$ is \emph{$\Delta$-regular} if every variable lies in exactly
+  $\Delta$ constraints; then $m=\Delta n/3$.
+\item A \emph{random host} is drawn from the configuration model, conditioned
+  on simplicity (Section~\ref{sec:random}).
+\end{itemize}
+
+\paragraph{The map.}
+\[
+F_H\colon G^n\to G^m,\qquad F_H(z)_j:=z_{W(j,1)}\,z_{W(j,2)}\,z_{W(j,3)}.
+\]
+
+\paragraph{Tests.} A function $Q\colon G^m\to\F_p$ has \emph{degree at most
+two} (in the outputs) if it is a sum of functions, each depending on at most
+two coordinates $y_j$.
+\begin{itemize}[leftmargin=*]
+\item Equivalently, $Q$ is a polynomial of degree at most two over $\F_p$ in
+  the one-hot variables $X_{j,g}=[y_j=g]$.
+\item Suppose $G$ is encoded in bits so that each bit is a function of a
+  single output. Then every $\F_p$-polynomial of degree at most two in these
+  bits is a test of degree at most two.
+\end{itemize}
+We write $\omega:=e^{2\pi i/p}$, $z$ for a uniform element of $G^n$, $y$ for a
+uniform element of $G^m$, and
+\[
+\operatorname{adv}(Q):=\bigl|\E_z\omega^{Q(F_H(z))}-\E_y\omega^{Q(y)}\bigr|.
+\]
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $G$ be a non-trivial finite group, $p$ a prime and $\Delta\ge 4$. Let $H$
+be a random simple $\Delta$-regular host on $n$ variables, where $3\mid\Delta
+n$, with $m=\Delta n/3$.
+\begin{enumerate}[label=(\roman*)]
+\item If $p\nmid|\Gab|$, there is $c=c(G,p,\Delta)>0$ with the following
+  property. For all sufficiently large $n$, with probability $1-O_\Delta(1/n)$ over
+  $H$,
+  every $Q\colon G^m\to\F_p$ of degree at most two and every $a\in\F_p$
+  satisfy
+  \[
+  \bigl|\Pr_z[Q(F_H(z))=a]-\Pr_y[Q(y)=a]\bigr|\le 5e^{-cn}.
+  \]
+\item If $p\mid|\Gab|$, then every host with $m>n$ has a test $L$ of
+  degree one such that $L(F_H(z))=0$ for all $z$, while
+  $\Pr_y[L(y)=0]=1/p$.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) follows from a deterministic statement, Theorem~\ref{thm:det}. Its
+hypotheses on $H$ are:
+\begin{itemize}[leftmargin=*]
+\item $H$ is simple, with maximum degree $\Delta$;
+\item every set of at most $k$ constraints has a variable that lies in
+  exactly one of them;
+\item few constraints lie on, or touch a variable shared by, a short Berge
+  cycle: $(D+1)|\Bs|\le k/2$, with
+  $D=3(\Delta-1)(2\Delta-1)$.
+\end{itemize}
+Its conclusion is $\operatorname{adv}(Q)\le 5e^{-c_0k}$ for every test of
+degree at most two, with an explicit $c_0=c_0(|G|,p,\Delta,i(G))$; here $i(G)$
+is the least index of a proper subgroup of $G$.
+
+Part~(ii) is the classical linear attack (Proposition~\ref{prop:necessity}).
+
+\begin{corollary}\label{cor:A5}
+For $G=A_5$, part~(i) of Theorem~\ref{thm:main} holds for every prime $p$.
+For $\Delta=4$, the advantage is at most $5\exp(-c_0k)$ with $k=\lfloor
+n/3600\rfloor$ and
+\[
+c_0=7.34\cdot10^{-36}\ (p=2),\qquad 3.28\cdot10^{-34}\ (p=3),\qquad
+4.76\cdot10^{-35}\ (p=5).
+\]
+\end{corollary}
+
+\subsection{Comments}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{No assumption on the interaction graph.} The interaction graph
+  of $Q$ joins two outputs when $Q$ has a non-zero pair term on them.
+  \begin{itemize}
+  \item When this graph has bounded degree, an elementary argument applies:
+    select far-apart constraints and condition on the rest
+    (Section~\ref{sec:bounded}).
+  \item The difficulty lies in dense tests of rank $\Theta(n)$, such as
+    $\sum_{j<\ell}[y_j=g][y_\ell=g]$, or products of two linear forms. The
+    theorem covers them.
+  \end{itemize}
+\item \emph{Only $\Hom(G,\Z_p)=0$ enters.} Note that $p\nmid|\Gab|$ is
+  equivalent to $\Hom(G,\Z_p)=0$.
+  \begin{itemize}
+  \item The theorem holds for $G=\Z_3$ at $p=2$, for $S_3$ at $p=3$, and for
+    $A_4$ at $p=2$.
+  \item So non-solvability plays no role at degree two.
+  \item To fool degree-two tests over \emph{every} $\F_p$ simultaneously, one
+    needs $\Gab=1$, that is, a perfect group such as $A_5$.
+  \end{itemize}
+\item \emph{Relation to Question~4.11 of~\cite{App16}.} The question concerns
+  Boolean predicates on Boolean seeds, with tests over $\F_2$. No group of
+  order $2^k$ has $\Hom(G,\Z_2)=0$, so Theorem~\ref{thm:main} says nothing
+  literal about that case. It answers the analogous question for the
+  group-product predicate over the alphabet $G$, at linear stretch
+  $m=\Delta n/3$, for random $\Delta$-regular hosts.
+\item \emph{What is not done.}
+  \begin{itemize}
+  \item The constants only bite beyond $n\approx10^{37}$--$10^{39}$,
+    according to $p$.
+  \item Robust statements at degree $\ge3$ are open.
+  \item The result gives no bound against $\mathrm{AC}^0[p]$, which would
+    need polylogarithmic degree via Razborov--Smolensky~\cite{Raz87,Smo87}.
+  \item The result says nothing about inverting $F_H$.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Overview of the proof}
+
+Write $Q$ in its anchored form (Section~\ref{sec:prelim}). Let $M$ be the
+symmetric block matrix of its pair terms, with one block of size $|G|-1$ per
+output.
+\begin{itemize}[leftmargin=*]
+\item \emph{Uniform side.} A cut-rank decoupling inequality, Lemma~R
+  (Lemma~\ref{lem:R}), bounds $|\E_y\omega^Q|$ by $\exp(-\Omega(R))$, where
+  $R$ is the rank of any cut $M[A,A^c]$.
+\item \emph{Image side.} The outputs are correlated, and the full cut rank
+  does not transfer. We use instead the \emph{spread rank} $\rho^*(Q)$: the
+  largest rank of $M[A,B]$ over disjoint $A,B$ whose union is independent in
+  the \emph{proximity graph} $\Gamma$. Two outputs are adjacent in $\Gamma$
+  if they share a variable or if a third constraint meets both.
+\end{itemize}
+
+\paragraph{Step 1: transfer (Lemma~D, Lemma~\ref{lem:D}).}
+\begin{itemize}[leftmargin=*]
+\item Fix all variables outside the constraints of $A\cup B$.
+\item Each free block, made of the three variables of a constraint in
+  $A\cup B$, is then uniform in $G^3$, and the blocks are independent.
+\item Every other output reads at most two variables of at most one block.
+\item Apply to each block the alternating operator
+  $\Pi=(1-E_1)(1-E_2)(1-E_3)$, where $E_i$ resets coordinate $i$ to $e$.
+  It kills every function of fewer than three coordinates. It maps the pair
+  term $h_{\sigma\tau}(y_\sigma,y_\tau)$ to $\hat D H_{\sigma\tau}\hat D^{\top}$,
+  where the columns of $\hat D$ are third differences of point masses.
+\item When $\Hom(G,\Z_p)=0$, third differences vanish only on constants, so
+  $\hat D$ is injective.
+\item Hence the conditioned test has cut rank at least $\rank M[A,B]$ over
+  the alphabet $G^3$, and Lemma~R gives $\exp(-\Omega(\rho^*))$.
+\end{itemize}
+
+\paragraph{Step 2: structure (Lemma~S, Section~\ref{sec:S}).}
+\begin{itemize}[leftmargin=*]
+\item Suppose $\rho^*<r$. Augment a pair $(I,J)$ of row and column sets, with
+  $M[I,J]$ invertible and spread blocks, for as long as some far pair has a
+  non-zero Schur complement.
+\item At the end, outside a set $W$ of $O(r)$ outputs, $M$ agrees on every
+  far pair with a matrix $P$ of rank less than $r$.
+\item So $Q$ is $O(r)$ products of linear forms plus a test whose
+  interaction graph lies in $\Gamma$, of maximum degree $D$.
+\item For $p=2$ the factor $\frac12$ is not available. We remove a non-symmetric
+  part by a greedy argument, lift $2Q$ to $\Z/4$, and decompose the far
+  part into hyperbolic pairs and squares.
+\end{itemize}
+
+\paragraph{Step 3: local tests (Proposition~\ref{prop:Cq}).}
+\begin{itemize}[leftmargin=*]
+\item Expanding the products in Fourier costs a factor $e^{O(r)}$.
+\item Each term is $e_q(\psi)$, where $\psi$ has interaction degree at most
+  $D$ and values in $\Z/q$, with $q=p$, or $q=4$ when $p=2$.
+\item For such $\psi$, we select $\Omega(k)$ far-apart \emph{units} around
+  constraints that avoid short Berge cycles. Conditioning on everything
+  except the sources $R_\sigma$ of the units and averaging over them, each
+  unit contributes a factor at most $\theta_q<1$.
+\item The local facts behind this reduce, through Pexider's equation, to
+  $\Hom(G,\Z/q)=0$:
+  \begin{itemize}
+  \item $h(xyw)$ plus functions of two variables is never constant;
+  \item a pair term survives local degeneracy unless a
+    \emph{separability} condition holds;
+  \item this condition holds for at most a $1/i(G)$ fraction of the values of
+    the partner's remaining variables.
+  \end{itemize}
+\end{itemize}
+Choosing $r=\Theta(k)$ balances $e^{-\Omega(r)}$ against
+$e^{O(r)}\cdot e^{-\Omega(k)}$.
+
+The overall scheme follows the structure-versus-randomness pattern for
+quadratic forms: large rank gives small bias, and small rank gives a few
+products of linear forms; compare Bogdanov and Viola~\cite{BV10}. Step~3 is
+in the spirit of the analysis of light and heavy tests in~\cite{MST03,ABR12}.
+The non-degeneracy condition there is replaced by $\Hom(G,\Z/q)=0$.
+
+\paragraph{Organisation.}
+\begin{itemize}[leftmargin=*]
+\item Section~\ref{sec:prelim}: preliminaries.
+\item Section~\ref{sec:local}: local algebra.
+\item Section~\ref{sec:bounded}: tests of bounded interaction degree.
+\item Sections~\ref{sec:R}--\ref{sec:S}: Lemmas R, D and S.
+\item Section~\ref{sec:proof}: the main theorems.
+\item Section~\ref{sec:random}: random hosts.
+\item Section~\ref{sec:remarks}: remarks, numerical checks, the Lean
+  formalisation and open problems.
+\end{itemize}
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+Throughout:
+\begin{itemize}[leftmargin=*]
+\item $G$ is a finite group with identity $e$ and $N:=|G|\ge2$;
+\item $i(G)$ is the least index of a proper subgroup of $G$ ($i(A_5)=5$);
+\item for an abelian group $K$, $\Hom(G,K)$ is the group of homomorphisms
+  $G\to K$;
+\item $p\nmid|\Gab|$ is equivalent to $\Hom(G,\Z_p)=0$, since every
+  homomorphism to an abelian group factors through $\Gab$, and a finite
+  abelian group maps onto $\Z_p$ exactly when $p$ divides its order.
+\end{itemize}
+
+\subsection{Hosts, private variables and peeling}
+
+Let $H$ be a host, with notation as in the introduction.
+\begin{itemize}[leftmargin=*]
+\item The \emph{degree} of a variable is the number of constraints
+  containing it.
+\item $H$ has \emph{maximum degree $\le\Delta$} if every variable has degree
+  at most $\Delta$.
+\item We identify constraints with outputs.
+\item For $T\subseteq[m]$, $F_T(z):=(F_H(z)_j)_{j\in T}$.
+\end{itemize}
+If $|\vars(j)|=3$, then $F_H$ is \emph{latin} at $j$: with the other two
+variables of $j$ fixed, $z_v\mapsto F_H(z)_j$ is a bijection of $G$ for each
+$v\in\vars(j)$.
+
+\begin{definition}[Private variables, stuck sets, $k_H$]
+Let $I$ be a set of constraints.
+\begin{itemize}[leftmargin=*]
+\item A variable is \emph{private} to $I$ if it lies in exactly one
+  constraint of $I$.
+\item $I$ is \emph{stuck} if it has no private variable.
+\item $k_H$ is the largest $k$ such that every non-empty set of at most $k$
+  constraints has a private variable.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Peeling]\label{lem:peel}
+Let $H$ have three distinct variables per constraint. Let $T$ be a set of
+constraints such that every non-empty $I\subseteq T$ has a private variable.
+Then, for every $y_T\in G^T$,
+\[
+\#\{z\in G^n:F_T(z)=y_T\}=N^{n-|T|}.
+\]
+In particular, if $|T|\le k_H$, then $F_T(z)$ is uniform on $G^T$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|T|$; the case $T=\emptyset$ is clear.
+\begin{itemize}[leftmargin=*]
+\item Let $v$ be private to $T$, lying in $j\in T$ only.
+\item $F_{T\setminus\{j\}}$ does not depend on $z_v$.
+\item For each $z_{-v}$, exactly one value of $z_v$ gives $F_H(z)_j=y_j$
+  (latin property).
+\item Hence the count equals
+  $\#\{z_{-v}\in G^{n-1}:F_{T\setminus\{j\}}(z)=y_{T\setminus\{j\}}\}$.
+\item This is $N^{(n-1)-(|T|-1)}$ by induction. The hypothesis passes to
+  subsets, and the host with $v$ deleted still has $T\setminus\{j\}$
+  avoiding $v$.
+\end{itemize}
+\end{proof}
+
+\subsection{Tests of degree two and the anchored form}
+
+Let $K$ be an abelian group. A function $\psi\colon G^m\to K$ has
+\emph{degree at most two} if it is a sum of functions each depending on at
+most two coordinates.
+
+For $y\in G^m$ and $S\subseteq[m]$, let $y^S$ agree with $y$ on $S$ and equal
+$e$ elsewhere. For $f\colon G^m\to K$ and $U\subseteq[m]$, put
+\[
+f_U(y):=\sum_{S\subseteq U}(-1)^{|U\setminus S|}f(y^S).
+\]
+
+\begin{lemma}[Anchored form]\label{lem:anchored}
+\begin{enumerate}[label=(\alph*)]
+\item $f=\sum_{U\subseteq[m]}f_U$.
+\item $f_U(y)=0$ whenever $y_i=e$ for some $i\in U$.
+\item If $f$ depends only on $y_A$ and $U\not\subseteq A$, then $f_U=0$.
+\end{enumerate}
+Consequently, every $\psi$ of degree at most two can be written uniquely as
+\begin{equation}\label{eq:anchored}
+\psi(y)=c+\sum_{j}u_j(y_j)+\sum_{j<\ell}h_{j\ell}(y_j,y_\ell),
+\end{equation}
+where:
+\begin{itemize}[leftmargin=*]
+\item $u_j(e)=0$;
+\item $h_{j\ell}(e,\cdot)=h_{j\ell}(\cdot,e)=0$.
+\end{itemize}
+We call~\eqref{eq:anchored} the \emph{anchored form} of $\psi$, and we put
+$h_{\ell j}(t,s):=h_{j\ell}(s,t)$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(a)} $\sum_U f_U(y)=\sum_S f(y^S)\sum_{U\supseteq S}(-1)^{|U\setminus S|}$,
+  and the inner sum vanishes unless $S=[m]$.
+\item \emph{(b) and (c)} Pair $S$ with $S\triangle\{i\}$, for $i\in U$ with
+  $y_i=e$, respectively $i\in U\setminus A$. The two terms are equal and
+  carry opposite signs.
+\item \emph{Existence.} By (c) and linearity, $\psi_U=0$ for $|U|\ge3$. By
+  (a), \eqref{eq:anchored} holds with $c=\psi_\emptyset$,
+  $u_j=\psi_{\{j\}}$ and $h_{j\ell}=\psi_{\{j,\ell\}}$, all anchored by (b).
+\item \emph{Uniqueness.} Let $\sum_U g_U=0$, with each $g_U$ anchored and
+  depending only on $y_U$. Fix $V$.
+  \begin{itemize}
+  \item $(g_U)_V=0$ unless $V\subseteq U$, by (c).
+  \item If $V\subsetneq U$, then $g_U(y^S)=0$ for all $S\subseteq V$, so
+    $(g_U)_V=0$.
+  \item $(g_V)_V=g_V$.
+  \item Hence $g_V=0$.
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\paragraph{Interaction graph.} Let $\psi$ have anchored form~\eqref{eq:anchored}.
+\begin{itemize}[leftmargin=*]
+\item Its \emph{interaction graph} $I(\psi)$ has the edges $\{j,\ell\}$ with
+  $h_{j\ell}\neq0$.
+\item An output $j$ is \emph{active} if $u_j\neq0$ or $j$ lies on an edge of
+  $I(\psi)$; $r(\psi)$ is the number of active outputs.
+\item A \emph{partner} of $j$ is an $\ell$ with $\{j,\ell\}\in I(\psi)$.
+\end{itemize}
+Note that $\psi$ depends only on its active outputs.
+
+\paragraph{The block matrix.} Let $K=\F_p$.
+\begin{itemize}[leftmargin=*]
+\item Put $\cX:=[m]\times(G\setminus\{e\})$; the \emph{block} of $(j,g)$ is
+  $j$.
+\item For $y\in G^m$, let $X\in\F_p^{\cX}$ be the anchored one-hot vector,
+  $X_{j,g}:=[y_j=g]$, and $X_j:=(X_{j,g})_{g\neq e}$.
+\item Let $M\in\F_p^{\cX\times\cX}$ be given by
+  $M[(j,g),(\ell,g')]:=h_{j\ell}(g,g')$ for $j\neq\ell$ and $0$ for $j=\ell$.
+\item $M$ is symmetric. With $M_{j\ell}$ its $(j,\ell)$ block,
+  $h_{j\ell}(y_j,y_\ell)=X_j^{\top}M_{j\ell}X_\ell$ by anchoring.
+\item For sets of outputs $A,B$, $M[A,B]$ is the submatrix with rows in the
+  blocks of $A$ and columns in the blocks of $B$.
+\item For $I,J\subseteq\cX$, $M[I,J]$ is the submatrix indexed by $I$ and
+  $J$, and $\blocks(I)$ is the set of blocks met by $I$.
+\end{itemize}
+
+A \emph{linear form} is a function $L(y)=\sum_{(j,g)\in\cX}a_{j,g}X_{j,g}$,
+that is, a sum $\sum_j a_j(y_j)$ of anchored unary functions.
+
+\subsection{Proximity, Berge cycles and the exceptional set}
+
+\begin{definition}[Proximity graph]
+$\Gamma$ is the graph on $[m]$ in which distinct $j,\ell$ are adjacent if
+either:
+\begin{itemize}[leftmargin=*]
+\item $\vars(j)\cap\vars(\ell)\neq\emptyset$; or
+\item some constraint $\kappa\notin\{j,\ell\}$ meets both $\vars(j)$ and
+  $\vars(\ell)$.
+\end{itemize}
+$\NGa(j)$ is the neighbourhood of $j$ and $\NGa[j]:=\NGa(j)\cup\{j\}$; for
+$S\subseteq[m]$, $\NGa[S]:=\bigcup_{j\in S}\NGa[j]$.
+\end{definition}
+
+\begin{lemma}\label{lem:Gamma}
+If $H$ has maximum degree $\le\Delta$, then $\Gamma$ has maximum degree at
+most $D:=3(\Delta-1)(2\Delta-1)$ ($D=63$ for $\Delta=4$).
+\end{lemma}
+
+\begin{proof}
+We count the neighbours $\ell$ of a fixed constraint $j$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Sharing a variable with $j$.} At most $3(\Delta-1)$.
+\item \emph{Not sharing a variable with $j$.} Some $\kappa\notin\{j,\ell\}$
+  meets $j$, and $\ell$ contains a variable $x\in\vars(\kappa)$; then
+  $x\notin\vars(j)$. There are at most $3(\Delta-1)$ choices of $\kappa$,
+  at most two of $x\in\vars(\kappa)\setminus\vars(j)$, and at most
+  $\Delta-1$ of $\ell\ni x$ with $\ell\neq\kappa$.
+\end{itemize}
+In total, $3(\Delta-1)+6(\Delta-1)^2=3(\Delta-1)(2\Delta-1)$.
+\end{proof}
+
+\begin{definition}[Spread rank]\label{def:spread}
+Let $Q\colon G^m\to\F_p$ have degree at most two, with block matrix $M$.
+\begin{itemize}[leftmargin=*]
+\item A pair $(A,B)$ of subsets of $[m]$ is \emph{admissible} if $A\cap
+  B=\emptyset$ and $A\cup B$ is independent in $\Gamma$.
+\item The \emph{spread rank} of $Q$ is
+  $\rho^*(Q):=\max\{\rank M[A,B]:(A,B)\text{ admissible}\}$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Berge cycles and $\Bs$]
+\begin{itemize}[leftmargin=*]
+\item For $L\ge2$, a \emph{Berge cycle of length $L$} is a sequence
+  $(j_1,x_1,\dots,j_L,x_L)$ of distinct constraints $j_i$ and distinct
+  variables $x_i$, with $x_i\in\vars(j_i)\cap\vars(j_{i+1})$ (indices mod
+  $L$).
+\item $B^{(L)}_H$ is the set of constraints that lie on a Berge cycle of
+  length in $[2,L]$.
+\item $V_2$ is the set of variables $x$ for which there are distinct
+  constraints $\kappa,\kappa'$ with $x\in\vars(\kappa)\cap\vars(\kappa')$ and
+  $|\vars(\kappa)\cap\vars(\kappa')|\ge2$.
+\item The \emph{exceptional set} is
+  $\Bs:=B^{(3)}_H\cup\{j:\vars(j)\cap V_2\neq\emptyset\}$.
+\end{itemize}
+\end{definition}
+
+\subsection{Characters and the bias bound}
+
+\begin{itemize}[leftmargin=*]
+\item For $q\ge2$ and $t\in\Z/q$, put $e_q(t):=e^{2\pi it/q}$; thus
+  $\omega^{t}=e_p(t)$.
+\item For an integer $M'\ge2$, put
+  \[
+  \beta_q(M'):=\frac{|M'-1+e_q(1)|}{M'}<1.
+  \]
+\item We use
+  \[
+  \zeta_q:=\beta_q(N),\quad \xi_q:=\beta_q(N^2),\quad
+  \rho_q:=\beta_q(N^3),\quad \theta_q:=1-(1-\rho_q)\Bigl(1-\frac{1}{i(G)}\Bigr).
+  \]
+\end{itemize}
+
+Since
+\[
+\beta_q(M')^2=1-2\bigl(1-\cos(2\pi/q)\bigr)(M'-1)/M'^2
+\]
+is increasing in $M'\ge2$, we have $\zeta_q\le\xi_q\le\rho_q\le\theta_q<1$.
+
+\begin{lemma}[Bias bound]\label{lem:bias}
+Let $Z\colon\Omega\to\Z/q$ be non-constant on a finite set $\Omega$ with
+$|\Omega|=M'$. Then $|\E_{x\in\Omega}e_q(Z(x))|\le\beta_q(M')$.
+\end{lemma}
+
+\begin{proof}
+Let $n_s:=|Z^{-1}(s)|$.
+\begin{itemize}[leftmargin=*]
+\item Since $\cos(2\pi t/q)\le\cos(2\pi/q)$ for $t\not\equiv0$,
+  \[
+  \Bigl|\sum_sn_se_q(s)\Bigr|^2\le\sum_sn_s^2+\cos(2\pi/q)\Bigl(M'^2-\sum_sn_s^2\Bigr).
+  \]
+\item $Z$ is non-constant, so $\sum_sn_s^2\le n_{\max}^2+(M'-n_{\max})^2$
+  with $1\le n_{\max}\le M'-1$. This is at most $(M'-1)^2+1$, by convexity.
+\item Hence $|\sum_sn_se_q(s)|^2\le M'^2-2(1-\cos(2\pi/q))(M'-1)=|M'-1+e_q(1)|^2$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Local algebra}\label{sec:local}
+%======================================================================
+
+In this section $K$ is an abelian group, written additively, with
+$\Hom(G,K)=0$. A function $\Phi\colon G^2\to K$ is:
+\begin{itemize}[leftmargin=*]
+\item \emph{separable} if $\Phi(s,t)=\alpha(s)+\beta(t)$ for some
+  $\alpha,\beta\colon G\to K$;
+\item \emph{anchored} if $\Phi(e,\cdot)=\Phi(\cdot,e)=0$.
+\end{itemize}
+
+For $f\colon G^3\to K$, let
+\[
+(\Pi f)(x_1,x_2,x_3):=\sum_{S\subseteq\{1,2,3\}}(-1)^{3-|S|}f(x^S),
+\]
+where $x^S$ keeps the coordinates in $S$ and sets the others to $e$. If $f$
+does not depend on one of its coordinates, then $\Pi f=0$ (pair $S$ with
+$S\triangle\{i\}$). For $h\colon G\to K$, put $D_3h:=\Pi[(x,y,w)\mapsto
+h(xyw)]$; explicitly,
+\[
+D_3h(x,y,w)=h(xyw)-h(xy)-h(xw)-h(yw)+h(x)+h(y)+h(w)-h(e).
+\]
+
+\begin{lemma}[Pexider]\label{lem:pexider}
+If $D\colon G\to K$ satisfies $D(xy)=A(x)+B(y)$ for some $A,B$, then $D$ is
+constant.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Setting $y=e$, then $x=e$, gives $D(xy)=D(x)+D(y)-D(e)$.
+\item So $D-D(e)\in\Hom(G,K)=0$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Third differences]\label{lem:D3}
+If $D_3h=0$, then $h$ is constant.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Let $\varphi:=h-h(e)$ and $B(x,y):=\varphi(xy)-\varphi(x)-\varphi(y)$.
+\item A direct expansion gives $B(x,yw)-B(x,y)-B(x,w)=D_3h(x,y,w)=0$.
+\item So $B(x,\cdot)\in\Hom(G,K)=0$ for every $x$.
+\item Hence $\varphi\in\Hom(G,K)=0$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[(L): single constraints]\label{lem:L}
+Let $h\colon G\to K$ be non-constant and $a,b,c\colon G^2\to K$ arbitrary.
+Then the function
+\[
+Z(x,y,w):=h(xyw)+a(x,y)+b(x,w)+c(y,w)
+\]
+is not constant on $G^3$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item $\Pi$ kills $a$, $b$, $c$ and constants.
+\item So if $Z$ were constant, then $D_3h=\Pi Z=0$, and Lemma~\ref{lem:D3}
+  would make $h$ constant.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[(P): pair units]\label{lem:P}
+Let $\Phi\colon G^2\to K$ and $\lambda,\mu,\nu\in G$. If
+\[
+\Phi(\lambda b\mu c\nu,d)+U(b,c)+V(b,d)+W(c,d)
+\]
+is constant in $(b,c,d)\in G^3$ for some $U,V,W\colon G^2\to K$, then $\Phi$
+is separable.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Fix $d$ and put $D(s):=\Phi(s,d)-\Phi(s,e)$.
+\item Subtracting the identity at $(b,c,e)$ from the one at $(b,c,d)$:
+  \[
+  D(\lambda b\mu c\nu)=-[V(b,d)-V(b,e)]-[W(c,d)-W(c,e)].
+  \]
+\item Substituting $x=\lambda b\mu$ and $y=c\nu$ gives $D(xy)=A(x)+B(y)$.
+\item So $D$ is constant by Lemma~\ref{lem:pexider}: $D(s)=D(e)$.
+\item That is, $\Phi(s,d)=\Phi(s,e)+\Phi(e,d)-\Phi(e,e)$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:anchsep}
+An anchored separable function is zero.
+\end{lemma}
+
+\begin{proof}
+If $h(s,t)=\alpha(s)+\beta(t)$ is anchored, then
+\[
+h(s,t)=h(s,t)-h(s,e)-h(e,t)+h(e,e)=0.
+\]
+\end{proof}
+
+\paragraph{The action.}
+\begin{itemize}[leftmargin=*]
+\item The group $G^{\op}\times G$ acts on functions $G^2\to K$ by
+  \[
+  (T_{(\alpha,\beta)}h)(s,t):=h(s,\alpha t\beta).
+  \]
+  Indeed, $T_{(\alpha,\beta)}T_{(\alpha',\beta')}=T_{(\alpha'\alpha,\beta\beta')}$,
+  which is the product of $(\alpha,\beta)$ and $(\alpha',\beta')$ in
+  $G^{\op}\times G$.
+\item The action preserves the subgroup of separable functions.
+\item Let $S_h\le G^{\op}\times G$ be the stabiliser of the class of $h$
+  modulo separable functions, i.e. the set of $x$ with $T_xh-h$ separable.
+\item We use the subgroups
+  \[
+  G\times1:=\{(\alpha,e)\},\qquad 1\times G:=\{(e,\beta)\},\qquad
+  G^{\op}\times G.
+  \]
+\end{itemize}
+
+\begin{lemma}[(K): the class lemma]\label{lem:K}
+Let $h\colon G^2\to K$ be anchored and non-zero, $X_0\colon G^2\to K$
+arbitrary, and $\Lambda\in\{G\times1,\ 1\times G,\ G^{\op}\times G\}$. Put
+\[
+\Sep_\Lambda(X_0,h):=\{x\in\Lambda: X_0+T_xh\text{ is separable}\}.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Sep_\Lambda(X_0,h)$ is empty or a left coset of $S_h\cap\Lambda$;
+\item $G\times1\not\le S_h$ and $1\times G\not\le S_h$;
+\item $|\Sep_\Lambda(X_0,h)|\le|\Lambda|/i(G)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} If $x_0,x\in\Sep_\Lambda$, then $T_xh-T_{x_0}h$ is separable.
+Applying $T_{x_0}^{-1}$, which preserves separability, $T_{x_0^{-1}x}h-h$ is
+separable, so $x\in x_0(S_h\cap\Lambda)$. Conversely, if $s\in S_h\cap\Lambda$,
+then $T_{x_0s}h-T_{x_0}h=T_{x_0}(T_sh-h)$ is separable.
+
+\emph{(b)} Suppose $G\times1\le S_h$, and fix $\alpha$. Write
+$h(s,\alpha t)-h(s,t)=a(s)+b(t)$.
+\begin{itemize}[leftmargin=*]
+\item $s=e$ gives $b\equiv-a(e)$.
+\item $t=e$ gives $h(s,\alpha)=a(s)-a(e)$.
+\item Hence $h(s,\alpha t)=h(s,\alpha)+h(s,t)$ for all $\alpha,s,t$.
+\item So $h(s,\cdot)\in\Hom(G,K)=0$ for every $s$, and $h=0$, a
+  contradiction.
+\end{itemize}
+The case $1\times G$ is symmetric, with $h(s,t\beta)=h(s,t)+h(s,\beta)$.
+
+\emph{(c)} We need an index bound.
+\begin{itemize}[leftmargin=*]
+\item If $A\le\Lambda$, then $a(S_h\cap A)\mapsto a(S_h\cap\Lambda)$ is a
+  well-defined injection $A/(S_h\cap A)\to\Lambda/(S_h\cap\Lambda)$. Hence
+  $[\Lambda:S_h\cap\Lambda]\ge[A:S_h\cap A]$.
+\item Take $A=G\times1$ if $\Lambda\in\{G\times1,G^{\op}\times G\}$, and
+  $A=1\times G$ if $\Lambda=1\times G$.
+\item By (b), $S_h\cap A$ is a proper subgroup of $A$.
+\item $A$ is isomorphic to $G^{\op}$ or to $G$, and the proper subgroups of
+  $G^{\op}$ are those of $G$, with the same indices. So
+  $[A:S_h\cap A]\ge i(G)$.
+\item By (a), $|\Sep_\Lambda|\le|S_h\cap\Lambda|=|\Lambda|/[\Lambda:S_h\cap\Lambda]\le|\Lambda|/i(G)$.
+\end{itemize}
+\end{proof}
+
+The last lemma of this section is purely combinatorial.
+
+\begin{lemma}[(G): a clean triple]\label{lem:G}
+Let $H$ have three distinct variables per constraint, and let $j\notin
+B^{(3)}_H$. Let $\ell\neq j$ be a constraint and $d\in\vars(\ell)\setminus\vars(j)$.
+Then there is $w\in\vars(j)$ such that $F:=(\vars(j)\setminus\{w\})\cup\{d\}$
+satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item $|F|=3$ and $\vars(\ell)\cap F=\{d\}$;
+\item every constraint $\kappa\neq j$ meets $F$ in at most one variable;
+\item in particular, $\vars(\kappa)\cap F=\{d\}$ for every $\kappa\ni d$
+  with $\kappa\neq j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Since $j\notin B^{(2)}_H$, every $\kappa\neq j$ meets $\vars(j)$ in at
+  most one variable.
+\item Let $\kappa,\kappa'\neq j$ contain $d$ and meet $j$, at $x$ and $x'$
+  respectively. If $\kappa=\kappa'$, then $x=x'$ by the first bullet. If
+  $\kappa\neq\kappa'$ and $x\neq x'$, then $(j,x,\kappa,d,\kappa',x')$ is a
+  Berge $3$-cycle through $j$. So all constraints through $d$ that meet $j$ meet
+  it in one variable $w$. If there is none, take $w\in\vars(j)$ arbitrary.
+\item \emph{(i)} $|F|=3$ because $d\notin\vars(j)$. If $\ell$ meets $j$, it
+  does so at $w$, so $\vars(\ell)\cap F=\{d\}$.
+\item \emph{(ii)} Let $\kappa\neq j$. It meets $\vars(j)\setminus\{w\}$ in at
+  most one variable. If it also contains $d$, it does not meet
+  $\vars(j)\setminus\{w\}$, by the choice of $w$.
+\item \emph{(iii)} follows from (ii).
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Tests of bounded interaction degree}\label{sec:bounded}
+%======================================================================
+
+\begin{proposition}\label{prop:Cq}
+Assume the following.
+\begin{itemize}[leftmargin=*]
+\item $q\ge2$ and $\Hom(G,\Z/q)=0$.
+\item $H$ is simple, with maximum degree $\le\Delta$, and $k\le k_H$.
+\item $\psi\colon G^m\to\Z/q$ has degree at most two, and its interaction
+  graph $E:=I(\psi)$ has maximum degree at most $D'$, with $D'\ge1$.
+\item $r:=r(\psi)$ and $\mathsf K:=20\Delta^2(D'+1)^2$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item if $r\le k$, then $\E_ze_q(\psi(F_H(z)))=\E_ye_q(\psi(y))$;
+\item the two expectations satisfy
+  \[
+  \bigl|\E_ze_q(\psi(F_H(z)))\bigr|\le\theta_q^{\lceil\pos{r-(D'+1)|\Bs|}/\mathsf K\rceil},
+  \qquad
+  \bigl|\E_ye_q(\psi(y))\bigr|\le\xi_q^{\lceil r/(2(D'+1)^2)\rceil};
+  \]
+\item hence, for every such $\psi$,
+  \[
+  \bigl|\E_ze_q(\psi(F_H(z)))-\E_ye_q(\psi(y))\bigr|\le\eps_q(k),
+  \]
+  where
+  \[
+  \eps_q(k):=\theta_q^{\lceil\pos{k+1-(D'+1)|\Bs|}/\mathsf K\rceil}
+  +\xi_q^{\lceil(k+1)/(2(D'+1)^2)\rceil}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Write $\psi$ in anchored form~\eqref{eq:anchored}, with unary terms $u_j$ and
+pair terms $h_{j\ell}$, $\{j,\ell\}\in E$. We prove the proposition in
+several steps.
+
+\subsection{Part (a)}
+$\psi$ depends only on $y_A$, where $A$ is the set of active outputs, and
+$|A|=r\le k\le k_H$. By Lemma~\ref{lem:peel}, $F_A(z)$ is uniform on $G^A$.
+
+\subsection{Pivots}
+
+\begin{definition}[Pivots]
+An active output $j$ is a \emph{pivot} if it is of one of two types.
+\begin{itemize}[leftmargin=*]
+\item \emph{Type 1.} $j\notin B^{(3)}_H$, and $j$ has a partner $\ell$ and a
+  variable $d\in\vars(\ell)\setminus\vars(j)$ with $d\notin V_2$.
+\item \emph{Type 2.} $j$ has no partner, and $j\notin B^{(2)}_H$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:pivots}
+At most $(D'+1)|\Bs|$ active outputs are not pivots.
+\end{lemma}
+
+\begin{proof}
+Let $j$ be active and not a pivot.
+\begin{itemize}[leftmargin=*]
+\item If $j\in\Bs$: there are at most $|\Bs|$ such outputs.
+\item Otherwise $j\notin B^{(3)}_H\supseteq B^{(2)}_H$.
+  \begin{itemize}
+  \item If $j$ had no partner, it would be a pivot of type 2. So it has a
+    partner $\ell$.
+  \item As $j$ is not of type 1, every $d\in\vars(\ell)\setminus\vars(j)$
+    lies in $V_2$.
+  \item This set is non-empty by simplicity, so $\ell\in\Bs$.
+  \item Thus $j$ is an $E$-neighbour of $\Bs$: at most $D'|\Bs|$ such $j$.
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\subsection{Units}
+
+\paragraph{Type 1.} To each pivot $j$ of type 1 we attach, once and for all:
+\begin{itemize}[leftmargin=*]
+\item a partner $\ell_j$ and a variable $d_j$ as in the definition;
+\item the variable $w_j$ given by Lemma~\ref{lem:G};
+\item the sets
+  \[
+  F_j:=(\vars(j)\setminus\{w_j\})\cup\{d_j\},\qquad R_j:=\vars(\ell_j)\setminus\{d_j\},
+  \]
+  \[
+  V_j:=\bigcup\{\vars(\kappa)\setminus\{d_j\}:\ \kappa\in\NEd(j),\ \kappa\ni d_j,\ \kappa\neq\ell_j\}.
+  \]
+\end{itemize}
+
+\paragraph{Type 2.} To each pivot $j$ of type 2 we attach $F_j:=\vars(j)$ and
+$R_j=V_j=\emptyset$.
+
+\begin{lemma}\label{lem:unitfacts}
+For a pivot $j$ of type 1:
+\begin{enumerate}[label=(\roman*)]
+\item $R_j\cap F_j=\emptyset$;
+\item $V_j\cap F_j=\emptyset$;
+\item $R_j\cap V_j=\emptyset$;
+\item $|R_j|=2$, $|V_j|\le2(\Delta-1)$ and $w_j\notin F_j$.
+\end{enumerate}
+For a pivot of type 2, every constraint other than $j$ meets $F_j$ in at most
+one variable.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(i)} follows from $\vars(\ell_j)\cap F_j=\{d_j\}$
+  (Lemma~\ref{lem:G}(i)).
+\item \emph{(ii)} follows from Lemma~\ref{lem:G}(iii).
+\item \emph{(iii)} Suppose $x\in R_j\cap V_j$. Then $\ell_j$ and some
+  $\kappa\neq\ell_j$ both contain $d_j$ and $x$, so $d_j\in V_2$, a
+  contradiction.
+\item \emph{(iv)} At most $\Delta-1$ constraints other than $\ell_j$ contain
+  $d_j$, and each contributes two variables. Also $w_j\notin F_j$ by
+  construction.
+\item \emph{Type 2.} This is the hypothesis $j\notin B^{(2)}_H$.
+\end{itemize}
+\end{proof}
+
+\subsection{The local form}\label{subsec:localform}
+
+Let $j$ be a pivot of type 1, with $F_j=\{b,c,d\}$.
+\begin{itemize}[leftmargin=*]
+\item Here $b,c$ are the two variables of $\vars(j)\setminus\{w_j\}$, in
+  their order in $j$, and $d=d_j$.
+\item With $z_{w_j}$ fixed, $F_H(z)_j=\lambda b\mu c\nu$, where
+  $(\lambda,\mu,\nu)$ is $(z_{w_j},e,e)$, $(e,z_{w_j},e)$ or $(e,e,z_{w_j})$
+  according to the position of $w_j$ in $j$.
+\item For a constraint $\kappa\ni d$ with $\kappa\neq j$, we have
+  $\vars(\kappa)\cap F_j=\{d\}$. Hence $F_H(z)_\kappa=\alpha_\kappa d\beta_\kappa$,
+  where $\alpha_\kappa$ and $\beta_\kappa$ are the products of the entries of
+  $\kappa$ before and after $d$; they depend only on
+  $z_{\vars(\kappa)\setminus\{d\}}$.
+\end{itemize}
+
+\begin{lemma}\label{lem:localform}
+Fix all variables outside $F_j$. Then every term of $\psi\circ F_H$ depends
+on at most two of the three variables of $F_j$, except possibly the terms
+$h_{j\kappa}(F_H(z)_j,F_H(z)_\kappa)$ with $\kappa\in\NEd(j)$ and $\kappa\ni d$.
+Consequently, as a function of $(b,c,d)$,
+\begin{equation}\label{eq:localform}
+\psi(F_H(z))=\Phi_j(\lambda b\mu c\nu,d)+U(b,c)+V(b,d)+W(c,d)+\mathrm{const},
+\end{equation}
+with
+\[
+\Phi_j(s,t):=u_j(s)+\sum_{\kappa\in\NEd(j),\,\kappa\ni d}h_{j\kappa}(s,\alpha_\kappa t\beta_\kappa)
+=X_0+T_{(\alpha_{\ell},\beta_{\ell})}h_{j\ell},\qquad \ell=\ell_j,
+\]
+where $X_0(s,t):=u_j(s)+\sum_{\kappa\neq\ell}h_{j\kappa}(s,\alpha_\kappa t\beta_\kappa)$.
+The term $u_j(F_H(z)_j)$ depends only on $(b,c)$; we keep it in $\Phi_j$,
+where it is separable in $(s,t)$ and is absorbed by $X_0$, which is arbitrary
+in Lemma~\ref{lem:K}.
+Moreover:
+\begin{itemize}[leftmargin=*]
+\item $X_0$ depends only on $z_{V_j}$;
+\item $(\alpha_\ell,\beta_\ell)$ depends only on $z_{R_j}$;
+\item if $z_{R_j}$ is uniform, then $(\alpha_\ell,\beta_\ell)$ is uniform on
+  one of the subgroups $1\times G$, $G^{\op}\times G$, $G\times1$, according
+  as $d$ is at position $1$, $2$ or $3$ of $\ell$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Unary terms.} A unary term $u_\kappa$ depends on
+$\vars(\kappa)\cap F_j$. For $\kappa\neq j$, this has at most one element.
+For $\kappa=j$, it is $\{b,c\}$, because $d\notin\vars(j)$.
+
+\emph{Pair terms.} A pair term $h_{\kappa\kappa'}$ with
+$\kappa,\kappa'\neq j$ depends on at most two variables of $F_j$. A pair term
+$h_{j\kappa}$ depends on $\{b,c\}\cup(\vars(\kappa)\cap F_j)$. This is all of
+$F_j$ if and only if $d\in\vars(\kappa)$, because $\vars(\kappa)\cap F_j$ has
+at most one element.
+
+\emph{Grouping.} Each term involving at most two of $b,c,d$ is placed in $U$,
+$V$ or $W$.
+
+\emph{Dependence.} The variables $\vars(\kappa)\setminus\{d\}$ lie in $V_j$
+for $\kappa\neq\ell$, and in $R_j$ for $\kappa=\ell$.
+
+\emph{Distribution.} Let $R_j=\{r_1,r_2\}$, in their order in $\ell$.
+\begin{itemize}[leftmargin=*]
+\item $d$ at position $1$: $(\alpha_\ell,\beta_\ell)=(e,z_{r_1}z_{r_2})$.
+\item $d$ at position $2$: $(\alpha_\ell,\beta_\ell)=(z_{r_1},z_{r_2})$.
+\item $d$ at position $3$: $(\alpha_\ell,\beta_\ell)=(z_{r_1}z_{r_2},e)$.
+\end{itemize}
+These are uniform on the stated subgroups.
+\end{proof}
+
+For a pivot of type 2, the same argument gives
+\[
+\psi(F_H(z))=u_j(xyw)+U+V+W+\mathrm{const}
+\]
+on $F_j=\vars(j)$, listed in the order of $j$. There is no term $h_{j\kappa}$,
+because $j$ has no partner, and $u_j\neq0$ is non-constant since $u_j(e)=0$.
+
+\subsection{Conflicts and selection}
+
+\begin{definition}[Conflicts]
+Two distinct pivots $\sigma,\tau$ are in \emph{conflict} if one of the
+following holds:
+\begin{itemize}[leftmargin=*]
+\item[(C1)] some constraint meets both $F_\sigma$ and $F_\tau$;
+\item[(C2)] some edge $\{\kappa,\kappa'\}\in E$ has $\kappa$ meeting
+  $F_\sigma$ and $\kappa'$ meeting $F_\tau$;
+\item[(C3)] $R_\sigma\cap(F_\tau\cup R_\tau\cup V_\tau)\neq\emptyset$ or
+  $R_\tau\cap(F_\sigma\cup R_\sigma\cup V_\sigma)\neq\emptyset$.
+\end{itemize}
+\end{definition}
+
+The relation is symmetric.
+
+\begin{lemma}\label{lem:conflicts}
+Every pivot is in conflict with at most $\mathsf K-1$ others.
+\end{lemma}
+
+\begin{proof}
+\emph{Multiplicities.} A pivot $\tau$ is determined by $j_\tau=\tau$. For a
+variable $x$:
+\begin{itemize}[leftmargin=*]
+\item $x\in F_\tau$ means $x\in\vars(\tau)$ (at most $\Delta$ choices of
+  $\tau$), or $x=d_\tau\in\vars(\ell_\tau)$ with $\tau\in\NEd(\ell_\tau)$ (at
+  most $\Delta D'$). So $x$ lies in $F_\tau$ for at most $\Delta(D'+1)$
+  pivots $\tau$.
+\item $x\in R_\tau$ forces $x\in\vars(\ell_\tau)$ and $\tau\in\NEd(\ell_\tau)$:
+  at most $\Delta D'$ pivots.
+\item $x\in V_\tau$ forces $x\in\vars(\kappa)$ for some
+  $\kappa\in\NEd(\tau)$: at most $\Delta D'$ pivots.
+\end{itemize}
+
+\emph{Counts.} Fix $\sigma$.
+\begin{itemize}[leftmargin=*]
+\item \emph{(C1).} At most $3\Delta$ constraints meet $F_\sigma$. Each has
+  three variables, each in some $F_\tau$ for at most $\Delta(D'+1)$ pivots.
+  Total: $9\Delta^2(D'+1)$.
+\item \emph{(C2).} At most $3\Delta\cdot D'$ choices of $(\kappa,\kappa')$,
+  then $3\cdot\Delta(D'+1)$ choices of $\tau$. Total: $9\Delta^2D'(D'+1)$.
+\item \emph{(C3).} The first half gives at most
+  \[
+  2[\Delta(D'+1)+2\Delta D'].
+  \]
+  For the second half, $|F_\sigma\cup R_\sigma\cup V_\sigma|\le3+2+2(\Delta-1)$,
+  and each variable lies in some $R_\tau$ for at most $\Delta D'$ pivots.
+  Altogether
+  \[
+  2\Delta(D'+1)+(2\Delta^2+7\Delta)D'\le(2\Delta^2+9\Delta)(D'+1).
+  \]
+\end{itemize}
+
+\emph{Conclusion.} The total is at most
+$9\Delta^2(D'+1)^2+(2\Delta^2+9\Delta)(D'+1)$, and
+\[
+\mathsf K-1-9\Delta^2(D'+1)^2-(2\Delta^2+9\Delta)(D'+1)\ge
+(D'+1)\bigl(22\Delta^2-2\Delta^2-9\Delta\bigr)-1\ge 21,
+\]
+since $D'\ge1$ and $\Delta\ge1$.
+\end{proof}
+
+A greedy choice selects a set $\cS$ of pairwise non-conflicting pivots with
+$|\cS|\ge\lceil\#\text{pivots}/\mathsf K\rceil$. By
+Lemma~\ref{lem:pivots}, this is at least
+$\lceil\pos{r-(D'+1)|\Bs|}/\mathsf K\rceil$.
+
+\begin{lemma}[Disjointness]\label{lem:disjoint}
+For $\sigma\neq\tau$ in $\cS$:
+\begin{enumerate}[label=(\roman*)]
+\item $F_\sigma\cap F_\tau=\emptyset$;
+\item $V_\sigma\cap F_\tau=\emptyset$;
+\item $w_\sigma\notin F_\tau$;
+\item $R_\sigma\cap(F_\tau\cup R_\tau\cup V_\tau)=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item \emph{(i)} A variable $x\in F_\sigma$ lies in $\sigma$ or in
+  $\ell_\sigma$. That constraint meets $F_\sigma$, and also $F_\tau$ if
+  $x\in F_\tau$: (C1).
+\item \emph{(ii)} A variable $x\in V_\sigma$ lies in some $\kappa\ni
+  d_\sigma$, which meets $F_\sigma$ at $d_\sigma$: (C1).
+\item \emph{(iii)} The constraint $\sigma$ contains $w_\sigma$ and meets
+  $F_\sigma$: (C1).
+\item \emph{(iv)} This is (C3).
+\end{itemize}
+\end{proof}
+
+\subsection{Factorisation and averaging}
+
+Let $\mathcal F:=\bigcup_{\sigma\in\cS}F_\sigma$, and let $o$ be the set of the
+other variables.
+
+\paragraph{No term reads two units.}
+\begin{itemize}[leftmargin=*]
+\item A unary term meeting $F_\sigma$ and $F_\tau$ would give (C1).
+\item A pair term $h_{\kappa\kappa'}$ meeting $F_\sigma$ through $\kappa$
+  and $F_\tau$ through $\kappa'$ would give (C2), or (C1) if a single
+  constraint met both.
+\end{itemize}
+So $\psi(F_H(z))=c(z_o)+\sum_{\sigma\in\cS}Z_\sigma(z_{F_\sigma};z_o)$, where
+$Z_\sigma$ collects the terms meeting $F_\sigma$. The sets $F_\sigma$ are
+disjoint (Lemma~\ref{lem:disjoint}(i)). Hence
+\[
+\E\bigl[e_q(\psi(F_H(z)))\bigm| z_o\bigr]=e_q(c(z_o))\prod_{\sigma\in\cS}\E_{z_{F_\sigma}}e_q(Z_\sigma).
+\]
+
+\paragraph{One unit.}
+\begin{itemize}[leftmargin=*]
+\item Let $\sigma$ be of type 1.
+  \begin{itemize}
+  \item The variables of $R_\sigma\cup V_\sigma\cup\{w_\sigma\}$ lie in $o$,
+    by Lemmas~\ref{lem:unitfacts} and~\ref{lem:disjoint}.
+  \item So $Z_\sigma$ has the form~\eqref{eq:localform}, with $\Phi_\sigma$
+    determined by $z_{R_\sigma\cup V_\sigma}$.
+  \item If $\Phi_\sigma$ is not separable, then $Z_\sigma$ is non-constant
+    on $G^3$ (Lemma~\ref{lem:P}), and $|\E e_q(Z_\sigma)|\le\rho_q$ by
+    Lemma~\ref{lem:bias}.
+  \item Hence $|\E_{z_{F_\sigma}}e_q(Z_\sigma)|\le
+    g_\sigma:=1-(1-\rho_q)[\Phi_\sigma\text{ not separable}]$, a function of
+    $z_{R_\sigma\cup V_\sigma}$ only.
+  \end{itemize}
+\item For $\sigma$ of type 2, Lemma~\ref{lem:L} gives the bound
+  $g_\sigma:=\rho_q$.
+\end{itemize}
+
+\paragraph{Averaging over the sources.}
+\begin{itemize}[leftmargin=*]
+\item Let $\cW:=o\setminus\bigcup_\sigma R_\sigma$.
+\item By Lemma~\ref{lem:disjoint}(iv) and Lemma~\ref{lem:unitfacts}(iii), the
+  $R_\sigma$ are pairwise disjoint and every $V_\tau$ is contained in
+  $\cW$.
+\item Therefore
+  \[
+  \bigl|\E_ze_q(\psi(F_H(z)))\bigr|\le\E_{z_o}\prod_\sigma g_\sigma
+  =\E_{z_\cW}\prod_{\sigma}\E_{z_{R_\sigma}}g_\sigma .
+  \]
+\item Given $z_\cW$, Lemma~\ref{lem:localform} gives
+  $\Phi_\sigma=X_0+T_xh_{\sigma\ell_\sigma}$, with $X_0$ fixed and $x$
+  uniform on $\Lambda$.
+\item The variable $w_\sigma$ may lie in $R_\sigma$, or in some $R_\tau$ or
+  $V_\tau$. This is harmless. The bound by $g_\sigma$ holds for every value
+  of $z_o$, because Lemma~\ref{lem:P} is uniform in $\lambda,\mu,\nu$;
+  $g_\sigma$ depends only on $z_{R_\sigma\cup V_\sigma}$; and, given $z_\cW$,
+  $x$ is still uniform on $\Lambda$.
+\item By Lemma~\ref{lem:K}(c), $\Pr_{z_{R_\sigma}}[\Phi_\sigma\text{
+  separable}]\le1/i(G)$. Hence $\E_{z_{R_\sigma}}g_\sigma\le\theta_q$.
+\item The same bound holds for type 2, since $\rho_q\le\theta_q$.
+\end{itemize}
+This proves the first bound in~(b).
+
+\subsection{The uniform side}
+\begin{itemize}[leftmargin=*]
+\item \emph{Units.} For each active $j$, take the unit $\{j,\ell_j\}$ for
+  some partner $\ell_j$, or $\{j\}$ if $j$ has none.
+\item \emph{Conflicts.} Two units conflict if one meets the closed
+  $E$-neighbourhood of the other. That neighbourhood has at most
+  $2(D'+1)$ outputs, and each output lies in at most $D'+1$ units. So each
+  unit conflicts with at most $2(D'+1)^2$ units, itself included.
+\item \emph{Selection.} A greedy choice gives
+  $\lceil r/(2(D'+1)^2)\rceil$ pairwise non-conflicting units.
+\item \emph{Conditioning.} Fix the outputs outside them. Then $\psi$ splits
+  as a sum over the units.
+\item \emph{Pair units.} A pair unit contributes
+  $h_{j\ell}(y_j,y_\ell)+a(y_j)+b(y_\ell)$. This is non-constant by
+  Lemma~\ref{lem:anchsep}, so its bias is at most $\xi_q$.
+\item \emph{Singleton units.} A singleton contributes $u_j(y_j)$, with bias
+  at most $\zeta_q\le\xi_q$.
+\end{itemize}
+
+\subsection{Part (c)}
+\begin{itemize}[leftmargin=*]
+\item If $r\le k$, the difference is $0$ by (a).
+\item Otherwise $r\ge k+1$. Both bounds in (b) are non-increasing in $r$, so
+  the triangle inequality gives (c).
+\end{itemize}
+This completes the proof of Proposition~\ref{prop:Cq}.\qed
+
+\begin{remark}\label{rem:Cq}
+\begin{itemize}[leftmargin=*]
+\item The averaging over the sources $R_\sigma$ is necessary.
+  \begin{itemize}
+  \item With competitors built to cancel ($h_{j\kappa}=-h_{j\ell}$ for some
+    $\kappa\ni d$), $\Phi_\sigma$ is separable with probability exactly
+    $1/i(G)$ for $G=\Z_3$ (checked by enumeration).
+  \item So the bound $\theta_q$ is attained.
+  \end{itemize}
+\item Only five local facts about the values are used: Lemmas~\ref{lem:L},
+  \ref{lem:P}, \ref{lem:anchsep}, \ref{lem:K} and~\ref{lem:bias}. They hold
+  for $K=\Z/q$ whenever $\Hom(G,\Z/q)=0$.
+\item $\Hom(G,\Z/4)=0$ if and only if $\Hom(G,\Z/2)=0$.
+  \begin{itemize}
+  \item A non-zero image in $\Z/4$ is either $\{0,2\}\cong\Z/2$, or all of
+    $\Z/4$, which maps onto $\Z/2$.
+  \item Conversely, $x\mapsto2x$ embeds $\Z/2$ in $\Z/4$.
+  \end{itemize}
+\end{itemize}
+\end{remark}
+
+%======================================================================
+\section{Cut decoupling over a product alphabet (Lemma R)}\label{sec:R}
+%======================================================================
+
+Let $H_2(\eps):=-\eps\log_2\eps-(1-\eps)\log_2(1-\eps)$, and for $N'\ge2$
+put $\zeta_{N',p}:=\beta_p(N')$. Define
+\[
+c(N',p):=\sup_{0<\eps\le\frac{1}{2(N'-1)}}\min\Bigl\{\frac{1-(N'-1)\eps}{N'(N'-1)}-H_2(\eps)\ln2,\ -\eps\ln\zeta_{N',p}\Bigr\}>0.
+\]
+
+\begin{lemma}[Lemma R]\label{lem:R}
+Assume the following.
+\begin{itemize}[leftmargin=*]
+\item $S,T$ are disjoint finite index sets.
+\item For each $\sigma\in S\cup T$, $\mathcal A_\sigma$ is a set of size
+  $N'\ge2$ with a base point $e_\sigma$. For $a\in\mathcal A_\sigma$,
+  $x_a\in\F_p^{\mathcal A_\sigma\setminus\{e_\sigma\}}$ is the anchored
+  one-hot vector.
+\item $u=(u_\sigma)_{\sigma\in S}$ and $v=(v_\tau)_{\tau\in T}$ are
+  independent and uniform, and $x_u,x_v$ are the concatenated one-hot
+  vectors.
+\item $M$ is a matrix over $\F_p$ with rows indexed by $x_u$ and columns
+  indexed by $x_v$, and $R:=\rank M$.
+\item $\alpha,\beta$ are complex functions with $|\alpha|,|\beta|\le1$.
+\end{itemize}
+Then, for every $0<\eps\le1/(2(N'-1))$,
+\[
+\Bigl|\E\,\alpha(u)\beta(v)\,\omega^{x_u^{\top}Mx_v}\Bigr|^2\le
+2^{H_2(\eps)R}\Bigl(1-\frac1{N'}\Bigr)^{(1-(N'-1)\eps)R/(N'-1)}+\zeta_{N',p}^{\eps R}.
+\]
+Consequently the left-hand side is at most $2e^{-c(N',p)R}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Cauchy--Schwarz.} Apply Cauchy--Schwarz in $v$:
+\[
+\bigl|\E\bigr|^2\le\E_v\bigl|\E_u\alpha(u)\omega^{x_u^{\top}Mx_v}\bigr|^2
+\le\E_{u,u'}\Bigl|\E_v\omega^{(x_u-x_{u'})^{\top}Mx_v}\Bigr|
+=\E_{u,u'}\prod_{\tau\in T}\Bigl|\E_{v_\tau}\omega^{\varphi_\tau(v_\tau)}\Bigr|,
+\]
+with $\varphi_\tau(b):=y_\tau\cdot x_b$ and $y:=M^{\top}(x_u-x_{u'})$.
+\begin{itemize}[leftmargin=*]
+\item If the block $y_\tau$ is non-zero, then $\varphi_\tau$ vanishes at
+  $e_\tau$ but not identically.
+\item So $|\E\omega^{\varphi_\tau}|\le\zeta_{N',p}$ by Lemma~\ref{lem:bias}.
+\end{itemize}
+
+\emph{Blocks carrying the rank.} Choose a set $\cT$ of column blocks such
+that the columns of $M$ in $\cT$ have rank $R$, with $|\cT|\le R$. Then
+$|\cT|\ge R/(N'-1)$. Split according to the number of non-zero blocks
+$y_\tau$, $\tau\in\cT$.
+\begin{itemize}[leftmargin=*]
+\item If at least $\eps R$ of them are non-zero, the product is at most
+  $\zeta_{N',p}^{\eps R}$.
+\item Otherwise there is $\cZ\subseteq\cT$ with $|\cT\setminus\cZ|<\eps R$
+  and $(x_u-x_{u'})^{\top}M_\cZ=0$. Here $M_\cZ$ is formed by the columns in
+  the blocks of $\cZ$.
+\end{itemize}
+
+\emph{Number of sets $\cZ$.} It is at most
+$\sum_{i<\eps R}\binom{|\cT|}{i}\le2^{|\cT|H_2(\eps R/|\cT|)}\le2^{RH_2(\eps)}$.
+\begin{itemize}[leftmargin=*]
+\item The first inequality holds because $\eps R/|\cT|\le(N'-1)\eps\le1/2$.
+\item The second holds because $T\mapsto TH_2(a/T)$ is non-decreasing for
+  $T\ge2a$: its derivative is $-\log_2(1-a/T)\ge0$.
+\end{itemize}
+Also $\rank M_\cZ>R-(N'-1)\eps R$.
+
+\emph{Pivot bound.} Fix $u'$ and $\cZ$, and put $M':=M_\cZ$ and
+$R':=\rank M'$.
+\begin{itemize}[leftmargin=*]
+\item Choose row blocks $\sigma_1,\dots,\sigma_t$, starting from the end,
+  such that:
+  \begin{itemize}
+  \item the rows of $\sigma_i$ are not all in the span $L_i$ of the rows of
+    $\sigma_{i+1},\dots,\sigma_t$;
+  \item the rows of $\sigma_1,\dots,\sigma_t$ together span the row space.
+  \end{itemize}
+  Each block adds at most $N'-1$ to the rank, so $t\ge R'/(N'-1)$.
+\item Condition on the coordinates $u_\sigma$ outside
+  $\{\sigma_1,\dots,\sigma_t\}$, and reveal $u_{\sigma_1},u_{\sigma_2},\dots$
+  in this order.
+\item The equation $x_u^{\top}M'=x_{u'}^{\top}M'$, read modulo $L_1$,
+  requires $x_{u_{\sigma_1}}^{\top}M'[\sigma_1]\equiv$ a fixed vector.
+\item The map $a\mapsto x_a^{\top}M'[\sigma_1]\bmod L_1$ vanishes at
+  $e_{\sigma_1}$ and is not identically zero. So each of its fibres has at
+  most $N'-1$ elements, and the probability is at most $1-1/N'$.
+\item Iterating, $\Pr_u[(x_u-x_{u'})^{\top}M'=0]\le(1-1/N')^{t}$.
+\end{itemize}
+
+\emph{Conclusion.} Summing over $\cZ$ gives the bound. The consequence
+follows from $\ln(1-1/N')\le-1/N'$.
+\end{proof}
+
+\begin{remark}\label{rem:cmono}
+$c(N',p)$ is non-increasing in $N'$. Indeed, both terms of the minimum
+decrease in $N'$ for fixed $\eps$, and the range of $\eps$ shrinks. We have
+\[
+c(60,2)=8.20\cdot10^{-7},\quad c(60^3,2)=6.86\cdot10^{-18},\quad
+c(60^3,3)=5.14\cdot10^{-18},\quad c(60^3,5)=2.37\cdot10^{-18}.
+\]
+\end{remark}
+
+%======================================================================
+\section{Transfer of the spread rank (Lemma D)}\label{sec:D}
+%======================================================================
+
+Let $\hat D\in\F_p^{G^3\times(G\setminus\{e\})}$ have columns
+$\hat D(\cdot,g):=D_3\delta_g$, where $\delta_g\colon G\to\F_p$ is the point
+mass at $g$.
+
+\begin{lemma}\label{lem:Dhat}
+If $\Hom(G,\Z_p)=0$, then $\hat D$ has rank $N-1$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Suppose $\hat Dc=0$, and let $f:=\sum_{g\neq e}c_g\delta_g$.
+\item Then $D_3f=0$, so $f$ is constant by Lemma~\ref{lem:D3}, with
+  $K=\F_p$.
+\item Since $f(e)=0$, we get $f=0$, that is, $c=0$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Lemma D]\label{lem:D}
+Let $\Hom(G,\Z_p)=0$ and let $H$ be simple. Let $Q\colon G^m\to\F_p$ have
+degree at most two, and let $(A,B)$ be admissible. Then
+\[
+\bigl|\E_z\omega^{Q(F_H(z))}\bigr|^2\le2\exp\bigl(-c(N^3,p)\cdot\rank M[A,B]\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Blocks.} Let $C:=A\cup B$.
+\begin{itemize}[leftmargin=*]
+\item Since $C$ is independent in $\Gamma$, the sets $\vars(\sigma)$,
+  $\sigma\in C$, are pairwise disjoint.
+\item Fix all variables outside $\bigcup_{\sigma\in C}\vars(\sigma)$. The
+  \emph{blocks}
+  $a_\sigma:=(z_{W(\sigma,1)},z_{W(\sigma,2)},z_{W(\sigma,3)})\in G^3$ are
+  then independent and uniform.
+\end{itemize}
+
+\emph{Who reads what.} Let $j\notin C$.
+\begin{itemize}[leftmargin=*]
+\item $j$ reads at most one block. Otherwise $j$ would be a third
+  constraint meeting two members of $C$, which would then be adjacent.
+\item $j$ reads at most two coordinates of that block. Otherwise
+  $\vars(j)=\vars(\sigma)$, contradicting simplicity.
+\item Let $O_\sigma$ be the set of outputs reading block $\sigma$. These
+  sets are disjoint, and $\sigma\in O_\sigma$.
+\end{itemize}
+
+\emph{The conditioned test.} With the anchored form of $Q$, the conditioned
+test is
+\[
+Q(F_H(z))=\mathrm{const}+\sum_{\sigma\in C}Z_\sigma(a_\sigma)+\sum_{\{\sigma,\tau\}\subseteq C}W_{\sigma\tau}(a_\sigma,a_\tau),
+\]
+where
+\[
+W_{\sigma\tau}(a,b)=\sum_{j\in O_\sigma,\ \ell\in O_\tau}h_{j\ell}\bigl(y_j(a),y_\ell(b)\bigr),
+\]
+and $y_j(a)$ denotes $F_H(z)_j$ as a function of the block.
+
+\emph{Applying Lemma R.} Take $S=A$, $T=B$, alphabets $G^3$ and base points
+$(e,e,e)$.
+\begin{itemize}[leftmargin=*]
+\item Terms inside $A$, or inside $B$, go into $\alpha$ and $\beta$.
+\item For $\sigma\in A$ and $\tau\in B$, write
+  $W_{\sigma\tau}=\widetilde W_{\sigma\tau}+f(a_\sigma)+g(a_\tau)+\mathrm{const}$
+  with $\widetilde W_{\sigma\tau}$ anchored. The functions $f$, $g$ go into
+  $\alpha$, $\beta$.
+\item Let $\widetilde M$ be the resulting cut matrix and
+  $R':=\rank\widetilde M$.
+\item Lemma~\ref{lem:R} with $N'=N^3$ gives the bound
+  $2e^{-c(N^3,p)R'}$, for every value of the fixed variables.
+\end{itemize}
+It remains to show $R'\ge\rank M[A,B]$.
+
+\emph{The operator $\Pi$.} We also write $\Pi$ for the matrix of $\Pi$ on
+$\F_p^{G^3}$, and view each $\widetilde W_{\sigma\tau}$ as a $G^3\times G^3$
+matrix (zero on the row and column of $(e,e,e)$).
+\begin{itemize}[leftmargin=*]
+\item The block matrix $[\Pi\widetilde W_{\sigma\tau}\Pi^{\top}]_{\sigma\in
+  A,\tau\in B}$ has rank at most $R'$.
+\item $\Pi\otimes\Pi$ kills $f(a)$, $g(b)$ and constants, so
+  $(\Pi\otimes\Pi)\widetilde W_{\sigma\tau}=(\Pi\otimes\Pi)W_{\sigma\tau}$.
+\item For $j\in O_\sigma\setminus\{\sigma\}$, $y_j(a)$ depends on at most two
+  coordinates of $a$, so $\Pi$ in the variable $a$ kills the corresponding
+  terms. The same holds in $b$.
+\item Only the term $h_{\sigma\tau}(a_1a_2a_3,b_1b_2b_3)$ survives. Writing
+  $h_{\sigma\tau}(s,t)=\sum_{g,g'\neq e}h_{\sigma\tau}(g,g')\delta_g(s)\delta_{g'}(t)$,
+  we get
+  \[
+  (\Pi\otimes\Pi)W_{\sigma\tau}=\hat D\,M_{\sigma\tau}\,\hat D^{\top}.
+  \]
+\item So the block matrix equals
+  $\mathrm{diag}(\hat D)\,M[A,B]\,\mathrm{diag}(\hat D)^{\top}$.
+\item By Lemma~\ref{lem:Dhat}, $\mathrm{diag}(\hat D)$ has full column rank,
+  so this matrix has rank $\rank M[A,B]$.
+\end{itemize}
+
+\emph{Conclusion.} The bound $2e^{-c(N^3,p)R'}$ decreases in $R'$, so we may
+replace $R'$ by $\rank M[A,B]$. Average over the fixed variables.
+\end{proof}
+
+\begin{remark}
+The hypothesis $\Hom(G,\Z_p)=0$ is essential here.
+\begin{itemize}[leftmargin=*]
+\item If $\Hom(G,\Z_p)\neq0$ and $m>n$, then degree-one annihilators $L_t$
+  of $\operatorname{Im}F_H$ exist (Proposition~\ref{prop:necessity}).
+\item $Q=\sum_tL_tL'_t$ then satisfies $Q\circ F_H\equiv0$, while its spread
+  rank can be large.
+\item In computations with $\Z_3$ over $\F_3$, the conditioned cut rank was
+  $0$ against $\rank M[A,B]=4$.
+\end{itemize}
+\end{remark}
+
+%======================================================================
+\section{Tests of small spread rank (Lemma S)}\label{sec:S}
+%======================================================================
+
+\begin{lemma}[Schur structure]\label{lem:S}
+Let $Q\colon G^m\to\F_p$ have degree at most two, with block matrix $M$, and
+let $\Gamma$ have maximum degree at most $D$. Then there exist:
+\begin{itemize}[leftmargin=*]
+\item $I,J\subseteq\cX$ with $r_0:=|I|=|J|\le\rho^*(Q)$ and $M[I,J]$
+  invertible;
+\item with $\mathcal B:=\blocks(I)\cup\blocks(J)$, $W:=\NGa[\mathcal B]$ and $Z:=[m]\setminus W$:
+  \[
+  |W|\le2r_0(D+1),
+  \]
+  and $M_{j\ell}=P_{j\ell}$ for all distinct non-adjacent $j,\ell\in Z$, where
+  \[
+  P:=M[\cX,J]\,M[I,J]^{-1}\,M[I,\cX],\qquad \rank P\le r_0.
+  \]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\emph{Invariants.} Start from $I=J=\emptyset$ and maintain:
+\begin{itemize}[leftmargin=*]
+\item $M[I,J]$ is invertible;
+\item $(\blocks(I),\blocks(J))$ is admissible.
+\end{itemize}
+
+\emph{Step.} While there are distinct non-adjacent $x,y\in Z$, a row $\alpha$
+in block $x$ and a column $\beta$ in block $y$ with
+\[
+s:=M_{\alpha\beta}-M[\alpha,J]M[I,J]^{-1}M[I,\beta]\neq0,
+\]
+add $\alpha$ to $I$ and $\beta$ to $J$.
+\begin{itemize}[leftmargin=*]
+\item By the Schur determinant formula,
+  $\det M[I\cup\alpha,J\cup\beta]=\pm\det M[I,J]\cdot s\neq0$.
+\item The new pair $(\blocks(I)\cup\{x\},\blocks(J)\cup\{y\})$ is
+  admissible.
+  \begin{itemize}
+  \item It is disjoint, since $x\neq y$ and $x,y\notin\mathcal B$.
+  \item Its union is independent: $\mathcal B$ is independent, $x,y\notin\NGa[\mathcal B]$, and
+    $x\not\sim y$.
+  \end{itemize}
+\end{itemize}
+
+\emph{Termination.} Since $M[I,J]$ is an invertible $|I|\times|I|$ submatrix
+of $M[\blocks(I),\blocks(J)]$, and the pair is admissible, $|I|\le\rho^*(Q)$.
+So the process stops.
+
+\emph{At the end.} Every far pair in $Z$ has zero Schur complements, that is,
+$M_{j\ell}=P_{j\ell}$. Finally $|\mathcal B|\le2r_0$, so $|W|\le2r_0(D+1)$.
+\end{proof}
+
+\subsection{Odd $p$}
+
+\begin{corollary}\label{cor:Sodd}
+Let $p$ be odd. In the setting of Lemma~\ref{lem:S},
+\[
+Q=\psi+\sum_{a=1}^{R}L_aL'_a,
+\]
+where:
+\begin{itemize}[leftmargin=*]
+\item $\psi$ has degree at most two and $I(\psi)\subseteq\Gamma$;
+\item the $L_a,L'_a$ are linear forms;
+\item $R\le(2(N-1)(D+1)+1)r_0$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Split the pair terms $X_j^{\top}M_{j\ell}X_\ell$ ($j<\ell$) into three kinds.
+\begin{itemize}[leftmargin=*]
+\item \emph{(i) Pairs touching $W$.} They sum to
+  $\sum_{j\in W}\sum_{g}X_{j,g}\Lambda_{j,g}(X)$ for suitable linear forms
+  $\Lambda_{j,g}$: assign each pair to its smallest element in $W$. This
+  gives at most $(N-1)|W|$ products.
+\item \emph{(ii) Adjacent pairs in $Z$.} They go into $\psi$.
+\item \emph{(iii) Non-adjacent pairs in $Z$.} There
+  $P_{j\ell}=M_{j\ell}$ and $P_{\ell j}=M_{\ell j}=M_{j\ell}^{\top}=P_{j\ell}^{\top}$.
+  Hence
+  \[
+  \sum_{\text{(iii)}}X_j^{\top}M_{j\ell}X_\ell=\tfrac12\Bigl[X_Z^{\top}P[Z,Z]X_Z-\sum_{j\in Z}X_j^{\top}P_{jj}X_j-\sum_{j\neq\ell\in Z\text{ adj.}}X_j^{\top}P_{j\ell}X_\ell\Bigr].
+  \]
+  \begin{itemize}
+  \item The diagonal terms are unary, since $X_{j,g}X_{j,g'}=[g=g']X_{j,g}$.
+  \item The adjacent terms go into $\psi$.
+  \item $X_Z^{\top}P[Z,Z]X_Z$ is a sum of $r_0$ products of linear forms,
+    from $P=UV$ with $U=M[\cX,J]M[I,J]^{-1}$ and $V=M[I,\cX]$.
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\subsection{$p=2$}
+
+Over $\F_2$ we cannot divide by $2$.
+\begin{itemize}[leftmargin=*]
+\item First, we discard the outputs where $P$ fails to be symmetric.
+\item Then we lift $2Q$ to $\Z/4$.
+\item For $t\in\Z$, $i^t$ depends only on $t\bmod4$.
+\end{itemize}
+
+\begin{lemma}\label{lem:symdec}
+Every symmetric $S\in\F_2^{n\times n}$ of rank $s$ can be written
+\[
+S=\sum_{i=1}^{t}(a_ib_i^{\top}+b_ia_i^{\top})+\sum_{i=1}^{u}c_ic_i^{\top},
+\qquad 2t+u=s.
+\]
+\end{lemma}
+
+\begin{proof}
+Induction on $s$. For an invertible principal submatrix $S[\pi,\pi]$, the
+Schur complement $S-S[\cdot,\pi]S[\pi,\pi]^{-1}S[\pi,\cdot]$ is symmetric
+and has rank $s-|\pi|$.
+\begin{itemize}[leftmargin=*]
+\item If some $S_{ii}=1$, take $\pi=\{i\}$; the subtracted term is
+  $cc^{\top}$ with $c=Se_i$.
+\item Otherwise take $S_{ij}=1$ with $\pi=\{i,j\}$. Then
+  $S[\pi,\pi]=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ is its own
+  inverse, and the subtracted term is $ab^{\top}+ba^{\top}$ with $a=Se_j$,
+  $b=Se_i$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:S2}
+Let $p=2$. In the setting of Lemma~\ref{lem:S}, for all $y\in G^m$,
+\[
+(-1)^{Q(y)}=e_4(\psi(y))\cdot\Psi\bigl(\ell_1(y),\dots,\ell_{R_2}(y)\bigr),
+\]
+where:
+\begin{itemize}[leftmargin=*]
+\item $\psi\colon G^m\to\Z/4$ has degree at most two and
+  $I(\psi)\subseteq\Gamma$;
+\item the $\ell_i$ are $\F_2$-linear forms;
+\item $\Psi\colon\F_2^{R_2}\to\C$ satisfies $|\Psi|=1$;
+\item $R_2\le\bigl[4(N-1)(D+1)+4(N-1)(D^2+1)+1\bigr]r_0$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+\emph{The symmetric defect.} Let $L:=P[Z,Z]+P[Z,Z]^{\top}$.
+\begin{itemize}[leftmargin=*]
+\item For distinct non-adjacent $j,\ell\in Z$,
+  $L_{j\ell}=M_{j\ell}+M_{\ell j}^{\top}=2M_{j\ell}=0$.
+\item So row $(j,g)$ of $L$ is supported on the blocks of $\NGa[j]$, and
+  $\rank L\le2r_0$.
+\end{itemize}
+
+\emph{Few non-zero rows.} Pick non-zero rows of $L$ greedily.
+\begin{itemize}[leftmargin=*]
+\item After each pick, discard all rows in the blocks at $\Gamma$-distance
+  at most $2$ from the picked block: at most $1+D+D(D-1)=D^2+1$ blocks.
+\item Every non-zero row is picked or discarded, so its block is one of
+  these blocks for some pick.
+\item The picked rows have pairwise disjoint supports, hence are linearly
+  independent, so there are at most $2r_0$ picks.
+\item Hence the non-zero rows of $L$ lie in at most $2r_0(D^2+1)$ blocks.
+\end{itemize}
+
+\emph{Removing them.} Let $Y$ be the set of their blocks, $W':=W\cup Y$ and
+$Z':=Z\setminus Y$. Then $P':=P[Z',Z']$ is symmetric, has rank at most
+$r_0$, and equals $M$ on far pairs in $Z'$.
+
+\emph{Splitting $Q$.} Split $Q$ as in Corollary~\ref{cor:Sodd}, with
+$W',Z'$:
+\[
+Q=c+\sum_ju_j+Q_{W'}+Q_{\mathrm{adj}}+Q_{\mathrm{far}}.
+\]
+\begin{itemize}[leftmargin=*]
+\item $(-1)^{Q_{W'}}=\prod_{j\in W',g}(-1)^{X_{j,g}\Lambda_{j,g}(X)}$. This
+  is a product of $(N-1)|W'|$ factors $(-1)^{st}$ in $2(N-1)|W'|$ linear
+  forms.
+\end{itemize}
+
+\emph{The far part.} Decompose
+$P'=\sum_{i\le t}(a_ib_i^{\top}+b_ia_i^{\top})+\sum_{i\le u}c_ic_i^{\top}$
+(Lemma~\ref{lem:symdec}), with $2t+u\le r_0$.
+\begin{itemize}[leftmargin=*]
+\item Let $\tilde S$ be the same expression with the $0/1$ integer lifts of
+  the vectors. It is a symmetric integer matrix with $\tilde S\equiv P'$
+  $\pmod2$.
+\item For the integer one-hot vector $X$ on $Z'$,
+  \[
+  X^{\top}\tilde SX=\sum_{j}X_j^{\top}\tilde S_{jj}X_j+2\sum_{j<\ell}X_j^{\top}\tilde S_{j\ell}X_\ell .
+  \]
+\item For a far pair, $X_j^{\top}\tilde S_{j\ell}X_\ell\equiv h_{j\ell}(y_j,y_\ell)\pmod2$.
+  So $2X_j^{\top}\tilde S_{j\ell}X_\ell\equiv2\tilde h_{j\ell}\pmod4$, where
+  $\tilde h_{j\ell}\in\{0,1\}$ lifts $h_{j\ell}(y_j,y_\ell)$.
+\item Therefore
+  \[
+  (-1)^{Q_{\mathrm{far}}}=i^{X^{\top}\tilde SX}\cdot i^{-\sum_jX_j^{\top}\tilde S_{jj}X_j}\cdot i^{-2\sum_{j<\ell\text{ adj.}}X_j^{\top}\tilde S_{j\ell}X_\ell}.
+  \]
+\end{itemize}
+
+\emph{The three factors.}
+\begin{itemize}[leftmargin=*]
+\item The second factor is $e_4$ of a unary function.
+\item The third factor is $e_4$ of pair terms on edges of $\Gamma$.
+\item For the first factor, $2xy\bmod 4$ depends only on $x,y\bmod2$, and
+  $x^2\equiv(x\bmod2)\pmod4$. Hence
+  \[
+  i^{X^{\top}\tilde SX}=\prod_{i\le t}(-1)^{(a_i\cdot X)(b_i\cdot X)}\prod_{i\le u}i^{[c_i\cdot X]},
+  \]
+  where $[\cdot]\in\{0,1\}$ lifts the $\F_2$-value. This is a function of
+  modulus one of $2t+u\le r_0$ linear forms.
+\end{itemize}
+
+\emph{Collecting.}
+\begin{itemize}[leftmargin=*]
+\item $\psi$ is $2c+\sum_j2\tilde u_j$, plus the unary and adjacent terms
+  above, plus $2Q_{\mathrm{adj}}$ (lifted).
+\item $\Psi$ is the product of the remaining factors.
+\item The number of linear forms is
+  \[
+  R_2\le2(N-1)|W'|+r_0\le2(N-1)\bigl[2r_0(D+1)+2r_0(D^2+1)\bigr]+r_0 .
+  \]
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Proof of the main theorems}\label{sec:proof}
+%======================================================================
+
+\begin{theorem}\label{thm:det}
+Assume the following.
+\begin{itemize}[leftmargin=*]
+\item $\Hom(G,\Z_p)=0$; $q:=p$ for odd $p$ and $q:=4$ for $p=2$.
+\item $H$ is simple, with maximum degree $\le\Delta$, where $\Delta\ge2$.
+\item $D:=3(\Delta-1)(2\Delta-1)$, and $k\le k_H$ with $(D+1)|\Bs|\le k/2$.
+\end{itemize}
+Put
+\[
+C_p(r):=p^{(2(N-1)(D+1)+1)r}\ \ (p\text{ odd}),\qquad
+C_2(r):=2^{[4(N-1)(D+1)+4(N-1)(D^2+1)+1]r/2}.
+\]
+Let $\eps_q(k)$ be as in Proposition~\ref{prop:Cq} with $D'=D$. Then, for
+every $Q\colon G^m\to\F_p$ of degree at most two and every integer $r\ge1$,
+\[
+\operatorname{adv}(Q)\le2\sqrt2\,e^{-c(N^3,p)\,r/2}+C_p(r)\,\eps_q(k).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Case $\rho^*(Q)\ge r$.} Take an admissible $(A,B)$ with
+$\rank M[A,B]=\rho^*(Q)$.
+\begin{itemize}[leftmargin=*]
+\item Lemma~\ref{lem:D} gives
+  $|\E_z\omega^{Q(F_H(z))}|\le\sqrt2e^{-c(N^3,p)r/2}$.
+\item Lemma~\ref{lem:R}, applied on the uniform side to the cut
+  $(A,[m]\setminus A)$ with alphabets $G$, gives
+  $|\E_y\omega^{Q(y)}|\le\sqrt2e^{-c(N,p)r/2}$. Here
+  $\rank M[A,[m]\setminus A]\ge\rank M[A,B]$, and the pair terms inside $A$
+  and inside $[m]\setminus A$ go into $\alpha$ and $\beta$.
+\item Conclude with $c(N,p)\ge c(N^3,p)$ (Remark~\ref{rem:cmono}).
+\end{itemize}
+
+\emph{Case $\rho^*(Q)<r$.} Apply Lemma~\ref{lem:S}; then $r_0<r$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Odd $p$.} By Corollary~\ref{cor:Sodd} and the identity
+  \[
+  \omega^{st}=p^{-1}\sum_{\alpha,\beta\in\F_p}\omega^{-\alpha\beta}\omega^{\alpha s+\beta t},
+  \]
+  $\omega^{Q}$ is a combination of functions $\omega^{\psi+\Lambda}$, with
+  $\Lambda$ a linear form. The coefficients have $\ell^1$-norm at most
+  $p^R\le C_p(r)$.
+\item \emph{$p=2$.} By Proposition~\ref{prop:S2} and Parseval,
+  $\Psi=\sum_\lambda\hat\Psi(\lambda)(-1)^{\lambda\cdot x}$ with
+  $\sum_\lambda|\hat\Psi(\lambda)|\le2^{R_2/2}\le C_2(r)$. Each term is
+  $e_4(\psi+2\lambda\cdot\ell)$.
+\item In both cases each term is $e_q(\psi')$, with $\psi'$ of degree at
+  most two and $I(\psi')\subseteq\Gamma$, which has maximum degree at most
+  $D$.
+\item These identities hold pointwise on $G^m$, so they apply both to
+  $y=F_H(z)$ and to uniform $y$.
+\item Proposition~\ref{prop:Cq} with $D'=D$ bounds each difference by
+  $\eps_q(k)$. For $p=2$ it is applied with $q=4$, which is allowed because
+  $\Hom(G,\Z/4)=0$ (Remark~\ref{rem:Cq}).
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Explicit exponent]\label{cor:explicit}
+Under the hypotheses of Theorem~\ref{thm:det}, put
+\[
+a:=\min\Bigl\{\frac{-\ln\theta_q}{2\mathsf K},\ \frac{-\ln\xi_q}{2(D+1)^2}\Bigr\},\qquad
+\mathsf K:=20\Delta^2(D+1)^2,
+\]
+let $\kappa_p:=\ln C_p(1)$ and $c_0:=c(N^3,p)\,a/(4\kappa_p)$. Then
+$\operatorname{adv}(Q)\le5e^{-c_0k}$ for every $Q$ of degree at most two.
+\end{corollary}
+
+\begin{proof}
+\emph{The local term.} Since $(D+1)|\Bs|\le k/2$, the exponents in
+$\eps_q(k)$ are at least $k/(2\mathsf K)$ and $k/(2(D+1)^2)$. So
+$\eps_q(k)\le2e^{-ak}$.
+
+\emph{Small $r$.} Let $r:=\lfloor ak/(2\kappa_p)\rfloor$. If $r=0$, then
+$c_0k<c(N^3,p)/2<\ln(5/2)$, and the bound is trivial since
+$\operatorname{adv}\le2$.
+
+\emph{Otherwise.} Theorem~\ref{thm:det} gives
+\[
+\operatorname{adv}\le2\sqrt2e^{c(N^3,p)/2}e^{-c_0k}+2e^{-ak/2}\le5e^{-c_0k}.
+\]
+This uses:
+\begin{itemize}[leftmargin=*]
+\item $C_p(r)\le e^{ak/2}$;
+\item $r\ge ak/(2\kappa_p)-1$;
+\item $c_0\le a/2$;
+\item $c(N^3,p)\le1/(N^3(N^3-1))\le1/56$.
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Fooling and algebraic immunity]\label{cor:fool}
+In the setting of Corollary~\ref{cor:explicit}, for every $Q$ of degree at
+most two and every $a\in\F_p$:
+\begin{enumerate}[label=(\alph*)]
+\item $|\Pr_z[Q(F_H(z))=a]-\Pr_y[Q(y)=a]|\le(1-1/p)\,5e^{-c_0k}$;
+\item if $Q\neq0$ and $(1-1/p)\,5e^{-c_0k}<N^{-2}$, then $Q$ does not vanish
+  on $\operatorname{Im}F_H$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(a)} Use $[Q=a]=p^{-1}\sum_{\lambda\in\F_p}\omega^{\lambda(Q-a)}$.
+Note that $\lambda Q$ has degree at most two.
+
+\emph{(b)} We show that a non-zero $Q$ of degree at most two has
+$\Pr_y[Q(y)\neq0]\ge N^{-2}$.
+\begin{itemize}[leftmargin=*]
+\item Take $U$ maximal with $Q_U\neq0$; then $|U|\le2$.
+\item Fix the coordinates outside $U$ arbitrarily. The restriction is
+  $Q_U(y_U)$ plus functions of proper subsets of $U$, by maximality.
+\item Its alternating sum over $U$ at a point where $Q_U\neq0$ is non-zero.
+  So the restriction is not identically zero.
+\item Hence at least one of the $N^{|U|}$ values of $y_U$ gives
+  $Q\neq0$.
+\end{itemize}
+If $Q$ vanished on the image, (a) with $a=0$ would give
+$N^{-2}\le(1-1/p)5e^{-c_0k}$.
+\end{proof}
+
+\begin{proposition}[Necessity]\label{prop:necessity}
+Let $\Hom(G,\Z_p)\neq0$, and let $H$ be any host with $m>n$. Then there is a
+linear form $L$ with
+\[
+L(F_H(z))=0\ \text{for all }z,\qquad \Pr_y[L(y)=0]=1/p.
+\]
+\end{proposition}
+
+\begin{proof}
+\begin{itemize}[leftmargin=*]
+\item Let $0\neq\varphi\in\Hom(G,\F_p)$.
+\item Let $\operatorname{mult}(v,j)\in\{0,1,2,3\}$ be the number of
+  occurrences of the variable $v$ in $W(j)$.
+\item The matrix $(\operatorname{mult}(v,j)\bmod p)_{j,v}$ over $\F_p$ is
+  $m\times n$ with $m>n$, so it has a non-zero left-kernel vector $\lambda$:
+  $\sum_j\lambda_j\operatorname{mult}(v,j)=0$ in $\F_p$ for every variable
+  $v$.
+\item Put $L(y):=\sum_j\lambda_j\varphi(y_j)$.
+\item Since $\varphi(z_az_bz_c)=\varphi(z_a)+\varphi(z_b)+\varphi(z_c)$, we
+  get $L(F_H(z))=\sum_v\varphi(z_v)\sum_j\lambda_j\operatorname{mult}(v,j)=0$.
+\item Under the uniform distribution, the $\varphi(y_j)$ are independent and
+  uniform on $\F_p$, because $\varphi$ is onto.
+\item So $L(y)$ is uniform on $\F_p$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Random hosts}\label{sec:random}
+%======================================================================
+
+\paragraph{The configuration model.} Let $\Delta\ge2$ and $3\mid\Delta n$.
+\begin{itemize}[leftmargin=*]
+\item Each variable has $\Delta$ \emph{points}, and there are $m=\Delta n/3$
+  constraints with three \emph{slots} each.
+\item A uniformly random bijection from slots to points defines the ordered
+  constraints.
+\item A \emph{random host} is this model conditioned on simplicity.
+\end{itemize}
+For fixed $\Delta$, the probability of simplicity tends to
+$e^{-(\Delta-1)}$~\cite{CFMR96,DFRS13}. We only use that it is at least a
+constant $c_\Delta>0$ for large $n$. Hence an event of probability
+$\eta$ in the configuration model has probability at most $\eta/c_\Delta$
+after conditioning.
+
+\begin{proposition}\label{prop:random}
+Fix $\Delta\ge2$ and let $H$ be a random host. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Pr\bigl[k_H<\lfloor n/(225\Delta^2)\rfloor\bigr]=O\bigl((\log n)^{3/2}n^{-3/2}\bigr)$;
+\item $\E|\Bs|=O_\Delta(1)$.
+\end{enumerate}
+In the unconditioned model, the bound in (b) reads
+$\E\bigl[(2\Delta-2)\#C_2+3\#C_3\bigr]\le(1+o(1))\,6(\Delta-1)^3$, where
+$\#C_L$ is the number of Berge cycles of length $L$.
+\end{proposition}
+
+\begin{proof}
+\emph{(a) Stuck sets.} In a simple host, sets of one or two constraints are
+not stuck.
+\begin{itemize}[leftmargin=*]
+\item A stuck set $I$ of $t$ constraints has $|\vars(I)|\le3t/2$, since each
+  of its variables is covered twice.
+\item So all its $3t$ slots fall into the $\Delta v$ points of some set of
+  $v:=\lfloor1.5t\rfloor$ variables.
+\item In the configuration model this has probability
+  $(\Delta v)_{3t}/(\Delta n)_{3t}\le(v/n)^{3t}$.
+\item Hence the expected number of stuck sets of size $t$ is at most
+  \[
+  \binom mt\binom nv\Bigl(\frac vn\Bigr)^{3t}
+  \le\Bigl[\frac{e\Delta n}{3t}\Bigl(\frac{en}{1.5t}\Bigr)^{1.5}\Bigl(\frac{1.5t}{n}\Bigr)^{3}\Bigr]^t
+  =\Bigl[\tfrac{e^{2.5}1.5^{1.5}}{3}\,\Delta\sqrt{t/n}\Bigr]^t,
+  \]
+  and $\frac{e^{2.5}1.5^{1.5}}{3}=7.4602\ldots$
+\end{itemize}
+For $t\le T:=\lfloor n/(225\Delta^2)\rfloor$ the base is at most $7.4602/15<0.4974$.
+Split the sum at $t_0=\lceil4\log_2n\rceil$.
+\begin{itemize}[leftmargin=*]
+\item The terms with $3\le t\le t_0$ contribute
+  $O((\log n)^{3/2}n^{-3/2})$.
+\item The others contribute $O(n^{-4})$.
+\end{itemize}
+Conditioning multiplies these by at most $1/c_\Delta$.
+
+\emph{(b) Berge cycles.} A Berge cycle of length $L$ has $2L$
+representations $(j_1,x_1,\dots,j_L,x_L)$. For a representation:
+\begin{itemize}[leftmargin=*]
+\item there are at most $m^Ln^L$ choices of constraints and variables;
+\item there are $6^L$ choices of slots, and $(\Delta(\Delta-1))^L$ of
+  points;
+\item each choice occurs with probability $1/(\Delta n)_{2L}$.
+\end{itemize}
+Hence
+\[
+\E\#C_L\le\frac{(6\Delta(\Delta-1)mn)^L}{2L(\Delta n)_{2L}}=(1+O(1/n))\frac{(2(\Delta-1))^L}{2L}.
+\]
+\begin{itemize}[leftmargin=*]
+\item Every constraint of $B^{(3)}_H$ lies on a cycle of length $2$ or $3$.
+\item Every $x\in V_2$ is one of the two shared variables of a $2$-cycle,
+  and adds at most $\Delta-2$ constraints.
+\item So $|\Bs|\le(2\Delta-2)\#C_2+3\#C_3$, whose expectation is at most
+  $(1+o(1))6(\Delta-1)^3$.
+\item Conditioning multiplies it by at most $1/c_\Delta$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{(i)} Let $k:=\lfloor n/(225\Delta^2)\rfloor$.
+\begin{itemize}[leftmargin=*]
+\item By Proposition~\ref{prop:random}(a), $k_H\ge k$ with probability
+  $1-o(1/n)$.
+\item By (b) and Markov's inequality, $(D+1)|\Bs|\le k/2$ with probability
+  $1-O(1/n)$.
+\item On these events, Corollary~\ref{cor:fool}(a) gives the bound
+  \[
+  5e^{-c_0k}\le5e^{-c_0n/(450\Delta^2)},
+  \]
+  since $k\ge n/(450\Delta^2)$ for $n\ge450\Delta^2$.
+\item The constant in $O_\Delta(1/n)$ depends on $\Delta$ and on $c_\Delta$,
+  which is an asymptotic bound; hence ``sufficiently large $n$''.
+\item So (i) holds with $c=c_0/(450\Delta^2)$.
+\end{itemize}
+
+\emph{(ii)} This is Proposition~\ref{prop:necessity}, since $\Delta\ge4$
+gives $m>n$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:A5}]
+\begin{itemize}[leftmargin=*]
+\item $A_5$ is perfect, so $\Hom(A_5,\Z_p)=0$ for every $p$.
+\item The constants follow from Corollary~\ref{cor:explicit} with $N=60$,
+  $\Delta=4$, $D=63$, $\mathsf K=1{,}310{,}720$ and $i(A_5)=5$ (Table~\ref{tab:const}).
+\item $k=\lfloor n/3600\rfloor$.
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\subsection{Twins: what degree two does not see}
+
+The only hypothesis on $G$ is $\Hom(G,\Z_p)=0$. It is used in
+Lemmas~\ref{lem:pexider}--\ref{lem:K} and in Lemma~\ref{lem:Dhat}. For $p=2$
+we also use $\Hom(G,\Z/4)=0$, which follows from it
+(Remark~\ref{rem:Cq}).
+\begin{itemize}[leftmargin=*]
+\item \emph{Holds:} $\Z_3$ over $\F_2$, $S_3$ over $\F_3$, $D_5$ over
+  $\F_5$, $A_4$ over $\F_2$, with $1/i(G)=1/3,1/2,1/2,1/3$.
+\item \emph{Fails:} $\Z_3$ over $\F_3$, $S_3$ over $\F_2$, $D_5$ over $\F_2$,
+  $A_4$ over $\F_3$, by Proposition~\ref{prop:necessity}.
+\end{itemize}
+For solvable twins such as $S_3$ and $D_5$, membership in
+$\operatorname{Im}F_H$ can be attacked one abelian layer at a time:
+elimination over $\F_2$ on the sign character, then a twisted linear system
+over the next prime. The companion notes~\cite{Repo} show that this is
+efficient on random hosts, in part conditionally. So Theorem~\ref{thm:main}
+says nothing about computational hardness. It isolates what degree-two tests
+over a single prime field can see, and that is exactly $\Hom(G,\Z_p)$.
+
+\subsection{Constants}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$p$ & $q$ & $c(60^3,p)$ & $a$ & $\ln C_p(1)/\ln p$ or $R_2/r_0$ & $c_0$ (per $k$)\\
+\midrule
+$2$ & $4$ & $6.86\cdot10^{-18}$ & $1.41\cdot10^{-12}$ & $9.52\cdot10^{5}$ & $7.34\cdot10^{-36}$\\
+$3$ & $3$ & $5.14\cdot10^{-18}$ & $2.12\cdot10^{-12}$ & $7553$ & $3.28\cdot10^{-34}$\\
+$5$ & $5$ & $2.37\cdot10^{-18}$ & $9.76\cdot10^{-13}$ & $7553$ & $4.76\cdot10^{-35}$\\
+\bottomrule
+\end{tabular}
+\caption{Constants for $G=A_5$, $\Delta=4$, $D=63$ (Corollary~\ref{cor:explicit}).
+On random hosts $k=\lfloor n/3600\rfloor$, so the bounds bite only beyond
+$n\approx7.9\cdot10^{38}$ ($p=2$), $1.8\cdot10^{37}$ ($p=3$) and
+$1.2\cdot10^{38}$ ($p=5$).}
+\label{tab:const}
+\end{table}
+
+Two parameters limit the constants:
+\begin{itemize}[leftmargin=*]
+\item the alphabet size $N^3$ in Lemma~\ref{lem:D};
+\item the factor $(D+1)^2$ in Proposition~\ref{prop:Cq}.
+\end{itemize}
+Only the linear dependence on $k$ matters here.
+
+\subsection{Numerical checks}
+
+The following computations were run on small instances. They are sanity
+checks, not part of the proofs.
+\begin{itemize}[leftmargin=*]
+\item \emph{Lemma~\ref{lem:D}.}
+  \begin{itemize}
+  \item The conditioned cut rank was computed from second differences of the
+    full function $Q\circ F_H$. It was at least $\rank M[A,B]$ in every
+    case: $\Z_3/\F_2$, $S_3/\F_3$, $D_5/\F_5$ and $A_4/\F_2$ at $n=120$ and
+    $300$, with dense and low-rank tests.
+  \item The identity $(\Pi\otimes\Pi)W=\hat DM\hat D^{\top}$ held exactly.
+  \item $\hat D$ had rank $N-1$ exactly in the cases with $\Hom(G,\Z_p)=0$.
+    It was deficient for $\Z_3/\F_3$, $S_3/\F_2$, $D_5/\F_2$ and
+    $A_4/\F_3$.
+  \end{itemize}
+\item \emph{Lemma~\ref{lem:S}.} Hosts with $n=300$--$600$ and $D=63$:
+  \begin{itemize}
+  \item no violated bordered rank;
+  \item exact reconstruction at random points;
+  \item constructed instances in which the symmetric defect $Y$ is non-empty.
+  \end{itemize}
+\item \emph{The $\Z/4$ identities} of Proposition~\ref{prop:S2}: checked
+  exhaustively on $262{,}144$ small cases, and by sampling.
+\item \emph{Proposition~\ref{prop:Cq}.}
+  \begin{itemize}
+  \item The combinatorial facts of Lemmas~\ref{lem:pivots}--\ref{lem:disjoint}
+    held in $45$ cases ($\Delta=3,4,5$, $n\le3000$, including
+    $I(\psi)=\Gamma$). The hypotheses of Theorem~\ref{thm:det} cannot hold
+    at this size.
+  \item The factorisation was verified exactly by enumerating $G^n$ on small
+    instances.
+  \end{itemize}
+\item \emph{$A_5$.} Monte Carlo estimates on hosts with $n\le48$ gave
+  $|\operatorname{adv}|\le7\cdot10^{-4}$, compatible with $0$.
+\end{itemize}
+
+\subsection{Formal verification}
+
+The local lemmas are formalised in Lean~4 (toolchain v4.35.0, with Mathlib)
+in the companion repository~\cite{Repo}. The files are in the directory
+\texttt{learning-manufacture/lean}:
+\begin{itemize}[leftmargin=*,noitemsep]
+\item \texttt{AffineLocal.lean};
+\item \texttt{DegreeTwoLocal.lean};
+\item \texttt{MatchingLocal.lean};
+\item \texttt{BergeLocal.lean}.
+\end{itemize}
+The statements are for an arbitrary abelian group of values $K$ under
+$\Hom(G,K)=0$, or for every $\Z/q$. The correspondence is as follows.
+\begin{itemize}[leftmargin=*]
+\item Lemma~\ref{lem:pexider}: \texttt{const\_of\_pexider}.
+\item Lemma~\ref{lem:D3}: \texttt{const\_of\_D3}.
+\item Lemma~\ref{lem:L}: \texttt{local\_nonconst}.
+\item Lemma~\ref{lem:P}: \texttt{sep\_of\_pairUnit}.
+\item Lemma~\ref{lem:anchsep}: \texttt{anchored\_sep\_eq\_zero}.
+\item Lemma~\ref{lem:K}:
+  \begin{itemize}
+  \item the coset structure, \texttt{sepSet\_eq\_empty\_or};
+  \item properness, \texttt{not\_leftSub\_le\_stab} and
+    \texttt{not\_rightSub\_le\_stab};
+  \item the counting identity, \texttt{ncard\_sepSet\_mul\_relIndex\_le};
+  \item density $\le1/2$ for every $G$, \texttt{two\_mul\_ncard\_sepSet\_le};
+  \item index $\ge5$ for $A_5$, \texttt{five\_le\_relIndex}.
+  \end{itemize}
+\item Lemma~\ref{lem:bias}: \texttt{norm\_sum\_le}; and, for a
+  non-separable $\Phi$, \texttt{bias\_bound\_of\_not\_sep}.
+\item Lemma~\ref{lem:G}: \texttt{exists\_triple}.
+\item $\Hom(A_5,K)=0$ for every abelian $K$:
+  \texttt{alternatingGroup\_five\_noHom}.
+\end{itemize}
+All of these depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\emph{Not formalised:} the density $1/i(G)$ for general $G$, which is on
+paper; the host-level steps of Proposition~\ref{prop:Cq}; Lemmas~R, D and S;
+Theorem~\ref{thm:det}; and Section~\ref{sec:random}.
+
+\subsection{Open problems}
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Boolean predicates.} Question~4.11 of~\cite{App16} itself.
+\item \emph{Degree three and beyond.}
+  \begin{itemize}
+  \item Lemma~R would need a multi-level decoupling.
+  \item Lemma~D extends formally with $D_3^{\otimes d}$, which is still
+    injective under $\Hom(G,\Z_p)=0$.
+  \item The missing piece is an analogue of Lemma~S for tensors of small
+    spread partition rank.
+  \end{itemize}
+\item \emph{Constants.} Find a transfer lemma that avoids the alphabet
+  $G^3$.
+\item \emph{$\mathrm{AC}^0[p]$.} Robust statements at polylogarithmic degree.
+\end{itemize}
+
+\section*{AI assistance}
+
+Nicolas Breuillaud directs the work with assistance from \textbf{Claude}
+(Anthropic) and \textbf{ChatGPT} (OpenAI) on models, code, proofs and
+documentation. Lean checks the local lemmas against their definitions and
+hypotheses; the host-level arguments, which are not formalised, remain subject
+to independent review.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABR12}
+B.~Applebaum, A.~Bogdanov and A.~Rosen.
+\newblock A dichotomy for local small-bias generators.
+\newblock In \emph{Proc.\ 9th TCC}, pages 1--18, 2012.
+\newblock Journal version in \emph{J.\ Cryptology} 29(3):577--596, 2016.
+
+\bibitem{AL16}
+B.~Applebaum and S.~Lovett.
+\newblock Algebraic attacks against random local functions and their
+  countermeasures.
+\newblock In \emph{Proc.\ 48th STOC}, 2016.
+\newblock Journal version in \emph{SIAM J.\ Comput.} 47(1):52--79, 2018.
+
+\bibitem{App16}
+B.~Applebaum.
+\newblock The cryptographic hardness of random local functions (survey).
+\newblock \emph{Computational Complexity} 25(3):667--722, 2016.
+\newblock ECCC TR15-027.
+
+\bibitem{BBKK18}
+B.~Barak, Z.~Brakerski, I.~Komargodski and P.~Kothari.
+\newblock Limits on low-degree pseudorandom generators (or: sum-of-squares
+  meets program obfuscation).
+\newblock In \emph{Proc.\ EUROCRYPT}, 2018.
+\newblock ECCC TR17-060.
+
+\bibitem{BV10}
+A.~Bogdanov and E.~Viola.
+\newblock Pseudorandom bits for polynomials.
+\newblock \emph{SIAM J.\ Comput.} 39(6):2464--2486, 2010.
+
+\bibitem{CFMR96}
+C.~Cooper, A.~Frieze, M.~Molloy and B.~Reed.
+\newblock Perfect matchings in random $r$-regular, $s$-uniform hypergraphs.
+\newblock \emph{Combin.\ Probab.\ Comput.} 5(1):1--14, 1996.
+
+\bibitem{DFRS13}
+A.~Dudek, A.~Frieze, A.~Ruci\'nski and M.~\v{S}ileikis.
+\newblock Approximate counting of regular hypergraphs.
+\newblock \emph{Inform.\ Process.\ Lett.} 113:785--788, 2013.
+\newblock arXiv:1303.0400.
+
+\bibitem{Gol00}
+O.~Goldreich.
+\newblock Candidate one-way functions based on expander graphs.
+\newblock ECCC TR00-090, 2000.
+
+\bibitem{MST03}
+E.~Mossel, A.~Shpilka and L.~Trevisan.
+\newblock On $\eps$-biased generators in $\mathrm{NC}^0$.
+\newblock In \emph{Proc.\ 44th FOCS}, pages 136--145, 2003.
+
+\bibitem{Raz87}
+A.~A.~Razborov.
+\newblock Lower bounds on the size of bounded depth circuits over a complete
+  basis with logical addition.
+\newblock \emph{Math.\ Notes} 41(4):333--338, 1987.
+
+\bibitem{Repo}
+N.~Breuillaud.
+\newblock Kernel-R-Unforgeable-Learning (repository).
+\newblock \url{https://github.com/HevisNico/Kernel-R-Unforgeable-Learning}.
+
+\bibitem{Smo87}
+R.~Smolensky.
+\newblock Algebraic methods in the theory of lower bounds for Boolean circuit
+  complexity.
+\newblock In \emph{Proc.\ 19th STOC}, pages 77--82, 1987.
+
+\bibitem{Vio09}
+E.~Viola.
+\newblock The sum of $d$ small-bias generators fools polynomials of degree
+  $d$.
+\newblock \emph{Computational Complexity} 18(2):209--217, 2009.
+
+\end{thebibliography}
+
+\end{document}

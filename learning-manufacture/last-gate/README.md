@@ -898,3 +898,6 @@ decision-tree tools with `gcc -O2 -o dt dt.c && gcc -O2 -o dt2 dt2.c`.
   function of degree ≤ 4 vanishes on Im F_H, w.h.p. on random hosts, for A₅ at every p; the claw
   is handled by varying its centre. Correction: perfectness does not enter exact AI at degree 4.
   Local cores in Lean (`lean/DegreeFourLocal.lean`). Degree ≥ 5 is open.
+- 2026-12-12: `HOST-MAP.md` §3.2‴D written up as a paper with full proofs,
+  [`papers/quadratic-tests`](../../papers/quadratic-tests/main.pdf), refereed again; the constant at
+  p = 2 improves to 7.3·10⁻³⁶.
